@@ -9,19 +9,19 @@ description: Make lip-sync video for a Nobody's Witness / Scarlet Keyframe shot 
 
 When a shot stays on one actor while someone else also speaks in it, make **one** lip-sync clip for that actor's whole shot:
 
-- the voice track runs the shot's exact length;
+- the voice track runs the shot's exact length and doesn't loop;
 - it holds only the on-camera actor's lines, each at the moment it is spoken in the film;
 - every other voice is taken out, and its gap keeps the scene's own room tone (silence only where the scene has none), so the timing is kept;
 - where the model takes a prompt, it says the actor stops and listens through those gaps, and can time one clear gesture.
 
-Why: a clip per line forces cuts or freezes inside the shot. One take with the pauses kept reads as one continuous performance, and it stays in step with the film, whose mix still plays the other actor's voice.
+Why: a clip per line forces cuts or freezes inside the shot. One take with the pauses kept reads as one continuous performance, and it stays in step with the film, whose mix still plays the other actor's voice. So you can use 2-3 shots of the same character. Prompting the man speaks and then the woman speaks. Or the old man speaks the young one listens.
 
 ## The method (the user's choice from Nov 2026)
 
 The passport-shot test settled it. The user found the result good, and better quality than before.
 1. **Track:** the speaker's lines at their film times, with the scene's room tone in the gaps. This is the track script's default. Silence works too: the eight earlier HeyGen clips all had silent gaps, including the 10/10 one. No shot has been made both ways, so neither is proven better. Room tone is the default because it's the scene's real sound and the user liked the result.
 2. **Model:** HeyGen Avatar 6 Turbo. It's the best quality of every model tried (the user scored it 10/10), and also the cheapest.
-3. **Prompt:** the performance, plus at most one clear gesture timed in clip seconds (*"at about 5 seconds she glances down at the table, then back up"*).
+3. **Prompt:** the performance, plus at most one clear gesture timed in clip seconds (*"at about 5 seconds she glances down at the table, then back up"*). Also can cut to another shot after so many secs.
 4. **Speaker not in the picture:** cut to their close-up for the line, and let the shot's own picture or clip play before it.
 5. **Breath:** never cut away the moment the talking stops; that was the user's note. Hold the speaker about half a second after the line, unless the next person speaks sooner. Build the track and the cut to cover that pause, so the actor rests naturally instead of freezing. After installing a cut, run `scripts/breaths.ts --write`.
 6. **Check:** `mouth_check.py` should give a ratio of 5 or more, with the lips starting and stopping with the voice. `cue_check.py` shows whether the gesture landed.
