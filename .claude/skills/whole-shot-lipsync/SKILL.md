@@ -13,6 +13,7 @@ When a shot stays on one actor while someone else also speaks in it, make **one*
 - it holds only the on-camera actor's lines, each at the moment it is spoken in the film;
 - every other voice is taken out, and its gap keeps the scene's own room tone (silence only where the scene has none), so the timing is kept;
 - where the model takes a prompt, it says the actor stops and listens through those gaps, and can time one clear gesture.
+- Check Vid_References folder for suitable additional shots if available,
 
 Why: a clip per line forces cuts or freezes inside the shot. One take with the pauses kept reads as one continuous performance, and it stays in step with the film, whose mix still plays the other actor's voice. So you can use 2-3 shots of the same character. Prompting the man speaks and then the woman speaks. Or the old man speaks the young one listens.
 
