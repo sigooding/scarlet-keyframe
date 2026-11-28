@@ -101,13 +101,41 @@ Results (scene 1, Nov 2026; Kling 4 at 720p):
 | Shot | Start frame | Reference | Length, cost | What came out |
 |---|---|---|---|---|
 | Beat 4, Mara walks up the street (nw_b9) | Mara mid-street | beat 12's empty street (nw_b17) | 5 s (shot lengthened from 2 s), 4,757 | She starts far down at the crossing, walks the whole street up to the camera and stops waist-up, arms folded, head down. **User: excellent.** |
-| Beats 15–17, the old man comes in from the road (nw_b20) | The old man mid-street | Beats 13–14's empty street (nw_b18) | 4 s, 3,805 | It opens on the empty street. He comes round the corner by the vending machine at about 0.4 s, then hurries up the street to the camera with one hand at his side. Score: waiting for the user's. |
+| Beats 15–17, the old man comes in from the road (nw_b20) | The old man mid-street | Beats 13–14's empty street (nw_b18) | 4 s, 3,805 | It opens on the empty street. He comes round the corner by the vending machine at about 0.4 s, then hurries up the street to the camera with one hand at his side. **User: he hurries too much; it should be a hurried walk.** The word "hurries" made him jog: both feet leave the ground and his arms pump. Remade with Kling 3 Pro (below). |
 
 Both held the camera still. Faces, clothes and hands held up all the way through. Both clips made their own sound (rain and footsteps). Both opened on the reference's empty street, so the empty-street shot before the old man now runs into his entrance almost like one take.
+
+**The old man, take 2** (Kling 3 Pro, 4 s at 1080p, sound off, 2,715 credits: what was left of the user's 3,000). Kling 3 Pro takes no reference images, so the technique was rebuilt from frames:
+- **Frames:** the empty street (beats 13–14's picture) as the start frame, and his picture as the end frame.
+- **Negative prompt:** `running, jogging, sprinting, slow motion, …`.
+- **Pace:** it worked. After one quick step round the corner he walks briskly, hand at his coat, and ends exactly on his picture.
+- **Camera:** the two pictures are framed differently, so Kling pushed the camera in 46% over the 4 s to get from one to the other. `scripts/lock_camera.py` took the move out by lining every frame up with the last frame's framing. Some drift is left, about 4% at most, and the early frames are a little softer.
+- **Rule:** before using a start and end frame, check that the two pictures share one framing; if they don't, run `lock_camera.py` on the result.
 
 **The empty street itself** (beats 13–14, nw_b18) was made with LTX 2 Fast from its own picture: 6 s, 1,454 credits, with free sound (rain and a crossing chime). It kept the rain, the ripples and the green light, and no one appeared. But it crept the camera in although the prompt said the camera stays completely still: about 3% over the shot's 3.4 s, and 9% by 6 s. Use the start of an LTX clip, not its end.
 
 When a clip must open on the still, use the start frame alone (or a start and end frame).
+
+## Kling's own guide (Aug 2026): what applies through the connector
+
+The user found Kling's published prompting guide (sources: kling.ai/release-note, kling.ai/dev/pricing). What it means here:
+- **Models.** "Kling 3.0" is a family: VIDEO 3.0 (`kling-3-pro` here), VIDEO 3.0 Omni (`kling-omni-video`, `kling-o3-pro`), Motion Control (`kling-3-pro-motion-control`) and Omni video editing (`kling-o3-edit-video`, `kling-omni-edit-video`). Kling 4 is newer than the guide.
+- **Only in Kling's own app,** not in the connector (Nov 2026): VIDEO 3.0 Turbo (the family's best lip sync and sound sync, cheaper per second), Avatar 2.0 (one picture plus our audio gives a talking clip up to 5 minutes, any language), and Voice Control (Chinese and English voices only). The Kling AI plugin uses Kling's own credits.
+- **Prompt order:** Scene → Characters → actions in sequence ("first she looks up, then turns to the window, finally smiles") → Camera → Sound and style. Prompts in English. 3.0 and Omni take 100–200 words.
+- **Rules that match our results:**
+  - say what the camera does;
+  - give every action an end point ("then settles back");
+  - use spatial words (toward camera, left to right);
+  - one main action per shot;
+  - use a negative prompt where the model takes one.
+  - To pin something still: "[the element] stays completely static, no movement on [the element]".
+- **Multi-shot storyboard (3.0 and newer).** One generation can hold several shots: "Shot 1 (3s): wide … Camera: static. Shot 2 (4s): medium … Shot 3 (3s): close-up …". It also directs shot-reverse-shot dialogue by itself. This is the way to "cut to another shot after so many seconds" inside one clip (see the lip-sync skill). In our own test, Kling 3 Pro hid an asked-for hard cut behind something passing the lens rather than cutting.
+- **Start and end frames:** for a near-seamless loop, make the end frame match the start.
+- **Video editing (Omni):** give an existing clip, a reference picture and one instruction; it re-renders the clip with the change and keeps the original motion.
+  - The prompt: name the change first, then list what stays unchanged (camera angle, motion path, layout, positions). Point at the inputs as @video and @image.
+  - For anything put in, add: "lighting and shadows match the target environment, natural, non-composited look, no sticker-like artifacts".
+  - Good for a wrong prop, wardrobe or colour in a clip that's otherwise right. It can't change how someone moves, so it would not have turned the old man's jog into a walk.
+  - Price it first: untested here.
 
 ## A longer take than the shot
 

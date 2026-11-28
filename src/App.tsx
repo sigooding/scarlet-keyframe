@@ -1,13 +1,15 @@
 import { imageFrameIds, isImageGradePath, setImageGradeForFrames } from "./core/imageGrading";
 import { upgradeSavedRecreatedUncut } from "./core/recreatedUncut";
-import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { flushSync } from "react-dom";
 import { AssetBrowser, type BrowserAsset } from "./components/AssetBrowser";
 import type { SelectedCaptionState } from "./components/CaptionLane";
 import { CinematicPreview } from "./components/CinematicPreview";
-import { CharacterReferences } from "./components/CharacterReferences";
-import { MiamiViceCast } from "./components/MiamiViceCast";
-import { LaunderetteReferences } from "./components/LaunderetteReferences";
+// The other films' reference panels carry their sheets, PDFs and portraits inside the code (tens of MB). They load
+// when opened, not with the app, so the app starts without them.
+const CharacterReferences = lazy(() => import("./components/CharacterReferences").then((m) => ({ default: m.CharacterReferences })));
+const MiamiViceCast = lazy(() => import("./components/MiamiViceCast").then((m) => ({ default: m.MiamiViceCast })));
+const LaunderetteReferences = lazy(() => import("./components/LaunderetteReferences").then((m) => ({ default: m.LaunderetteReferences })));
 import { CurveEditor } from "./components/CurveEditor";
 import { CropModal, type CropState } from "./components/CropModal";
 import { ExportModal, type ExportTab, type Mp4ExportCapture, type Mp4ExportQuality } from "./components/ExportModal";
@@ -6649,19 +6651,21 @@ export default function App() {
           onClose={() => setBrowser(null)}
         />
       )}
-      {charactersOpen && project.story.id === "sweet-jesus-film" && (
-        <CharacterReferences onClose={() => setCharactersOpen(false)} />
-      )}
-      {miamiCastOpen && project.story.id === "miami-vice-film" && (
-        <MiamiViceCast onClose={() => setMiamiCastOpen(false)} />
-      )}
-      {launderetteOpen && project.story.id === "sweet-jesus-film" && (
-        <LaunderetteReferences
-          onClose={() => setLaunderetteOpen(false)}
-          emptyOpeningCount={countEmptySweetJesusOpeningShots(project)}
-          onFillOpening={() => editProject(fillEmptySweetJesusOpeningShots, "Opening references added")}
-        />
-      )}
+      <Suspense fallback={null}>
+        {charactersOpen && project.story.id === "sweet-jesus-film" && (
+          <CharacterReferences onClose={() => setCharactersOpen(false)} />
+        )}
+        {miamiCastOpen && project.story.id === "miami-vice-film" && (
+          <MiamiViceCast onClose={() => setMiamiCastOpen(false)} />
+        )}
+        {launderetteOpen && project.story.id === "sweet-jesus-film" && (
+          <LaunderetteReferences
+            onClose={() => setLaunderetteOpen(false)}
+            emptyOpeningCount={countEmptySweetJesusOpeningShots(project)}
+            onFillOpening={() => editProject(fillEmptySweetJesusOpeningShots, "Opening references added")}
+          />
+        )}
+      </Suspense>
       {missingOpen && (
         <MissingMediaModal
           items={project.missing}
