@@ -6,7 +6,7 @@
 // it is spoken in the film; every other voice in the shot is taken out and its gap keeps the scene's own room tone (the
 // ambience the film plays there, at its level and loop point), so the clip can play the actor listening through the
 // other lines and the shot never has to cut. The mouth rests through room tone as well as through silence (measured). <speaker> is the token in the voice files'
-// names (/film/voice/<scene>/<nn>-<speaker>-<words>.mp3), e.g. vera, jack, kaneko. A sidecar <out>.json records the
+// names (/film/voice/<scene>/<nn>-<speaker>-<words>.mp3), e.g. vera, jack, kaneko; join two with + (oldman+mara) for a two-shot. A sidecar <out>.json records the
 // shot's length and the line timings for the prompt and for install_clip.py.
 //
 // --silent    no room tone: the gaps are digital silence (the old way).
@@ -69,7 +69,9 @@ const lines = (festival.audioClips ?? [])
   // a line that only grazes the shot's edges (under a tenth of a second) belongs to the next or last shot
   .filter((l) => l.endMs > 100 && l.startMs < shotMs - 100)
   .sort((a, b) => a.startMs - b.startMs);
-const kept = lines.filter((l) => l.speaker === speaker.toLowerCase());
+// two people talking in one picture: "oldman+mara" keeps both speakers' lines (HeyGen gives each face its own lines)
+const speakers = speaker.toLowerCase().split("+");
+const kept = lines.filter((l) => speakers.includes(l.speaker));
 if (!kept.length && !listening) throw new Error(`${speaker} says nothing in ${beatId}; voices here: ${[...new Set(lines.map((l) => l.speaker))].join(", ") || "none"}`);
 
 const T = shotMs / 1000;
@@ -114,7 +116,7 @@ if (split) console.log(`  ${baseId} is split into pieces: this track covers fram
 if (fromFrame) console.log(`  from frame ${fromFrame} of the shot: the clip goes in as a cut over frames ${offsetFrames}-${offsetFrames + frames}`);
 for (const b of bed) console.log(`  under it: ${b.src} at ${b.gain}x the line's level (the scene's own sound)`);
 for (const l of lines) {
-  const mine = l.speaker === speaker.toLowerCase();
+  const mine = speakers.includes(l.speaker);
   console.log(`  ${s(l.startMs)}-${s(Math.min(l.endMs, shotMs))}  ${l.speaker}${mine ? "" : "  (off the track: the actor listens)"}`);
 }
 writeFileSync(`${out}.json`, JSON.stringify({ beatId, baseId, split, cut: fromFrame > 0, offsetFrames, speaker, frames, track: out, bed, lines }, null, 1));

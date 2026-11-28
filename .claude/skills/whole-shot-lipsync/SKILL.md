@@ -212,3 +212,15 @@ If a pair ever animates the wrong face, the fallbacks are:
 - Some shots already play as pieces (`<id>`, `<id>~fc1`, …) because a cutaway or another lip sync covers part of them; Jack's confession (nw_b1465) has two lip syncs back to back. The track script then says so and covers only that piece, and the installer adds the clip as a cut over it, keeping the other pieces. Never replace such a shot with one `videoShots` clip: the clip would be shorter than the shot and loop.
 - Budget: the user tops up credits by hand. Make one take per shot, and check one frame rather than the whole clip unless something is clearly wrong.
 - Lip-sync clips go in the Festival Cut only. The Director's Export (pictures only) is the original and stays untouched.
+
+## Scene 1 lip syncs waiting to run (Nov 2026)
+
+These are set up on the ElevenLabs flow "Scene 1 videos (Festival Cut)", with HeyGen Avatar 6 Turbo and the user's `vid_references` close-ups. They are priced at 5,151 credits in all. The account had 415 when they were set up, so none has run yet. Run them, then install each one as a cut or a whole shot (step 5).
+
+| Shot | Picture | Track | Cost |
+|---|---|---|---|
+| Beat 28, nw_b31 "After twenty years" | `s1-05` (his close-up; his face is tiny in the wide shot) | whole shot, his line at 0–2.1 s | 909 |
+| Beats 36–38, nw_b39, Mara: "Mr Sakai" / "Hold on, I'll call" | `s1-09` (Mara over him) | a cut from frame 36 to the end; the wide shot plays first (her run, the bag spilling) | 2,121 |
+| Beats 39–42, nw_b42, the old man, then Mara | `s1-09` again, so the two shots read as one take | a cut from frame 30 to the end, after the hands close-up; both voices, `oldman+mara` | 2,121 |
+
+**Two speakers on one track:** `shot-voice-track.ts <beat> oldman+mara <out.mp3>` keeps both people's lines for a two-shot. Name the slug `<man>-and-<woman>-…` so `lipsync-timings.ts` records both.
