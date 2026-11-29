@@ -266,3 +266,13 @@ Nine clips cost 17,428 credits: eight HeyGen Avatar 6 Turbo lip syncs on the use
 
 `install_clip.py` always runs a clip to the shot's end.
 
+## Scene 68, Kaneko's storeroom (Nov 2026)
+
+Eight clips cost 11,726 credits: HeyGen Avatar 6 Turbo plus one Gemini shot. Scores are waiting for the user's.
+- **Kaneko (b1106):** "Come back with your sister…" on `s68-02`, where she faces us holding out the rice balls.
+- **Mara and Jack at the curtain (b1706):** two two-shot cuts on `s68-05`, before and after Jack's existing lip-sync cut, so the whole shot talks.
+- **Jack's answers:** three on his own close-up (b1714, b1716, b1718), and his line at the telephone on `s68-06` (a cut on b1719's last piece).
+- **Gemini 1.2 Flash, 4 s (1,728):** Kaneko's hand on Mara's head as she bows (b1107).
+
+**A later piece of a split shot:** give the piece id as the beat, e.g. `shot-voice-track.ts nw_b1706~fc2 jack+mara out.mp3`. `--from` only reaches into the first piece. `install_clip.py` then lays the clip over that piece.
+

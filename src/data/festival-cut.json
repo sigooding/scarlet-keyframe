@@ -4415,7 +4415,12 @@
   "nw_b894": "/film/video/festival/lipsync-jack-careful-steady.mp4",
   "nw_b887": "/film/video/festival/lipsync-jack-listening-eyes-to-the-phone.mp4",
   "nw_b891": "/film/video/festival/lipsync-vera-listening-glances-back.mp4",
-  "nw_b883": "/film/video/festival/alive-s53-she-wrings-the-cloth.mp4"
+  "nw_b883": "/film/video/festival/alive-s53-she-wrings-the-cloth.mp4",
+  "nw_b1106": "/film/video/festival/lipsync-kaneko-come-back-with-your-sister.mp4",
+  "nw_b1714": "/film/video/festival/lipsync-jack-no.mp4",
+  "nw_b1716": "/film/video/festival/lipsync-jack-tells-her.mp4",
+  "nw_b1718": "/film/video/festival/lipsync-jack-answers.mp4",
+  "nw_b1107": "/film/video/festival/alive-s68-like-a-grandmother.mp4"
  },
  "sfx": [
   {
@@ -5554,6 +5559,12 @@
      "to": 76,
      "picture": "video:/film/video/festival/lipsync-mara-i-have-to-tell-vera.mp4",
      "text": "Mara: I have to tell Vera."
+    },
+    {
+     "from": 76,
+     "to": 132,
+     "picture": "video:/film/video/festival/lipsync-jack-at-the-telephone.mp4",
+     "text": "Jack: lip sync"
     }
    ]
   },
@@ -5605,10 +5616,22 @@
    "beatId": "nw_b1706",
    "cuts": [
     {
+     "from": 0,
+     "to": 177,
+     "picture": "video:/film/video/festival/lipsync-jack-and-mara-at-the-curtain.mp4",
+     "text": "Jack+Mara: lip sync"
+    },
+    {
      "from": 177,
      "to": 237,
      "picture": "video:/film/video/festival/lipsync-jack-in-the-car-we-have-to-move.mp4",
      "text": "Jack: In the car. We have to move."
+    },
+    {
+     "from": 237,
+     "to": 356,
+     "picture": "video:/film/video/festival/lipsync-jack-and-mara-at-the-curtain-two.mp4",
+     "text": "Jack+Mara: lip sync"
     }
    ]
   },
@@ -5975,6 +5998,36 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-jack-and-mara-at-the-curtain-two.mp4": {
+   "shot": "nw_b1706~fc2",
+   "lines": [
+    {
+     "voice": "/film/voice/s68/nw_b1711-mara-just-tell-me.mp3",
+     "atMs": 135
+    },
+    {
+     "voice": "/film/voice/s68/nw_b1712-jack-leave-now.mp3",
+     "atMs": 1793
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-mara-at-the-curtain.mp4": {
+   "shot": "nw_b1706",
+   "lines": [
+    {
+     "voice": "/film/voice/s68/nw_b1707-mara-what-did-you-find.mp3",
+     "atMs": 1000
+    },
+    {
+     "voice": "/film/voice/s68/nw_b1708-jack-notebook-and-tape.mp3",
+     "atMs": 2580
+    },
+    {
+     "voice": "/film/voice/s68/nw_b1709-mara-let-me-see.mp3",
+     "atMs": 5936
+    }
+   ]
+  },
   "/film/video/festival/lipsync-jack-and-mara-prove-it.mp4": {
    "shot": "nw_b498",
    "lines": [
@@ -6035,12 +6088,30 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-jack-answers.mp4": {
+   "shot": "nw_b1718",
+   "lines": [
+    {
+     "voice": "/film/voice/s68/nw_b1718-jack-dont-know-yet.mp3",
+     "atMs": 178
+    }
+   ]
+  },
   "/film/video/festival/lipsync-jack-at-the-car-window.mp4": {
    "shot": "nw_b379",
    "lines": [
     {
      "voice": "/film/voice/s14a/336-jack-evenly-forty-metres-short-pause-twenty.mp3",
      "atMs": -200
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-at-the-telephone.mp4": {
+   "shot": "nw_b1719~fc2",
+   "lines": [
+    {
+     "voice": "/film/voice/s68/nw_b1721-jack-two-minutes.mp3",
+     "atMs": 123
     }
    ]
   },
@@ -6137,6 +6208,24 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-jack-no.mp4": {
+   "shot": "nw_b1714",
+   "lines": [
+    {
+     "voice": "/film/voice/s68/nw_b1714-jack-no.mp3",
+     "atMs": 169
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-tells-her.mp4": {
+   "shot": "nw_b1716",
+   "lines": [
+    {
+     "voice": "/film/voice/s68/nw_b1716-jack-a-fire-the-report-was-a-lie.mp3",
+     "atMs": 176
+    }
+   ]
+  },
   "/film/video/festival/lipsync-jack-tomorrow-night.mp4": {
    "shot": "nw_b1008~fc1",
    "lines": [
@@ -6170,6 +6259,15 @@
     {
      "voice": "/film/voice/s2/21-journalist-concerned-are-you-okay-where.mp3",
      "atMs": 1092
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-kaneko-come-back-with-your-sister.mp4": {
+   "shot": "nw_b1106",
+   "lines": [
+    {
+     "voice": "/film/voice/s68/237-kaneko-come-back-with-your-sister-sit.mp3",
+     "atMs": 0
     }
    ]
   },
