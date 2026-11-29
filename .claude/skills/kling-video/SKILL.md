@@ -116,6 +116,22 @@ Both held the camera still. Faces, clothes and hands held up all the way through
 
 When a clip must open on the still, use the start frame alone (or a start and end frame).
 
+## Scene 2, the bar (Nov 2026)
+
+There was one take per shot, from each shot's own picture, and all are installed (24,997 credits). Scores are waiting for the user's.
+
+| Shot | Model | Credits | What came out |
+|---|---|---|---|
+| b49, the journalist waits (5.5 s) | Kling 4, 6 s | 5,708 | He checks his watch, sips the beer and sets it down |
+| b53, Mara bursts in | Kling 3 Pro, 3 s | 2,036 | The door swings and she rushes in with the key. The shot was already split for the journalist's lip-sync cut, so this went in as an insert cut over frames 0–36 (`install_motion_clip.py` refuses a split shot) |
+| b57, the door opens behind her | Kling 4, 4 s | 3,805 | She hides behind the counter while the back door lets the rain light in |
+| b59, two pairs of shoes | Kling 3 Pro, 3 s | 2,036 | The shoes walk in across the wet floor and stop |
+| b60, from the floor | Kling 4, 4 s | 3,805 | The masked man walks toward the counter; the journalist stays seated |
+| b63, the clip under the shelf | Kling 4, 5 s | 4,757 | Her hand pulls the crate in; the red clip stays on the floor |
+| b66, the notebook | Kling 4, 3 s | 2,854 | A gloved hand picks up the notebook and lifts it out of frame |
+
+**Refused: a shooting.** Kling 3 Pro blocked "raises a suppressed pistol and fires twice", and Kling 4 blocked a softened version too ("jolts as if struck, slumps forward"). Both were refused under the terms of service; refusals aren't charged. Leave such a shot as a still, with the film's own gunshot sound. The user's rule is one take per shot: don't keep trying.
+
 ## Kling's own guide (Aug 2026): what applies through the connector
 
 The user found Kling's published prompting guide (sources: kling.ai/release-note, kling.ai/dev/pricing). What it means here:
