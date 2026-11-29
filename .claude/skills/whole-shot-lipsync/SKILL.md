@@ -19,26 +19,53 @@ Why: a clip per line forces cuts or freezes inside the shot. One take with the p
 
 ## One generation per exchange (the user's rule, Nov 2026)
 
-**Don't make one clip per beat.** When a scene has references in `vid_references`:
-1. Upload all of that scene's reference shots, plus one track holding the whole exchange: every on-camera speaker's lines at their film times, with room tone in the gaps.
-2. Make ONE generation for the exchange.
-3. Prompt who speaks when, and where the cuts between shots fall, in clip seconds. For example: *"0–5 s: Ishida at his desk answers. At 5 s cut to Jack's hands closing. At 8 s back on Ishida, listening, then he snaps back angrily."*
-4. Lay the one clip across the exchange's shots: `install_run_clip.py <clip> <slug> <beat> <beat>… --lipsync <track> --any`. `--any` allows shots whose pictures differ; give the shots in film order.
+**Don't make one clip per beat.** Lip-sync models handle long tracks, so give them the whole exchange in one go and let the cuts come from the model or from the edit.
 
-**Which model can do it:**
-- **Seedance 2.5 and Seedance 2.5 Flash** take several `reference_images`, `reference_audios` and start/end frames, for 4–30 s in one clip.
-- **HeyGen, Aurora and OmniHuman** take one picture only. With them, still make ONE clip for the whole exchange on its main picture, as for same-picture runs, and cut in the edit. Don't make one per line.
+**Build one track for the exchange:**
+`shot-voice-track.ts <first beat> <speaker>[+<speaker>] <out.mp3> --to <last beat>`
+It holds every on-camera speaker's lines at their film times, with room tone between them.
 
-**Price.** These are `estimate_only` figures from Nov 2026: 720p, sound off, three references and a track.
+**Upload every picture of the scene:** the user's `vid_references` and the shots' original stills too.
+
+**Two ways to make it:**
+- **Seedance 2.5 or 2.5 Flash cuts between shots by itself.**
+  - It takes up to 10 reference images plus the track (`reference_audios`), for 4–30 s.
+  - Prompt the shots with their times, e.g. "Shot 1, 0 to 2.8 s: … Shot 2, 2.8 to 5.5 s: …", and say who speaks in which shot. Put the cuts exactly at the film's shot boundaries.
+  - `generate_audio` must be on, or it ignores the track.
+  - Wire the images to `reference_images` and the track to `reference_audios`.
+- **HeyGen, Aurora and OmniHuman take one picture.** Make ONE long clip per character and setup covering the whole exchange, and let the film's edit cut away to the other shots and back.
+
+**How many pictures each model takes** (checked in the connector's model schemas, Nov 2026):
+
+| Model | Pictures | Notes |
+|---|---|---|
+| HeyGen Avatar 6 and 6 Turbo | 1 (`image`) plus the track | Best quality and cheapest (Turbo about 303 a second). Refused Ishida's scene 80 face under its terms of service: all five clips, though the prompts were harmless. Refusals aren't charged. Don't resend a picture it refused; use Aurora 2.0 |
+| Creatify Aurora and Aurora 2.0 | 1 (`image`) plus the track | No multi-picture input. Aurora 2.0 took the face HeyGen refused (about 640 a second at 720p). It probably animates every face in the picture, so use it on single-face pictures |
+| OmniHuman 1.5 | 1 (`image`) plus the track | About 970 a second |
+| Seedance 2.5 and 2.5 Flash | Up to 10 (`reference_images`) plus the track (`reference_audios`), and start/end frames | The only one here that takes several pictures and cuts between shots by itself. `generate_audio` must be on |
+
+**Install it:** `install_run_clip.py <clip> <slug> <beat> <beat>… --lipsync <track> --any`
+- List only the shots that should show this clip.
+- With `--any`, each piece starts where its shot starts on the film's clock, measured from the first shot, so a cutaway left out (someone else's shot) keeps the clip in step.
+- Name the slug after the speakers, e.g. `driver-and-jack-…`, so `lipsync-timings.ts` records them.
+
+**Price.** These are `estimate_only` figures from Nov 2026, 720p.
 
 | Model | 15 s clip | Per second |
 |---|---|---|
 | Seedance 2.5 Flash | 27,485 | about 1,830 |
 | Seedance 2.5 | 42,010 | about 2,800 |
 | HeyGen Turbo (one picture) | | about 303 |
-| Aurora 2.0 (one picture, 720p) | | about 640 |
+| Aurora 2.0 (one picture) | | about 640 |
 
-Whether Seedance's lip sync holds to our own voices is untested. Try one short exchange with the cheaper Flash first and judge it before doing a whole scene.
+A long single-picture clip pays for the cutaway seconds too, but it keeps the performance continuous.
+
+**First one-generation exchange: scene 70, b1136 → b1138 → b1139** (the driver speaks into his sleeve, the look, Jack shoves Mara and shouts).
+- **Inputs:** Seedance 2.5 Flash, 8 s, 720p, 14,659 credits. Six pictures (three originals, `s70-02` to `s70-04`) and one track from `--to` holding the driver's and Jack's lines.
+- **Result:** three shots, as prompted. The voices follow our track. Seedance put its cuts at 2.3 s and 5.0 s, not exactly on the film's shot changes (2.8 s and 5.5 s).
+- **Installing it:** the clip went in as one continuous take across the three shots (`install_run_clip.py … --any`). Its own cuts are the ones seen; the film's joins fall mid-take, where they can't be seen, and the voices stay in step.
+- **The look shot:** its piece has no line, which `lipsync-timings.ts` now accepts for run pieces.
+- **Score:** waiting for the user's.
 
 Scene 80's Ishida clips (b1349, b1351, b1352, b1360) were made one per beat before this rule was clear. The user kept them.
 

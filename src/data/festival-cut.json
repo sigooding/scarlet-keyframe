@@ -4424,7 +4424,10 @@
   "nw_b1344": "/film/video/festival/lipsync-jack-at-ishidas-desk.mp4",
   "nw_b1349": "/film/video/festival/lipsync-ishida-you-told-me-yourself.mp4",
   "nw_b1351": "/film/video/festival/lipsync-ishida-listening-was-that-you.mp4",
-  "nw_b1360": "/film/video/festival/lipsync-ishida-sakais-thing.mp4"
+  "nw_b1360": "/film/video/festival/lipsync-ishida-sakais-thing.mp4",
+  "nw_b1136": "/film/video/festival/lipsync-driver-and-jack-run-1.mp4",
+  "nw_b1138": "/film/video/festival/lipsync-driver-and-jack-run-2.mp4",
+  "nw_b1139": "/film/video/festival/lipsync-driver-and-jack-run-3.mp4"
  },
  "sfx": [
   {
@@ -5982,6 +5985,28 @@
   }
  ],
  "lipSyncTimings": {
+  "/film/video/festival/lipsync-driver-and-jack-run-1.mp4": {
+   "shot": "nw_b1136",
+   "lines": [
+    {
+     "voice": "/film/voice/s70/239-driver-position.mp3",
+     "atMs": 1300
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-driver-and-jack-run-2.mp4": {
+   "shot": "nw_b1138",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-driver-and-jack-run-3.mp4": {
+   "shot": "nw_b1139",
+   "lines": [
+    {
+     "voice": "/film/voice/s70/239-jack-urgently-run.mp3",
+     "atMs": 1375
+    }
+   ]
+  },
   "/film/video/festival/lipsync-ishida-did-she-mention-kanda-friends-there-work.mp4": {
    "shot": "nw_b151~fc1",
    "lines": [
