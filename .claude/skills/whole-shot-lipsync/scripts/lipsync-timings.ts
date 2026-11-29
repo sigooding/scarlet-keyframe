@@ -58,7 +58,9 @@ function measure(clip: string): Timing {
   const s0 = startMs.get(shot)!, s1 = s0 + lengthMs.get(shot)!;
   const lines = voices.filter((v) => slugs.some((sl) => sl.startsWith(who(v.src))) && v.end > s0 + 100 && v.start < s1 - 100)
     .map((v) => ({ voice: v.src, atMs: Math.round(v.start - s0) }));
-  if (!lines.length && !name.includes("-listening")) throw new Error(`${clip}: no ${parts[0]} line in ${shot}`);
+  // a piece of one long clip laid over several shots (lipsync-<slug>-<n>, install_run_clip.py) may fall on a shot where
+  // nobody in it speaks (a look, a cutaway): it is recorded with no lines, like a listening clip
+  if (!lines.length && !name.includes("-listening") && !/-\d+$/.test(name)) throw new Error(`${clip}: no ${parts[0]} line in ${shot}`);
   return { shot, lines };
 }
 

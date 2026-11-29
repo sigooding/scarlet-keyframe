@@ -25,6 +25,8 @@ const base = createProjectState({ ...imported, story: applyStudioMusicSync(impor
 const festival = buildDirectorsCutById(base, "festival", voiceMap, extractKnownMusicDurations(bundledEdits));
 const frames = buildKeyframes(festival.story);
 const at = new Map(frames.map((f, i) => [String(f.beat.id), i]));
+const startFrameOf: number[] = [];
+frames.reduce((t, f, i) => { startFrameOf[i] = t; return t + clipFrames(f); }, 0);
 const picture = (i: number) => (frames[i] ? String(frames[i].beat.background ?? frames[i].picture ?? "") : "");
 // the export's own picture for every shot (a festival video replaces the background, so look underneath it)
 const stillOf = new Map<string, string>();
@@ -59,6 +61,7 @@ const out = ids.map((id) => {
     id,
     scene: f.sceneId,
     frames: n,
+    startFrame: startFrameOf[i],
     seconds: +(n / FPS).toFixed(3),
     generateSeconds: Math.max(3, Math.ceil(n / FPS - 0.15)),
     picture: pic,

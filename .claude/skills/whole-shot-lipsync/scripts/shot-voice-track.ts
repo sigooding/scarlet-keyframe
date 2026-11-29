@@ -1,6 +1,6 @@
 // Builds the voice track for ONE lip-sync clip over a whole shot of the Festival Cut.
 //
-//   npx vite-node .claude/skills/whole-shot-lipsync/scripts/shot-voice-track.ts <beatId> <speaker> <out.mp3> [--from <frame>] [--silent | --with-sfx]
+//   npx vite-node .claude/skills/whole-shot-lipsync/scripts/shot-voice-track.ts <beatId> <speaker> <out.mp3> [--from <frame>] [--to <beatId>] [--silent | --with-sfx]
 //
 // The track is exactly as long as the shot. It holds only <speaker>'s lines (the actor on camera), each at the moment
 // it is spoken in the film; every other voice in the shot is taken out and its gap keeps the scene's own room tone (the
@@ -30,8 +30,9 @@ const withBed = flag("--silent") < 0;
 const listening = flag("--listen") >= 0;
 const bedLanes = flag("--with-sfx") >= 0 ? ["ambience", "sfx"] : ["ambience"];
 const fromFrame = flag("--from") >= 0 ? Number(argv[flag("--from") + 1]) : 0;
-const [beatId, speaker, out] = argv.filter((a, i) => !a.startsWith("--") && argv[i - 1] !== "--from");
-if (!beatId || !speaker || !out) throw new Error("usage: shot-voice-track.ts <beatId> <speaker> <out.mp3> [--from <frame>] [--silent | --with-sfx]");
+const toBeat = flag("--to") >= 0 ? argv[flag("--to") + 1] : "";
+const [beatId, speaker, out] = argv.filter((a, i) => !a.startsWith("--") && argv[i - 1] !== "--from" && argv[i - 1] !== "--to");
+if (!beatId || !speaker || !out) throw new Error("usage: shot-voice-track.ts <beatId> <speaker> <out.mp3> [--from <frame>] [--to <beatId>] [--silent | --with-sfx]");
 
 const voiceMap = new Map(Object.entries(bundledAudioDurations as Record<string, number>));
 const imported = parseImportPayload(bundledFilm, "nobodys-witness-film.json", { voiceDurations: voiceMap });
@@ -42,11 +43,19 @@ const festival = buildDirectorsCutById(base, "festival", voiceMap, extractKnownM
 const startMs = new Map<string, number>();
 let at = 0;
 let frames = 0;
+let toEnd = 0;
 for (const f of buildKeyframes(festival.story)) {
   const id = String(f.beat.id);
   startMs.set(id, (at / FPS) * 1000);
   if (id === beatId) frames = clipFrames(f);
+  if (toBeat && id === toBeat) toEnd = at + clipFrames(f);
   at += clipFrames(f);
+}
+// --to <beatId>: the track runs on to the end of that later shot (one long lip sync for a whole exchange, laid over
+// the speaker's shots with install_run_clip.py --any; the edit cuts away and back, and the clip stays in step)
+if (toBeat) {
+  if (!toEnd) throw new Error(`no shot ${toBeat} in the Festival Cut`);
+  frames = toEnd - Math.round(((startMs.get(beatId) ?? 0) / 1000) * FPS);
 }
 if (!frames) throw new Error(`no shot ${beatId} in the Festival Cut`);
 if (!(fromFrame >= 0 && fromFrame < frames)) throw new Error(`--from must be a frame inside the shot (0-${frames - 1})`);

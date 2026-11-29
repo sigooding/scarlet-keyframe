@@ -13,6 +13,9 @@ public/film/video/festival/<slug>-<n>.mp4 in videoShots.
 --lipsync   for a lip-sync clip made from one track over the whole run (the shots' tracks joined): the pieces are named
             lipsync-<slug>-<n>.mp4, carry no sound (the film plays its own voices), and their line timings are recorded
             for the sync guard (lipsync-timings.ts).
+--any       lays one long clip (one generation for a whole exchange, the user's rule for dialogue scenes) over the
+            shots given, in film order, whatever their pictures. Each piece starts where its shot starts on the film's
+            clock, measured from the first shot, so shots left out (a cutaway to someone else) keep the clip in step.
 A shot already split into pieces is refused.
 """
 import json, os, subprocess, sys, tempfile
@@ -35,7 +38,7 @@ for i in info:
     if i["split"]:
         sys.exit(f"{i['id']} is split into pieces: not for a run clip")
 run = info[0].get("sameRun", [])
-if run != beats:
+if "--any" not in argv and run != beats:
     sys.exit(f"{beats} isn't the whole same-picture run: shot-info gives {run}")
 frames = [int(i["frames"]) for i in info]
 
@@ -48,6 +51,8 @@ dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", 
 sound = (not lipsync) and subprocess.check_output(
     ["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", raw]).strip() != b""
 total = sum(frames) / 24
+if "--any" in argv:
+    total = (int(info[-1]["startFrame"]) + frames[-1] - int(info[0]["startFrame"])) / 24
 print(f"clip {dur:.2f}s from {start:.2f}s for a {total:.2f}s run of {len(beats)} shots"
       + ("" if dur - start >= total else f"  (short by {total - (dur - start):.2f}s: the last shot holds its final frame)"))
 
@@ -67,6 +72,8 @@ for n, (beat, fr) in enumerate(zip(beats, frames), 1):
     data.setdefault("videoShots", {})[beat] = f"/film/video/festival/{name}.mp4"
     print(f"{beat}: {fr} frames from {offset:.2f}s of the clip -> {name}.mp4" + ("; sound kept" if sound else ""))
     offset += fr / 24
+    if "--any" in argv and n < len(beats):
+        offset = start + (int(info[n]["startFrame"]) - int(info[0]["startFrame"])) / 24
 with open(F, "w", encoding="utf-8") as fh:
     fh.write(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
 if lipsync:
