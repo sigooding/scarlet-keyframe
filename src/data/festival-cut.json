@@ -4420,7 +4420,8 @@
   "nw_b1714": "/film/video/festival/lipsync-jack-no.mp4",
   "nw_b1716": "/film/video/festival/lipsync-jack-tells-her.mp4",
   "nw_b1718": "/film/video/festival/lipsync-jack-answers.mp4",
-  "nw_b1107": "/film/video/festival/alive-s68-like-a-grandmother.mp4"
+  "nw_b1107": "/film/video/festival/alive-s68-like-a-grandmother.mp4",
+  "nw_b1344": "/film/video/festival/lipsync-jack-at-ishidas-desk.mp4"
  },
  "sfx": [
   {
@@ -6094,6 +6095,19 @@
     {
      "voice": "/film/voice/s68/nw_b1718-jack-dont-know-yet.mp3",
      "atMs": 178
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-at-ishidas-desk.mp4": {
+   "shot": "nw_b1344",
+   "lines": [
+    {
+     "voice": "/film/voice/s80/97-jack-evenly-nine-o-clock-a-grey.mp3",
+     "atMs": 1175
+    },
+    {
+     "voice": "/film/voice/s80/97-jack-flatly-only-you-knew.mp3",
+     "atMs": 6250
     }
    ]
   },

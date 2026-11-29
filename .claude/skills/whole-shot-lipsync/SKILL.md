@@ -276,3 +276,9 @@ Eight clips cost 11,726 credits: HeyGen Avatar 6 Turbo plus one Gemini shot. Sco
 
 **A later piece of a split shot:** give the piece id as the beat, e.g. `shot-voice-track.ts nw_b1706~fc2 jack+mara out.mp3`. `--from` only reaches into the first piece. `install_clip.py` then lays the clip over that piece.
 
+## Scene 80, the detectives' room (Nov 2026)
+
+- **Installed:** Jack speaking at Ishida's desk (b1344, its own picture), 3,030 credits.
+- **Refused:** HeyGen refused all five Ishida clips, though the prompts were harmless. Four were refused under its terms of service and one failed with an error. Refusals aren't charged. The clips were his answer (b1349), his listening reaction (b1351), "Of all the people…" (b1352), "Sakai's thing" (b1360) and the blood on his hand (b1359). All used his scene 80 pictures, so the face itself is the likely trigger (probably read as a real person's likeness); an earlier Ishida clip from scene 2x passed.
+- **Next time:** for these shots try another lip-sync model (OmniHuman or Aurora: price first) or an Ishida picture HeyGen has already accepted. Don't resend the same picture to HeyGen.
+
