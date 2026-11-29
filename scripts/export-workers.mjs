@@ -5,7 +5,8 @@
  * same numbers the CLI uses instead of re-deriving them.
  */
 
-export const MAX_EXPORT_WORKERS = 10;
+/** The most workers an export may use. Each one is a headless Chromium (about 300–600 MB) and an ffmpeg. */
+export const MAX_EXPORT_WORKERS = 16;
 
 /** The dialog's starting suggestion stops at six: beyond that the GPU session limit and memory cost dominate. */
 export const MAX_SUGGESTED_EXPORT_WORKERS = 6;

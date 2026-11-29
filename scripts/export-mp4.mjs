@@ -8,6 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer as createViteServer } from "vite";
 import { isSoftwareWebglRenderer, prepareChromiumLauncher } from "./chromium-launcher.mjs";
+import { DEFAULT_EXPORT_CUT, EXPORT_CUT_IDS, normalizeExportCut } from "./export-cuts.mjs";
 import {
   buildSegmentEncodeArgs,
   clampExportWorkers,
@@ -42,15 +43,18 @@ function printHelp() {
 Options:
   --from <frame>          Start frame index, 0-based inclusive (default: 0)
   --to <frame>            End frame index, 0-based inclusive (default: last frame of film)
+  --cut <id>              Built-in cut to render (default: ${DEFAULT_EXPORT_CUT}, the Festival Cut):
+                          ${EXPORT_CUT_IDS.join(", ")}.
+                          Ignored with --project, which renders that file instead
   --project <file>        Path to .reel.json bundle, story.json, or studio-edits.json patch
-  --media <path>          Path to scarlett-witness/public (or scarlett-witness repo root)
+  --media <path>          Extra media folder (default: this repo's public/; only needed for media kept elsewhere)
   --out <dir|file.mp4>    Output directory or .mp4 file path (default: exports/)
   --name <slug>           Base output filename when --out is a directory (default: project slug)
   --quality <master|draft> master = 1920x1080 PNG CRF 18 (default); draft = 1280x720 JPEG fast
   --draft                 Shorthand for --quality draft (1280x720 fast review render)
   --capture <auto|png|jpeg> Frame capture format (default: auto = png for master, jpeg for draft)
   --capture-quality <1..100> JPEG capture quality when --capture jpeg (default: 97)
-  --workers <1..10>       Parallel headless Chromium + ffmpeg segment workers (default: 1)
+  --workers <1..${MAX_EXPORT_WORKERS}>       Parallel headless Chromium + ffmpeg segment workers (default: 1)
   --gpu                   Enable GPU WebGL/compositor rendering + hardware H.264 encoding (default: on)
   --no-gpu                Force CPU SwiftShader rendering and libx264 software encoding
   --encoder <name>        H.264 encoder: auto, nvenc, videotoolbox, amf, qsv, vaapi, libx264 (default: auto)
@@ -83,6 +87,7 @@ export function parseCliArgs(argv) {
   const opts = {
     from: null,
     to: null,
+    cut: DEFAULT_EXPORT_CUT,
     project: "",
     media: process.env.SCARLETT_WITNESS_PUBLIC || "",
     out: "exports/",
@@ -186,14 +191,19 @@ export function parseCliArgs(argv) {
         throw new Error(`Invalid --capture-quality \"${arg}\" (expected 1..100)`);
       }
       opts.captureQuality = Math.round(q);
-    } else if (arg === "--workers") {
-      const w = Number(next());
-      if (!Number.isFinite(w) || w < 1) throw new Error(`Invalid --workers count: ${argv[i]}`);
+    } else if (arg === "--cut" || arg.startsWith("--cut=")) {
+      const raw = arg === "--cut" ? next() : arg.slice(6);
+      const cut = normalizeExportCut(raw);
+      if (!cut) throw new Error(`Unknown --cut "${raw}" (expected one of: ${EXPORT_CUT_IDS.join(", ")})`);
+      opts.cut = cut;
+    } else if (arg === "--workers" || arg.startsWith("--workers=")) {
+      const raw = arg === "--workers" ? next() : arg.slice(10);
+      const w = Number(raw);
+      if (!Number.isFinite(w) || w < 1) throw new Error(`Invalid --workers count: ${raw}`);
       opts.workers = Math.max(1, Math.min(MAX_EXPORT_WORKERS, Math.round(w)));
-    } else if (arg.startsWith("--workers=")) {
-      const w = Number(arg.slice(10));
-      if (!Number.isFinite(w) || w < 1) throw new Error(`Invalid --workers count: ${arg}`);
-      opts.workers = Math.max(1, Math.min(MAX_EXPORT_WORKERS, Math.round(w)));
+      if (Math.round(w) > MAX_EXPORT_WORKERS) {
+        process.stderr.write(`[export] --workers ${raw} is above the most allowed (${MAX_EXPORT_WORKERS}); using ${MAX_EXPORT_WORKERS}.\n`);
+      }
     } else if (arg === "--gpu" || arg === "--hwaccel") {
       opts.gpu = true;
     } else if (arg === "--no-gpu" || arg === "--no-hwaccel") {
@@ -256,6 +266,21 @@ export function parseCliArgs(argv) {
   }
 
   return opts;
+}
+
+/**
+ * Waits for the render page to open its film. When it can't (an in-app job the server no longer holds, a bad
+ * --project file), the page says why in window.__renderError, and the export stops with that reason rather than a
+ * bare timeout.
+ */
+async function waitForRenderPage(page) {
+  await page.waitForFunction(
+    () => Boolean((window.__render && window.__render.ready) || window.__renderError),
+    null,
+    { timeout: 60000 },
+  );
+  const reason = await page.evaluate(() => window.__renderError || "");
+  if (reason) throw new Error(`The render page could not open the film: ${reason}`);
 }
 
 function resolveMediaDir(rawMedia) {
@@ -666,7 +691,9 @@ async function main() {
         query.set("w", String(renderWidth));
         query.set("h", String(renderHeight));
       }
+      // A job (the app's open project, or --project) carries its own film; otherwise the page builds the chosen cut.
       if (effectiveJobId) query.set("job", effectiveJobId);
+      else query.set("cut", opts.cut);
       return `${serverBaseUrl}/?${query.toString()}`;
     };
 
@@ -682,11 +709,7 @@ async function main() {
       waitUntil: "domcontentloaded",
       timeout: 60000,
     });
-    await primaryPage.waitForFunction(
-      () => Boolean(window.__render && window.__render.ready),
-      null,
-      { timeout: 60000 },
-    );
+    await waitForRenderPage(primaryPage);
     await primaryPage.evaluate(() => (document.fonts ? document.fonts.ready.then(() => true) : true));
 
     const filmBounds = await primaryPage.evaluate(() => {
@@ -708,9 +731,19 @@ async function main() {
         totalFrames: window.__render.totalFrames,
         from: window.__render.from,
         to: window.__render.to,
+        cutLabel: window.__render.cutLabel || "",
         webglRenderer,
       };
     });
+    if (!effectiveJobId && !filmBounds.cutLabel) {
+      // A page from before --cut existed ignores ?cut= and builds another film; say so instead of rendering it.
+      throw new Error(
+        `The server at ${serverBaseUrl} runs an older build of the app that can't render a chosen cut, so it would make the wrong film. Restart \`npm run serve\` (it rebuilds on start) and run the export again.`,
+      );
+    }
+    if (filmBounds.cutLabel && !opts.progressJson) {
+      process.stderr.write(`\n[export] Rendering ${filmBounds.cutLabel} (${filmBounds.totalFrames} frames).\n`);
+    }
 
     const browserGpuActive =
       opts.gpu &&
@@ -740,7 +773,9 @@ async function main() {
       await fsp.mkdir(outResolved, { recursive: true });
       const defaultStem = cliSourceName
         ? cliSourceName.replace(/\.(?:reel\.json|json)$/i, "")
-        : "nobodys-witness";
+        : effectiveJobId
+          ? "nobodys-witness"
+          : `nobodys-witness-${opts.cut}`;
       const baseSlug = (opts.name || defaultStem).replace(/[^a-zA-Z0-9._-]+/g, "-");
       const draftSuffix = isDraft ? "-720p" : "";
       const fileStem = isWholeFilm
@@ -753,7 +788,7 @@ async function main() {
     const tempVideoPath = path.join(tmpDir, "picture.mp4");
     const tempWavPath = path.join(tmpDir, "sound.wav");
 
-    // 1. Partition [fromFrame..toFrame] across W workers (1..10, exact sum == expectedFrames)
+    // 1. Partition [fromFrame..toFrame] across W workers (1..MAX_EXPORT_WORKERS, exact sum == expectedFrames)
     const workerCount = Math.max(
       1,
       Math.min(clampExportWorkers(opts.workers), Math.ceil(expectedFrames / 2)),
@@ -801,11 +836,7 @@ async function main() {
                 waitUntil: "domcontentloaded",
                 timeout: 60000,
               });
-              await p.waitForFunction(
-                () => Boolean(window.__render && window.__render.ready),
-                null,
-                { timeout: 60000 },
-              );
+              await waitForRenderPage(p);
               await p.evaluate(() =>
                 document.fonts ? document.fonts.ready.then(() => true) : true,
               );

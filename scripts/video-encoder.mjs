@@ -332,10 +332,17 @@ async function resolveMaxConcurrentSessions(ffmpegBin, candidate, targetWorkers,
 
   if (await tryCount(targetWorkers)) return targetWorkers;
 
-  for (let count = Math.min(targetWorkers - 1, 5); count >= 2; count -= 1) {
-    if (await tryCount(count)) return count;
+  // The driver allows fewer sessions than workers (consumer NVENC: often 8). Find the most it takes: a session
+  // count that works means every smaller one does too, so halve the range each probe. (It used to try 5 and down,
+  // which left a GPU that takes 8 sessions encoding with 5.)
+  let ok = 1;
+  let bad = targetWorkers;
+  while (bad - ok > 1) {
+    const mid = Math.floor((ok + bad) / 2);
+    if (await tryCount(mid)) ok = mid;
+    else bad = mid;
   }
-  return 1;
+  return ok;
 }
 
 export async function selectVideoEncoder({

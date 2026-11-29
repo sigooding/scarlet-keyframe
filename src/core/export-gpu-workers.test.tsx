@@ -4,7 +4,7 @@ import { ExportModal } from "../components/ExportModal";
 import { buildKeyframes, createProjectState } from "./model";
 import filmData from "../data/nobodys-witness-film.json";
 
-describe("ExportModal GPU acceleration & up to 10 workers", () => {
+describe("ExportModal GPU acceleration & up to 16 workers", () => {
   const project = createProjectState({
     story: structuredClone(filmData) as any,
     sourceName: "nobodys-witness-film.json",
@@ -65,7 +65,9 @@ describe("ExportModal GPU acceleration & up to 10 workers", () => {
     expect(html).toContain(">6 workers<");
     expect(html).toContain(">7 workers<");
     expect(html).toContain(">10 workers<");
-    expect(html).not.toContain(">11 workers<");
+    expect(html).toContain(">14 workers<");
+    expect(html).toContain(">16 workers<");
+    expect(html).not.toContain(">17 workers<");
     expect(html).toContain('data-testid="export-opt-gpu"');
     expect(html).toContain("--workers 6");
     expect(html).toContain("--gpu");
@@ -174,5 +176,53 @@ describe("ExportModal GPU acceleration & up to 10 workers", () => {
     const fast = render("jpeg");
     expect(fast).toContain("--capture jpeg --capture-quality 97");
     expect(fast).toContain("--workers 4");
+  });
+
+  it("gives a CLI command that renders the cut that is open, with no placeholder media path", () => {
+    const html = renderToStaticMarkup(
+      <ExportModal
+        project={{ ...project, directorsCutId: "festival" }}
+        frames={frames}
+        totalFrames={240}
+        tab="mp4"
+        setTab={noop}
+        progress={0}
+        message=""
+        patchReport={null}
+        mp4Message=""
+        rangeStart={0}
+        rangeEnd={null}
+        setRangeStart={noop}
+        setRangeEnd={noop}
+        wholeFilm={true}
+        setWholeFilm={noop}
+        fromFrame={0}
+        toFrame={239}
+        setFromFrame={noop}
+        setToFrame={noop}
+        captions={true}
+        srt={true}
+        marks={false}
+        quality="master"
+        workers={14}
+        setCaptions={noop}
+        setSrt={noop}
+        setMarks={noop}
+        setQuality={noop}
+        setWorkers={noop}
+        setGpu={noop}
+        onBundle={noop}
+        onPatch={noop}
+        onSrt={noop}
+        onMp4={noop}
+        onClose={noop}
+        onRestoreSnapshot={noop}
+      />,
+    );
+    expect(html).toContain("npm run export -- --cut festival --from 0 --to 239");
+    expect(html).toContain("--workers 14");
+    expect(html).not.toContain("/path/to/");
+    expect(html).not.toContain("--media");
+    expect(html).toContain("It renders The Festival Cut from this folder");
   });
 });
