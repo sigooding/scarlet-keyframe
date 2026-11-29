@@ -519,7 +519,9 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
         if (soften(beat, rig, length)) report.depthSoftened += 1;
         beat.cinematic = rig;
       }
-      if (!pic.startsWith("/film/img/") || beat.gap) continue;
+      // A recreated still (asset:) is left as it is, unless it is given a real clip: then it plays like any video shot.
+      const clipOnAsset = pic.startsWith("asset:") && Boolean(DATA.videoShots?.[String(beat.id)]);
+      if ((!pic.startsWith("/film/img/") && !clipOnAsset) || beat.gap) continue;
       const id = String(beat.id);
       const frames = Math.max(1, framesOf.get(id) ?? Math.round(Number(beat.durationFrames) || 0));
       const cinematic: AnyRecord = { ...(beat.cinematic ?? {}) };

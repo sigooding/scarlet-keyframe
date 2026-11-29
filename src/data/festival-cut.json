@@ -4394,7 +4394,8 @@
   "nw_b25": "/film/video/festival/lipsync-sakai-listening-shakes-his-head.mp4",
   "nw_b9": "/film/video/festival/alive-s1-mara-walks-up-the-street.mp4",
   "nw_b18": "/film/video/festival/alive-s1-the-empty-crossing.mp4",
-  "nw_b20": "/film/video/festival/alive-s1-old-man-comes-in-from-the-road.mp4"
+  "nw_b20": "/film/video/festival/alive-s1-old-man-comes-in-from-the-road.mp4",
+  "nw_b31": "/film/video/festival/lipsync-oldman-after-twenty-years.mp4"
  },
  "sfx": [
   {
@@ -5657,6 +5658,28 @@
      "text": "Vera: She gave me two when she renewed. In case."
     }
    ]
+  },
+  {
+   "beatId": "nw_b39",
+   "cuts": [
+    {
+     "from": 36,
+     "to": 194,
+     "picture": "video:/film/video/festival/lipsync-mara-mr-sakai-hold-on.mp4",
+     "text": "Mara: Mr Sakai... Hold on, I'll call..."
+    }
+   ]
+  },
+  {
+   "beatId": "nw_b42",
+   "cuts": [
+    {
+     "from": 30,
+     "to": 191,
+     "picture": "video:/film/video/festival/lipsync-oldman-and-mara-dont-let-them-have.mp4",
+     "text": "Old man: Don't let them have... Mara: Have what?"
+    }
+   ]
   }
  ],
  "dry": [
@@ -6035,6 +6058,19 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-mara-mr-sakai-hold-on.mp4": {
+   "shot": "nw_b39~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s1/14-mara-trembling-voice-mr-sakai.mp3",
+     "atMs": 300
+    },
+    {
+     "voice": "/film/voice/s1/14-mara-breathless-hold-on-i-ll-call.mp3",
+     "atMs": 2917
+    }
+   ]
+  },
   "/film/video/festival/lipsync-mara-not-tonight.mp4": {
    "shot": "nw_b10~fc1",
    "lines": [
@@ -6131,6 +6167,28 @@
     {
      "voice": "/film/voice/s8/162-okada-pause-no--aged.mp3",
      "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-oldman-after-twenty-years.mp4": {
+   "shot": "nw_b31",
+   "lines": [
+    {
+     "voice": "/film/voice/s1/09-oldman-twenty-years.mp3",
+     "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-oldman-and-mara-dont-let-them-have.mp4": {
+   "shot": "nw_b42~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s1/15-oldman-strained-don-t-let-them-have.mp3",
+     "atMs": 258
+    },
+    {
+     "voice": "/film/voice/s1/15-mara-bewildered-have-what-i-don-t.mp3",
+     "atMs": 3000
     }
    ]
   },
