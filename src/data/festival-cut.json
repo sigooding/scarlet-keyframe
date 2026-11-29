@@ -5258,14 +5258,26 @@
     {
      "from": 128,
      "to": 287,
-     "picture": "/film/img/s14a/427-she-hadnt-thought-of-that.jpg",
+     "picture": "video:/film/video/festival/lipsync-vera-at-the-wheel-1.mp4",
      "text": "Vera at the wheel."
+    },
+    {
+     "from": 287,
+     "to": 354,
+     "picture": "video:/film/video/festival/lipsync-jack-at-the-window-1.mp4",
+     "text": "Forty metres. Twenty minutes. You never once lost me."
     },
     {
      "from": 354,
      "to": 480,
-     "picture": "/film/img/s14a/427-she-hadnt-thought-of-that.jpg",
+     "picture": "video:/film/video/festival/lipsync-vera-at-the-wheel-2.mp4",
      "text": "Vera at the wheel."
+    },
+    {
+     "from": 480,
+     "to": 555,
+     "picture": "video:/film/video/festival/lipsync-jack-at-the-window-2.mp4",
+     "text": "Forty metres. Twenty minutes. You never once lost me."
     }
    ]
   },
@@ -6199,6 +6211,24 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-jack-at-the-window-1.mp4": {
+   "shot": "nw_b379~fc2",
+   "lines": [
+    {
+     "voice": "/film/voice/s14a/336-jack-dryly-somebody-who-d-be-worse.mp3",
+     "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-at-the-window-2.mp4": {
+   "shot": "nw_b379~fc4",
+   "lines": [
+    {
+     "voice": "/film/voice/s14a/336-jack-evenly-if-you-can-follow-me.mp3",
+     "atMs": 0
+    }
+   ]
+  },
   "/film/video/festival/lipsync-jack-because-nobody-knows-where-you-are.mp4": {
    "shot": "nw_b622~fc1",
    "lines": [
@@ -6552,6 +6582,28 @@
    "lines": [
     {
      "voice": "/film/voice/s14/185-vera-since-she-was-little-it-s.mp3",
+     "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-at-the-wheel-1.mp4": {
+   "shot": "nw_b379~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s14a/336-vera-curious-is-that-bad.mp3",
+     "atMs": 0
+    },
+    {
+     "voice": "/film/voice/s14a/336-vera-curious-who-did-you-think-i.mp3",
+     "atMs": 4375
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-at-the-wheel-2.mp4": {
+   "shot": "nw_b379~fc3",
+   "lines": [
+    {
+     "voice": "/film/voice/s14a/336-vera-evenly-you-said-you-d-look.mp3",
      "atMs": 0
     }
    ]

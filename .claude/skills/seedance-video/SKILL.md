@@ -206,6 +206,7 @@ No music, no extra voices, no subtitles, no text on screen, no distortion, no de
   On the installed scene 70 pieces this found 2.29 s, and 2.21 s into the piece that starts at 2.83 s.
 - **Mouths:** `mouth_check.py` with `--track`, and `cue_check.py` for a timed look (whole-shot-lipsync scripts).
 - **Install** as for any one-generation exchange: `install_run_clip.py <clip> <slug> <beat> … --lipsync <track> --any`.
+  When the exchange is one shot split into pieces by `inserts` (shot/reverse-shot), give the piece ids (`nw_b379~fc1` …); each piece's part goes in as the insert cut over its frames.
   Then `lipsync-timings.ts --write`, `breaths.ts --write`, `npm run build:festival-cut` and `npx vitest run`. Name
   the slug after the speakers (`driver-and-jack-…`).
 

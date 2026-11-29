@@ -35,6 +35,9 @@ It holds every on-camera speaker's lines at their film times, with room tone bet
   - `generate_audio` must be on, or it ignores the track.
   - Wire the images to `reference_images` and the track to `reference_audios`.
 - **HeyGen, Aurora and OmniHuman take one picture.** Make ONE long clip per character and setup covering the whole exchange, and let the film's edit cut away to the other shots and back.
+  - **Span only that actor's shots:** from the start of their first shot to the end of their last (`shot-voice-track.ts <their first shot> <speaker> <out> --to <their last shot>`). The seconds outside cost money and are never shown. Scene 14a: Vera's clip ran from her first shot to her last, Jack's from his first to his last, 27 s billed instead of 36.
+  - **Most of each clip's listening plays under the other person's shot.** Put the one timed gesture in a listen inside the actor's *own* shot, or it lands unseen. In scene 14a, Vera's look-down landed exactly at 7.5 s, but under Jack's shot; only her eyes coming back up shows, at the start of her next shot (which happened to play well).
+  - **Ask for a glance, not a turn.** "Glances over his shoulder down the street" became a full turn: Jack's back was to the camera for 2 s, and the frame re-composed around him. It was hidden under Vera's shot, but a face that must come back on camera needs a small move ("his eyes flick to the street and back").
 
 **How many pictures each model takes** (checked in the connector's model schemas, Nov 2026):
 
@@ -48,7 +51,10 @@ It holds every on-camera speaker's lines at their film times, with room tone bet
 **Install it:** `install_run_clip.py <clip> <slug> <beat> <beat>… --lipsync <track> --any`
 - List only the shots that should show this clip.
 - With `--any`, each piece starts where its shot starts on the film's clock, measured from the first shot, so a cutaway left out (someone else's shot) keeps the clip in step.
+- **Shot/reverse-shot made by inserts:** many exchanges are one shot split into pieces (`nw_b379`, `nw_b379~fc1`, `~fc2`, …), the reverse angle laid in as `inserts` cuts. Give the piece ids. Each one's part of the clip goes in as the insert cut over that piece's exact frames: a cut that showed a still gets the video, and a gap piece (the shot's own picture) gets a new cut. The shot's other pieces stay as they are.
 - Name the slug after the speakers, e.g. `driver-and-jack-…`, so `lipsync-timings.ts` records them.
+- **Check the pieces that are shown, not the whole clip.** Build each piece's own track (`shot-voice-track.ts <piece id> <speaker> <out> --silent`) and run `mouth_check.py` on the installed piece with `--track`. Jack's whole scene 14a clip scored 1.4 (he turned away and mouthed through Vera's long line), but those seconds play under her shot; his two shown pieces scored 2.4 and 28.7. On a piece with under about 1.5 s of silence the ratio is low by nature (a quiet word's tail counts as silence), so compare `lips_move_s` with `voice_s` there.
+- HeyGen trims about 0.1 s of trailing silence from a long clip. The timing is intact (the voice matched the track at 0 ms, start and end); the installer holds the last frame over the gap.
 
 **Price.** These are `estimate_only` figures from Nov 2026, 720p.
 
@@ -68,6 +74,11 @@ A long single-picture clip pays for the cutaway seconds too, but it keeps the pe
 - **The look shot:** its piece has no line, which `lipsync-timings.ts` now accepts for run pieces.
 - **Score:** the user: "good, he's a bit too aggressive". Left as it is. The prompt said "shoves … and shouts" and didn't bind the pictures to people; the seedance-video skill has the rewrite.
 
+**Scene 14a, Vera and Jack in the car (nw_b379, pieces fc1–fc4), HeyGen Avatar 6 Turbo, 1080p:**
+- **Inputs:** two clips, one per setup. Vera at the wheel (`427-she-hadnt-thought-of-that.jpg`), fc1 → fc3, 14.7 s, 4,545 credits. Jack at the window over her shoulder (`426-forty-metres.jpg`), fc2 → fc4, 11.2 s, 3,636 credits. Each track holds only that actor's lines, at their film times.
+- **Result:** six lines across four cuts, every shown piece in step (mouth ratios 26.8, 68.4, 2.4 and 28.7; lips within 0.17 s of the voice). Installed with `install_run_clip.py --any` over the pieces, as insert cuts. Vera's look-down cue landed on time but under Jack's shot (see above).
+- **Score:** waiting for the user's.
+
 Scene 80's Ishida clips (b1349, b1351, b1352, b1360) were made one per beat before this rule was clear. The user kept them.
 
 ## The method (the user's choice from Nov 2026)
@@ -75,7 +86,7 @@ Scene 80's Ishida clips (b1349, b1351, b1352, b1360) were made one per beat befo
 The passport-shot test settled it. The user found the result good, and better quality than before.
 1. **Track:** the speaker's lines at their film times, with the scene's room tone in the gaps. This is the track script's default. Silence works too: the eight earlier HeyGen clips all had silent gaps, including the 10/10 one. No shot has been made both ways, so neither is proven better. Room tone is the default because it's the scene's real sound and the user liked the result.
 2. **Model:** HeyGen Avatar 6 Turbo. It's the best quality of every model tried (the user scored it 10/10), and also the cheapest.
-3. **Prompt:** the performance, plus at most one clear gesture timed in clip seconds (*"at about 5 seconds she glances down at the table, then back up"*). Also can cut to another shot after so many secs.
+3. **Prompt:** the performance, plus at most one clear gesture timed in clip seconds (*"at about 5 seconds she glances down at the table, then back up"*). Also can cut to another shot after so many secs. In a long clip that the edit cuts away from, time the gesture inside one of the actor's own shots, where it will be seen.
 4. **Speaker not in the picture:** cut to their close-up for the line, and let the shot's own picture or clip play before it.
 5. **Breath:** never cut away the moment the talking stops; that was the user's note. Hold the speaker about half a second after the line, unless the next person speaks sooner. Build the track and the cut to cover that pause, so the actor rests naturally instead of freezing. After installing a cut, run `scripts/breaths.ts --write`.
 6. **Check:** `mouth_check.py` should give a ratio of 5 or more, with the lips starting and stopping with the voice. `cue_check.py` shows whether the gesture landed.

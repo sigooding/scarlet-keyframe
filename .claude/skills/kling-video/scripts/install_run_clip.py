@@ -16,9 +16,12 @@ public/film/video/festival/<slug>-<n>.mp4 in videoShots.
 --any       lays one long clip (one generation for a whole exchange, the user's rule for dialogue scenes) over the
             shots given, in film order, whatever their pictures. Each piece starts where its shot starts on the film's
             clock, measured from the first shot, so shots left out (a cutaway to someone else) keep the clip in step.
-A shot already split into pieces is refused.
+            A piece of a split shot (<id>~fcN, made by the festival's inserts: the shot/reverse-shot of most dialogue
+            scenes) can be one of them: its part of the clip goes in as the insert cut over that piece's exact frames,
+            replacing the still or cut it had, and the shot's other pieces stay as they are.
+Without --any, a shot already split into pieces is refused.
 """
-import json, os, subprocess, sys, tempfile
+import json, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 argv = sys.argv[1:]
@@ -30,13 +33,16 @@ if len(beats) < 2:
 start = float(opts.get("--start", 0))
 lipsync = "--lipsync" in opts
 
-info = json.loads(subprocess.check_output(
-    ["npx", "vite-node", ".claude/skills/kling-video/scripts/shot-info.ts", *beats], cwd=ROOT).decode())
+base_of = lambda b: re.sub(r"~fc\d+$", "", b)
+ids = list(dict.fromkeys(beats + [base_of(b) for b in beats]))  # a piece's own shot too, for where the piece starts
+by_id = {i["id"]: i for i in json.loads(subprocess.check_output(
+    ["npx", "vite-node", ".claude/skills/kling-video/scripts/shot-info.ts", *ids], cwd=ROOT).decode())}
+info = [by_id[b] for b in beats]
 for i in info:
     if "error" in i:
         sys.exit(f"{i['id']}: {i['error']}")
-    if i["split"]:
-        sys.exit(f"{i['id']} is split into pieces: not for a run clip")
+    if i["split"] and "--any" not in argv:
+        sys.exit(f"{i['id']} is split into pieces: lay a clip over pieces with --any")
 run = info[0].get("sameRun", [])
 if "--any" not in argv and run != beats:
     sys.exit(f"{beats} isn't the whole same-picture run: shot-info gives {run}")
@@ -69,8 +75,27 @@ for n, (beat, fr) in enumerate(zip(beats, frames), 1):
              if sound else ["-an"])
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-vf", vf, "-frames:v", str(fr + 12), "-c:v", "libx264",
                     "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p", *audio, "-movflags", "+faststart", out], check=True)
-    data.setdefault("videoShots", {})[beat] = f"/film/video/festival/{name}.mp4"
-    print(f"{beat}: {fr} frames from {offset:.2f}s of the clip -> {name}.mp4" + ("; sound kept" if sound else ""))
+    if info[n - 1]["split"]:
+        # a piece: the clip goes in as the insert cut over its frames (a gap piece, the shot's own picture, gets a cut)
+        base = base_of(beat)
+        frm = int(info[n - 1]["startFrame"]) - int(by_id[base]["startFrame"])
+        insert = next((e for e in data.setdefault("inserts", []) if e["beatId"] == base), None)
+        if insert is None:
+            insert = {"beatId": base, "cuts": []}
+            data["inserts"].append(insert)
+        old = [c for c in insert["cuts"] if c["from"] < frm + fr and c["to"] > frm]
+        if any(c["from"] != frm or c["to"] != frm + fr for c in old):
+            sys.exit(f"{beat}: frames {frm}-{frm + fr} of {base} don't match its cuts {[(c['from'], c['to']) for c in old]}")
+        cut = {"from": frm, "to": frm + fr, "picture": f"video:/film/video/festival/{name}.mp4",
+               "text": old[0]["text"] if old else info[n - 1].get("text", "")}
+        insert["cuts"] = sorted([c for c in insert["cuts"] if c not in old] + [cut], key=lambda c: c["from"])
+        if any(c["from"] == 0 for c in insert["cuts"]):
+            data.get("videoShots", {}).pop(base, None)
+        where = f"the insert cut over frames {frm}-{frm + fr} of {base}"
+    else:
+        data.setdefault("videoShots", {})[beat] = f"/film/video/festival/{name}.mp4"
+        where = "its shot's video"
+    print(f"{beat}: {fr} frames from {offset:.2f}s of the clip -> {name}.mp4, {where}" + ("; sound kept" if sound else ""))
     offset += fr / 24
     if "--any" in argv and n < len(beats):
         offset = start + (int(info[n]["startFrame"]) - int(info[0]["startFrame"])) / 24
