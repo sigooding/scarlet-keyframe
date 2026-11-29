@@ -469,13 +469,25 @@ the production build) or `npm run dev` — or run a short CLI export:
 
     npm run export -- --from 0 --to 47 --draft --workers 6
 
-The exporter uploads the project to the editor's own `/__api/export/start` endpoint, which both the dev and
+**Which film the CLI makes.** On its own the CLI renders a built-in cut of Nobody's Witness, as built from this
+folder's files: the Festival Cut unless `--cut` says otherwise (`--cut director-export`, `--cut witness`, …;
+`npm run export -- --help` lists them). The file is named after it (`exports/nobodys-witness-festival.mp4`). The export
+dialog's CLI command names the cut that is open. Edits made only in the browser go with **Render MP4** in the dialog,
+which sends the open project, or as a Portable Bundle passed with `--project <file>.reel.json`. No `--media` is
+needed: the media is this repo's `public/`. After pulling new code, restart `npm run serve`: the CLI renders from its
+build, and stops with a message if that build is too old to choose a cut.
+
+The whole Festival Cut with 14 workers, JPEG capture, festival loudness and chapters:
+
+    npm run export -- --cut festival --from 0 --to 117811 --out exports/ --capture jpeg --capture-quality 97 --workers 14 --gpu --loudnorm -24 --chapters
+
+The in-app button uploads the project to the editor's own `/__api/export/start` endpoint, which both the dev and
 the preview server provide. When `npm run serve` is running, the CLI renders from it
 (`http://127.0.0.1:4173`, or `--url <address>`); with no server running it starts its own Vite server.
 
 GPU acceleration is enabled by default (`--gpu`, or disable with `--no-gpu`): Chromium renders WebGL depth parallax,
 2D canvas overlays, and compositing on the hardware GPU, and FFmpeg automatically probes hardware H.264 encoders
-(`h264_nvenc`, `h264_videotoolbox`, `h264_amf`, `h264_qsv`, `h264_vaapi`) across up to 10 parallel segment workers
+(`h264_nvenc`, `h264_videotoolbox`, `h264_amf`, `h264_qsv`, `h264_vaapi`) across up to 16 parallel segment workers
 before falling back to `libx264` when no hardware encoder is available. Install a system `ffmpeg` (for example via
 `winget`, Homebrew, or `apt`) if you want hardware H.264 encoding instead of the minimal bundled `@ffmpeg-installer`
 binary; you can also force a specific encoder with `--encoder <auto|nvenc|videotoolbox|amf|qsv|vaapi|libx264>`.

@@ -13,6 +13,7 @@ const LaunderetteReferences = lazy(() => import("./components/LaunderetteReferen
 import { CurveEditor } from "./components/CurveEditor";
 import { CropModal, type CropState } from "./components/CropModal";
 import { ExportModal, type ExportTab, type Mp4ExportCapture, type Mp4ExportQuality } from "./components/ExportModal";
+import { DEFAULT_EXPORT_CUT } from "../scripts/export-cuts.mjs";
 import { suggestExportWorkers } from "../scripts/export-workers.mjs";
 import { StereoPeakMeter } from "./components/StereoPeakMeter";
 import {
@@ -387,6 +388,8 @@ declare global {
   interface Window {
     __render?: {
       ready: boolean;
+      /** The film being rendered, e.g. "The Festival Cut", so the exporter can say what it makes. */
+      cutLabel?: string;
       fps: number;
       from: number;
       to: number;
@@ -411,6 +414,8 @@ declare global {
         totalFrames: number;
       };
     };
+    /** Set in render mode when the page cannot open its film, so the exporter stops with the reason. */
+    __renderError?: string;
     __frame24?: {
       frameIds: string[];
       totalFrames: number;
@@ -622,7 +627,11 @@ export default function App() {
     const width = Number.isFinite(rawW) && rawW >= 320 ? Math.round(rawW) : 1920;
     const height = Number.isFinite(rawH) && rawH >= 180 ? Math.round(rawH) : 1080;
     const job = sp.get("job") || undefined;
-    return { from: parsedFrom, to: parsedTo, captions, marks, tc, width, height, job };
+    const rawCut = sp.get("cut");
+    const cut: DirectorsCutId = DIRECTORS_CUT_OPTIONS.some((opt) => opt.id === rawCut)
+      ? (rawCut as DirectorsCutId)
+      : (DEFAULT_EXPORT_CUT as DirectorsCutId);
+    return { from: parsedFrom, to: parsedTo, captions, marks, tc, width, height, job, cut };
   }, []);
   const isRenderMode = renderParams !== null;
 
@@ -832,6 +841,11 @@ export default function App() {
                 .catch(() => [] as string[]),
           jobSnapshotPromise,
         ]);
+        if (renderParams?.job && window.location.protocol !== "file:" && !jobSnapshot) {
+          throw new Error(
+            `Render job ${renderParams.job} is not on this server (it finished, or the server restarted), so there is no project to render. Start the export again.`,
+          );
+        }
         const sourceEdits = bundledEdits as AnyRecord;
         const paths = new Set<string>([
           ...(bundledMediaIndex as string[]).map(normalizeMediaPath),
@@ -991,11 +1005,18 @@ export default function App() {
           });
           const contextual = { ...imported, story: applyStudioMusicSync(imported.story, sourceEdits) };
           const baseBundledProject = createProjectState(contextual, [], sourceEdits);
-          initialProject = buildDirectorsCutProject(
-            baseBundledProject,
-            initialVoiceDurations,
-            initialMusicDurations,
-          );
+          initialProject = renderParams
+            ? buildDirectorsCutById(
+                baseBundledProject,
+                renderParams.cut,
+                initialVoiceDurations,
+                initialMusicDurations,
+              )
+            : buildDirectorsCutProject(
+                baseBundledProject,
+                initialVoiceDurations,
+                initialMusicDurations,
+              );
           statusLabel = isRenderMode
             ? "RENDER MODE"
             : getDirectorsCutLabel(initialProject.directorsCutId).toUpperCase();
@@ -4263,6 +4284,12 @@ export default function App() {
     voiceDurations,
   ]);
 
+  // In render mode a film that cannot be opened is reported to the exporter, which stops with this reason.
+  useEffect(() => {
+    if (!isRenderMode) return;
+    window.__renderError = loadError || undefined;
+  }, [isRenderMode, loadError]);
+
   useEffect(() => {
     const maxFrameIdx = Math.max(0, totalFrames - 1);
     const resolvedFrom = renderParams
@@ -4276,6 +4303,10 @@ export default function App() {
 
     window.__render = {
       ready,
+      cutLabel:
+        project?.story.id === "nobodys-witness-film"
+          ? getDirectorsCutLabel(project.directorsCutId ?? "neo-noir")
+          : project?.title || "",
       fps: FPS,
       from: resolvedFrom,
       to: resolvedTo,

@@ -47,21 +47,23 @@ function makeMockAsyncSpawner(maxAllowedConcurrent = Infinity) {
   });
 }
 
-describe("MP4 export GPU video encoder selection & up to 10 workers", () => {
-  it("supports up to 10 workers and clamps out-of-range worker counts", () => {
-    expect(MAX_EXPORT_WORKERS).toBe(10);
+describe("MP4 export GPU video encoder selection & up to 16 workers", () => {
+  it("supports up to 16 workers and clamps out-of-range worker counts", () => {
+    expect(MAX_EXPORT_WORKERS).toBe(16);
     expect(clampExportWorkers(1)).toBe(1);
     expect(clampExportWorkers(4)).toBe(4);
     expect(clampExportWorkers(5)).toBe(5);
     expect(clampExportWorkers(6)).toBe(6);
     expect(clampExportWorkers(8)).toBe(8);
     expect(clampExportWorkers(10)).toBe(10);
-    expect(clampExportWorkers(12)).toBe(10);
+    expect(clampExportWorkers(14)).toBe(14);
+    expect(clampExportWorkers(16)).toBe(16);
+    expect(clampExportWorkers(20)).toBe(16);
     expect(clampExportWorkers(0)).toBe(1);
     expect(clampExportWorkers(NaN)).toBe(1);
   });
 
-  it("parses CLI --workers (1..10), --gpu / --no-gpu, and --encoder flags", () => {
+  it("parses CLI --workers (1..16), --gpu / --no-gpu, and --encoder flags", () => {
     const defaults = parseCliArgs([]);
     expect(defaults.workers).toBe(1);
     expect(defaults.gpu).toBe(true);
@@ -75,8 +77,8 @@ describe("MP4 export GPU video encoder selection & up to 10 workers", () => {
     const ten = parseCliArgs(["--workers", "10"]);
     expect(ten.workers).toBe(10);
 
-    const clamped = parseCliArgs(["--workers=16", "--no-gpu", "--encoder=libx264"]);
-    expect(clamped.workers).toBe(10);
+    const clamped = parseCliArgs(["--workers=24", "--no-gpu", "--encoder=libx264"]);
+    expect(clamped.workers).toBe(16);
     expect(clamped.gpu).toBe(false);
     expect(clamped.encoder).toBe("libx264");
 
@@ -206,6 +208,25 @@ describe("MP4 export GPU video encoder selection & up to 10 workers", () => {
     expect(plan.id).toBe("h264_nvenc");
     expect(plan.hardware).toBe(true);
     expect(plan.maxConcurrentSessions).toBe(3);
+  });
+
+  it("finds the GPU's real session limit when more workers are asked for (8 of 14, not 5)", async () => {
+    const spawnSyncFn = vi.fn((_bin, args) => {
+      if (args.includes("-encoders")) {
+        return { status: 0, stdout: Buffer.from(SAMPLE_ENCODERS_OUT) };
+      }
+      return { status: args.includes("h264_nvenc") ? 0 : 1, stderr: Buffer.from("") };
+    });
+    const plan = await selectVideoEncoder({
+      ffmpegBin: "ffmpeg",
+      gpu: true,
+      workers: 14,
+      platform: "win32",
+      spawnSyncFn,
+      spawnFn: makeMockAsyncSpawner(8),
+    });
+    expect(plan.id).toBe("h264_nvenc");
+    expect(plan.maxConcurrentSessions).toBe(8);
   });
 
   it("selects Apple VideoToolbox on macOS and VAAPI on Linux when device is present", async () => {
@@ -377,7 +398,7 @@ describe("capture CLI options and worker sizing", () => {
     expect(suggestExportWorkers(6)).toBe(3);
     expect(suggestExportWorkers(8)).toBe(4);
     expect(suggestExportWorkers(16)).toBe(6);
-    expect(suggestExportWorkers(64)).toBe(6); // the suggestion stops at six; up to ten can be chosen
+    expect(suggestExportWorkers(64)).toBe(6); // the suggestion stops at six; up to MAX_EXPORT_WORKERS can be chosen
     expect(suggestExportWorkers(undefined)).toBeGreaterThanOrEqual(1);
     expect(suggestExportWorkers(Number.NaN)).toBeGreaterThanOrEqual(1);
     expect(suggestExportWorkers(8)).toBeLessThanOrEqual(MAX_EXPORT_WORKERS);

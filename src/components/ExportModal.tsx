@@ -3,6 +3,7 @@ import type { Mp4ExportJobState } from "../App";
 import type { Keyframe, LoudnessTargetMode, ProjectState } from "../core/model";
 import { sceneLabel } from "../core/model";
 import { makeStudioPatchReport, writeStudioPatch, type StudioPatchResult } from "../core/patch";
+import { getDirectorsCutLabel } from "../core/directorsCut";
 import { clipFrames, FPS, formatTimecode } from "../core/timing";
 import { downloadText, slug } from "../core/helpers";
 import { clampExportWorkers, MAX_EXPORT_WORKERS } from "../../scripts/export-workers.mjs";
@@ -218,12 +219,15 @@ export function ExportModal({
   const effectiveLoudness: LoudnessTargetMode =
     loudnessTarget ?? (normalizeAudio ? "-14" : "off");
 
+  // The terminal renders a built-in cut from this checkout, so the command names the open one. (Your own edits in
+  // this browser travel only with "Render MP4" here, or as a Portable Bundle passed with --project.)
+  const cliCut = project.story.id === "nobodys-witness-film" ? (project.directorsCutId ?? "neo-noir") : null;
   const cliCommand = useMemo(() => {
     const args = [
       "npm run export --",
+      ...(cliCut ? [`--cut ${cliCut}`] : ["--project <your-film>.reel.json"]),
       `--from ${effectiveFromFrame}`,
       `--to ${effectiveToFrame}`,
-      "--media /path/to/scarlett-witness/public",
       "--out exports/",
     ];
     if (quality === "draft") args.push("--draft");
@@ -242,6 +246,7 @@ export function ExportModal({
     if (marks) args.push("--marks");
     return args.join(" ");
   }, [
+    cliCut,
     effectiveFromFrame,
     effectiveToFrame,
     quality,
@@ -472,7 +477,7 @@ export function ExportModal({
             <div className="export-pane">
               <p className="export-copy">
                 Renders 1920×1080 24 fps H.264 video using the exact viewer drawing (<code>/?render=1</code> via
-                GPU-accelerated Chromium and hardware H.264 encoding across up to 10 parallel workers, with automatic CPU
+                GPU-accelerated Chromium and hardware H.264 encoding across up to {MAX_EXPORT_WORKERS} parallel workers, with automatic CPU
                 fallback) and mixes voices, SFX, music with fades &amp; ducking, and ambience into AAC.
               </p>
 
@@ -737,7 +742,7 @@ export function ExportModal({
                         disabled={isRunningMp4}
                         value={clampExportWorkers(workers)}
                         onChange={(event) => setWorkers(clampExportWorkers(event.target.value))}
-                        title="Split frame range across up to 10 parallel headless Chromium + ffmpeg segment workers"
+                        title={`Split frame range across up to ${MAX_EXPORT_WORKERS} parallel headless Chromium + ffmpeg segment workers`}
                       >
                         {Array.from({ length: MAX_EXPORT_WORKERS }, (_, i) => i + 1).map((n) => (
                           <option key={n} value={n}>
@@ -858,6 +863,11 @@ export function ExportModal({
               <div className="export-cli-box">
                 <span className="eyebrow">CLI EXPORT COMMAND</span>
                 <code data-testid="export-cli-command">{cliCommand}</code>
+                <span className="export-cli-note" data-testid="export-cli-note">
+                  {cliCut
+                    ? `Run it in the scarlet-keyframe folder. It renders ${getDirectorsCutLabel(cliCut)} from this folder's files; edits made only in this browser need Render MP4 above, or a Portable Bundle passed with --project.`
+                    : "Save this film as a Portable Bundle first, then pass the file with --project."}
+                </span>
               </div>
 
               {mp4Job && (
