@@ -10,6 +10,7 @@ Before generating or installing any video, read the skill that fits. Each holds 
 prices and the install scripts:
 - **Lip sync, talking shots, dialogue:** `.claude/skills/whole-shot-lipsync/SKILL.md`. Follow its "The method" section: the scene's room tone in the gaps, HeyGen Avatar 6 Turbo, one timed gesture, a close-up cut when the speaker isn't in the picture, then the mouth and cue checks.
 - **Motion clips (Kling, LTX, Gemini, MiniMax), a clip's own sound, one clip over several shots:** `.claude/skills/kling-video/SKILL.md`.
+- **Dialogue scenes with references in `public/film/img/vid_references`:** one generation per exchange, not one clip per beat. Upload all the scene's reference shots and one track with the whole exchange, and prompt who speaks and where the cuts fall. See "One generation per exchange" in the lip-sync skill.
 
 ## Rules that hold across sessions
 

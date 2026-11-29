@@ -13,6 +13,8 @@ public/film/video/festival/<slug>-<n>.mp4 in videoShots.
 --lipsync   for a lip-sync clip made from one track over the whole run (the shots' tracks joined): the pieces are named
             lipsync-<slug>-<n>.mp4, carry no sound (the film plays its own voices), and their line timings are recorded
             for the sync guard (lipsync-timings.ts).
+--any       lays the clip across consecutive shots whose pictures differ (one generation for a whole exchange,
+            the user's rule for dialogue scenes); give the shots in film order.
 A shot already split into pieces is refused.
 """
 import json, os, subprocess, sys, tempfile
@@ -35,7 +37,7 @@ for i in info:
     if i["split"]:
         sys.exit(f"{i['id']} is split into pieces: not for a run clip")
 run = info[0].get("sameRun", [])
-if run != beats:
+if "--any" not in argv and run != beats:
     sys.exit(f"{beats} isn't the whole same-picture run: shot-info gives {run}")
 frames = [int(i["frames"]) for i in info]
 

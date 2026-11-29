@@ -17,6 +17,31 @@ When a shot stays on one actor while someone else also speaks in it, make **one*
 
 Why: a clip per line forces cuts or freezes inside the shot. One take with the pauses kept reads as one continuous performance, and it stays in step with the film, whose mix still plays the other actor's voice. So you can use 2-3 shots of the same character. Prompting the man speaks and then the woman speaks. Or the old man speaks the young one listens.
 
+## One generation per exchange (the user's rule, Nov 2026)
+
+**Don't make one clip per beat.** When a scene has references in `vid_references`:
+1. Upload all of that scene's reference shots, plus one track holding the whole exchange: every on-camera speaker's lines at their film times, with room tone in the gaps.
+2. Make ONE generation for the exchange.
+3. Prompt who speaks when, and where the cuts between shots fall, in clip seconds. For example: *"0–5 s: Ishida at his desk answers. At 5 s cut to Jack's hands closing. At 8 s back on Ishida, listening, then he snaps back angrily."*
+4. Lay the one clip across the exchange's shots: `install_run_clip.py <clip> <slug> <beat> <beat>… --lipsync <track> --any`. `--any` allows shots whose pictures differ; give the shots in film order.
+
+**Which model can do it:**
+- **Seedance 2.5 and Seedance 2.5 Flash** take several `reference_images`, `reference_audios` and start/end frames, for 4–30 s in one clip.
+- **HeyGen, Aurora and OmniHuman** take one picture only. With them, still make ONE clip for the whole exchange on its main picture, as for same-picture runs, and cut in the edit. Don't make one per line.
+
+**Price.** These are `estimate_only` figures from Nov 2026: 720p, sound off, three references and a track.
+
+| Model | 15 s clip | Per second |
+|---|---|---|
+| Seedance 2.5 Flash | 27,485 | about 1,830 |
+| Seedance 2.5 | 42,010 | about 2,800 |
+| HeyGen Turbo (one picture) | | about 303 |
+| Aurora 2.0 (one picture, 720p) | | about 640 |
+
+Whether Seedance's lip sync holds to our own voices is untested. Try one short exchange with the cheaper Flash first and judge it before doing a whole scene.
+
+Scene 80's Ishida clips (b1349, b1351, b1352, b1360) were made one per beat before this rule was clear. The user kept them.
+
 ## The method (the user's choice from Nov 2026)
 
 The passport-shot test settled it. The user found the result good, and better quality than before.
