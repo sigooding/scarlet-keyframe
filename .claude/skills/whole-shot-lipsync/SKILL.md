@@ -235,3 +235,11 @@ These were made with HeyGen Avatar 6 Turbo on the user's references; scores are 
 - **Beat 53, nw_b53:** the door bursts open and the journalist isn't in the picture. A cut from frame 36 to his close-up, `s2-01`, for his line. 606 credits; a 2 s clip was billed for 2 s.
 - **Beat 55, nw_b55:** the whole shot on the two-shot `s2-02`. He speaks, Mara listens with her lips shut, and he turns his head on his own. 1,515 credits. This replaces F2 (journalist b55) on the "Same-picture runs" flow: don't run F2.
 
+## The same-picture batch, done (Nov 2026)
+
+Seven lip syncs that had been set up on the "Same-picture runs" flow were run and installed, 10,907 credits in all; HeyGen Avatar 6 Turbo, scores waiting:
+- **Speaking:** Mrs Sakai (b736), Vera breaking off (b155), Jack at the car window (b379), the young officer whispering on the phone (b114).
+- **Listening:** Vera (b117), Ishida over the photograph (b190), and Jack (the song scene's `nw_song_service_15:nw_song_b15`, a shot whose id joins two beats).
+
+**Install a joined-id shot with `install_clip.py`.** Give it the track's sidecar: `install_run_clip.py` can't find a shot whose id joins two beats. After installing, `lipsync-timings.ts --check` reported all 61 lip syncs in step.
+
