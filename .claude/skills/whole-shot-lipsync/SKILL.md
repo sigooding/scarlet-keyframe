@@ -280,5 +280,6 @@ Eight clips cost 11,726 credits: HeyGen Avatar 6 Turbo plus one Gemini shot. Sco
 
 - **Installed:** Jack speaking at Ishida's desk (b1344, its own picture), 3,030 credits.
 - **Refused:** HeyGen refused all five Ishida clips, though the prompts were harmless. Four were refused under its terms of service and one failed with an error. Refusals aren't charged. The clips were his answer (b1349), his listening reaction (b1351), "Of all the people…" (b1352), "Sakai's thing" (b1360) and the blood on his hand (b1359). All used his scene 80 pictures, so the face itself is the likely trigger (probably read as a real person's likeness); an earlier Ishida clip from scene 2x passed.
-- **Next time:** for these shots try another lip-sync model (OmniHuman or Aurora: price first) or an Ishida picture HeyGen has already accepted. Don't resend the same picture to HeyGen.
+- **Remade with Creatify Aurora 2.0** (`creatify-aurora-2`, 720p), which accepted the same pictures: his answer (b1349), his listening reaction (b1351), "Of all the people…" (b1352, as a 4.7 s cut over the line and a breath, then his still) and "Sakai's thing" (b1360). That was 11,283 credits; the blood-on-hand look was skipped to save credits. Scores are waiting for the user's.
+- **When HeyGen refuses a face, use Aurora 2.0.** At about 640 credits a second (720p) it's cheaper than OmniHuman (about 970) and the old Aurora (about 848). Like the old Aurora it probably animates every face in the picture, so use it on single-face pictures.
 

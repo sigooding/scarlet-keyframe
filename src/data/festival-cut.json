@@ -4421,7 +4421,10 @@
   "nw_b1716": "/film/video/festival/lipsync-jack-tells-her.mp4",
   "nw_b1718": "/film/video/festival/lipsync-jack-answers.mp4",
   "nw_b1107": "/film/video/festival/alive-s68-like-a-grandmother.mp4",
-  "nw_b1344": "/film/video/festival/lipsync-jack-at-ishidas-desk.mp4"
+  "nw_b1344": "/film/video/festival/lipsync-jack-at-ishidas-desk.mp4",
+  "nw_b1349": "/film/video/festival/lipsync-ishida-you-told-me-yourself.mp4",
+  "nw_b1351": "/film/video/festival/lipsync-ishida-listening-was-that-you.mp4",
+  "nw_b1360": "/film/video/festival/lipsync-ishida-sakais-thing.mp4"
  },
  "sfx": [
   {
@@ -5769,6 +5772,17 @@
      "text": "Vera and Jack: lip sync"
     }
    ]
+  },
+  {
+   "beatId": "nw_b1352",
+   "cuts": [
+    {
+     "from": 0,
+     "to": 113,
+     "picture": "video:/film/video/festival/lipsync-ishida-of-all-the-people.mp4",
+     "text": "Ishida: lip sync"
+    }
+   ]
   }
  ],
  "dry": [
@@ -5981,11 +5995,42 @@
    "shot": "nw_b190",
    "lines": []
   },
+  "/film/video/festival/lipsync-ishida-listening-was-that-you.mp4": {
+   "shot": "nw_b1351",
+   "lines": []
+  },
   "/film/video/festival/lipsync-ishida-nine-oclock.mp4": {
    "shot": "nw_b1012",
    "lines": [
     {
      "voice": "/film/voice/s61/230-ishida-nine-o-clock-the-service-road.mp3",
+     "atMs": -200
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-of-all-the-people.mp4": {
+   "shot": "nw_b1352",
+   "lines": [
+    {
+     "voice": "/film/voice/s80/99-ishida-angry-of-all-the-people-around-here.mp3",
+     "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-sakais-thing.mp4": {
+   "shot": "nw_b1360",
+   "lines": [
+    {
+     "voice": "/film/voice/s80/99-ishida-firmly-sakai-s-thing-where-is-it.mp3",
+     "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-you-told-me-yourself.mp4": {
+   "shot": "nw_b1349",
+   "lines": [
+    {
+     "voice": "/film/voice/s80/97-ishida-gently-you-told-me-yourself-jack.mp3",
      "atMs": -200
     }
    ]
