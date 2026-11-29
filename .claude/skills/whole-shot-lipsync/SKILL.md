@@ -243,3 +243,26 @@ Seven lip syncs that had been set up on the "Same-picture runs" flow were run an
 
 **Install a joined-id shot with `install_clip.py`.** Give it the track's sidecar: `install_run_clip.py` can't find a shot whose id joins two beats. After installing, `lipsync-timings.ts --check` reported all 61 lip syncs in step.
 
+## Scene 53, the bathroom (Nov 2026)
+
+Nine clips cost 17,428 credits: eight HeyGen Avatar 6 Turbo lip syncs on the user's `vid_references` and the shots' own pictures, plus one Kling 3 Pro hands shot. Scores are waiting for the user's.
+
+| Shot | Picture | What it does |
+|---|---|---|
+| b876, 14.7 s | `s53-01` | Vera and Jack two-shot with four alternating lines. Each face spoke only its own lines: two speakers on one track hold up over a long shot |
+| b884 | `s53-03` | The same pair from a second angle (the user's "2–3 shots of the same character") |
+| b888 | `s53-02` | A cut from frame 40 to Vera at the bowl for her line |
+| b893, "Jack. What!" | `467` | Whole shot. The shot's picture was a gap asset; it now takes a clip |
+| b894 | `s53-04` | Jack's close-up, whole shot |
+| b899, the kiss | `s53-05` | They speak face to face, then the film cuts to the kiss still (see below) |
+| b887, b891 | Their own pictures | Listening clips: his eyes go to the phone; she glances back |
+| b883 | Its own picture | Kling 3 Pro: she wrings the cloth over the bowl (2,036) |
+
+**A cut that ends before the shot does** (b899: lines, then the kiss still):
+1. Trim the track to the last line plus the breath (7.4 s) and generate from that.
+2. Conform the clip to that length plus 12 frames.
+3. Add the cut by hand in `inserts` (`from 0`, `to 178`).
+4. Run `lipsync-timings.ts --write` on it.
+
+`install_clip.py` always runs a clip to the shot's end.
+

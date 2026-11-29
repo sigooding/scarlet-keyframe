@@ -4408,7 +4408,14 @@
   "nw_b117": "/film/video/festival/lipsync-vera-listening-watches-the-officer.mp4",
   "nw_b190": "/film/video/festival/lipsync-ishida-listening-the-photograph.mp4",
   "nw_b114": "/film/video/festival/lipsync-youngofficer-whispers-on-the-phone.mp4",
-  "nw_song_service_15:nw_song_b15": "/film/video/festival/lipsync-jack-listening-grieving.mp4"
+  "nw_song_service_15:nw_song_b15": "/film/video/festival/lipsync-jack-listening-grieving.mp4",
+  "nw_b876": "/film/video/festival/lipsync-jack-and-vera-pink-water.mp4",
+  "nw_b884": "/film/video/festival/lipsync-jack-and-vera-on-the-floor.mp4",
+  "nw_b893": "/film/video/festival/lipsync-vera-jack-what.mp4",
+  "nw_b894": "/film/video/festival/lipsync-jack-careful-steady.mp4",
+  "nw_b887": "/film/video/festival/lipsync-jack-listening-eyes-to-the-phone.mp4",
+  "nw_b891": "/film/video/festival/lipsync-vera-listening-glances-back.mp4",
+  "nw_b883": "/film/video/festival/alive-s53-she-wrings-the-cloth.mp4"
  },
  "sfx": [
   {
@@ -5716,6 +5723,28 @@
      "text": "Journalist: lip sync"
     }
    ]
+  },
+  {
+   "beatId": "nw_b888",
+   "cuts": [
+    {
+     "from": 40,
+     "to": 93,
+     "picture": "video:/film/video/festival/lipsync-vera-wrings-the-cloth.mp4",
+     "text": "Vera: lip sync"
+    }
+   ]
+  },
+  {
+   "beatId": "nw_b899",
+   "cuts": [
+    {
+     "from": 0,
+     "to": 178,
+     "picture": "video:/film/video/festival/lipsync-jack-and-vera-before-the-kiss.mp4",
+     "text": "Vera and Jack: lip sync"
+    }
+   ]
   }
  ],
  "dry": [
@@ -5959,6 +5988,53 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-jack-and-vera-before-the-kiss.mp4": {
+   "shot": "nw_b899",
+   "lines": [
+    {
+     "voice": "/film/voice/s53/275-vera-don-t-go-anywhere-else-without.mp3",
+     "atMs": 2383
+    },
+    {
+     "voice": "/film/voice/s53/275-jack-i-won-t.mp3",
+     "atMs": 5458
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-vera-on-the-floor.mp4": {
+   "shot": "nw_b884",
+   "lines": [
+    {
+     "voice": "/film/voice/s53/221-vera-you-told-me-it-was-just.mp3",
+     "atMs": 1258
+    },
+    {
+     "voice": "/film/voice/s53/221-jack-it-was-just-an-inn.mp3",
+     "atMs": 4000
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-vera-pink-water.mp4": {
+   "shot": "nw_b876",
+   "lines": [
+    {
+     "voice": "/film/voice/s53/221-vera-who-did-this.mp3",
+     "atMs": 3250
+    },
+    {
+     "voice": "/film/voice/s53/221-jack-i-don-t-know.mp3",
+     "atMs": 5000
+    },
+    {
+     "voice": "/film/voice/s53/221-vera-you-don-t-know.mp3",
+     "atMs": 7458
+    },
+    {
+     "voice": "/film/voice/s53/221-jack-two-that-i-saw-masks-they.mp3",
+     "atMs": 8958
+    }
+   ]
+  },
   "/film/video/festival/lipsync-jack-at-the-car-window.mp4": {
    "shot": "nw_b379",
    "lines": [
@@ -5974,6 +6050,15 @@
     {
      "voice": "/film/voice/s25/258-jack-because-nobody-knows-where-you-are.mp3",
      "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-careful-steady.mp4": {
+   "shot": "nw_b894",
+   "lines": [
+    {
+     "voice": "/film/voice/s53/221-jack-nothing-i-m-sorry-nothing.mp3",
+     "atMs": 2250
     }
    ]
   },
@@ -6030,6 +6115,10 @@
      "atMs": 8
     }
    ]
+  },
+  "/film/video/festival/lipsync-jack-listening-eyes-to-the-phone.mp4": {
+   "shot": "nw_b887",
+   "lines": []
   },
   "/film/video/festival/lipsync-jack-listening-grieving.mp4": {
    "shot": "nw_song_service_15:nw_song_b15",
@@ -6361,6 +6450,15 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-vera-jack-what.mp4": {
+   "shot": "nw_b893",
+   "lines": [
+    {
+     "voice": "/film/voice/s53/221-vera-jack-what.mp3",
+     "atMs": -200
+    }
+   ]
+  },
   "/film/video/festival/lipsync-vera-liar-it-was-mine.mp4": {
    "shot": "nw_b1632~fc1",
    "lines": [
@@ -6369,6 +6467,10 @@
      "atMs": 0
     }
    ]
+  },
+  "/film/video/festival/lipsync-vera-listening-glances-back.mp4": {
+   "shot": "nw_b891",
+   "lines": []
   },
   "/film/video/festival/lipsync-vera-listening-watches-the-officer.mp4": {
    "shot": "nw_b117",
@@ -6442,6 +6544,15 @@
     {
      "voice": "/film/voice/s74/75-vera-waiting-for-me.mp3",
      "atMs": 3800
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-wrings-the-cloth.mp4": {
+   "shot": "nw_b888~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s53/221-vera-what.mp3",
+     "atMs": 375
     }
    ]
   },
