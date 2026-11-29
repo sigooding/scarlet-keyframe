@@ -80,6 +80,7 @@ When the film holds one picture over several beats, make one clip for the whole 
   python3 .claude/skills/kling-video/scripts/install_run_clip.py <clip> <slug> <beatId> <beatId> [...]
   ```
   It cuts the clip at the shots' exact frame boundaries at real speed, with no stretching. Each piece's 12 spare frames are the clip's own next frames, so the join is seamless: tested, shot 1 ends on source frame 70 and shot 2 starts on frame 71. It keeps the clip's sound, and `--lipsync` does the same for a lip sync. The Hive cut open was done before this existed, with `install_transition_clip.py`, which speed-fits; that one is for two different pictures.
+  With `--any` it lays one long clip over any shots on the film's clock (a whole dialogue exchange), including pieces of a shot split by `inserts` (`<id>~fcN`): each piece's part goes in as the insert cut over its exact frames (scene 14a, Nov 2026).
 
 **The passport photo** (scene 6, nw_b141, b141–b144 joined, 7.9 s). The user's example, made with LTX 2 Fast at 8 s for 1,939 credits, with sound on (free).
 - **Good:** the camera held, and Mara's printed face never moved; the photo stayed flat paper. The prompt said so in as many words.
