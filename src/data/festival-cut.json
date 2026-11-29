@@ -4402,7 +4402,13 @@
   "nw_b59": "/film/video/festival/alive-s2-two-pairs-of-shoes.mp4",
   "nw_b60": "/film/video/festival/alive-s2-from-the-floor.mp4",
   "nw_b63": "/film/video/festival/alive-s2-clip-under-the-shelf.mp4",
-  "nw_b66": "/film/video/festival/alive-s2-the-notebook.mp4"
+  "nw_b66": "/film/video/festival/alive-s2-the-notebook.mp4",
+  "nw_b736": "/film/video/festival/lipsync-mrssakai-quiet-grief.mp4",
+  "nw_b155": "/film/video/festival/lipsync-vera-breaks-off.mp4",
+  "nw_b117": "/film/video/festival/lipsync-vera-listening-watches-the-officer.mp4",
+  "nw_b190": "/film/video/festival/lipsync-ishida-listening-the-photograph.mp4",
+  "nw_b114": "/film/video/festival/lipsync-youngofficer-whispers-on-the-phone.mp4",
+  "nw_song_service_15:nw_song_b15": "/film/video/festival/lipsync-jack-listening-grieving.mp4"
  },
  "sfx": [
   {
@@ -5225,6 +5231,12 @@
    "beatId": "nw_b379",
    "cuts": [
     {
+     "from": 0,
+     "to": 128,
+     "picture": "video:/film/video/festival/lipsync-jack-at-the-car-window.mp4",
+     "text": "Jack: lip sync"
+    },
+    {
      "from": 128,
      "to": 287,
      "picture": "/film/img/s14a/427-she-hadnt-thought-of-that.jpg",
@@ -5912,6 +5924,10 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-ishida-listening-the-photograph.mp4": {
+   "shot": "nw_b190",
+   "lines": []
+  },
   "/film/video/festival/lipsync-ishida-nine-oclock.mp4": {
    "shot": "nw_b1012",
    "lines": [
@@ -5940,6 +5956,15 @@
     {
      "voice": "/film/voice/s20/193-mara-shakily-prove-it.mp3",
      "atMs": 4958
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-at-the-car-window.mp4": {
+   "shot": "nw_b379",
+   "lines": [
+    {
+     "voice": "/film/voice/s14a/336-jack-evenly-forty-metres-short-pause-twenty.mp3",
+     "atMs": -200
     }
    ]
   },
@@ -6005,6 +6030,10 @@
      "atMs": 8
     }
    ]
+  },
+  "/film/video/festival/lipsync-jack-listening-grieving.mp4": {
+   "shot": "nw_song_service_15:nw_song_b15",
+   "lines": []
   },
   "/film/video/festival/lipsync-jack-listening-his-silence.mp4": {
    "shot": "nw_song_b25",
@@ -6194,6 +6223,15 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-mrssakai-quiet-grief.mp4": {
+   "shot": "nw_b736",
+   "lines": [
+    {
+     "voice": "/film/voice/s29/273-mrssakai-whatever-it-is-it-was-heavier.mp3",
+     "atMs": 0
+    }
+   ]
+  },
   "/film/video/festival/lipsync-okada-i-looked-no.mp4": {
    "shot": "nw_b200~fc3",
    "lines": [
@@ -6243,6 +6281,15 @@
    "lines": [
     {
      "voice": "/film/voice/s14/185-vera-since-she-was-little-it-s.mp3",
+     "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-breaks-off.mp4": {
+   "shot": "nw_b155",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/58-vera-kanda-no-why.mp3",
      "atMs": 0
     }
    ]
@@ -6323,6 +6370,10 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-vera-listening-watches-the-officer.mp4": {
+   "shot": "nw_b117",
+   "lines": []
+  },
   "/film/video/festival/lipsync-vera-reporting-on-me.mp4": {
    "shot": "nw_b641",
    "lines": [
@@ -6400,6 +6451,15 @@
     {
      "voice": "/film/voice/s74/74-vera-you-knew.mp3",
      "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-youngofficer-whispers-on-the-phone.mp4": {
+   "shot": "nw_b114",
+   "lines": [
+    {
+     "voice": "/film/voice/s5/48-youngofficer-whisper-yes-that-name.mp3",
+     "atMs": -200
     }
    ]
   }
