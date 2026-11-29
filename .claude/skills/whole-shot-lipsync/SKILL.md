@@ -30,7 +30,8 @@ It holds every on-camera speaker's lines at their film times, with room tone bet
 **Two ways to make it:**
 - **Seedance 2.5 or 2.5 Flash cuts between shots by itself.**
   - It takes up to 10 reference images plus the track (`reference_audios`), for 4–30 s.
-  - Prompt the shots with their times, e.g. "Shot 1, 0 to 2.8 s: … Shot 2, 2.8 to 5.5 s: …", and say who speaks in which shot. Put the cuts exactly at the film's shot boundaries.
+  - **Write the prompt with `.claude/skills/seedance-video/SKILL.md`.** Bind each picture and the track to a named person with reference parts, time the shots in whole seconds (`[0-3s] … [3-5s] …`) with each line inside its speaker's shot, and give each line's words in `{ }`.
+  - The times are budgets, not edit points: its cuts land within about half a second of the asked ones, so the clip goes in as one continuous take (below).
   - `generate_audio` must be on, or it ignores the track.
   - Wire the images to `reference_images` and the track to `reference_audios`.
 - **HeyGen, Aurora and OmniHuman take one picture.** Make ONE long clip per character and setup covering the whole exchange, and let the film's edit cut away to the other shots and back.
@@ -65,7 +66,7 @@ A long single-picture clip pays for the cutaway seconds too, but it keeps the pe
 - **Result:** three shots, as prompted. The voices follow our track. Seedance put its cuts at 2.3 s and 5.0 s, not exactly on the film's shot changes (2.8 s and 5.5 s).
 - **Installing it:** the clip went in as one continuous take across the three shots (`install_run_clip.py … --any`). Its own cuts are the ones seen; the film's joins fall mid-take, where they can't be seen, and the voices stay in step.
 - **The look shot:** its piece has no line, which `lipsync-timings.ts` now accepts for run pieces.
-- **Score:** waiting for the user's.
+- **Score:** the user: "good, he's a bit too aggressive". Left as it is. The prompt said "shoves … and shouts" and didn't bind the pictures to people; the seedance-video skill has the rewrite.
 
 Scene 80's Ishida clips (b1349, b1351, b1352, b1360) were made one per beat before this rule was clear. The user kept them.
 
@@ -102,7 +103,7 @@ The passport-shot test settled it. The user found the result good, and better qu
    - `heygen-avatar6-turbo`: **the default**, about 303 credits a second (1080p). The user scored it 10/10. It kept the picture's framing in the passport test from a medium close-up; give it one clear face, close or medium. Its prompt directs expression, head movement and one timed gesture.
    - The other models and their prices are in "Choosing a model" below.
    - `minimax-h3-max-lipsync`: one face only, 5 to 14.8 s of audio, no prompt.
-   - `bytedance-seedance-v2.5`: picture plus audio with real action in one pass, but about 2,800 a second.
+   - `bytedance-seedance-v2.5` and `-flash`: several pictures plus audio with real action and its own cuts in one pass, but about 2,800 (Flash about 1,830) a second. Prompt it with the seedance-video skill.
 
    Write the prompt from step 2's timings, e.g. *"She speaks. From 3.2 s to 5.0 s she stops and listens to him off-screen, a small nod, then answers."* Keep the camera still and the frame full 16:9: the app adds the shot's own camera move, grade and letterbox.
 
@@ -127,7 +128,7 @@ The passport-shot test settled it. The user found the result good, and better qu
 | `bytedance-omnihuman-v1.5` | 1080p | 970 | Vera across the office table (b1434). Framing kept (it returned 1920×1088), calm and natural, the best mouth rest measured (ratio 68), in sync. Slow, about 6 minutes. **User: 9/10.** The strong second choice, at 3.2× Turbo's price. |
 | `minimax-h3-max-lipsync` | 1080p | 970 | Needs at least 5 s of audio; no prompt; one face only. Untested. |
 | `veed-fabric-1-fast` | 720p | 1,212 | Untested; dearest and only 720p. |
-| `bytedance-seedance-v2.5` | | about 2,800 | Acts the scene from picture and audio; untested. |
+| `bytedance-seedance-v2.5` | up to 4K | about 2,800 | Acts the scene from pictures and audio. Untested; Flash (720p, about 1,830) made scene 70's exchange in one take. See the seedance-video skill. |
 
 When comparing models, give each a **different shot** (the user's rule), so every clip goes into the film. Price each with `estimate_only` first.
 
