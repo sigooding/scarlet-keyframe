@@ -228,3 +228,10 @@ These were made with HeyGen Avatar 6 Turbo on the user's `vid_references` pictur
 **A recreated still can take a clip.** Shots whose picture is a recreated asset (`asset:recreated-uncut-…`) used to ignore `videoShots`; the festival now plays their clip like any other. If an install fails with "isn't shown anywhere in the Festival Cut", run `npm run build:festival-cut` first: the new file must be in the media index before the line timings can be recorded.
 
 The mouth check can't find faces this small in a two-shot (one person lying down). Look at frames instead: one speaker's mouth should move during their lines and stay shut during the other's.
+
+## Scene 2 lip syncs (Nov 2026)
+
+These were made with HeyGen Avatar 6 Turbo on the user's references; scores are waiting for the user's.
+- **Beat 53, nw_b53:** the door bursts open and the journalist isn't in the picture. A cut from frame 36 to his close-up, `s2-01`, for his line. 606 credits; a 2 s clip was billed for 2 s.
+- **Beat 55, nw_b55:** the whole shot on the two-shot `s2-02`. He speaks, Mara listens with her lips shut, and he turns his head on his own. 1,515 credits. This replaces F2 (journalist b55) on the "Same-picture runs" flow: don't run F2.
+

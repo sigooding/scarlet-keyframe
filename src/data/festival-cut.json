@@ -4395,7 +4395,8 @@
   "nw_b9": "/film/video/festival/alive-s1-mara-walks-up-the-street.mp4",
   "nw_b18": "/film/video/festival/alive-s1-the-empty-crossing.mp4",
   "nw_b20": "/film/video/festival/alive-s1-old-man-comes-in-from-the-road.mp4",
-  "nw_b31": "/film/video/festival/lipsync-oldman-after-twenty-years.mp4"
+  "nw_b31": "/film/video/festival/lipsync-oldman-after-twenty-years.mp4",
+  "nw_b55": "/film/video/festival/lipsync-journalist-knows-her-name.mp4"
  },
  "sfx": [
   {
@@ -5680,6 +5681,17 @@
      "text": "Old man: Don't let them have... Mara: Have what?"
     }
    ]
+  },
+  {
+   "beatId": "nw_b53",
+   "cuts": [
+    {
+     "from": 36,
+     "to": 84,
+     "picture": "video:/film/video/festival/lipsync-journalist-at-the-door.mp4",
+     "text": "Journalist: lip sync"
+    }
+   ]
   }
  ],
  "dry": [
@@ -6010,6 +6022,24 @@
     {
      "voice": "/film/voice/s11/251-jack-pause-twenty-years-ishida.mp3",
      "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-journalist-at-the-door.mp4": {
+   "shot": "nw_b53~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s2/21-journalist-startled-miss-voss.mp3",
+     "atMs": 300
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-journalist-knows-her-name.mp4": {
+   "shot": "nw_b55",
+   "lines": [
+    {
+     "voice": "/film/voice/s2/21-journalist-concerned-are-you-okay-where.mp3",
+     "atMs": 1092
     }
    ]
   },
