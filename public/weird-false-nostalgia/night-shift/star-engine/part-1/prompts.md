@@ -197,3 +197,33 @@ Twenty more to come in the next two batches of ten, still referenced to `ref-01`
 
 - **64** grew ears again despite the ban. The next moth attempt must not use the words "head" and "antennae" near each other without "no ears, no ear-like projections, nothing rabbit-like" attached.
 - **65** the carry is awkward — she reads as lifting a standing man. Re-rolled carry should describe her arm under his knees and shoulders, his whole weight tipped back, boots off the floor.
+
+---
+
+# Part 8 — second face pass and the carry (shots 69–78)
+
+Ten more, all anchored on `ref-06` for him and `ref-05` for her.
+
+| Shot | Beat |
+| --- | --- |
+| 69 | the carry, done properly: arm under knees and shoulders, boots off the floor, head lolling |
+| 70 | the foreman at the foot of the bed, full length |
+| 71 | flashlight across the visor |
+| 72 | holding the wrong star, his face correct |
+| 73 | hanging the misfit stars on wires |
+| 74 | she steps out of the brass door |
+| 75 | carried into the tunnel, both faces correct |
+| 76 | the imperfect star held between them |
+| 77 | laughing together in front of the galaxy |
+| 78 | the paper cut-outs pinned to the curtain |
+
+## Results
+
+- **69** fixed: real dead weight, boots clear of the floor.
+- **72, 73, 74, 75, 76, 77** fixed: the right man all the way through — heavy dark fringe, long sideburns, long weathered face.
+- **70 and 71 fail again.** The antennae keep being rendered as upright rabbit ears, whatever the prompt says. The next attempt should abandon the phrase "antennae sweeping up" entirely: describe **two fine fern-like feelers lying forward along the brow, almost horizontal, like eyebrows**, and make the head **broad and flat, wider than it is tall**, with the wings large and obvious behind the shoulders so the silhouette reads moth before the head does.
+- **78 partial.** The cut-outs read as ordinary backlit shadows again. Next attempt should drop the word "silhouette" and the lit-curtain setup entirely — show actual black card puppets pinned to the fabric, with visible cut edges, brass paper fasteners at the joints, and the curtain unlit behind them.
+
+## Remaining alternates
+
+Ten more to reach the thirty asked for. Priority: the moth, the puppets, and re-shooting the earliest frames (1–5), which still use the older face.
