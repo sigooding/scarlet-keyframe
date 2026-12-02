@@ -138,3 +138,32 @@ Two motifs tightened up:
 - No daylight in 39–46 or 48. Cold blue-teal night outside, one warm window or bulb. 47 is the deliberate exception: grey early morning, curtain open, the room ordinary again.
 - The moth's **antennae keep rendering as rabbit ears**. On any re-roll, state: no ears of any kind; the only head projections are two long feathery antennae angled up and outward, a blunt furred face, round compound eyes, a coiled proboscis.
 - 42 reads as two real people rather than shadows; on a re-roll, push the shadow flatness harder — no facial detail at all, pure black cut-out edges.
+
+---
+
+# Part 6 — the crawl and the fixes (shots 49–58)
+
+Ten of the thirty alternates. The new beat is the crawl: he does not walk the dead tunnel, he goes through it on his hands and knees.
+
+| Shot | Beat |
+| --- | --- |
+| 49 | crawling away from camera, small under the bleached rings |
+| 50 | low front angle, hand planted close to the lens, face lifted |
+| 51 | long lens from the dead end, him small and crawling toward us |
+| 52 | at the end, sitting back on his heels in front of the blank wall |
+| 53 | extreme close: his palm flat on the cracked stripes, dust print |
+| 54 | fix: wrong stars over the roofs, points of light only, no icons |
+| 55 | fix: the dark between the stars, re-attempted as an absence |
+| 56 | fix: the foreman, antennae stated twice, no ears |
+| 57 | fix: the puppet shadows, flat cut-outs, no facial detail |
+| 58 | the crawl trail: knee-smears and hand marks through the dust, no figure |
+
+## Status of the fixes
+
+- **54** clean: no five-point icons, points of light throughout.
+- **56** better: two feathery antennae, wings visible at the cuff and hem; still slightly mammalian in the face.
+- **55** and **57** still miss. 55 keeps a rim-lit body instead of a void; 57 keeps two recognisable people at the glass instead of flat cut-outs. Next attempt should avoid the word "silhouette" entirely for 57 (say "black paper cut-out pasted on the curtain") and for 55 should say "no figure, no rim light, no outline — a hole in the starfield".
+
+## Remaining alternates
+
+Twenty more to come in the next two batches of ten, still referenced to `ref-01` / `ref-05` and the anchor plate `01-the-star-engine-in-the-room.png`.
