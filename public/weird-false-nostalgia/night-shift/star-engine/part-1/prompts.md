@@ -167,3 +167,33 @@ Ten of the thirty alternates. The new beat is the crawl: he does not walk the de
 ## Remaining alternates
 
 Twenty more to come in the next two batches of ten, still referenced to `ref-01` / `ref-05` and the anchor plate `01-the-star-engine-in-the-room.png`.
+
+---
+
+# Part 7 — face correction (shots 59–68)
+
+**The mistake:** `ref-06` is his four-panel style sheet and it was never opened during the rebuild. His face was described generically and referenced off `ref-01`, so every earlier frame is a cousin of the man, not the man.
+
+**The correct face, from `ref-06`:** mid-thirties; thick dark-brown hair, shaggy, with a heavy fringe falling over the forehead; long sideburns; long face; straight nose; deep-set eyes; hollow cheeks; tan khaki **zip-front** jacket with two buttoned chest pockets; matching trousers; dark brown boots. He is lean and slightly weathered, never boyish, never clean-cut, and never blond or light brown.
+
+**Her sheet (`ref-05`)** has been correct all along: long wavy strawberry-blonde hair, strong brows, green eye make-up, sheer pale blush-pink organza gown with long sleeves, iridescent bodice, bare feet.
+
+## Corrected beats
+
+| Shot | Beat |
+| --- | --- |
+| 59 | anchor: asleep beside the closed machine, helmet on |
+| 60 | close, eyes open behind the visor, waiting |
+| 61 | crawling the cold tunnel, low front angle |
+| 62 | sitting back at the dead end |
+| 63 | on the roof with the wrong star |
+| 64 | the foreman at the bed, helmet on |
+| 65 | she lifts him from the bed |
+| 66 | awake and grinning in flight |
+| 67 | the empty half of the bed |
+| 68 | dawn, both of them awake |
+
+## Still wrong in this batch
+
+- **64** grew ears again despite the ban. The next moth attempt must not use the words "head" and "antennae" near each other without "no ears, no ear-like projections, nothing rabbit-like" attached.
+- **65** the carry is awkward — she reads as lifting a standing man. Re-rolled carry should describe her arm under his knees and shoulders, his whole weight tipped back, boots off the floor.
