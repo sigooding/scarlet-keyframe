@@ -27,13 +27,21 @@ It holds every on-camera speaker's lines at their film times, with room tone bet
 
 **Upload every picture of the scene:** the user's `vid_references` and the shots' original stills too.
 
-**Two ways to make it:**
+**Three ways to make it:**
 - **Seedance 2.5 or 2.5 Flash cuts between shots by itself.**
   - It takes up to 10 reference images plus the track (`reference_audios`), for 4–30 s.
   - **Write the prompt with `.claude/skills/seedance-video/SKILL.md`.** Bind each picture and the track to a named person with reference parts, time the shots in whole seconds (`[0-3s] … [3-5s] …`) with each line inside its speaker's shot, and give each line's words in `{ }`.
   - The times are budgets, not edit points: its cuts land within about half a second of the asked ones, so the clip goes in as one continuous take (below).
   - `generate_audio` must be on, or it ignores the track.
   - Wire the images to `reference_images` and the track to `reference_audios`.
+- **MiniMax H3 (`minimax-h3`, not Max) also cuts between shots and keeps the track** (tested Nov 2026, scene 4; the user's method). About 364 credits a second at 768p, five times cheaper than Seedance Flash, and its cuts land on time.
+  - Wire the pictures to `reference_images` and the track to `reference_audios`, never `start_frame` (references and frames can't be combined). Each reference audio is 2–15 s, the clip 5–15 s.
+  - **Name the character and give each reference a job,** with reference parts in the prompt (seedance-video skill, "Citing a reference"): "Vera is the woman in [Image 1]: a locked identity and wardrobe reference… Use [Image 2] only for the room and her phone… [Audio 1] is Vera's own voice. Vera speaks exactly the words in it, at exactly its timing."
+  - **Time every phrase and every cut** (the user's tip): "[0 to 3.8 seconds] Close-up of Vera. From 0.2 to 3.6 seconds Vera says: "…" [3.8 to 7.2 seconds] Hard cut to the phone… her voice goes on: from 3.9 to 5.2 seconds "…"". Find a line's phrases with `ffmpeg -af silencedetect=noise=-35dB:d=0.18` on its voice file.
+  - With two speakers, name both and say who says what, when ("Mara says… Vera says…"), each line timed.
+  - It can cut away to an object mid-line (the phone, with "MARA" legible on its screen): the voice runs on over it.
+  - `enhance_prompt` is on and can't be changed through the connector. It didn't spoil the timing.
+  - 2K and 4K are the same 768p render upscaled, for 2.2× the price (11 s: 8,665 against 3,999).
 - **HeyGen, Aurora and OmniHuman take one picture.** Make ONE long clip per character and setup covering the whole exchange, and let the film's edit cut away to the other shots and back.
   - **Span only that actor's shots:** from the start of their first shot to the end of their last (`shot-voice-track.ts <their first shot> <speaker> <out> --to <their last shot>`). The seconds outside cost money and are never shown. Scene 14a: Vera's clip ran from her first shot to her last, Jack's from his first to his last, 27 s billed instead of 36.
   - **Most of each clip's listening plays under the other person's shot.** Put the one timed gesture in a listen inside the actor's *own* shot, or it lands unseen. In scene 14a, Vera's look-down landed exactly at 7.5 s, but under Jack's shot; only her eyes coming back up shows, at the start of her next shot (which happened to play well).
@@ -46,7 +54,8 @@ It holds every on-camera speaker's lines at their film times, with room tone bet
 | HeyGen Avatar 6 and 6 Turbo | 1 (`image`) plus the track | Best quality and cheapest (Turbo about 303 a second). Refused Ishida's scene 80 face under its terms of service: all five clips, though the prompts were harmless. Refusals aren't charged. Don't resend a picture it refused; use Aurora 2.0 |
 | Creatify Aurora and Aurora 2.0 | 1 (`image`) plus the track | No multi-picture input. Aurora 2.0 took the face HeyGen refused (about 640 a second at 720p). It probably animates every face in the picture, so use it on single-face pictures |
 | OmniHuman 1.5 | 1 (`image`) plus the track | About 970 a second |
-| Seedance 2.5 and 2.5 Flash | Up to 10 (`reference_images`) plus the track (`reference_audios`), and start/end frames | The only one here that takes several pictures and cuts between shots by itself. `generate_audio` must be on |
+| Seedance 2.5 and 2.5 Flash | Up to 10 (`reference_images`) plus the track (`reference_audios`), and start/end frames | Takes several pictures and cuts between shots by itself. `generate_audio` must be on |
+| MiniMax H3 (`minimax-h3`) | Several (`reference_images`) plus the track (`reference_audios`); not with start/end frames | Cuts between shots on time and plays the track as its own sound. Max (`minimax-h3-max`) takes no references |
 
 **Install it:** `install_run_clip.py <clip> <slug> <beat> <beat>… --lipsync <track> --any`
 - List only the shots that should show this clip.
@@ -61,6 +70,7 @@ It holds every on-camera speaker's lines at their film times, with room tone bet
 | Model | 15 s clip | Per second |
 |---|---|---|
 | Seedance 2.5 Flash | 27,485 | about 1,830 |
+| MiniMax H3, 768p | 11 s: 3,999 | about 364 |
 | Seedance 2.5 | 42,010 | about 2,800 |
 | HeyGen Turbo (one picture) | | about 303 |
 | Aurora 2.0 (one picture) | | about 640 |
@@ -74,10 +84,22 @@ A long single-picture clip pays for the cutaway seconds too, but it keeps the pe
 - **The look shot:** its piece has no line, which `lipsync-timings.ts` now accepts for run pieces.
 - **Score:** the user: "good, he's a bit too aggressive". Left as it is. The prompt said "shoves … and shouts" and didn't bind the pictures to people; the seedance-video skill has the rewrite.
 
+**Scene 4, Vera's voicemail (nw_b91 from frame 242), MiniMax H3, 768p, 11 s, 3,999 credits** (the user's idea and method):
+- **Inputs:** the close-up still (`38-nothing-yet`) as Vera's identity and the close-up angle, the message still (`39-the-message`) for the room and the phone, and her track from the pause between her lines (`--from 242`, room tone, TV murmur and rain in the gaps). Three timed shots: her face for "You left your umbrella. You'll get soaked.", a cut to the phone on the table for "Just call me. You don't have to say anything.", her face again for "Just call, so I know."
+- **Result:**
+  - The clip's sound is our track, phrase for phrase (0 ms, correlation 0.93–0.97; Seedance's was 0.76).
+  - The cuts landed at 3.75 s and 7.12 s against an asked 3.8 and 7.2.
+  - The lips work on each phrase and rest after it ("Just call, so I know": lips 7.29–9.0 s, phrase 7.33–9.0).
+  - "MARA" is legible on the phone.
+  - Her close-up came out a little looser than the still, nearer the answerphone shot.
+- **Installed** with `install_clip.py` as a cut over frames 242–494 (voice offset 0 ms). The message's first half stays on the still for now.
+- `mouth_check.py`'s lag figure read −417 ms on every part: the room tone in this track reads as constant voice, so compare `lips_move_s` with the phrase times instead.
+- **Score:** waiting for the user's vote.
+
 **Scene 14a, Vera and Jack in the car (nw_b379, pieces fc1–fc4), HeyGen Avatar 6 Turbo, 1080p:**
 - **Inputs:** two clips, one per setup. Vera at the wheel (`427-she-hadnt-thought-of-that.jpg`), fc1 → fc3, 14.7 s, 4,545 credits. Jack at the window over her shoulder (`426-forty-metres.jpg`), fc2 → fc4, 11.2 s, 3,636 credits. Each track holds only that actor's lines, at their film times.
 - **Result:** six lines across four cuts, every shown piece in step (mouth ratios 26.8, 68.4, 2.4 and 28.7; lips within 0.17 s of the voice). Installed with `install_run_clip.py --any` over the pieces, as insert cuts. Vera's look-down cue landed on time but under Jack's shot (see above).
-- **Score:** waiting for the user's.
+- **Score: 8/10 from the user** ("it's good"). One HeyGen clip per setup across a shot/reverse-shot works.
 
 Scene 80's Ishida clips (b1349, b1351, b1352, b1360) were made one per beat before this rule was clear. The user kept them.
 
@@ -114,6 +136,7 @@ The passport-shot test settled it. The user found the result good, and better qu
    - `heygen-avatar6-turbo`: **the default**, about 303 credits a second (1080p). The user scored it 10/10. It kept the picture's framing in the passport test from a medium close-up; give it one clear face, close or medium. Its prompt directs expression, head movement and one timed gesture.
    - The other models and their prices are in "Choosing a model" below.
    - `minimax-h3-max-lipsync`: one face only, 5 to 14.8 s of audio, no prompt.
+   - `minimax-h3`: pictures plus the track as references, its own cuts on time, about 364 a second at 768p (see "One generation per exchange").
    - `bytedance-seedance-v2.5` and `-flash`: several pictures plus audio with real action and its own cuts in one pass, but about 2,800 (Flash about 1,830) a second. Prompt it with the seedance-video skill.
 
    Write the prompt from step 2's timings, e.g. *"She speaks. From 3.2 s to 5.0 s she stops and listens to him off-screen, a small nod, then answers."* Keep the camera still and the frame full 16:9: the app adds the shot's own camera move, grade and letterbox.
@@ -138,6 +161,7 @@ The passport-shot test settled it. The user found the result good, and better qu
 | `creatify-aurora` | 720p | 848 | Keeps the framing exactly. Nine clips in the film: Jack ("a man, a debt", "come on"), Mara ("that's him", "the bar, his voice"), Mrs Noda ("my husband"), Okada ("I looked, no", "no"), Vera ("you knew"). **The user rates its look the best so far.** But it **moves every face in the picture to the one voice.** In Vera's café two-shot ("reporting on me", b641), Jack's mouth moved 4.8× more while she spoke than in the silences. Its prompt guidance setting can't be changed here. Use Aurora only on pictures with one face; give two-shots to HeyGen, which gives each face its own lines. b641 was redone with HeyGen Turbo for that reason. |
 | `bytedance-omnihuman-v1.5` | 1080p | 970 | Vera across the office table (b1434). Framing kept (it returned 1920×1088), calm and natural, the best mouth rest measured (ratio 68), in sync. Slow, about 6 minutes. **User: 9/10.** The strong second choice, at 3.2× Turbo's price. |
 | `minimax-h3-max-lipsync` | 1080p | 970 | Needs at least 5 s of audio; no prompt; one face only. Untested. |
+| `minimax-h3` | 768p | 364 | Reference pictures plus the track; cuts between shots on time; the track is its sound. Scene 4's voicemail (Nov 2026). |
 | `veed-fabric-1-fast` | 720p | 1,212 | Untested; dearest and only 720p. |
 | `bytedance-seedance-v2.5` | up to 4K | about 2,800 | Acts the scene from pictures and audio. Untested; Flash (720p, about 1,830) made scene 70's exchange in one take. See the seedance-video skill. |
 

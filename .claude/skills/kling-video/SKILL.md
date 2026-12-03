@@ -52,6 +52,7 @@ It was tried on the film's last shot before the credits (nw_b1687, "The three of
 The user also noted that **MiniMax H3 Max made good sound of its own**: worth keeping in mind when a shot's sound matters as much as its picture. LTX's sound was switched off in this test, so it's unjudged. Its sound is free, so keep it on next time.
 
 **Use LTX for long takes.** MiniMax won't take `aspect_ratio` with a start frame (it follows the picture). Neither MiniMax nor Kling 3 Pro lets `enhance_prompt` be set.
+MiniMax H3 without Max (`minimax-h3`) takes reference pictures and a voice track instead of a start frame, and lip-syncs to the track with cuts of its own: see the whole-shot-lipsync skill (scene 4).
 
 Gemini Omni Flash 1.2 (12 s at 720p = 5,109), Wan 2.6 (15 s = 9,089) and Seedance 2.0 Mini (12 s = 10,994) also make long takes, at higher cost.
 
