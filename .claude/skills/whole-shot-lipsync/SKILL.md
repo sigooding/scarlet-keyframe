@@ -77,7 +77,7 @@ A long single-picture clip pays for the cutaway seconds too, but it keeps the pe
 **Scene 14a, Vera and Jack in the car (nw_b379, pieces fc1–fc4), HeyGen Avatar 6 Turbo, 1080p:**
 - **Inputs:** two clips, one per setup. Vera at the wheel (`427-she-hadnt-thought-of-that.jpg`), fc1 → fc3, 14.7 s, 4,545 credits. Jack at the window over her shoulder (`426-forty-metres.jpg`), fc2 → fc4, 11.2 s, 3,636 credits. Each track holds only that actor's lines, at their film times.
 - **Result:** six lines across four cuts, every shown piece in step (mouth ratios 26.8, 68.4, 2.4 and 28.7; lips within 0.17 s of the voice). Installed with `install_run_clip.py --any` over the pieces, as insert cuts. Vera's look-down cue landed on time but under Jack's shot (see above).
-- **Score:** waiting for the user's.
+- **Score: 8/10 from the user** ("it's good"). One HeyGen clip per setup across a shot/reverse-shot works.
 
 Scene 80's Ishida clips (b1349, b1351, b1352, b1360) were made one per beat before this rule was clear. The user kept them.
 
