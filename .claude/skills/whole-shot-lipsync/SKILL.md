@@ -94,7 +94,7 @@ A long single-picture clip pays for the cutaway seconds too, but it keeps the pe
   - Her close-up came out a little looser than the still, nearer the answerphone shot.
 - **Installed** with `install_clip.py` as a cut over frames 242–494 (voice offset 0 ms). The message's first half stays on the still for now.
 - `mouth_check.py`'s lag figure read −417 ms on every part: the room tone in this track reads as constant voice, so compare `lips_move_s` with the phrase times instead.
-- **Score:** waiting for the user's vote.
+- **Score: 10/10 from the user** ("10/10 for the price, and it kept the original voice and sound too, so that's the one from now on"). MiniMax H3 is the default for lip sync from Dec 2026.
 
 **Scene 14a, Vera and Jack in the car (nw_b379, pieces fc1–fc4), HeyGen Avatar 6 Turbo, 1080p:**
 - **Inputs:** two clips, one per setup. Vera at the wheel (`427-she-hadnt-thought-of-that.jpg`), fc1 → fc3, 14.7 s, 4,545 credits. Jack at the window over her shoulder (`426-forty-metres.jpg`), fc2 → fc4, 11.2 s, 3,636 credits. Each track holds only that actor's lines, at their film times.
@@ -103,7 +103,20 @@ A long single-picture clip pays for the cutaway seconds too, but it keeps the pe
 
 Scene 80's Ishida clips (b1349, b1351, b1352, b1360) were made one per beat before this rule was clear. The user kept them.
 
-## The method (the user's choice from Nov 2026)
+## The method (the user's choice from Dec 2026: MiniMax H3)
+
+**MiniMax H3 (`minimax-h3`, 768p) is the default** after scene 4's voicemail scored 10/10. The details are in "One generation per exchange" (above):
+- one take of up to 15 s per block of shots;
+- the block's pictures as references, each with a job, and the characters named;
+- one track of the block's lines (every speaker on camera in it), with the scene's room tone in the gaps;
+- every phrase and every cut timed in the prompt;
+- installed across the block's shots with `install_run_clip.py --any`.
+
+Check the clip's sound against the track (it should be the track, at 0 ms), where it cut, and the lips on the faces. A shot longer than 15 s takes two blocks, the second as a cut-in from another angle.
+
+HeyGen Avatar 6 Turbo is the fallback: for a face MiniMax won't render, or when only one picture and no cut is wanted. The HeyGen method below still holds for it.
+
+### The HeyGen method (the user's choice from Nov 2026, now the fallback)
 
 The passport-shot test settled it. The user found the result good, and better quality than before.
 1. **Track:** the speaker's lines at their film times, with the scene's room tone in the gaps. This is the track script's default. Silence works too: the eight earlier HeyGen clips all had silent gaps, including the 10/10 one. No shot has been made both ways, so neither is proven better. Room tone is the default because it's the scene's real sound and the user liked the result.
