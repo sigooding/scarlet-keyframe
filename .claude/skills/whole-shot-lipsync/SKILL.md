@@ -40,6 +40,10 @@ It holds every on-camera speaker's lines at their film times, with room tone bet
   - **Time every phrase and every cut** (the user's tip): "[0 to 3.8 seconds] Close-up of Vera. From 0.2 to 3.6 seconds Vera says: "…" [3.8 to 7.2 seconds] Hard cut to the phone… her voice goes on: from 3.9 to 5.2 seconds "…"". Find a line's phrases with `ffmpeg -af silencedetect=noise=-35dB:d=0.18` on its voice file.
   - With two speakers, name both and say who says what, when ("Mara says… Vera says…"), each line timed.
   - It can cut away to an object mid-line (the phone, with "MARA" legible on its screen): the voice runs on over it.
+  - **Say where it is: city, country, district.** "A commuter train on a rainy day" drew British suburbs past the window; the film is in Tokyo. Write "a Tokyo commuter train, the grey Japanese suburbs of west Tokyo sliding past" (the user's note, Dec 2026).
+  - **A parked car is "stationary":** "parked, engine off, completely stationary; nothing outside moves past the windows". Without it, one car take (b423) drove off down the street, and the user rejected it.
+  - **Cuts are welcome** (the user, Dec 2026: "can add cuts"). Cut-ins, cut-aways to an object, or a cut to the speaker's face in a shot that doesn't show it all worked. Time each one.
+  - **Name the props that matter and lock them to the references** (the user's note, Dec 2026). Scene 4's prompt never mentioned the cups, and the two small teacups in the room still (one set out, empty, for Mara) came out as big mugs. So say what each prop is and that it stays as it is in the picture: "the two small ceramic teacups exactly as in [Image 2], hers with cold tea, the other empty and clean". End with "Keep every prop exactly as in the references: do not add, enlarge or change any prop." Watch writing (a plate number, a name) and photographs: a printed face can start talking, so say "it is a still print; nobody in it moves or speaks".
   - `enhance_prompt` is on and can't be changed through the connector. It didn't spoil the timing.
   - 2K and 4K are the same 768p render upscaled, for 2.2× the price (11 s: 8,665 against 3,999).
 - **HeyGen, Aurora and OmniHuman take one picture.** Make ONE long clip per character and setup covering the whole exchange, and let the film's edit cut away to the other shots and back.
@@ -94,7 +98,23 @@ A long single-picture clip pays for the cutaway seconds too, but it keeps the pe
   - Her close-up came out a little looser than the still, nearer the answerphone shot.
 - **Installed** with `install_clip.py` as a cut over frames 242–494 (voice offset 0 ms). The message's first half stays on the still for now.
 - `mouth_check.py`'s lag figure read −417 ms on every part: the room tone in this track reads as constant voice, so compare `lips_move_s` with the phrase times instead.
-- **Score:** waiting for the user's vote.
+- **Score: 10/10 from the user** ("10/10 for the price, and it kept the original voice and sound too, so that's the one from now on"). MiniMax H3 is the default for lip sync from Dec 2026.
+
+**The first MiniMax batch (Dec 2026): ten takes, 138 s, 50,169 credits, all run at once** (scenes 4, 14a, 20b, 26 and 53a; flow "Festival Cut MiniMax H3 batch"):
+- **Sound:** every take played our track at 0 ms (correlation 0.9 and up on nearly every line). One came back with inverted polarity (−1.00); that's harmless, since `install_clip.py` matches loudness envelopes.
+- **Cuts:** most landed within 0.1 s. Others were 0.3 s early, 0.4 s late, and once 0.9 s late (b423, whose last line then drifted).
+- **Detecting cuts:** the ffmpeg scene check misses a cut between two shots of the same person in the same room (scene 4, scene 20b), so look at the frames.
+- **The user's review:**
+  - Nine installed: scene 4's first half; 14a b390, b407 and b430; 20b b519–b521 and b523; 26 b668; 53a b910 and b916.
+  - **b423 rejected: the parked car was moving.** Prompt "stationary".
+  - The train take (b668) was kept, but it showed British streets: name the location.
+- **How to run a batch:**
+  1. `shot-voice-track.ts` builds each block's track (speakers joined with `+`, `--to` for several shots).
+  2. `silencedetect` gives the phrase times.
+  3. Push all the tracks in one commit and attach them with the pictures to one flow.
+  4. Add one node per block, wire them all in one `creative_connect_flow_nodes` call, and set each prompt as a parts list.
+  5. Price everything with one `estimate_only`, then run once.
+  6. Download and check, send the raw takes to the user, and install only what they pass. The user reviews before anything is edited in.
 
 **Scene 14a, Vera and Jack in the car (nw_b379, pieces fc1–fc4), HeyGen Avatar 6 Turbo, 1080p:**
 - **Inputs:** two clips, one per setup. Vera at the wheel (`427-she-hadnt-thought-of-that.jpg`), fc1 → fc3, 14.7 s, 4,545 credits. Jack at the window over her shoulder (`426-forty-metres.jpg`), fc2 → fc4, 11.2 s, 3,636 credits. Each track holds only that actor's lines, at their film times.
@@ -103,7 +123,20 @@ A long single-picture clip pays for the cutaway seconds too, but it keeps the pe
 
 Scene 80's Ishida clips (b1349, b1351, b1352, b1360) were made one per beat before this rule was clear. The user kept them.
 
-## The method (the user's choice from Nov 2026)
+## The method (the user's choice from Dec 2026: MiniMax H3)
+
+**MiniMax H3 (`minimax-h3`, 768p) is the default** after scene 4's voicemail scored 10/10. The details are in "One generation per exchange" (above):
+- one take of up to 15 s per block of shots;
+- the block's pictures as references, each with a job, and the characters named;
+- one track of the block's lines (every speaker on camera in it), with the scene's room tone in the gaps;
+- every phrase and every cut timed in the prompt;
+- installed across the block's shots with `install_run_clip.py --any`.
+
+Check the clip's sound against the track (it should be the track, at 0 ms), where it cut, and the lips on the faces. A shot longer than 15 s takes two blocks, the second as a cut-in from another angle.
+
+HeyGen Avatar 6 Turbo is the fallback: for a face MiniMax won't render, or when only one picture and no cut is wanted. The HeyGen method below still holds for it.
+
+### The HeyGen method (the user's choice from Nov 2026, now the fallback)
 
 The passport-shot test settled it. The user found the result good, and better quality than before.
 1. **Track:** the speaker's lines at their film times, with the scene's room tone in the gaps. This is the track script's default. Silence works too: the eight earlier HeyGen clips all had silent gaps, including the 10/10 one. No shot has been made both ways, so neither is proven better. Room tone is the default because it's the scene's real sound and the user liked the result.
