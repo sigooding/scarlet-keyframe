@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Puts one whole-shot lip-sync clip into the Festival Cut.
 
-    python3 .claude/skills/whole-shot-lipsync/scripts/install_clip.py <track.mp3> <clip.mp4 or https URL> <slug> [--cut-from F] [--text "Vera: ..."]
+    python3 .claude/skills/whole-shot-lipsync/scripts/install_clip.py <track.mp3> <clip.mp4 or https URL> <slug> [--cut-from F] [--cut-to T] [--text "Vera: ..."]
 
 <track.mp3> is the voice track made by shot-voice-track.ts (its <track>.json sidecar names the shot and its length).
 The script checks that the clip's voice lines up with the track (loudness envelopes cross-correlated; a clip with no
@@ -12,13 +12,15 @@ A shot the festival already plays as pieces (another lip sync or a cutaway over 
 added as a cut over its own piece. A track made with --from N (the speaker's close-up over a shot whose picture doesn't
 show them) goes in as a cut from frame N to the shot's end; --cut-from F starts the cut later than the track did, skipping
 the clip's first frames (a lead-in made only so the model starts from rest). The shot's own video, if it has one, keeps
-playing up to the cut. --text sets the cut's caption. Then run `npm run build:festival-cut` and the festival tests.
+playing up to the cut. --cut-to T ends the cut at frame T of the shot instead of the shot's end: a shot longer than one
+take (MiniMax makes 15 s at most) is split into takes, each laid as a cut over its own frames (track --from A, --cut-to B).
+--text sets the cut's caption. Then run `npm run build:festival-cut` and the festival tests.
 """
 import json, os, subprocess, sys, tempfile
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
-args = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith("--") and sys.argv[i - 1] not in ("--cut-from", "--text")]
+args = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith("--") and sys.argv[i - 1] not in ("--cut-from", "--cut-to", "--text")]
 track, clip, slug = args[:3]
 meta = json.load(open(f"{track}.json"))
 beat, frames = meta["beatId"], int(meta["frames"])
@@ -27,7 +29,10 @@ cut_from = int(sys.argv[sys.argv.index("--cut-from") + 1]) if "--cut-from" in sy
 if not track_from <= cut_from < track_from + frames:
     sys.exit(f"--cut-from must fall inside the track's frames ({track_from}-{track_from + frames - 1})")
 skip = (cut_from - track_from) / 24        # lead-in to drop from the clip's start
-frames -= cut_from - track_from
+cut_to = int(sys.argv[sys.argv.index("--cut-to") + 1]) if "--cut-to" in sys.argv else None
+if cut_to is not None and not cut_from < cut_to <= track_from + frames:
+    sys.exit(f"--cut-to must fall after the cut's start and inside the track ({cut_from + 1}-{track_from + frames})")
+frames = (cut_to - cut_from) if cut_to is not None else frames - (cut_from - track_from)
 text = sys.argv[sys.argv.index("--text") + 1] if "--text" in sys.argv else f"{meta.get('speaker', '').title()}: lip sync"
 
 # a shot in a same-picture run gets one lip sync for the whole run (the user's rule), through install_run_clip.py --lipsync
@@ -83,7 +88,7 @@ F = f"{ROOT}/src/data/festival-cut.json"
 data = json.load(open(F, encoding="utf-8"))
 base = meta.get("baseId", beat)
 insert = next((i for i in data.get("inserts", []) if i["beatId"] == base), None)
-if meta.get("split") or meta.get("cut") or insert or cut_from:
+if meta.get("split") or meta.get("cut") or insert or cut_from or cut_to is not None:
     # The shot already plays as pieces (another lip sync or a cutaway over part of it): keep them, and lay this clip
     # over its own piece as one more cut, replacing only a cut it overlaps.
     start = cut_from
