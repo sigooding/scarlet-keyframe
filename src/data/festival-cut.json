@@ -4427,7 +4427,16 @@
   "nw_b1360": "/film/video/festival/lipsync-ishida-sakais-thing.mp4",
   "nw_b1136": "/film/video/festival/lipsync-driver-and-jack-run-1.mp4",
   "nw_b1138": "/film/video/festival/lipsync-driver-and-jack-run-2.mp4",
-  "nw_b1139": "/film/video/festival/lipsync-driver-and-jack-run-3.mp4"
+  "nw_b1139": "/film/video/festival/lipsync-driver-and-jack-run-3.mp4",
+  "nw_b90": "/film/video/festival/lipsync-vera-voicemail-its-me-again-1.mp4",
+  "nw_b519": "/film/video/festival/lipsync-jack-and-mara-i-called-her-a-coward-1.mp4",
+  "nw_b520": "/film/video/festival/lipsync-jack-and-mara-i-called-her-a-coward-2.mp4",
+  "nw_b521": "/film/video/festival/lipsync-jack-and-mara-i-called-her-a-coward-3.mp4",
+  "nw_b390": "/film/video/festival/lipsync-vera-and-jack-a-lifestyle.mp4",
+  "nw_b407": "/film/video/festival/lipsync-vera-and-jack-she-always-runs.mp4",
+  "nw_b430": "/film/video/festival/lipsync-jack-and-vera-thats-a-lie.mp4",
+  "nw_b668": "/film/video/festival/lipsync-vera-and-jack-the-lighter.mp4",
+  "nw_b916": "/film/video/festival/lipsync-harada-and-vera-which-detective.mp4"
  },
  "sfx": [
   {
@@ -5285,6 +5294,12 @@
    "beatId": "nw_b523",
    "cuts": [
     {
+     "from": 0,
+     "to": 309,
+     "picture": "video:/film/video/festival/lipsync-mara-they-have-my-passport.mp4",
+     "text": "Mara: lip sync"
+    },
+    {
      "from": 309,
      "to": 444,
      "picture": "/film/img/s20/437-vera-doesnt-know.jpg",
@@ -5332,8 +5347,14 @@
     {
      "from": 221,
      "to": 449,
-     "picture": "/film/img/s53a/469-what-they-are-told.jpg",
+     "picture": "video:/film/video/festival/lipsync-harada-and-vera-a-letter-from-lawyers-1.mp4",
      "text": "Harada at her desk."
+    },
+    {
+     "from": 449,
+     "to": 578,
+     "picture": "video:/film/video/festival/lipsync-harada-and-vera-a-letter-from-lawyers-2.mp4",
+     "text": "On her desk, a framed photograph of the journalist from the bar, laughing at an office party."
     }
    ]
   },
@@ -5803,6 +5824,12 @@
    "beatId": "nw_b91",
    "cuts": [
     {
+     "from": 0,
+     "to": 242,
+     "picture": "video:/film/video/festival/lipsync-vera-voicemail-its-me-again-2.mp4",
+     "text": "It's me again. I'm not angry anymore. I wasn't really angry then, either. Whatever that man wants, it doesn't matter."
+    },
+    {
      "from": 242,
      "to": 494,
      "picture": "video:/film/video/festival/lipsync-vera-voicemail-umbrella.mp4",
@@ -6030,6 +6057,49 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-harada-and-vera-a-letter-from-lawyers-1.mp4": {
+   "shot": "nw_b910~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s53a/297-harada-we-have-had-a-letter-from.mp3",
+     "atMs": -200
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-harada-and-vera-a-letter-from-lawyers-2.mp4": {
+   "shot": "nw_b910~fc2",
+   "lines": [
+    {
+     "voice": "/film/voice/s53a/297-harada-we-have-had-a-letter-from.mp3",
+     "atMs": -9700
+    },
+    {
+     "voice": "/film/voice/s53a/297-vera-the-police-say-it-s-a.mp3",
+     "atMs": 2500
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-harada-and-vera-which-detective.mp4": {
+   "shot": "nw_b916",
+   "lines": [
+    {
+     "voice": "/film/voice/s53a/297-harada-the-police-say-what-they-are.mp3",
+     "atMs": 0
+    },
+    {
+     "voice": "/film/voice/s53a/297-vera-did-he-say-who-he-was.mp3",
+     "atMs": 2792
+    },
+    {
+     "voice": "/film/voice/s53a/297-harada-one-o-clock-kanda-an-old.mp3",
+     "atMs": 5125
+    },
+    {
+     "voice": "/film/voice/s53a/297-vera-which-detective.mp3",
+     "atMs": 13375
+    }
+   ]
+  },
   "/film/video/festival/lipsync-ishida-did-she-mention-kanda-friends-there-work.mp4": {
    "shot": "nw_b151~fc1",
    "lines": [
@@ -6122,6 +6192,37 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-jack-and-mara-i-called-her-a-coward-1.mp4": {
+   "shot": "nw_b519",
+   "lines": [
+    {
+     "voice": "/film/voice/s20/194-jack-vera-doesn-t-know-you-went.mp3",
+     "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-mara-i-called-her-a-coward-2.mp4": {
+   "shot": "nw_b520",
+   "lines": [
+    {
+     "voice": "/film/voice/s20/284-mara-we-had-a-fight-about-it.mp3",
+     "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-mara-i-called-her-a-coward-3.mp4": {
+   "shot": "nw_b521",
+   "lines": [
+    {
+     "voice": "/film/voice/s20/284-jack-she-s-your-sister.mp3",
+     "atMs": 965
+    },
+    {
+     "voice": "/film/voice/s20/284-mara-urgently-they-have-my-purse-they.mp3",
+     "atMs": 2833
+    }
+   ]
+  },
   "/film/video/festival/lipsync-jack-and-mara-prove-it.mp4": {
    "shot": "nw_b498",
    "lines": [
@@ -6179,6 +6280,27 @@
     {
      "voice": "/film/voice/s53/221-jack-two-that-i-saw-masks-they.mp3",
      "atMs": 8958
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-vera-thats-a-lie.mp4": {
+   "shot": "nw_b430",
+   "lines": [
+    {
+     "voice": "/film/voice/s14a/343-jack-evenly-call-me-if-you-plan.mp3",
+     "atMs": 2583
+    },
+    {
+     "voice": "/film/voice/s14a/343-vera-evenly-i-will.mp3",
+     "atMs": 5875
+    },
+    {
+     "voice": "/film/voice/s14a/343-jack-dryly-that-s-a-lie.mp3",
+     "atMs": 7292
+    },
+    {
+     "voice": "/film/voice/s14a/343-vera-flatly-yes.mp3",
+     "atMs": 9292
     }
    ]
   },
@@ -6499,6 +6621,15 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-mara-they-have-my-passport.mp4": {
+   "shot": "nw_b523",
+   "lines": [
+    {
+     "voice": "/film/voice/s20/284-mara-urgently-they-have-my-purse-they.mp3",
+     "atMs": -583
+    }
+   ]
+  },
   "/film/video/festival/lipsync-mara-what-happened.mp4": {
    "shot": "nw_b1715~fc1",
    "lines": [
@@ -6594,6 +6725,73 @@
     {
      "voice": "/film/voice/s14/185-vera-since-she-was-little-it-s.mp3",
      "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-jack-a-lifestyle.mp4": {
+   "shot": "nw_b390",
+   "lines": [
+    {
+     "voice": "/film/voice/s14a/337-vera-dryly-you-were-eating-one-when.mp3",
+     "atMs": 3792
+    },
+    {
+     "voice": "/film/voice/s14a/337-jack-dryly-this-is-a-stakeout-nothing.mp3",
+     "atMs": 8583
+    },
+    {
+     "voice": "/film/voice/s14a/337-vera-gently-then-i-won-t-miss.mp3",
+     "atMs": 12167
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-jack-she-always-runs.mp4": {
+   "shot": "nw_b407",
+   "lines": [
+    {
+     "voice": "/film/voice/s14a/339-vera-weakly-i-told-her-she-always.mp3",
+     "atMs": 2467
+    },
+    {
+     "voice": "/film/voice/s14a/339-jack-evenly-you-said.mp3",
+     "atMs": 5625
+    },
+    {
+     "voice": "/film/voice/s14a/339-vera-voice-breaking-it-s-the-last.mp3",
+     "atMs": 7208
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-jack-the-lighter.mp4": {
+   "shot": "nw_b668",
+   "lines": [
+    {
+     "voice": "/film/voice/s26/257-vera-you-don-t-smoke.mp3",
+     "atMs": -200
+    },
+    {
+     "voice": "/film/voice/s26/257-jack-i-quit.mp3",
+     "atMs": 1750
+    },
+    {
+     "voice": "/film/voice/s26/257-vera-when.mp3",
+     "atMs": 3250
+    },
+    {
+     "voice": "/film/voice/s26/257-jack-twenty-years-ago.mp3",
+     "atMs": 4292
+    },
+    {
+     "voice": "/film/voice/s26/257-vera-and-you-still-carry-the-lighter.mp3",
+     "atMs": 6125
+    },
+    {
+     "voice": "/film/voice/s26/257-jack-habit.mp3",
+     "atMs": 8750
+    },
+    {
+     "voice": "/film/voice/s26/257-vera-that-s-not-a-habit-that.mp3",
+     "atMs": 10083
     }
    ]
   },
@@ -6775,6 +6973,19 @@
    "lines": [
     {
      "voice": "/film/voice/s6/58-vera-that-s-not-the-same-as.mp3",
+     "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-voicemail-its-me-again-1.mp4": {
+   "shot": "nw_b90",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-vera-voicemail-its-me-again-2.mp4": {
+   "shot": "nw_b91",
+   "lines": [
+    {
+     "voice": "/film/voice/s4/39-vera-tired-it-s-me-again-i.mp3",
      "atMs": 0
     }
    ]
