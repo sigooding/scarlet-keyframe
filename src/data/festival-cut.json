@@ -5798,6 +5798,17 @@
      "text": "Ishida: lip sync"
     }
    ]
+  },
+  {
+   "beatId": "nw_b91",
+   "cuts": [
+    {
+     "from": 242,
+     "to": 494,
+     "picture": "video:/film/video/festival/lipsync-vera-voicemail-umbrella.mp4",
+     "text": "Vera: lip sync"
+    }
+   ]
   }
  ],
  "dry": [
@@ -6765,6 +6776,19 @@
     {
      "voice": "/film/voice/s6/58-vera-that-s-not-the-same-as.mp3",
      "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-voicemail-umbrella.mp4": {
+   "shot": "nw_b91~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s4/39-vera-voice-breaking-you-left-your-umbrella.mp3",
+     "atMs": 167
+    },
+    {
+     "voice": "/film/voice/s4/39-vera-pleading-just-call-me-you-don.mp3",
+     "atMs": 3917
     }
    ]
   },

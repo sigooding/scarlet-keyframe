@@ -32,6 +32,7 @@ both pasted by the user in Nov 2026, the connector's own model guide, and what o
 - **One take per exchange** (the user's credit rule). The guides suggest iterating at 480p and delivering at 720p; do that
   only if the user asks for tests.
 - A `camera_fixed` flag showed on a new node (false) but isn't in the schema. Untested: lock the camera in words.
+- **Against MiniMax H3** (`minimax-h3`, scene 4, Nov 2026): it does the same job (pictures plus a track, its own cuts) for about 364 a second at 768p, five times cheaper than Flash. Its cuts landed within 0.08 s of the asked times, and its sound matched our track at 0.93–0.97. Seedance landed half a second early and matched at 0.76. MiniMax takes 5–15 s, Seedance up to 30 s. See the whole-shot-lipsync skill.
 
 ## Citing a reference in the prompt (tested Nov 2026)
 
