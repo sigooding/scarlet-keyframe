@@ -4449,7 +4449,11 @@
   "nw_b592": "/film/video/festival/lipsync-ishida-the-address.mp4",
   "nw_b593": "/film/video/festival/s23-the-lanterns-sway.mp4",
   "nw_b1567": "/film/video/festival/s95-taillights.mp4",
-  "nw_b224": "/film/video/festival/s10-the-railway-building.mp4"
+  "nw_b224": "/film/video/festival/s10-the-railway-building.mp4",
+  "nw_b636": "/film/video/festival/lipsync-vera-and-jack-whats-this.mp4",
+  "nw_b718": "/film/video/festival/lipsync-mrssakai-and-jack-the-police-already-came.mp4",
+  "nw_b732": "/film/video/festival/s29-jack-reads-the-receipt.mp4",
+  "nw_b985": "/film/video/festival/lipsync-mara-she-was-right-there.mp4"
  },
  "sfx": [
   {
@@ -4902,6 +4906,21 @@
    "fadeInMs": 1800,
    "fadeOutMs": 2500,
    "loop": true
+  }
+ ],
+ "music": [
+  {
+   "id": "fc_mus_bar_piano",
+   "lane": "music",
+   "src": "/film/audio/bad-guy-piano.mp3",
+   "anchorId": "nw_b1174",
+   "inMs": 187847,
+   "gain": 0.72,
+   "fadeInMs": 1500,
+   "fadeOutMs": 4000,
+   "untilAnchorId": "nw_b1190",
+   "maxMs": 42342,
+   "fileMs": 272424
   }
  ],
  "removeClips": [
@@ -5974,6 +5993,97 @@
      "text": "Ishida+Jack: lip sync"
     }
    ]
+  },
+  {
+   "beatId": "nw_b644",
+   "cuts": [
+    {
+     "from": 0,
+     "to": 287,
+     "picture": "video:/film/video/festival/lipsync-vera-she-used-to-stand-over-me.mp4",
+     "text": "Vera: lip sync"
+    },
+    {
+     "from": 287,
+     "to": 489,
+     "picture": "video:/film/video/festival/lipsync-jack-and-vera-she-sounds-like-she-was-right.mp4",
+     "text": "Jack+Vera: lip sync"
+    }
+   ]
+  },
+  {
+   "beatId": "nw_b726",
+   "cuts": [
+    {
+     "from": 0,
+     "to": 282,
+     "picture": "video:/film/video/festival/lipsync-mrssakai-he-started-going-to-temple.mp4",
+     "text": "Mrs Sakai: lip sync"
+    },
+    {
+     "from": 282,
+     "to": 506,
+     "picture": "video:/film/video/festival/lipsync-mrssakai-a-letter-in-english.mp4",
+     "text": "Mrs Sakai: lip sync"
+    },
+    {
+     "from": 506,
+     "to": 724,
+     "picture": "video:/film/video/festival/lipsync-mrssakai-when-the-doctor-told-him.mp4",
+     "text": "Mrs Sakai: lip sync"
+    }
+   ]
+  },
+  {
+   "beatId": "nw_b728",
+   "cuts": [
+    {
+     "from": 0,
+     "to": 274,
+     "picture": "video:/film/video/festival/lipsync-jack-and-mrssakai-every-january.mp4",
+     "text": "Jack+Mrs Sakai: lip sync"
+    },
+    {
+     "from": 274,
+     "to": 460,
+     "picture": "video:/film/video/festival/lipsync-mrssakai-he-left-these-here.mp4",
+     "text": "Mrs Sakai: lip sync"
+    }
+   ]
+  },
+  {
+   "beatId": "nw_b991",
+   "cuts": [
+    {
+     "from": 0,
+     "to": 286,
+     "picture": "video:/film/video/festival/lipsync-mara-and-jack-she-was-so-happy.mp4",
+     "text": "Mara+Jack: lip sync"
+    },
+    {
+     "from": 286,
+     "to": 528,
+     "picture": "video:/film/video/festival/lipsync-mara-i-want-my-sister.mp4",
+     "text": "Mara: lip sync"
+    }
+   ]
+  },
+  {
+   "beatId": "nw_b996",
+   "cuts": [
+    {
+     "from": 0,
+     "to": 259,
+     "picture": "video:/film/video/festival/lipsync-jack-moving-you-out-of-here.mp4",
+     "text": "Jack: lip sync"
+    },
+    {
+     "from": 259,
+     "to": 408,
+     "picture": "video:/film/video/festival/lipsync-mara-and-jack-and-then.mp4",
+     "text": "Mara+Jack: lip sync"
+    }
+   ]
   }
  ],
  "dry": [
@@ -6511,6 +6621,19 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-jack-and-mrssakai-every-january.mp4": {
+   "shot": "nw_b728",
+   "lines": [
+    {
+     "voice": "/film/voice/s29/273-jack-did-he-ever-pay-rent-on.mp3",
+     "atMs": -200
+    },
+    {
+     "voice": "/film/voice/s29/273-mrssakai-every-january-for-years.mp3",
+     "atMs": 5500
+    }
+   ]
+  },
   "/film/video/festival/lipsync-jack-and-vera-before-the-kiss.mp4": {
    "shot": "nw_b899",
    "lines": [
@@ -6568,6 +6691,23 @@
     {
      "voice": "/film/voice/s53/221-jack-two-that-i-saw-masks-they.mp3",
      "atMs": 8958
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-vera-she-sounds-like-she-was-right.mp4": {
+   "shot": "nw_b644~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s25a/288-jack-she-sounds-like-she-was-right.mp3",
+     "atMs": 333
+    },
+    {
+     "voice": "/film/voice/s25a/288-vera-was-pause-is-i-keep-saying.mp3",
+     "atMs": 2500
+    },
+    {
+     "voice": "/film/voice/s25a/288-jack-gently-is.mp3",
+     "atMs": 6917
     }
    ]
   },
@@ -6743,6 +6883,15 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-jack-moving-you-out-of-here.mp4": {
+   "shot": "nw_b996",
+   "lines": [
+    {
+     "voice": "/film/voice/s60/229-jack-tomorrow-night-i-m-moving-you.mp3",
+     "atMs": 1917
+    }
+   ]
+  },
   "/film/video/festival/lipsync-jack-no.mp4": {
    "shot": "nw_b1714",
    "lines": [
@@ -6824,6 +6973,32 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-mara-and-jack-and-then.mp4": {
+   "shot": "nw_b996~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s60/229-mara-and-then.mp3",
+     "atMs": 333
+    },
+    {
+     "voice": "/film/voice/s60/229-jack-and-then-i-tell-her-everything.mp3",
+     "atMs": 1625
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mara-and-jack-she-was-so-happy.mp4": {
+   "shot": "nw_b991",
+   "lines": [
+    {
+     "voice": "/film/voice/s60/229-mara-did-i-she-said-she-d.mp3",
+     "atMs": 0
+    },
+    {
+     "voice": "/film/voice/s60/229-jack-if-she-found-this-place-other.mp3",
+     "atMs": 8467
+    }
+   ]
+  },
   "/film/video/festival/lipsync-mara-did-he-kill-himself.mp4": {
    "shot": "nw_b1713~fc1",
    "lines": [
@@ -6848,6 +7023,19 @@
     {
      "voice": "/film/voice/s68/nw_b1720-mara-tell-vera.mp3",
      "atMs": 15
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mara-i-want-my-sister.mp4": {
+   "shot": "nw_b991~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s60/229-mara-i-know.mp3",
+     "atMs": 333
+    },
+    {
+     "voice": "/film/voice/s60/229-mara-find-what-it-opens-and-then.mp3",
+     "atMs": 1667
     }
    ]
   },
@@ -6879,6 +7067,15 @@
     {
      "voice": "/film/voice/s1/05-mara-tired-not-tonight.mp3",
      "atMs": 8
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mara-she-was-right-there.mp4": {
+   "shot": "nw_b985",
+   "lines": [
+    {
+     "voice": "/film/voice/s60/229-mara-she-was-right-there-she-was.mp3",
+     "atMs": 3833
     }
    ]
   },
@@ -6963,12 +7160,69 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-mrssakai-a-letter-in-english.mp4": {
+   "shot": "nw_b726~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s29/273-mrssakai-he-started-going-to-temple-last.mp3",
+     "atMs": -10042
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mrssakai-and-jack-the-police-already-came.mp4": {
+   "shot": "nw_b718",
+   "lines": [
+    {
+     "voice": "/film/voice/s29/206-mrssakai-we-haven-t-lived-together-in.mp3",
+     "atMs": 3050
+    },
+    {
+     "voice": "/film/voice/s29/206-jack-i-m-not-the-police.mp3",
+     "atMs": 8875
+    },
+    {
+     "voice": "/film/voice/s29/206-mrssakai-then-what-are-you.mp3",
+     "atMs": 10708
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mrssakai-he-left-these-here.mp4": {
+   "shot": "nw_b728~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s29/273-mrssakai-every-january-for-years.mp3",
+     "atMs": -5917
+    },
+    {
+     "voice": "/film/voice/s29/273-mrssakai-he-left-these-here-maybe-on.mp3",
+     "atMs": 4000
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mrssakai-he-started-going-to-temple.mp4": {
+   "shot": "nw_b726",
+   "lines": [
+    {
+     "voice": "/film/voice/s29/273-mrssakai-he-started-going-to-temple-last.mp3",
+     "atMs": 1708
+    }
+   ]
+  },
   "/film/video/festival/lipsync-mrssakai-quiet-grief.mp4": {
    "shot": "nw_b736",
    "lines": [
     {
      "voice": "/film/voice/s29/273-mrssakai-whatever-it-is-it-was-heavier.mp3",
      "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mrssakai-when-the-doctor-told-him.mp4": {
+   "shot": "nw_b726~fc2",
+   "lines": [
+    {
+     "voice": "/film/voice/s29/273-mrssakai-he-started-going-to-temple-last.mp3",
+     "atMs": -19375
     }
    ]
   },
@@ -7162,6 +7416,27 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-vera-and-jack-whats-this.mp4": {
+   "shot": "nw_b636",
+   "lines": [
+    {
+     "voice": "/film/voice/s25a/287-vera-what-s-this.mp3",
+     "atMs": 1500
+    },
+    {
+     "voice": "/film/voice/s25a/287-jack-breakfast.mp3",
+     "atMs": 3083
+    },
+    {
+     "voice": "/film/voice/s25a/287-vera-i-don-t-eat-breakfast.mp3",
+     "atMs": 4417
+    },
+    {
+     "voice": "/film/voice/s25a/287-jack-you-drink-coffee-until-the-afternoon.mp3",
+     "atMs": 6333
+    }
+   ]
+  },
   "/film/video/festival/lipsync-vera-at-the-wheel-1.mp4": {
    "shot": "nw_b379~fc1",
    "lines": [
@@ -7345,6 +7620,15 @@
     {
      "voice": "/film/voice/s6/324-vera-she-gave-me-two-when-she.mp3",
      "atMs": 300
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-she-used-to-stand-over-me.mp4": {
+   "shot": "nw_b644",
+   "lines": [
+    {
+     "voice": "/film/voice/s25a/288-vera-she-used-to-stand-over-me.mp3",
+     "atMs": 2000
     }
    ]
   },

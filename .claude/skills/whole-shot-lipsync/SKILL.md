@@ -155,6 +155,21 @@ A long single-picture clip pays for the cutaway seconds too, but it keeps the pe
 - **Acting from the prompt.** "Vera, drowsily, her cheek on her arms, eyes half closed … she falls asleep" (b566) came out as written.
 - **`breaths.ts` now stops at the clip's last frame.** Run a second time, it had pushed b411's cut past the end of its clip (204 → 216 → 228 on a 216-frame clip).
 
+**The fourth MiniMax batch (Dec 2026): fourteen takes, 55,990 credits.** It covered scene 25a (Vera and Jack at the counter, b636 and b644), scene 29 (Mrs Sakai's house, b718, b726 and b728) and scene 60 (Mara and Jack, b985, b991 and b996). Same flow.
+- **The user's review:** "the rest are all good". All fourteen went in, as 14 lip-sync pieces (141 lip syncs in step) plus one motion clip.
+- **The user's two notes to fix later** are in `docs/festival-fixes.md`, with the smaller things found in checking:
+  - 01: Vera already has the breakfast before Jack brings it.
+  - 02: Vera speaks across the counter, not turned slightly towards the camera.
+- **A prop that arrives must arrive on screen.** b636 opened on the reference insert of the counter "exactly as in that picture". That still already has the breakfast on it, so the plate is there before Jack brings it ("What's this?" / "Breakfast."). When a line or an action brings a prop in, describe the shot without it, and give its arrival a time even if the reference shows it in place: "the counter in front of Vera is bare; at 1.2 s Jack's hand slides the plate in".
+- **Keep a speaking face turned towards the camera.** b644's prompt had Vera "look up at the cooking show on the television" across the counter while she talked, so she spoke in profile. The user wants a speaker facing slightly towards the camera. Put the look near the lens, or say "three-quarter view, turned slightly towards the camera, eyes just off the lens".
+- **The model adds cuts of its own.** It added one each in b728's second take and b996's first, at about 7 s, in the middle of a line.
+  - An added cut can open on the framing the next take starts on, so the join between them has the same picture on both sides (b996 at frame 259).
+  - Before installing a split shot, compare the last frame of each take with the first frame of the next.
+- **A soft opening phrase can be lost.** b985's first, quiet phrase ("She was right there.") came out mumbled: the take's sound stops matching the track there, so the lips are made for the mumble, not the words.
+- **Check the sound with `scripts/sync_check.py <take> <track>`.** The track's room-tone bed leaves silencedetect no gaps to split on, so a phrase-by-phrase check merges whole lines and reads low.
+  - The script slides a 0.8 s window over every voiced stretch instead. It reads 0 ms on every window of a good take, and it lists the windows that don't match (b985: 3.6–5.2 s).
+- **A take's tail can cover the next shot.** b728's second take ran past Mrs Sakai's last line into Jack reading the receipt. That tail went over nw_b732, a shot with no voice, with `install_motion_clip.py nw_b732 <take> s29-jack-reads-the-receipt --start 7.75`.
+
 **Scene 14a, Vera and Jack in the car (nw_b379, pieces fc1–fc4), HeyGen Avatar 6 Turbo, 1080p:**
 - **Inputs:** two clips, one per setup. Vera at the wheel (`427-she-hadnt-thought-of-that.jpg`), fc1 → fc3, 14.7 s, 4,545 credits. Jack at the window over her shoulder (`426-forty-metres.jpg`), fc2 → fc4, 11.2 s, 3,636 credits. Each track holds only that actor's lines, at their film times.
 - **Result:** six lines across four cuts, every shown piece in step (mouth ratios 26.8, 68.4, 2.4 and 28.7; lips within 0.17 s of the voice). Installed with `install_run_clip.py --any` over the pieces, as insert cuts. Vera's look-down cue landed on time but under Jack's shot (see above).
@@ -344,6 +359,8 @@ It reads as calm listening, not a frozen still (measured with `scripts/idle_chec
 - the installer does the recording itself, through `scripts/lipsync-timings.ts --write <clip>`;
 - the festival test "keeps every lip sync in step with its voice" fails if any line moves by more than a frame;
 - `lipsync-timings.ts --check` lists any drift.
+
+**Before installing a MiniMax take, check its sound is the track:** `scripts/sync_check.py <take.mp4> <track.mp3>` (0 ms in every voiced window; a window that doesn't match is a word the model lost or changed).
 
 If the test fails, either put the line back, or remake that lip sync (new track, new clip) and install it again. Never just re-record the timing to make the test pass: the lips would still be off. All 44 clips were recorded in step in Nov 2026.
 

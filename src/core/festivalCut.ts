@@ -82,11 +82,13 @@ export interface FestivalMusicHandoff {
 
 export interface FestivalSound {
   id: string;
-  lane: "sfx" | "ambience";
+  lane: "sfx" | "ambience" | "music";
   src: string;
   anchorId: string;
   gain: number;
   offsetMs?: number;
+  /** where in the file it starts, ms (a piece joined part-way through, e.g. to land in step with the song after it) */
+  inMs?: number;
   fadeInMs?: number;
   fadeOutMs?: number;
   loop?: boolean;
@@ -130,6 +132,8 @@ export interface FestivalData {
   videoShots?: Record<string, string>;
   sfx?: FestivalSound[];
   ambience?: FestivalSound[];
+  /** music the festival adds: the bar pianist's Bad Guy in scene 72, joined so it runs into the full song in step */
+  music?: FestivalSound[];
   /** clip ids of the Director's Export that the festival mix drops (replaced by its own) */
   removeClips?: string[];
   /** clip id -> fields changed in the festival mix */
@@ -692,11 +696,12 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
     for (let i = a; i <= b; i += 1) frames += framesOf.get(order[i]) ?? 0;
     return (frames / FPS) * 1000;
   };
-  for (const sound of [...(DATA.sfx ?? []), ...(DATA.ambience ?? [])]) {
+  for (const sound of [...(DATA.sfx ?? []), ...(DATA.ambience ?? []), ...(DATA.music ?? [])]) {
     if (!framesOf.has(sound.anchorId)) continue;
     const offsetMs = sound.offsetMs ?? 0;
-    let durationMs = sound.untilAnchorId ? spanMs(sound.anchorId, sound.untilAnchorId) - offsetMs : (sound.fileMs ?? 0);
-    if (!sound.loop && sound.fileMs) durationMs = Math.min(durationMs, sound.fileMs);
+    const inMs = sound.inMs ?? 0;
+    let durationMs = sound.untilAnchorId ? spanMs(sound.anchorId, sound.untilAnchorId) - offsetMs : (sound.fileMs ?? 0) - inMs;
+    if (!sound.loop && sound.fileMs) durationMs = Math.min(durationMs, sound.fileMs - inMs);
     if (sound.maxMs) durationMs = Math.min(durationMs, sound.maxMs);
     if (!(durationMs > 0)) continue;
     audioClips.push({
@@ -705,7 +710,7 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
       src: sound.src,
       anchorId: sound.anchorId,
       offsetMs,
-      inMs: 0,
+      inMs,
       durationMs: Math.round(durationMs),
       gain: sound.gain,
       fadeInMs: sound.fadeInMs ?? 0,
@@ -747,4 +752,4 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
 export const FESTIVAL_DATA = DATA;
 
 /** Bump when the finishing code changes in a way the data does not show. */
-export const FESTIVAL_CODE_VERSION = 4;
+export const FESTIVAL_CODE_VERSION = 5;
