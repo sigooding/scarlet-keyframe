@@ -137,6 +137,7 @@ last.
   beats whose `audioUrl` is the line's file), unless the Festival Cut rewrote the line: then they're in `textPatches`
   in `src/data/festival-cut.json`. The times come from `shot-voice-track.ts … --to <last beat>`, in its printout and
   `<track>.json`.
+- **Outside, mention the rain** (the user's rule, Dec 2026). Say it is falling and the street is wet and shining, as the example below does ("at night in heavy rain… wet reflections"). Where the story has the rain stopped (scene 98), say that: wet streets, puddles, dripping eaves.
 - **Listening shots:** "Nobody speaks; only the rain." The track holds room tone there.
 - **The clip plays muted** over the film's own voices, so Seedance's sound only drives the mouths. Ask for "Audio: only
   the dialogue from [track], rain and distant traffic. No music."
