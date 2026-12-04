@@ -15,6 +15,8 @@ prices and the install scripts:
 
 **Known problems to fix later:** `docs/festival-fixes.md` holds the user's review notes on installed shots and open story questions. Check it before remaking a shot.
 
+**Timeline fits video (plan, Dec 2026):** the user would rather change the timeline to fit each take than bend takes to fit their shots ("i want smooth cuts not pauses you see"). `docs/timeline-fits-video-plan.md` holds the audit, the proposed rule, the code work and the decisions the user still has to make. The audit found 26 frozen endings before cuts, 18 s in all. Until those decisions are made, don't pad a take with held frames and don't let a shot outlast its clip. After installing any clip, run `npx vite-node scripts/festival/audit-video-fit.ts`.
+
 ## Rules that hold across sessions
 
 - **Credits.** Generations spend the user's ElevenLabs credits. Price first with `estimate_only`, make one take per shot, and never call a generation again to retry. When testing models, give each a different scene, so every test clip can go into the film.
