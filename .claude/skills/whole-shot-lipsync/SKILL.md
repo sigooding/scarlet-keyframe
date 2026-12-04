@@ -41,6 +41,7 @@ It holds every on-camera speaker's lines at their film times, with room tone bet
   - With two speakers, name both and say who says what, when ("Mara says… Vera says…"), each line timed.
   - It can cut away to an object mid-line (the phone, with "MARA" legible on its screen): the voice runs on over it.
   - **Say where it is: city, country, district.** "A commuter train on a rainy day" drew British suburbs past the window; the film is in Tokyo. Write "a Tokyo commuter train, the grey Japanese suburbs of west Tokyo sliding past" (the user's note, Dec 2026).
+  - **Mention the rain in every outside shot** (the user's rule, Dec 2026). Say it is falling and the street is wet and shining ("rain falls past the arch", "the road shining wet"), and put rain in the Audio line. Where the story has the rain stopped (scene 98), say that: wet streets, puddles, dripping eaves.
   - **A parked car: "stationary" is not enough.** Without it, batch one's b423 drove off down the street. In batch two the prompt said "the car is parked with the engine off and stays completely stationary the whole time: it never moves, nothing outside slides past the windows", and four of the five car takes still moved. The user rejected all four:
     - a view through the windscreen showed the road scrolling past;
     - in a two-shot from the front, the street slid by behind the car as if it were being tracked.
