@@ -31,8 +31,11 @@
 //    card after the credits is left out, so the film ends on the credits. The closing song comes up from under the
 //    last scene to full as the credits start and plays to its last note: the credits carry the film's own credit lines
 //    for the pictures and the engine, and a longer closing montage in story order, re-timed so they end as the song does.
-//  - Look. Grain and vignette are made consistent across the film; each scene keeps its grade. No flicker anywhere:
-//    the film-grade overlay's flicker is never switched on, and no light pulses faster than once in two seconds.
+//  - Look. No colour grade, noir lighting, vignette or light shafts anywhere (the user, Dec 2026): every picture plays
+//    in its own colours and light, without the export's grades (Tokyo noir, midnight teal, IMAX), its eye lights, blind
+//    slats, key slashes and rim lights, its darkened corners or its shafts of light. Grain is made consistent across
+//    the film. No flicker anywhere: the film-grade overlay's flicker is never switched on, and no light pulses faster
+//    than once in two seconds.
 //
 // Data: src/data/festival-cut.json, made by scripts/build-festival-cut.mjs. Code is pure: the input is never changed.
 
@@ -82,7 +85,7 @@ export interface FestivalMusicHandoff {
 
 export interface FestivalSound {
   id: string;
-  lane: "sfx" | "ambience" | "music";
+  lane: "sfx" | "ambience" | "music" | "voice";
   src: string;
   anchorId: string;
   gain: number;
@@ -120,7 +123,8 @@ export interface FestivalData {
   /** scenes played longer or shorter (scene id -> total frames): every shot keeps its share, the last takes the rounding */
   retimeScenes?: Record<string, number>;
   /** single shots played longer (beat id -> frames), e.g. for a longer video take. Only that shot changes: everything
-   *  after it plays later, and music or ambience laid across it plays on by the added time. Not for a split shot. */
+   *  after it plays later, and music or ambience laid across it plays on by the added time. A lengthened shot can also
+   *  be cut up (inserts): it is lengthened first, so its cutaways' frames count on the new length. */
   retimeShots?: Record<string, number>;
   /** a song the export plays low that comes up to full for the credits, and fades out with the last frame */
   musicHandoffs?: FestivalMusicHandoff[];
@@ -134,6 +138,9 @@ export interface FestivalData {
   ambience?: FestivalSound[];
   /** music the festival adds: the bar pianist's Bad Guy in scene 72, joined so it runs into the full song in step */
   music?: FestivalSound[];
+  /** lines the festival adds (the user's story fixes, e.g. Mara giving Jack the Sakai letter in scene 20): each one's
+   *  subtitle goes on its shot through textPatches. A rewritten line is not added here: it goes in clipPatches */
+  voices?: FestivalSound[];
   /** clip ids of the Director's Export that the festival mix drops (replaced by its own) */
   removeClips?: string[];
   /** clip id -> fields changed in the festival mix */
@@ -188,6 +195,34 @@ export interface FestivalReport {
   soundsAdded: number;
   soundsRemoved: number;
   cutawaysAdded: number;
+  gradesRemoved: number;
+  noirLightingRemoved: number;
+  vignettesRemoved: number;
+}
+
+/** What the festival takes off every scene and shot: the colour grade (its wash and filter), the film-stock grade, the
+ *  noir lighting (eye light, blind slats, key slash, rim light) and the vignette. The user, Dec 2026: "remove all the
+ *  noir lighting effects on festival version", "and any color grading", "remove vignette and light shafts". */
+export const FESTIVAL_REMOVED_LOOK_KEYS = [
+  "colorGrade",
+  "filmGrade",
+  "filmGradeStrength",
+  "hitchcockLighting",
+  "vignette",
+  "vignetteStrength",
+  "shaftsIntensity",
+] as const;
+
+/** A look with none of the above, and its light shafts switched off. Off, not taken off: a shot with lights draws shafts
+ *  unless `volumetricShafts` is false. */
+function plainLook(cinematic: AnyRecord, report: FestivalReport): AnyRecord {
+  if (cinematic.colorGrade) report.gradesRemoved += 1;
+  if (cinematic.hitchcockLighting) report.noirLightingRemoved += 1;
+  if (cinematic.vignette) report.vignettesRemoved += 1;
+  const out: AnyRecord = { ...cinematic };
+  for (const k of FESTIVAL_REMOVED_LOOK_KEYS) delete out[k];
+  out.volumetricShafts = false;
+  return out;
 }
 
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
@@ -428,6 +463,9 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
     soundsAdded: 0,
     soundsRemoved: 0,
     cutawaysAdded: 0,
+    gradesRemoved: 0,
+    noirLightingRemoved: 0,
+    vignettesRemoved: 0,
   };
   // Running order: a scene the festival leaves out is gone, and nothing leads to it.
   const dropped = new Set(DATA.dropScenes ?? []);
@@ -530,12 +568,11 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
       const frames = Math.max(1, framesOf.get(id) ?? Math.round(Number(beat.durationFrames) || 0));
       const cinematic: AnyRecord = { ...(beat.cinematic ?? {}) };
 
-      // Look: one grain and vignette across the feature; each scene keeps its grade. Never the "film grade" overlay:
-      // it carries a brightness flicker (2.6 times a second) and scratches, which made a viewer feel sick.
+      // Look: one grain across the feature (the grades, noir lighting, vignette and light shafts come off after this pass).
+      // Never the "film grade" overlay: it carries a brightness flicker (2.6 times a second) and scratches, which made a
+      // viewer feel sick.
       cinematic.grain = true;
       cinematic.grainOpacity = 0.045;
-      cinematic.vignette = true;
-      cinematic.vignetteStrength = Math.max(Number(cinematic.vignetteStrength) || 0, 0.32);
 
       // Motion: a real clip made from this picture. A video shot has no depth or cut-outs of its own.
       const video = DATA.videoShots?.[id];
@@ -649,6 +686,14 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
     }
   }
 
+  // Look: no colour grade, noir lighting, vignette or light shafts anywhere in the Festival Cut, so every picture and
+  // clip plays in its own colours and light. Every scene and every shot (video, card and cutaway too) loses them: a shot
+  // with no settings of its own plays its scene's. Grain, the practicals' glow and lens flares stay.
+  for (const scene of story.scenes) {
+    if (scene.cinematic) scene.cinematic = plainLook(scene.cinematic, report);
+    for (const beat of scene.dialogueBeats ?? []) if (beat.cinematic) beat.cinematic = plainLook(beat.cinematic, report);
+  }
+
   // Each shot's start, on the festival's clock.
   const startMs = new Map<string, number>();
   let elapsed = 0;
@@ -696,7 +741,7 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
     for (let i = a; i <= b; i += 1) frames += framesOf.get(order[i]) ?? 0;
     return (frames / FPS) * 1000;
   };
-  for (const sound of [...(DATA.sfx ?? []), ...(DATA.ambience ?? []), ...(DATA.music ?? [])]) {
+  for (const sound of [...(DATA.sfx ?? []), ...(DATA.ambience ?? []), ...(DATA.music ?? []), ...(DATA.voices ?? [])]) {
     if (!framesOf.has(sound.anchorId)) continue;
     const offsetMs = sound.offsetMs ?? 0;
     const inMs = sound.inMs ?? 0;
@@ -752,4 +797,4 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
 export const FESTIVAL_DATA = DATA;
 
 /** Bump when the finishing code changes in a way the data does not show. */
-export const FESTIVAL_CODE_VERSION = 5;
+export const FESTIVAL_CODE_VERSION = 8;

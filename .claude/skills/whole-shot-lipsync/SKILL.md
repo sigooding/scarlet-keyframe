@@ -226,7 +226,7 @@ The passport-shot test settled it. The user found the result good, and better qu
    - `minimax-h3`: pictures plus the track as references, its own cuts on time, about 364 a second at 768p (see "One generation per exchange").
    - `bytedance-seedance-v2.5` and `-flash`: several pictures plus audio with real action and its own cuts in one pass, but about 2,800 (Flash about 1,830) a second. Prompt it with the seedance-video skill.
 
-   Write the prompt from step 2's timings, e.g. *"She speaks. From 3.2 s to 5.0 s she stops and listens to him off-screen, a small nod, then answers."* Keep the camera still and the frame full 16:9: the app adds the shot's own camera move, grade and letterbox.
+   Write the prompt from step 2's timings, e.g. *"She speaks. From 3.2 s to 5.0 s she stops and listens to him off-screen, a small nod, then answers."* Keep the camera still and the frame full 16:9: the app adds the shot's own camera move and letterbox. It adds no grade or noir lighting (the Festival Cut plays every clip in its own colours, Dec 2026), so don't ask the model for one.
 
 5. **Install it.**
    ```bash
@@ -389,6 +389,12 @@ If a pair ever animates the wrong face, the fallbacks are:
 - Some shots already play as pieces (`<id>`, `<id>~fc1`, …) because a cutaway or another lip sync covers part of them; Jack's confession (nw_b1465) has two lip syncs back to back. The track script then says so and covers only that piece, and the installer adds the clip as a cut over it, keeping the other pieces. Never replace such a shot with one `videoShots` clip: the clip would be shorter than the shot and loop.
 - Budget: the user tops up credits by hand. Make one take per shot, and check one frame rather than the whole clip unless something is clearly wrong.
 - Lip-sync clips go in the Festival Cut only. The Director's Export (pictures only) is the original and stays untouched.
+- **A take whose opening framing is wrong, with no credits for video** (fix 01, Dec 2026: Vera already had the plate before Jack gave it to her). Patch the file itself:
+  - Find the take's own first cut from frame differences.
+  - Make a still of that framing as it should be. Here gpt-image-2.5-sunburst edited the reference insert, with the wide shot as the second reference (about 675 credits at 1K).
+  - Re-encode the take with the still over the frames before the cut, on a slow 3% push (zoompan on a 2x upscale), then the take's own frames from the cut on. Use libx264 crf 18, yuv420p, no audio, the same name. Check the frames after the cut still match the old file.
+  - A cutaway (`inserts`) cannot do this: no piece after a cutaway picks the take up where it was (a `video:` cut plays its clip from the start), so the lips would go out of step.
+  - `lipSyncTimings` stay as they are, since no frame moves.
 
 ## Scene 1 lip syncs with the user's reference close-ups (Nov 2026)
 

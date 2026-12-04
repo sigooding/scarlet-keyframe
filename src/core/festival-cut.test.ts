@@ -15,6 +15,7 @@ import {
   FESTIVAL_CUTOUT_DEPTH_START,
   FESTIVAL_DEPTH_END,
   FESTIVAL_DEPTH_START,
+  FESTIVAL_REMOVED_LOOK_KEYS,
   HANDHELD_SCENES,
   MAX_CUTOUTS,
   MAX_PARALLAX,
@@ -85,7 +86,8 @@ describe("The Festival Cut", () => {
         expect(pieces[0].captions, id).toEqual(rewritten ?? (gone.length ? (was.captions ?? []).filter((c) => !gone.includes(String(c.text))) : was.captions));
         continue;
       }
-      expect(pieces.reduce((t, p) => t + Number(p.durationFrames), 0), id).toBe(was.durationFrames);
+      // a shot lengthened and then cut up runs its new length; any other keeps the director's
+      expect(pieces.reduce((t, p) => t + Number(p.durationFrames), 0), id).toBe(data.retimeShots?.[id] ?? was.durationFrames);
       // put the pieces' captions back on the shot's own clock and re-join any caption a cut split in two
       const rebuilt: { text: string; inFrame: number; outFrame: number }[] = [];
       let offset = 0;
@@ -154,8 +156,10 @@ describe("The Festival Cut", () => {
     const exportOrder = [...was.keys()];
     const festivalBeats = new Map(beats(festival.story).map((b) => [String(b.id), b]));
     for (const [id, frames] of Object.entries(data.retimeShots ?? {})) {
-      expect(festivalBeats.get(id)?.durationFrames, id).toBe(frames);
-      expect((data.inserts ?? []).some((i) => i.beatId === id), `${id} is split: lengthen it before cutting it up`).toBe(false);
+      // the shot, or all its pieces when it is also cut up (lengthened first, then split), run the new length
+      let total = 0;
+      for (let n = 0; festivalBeats.has(cutawayPieceId(id, n)); n += 1) total += Number(festivalBeats.get(cutawayPieceId(id, n))!.durationFrames);
+      expect(total, id).toBe(frames);
       // a sound running past the shot ends the same distance into whatever comes after it
       const next = exportOrder[exportOrder.indexOf(id) + 1];
       for (const clip of exportCut.audioClips ?? []) {
@@ -352,7 +356,7 @@ describe("The Festival Cut", () => {
     const used = [...Object.values(data.depthByPicture), ...Object.values(videoShots)];
     for (const insert of data.inserts ?? []) for (const cut of insert.cuts) used.push(cut.picture.replace(/^video:/, ""));
     for (const c of Object.values(data.cutoutsByPicture ?? {})) used.push(c.depthMap, c.depthPlate, ...c.depthCutouts.map((x) => x.image));
-    for (const s of [...(data.sfx ?? []), ...(data.ambience ?? []), ...(data.music ?? [])]) for (const part of s.src.split("+")) if (part.includes("/")) used.push(part.replace(/^file:/, ""));
+    for (const s of [...(data.sfx ?? []), ...(data.ambience ?? []), ...(data.music ?? []), ...(data.voices ?? [])]) for (const part of s.src.split("+")) if (part.includes("/")) used.push(part.replace(/^file:/, ""));
     for (const patch of Object.values(data.clipPatches ?? {})) if (typeof patch.src === "string") used.push(patch.src);
     for (const p of used) {
       expect(existsSync(`public${p}`), p).toBe(true);
@@ -485,10 +489,40 @@ describe("The Festival Cut", () => {
     expect(at(hive) + hive.durationMs).toBeLessThan(at(bar));
   });
 
+  it("has Mara give Jack the Sakai letter: out of the sketchbook, onto the flour sack, back to him for Vera", () => {
+    // The user's story fix (Dec 2026): scene 18 never showed the letter leave the sketchbook, and nobody let Jack keep
+    // it, yet he leaves it at Vera's door in scenes 77-79. Now it is a promise he keeps.
+    const byId = new Map(beats(festival.story).map((b) => [String(b.id), b]));
+    const cutaway = (id: string) => byId.get(cutawayPieceId(id, 1));
+    // Scene 18: the first shot's second half is the letter drawn out of the back cover, before the letter itself.
+    expect(cutaway("nw_b479")?.background).toBe("/film/img/festival/cutaways/the-letter-in-the-back-cover.jpg");
+    // Scene 20: Jack lays it on the flour sack and asks why she was in Kanda; she answers with its story.
+    expect(cutaway("nw_b509")?.background).toBe("/film/img/festival/cutaways/jack-lays-the-letter-down.jpg");
+    expect((cutaway("nw_b509")?.captions ?? []).map((c) => c.text)).toContain("Why were you in Kanda, Mara?");
+    // The end of scene 20, lengthened for one new line: after "I promise." she slides the letter back to him.
+    const cut = data.inserts!.find((i) => i.beatId === "nw_b526")!.cuts[0];
+    expect(cutaway("nw_b526")?.background).toBe("/film/img/festival/cutaways/mara-gives-the-letter-back.jpg");
+    const clips = festival.audioClips ?? [];
+    const line = clips.find((c) => c.id === "fc_vox_mara_keep_it")!;
+    const promise = clips.find((c) => c.src === "/film/voice/s20/284-jack-i-promise.mp3")!;
+    expect(line.lane).toBe("voice");
+    expect(line.src).toBe("/film/voice/s20/284-mara-quietly-keep-it-give-it-to.mp3");
+    expect(line.anchorId).toBe(promise.anchorId);
+    // a beat after his promise, all of it on the cutaway, and more than half a second of the shot after it
+    expect(line.offsetMs - (promise.offsetMs + promise.durationMs)).toBeGreaterThan(500);
+    expect(line.offsetMs).toBeGreaterThanOrEqual((cut.from / 24) * 1000);
+    expect(line.offsetMs + line.durationMs).toBeLessThanOrEqual((cut.to / 24) * 1000);
+    expect((data.retimeShots!.nw_b526 / 24) * 1000 - (line.offsetMs + line.durationMs)).toBeGreaterThan(500);
+    // its subtitle carries her words while she says them
+    const caption = (cutaway("nw_b526")?.captions ?? []).find((c) => c.speaker === "MARA");
+    expect(caption?.text).toBe("Keep it. Give it to her when it's over.");
+    expect(Math.abs(caption!.inFrame + cut.from - (line.offsetMs / 1000) * 24)).toBeLessThanOrEqual(1);
+  });
+
   it("hangs every new sound on a real shot, and keeps the rain outside at Mara's service", () => {
     const ids = new Set(beats(festival.story).map((b) => String(b.id)));
     const added = (festival.audioClips ?? []).filter((c) => c.id.startsWith("fc_"));
-    expect(added.length).toBe((data.sfx ?? []).length + (data.ambience ?? []).length + (data.music ?? []).length);
+    expect(added.length).toBe((data.sfx ?? []).length + (data.ambience ?? []).length + (data.music ?? []).length + (data.voices ?? []).length);
     for (const c of added) {
       expect(ids.has(c.anchorId), c.anchorId).toBe(true);
       expect(c.durationMs).toBeGreaterThan(0);
@@ -522,13 +556,41 @@ describe("The Festival Cut", () => {
     expect(g.length).toBeLessThan(voices);
   });
 
-  it("never flickers: no film-grade overlay it did not already have, and no light pulsing faster than every 2 seconds", () => {
+  it("never flickers: no film-grade overlay, and no light pulsing faster than every 2 seconds", () => {
     for (const b of beats(festival.story)) {
       const was = exportBeats.get(String(b.id));
-      expect(Boolean(b.cinematic?.filmGrade), String(b.id)).toBe(Boolean(was?.cinematic?.filmGrade));
+      expect(Boolean(b.cinematic?.filmGrade), String(b.id)).toBe(false);
       if (was?.cinematic?.lights) continue;
       for (const l of (b.cinematic?.lights as { pulseSeconds: number }[] | undefined) ?? []) expect(l.pulseSeconds).toBeGreaterThanOrEqual(2);
     }
+  });
+
+  it("plays every picture in its own colours and light: no grade, film stock, noir lighting, vignette or light shafts", () => {
+    // the user, Dec 2026: "remove all the noir lighting effects on festival version", "and any color grading",
+    // "remove vignette and light shafts"
+    const looks = (s: StoryLike) =>
+      [...s.scenes.map((sc) => sc.cinematic), ...beats(s).map((b) => b.cinematic)].filter(Boolean) as Record<string, unknown>[];
+    for (const look of looks(festival.story)) {
+      for (const k of FESTIVAL_REMOVED_LOOK_KEYS) expect(look[k], k).toBeUndefined();
+      // shafts are drawn for any shot with lights unless switched off, so off it must say
+      expect(look.volumetricShafts, "volumetricShafts").toBe(false);
+    }
+    // what each frame actually plays (a shot with no settings of its own plays its scene's)
+    for (const f of buildKeyframes(festival.story)) {
+      expect(f.cinematic?.colorGrade, f.id).toBeFalsy();
+      expect(f.cinematic?.hitchcockLighting, f.id).toBeFalsy();
+      expect(f.cinematic?.vignette, f.id).toBeFalsy();
+      if (f.cinematic?.lights?.length || f.cinematic?.lightSource) expect(f.cinematic?.volumetricShafts, f.id).toBe(false);
+    }
+    // grain is texture and stays, and the practicals still glow
+    expect(beats(festival.story).filter((b) => b.cinematic?.grain).length).toBeGreaterThan(800);
+    expect(beats(festival.story).filter((b) => b.cinematic?.lights?.length).length).toBeGreaterThan(300);
+    // the Director's Export is the original: it keeps its grades, noir lighting, vignettes and shafts
+    const exported = looks(exportCut.story);
+    expect(exported.filter((look) => look.colorGrade).length).toBeGreaterThan(700);
+    expect(exported.filter((look) => look.hitchcockLighting).length).toBeGreaterThan(100);
+    expect(exported.filter((look) => look.vignette).length).toBeGreaterThan(700);
+    expect(exported.filter((look) => look.volumetricShafts === true).length).toBeGreaterThan(100);
   });
 
   it("a Festival Cut saved before an update is rebuilt, not restored (switching to it, or reopening the app)", () => {

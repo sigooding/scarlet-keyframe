@@ -2,16 +2,29 @@
 
 These are notes from the user's reviews. Each problem was let through for now and may be fixed later. Read this before remaking a shot, so the redo deals with it. Delete an item once it is fixed.
 
+## To finish later (Dec 2026)
+
+The user's word: "do what you can for now and add note to finish later", with images and voice only until more credits are added. What is left needs video:
+
+| Item | Shot | What to make | About |
+| --- | --- | --- | --- |
+| 02 | nw_b644, first take | Vera's lines again, facing the camera (below) | 4,400 credits (MiniMax H3, one take) |
+| 04, 09, 10, 11, 13 | see below | only if the user asks: they passed these | MiniMax H3, 4,000 to 5,000 each |
+| 01, letter | nw_b636, nw_b479, nw_b509, nw_b526 | optional: the stills below as real motion (Kling, LTX or MiniMax H3) | 1,000 to 3,000 each |
+
+The ElevenLabs connector would not show the credit balance (Dec 2026: "This connector requires additional permissions"). The user can reconnect it in the connector settings to fix that.
+
 ## Batch four lip syncs (MiniMax H3, Dec 2026)
 
 All fourteen takes went in on the user's word ("the rest are all good"). The numbers are the order of the review copies. The skill has the method and the lessons: `.claude/skills/whole-shot-lipsync/SKILL.md`, "The fourth MiniMax batch".
 
 ### The user's notes
 
-**01: scene 25a, nw_b636** (`lipsync-vera-and-jack-whats-this.mp4`)
-- Problem: Vera already has the breakfast in front of her before Jack gives it to her.
-- Cause: the take opens on the reference insert "exactly as in that picture", and that still has the plate on the counter already.
-- For a redo: open on the bare counter, with Jack's hand sliding the plate in on "What's this?" (about 1.2 s). Then cut to the wide shot, where he has just set it down.
+**01: scene 25a, nw_b636** (`lipsync-vera-and-jack-whats-this.mp4`). Patched with a still, Dec 2026.
+- Problem: Vera already had the breakfast in front of her before Jack gave it to her.
+- Cause: the take opened on the reference insert "exactly as in that picture", and that still has the plate on the counter already.
+- The patch: the take's first shot (frames 0 to 65, 2.75 s, to its own cut) is now a still of the same over-the-shoulder framing with the counter bare and Jack's hand bringing the plate in, on a slow push. "What's this?" plays over it, then the take's wide, where he is still holding it out. The still is in the file itself: a cutaway would have restarted the clip.
+- If the take is ever remade: open on the bare counter, with Jack's hand sliding the plate in on "What's this?" (about 1.5 s), then cut to the wide, where he holds it out.
 
 **02: scene 25a, nw_b644, first take** (`lipsync-vera-she-used-to-stand-over-me.mp4`, frames 0–287)
 - Problem: Vera talks looking across the counter. She should be facing slightly towards the camera.
@@ -34,23 +47,16 @@ The user passed these.
 
 ## Story
 
-**Mara never gives Jack the Sakai letter.** The user found this (Dec 2026). It is not decided yet, and suggestions are wanted, not edits.
+**The Sakai letter now goes from Mara to Jack** (fixed Dec 2026 with option 3, "both"). The user found the hole: Mara never gave Jack the letter, yet he leaves it at Vera's door in scenes 77–79.
 
-How the letter moves through the script:
-- **Scene 14:** Vera lets Jack borrow Mara's sketchbook.
-- **Scene 18:** Jack finds the letter tucked inside its back cover.
-- **Scene 20:** he gives the sketchbook back to Mara, who tells the letter's story ("I took it out [of the bin]") as if she doesn't know he has it.
-- **Scene 22:** the letter is in his coat.
-- **Scenes 77–79:** Jack leaves it at Vera's door with the notebook.
+How the letter moves now:
+- **Scene 18, nw_b479:** the first shot's second half (frames 72–144) is a cutaway: the sketchbook open at its back cover, and Jack drawing out the folded letter, crumpled once and smoothed flat (`/film/img/festival/cutaways/the-letter-in-the-back-cover.jpg`). Then the letter under the lamp, as before.
+- **Scene 20, nw_b509:** from frame 320 to the end of the shot, as Mara says "I know. I listen to them." and Jack asks "Why were you in Kanda, Mara?", his hand lays the letter on the flour sack (`jack-lays-the-letter-down.jpg`). She answers with its story ("He wrote to Vera. Mr. Sakai…").
+- **Scene 20, nw_b526:** the shot is 3.1 s longer (189 → 264 frames, `retimeShots`). After "Promise me." / "I promise." her hand slides the letter back to him (`mara-gives-the-letter-back.jpg`, frames 132–234), and she says one new line: **"Keep it. Give it to her when it's over."**
+  - The voice is `/film/voice/s20/284-mara-quietly-keep-it-give-it-to.mp3`, in her saved voice `2NE3noNVoL0UyxXHLs7w` (eleven_v4). It is in the festival's `voices`, with its subtitle in `textPatches`.
+  - The shot's two subtitles used to trail their voices by 0.8 and 1.7 s. They now start on the voices, so they don't overlap the new line.
+- **Scene 78:** the letter at Vera's door is now a promise Jack keeps after Mara's death.
 
-The gap in the film:
-- Scene 18 shows Jack turning the sketchbook's pages, then the letter already open on the desk. It never shows the letter coming out of the book.
-- Nobody ever says Jack may keep it.
-
-Options:
-1. **Show where it came from (no new lines).** Add one insert in scene 18, between "the last page" and "the letter": the back cover opens, and a small letter is tucked inside, creased as if crumpled and smoothed flat. Move the letter's caption onto the letter's close-up.
-2. **Make it a hand-over (one new line for Mara).**
-   - In scene 20, as Mara says "He wrote to Vera. Mr. Sakai…", Jack lays the letter on the flour sack.
-   - At the end of the scene she pushes it back to him: "Keep it. Give it to her when it's over."
-   - Scene 78, the letter at Vera's door, then becomes a promise he keeps after Mara's death.
-3. **Both.** This is the clearest version.
+Still open:
+- In the take, "Keep it." comes out whispered, then "Give it to her — when it's over." is spoken. If the user wants it all spoken, re-record it (about 70 credits, one take, then replace the file).
+- The new line is in the Festival Cut only. The screenplay and boards in PlayFrame don't have it yet.

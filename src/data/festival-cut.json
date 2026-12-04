@@ -8,8 +8,11 @@
   "/film/img/export/upload-ad6167a3-45aa-496c-80ab-d0136755ebd1.jpg": "/film/depth/export/upload-ad6167a3-45aa-496c-80ab-d0136755ebd1/depth.png",
   "/film/img/export/upload-f7e921f4-d3c6-4ba1-9143-f2c6d31f9845.jpg": "/film/depth/export/upload-f7e921f4-d3c6-4ba1-9143-f2c6d31f9845/depth.png",
   "/film/img/festival/cutaways/ishida-on-the-phone.jpg": "/film/depth/festival/cutaways/ishida-on-the-phone/depth.png",
+  "/film/img/festival/cutaways/jack-lays-the-letter-down.jpg": "/film/depth/festival/cutaways/jack-lays-the-letter-down/depth.png",
+  "/film/img/festival/cutaways/mara-gives-the-letter-back.jpg": "/film/depth/festival/cutaways/mara-gives-the-letter-back/depth.png",
   "/film/img/festival/cutaways/okada-with-the-crate.jpg": "/film/depth/festival/cutaways/okada-with-the-crate/depth.png",
   "/film/img/festival/cutaways/the-hive-balconies.jpg": "/film/depth/festival/cutaways/the-hive-balconies/depth.png",
+  "/film/img/festival/cutaways/the-letter-in-the-back-cover.jpg": "/film/depth/festival/cutaways/the-letter-in-the-back-cover/depth.png",
   "/film/img/festival/cutaways/vera-at-the-counter.jpg": "/film/depth/festival/cutaways/vera-at-the-counter/depth.png",
   "/film/img/festival/s1/386-the-puddle-leaking-blood-r1.jpg": "/film/depth/festival/s1/386-the-puddle-leaking-blood-r1/depth.png",
   "/film/img/festival/s26/537-in-his-palm-r1.jpg": "/film/depth/festival/s26/537-in-his-palm-r1/depth.png",
@@ -4923,6 +4926,19 @@
    "fileMs": 272424
   }
  ],
+ "voices": [
+  {
+   "id": "fc_vox_mara_keep_it",
+   "lane": "voice",
+   "src": "/film/voice/s20/284-mara-quietly-keep-it-give-it-to.mp3",
+   "anchorId": "nw_b526",
+   "offsetMs": 6100,
+   "gain": 1,
+   "fadeInMs": 12,
+   "fadeOutMs": 24,
+   "fileMs": 3370
+  }
+ ],
  "removeClips": [
   "ac_amb_865",
   "ac_vox_731"
@@ -6082,6 +6098,39 @@
      "to": 408,
      "picture": "video:/film/video/festival/lipsync-mara-and-jack-and-then.mp4",
      "text": "Mara+Jack: lip sync"
+    }
+   ]
+  },
+  {
+   "beatId": "nw_b479",
+   "cuts": [
+    {
+     "from": 72,
+     "to": 144,
+     "picture": "/film/img/festival/cutaways/the-letter-in-the-back-cover.jpg",
+     "text": "Inside the sketchbook's back cover, a folded letter, crumpled once and smoothed flat. Jack draws it out."
+    }
+   ]
+  },
+  {
+   "beatId": "nw_b509",
+   "cuts": [
+    {
+     "from": 320,
+     "to": 439,
+     "picture": "/film/img/festival/cutaways/jack-lays-the-letter-down.jpg",
+     "text": "Jack lays the letter on the flour sack between them."
+    }
+   ]
+  },
+  {
+   "beatId": "nw_b526",
+   "cuts": [
+    {
+     "from": 132,
+     "to": 234,
+     "picture": "/film/img/festival/cutaways/mara-gives-the-letter-back.jpg",
+     "text": "Mara slides the letter back across the sack to him."
     }
    ]
   }
@@ -7755,12 +7804,38 @@
   },
   "nw_b1360": {
    "text": "Sakai's thing. Where is it?"
+  },
+  "nw_b526": {
+   "captions": [
+    {
+     "text": "Promise me.",
+     "inFrame": 34,
+     "outFrame": 73,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "I promise.",
+     "inFrame": 97,
+     "outFrame": 136,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "Keep it. Give it to her when it's over.",
+     "inFrame": 146,
+     "outFrame": 234,
+     "speaker": "MARA",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
   "nw_title": 1376
  },
  "retimeShots": {
-  "nw_b9": 120
+  "nw_b9": 120,
+  "nw_b526": 264
  }
 }
