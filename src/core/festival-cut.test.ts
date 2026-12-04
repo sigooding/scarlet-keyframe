@@ -15,6 +15,7 @@ import {
   FESTIVAL_CUTOUT_DEPTH_START,
   FESTIVAL_DEPTH_END,
   FESTIVAL_DEPTH_START,
+  FESTIVAL_UNGRADED_KEYS,
   HANDHELD_SCENES,
   MAX_CUTOUTS,
   MAX_PARALLAX,
@@ -555,13 +556,31 @@ describe("The Festival Cut", () => {
     expect(g.length).toBeLessThan(voices);
   });
 
-  it("never flickers: no film-grade overlay it did not already have, and no light pulsing faster than every 2 seconds", () => {
+  it("never flickers: no film-grade overlay, and no light pulsing faster than every 2 seconds", () => {
     for (const b of beats(festival.story)) {
       const was = exportBeats.get(String(b.id));
-      expect(Boolean(b.cinematic?.filmGrade), String(b.id)).toBe(Boolean(was?.cinematic?.filmGrade));
+      expect(Boolean(b.cinematic?.filmGrade), String(b.id)).toBe(false);
       if (was?.cinematic?.lights) continue;
       for (const l of (b.cinematic?.lights as { pulseSeconds: number }[] | undefined) ?? []) expect(l.pulseSeconds).toBeGreaterThanOrEqual(2);
     }
+  });
+
+  it("plays every picture in its own colours and light: no colour grade, film stock or noir lighting anywhere", () => {
+    // the user, Dec 2026: "remove all the noir lighting effects on festival version", "and any color grading"
+    const looks = (s: StoryLike) =>
+      [...s.scenes.map((sc) => sc.cinematic), ...beats(s).map((b) => b.cinematic)].filter(Boolean) as Record<string, unknown>[];
+    for (const look of looks(festival.story)) for (const k of FESTIVAL_UNGRADED_KEYS) expect(look[k], k).toBeUndefined();
+    // what each frame actually plays (a shot with no settings of its own plays its scene's)
+    for (const f of buildKeyframes(festival.story)) {
+      expect(f.cinematic?.colorGrade, f.id).toBeFalsy();
+      expect(f.cinematic?.hitchcockLighting, f.id).toBeFalsy();
+    }
+    // grain and vignette are texture, not grade: they stay
+    expect(beats(festival.story).filter((b) => b.cinematic?.vignette && b.cinematic?.grain).length).toBeGreaterThan(800);
+    // the Director's Export is the original: it keeps its grades and its noir lighting
+    const exported = looks(exportCut.story);
+    expect(exported.filter((look) => look.colorGrade).length).toBeGreaterThan(700);
+    expect(exported.filter((look) => look.hitchcockLighting).length).toBeGreaterThan(100);
   });
 
   it("a Festival Cut saved before an update is rebuilt, not restored (switching to it, or reopening the app)", () => {

@@ -31,8 +31,10 @@
 //    card after the credits is left out, so the film ends on the credits. The closing song comes up from under the
 //    last scene to full as the credits start and plays to its last note: the credits carry the film's own credit lines
 //    for the pictures and the engine, and a longer closing montage in story order, re-timed so they end as the song does.
-//  - Look. Grain and vignette are made consistent across the film; each scene keeps its grade. No flicker anywhere:
-//    the film-grade overlay's flicker is never switched on, and no light pulses faster than once in two seconds.
+//  - Look. No colour grade and no noir lighting anywhere (the user, Dec 2026): every picture plays in its own colours,
+//    without the export's grades (Tokyo noir, midnight teal, IMAX) or its eye lights, blind slats, key slashes and rim
+//    lights. Grain and vignette are made consistent across the film. No flicker anywhere: the film-grade overlay's
+//    flicker is never switched on, and no light pulses faster than once in two seconds.
 //
 // Data: src/data/festival-cut.json, made by scripts/build-festival-cut.mjs. Code is pure: the input is never changed.
 
@@ -192,6 +194,21 @@ export interface FestivalReport {
   soundsAdded: number;
   soundsRemoved: number;
   cutawaysAdded: number;
+  gradesRemoved: number;
+  noirLightingRemoved: number;
+}
+
+/** What the festival takes off every scene and shot: the colour grade (its wash and filter), the film-stock grade and
+ *  the noir lighting (eye light, blind slats, key slash, rim light). The user, Dec 2026: "remove all the noir lighting
+ *  effects on festival version", "and any color grading". */
+export const FESTIVAL_UNGRADED_KEYS = ["colorGrade", "filmGrade", "filmGradeStrength", "hitchcockLighting"] as const;
+
+function ungraded(cinematic: AnyRecord, report: FestivalReport): AnyRecord {
+  if (cinematic.colorGrade) report.gradesRemoved += 1;
+  if (cinematic.hitchcockLighting) report.noirLightingRemoved += 1;
+  const out: AnyRecord = { ...cinematic };
+  for (const k of FESTIVAL_UNGRADED_KEYS) delete out[k];
+  return out;
 }
 
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
@@ -432,6 +449,8 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
     soundsAdded: 0,
     soundsRemoved: 0,
     cutawaysAdded: 0,
+    gradesRemoved: 0,
+    noirLightingRemoved: 0,
   };
   // Running order: a scene the festival leaves out is gone, and nothing leads to it.
   const dropped = new Set(DATA.dropScenes ?? []);
@@ -534,8 +553,9 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
       const frames = Math.max(1, framesOf.get(id) ?? Math.round(Number(beat.durationFrames) || 0));
       const cinematic: AnyRecord = { ...(beat.cinematic ?? {}) };
 
-      // Look: one grain and vignette across the feature; each scene keeps its grade. Never the "film grade" overlay:
-      // it carries a brightness flicker (2.6 times a second) and scratches, which made a viewer feel sick.
+      // Look: one grain and vignette across the feature (the grades and noir lighting come off after this pass). Never
+      // the "film grade" overlay: it carries a brightness flicker (2.6 times a second) and scratches, which made a viewer
+      // feel sick.
       cinematic.grain = true;
       cinematic.grainOpacity = 0.045;
       cinematic.vignette = true;
@@ -653,6 +673,14 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
     }
   }
 
+  // Look: no colour grade and no noir lighting anywhere in the Festival Cut, so every picture and clip plays in its own
+  // colours and light. Every scene and every shot (video, card and cutaway too) loses them: a shot with no settings of
+  // its own plays its scene's. Grain, vignette, the practicals' glow, flares and light shafts are not grades and stay.
+  for (const scene of story.scenes) {
+    if (scene.cinematic) scene.cinematic = ungraded(scene.cinematic, report);
+    for (const beat of scene.dialogueBeats ?? []) if (beat.cinematic) beat.cinematic = ungraded(beat.cinematic, report);
+  }
+
   // Each shot's start, on the festival's clock.
   const startMs = new Map<string, number>();
   let elapsed = 0;
@@ -756,4 +784,4 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
 export const FESTIVAL_DATA = DATA;
 
 /** Bump when the finishing code changes in a way the data does not show. */
-export const FESTIVAL_CODE_VERSION = 6;
+export const FESTIVAL_CODE_VERSION = 7;

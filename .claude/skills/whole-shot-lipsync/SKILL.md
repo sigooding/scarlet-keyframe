@@ -226,7 +226,7 @@ The passport-shot test settled it. The user found the result good, and better qu
    - `minimax-h3`: pictures plus the track as references, its own cuts on time, about 364 a second at 768p (see "One generation per exchange").
    - `bytedance-seedance-v2.5` and `-flash`: several pictures plus audio with real action and its own cuts in one pass, but about 2,800 (Flash about 1,830) a second. Prompt it with the seedance-video skill.
 
-   Write the prompt from step 2's timings, e.g. *"She speaks. From 3.2 s to 5.0 s she stops and listens to him off-screen, a small nod, then answers."* Keep the camera still and the frame full 16:9: the app adds the shot's own camera move, grade and letterbox.
+   Write the prompt from step 2's timings, e.g. *"She speaks. From 3.2 s to 5.0 s she stops and listens to him off-screen, a small nod, then answers."* Keep the camera still and the frame full 16:9: the app adds the shot's own camera move and letterbox. It adds no grade or noir lighting (the Festival Cut plays every clip in its own colours, Dec 2026), so don't ask the model for one.
 
 5. **Install it.**
    ```bash
