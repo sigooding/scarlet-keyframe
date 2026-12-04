@@ -82,7 +82,7 @@ export interface FestivalMusicHandoff {
 
 export interface FestivalSound {
   id: string;
-  lane: "sfx" | "ambience" | "music";
+  lane: "sfx" | "ambience" | "music" | "voice";
   src: string;
   anchorId: string;
   gain: number;
@@ -120,7 +120,8 @@ export interface FestivalData {
   /** scenes played longer or shorter (scene id -> total frames): every shot keeps its share, the last takes the rounding */
   retimeScenes?: Record<string, number>;
   /** single shots played longer (beat id -> frames), e.g. for a longer video take. Only that shot changes: everything
-   *  after it plays later, and music or ambience laid across it plays on by the added time. Not for a split shot. */
+   *  after it plays later, and music or ambience laid across it plays on by the added time. A lengthened shot can also
+   *  be cut up (inserts): it is lengthened first, so its cutaways' frames count on the new length. */
   retimeShots?: Record<string, number>;
   /** a song the export plays low that comes up to full for the credits, and fades out with the last frame */
   musicHandoffs?: FestivalMusicHandoff[];
@@ -134,6 +135,9 @@ export interface FestivalData {
   ambience?: FestivalSound[];
   /** music the festival adds: the bar pianist's Bad Guy in scene 72, joined so it runs into the full song in step */
   music?: FestivalSound[];
+  /** lines the festival adds (the user's story fixes, e.g. Mara giving Jack the Sakai letter in scene 20): each one's
+   *  subtitle goes on its shot through textPatches. A rewritten line is not added here: it goes in clipPatches */
+  voices?: FestivalSound[];
   /** clip ids of the Director's Export that the festival mix drops (replaced by its own) */
   removeClips?: string[];
   /** clip id -> fields changed in the festival mix */
@@ -696,7 +700,7 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
     for (let i = a; i <= b; i += 1) frames += framesOf.get(order[i]) ?? 0;
     return (frames / FPS) * 1000;
   };
-  for (const sound of [...(DATA.sfx ?? []), ...(DATA.ambience ?? []), ...(DATA.music ?? [])]) {
+  for (const sound of [...(DATA.sfx ?? []), ...(DATA.ambience ?? []), ...(DATA.music ?? []), ...(DATA.voices ?? [])]) {
     if (!framesOf.has(sound.anchorId)) continue;
     const offsetMs = sound.offsetMs ?? 0;
     const inMs = sound.inMs ?? 0;
@@ -752,4 +756,4 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
 export const FESTIVAL_DATA = DATA;
 
 /** Bump when the finishing code changes in a way the data does not show. */
-export const FESTIVAL_CODE_VERSION = 5;
+export const FESTIVAL_CODE_VERSION = 6;
