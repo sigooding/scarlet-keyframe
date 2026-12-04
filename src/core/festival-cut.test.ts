@@ -15,7 +15,7 @@ import {
   FESTIVAL_CUTOUT_DEPTH_START,
   FESTIVAL_DEPTH_END,
   FESTIVAL_DEPTH_START,
-  FESTIVAL_UNGRADED_KEYS,
+  FESTIVAL_REMOVED_LOOK_KEYS,
   HANDHELD_SCENES,
   MAX_CUTOUTS,
   MAX_PARALLAX,
@@ -565,22 +565,32 @@ describe("The Festival Cut", () => {
     }
   });
 
-  it("plays every picture in its own colours and light: no colour grade, film stock or noir lighting anywhere", () => {
-    // the user, Dec 2026: "remove all the noir lighting effects on festival version", "and any color grading"
+  it("plays every picture in its own colours and light: no grade, film stock, noir lighting, vignette or light shafts", () => {
+    // the user, Dec 2026: "remove all the noir lighting effects on festival version", "and any color grading",
+    // "remove vignette and light shafts"
     const looks = (s: StoryLike) =>
       [...s.scenes.map((sc) => sc.cinematic), ...beats(s).map((b) => b.cinematic)].filter(Boolean) as Record<string, unknown>[];
-    for (const look of looks(festival.story)) for (const k of FESTIVAL_UNGRADED_KEYS) expect(look[k], k).toBeUndefined();
+    for (const look of looks(festival.story)) {
+      for (const k of FESTIVAL_REMOVED_LOOK_KEYS) expect(look[k], k).toBeUndefined();
+      // shafts are drawn for any shot with lights unless switched off, so off it must say
+      expect(look.volumetricShafts, "volumetricShafts").toBe(false);
+    }
     // what each frame actually plays (a shot with no settings of its own plays its scene's)
     for (const f of buildKeyframes(festival.story)) {
       expect(f.cinematic?.colorGrade, f.id).toBeFalsy();
       expect(f.cinematic?.hitchcockLighting, f.id).toBeFalsy();
+      expect(f.cinematic?.vignette, f.id).toBeFalsy();
+      if (f.cinematic?.lights?.length || f.cinematic?.lightSource) expect(f.cinematic?.volumetricShafts, f.id).toBe(false);
     }
-    // grain and vignette are texture, not grade: they stay
-    expect(beats(festival.story).filter((b) => b.cinematic?.vignette && b.cinematic?.grain).length).toBeGreaterThan(800);
-    // the Director's Export is the original: it keeps its grades and its noir lighting
+    // grain is texture and stays, and the practicals still glow
+    expect(beats(festival.story).filter((b) => b.cinematic?.grain).length).toBeGreaterThan(800);
+    expect(beats(festival.story).filter((b) => b.cinematic?.lights?.length).length).toBeGreaterThan(300);
+    // the Director's Export is the original: it keeps its grades, noir lighting, vignettes and shafts
     const exported = looks(exportCut.story);
     expect(exported.filter((look) => look.colorGrade).length).toBeGreaterThan(700);
     expect(exported.filter((look) => look.hitchcockLighting).length).toBeGreaterThan(100);
+    expect(exported.filter((look) => look.vignette).length).toBeGreaterThan(700);
+    expect(exported.filter((look) => look.volumetricShafts === true).length).toBeGreaterThan(100);
   });
 
   it("a Festival Cut saved before an update is rebuilt, not restored (switching to it, or reopening the app)", () => {
