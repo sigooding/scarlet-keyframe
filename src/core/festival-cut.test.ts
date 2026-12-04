@@ -352,7 +352,7 @@ describe("The Festival Cut", () => {
     const used = [...Object.values(data.depthByPicture), ...Object.values(videoShots)];
     for (const insert of data.inserts ?? []) for (const cut of insert.cuts) used.push(cut.picture.replace(/^video:/, ""));
     for (const c of Object.values(data.cutoutsByPicture ?? {})) used.push(c.depthMap, c.depthPlate, ...c.depthCutouts.map((x) => x.image));
-    for (const s of [...(data.sfx ?? []), ...(data.ambience ?? [])]) for (const part of s.src.split("+")) if (part.includes("/")) used.push(part.replace(/^file:/, ""));
+    for (const s of [...(data.sfx ?? []), ...(data.ambience ?? []), ...(data.music ?? [])]) for (const part of s.src.split("+")) if (part.includes("/")) used.push(part.replace(/^file:/, ""));
     for (const patch of Object.values(data.clipPatches ?? {})) if (typeof patch.src === "string") used.push(patch.src);
     for (const p of used) {
       expect(existsSync(`public${p}`), p).toBe(true);
@@ -448,10 +448,47 @@ describe("The Festival Cut", () => {
     expect(lit).toBeGreaterThan(200);
   });
 
+  it("runs the bar pianist's Bad Guy into the full song, in step and in key", () => {
+    // Scene 72: "The pianist plays something slow. The same old ballad from the neighbour's radio, only now on a piano,
+    // stripped of its words." Then "Vera doesn't move. The piano plays on." as the song comes in. The piano starts on the
+    // bar's first frame from the place in its file whose bars match the song's opening, so the two meet beat for beat
+    // and in key, and it fades out under the song's first bars.
+    const clips = festival.audioClips ?? [];
+    const bar = clips.find((c) => c.id === "fc_mus_bar_piano")!;
+    expect(bar.lane).toBe("music");
+    expect(bar.src).toBe("/film/audio/bad-guy-piano.mp3");
+    const frames = buildKeyframes(festival.story);
+    const startMs = new Map<string, number>();
+    let t = 0;
+    for (const f of frames) {
+      if (!startMs.has(String(f.beat.id))) startMs.set(String(f.beat.id), t);
+      t += (clipFrames(f) / 24) * 1000;
+    }
+    const at = (c: { anchorId: string; offsetMs: number }) => startMs.get(c.anchorId)! + c.offsetMs;
+    const first = frames.findIndex((f) => String(f.beat.id) === bar.anchorId);
+    expect(frames[first].sceneId).not.toBe(frames[first - 1].sceneId); // the bar's first shot
+    expect(bar.offsetMs).toBe(0);
+    const song = clips.find((c) => c.lane === "music" && c.src === "/film/audio/bad-guy.mp3" &&
+      at(c) > at(bar) && at(c) < at(bar) + bar.durationMs)!;
+    expect(song).toBeDefined();
+    // The piano is 223.889 s into its file as the song starts, so the song's first beat (3.76 s in) meets the piano's
+    // beat at 227.65 s. A shot retimed between the two would put them out of step: move the piano's inMs with it.
+    expect(Math.abs(bar.inMs + (at(song) - at(bar)) - 223889)).toBeLessThan(20);
+    // It plays on past the song's first beat and fades out by 6.3 s in, before their harmonies part.
+    const overlap = at(bar) + bar.durationMs - at(song);
+    expect(overlap).toBeGreaterThan(song.inMs + 3762 + 1000);
+    expect(overlap).toBeLessThanOrEqual(6400);
+    expect(bar.fadeOutMs).toBeGreaterThanOrEqual(3000);
+    expect(bar.fadeOutMs).toBeLessThan(overlap);
+    // The Hive score still ends on Kaneko, as the export has it: the bar's piano is the pianist's, not that cue.
+    const hive = clips.find((c) => c.id === "ac_mus_770-after-handset")!;
+    expect(at(hive) + hive.durationMs).toBeLessThan(at(bar));
+  });
+
   it("hangs every new sound on a real shot, and keeps the rain outside at Mara's service", () => {
     const ids = new Set(beats(festival.story).map((b) => String(b.id)));
     const added = (festival.audioClips ?? []).filter((c) => c.id.startsWith("fc_"));
-    expect(added.length).toBe((data.sfx ?? []).length + (data.ambience ?? []).length);
+    expect(added.length).toBe((data.sfx ?? []).length + (data.ambience ?? []).length + (data.music ?? []).length);
     for (const c of added) {
       expect(ids.has(c.anchorId), c.anchorId).toBe(true);
       expect(c.durationMs).toBeGreaterThan(0);

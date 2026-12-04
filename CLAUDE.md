@@ -13,6 +13,8 @@ prices and the install scripts:
 - **Dialogue scenes with references in `public/film/img/vid_references`:** one generation per exchange, not one clip per beat. Upload all the scene's reference shots and one track with the whole exchange, and prompt who speaks and where the cuts fall. See "One generation per exchange" in the lip-sync skill.
 - **Seedance (several pictures and a track in one generation, timed cuts, editing or extending a clip):** `.claude/skills/seedance-video/SKILL.md`. Bind each picture and the track to a named person in the prompt with reference parts, write each line's words in `{ }`, and direct the acting with visible cues, not force verbs.
 
+**Known problems to fix later:** `docs/festival-fixes.md` holds the user's review notes on installed shots and open story questions. Check it before remaking a shot.
+
 ## Rules that hold across sessions
 
 - **Credits.** Generations spend the user's ElevenLabs credits. Price first with `estimate_only`, make one take per shot, and never call a generation again to retry. When testing models, give each a different scene, so every test clip can go into the film.
