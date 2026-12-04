@@ -53,6 +53,7 @@ The user also noted that **MiniMax H3 Max made good sound of its own**: worth ke
 
 **Use LTX for long takes.** MiniMax won't take `aspect_ratio` with a start frame (it follows the picture). Neither MiniMax nor Kling 3 Pro lets `enhance_prompt` be set.
 MiniMax H3 without Max (`minimax-h3`) takes reference pictures and a voice track instead of a start frame, and lip-syncs to the track with cuts of its own: see the whole-shot-lipsync skill (scene 4).
+**MiniMax H3 is for shots without characters too** (the user, Dec 2026: "minimax can be used in scenes without characters too"): a street, a room, a prop, an establishing shot. Give it the shot's picture(s) as `reference_images`, say where it is (Tokyo, the district) and what moves, and lock the props, as in the whole-shot-lipsync skill. A track wired to `reference_audios` (the shot's own ambience or score) becomes its sound. It costs about 364 credits a second at 768p: under Kling and Gemini, above LTX.
 
 Gemini Omni Flash 1.2 (12 s at 720p = 5,109), Wan 2.6 (15 s = 9,089) and Seedance 2.0 Mini (12 s = 10,994) also make long takes, at higher cost.
 

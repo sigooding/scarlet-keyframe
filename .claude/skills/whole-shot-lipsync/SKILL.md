@@ -41,11 +41,18 @@ It holds every on-camera speaker's lines at their film times, with room tone bet
   - With two speakers, name both and say who says what, when ("Mara says… Vera says…"), each line timed.
   - It can cut away to an object mid-line (the phone, with "MARA" legible on its screen): the voice runs on over it.
   - **Say where it is: city, country, district.** "A commuter train on a rainy day" drew British suburbs past the window; the film is in Tokyo. Write "a Tokyo commuter train, the grey Japanese suburbs of west Tokyo sliding past" (the user's note, Dec 2026).
-  - **A parked car is "stationary":** "parked, engine off, completely stationary; nothing outside moves past the windows". Without it, one car take (b423) drove off down the street, and the user rejected it.
+  - **A parked car: "stationary" is not enough.** Without it, batch one's b423 drove off down the street. In batch two the prompt said "the car is parked with the engine off and stays completely stationary the whole time: it never moves, nothing outside slides past the windows", and four of the five car takes still moved. The user rejected all four:
+    - a view through the windscreen showed the road scrolling past;
+    - in a two-shot from the front, the street slid by behind the car as if it were being tracked.
+
+    Only a side two-shot held still (b411: Vera in the foreground, Jack at the wheel, a bar's sign glowing through the rain on the window). So for a car, frame it from the side with a fixed landmark in the window, name the landmark in the prompt, and never ask for a view through the windscreen or from the front. Or use HeyGen (one picture, no cuts), which kept the scene 14a car still.
+
+    Check a car take by comparing the background in its first and last frames, not just the car. I passed b423's redo on its plate number, and the user caught the street sliding.
   - **Cuts are welcome** (the user, Dec 2026: "can add cuts"). Cut-ins, cut-aways to an object, or a cut to the speaker's face in a shot that doesn't show it all worked. Time each one.
   - **Name the props that matter and lock them to the references** (the user's note, Dec 2026). Scene 4's prompt never mentioned the cups, and the two small teacups in the room still (one set out, empty, for Mara) came out as big mugs. So say what each prop is and that it stays as it is in the picture: "the two small ceramic teacups exactly as in [Image 2], hers with cold tea, the other empty and clean". End with "Keep every prop exactly as in the references: do not add, enlarge or change any prop." Watch writing (a plate number, a name) and photographs: a printed face can start talking, so say "it is a still print; nobody in it moves or speaks".
   - `enhance_prompt` is on and can't be changed through the connector. It didn't spoil the timing.
   - 2K and 4K are the same 768p render upscaled, for 2.2× the price (11 s: 8,665 against 3,999).
+  - **Not only for dialogue:** it suits shots without characters too (the user, Dec 2026). See the kling-video skill.
 - **HeyGen, Aurora and OmniHuman take one picture.** Make ONE long clip per character and setup covering the whole exchange, and let the film's edit cut away to the other shots and back.
   - **Span only that actor's shots:** from the start of their first shot to the end of their last (`shot-voice-track.ts <their first shot> <speaker> <out> --to <their last shot>`). The seconds outside cost money and are never shown. Scene 14a: Vera's clip ran from her first shot to her last, Jack's from his first to his last, 27 s billed instead of 36.
   - **Most of each clip's listening plays under the other person's shot.** Put the one timed gesture in a listen inside the actor's *own* shot, or it lands unseen. In scene 14a, Vera's look-down landed exactly at 7.5 s, but under Jack's shot; only her eyes coming back up shows, at the start of her next shot (which happened to play well).
@@ -115,6 +122,21 @@ A long single-picture clip pays for the cutaway seconds too, but it keeps the pe
   4. Add one node per block, wire them all in one `creative_connect_flow_nodes` call, and set each prompt as a parts list.
   5. Price everything with one `estimate_only`, then run once.
   6. Download and check, send the raw takes to the user, and install only what they pass. The user reviews before anything is edited in.
+
+**The second MiniMax batch (Dec 2026): twelve takes, 48,717 credits** (redos of b423 and b668, plus scenes 14a, 22 and 23; same flow):
+- **Sound and cuts:** every take played our track at 0 ms, and every cut landed within 0.04–0.42 s of the asked time.
+- **The user's review** ("the rest are perfect"): eight takes installed.
+  - Scene 14a: b411's first half.
+  - Scene 22: b555, in three takes.
+  - Scene 23: b580, in three takes.
+  - The train redo (b668). Naming "the JR Yamanote Line" and the Tokyo houses outside the window kept Tokyo there.
+  - The four car takes were rejected (see "A parked car" above).
+- **A long shot in several takes:** a take runs at most 15 s, so b555 (32 s) and b580 (30.5 s) were each split into three takes at phrase pauses.
+  - Each take's track comes from `shot-voice-track.ts … --from <frame>`.
+  - Each take goes in with `install_clip.py … --cut-to <frame>`; the last one needs no `--cut-to`.
+  - The voices stay in step across the joins.
+- **Make each join change framing.** Two joins had the same close-up on both sides, so the face jumps: b555 at frame 576 (Vera to Vera) and b580 at 304 (Ishida to Ishida). Open the next take on the other person listening, or from another angle.
+- **From research before the batch:** keep takes to about 12 s, describe the camera in plain words, and give at most five pictures.
 
 **Scene 14a, Vera and Jack in the car (nw_b379, pieces fc1–fc4), HeyGen Avatar 6 Turbo, 1080p:**
 - **Inputs:** two clips, one per setup. Vera at the wheel (`427-she-hadnt-thought-of-that.jpg`), fc1 → fc3, 14.7 s, 4,545 credits. Jack at the window over her shoulder (`426-forty-metres.jpg`), fc2 → fc4, 11.2 s, 3,636 credits. Each track holds only that actor's lines, at their film times.

@@ -5836,6 +5836,63 @@
      "text": "Vera: lip sync"
     }
    ]
+  },
+  {
+   "beatId": "nw_b411",
+   "cuts": [
+    {
+     "from": 0,
+     "to": 216,
+     "picture": "video:/film/video/festival/lipsync-jack-runners-dont-pack.mp4",
+     "text": "Jack+Vera: lip sync"
+    }
+   ]
+  },
+  {
+   "beatId": "nw_b555",
+   "cuts": [
+    {
+     "from": 0,
+     "to": 324,
+     "picture": "video:/film/video/festival/lipsync-vera-i-believe-he-was-sad.mp4",
+     "text": "Vera+Jack: lip sync"
+    },
+    {
+     "from": 324,
+     "to": 576,
+     "picture": "video:/film/video/festival/lipsync-jack-and-vera-i-threw-it-in-the-bin.mp4",
+     "text": "Vera+Jack: lip sync"
+    },
+    {
+     "from": 576,
+     "to": 767,
+     "picture": "video:/film/video/festival/lipsync-vera-nobody-even-looked.mp4",
+     "text": "Vera+Jack: lip sync"
+    }
+   ]
+  },
+  {
+   "beatId": "nw_b580",
+   "cuts": [
+    {
+     "from": 0,
+     "to": 304,
+     "picture": "video:/film/video/festival/lipsync-jack-and-ishida-the-shiohama-fire.mp4",
+     "text": "Jack+Ishida: lip sync"
+    },
+    {
+     "from": 304,
+     "to": 547,
+     "picture": "video:/film/video/festival/lipsync-ishida-he-had-cancer.mp4",
+     "text": "Jack+Ishida: lip sync"
+    },
+    {
+     "from": 547,
+     "to": 732,
+     "picture": "video:/film/video/festival/lipsync-jack-and-ishida-confess-what.mp4",
+     "text": "Jack+Ishida: lip sync"
+    }
+   ]
   }
  ],
  "dry": [
@@ -6109,6 +6166,15 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-ishida-he-had-cancer.mp4": {
+   "shot": "nw_b580~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s23/199-ishida-among-others-pause-the-journalist-in.mp3",
+     "atMs": -10583
+    }
+   ]
+  },
   "/film/video/festival/lipsync-ishida-listening-the-photograph.mp4": {
    "shot": "nw_b190",
    "lines": []
@@ -6159,6 +6225,32 @@
     {
      "voice": "/film/voice/s29/206-jack-someone-who-owes-a-man-a.mp3",
      "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-ishida-confess-what.mp4": {
+   "shot": "nw_b580~fc2",
+   "lines": [
+    {
+     "voice": "/film/voice/s23/199-jack-confess-what.mp3",
+     "atMs": 583
+    },
+    {
+     "voice": "/film/voice/s23/199-ishida-who-knows-an-old-man-s.mp3",
+     "atMs": 2967
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-ishida-the-shiohama-fire.mp4": {
+   "shot": "nw_b580",
+   "lines": [
+    {
+     "voice": "/film/voice/s23/199-jack-the-shiohama-fire.mp3",
+     "atMs": 0
+    },
+    {
+     "voice": "/film/voice/s23/199-ishida-among-others-pause-the-journalist-in.mp3",
+     "atMs": 2083
     }
    ]
   },
@@ -6246,6 +6338,19 @@
     {
      "voice": "/film/voice/s53/275-jack-i-won-t.mp3",
      "atMs": 5458
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-vera-i-threw-it-in-the-bin.mp4": {
+   "shot": "nw_b555~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s22/197-jack-carefully-what-did-you-do.mp3",
+     "atMs": 708
+    },
+    {
+     "voice": "/film/voice/s22/197-vera-i-threw-it-in-the-bin-money.mp3",
+     "atMs": 2958
     }
    ]
   },
@@ -6461,6 +6566,15 @@
     {
      "voice": "/film/voice/s68/nw_b1714-jack-no.mp3",
      "atMs": 169
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-runners-dont-pack.mp4": {
+   "shot": "nw_b411",
+   "lines": [
+    {
+     "voice": "/film/voice/s14a/339-jack-evenly-runners-don-t-pack-they.mp3",
+     "atMs": 793
     }
    ]
   },
@@ -6835,6 +6949,15 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-vera-i-believe-he-was-sad.mp4": {
+   "shot": "nw_b555",
+   "lines": [
+    {
+     "voice": "/film/voice/s22/197-vera-i-believe-he-was-sad-i.mp3",
+     "atMs": 2425
+    }
+   ]
+  },
   "/film/video/festival/lipsync-vera-i-brought-food.mp4": {
    "shot": "nw_b386~fc1",
    "lines": [
@@ -6918,6 +7041,15 @@
   "/film/video/festival/lipsync-vera-listening-watches-the-officer.mp4": {
    "shot": "nw_b117",
    "lines": []
+  },
+  "/film/video/festival/lipsync-vera-nobody-even-looked.mp4": {
+   "shot": "nw_b555~fc2",
+   "lines": [
+    {
+     "voice": "/film/voice/s22/197-vera-i-threw-it-in-the-bin-money.mp3",
+     "atMs": -7542
+    }
+   ]
   },
   "/film/video/festival/lipsync-vera-reporting-on-me.mp4": {
    "shot": "nw_b641",
