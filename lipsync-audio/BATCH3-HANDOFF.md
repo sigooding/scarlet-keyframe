@@ -42,3 +42,28 @@ Every join between takes changes framing (the batch-two lesson). Every join sits
 3. `git rm -r lipsync-audio`, commit, PR, merge (the user merges without being asked). Add the results to the whole-shot-lipsync skill.
 
 ## Run
+
+## Run (started 2026-12-04, 58,535 credits charged, one take each, do NOT run again)
+
+Flow GNjWF52EEzMxE3M9ROKD. Poll `creative_get_flow_run_status` with these session ids:
+
+| Take | Node | Session | Credits |
+|---|---|---|---|
+| s22-b548 | DF726uIU6gk4PHYiL9ts | wStunoOq2ZAyKLyI9Pir | 4363 |
+| s22-b551-A | rerryXqNhjJ5Yq4ERakQ | dilj52ssHyUQwW7hBhAZ | 2909 |
+| s22-b551-B | TzAPr69JHTEeuavds03C | YtPz2lUzwPIUjlR3m5jk | 3272 |
+| s22-b553 | cKqxeVnsaaIWlYxTXb3Z | a5Py2tHBViI6HFmFXTL9 | 4363 |
+| s22-b560 | bEBg6y6Avyzczo7ngfop | BUnl7xJsZ9anPv1gQQV5 | 5090 |
+| s22-b566 | NpBZeWWtyuMozxYL8Inu | vvLqW7I1Cswva989pH6G | 4363 |
+| s23-b574 | 2rrQisKe0lZvAMgFCZD9 | 1EDkVy8S8oeqtFSDxrps | 2909 |
+| s23-b578-A | OPgep14htFXL5wXOqQxL | RDwcyncATej45NUB2gbc | 3272 |
+| s23-b578-B | NlfASDo3lQLI5bCn2N6l | NFmPSUgt6lLVi0pi9WHr | 3272 |
+| s23-b584-A | C5ixJNFtWJMsV9odHfdN | sNyw8S2gTdu1g9rfkGgr | 4363 |
+| s23-b584-B | 1omVNqM5IdTcSLyttV0y | WvY9hcDTvFoJVmuC95jd | 4363 |
+| s23-b589-A | 21Ahzse7BP3Q4JDxlMCh | 3XRLtx9cWJaT26iwvmib | 4726 |
+| s23-b589-B | S0rGr1sbXkBMo9hVyRz6 | PT74NuqCW6vCzvFlRVlM | 4726 |
+| s23-b593 | fTBoGdXKPTk1qOKwtI4i | LLw1Jakdx0RciPwZXQh1 | 1818 |
+| s95-b1567 | S1WjzeJF53ZL6JxiRvfA | 761zWQpToVOOv1ymmWpv | 2545 |
+| s10-b224 | aeq9PA9KyhqZlgBO84lS | fki297cdwpeg9Kdxwahe | 2181 |
+
+Next: download each take, check sound and cuts, send the raw takes to the user (film order) before installing.
