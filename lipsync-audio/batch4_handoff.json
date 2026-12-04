@@ -1,0 +1,121 @@
+{
+ "flow_id": "GNjWF52EEzMxE3M9ROKD",
+ "model": "minimax-h3 768p 16:9",
+ "started": "2026-12-04",
+ "credits_total": 55990,
+ "note": "Batch four: scenes 25a, 29, 60. Download each generation's master_url (1344x768), not url. Send raw takes to the user before installing.",
+ "takes": [
+  {
+   "n": "01",
+   "name": "s25a-b636",
+   "node": "74B1oGtgi3xEnhPdYWIC",
+   "session_id": "UySdDaoG5GDNGOQoyTrX",
+   "secs": 11,
+   "credits": 3999
+  },
+  {
+   "n": "02",
+   "name": "s25a-b644-A",
+   "node": "8r6tihRSTZUXDSgz851W",
+   "session_id": "dbaXlTzW3eCItV985TLQ",
+   "secs": 12,
+   "credits": 4363
+  },
+  {
+   "n": "03",
+   "name": "s25a-b644-B",
+   "node": "hamoxP767fhc7g8YeCX9",
+   "session_id": "ge23xQtbBOM9dVDLEFKH",
+   "secs": 9,
+   "credits": 3272
+  },
+  {
+   "n": "04",
+   "name": "s29-b718",
+   "node": "prDx3QdAgp5uBI4xzzvf",
+   "session_id": "AM333bX4mfWJYbHzeJ8e",
+   "secs": 14,
+   "credits": 5090
+  },
+  {
+   "n": "05",
+   "name": "s29-b726-A",
+   "node": "EJo7M6Y5l0zTyRE3OuZ0",
+   "session_id": "D9ZvkxvmgL8ZjVwEP3Vd",
+   "secs": 12,
+   "credits": 4363
+  },
+  {
+   "n": "06",
+   "name": "s29-b726-B",
+   "node": "XJTMsVgBkdq62xfMs5I5",
+   "session_id": "A4ew4LASVLYSH8CxqXSH",
+   "secs": 10,
+   "credits": 3636
+  },
+  {
+   "n": "07",
+   "name": "s29-b726-C",
+   "node": "42ZPJ40lp3pZr3AkR3Hd",
+   "session_id": "z6XUzOH2LiIpVGr6ADYu",
+   "secs": 10,
+   "credits": 3636
+  },
+  {
+   "n": "08",
+   "name": "s29-b728-A",
+   "node": "d3DYcZEP90vYg11f7Emd",
+   "session_id": "mdvlHjPPBVzKLoiDByuk",
+   "secs": 12,
+   "credits": 4363
+  },
+  {
+   "n": "09",
+   "name": "s29-b728-B",
+   "node": "KBXjepHEGpPSmcvELLDs",
+   "session_id": "uT0CjTnbbi35o8EMePT7",
+   "secs": 12,
+   "credits": 4363
+  },
+  {
+   "n": "10",
+   "name": "s60-b985",
+   "node": "XNC18LxOXCidNG3wp2UA",
+   "session_id": "2pHch17EMxHdymGCYzRd",
+   "secs": 11,
+   "credits": 3999
+  },
+  {
+   "n": "11",
+   "name": "s60-b991-A",
+   "node": "URkzFTRyyGppMIz8TUYt",
+   "session_id": "ywy7JYweoXycSwUFcrQR",
+   "secs": 12,
+   "credits": 4363
+  },
+  {
+   "n": "12",
+   "name": "s60-b991-B",
+   "node": "TpLrSGQBYmNsALNxLilB",
+   "session_id": "UebItKFmRF9BhXNzGGa1",
+   "secs": 11,
+   "credits": 3999
+  },
+  {
+   "n": "13",
+   "name": "s60-b996-A",
+   "node": "UOsvRwGel76NQZTiG2LP",
+   "session_id": "SWfbNLChvgGfYFXdqPKR",
+   "secs": 11,
+   "credits": 3999
+  },
+  {
+   "n": "14",
+   "name": "s60-b996-B",
+   "node": "EZzEPzNlj6B33HYQHkeS",
+   "session_id": "oQp59NbNDQdPs54kzeGV",
+   "secs": 7,
+   "credits": 2545
+  }
+ ]
+}
