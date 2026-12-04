@@ -6,12 +6,16 @@
 // For every lip-sync cut in `inserts`, it moves the cut's end to half a second after the speaker's last line. It never
 // goes past:
 //   - 12 frames beyond the cut's present end (the clip holds that many frames past its cut, so it never runs out);
+//   - the clip's last frame (ffprobe counts it): a cut lengthened once has used up those 12 frames, so running the
+//     script again leaves it alone instead of running past the clip (b411 grew 204 -> 216 -> 228 on a 216-frame clip);
 //   - 120 ms before the next line starts (the film is back on the other face before anyone else speaks);
 //   - the shot's end, or the next cut in the shot.
 // It also never leaves a sliver of under 8 frames before the shot ends. It runs on to the cut when the clip covers that
 // and the next line belongs to the next shot; otherwise it stops short. Only cuts get longer; the film's timing doesn't
 // change.
+import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import bundledAudioDurations from "../../../../src/data/audio-durations.json";
 import bundledFilm from "../../../../src/data/nobodys-witness-film.json";
 import bundledEdits from "../../../../src/data/studio-edits.json";
@@ -44,6 +48,21 @@ const voices = (festival.audioClips ?? []).filter((c) => c.lane === "voice" && s
   .map((c) => ({ who: c.src.split("/").pop()!.split("-")[1], s: startMs.get(c.anchorId)! + c.offsetMs, e: startMs.get(c.anchorId)! + c.offsetMs + c.durationMs }));
 const frameMs = 1000 / FPS;
 
+// frames in a cut's clip file (its frame 0 is the cut's first frame); Infinity when ffprobe can't say, leaving the 12-frame cap
+const clipLength = new Map<string, number>();
+function framesInClip(picture: string): number {
+  const rel = picture.replace(/^video:/, "");
+  if (!clipLength.has(rel)) {
+    let n = Number.NaN;
+    try {
+      const file = fileURLToPath(new URL(`../../../../public${rel}`, import.meta.url));
+      n = Number(execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=nb_frames", "-of", "csv=p=0", file]).toString().trim());
+    } catch { /* no ffprobe or no file */ }
+    clipLength.set(rel, Number.isFinite(n) && n > 0 ? n : Infinity);
+  }
+  return clipLength.get(rel)!;
+}
+
 const data = JSON.parse(readFileSync(FILE, "utf8"));
 let changed = 0;
 for (const insert of data.inserts ?? []) {
@@ -61,10 +80,11 @@ for (const insert of data.inserts ?? []) {
     const lineEnd = Math.max(...mine.map((v) => v.e));
     const next = Math.min(...voices.filter((v) => v.s > lineEnd - 50).map((v) => v.s), Infinity);
     const limitNextCut = k + 1 < cuts.length ? cuts[k + 1].from - MIN_PIECE : total;
-    let to = Math.min(Math.round((lineEnd + BREATH_MS - shot0) / frameMs), cut.to + HELD, Math.floor((next - GAP_MS - shot0) / frameMs), limitNextCut, total);
+    const room = Math.min(cut.to + HELD, cut.from + framesInClip(String(cut.picture)));
+    let to = Math.min(Math.round((lineEnd + BREATH_MS - shot0) / frameMs), room, Math.floor((next - GAP_MS - shot0) / frameMs), limitNextCut, total);
     // a sliver before the shot ends: run on to the cut instead when the clip covers it and the next line belongs to the
     // next shot (it starts as the shot ends); otherwise stop short of the sliver
-    if (to < total && total - to < MIN_PIECE) to = total <= cut.to + HELD && next >= shot0 + total * frameMs - 40 ? total : total - MIN_PIECE;
+    if (to < total && total - to < MIN_PIECE) to = total <= room && next >= shot0 + total * frameMs - 40 ? total : total - MIN_PIECE;
     if (to <= cut.to) return;
     console.log(`${insert.beatId} ${String(cut.picture).split("/").pop()}: cut ends ${cut.to} -> ${to} (pause after the line ${Math.round(shot0 + cut.to * frameMs - lineEnd)} -> ${Math.round(shot0 + to * frameMs - lineEnd)} ms)`);
     cut.to = to;
