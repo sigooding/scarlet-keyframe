@@ -67,3 +67,13 @@ Flow GNjWF52EEzMxE3M9ROKD. Poll `creative_get_flow_run_status` with these sessio
 | s10-b224 | aeq9PA9KyhqZlgBO84lS | fki297cdwpeg9Kdxwahe | 2181 |
 
 Next: download each take, check sound and cuts, send the raw takes to the user (film order) before installing.
+
+## Status (2026-12-04)
+
+All 16 finished (1344x768, 24 fps). Download the `master_url` (content.mp4); the `url` field is an 840x480 preview.
+Re-fetch with `creative_get_flow_run_status` on the session ids above (signed links expire after a few hours).
+Checks: every phrase matches its track at 0 ms (correlation -1.00: same sound, inverted polarity). Cuts detected:
+b548 3.88/10.42, b551-B 3.38, b553 3.54/9.71, b560 3.38/7.38/9.54, b566 8.54, b574 2.75/6.21, b578-A 2.5,
+b578-B 3.33, b584-A 4.0, b584-B 9.71, b589-A 3.04, b589-B 5.08/9.88 (Jack's close-up holds through Ishida's
+off-screen "Separated", mouth closed). b1567's car drives away and turns off; backgrounds hold still.
+Raw takes sent to the user for review; install only after their verdict.
