@@ -138,6 +138,22 @@ A long single-picture clip pays for the cutaway seconds too, but it keeps the pe
 - **Make each join change framing.** Two joins had the same close-up on both sides, so the face jumps: b555 at frame 576 (Vera to Vera) and b580 at 304 (Ishida to Ishida). Open the next take on the other person listening, or from another angle.
 - **From research before the batch:** keep takes to about 12 s, describe the camera in plain words, and give at most five pictures.
 
+**The third MiniMax batch (Dec 2026): sixteen takes, 58,535 credits** (scenes 22 and 23 finished, plus three shots without characters; same flow):
+- **The user's review:** "visually all are perfect". All sixteen are installed: 18 lip-sync pieces (127 lip syncs in step) and three motion clips (s10 b224, s23 b593, s95 b1567).
+- **Sound:** every phrase of every take matched its track at 0 ms. The take's sound is the track with its polarity flipped, so the correlation reads -1.00; that is still a perfect match.
+- **Cuts:** 18 of 19 landed within 0.5 s of the asked time, each in a pause.
+  - The odd one was b589-B. The cut was asked at 4.0 s, 0.3 s before Ishida's short "Separated." (4.3–5.1 s). The model cut at 5.08 s, in the next pause, so the word is heard over Jack's close-up. Jack kept his mouth shut, so it plays as a reaction shot.
+  - The model cuts in pauses. To have a line seen, put its cut in a pause of half a second or more, at least 0.3 s before the first word.
+- **Download the master.** In the run status, `url` is a preview (`preview_content.mp4`, 840x480); `master_url` is the full take (`content.mp4`, 1344x768). Install the master.
+- **A take across two shots.** Three takes ran from the end of one shot into the next: b578's insert into b579's close-up, b584 (Jack) into b586 (Ishida), and b589's end into b592's napkin insert. To install one:
+  1. Install the first shot whole from the full clip.
+  2. Trim the clip to the second shot's first frame with ffmpeg's `trim=start_frame=N`.
+  3. Install the trim over the second shot, with that shot's own track (and `--cut-to` if a later take follows).
+  - The model's own cut needn't fall on the film's shot boundary. Both pieces are one continuous piece of footage, so the boundary doesn't show.
+- **Shots without characters work.** A car driving off down a wet street (it really drove away and turned the corner), a train passing an old building, a train over the yakitori stall. The backgrounds held with a locked camera and named landmarks (the vending machine, the barber's pole).
+- **Acting from the prompt.** "Vera, drowsily, her cheek on her arms, eyes half closed … she falls asleep" (b566) came out as written.
+- **`breaths.ts` now stops at the clip's last frame.** Run a second time, it had pushed b411's cut past the end of its clip (204 → 216 → 228 on a 216-frame clip).
+
 **Scene 14a, Vera and Jack in the car (nw_b379, pieces fc1–fc4), HeyGen Avatar 6 Turbo, 1080p:**
 - **Inputs:** two clips, one per setup. Vera at the wheel (`427-she-hadnt-thought-of-that.jpg`), fc1 → fc3, 14.7 s, 4,545 credits. Jack at the window over her shoulder (`426-forty-metres.jpg`), fc2 → fc4, 11.2 s, 3,636 credits. Each track holds only that actor's lines, at their film times.
 - **Result:** six lines across four cuts, every shown piece in step (mouth ratios 26.8, 68.4, 2.4 and 28.7; lips within 0.17 s of the voice). Installed with `install_run_clip.py --any` over the pieces, as insert cuts. Vera's look-down cue landed on time but under Jack's shot (see above).
@@ -227,7 +243,7 @@ When comparing models, give each a **different shot** (the user's rule), so ever
 The user's note: no quick cut as soon as someone finishes talking. Leave a reasonable pause.
 
 The earlier lip-sync cutaways each ran exactly the length of their line, so the film cut back the instant the speaker stopped. Of 300 places where a line ends, 31 cut within 0.3 s, and 23 of those were these cutaways. `scripts/breaths.ts --write` now moves each lip-sync cut's end to half a second after the line. It never goes past:
-- the clip's 12 held frames;
+- the clip's 12 held frames, and the clip's last frame (so running it again never pushes a cut past its clip);
 - 120 ms before the next line;
 - the shot's end.
 

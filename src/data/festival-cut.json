@@ -4436,7 +4436,20 @@
   "nw_b407": "/film/video/festival/lipsync-vera-and-jack-she-always-runs.mp4",
   "nw_b430": "/film/video/festival/lipsync-jack-and-vera-thats-a-lie.mp4",
   "nw_b668": "/film/video/festival/lipsync-vera-and-jack-the-lighter.mp4",
-  "nw_b916": "/film/video/festival/lipsync-harada-and-vera-which-detective.mp4"
+  "nw_b916": "/film/video/festival/lipsync-harada-and-vera-which-detective.mp4",
+  "nw_b548": "/film/video/festival/lipsync-vera-and-jack-somewhere-like-this.mp4",
+  "nw_b553": "/film/video/festival/lipsync-vera-and-jack-do-you-believe-it.mp4",
+  "nw_b560": "/film/video/festival/lipsync-vera-and-jack-paid-to-listen-1.mp4",
+  "nw_b562": "/film/video/festival/lipsync-vera-and-jack-paid-to-listen-2.mp4",
+  "nw_b563": "/film/video/festival/lipsync-vera-and-jack-paid-to-listen-3.mp4",
+  "nw_b566": "/film/video/festival/lipsync-vera-and-jack-the-first-person.mp4",
+  "nw_b574": "/film/video/festival/lipsync-ishida-and-jack-you-never-call.mp4",
+  "nw_b578": "/film/video/festival/lipsync-ishida-the-skewer.mp4",
+  "nw_b584": "/film/video/festival/lipsync-jack-and-ishida-why-tell-me.mp4",
+  "nw_b592": "/film/video/festival/lipsync-ishida-the-address.mp4",
+  "nw_b593": "/film/video/festival/s23-the-lanterns-sway.mp4",
+  "nw_b1567": "/film/video/festival/s95-taillights.mp4",
+  "nw_b224": "/film/video/festival/s10-the-railway-building.mp4"
  },
  "sfx": [
   {
@@ -5893,6 +5906,74 @@
      "text": "Jack+Ishida: lip sync"
     }
    ]
+  },
+  {
+   "beatId": "nw_b551",
+   "cuts": [
+    {
+     "from": 0,
+     "to": 180,
+     "picture": "video:/film/video/festival/lipsync-vera-i-stayed-awake.mp4",
+     "text": "Vera: lip sync"
+    },
+    {
+     "from": 180,
+     "to": 379,
+     "picture": "video:/film/video/festival/lipsync-vera-he-was-different-here.mp4",
+     "text": "Vera: lip sync"
+    }
+   ]
+  },
+  {
+   "beatId": "nw_b579",
+   "cuts": [
+    {
+     "from": 0,
+     "to": 151,
+     "picture": "video:/film/video/festival/lipsync-ishida-in-the-bubble-years.mp4",
+     "text": "Ishida: lip sync"
+    },
+    {
+     "from": 151,
+     "to": 367,
+     "picture": "video:/film/video/festival/lipsync-ishida-first-flowers.mp4",
+     "text": "Ishida: lip sync"
+    }
+   ]
+  },
+  {
+   "beatId": "nw_b586",
+   "cuts": [
+    {
+     "from": 0,
+     "to": 194,
+     "picture": "video:/film/video/festival/lipsync-ishida-because-you-will-find-out.mp4",
+     "text": "Ishida+Jack: lip sync"
+    },
+    {
+     "from": 194,
+     "to": 474,
+     "picture": "video:/film/video/festival/lipsync-ishida-and-jack-i-still-signed-it.mp4",
+     "text": "Ishida+Jack: lip sync"
+    }
+   ]
+  },
+  {
+   "beatId": "nw_b589",
+   "cuts": [
+    {
+     "from": 0,
+     "to": 312,
+     "picture": "video:/film/video/festival/lipsync-ishida-i-have-carried-it.mp4",
+     "text": "Ishida+Jack: lip sync"
+    },
+    {
+     "from": 312,
+     "to": 540,
+     "picture": "video:/film/video/festival/lipsync-jack-and-ishida-sakai-had-a-wife.mp4",
+     "text": "Ishida+Jack: lip sync"
+    }
+   ]
   }
  ],
  "dry": [
@@ -6157,6 +6238,41 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-ishida-and-jack-i-still-signed-it.mp4": {
+   "shot": "nw_b586~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s23/199-ishida-because-you-ll-find-out-anyway.mp3",
+     "atMs": -6742
+    },
+    {
+     "voice": "/film/voice/s23/199-jack-i-still-signed-it.mp3",
+     "atMs": 9917
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-and-jack-you-never-call.mp4": {
+   "shot": "nw_b574",
+   "lines": [
+    {
+     "voice": "/film/voice/s23/199-ishida-wearily-you-never-call-me-unless.mp3",
+     "atMs": 3083
+    },
+    {
+     "voice": "/film/voice/s23/199-jack-sakai.mp3",
+     "atMs": 6542
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-because-you-will-find-out.mp4": {
+   "shot": "nw_b586",
+   "lines": [
+    {
+     "voice": "/film/voice/s23/199-ishida-because-you-ll-find-out-anyway.mp3",
+     "atMs": 1342
+    }
+   ]
+  },
   "/film/video/festival/lipsync-ishida-did-she-mention-kanda-friends-there-work.mp4": {
    "shot": "nw_b151~fc1",
    "lines": [
@@ -6166,12 +6282,39 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-ishida-first-flowers.mp4": {
+   "shot": "nw_b579~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s23/199-ishida-you-already-know-what-he-was.mp3",
+     "atMs": -6492
+    }
+   ]
+  },
   "/film/video/festival/lipsync-ishida-he-had-cancer.mp4": {
    "shot": "nw_b580~fc1",
    "lines": [
     {
      "voice": "/film/voice/s23/199-ishida-among-others-pause-the-journalist-in.mp3",
      "atMs": -10583
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-i-have-carried-it.mp4": {
+   "shot": "nw_b589",
+   "lines": [
+    {
+     "voice": "/film/voice/s23/199-ishida-and-i-ve-carried-it-too.mp3",
+     "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-in-the-bubble-years.mp4": {
+   "shot": "nw_b579",
+   "lines": [
+    {
+     "voice": "/film/voice/s23/199-ishida-you-already-know-what-he-was.mp3",
+     "atMs": -200
     }
    ]
   },
@@ -6210,6 +6353,24 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-ishida-the-address.mp4": {
+   "shot": "nw_b592",
+   "lines": [
+    {
+     "voice": "/film/voice/s23/199-ishida-separated-a-fishing-town-on-the.mp3",
+     "atMs": -5204
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-the-skewer.mp4": {
+   "shot": "nw_b578",
+   "lines": [
+    {
+     "voice": "/film/voice/s23/199-ishida-you-already-know-what-he-was.mp3",
+     "atMs": 2508
+    }
+   ]
+  },
   "/film/video/festival/lipsync-ishida-you-told-me-yourself.mp4": {
    "shot": "nw_b1349",
    "lines": [
@@ -6241,6 +6402,19 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-jack-and-ishida-sakai-had-a-wife.mp4": {
+   "shot": "nw_b589~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s23/199-jack-sakai-had-a-wife.mp3",
+     "atMs": 1949
+    },
+    {
+     "voice": "/film/voice/s23/199-ishida-separated-a-fishing-town-on-the.mp3",
+     "atMs": 4296
+    }
+   ]
+  },
   "/film/video/festival/lipsync-jack-and-ishida-the-shiohama-fire.mp4": {
    "shot": "nw_b580",
    "lines": [
@@ -6251,6 +6425,15 @@
     {
      "voice": "/film/voice/s23/199-ishida-among-others-pause-the-journalist-in.mp3",
      "atMs": 2083
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-ishida-why-tell-me.mp4": {
+   "shot": "nw_b584",
+   "lines": [
+    {
+     "voice": "/film/voice/s23/199-jack-why-are-you-telling-me-all.mp3",
+     "atMs": 1500
     }
    ]
   },
@@ -6859,6 +7042,50 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-vera-and-jack-do-you-believe-it.mp4": {
+   "shot": "nw_b553",
+   "lines": [
+    {
+     "voice": "/film/voice/s22/197-vera-they-said-he-killed-himself-my.mp3",
+     "atMs": -200
+    },
+    {
+     "voice": "/film/voice/s22/197-jack-do-you-believe-it.mp3",
+     "atMs": 10292
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-jack-paid-to-listen-1.mp4": {
+   "shot": "nw_b560",
+   "lines": [
+    {
+     "voice": "/film/voice/s22/285-vera-you-re-very-easy-to-talk.mp3",
+     "atMs": 3592
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-jack-paid-to-listen-2.mp4": {
+   "shot": "nw_b562",
+   "lines": [
+    {
+     "voice": "/film/voice/s22/285-vera-you-re-very-easy-to-talk.mp3",
+     "atMs": -200
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-jack-paid-to-listen-3.mp4": {
+   "shot": "nw_b563",
+   "lines": [
+    {
+     "voice": "/film/voice/s22/285-jack-i-get-paid-to-listen.mp3",
+     "atMs": 0
+    },
+    {
+     "voice": "/film/voice/s22/285-vera-you-re-not-getting-paid-right.mp3",
+     "atMs": 2167
+    }
+   ]
+  },
   "/film/video/festival/lipsync-vera-and-jack-she-always-runs.mp4": {
    "shot": "nw_b407",
    "lines": [
@@ -6873,6 +7100,32 @@
     {
      "voice": "/film/voice/s14a/339-vera-voice-breaking-it-s-the-last.mp3",
      "atMs": 7208
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-jack-somewhere-like-this.mp4": {
+   "shot": "nw_b548",
+   "lines": [
+    {
+     "voice": "/film/voice/s22/197-vera-he-used-to-bring-us-somewhere.mp3",
+     "atMs": 1550
+    },
+    {
+     "voice": "/film/voice/s22/197-jack-and-you.mp3",
+     "atMs": 10375
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-jack-the-first-person.mp4": {
+   "shot": "nw_b566",
+   "lines": [
+    {
+     "voice": "/film/voice/s22/285-vera-drowsily-you-re-the-first-person.mp3",
+     "atMs": 1833
+    },
+    {
+     "voice": "/film/voice/s22/285-jack-vera.mp3",
+     "atMs": 8583
     }
    ]
   },
@@ -6949,6 +7202,19 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-vera-he-was-different-here.mp4": {
+   "shot": "nw_b551~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s22/197-vera-i-stayed-awake-i-wanted-to.mp3",
+     "atMs": -7500
+    },
+    {
+     "voice": "/film/voice/s22/197-vera-they-said-he-killed-himself-my.mp3",
+     "atMs": 8092
+    }
+   ]
+  },
   "/film/video/festival/lipsync-vera-i-believe-he-was-sad.mp4": {
    "shot": "nw_b555",
    "lines": [
@@ -6972,6 +7238,15 @@
    "lines": [
     {
      "voice": "/film/voice/s84/119-vera-firmly-i-m-not-going-to.mp3",
+     "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-i-stayed-awake.mp4": {
+   "shot": "nw_b551",
+   "lines": [
+    {
+     "voice": "/film/voice/s22/197-vera-i-stayed-awake-i-wanted-to.mp3",
      "atMs": 0
     }
    ]
