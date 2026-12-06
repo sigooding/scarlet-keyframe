@@ -180,6 +180,7 @@ Scene 80's Ishida clips (b1349, b1351, b1352, b1360) were made one per beat befo
 ## The method (the user's choice from Dec 2026: MiniMax H3)
 
 **MiniMax H3 (`minimax-h3`, 768p) is the default** after scene 4's voicemail scored 10/10. The details are in "One generation per exchange" (above):
+- the user sees the shots first, on a take sheet, and their suggestions go into the take (see "Steps");
 - one take of up to 15 s per block of shots;
 - the block's pictures as references, each with a job, and the characters named;
 - one track of the block's lines (every speaker on camera in it), with the scene's room tone in the gaps;
@@ -201,6 +202,17 @@ The passport-shot test settled it. The user found the result good, and better qu
 6. **Check:** `mouth_check.py` should give a ratio of 5 or more, with the lips starting and stopping with the voice. `cue_check.py` shows whether the gesture landed.
 
 ## Steps
+
+**Before anything is generated, show the user the shots** (the user's rule, Dec 2026: "show me the shots that you plan to use for vid gen in future so i can make suggestions on the take"). Make one sheet per planned take, send them, and wait for their suggestions before pricing and generating:
+```bash
+npx vite-node scripts/festival/take-sheet.ts <out.jpg> <shot> [<shot> ...] --title "..." --plan "..." [--plan "..."] [--ref <picture>]
+```
+- **Shots:** list each shot the take covers. A bare id takes in all its pieces, `<id>~fcN` one piece, and `<id>~fc0` the first piece only.
+- **What a card shows:** the picture the model gets, the shot's length and place on the film's clock, what plays there now, every line with its speaker and timing from the take's start, and the board's words.
+- **References:** add with `--ref`, including `video:/film/video/festival/<clip>.mp4` for a frame of a clip.
+- **Same picture:** a dimmed neighbour flagged "Same picture as the take" belongs in the take: its still next to the take would freeze the actor at the cut.
+- **Plan lines:** give the take's length (and the length it's made at), the track, each line and cut with its time, the action, the weather, the model and the price.
+- **Questions:** ask about anything in a picture that needs the user's call. In Dec 2026 two came up: a bullet hole already in the windscreen the round is meant to make, and a foreground figure who reads as the wrong person.
 
 1. **Check the face.** Look at the shot's picture before spending anything. The face on camera must belong to the speaker: a phone shot once showed Mara while Vera's voice played. One clear face is best. With two faces some models animate the wrong one, though HeyGen got a man-and-woman pair right (see "Two people talking in one picture"). Some shots have no speaking face at all:
    - a point-of-view shot whose only face is a photograph (scene 6, Vera holding out Mara's passport photo; lip-synced, the photo would talk);

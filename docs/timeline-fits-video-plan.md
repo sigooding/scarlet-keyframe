@@ -37,13 +37,13 @@ Run it again with `npx vite-node scripts/festival/audit-video-fit.ts` (add `--js
 - **26 stand still for 0.25 s or more before their cut, 18.1 s in all.** In 21 of them the shot outlasts its clip. In the others the installer padded a short take with held frames.
 - **Motion clips are fine.** Only one ends still: the bulb, nw_b1444, for 0.29 s, which may be the bulb itself settling.
 - **The worst is Mrs Noda, nw_b818.** She says "My husband" (1.75 s), then her face is frozen for 2.67 s until the cut. Then comes nw_b819, a still of the same picture, under Jack's "I'll get him".
-- **Four video shots sit next to a still of the same picture**, so the actor stops moving at the cut:
+- **Four video shots sit next to a still of the same picture**, so the actor stops (or starts) moving at the cut:
   - nw_b818 then nw_b819;
-  - nw_b847 between nw_cut_inn-raid_b31 and nw_cut_inn-raid_b33;
-  - nw_b1235 then nw_b1237;
+  - nw_b847, with nw_cut_inn-raid_b30 and nw_cut_inn-raid_b31 before it and nw_cut_inn-raid_b33 after it;
+  - nw_b1235, then nw_b1237, nw_b1240 and nw_b1241;
   - nw_b1409~fc3 then nw_b1412.
 
-  Each pair is two neighbouring shots on one picture. `sameRun` misses most of them because it only looks inside a scene, and the inn raid's montage puts each shot in a scene of its own.
+  Each is a run of neighbouring shots on one picture. `sameRun` misses most of them because it only looks inside a scene, and the inn raid's montage and the Bad Guy song put each shot in a scene of its own. The take sheets (Dec 6 2026, `scripts/festival/take-sheet.ts`) found two of the runs longer than first listed: nw_cut_inn-raid_b30 and Vera's last two shots.
 - **The original takes are still on ElevenLabs** and download in full, with no credits spent (`creative_get_flow`, `creative_get_flow_node`, `creative_get_generations`). Three checked:
 
   | Take | Length | Used in the film |
@@ -99,11 +99,13 @@ Run it again with `npx vite-node scripts/festival/audit-video-fit.ts` (add `--js
 
 | Shot | At | Clip | Still for | Why the free fixes don't work | New take (MiniMax H3, about 364 credits a second) |
 | --- | --- | --- | --- | --- | --- |
-| nw_b1226 | 56:52.9 | `lipsync-vera-you-knew` | 2.96 s | It's in the Bad Guy song. Next is Jack's silent take (nw_song_b25), which has no frames to spare. | The whole 4.75 s shot, with Vera holding his eyes after "You knew": about 1,700 credits. Free option: move two cuts, so Jack's silence starts as her line ends and the still after it (nw_song_b26, her blow) starts 3 s sooner. That changes where the blow lands against the song. |
-| nw_b818 | 39:50.1 | `lipsync-mrs-noda-my-husband` | 2.67 s | The next shot (nw_b819) is a still of the same picture, so moving the cut leaves her just as still. Shortening the shot would put Jack's "I'll get him" over her line. | One take across nw_b818 and nw_b819 (8.6 s): her line, then she clings to him while he answers. About 3,100 credits. |
-| nw_b847 | 40:27.1 | `lipsync-jack-come-on-come-on` | 1.46 s | Stills of the same picture come before and after it (nw_cut_inn-raid_b31 and nw_cut_inn-raid_b33). | One take across all three (7.4 s): Jack turns the key, "Come on. Come on.", the engine catches and roars. About 2,700 credits. |
+| nw_b1226 | 56:52.9 | `lipsync-vera-you-knew` | 2.96 s | It's in the Bad Guy song. Next is Jack's silent take (nw_song_b25), which has no frames to spare. | The whole 4.75 s shot, with Vera holding his eyes after "You knew": about 1,800 credits (made as 5 s, the model's shortest). Free option: move two cuts, so Jack's silence starts as her line ends and the still after it (nw_song_b26, her blow) starts 3 s sooner. That changes where the blow lands against the song. |
+| nw_b818 | 39:50.1 | `lipsync-mrs-noda-my-husband` | 2.67 s | The next shot (nw_b819) is a still of the same picture, so moving the cut leaves her just as still. Shortening the shot would put Jack's "I'll get him" over her line. | One take across nw_b818 and nw_b819 (8.6 s, made as 9 s): her line, then she clings to him while he answers. About 3,300 credits. |
+| nw_b847 | 40:27.1 | `lipsync-jack-come-on-come-on` | 1.46 s | Stills of the same picture come before and after it (nw_cut_inn-raid_b30 and nw_cut_inn-raid_b31 before, nw_cut_inn-raid_b33 after). | One take across all four (9.8 s, made as 10 s): the engine coughs and dies, a round through the windscreen, "Come on. Come on.", the engine catches and roars. About 3,650 credits. |
 
-The other two same-picture pairs (nw_b1235 then nw_b1237, and nw_b1409~fc3 then nw_b1412) don't freeze, but the actor stops at the cut. One take across each would fix them, for about 3,000 credits each.
+The other two same-picture runs don't freeze, but the actor stops or starts at a cut:
+- **Vera's "Why didn't you tell me?"** Only nw_b1235 moves. Her next three lines play over stills of the same picture (nw_b1237, nw_b1240, nw_b1241), 16.75 s in all. That's over MiniMax H3's 15 s, so the take would be HeyGen Avatar 6 Turbo, which made the first shot (scored 10/10): about 5,150 credits. Two MiniMax takes, the second from a new angle, would be about 6,200.
+- **Vera's "I'll go."** A still (nw_b1409~fc3), then her clip on the same picture (nw_b1412). One take across both (10.5 s, made as 11 s): about 4,000 credits.
 
 ## The rule from now on (proposed)
 
@@ -172,7 +174,8 @@ The other two same-picture pairs (nw_b1235 then nw_b1237, and nw_b1409~fc3 then 
    - (a) Cut on the take's last real frame, and let the half-second pause play on the next picture, or on the shot under the cutaway. This is the recommendation: the pause stays, and the frozen face goes.
    - (b) Remake those takes with the breath in the track, which costs credits.
 2. **Group D:**
-   - Vera's "You knew": a new take (about 1,700 credits), or the free two-cut move inside the song?
-   - Mrs Noda and Jack's "Come on": new takes across their same-picture shots, about 5,800 credits for both?
+   - Vera's "You knew": a new take (about 1,800 credits), or the free two-cut move inside the song?
+   - Mrs Noda and Jack's "Come on": new takes across their same-picture shots, about 6,950 credits for both?
+   - The user was sent a take sheet for each of these and for the same-picture runs (Dec 6 2026), with questions on the pictures.
 3. **A longer film.** Is it fine for the film to grow when trimmed motion goes back in (phase 4)?
 4. **Music.** Group C trims the music laid across three shots by up to a third of a second, so it still ends on the same picture. Is that acceptable?

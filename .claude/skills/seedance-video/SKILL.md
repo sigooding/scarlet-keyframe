@@ -214,6 +214,7 @@ No music, no extra voices, no subtitles, no text on screen, no distortion, no de
 
 ## Before you run
 
+- The user has seen the take sheet and their suggestions are in the prompt (the user's rule, Dec 2026: "show me the shots that you plan to use for vid gen in future so i can make suggestions on the take"). `npx vite-node scripts/festival/take-sheet.ts <out.jpg> <shot>... --title "..." --plan "..." --ref <picture>` shows every shot of the exchange, each reference, who says what and when, and the plan. A neighbour flagged "Same picture as the take" belongs in it.
 - Every picture is bound to one named person or place, with what to use and what not to.
 - The track is cited, and each line is in `{ }` with its speaker and language, inside its shot.
 - Each shot opens with its shot clause, and the camera and the action are in separate clauses.
