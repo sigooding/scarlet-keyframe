@@ -180,12 +180,23 @@ Not on offer through the ElevenLabs connector (Nov 2026): Kling 4 Flash, the che
    It gives the shot's frames, the whole seconds to generate, its picture (after any festival repair), the pictures either side, and whether it's split into pieces or already a video. Look at the picture itself before writing anything.
 
    **Merge same-picture shots first (the user's rule).** If `sameRun` lists more than one shot, those neighbours show the same picture: they are one take. Make ONE clip for `runGenerateSeconds` and install it across them with `install_run_clip.py` (see "One clip for a run of beats on one picture"). The single-shot installers refuse a shot in a run (`--single` overrides).
+   - `sameRun` looks inside one scene only, and montage and song shots are a scene each, so it misses their runs. The take sheet (step 2) flags those.
+   - The Dec 2026 plan missed two such runs: Jack's "Come on" in the inn raid covers four shots, not three, and Vera's "Why didn't you tell me?" in the Bad Guy song covers four, not two.
 
-2. **Pick the model** from the table: Kling 4 for stillness and faces, Kling 3 Pro for force.
+2. **Show the user the shots** (the user's rule, Dec 2026: "show me the shots that you plan to use for vid gen in future so i can make suggestions on the take"). Make one sheet per planned take, send them, and wait for the user's suggestions before pricing and generating:
+   ```bash
+   npx vite-node scripts/festival/take-sheet.ts <out.jpg> <shot> [<shot> ...] --title "..." --plan "..." [--plan "..."] [--ref <picture>]
+   ```
+   - **What a card shows:** the picture the model gets, the shot's length and place on the film's clock, what plays there now, the lines with their timing, and the board's words.
+   - **Same picture:** a neighbour flagged "Same picture as the take" belongs in the take.
+   - **Plan lines:** give the length, the action and its timing, the weather (rain outside), the model and the price.
+   - **Questions:** ask about anything in a picture that needs the user's call.
 
-3. **Write the prompt** with the template below.
+3. **Pick the model** from the table: Kling 4 for stillness and faces, Kling 3 Pro for force.
 
-4. **Generate in one flow.**
+4. **Write the prompt** with the template below.
+
+5. **Generate in one flow.**
    - Call `creative_create_flow`.
    - Attach each picture with `creative_attach_reference_file` using its raw GitHub URL at a commit on main: `https://raw.githubusercontent.com/sigooding/scarlet-keyframe/<sha>/public/film/img/...`.
    - Add one `creative_add_flow_node` per shot: `video-generation` with `model_id`, `model_parameters` and `prompt`, plus `connect_from: [<picture node>]`, which wires the start frame.
@@ -193,15 +204,15 @@ Not on offer through the ElevenLabs connector (Nov 2026): Kling 4 Flash, the che
    - Poll `creative_get_flow_run_status`. A batch of eight took about six minutes.
    - Never call a generation a second time to retry; it charges again.
 
-5. **Judge.** Download each `content_url` (the master) into its own folder and look at five frames across the clip. Check the faces, the hands, any extra people and the camera. Pick the best take of a shot when there are several.
+6. **Judge.** Download each `content_url` (the master) into its own folder and look at five frames across the clip. Check the faces, the hands, any extra people and the camera. Pick the best take of a shot when there are several.
 
-6. **Install.**
+7. **Install.**
    ```bash
    python3 .claude/skills/kling-video/scripts/install_motion_clip.py <beatId> <clip.mp4 or URL> <slug> [--start S]
    ```
    It conforms the clip to 1920×1080 at 24 fps and to the shot's length plus 12 held frames (a clip shorter than its shot would loop). It keeps the clip's own sound in the file (see Sound) and makes the clip the shot's video (`videoShots`). Use `--start` to skip into a 5 s clip used on a shorter shot.
 
-7. **Finish.** Run `npm run build:festival-cut` and `npx vitest run src/core/festival-cut.test.ts`, then open a PR and merge it. The user has said there's no need to ask before merging.
+8. **Finish.** Run `npm run build:festival-cut` and `npx vitest run src/core/festival-cut.test.ts`, then open a PR and merge it. The user has said there's no need to ask before merging.
 
 ## Prompt template
 
