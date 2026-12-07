@@ -373,9 +373,12 @@ async function waitForRenderFrameReady(rootEl: HTMLElement | null): Promise<void
       depthCanvases.length === 0 ||
       Array.from(depthCanvases).every((c) => c.dataset.depthReady === "1");
     const videos = rootEl.querySelectorAll<HTMLVideoElement>("video.cin-preview-video");
+    // a clip is ready once its frame is decoded (a clip that just mounted has no frame yet), or if it can't load
     const allVideosReady =
       videos.length === 0 ||
-      Array.from(videos).every((v) => !v.seeking);
+      Array.from(videos).every(
+        (v) => Boolean(v.error) || v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE || (!v.seeking && v.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA),
+      );
     if (allDepthReady && allVideosReady) break;
     await new Promise<void>((r) => window.requestAnimationFrame(() => r()));
   }

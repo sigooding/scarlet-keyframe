@@ -39,12 +39,13 @@
 //
 // Data: src/data/festival-cut.json, made by scripts/build-festival-cut.mjs. Code is pure: the input is never changed.
 
+import bundledAudioDurations from "../data/audio-durations.json";
 import festivalData from "../data/festival-cut.json";
 import type { AudioClip } from "./audioClips";
 import { handheldAnimation } from "./cameraDrive";
 import { cutawayPieceId, splitShot } from "./cutaways";
-import { buildKeyframes, type AnyRecord, type BeatAnimation, type BeatLike, type Key, type ProjectState, type StoryLike } from "./model";
-import { clipFrames, FPS } from "./timing";
+import { buildKeyframes, type AnyRecord, type BeatAnimation, type BeatLike, type Key, type Keyframe, type ProjectState, type StoryLike } from "./model";
+import { FPS, MIN_CLIP_FRAMES, playedFrames } from "./timing";
 
 export interface FestivalCutout {
   depthMap: string;
@@ -122,10 +123,26 @@ export interface FestivalData {
   textPatches?: Record<string, { text?: string; captions?: AnyRecord[] }>;
   /** scenes played longer or shorter (scene id -> total frames): every shot keeps its share, the last takes the rounding */
   retimeScenes?: Record<string, number>;
-  /** single shots played longer (beat id -> frames), e.g. for a longer video take. Only that shot changes: everything
-   *  after it plays later, and music or ambience laid across it plays on by the added time. A lengthened shot can also
-   *  be cut up (inserts): it is lengthened first, so its cutaways' frames count on the new length. */
+  /** single shots played longer or shorter (beat id -> frames), e.g. to fit a video take: the take decides the shot's
+   *  length (docs/timeline-fits-video-plan.md). Montage and song shots too (they have no length of their own until
+   *  then). Only that shot changes: everything after it plays later or sooner, and music or ambience laid across it
+   *  plays on, or is trimmed, by the time the shot gained or lost, so it still ends on the same picture. A shot is never
+   *  made shorter than a line or effect that ends inside it (unless the clip is listed in lCuts): such a retime is not
+   *  applied, and the report says so. A retimed shot can also be cut up (inserts): it is retimed first, so its
+   *  cutaways' frames count on the new length. */
   retimeShots?: Record<string, number>;
+  /** clip ids allowed to run past the end of a shot that retimeShots shortens: the line plays on over the next shot */
+  lCuts?: string[];
+  /** cuts moved (beat id -> frames; negative is sooner): the shot ends that much later or sooner and the next shot
+   *  starts then, taking up the difference, so the film keeps its length. The next shot's voices, effects, anchored
+   *  music and subtitles keep their time on the film's clock, and each shot's camera move is laid over its new length.
+   *  Not applied (the report says why) when the next shot is a video clip (it would fall out of step with its sound),
+   *  shows the same picture, or is cut up by inserts. */
+  moveCuts?: Record<string, number>;
+  /** every shot (or cutaway piece) that shows a video clip -> its length in frames on screen, as recorded when it went
+   *  in. The festival test fails if a later edit changes one, the way lipSyncTimings guards the lines: a clip's shot
+   *  never drifts without someone deciding it should (scripts/festival/pin-clip-shots.ts records them). */
+  clipShotFrames?: Record<string, number>;
   /** a song the export plays low that comes up to full for the credits, and fades out with the last frame */
   musicHandoffs?: FestivalMusicHandoff[];
   /** cards the festival adds to the credits (more of the closing montage, and the film's own credit lines) */
@@ -161,7 +178,11 @@ export interface FestivalData {
   dialogueLufs?: number;
 }
 
-const DATA = festivalData as unknown as FestivalData;
+const BASE_DATA = festivalData as unknown as FestivalData;
+/** The festival's data: src/data/festival-cut.json, or a test's version of it for one call (applyFestivalFinish's `data`). */
+let DATA = BASE_DATA;
+/** The film's measured voice lengths, the ones the app starts from: a montage shot with a voice runs on its length. */
+const BUNDLED_VOICE_SECONDS: ReadonlyMap<string, number> = new Map(Object.entries(bundledAudioDurations as Record<string, number>));
 
 export const FESTIVAL_DEPTH_START = 0.14;
 export const FESTIVAL_DEPTH_END = 0.24;
@@ -198,6 +219,12 @@ export interface FestivalReport {
   gradesRemoved: number;
   noirLightingRemoved: number;
   vignettesRemoved: number;
+  /** retimeShots entries not applied, and why (a line or effect would run past the shortened shot's end) */
+  retimeRefused: string[];
+  /** moveCuts entries not applied, and why */
+  moveCutsRefused: string[];
+  /** things to check by ear, e.g. a song whose last note a shortened shot cuts */
+  warnings: string[];
 }
 
 /** What the festival takes off every scene and shot: the colour grade (its wash and filter), the film-stock grade, the
@@ -370,6 +397,48 @@ export function practicalLight(spot: { x: number; y: number; color: string }, te
 /** The id of the n-th piece a split shot becomes (piece 0 keeps the shot's own id, so its sounds stay anchored). */
 export { cutawayPieceId };
 
+/** Lays a shot's own camera keys over its new length (a moved cut), so the move still runs from its start to its end. */
+function rescaleMove(beat: BeatLike, was: number, now: number): void {
+  if (!beat.animation || was === now || was <= 1 || now <= 1) return;
+  const k = (now - 1) / (was - 1);
+  const animation: AnyRecord = { ...beat.animation };
+  for (const [prop, keys] of Object.entries(animation)) {
+    if (!Array.isArray(keys)) continue;
+    animation[prop] = keys.map((key: AnyRecord) => (key && typeof key.frame === "number" ? { ...key, frame: Math.round(key.frame * k) } : key));
+  }
+  beat.animation = animation as BeatAnimation;
+}
+
+/** Moves the cut between two shots by `d` frames, keeping every subtitle where it was on the film's clock: a subtitle
+ *  that now straddles the cut is split across it (one already split at the old cut is joined first). */
+function moveCaptions(a: BeatLike, aLen: number, b: BeatLike, bLen: number, d: number): void {
+  if (!Array.isArray(a.captions) && !Array.isArray(b.captions)) return;
+  const all: AnyRecord[] = (a.captions ?? []).map((c) => ({ ...c }));
+  for (const c of b.captions ?? []) {
+    const at: AnyRecord = { ...c, inFrame: c.inFrame + aLen, outFrame: c.outFrame + aLen };
+    const last = all[all.length - 1];
+    if (last && last.text === at.text && last.outFrame === at.inFrame) last.outFrame = at.outFrame;
+    else all.push(at);
+  }
+  const cut = aLen + d;
+  const end = aLen + bLen;
+  a.captions = all.filter((c) => c.inFrame < cut).map((c) => ({ ...c, outFrame: Math.min(c.outFrame, cut) })) as typeof a.captions;
+  b.captions = all
+    .filter((c) => c.outFrame > cut && c.inFrame < end)
+    .map((c) => ({ ...c, inFrame: Math.max(c.inFrame, cut) - cut, outFrame: Math.min(c.outFrame, end) - cut })) as typeof b.captions;
+}
+
+/** A shot made shorter than a subtitle on it: the part past the new end goes onto the next shot, where the line plays
+ *  on (an L-cut), so the subtitle keeps its time on the film's clock. */
+function carryCaptions(a: BeatLike, cut: number, b: BeatLike | undefined, bLen: number): void {
+  if (!Array.isArray(a.captions) || !a.captions.some((c) => c.outFrame > cut)) return;
+  const over = a.captions
+    .filter((c) => c.outFrame > cut && c.inFrame - cut < bLen)
+    .map((c) => ({ ...c, inFrame: Math.max(c.inFrame, cut) - cut, outFrame: Math.min(c.outFrame - cut, bLen) }));
+  a.captions = a.captions.filter((c) => c.inFrame < cut).map((c) => ({ ...c, outFrame: Math.min(c.outFrame, cut) })) as typeof a.captions;
+  if (b && over.length) b.captions = [...over, ...(b.captions ?? [])] as typeof b.captions;
+}
+
 /**
  * Splits each listed shot at its cutaways: the shot plays, the cutaway takes over, the shot comes back. Captions
  * are split at the cuts; the route to the next scene moves to the last piece. Returns how many cutaways went in.
@@ -420,7 +489,7 @@ function creditBeat(template: BeatLike, card: FestivalCreditCard): BeatLike {
 }
 
 /** Re-times a scene so the film ends on the song's last note: its fill cards share the time the song has left. */
-function runSceneToSongEnd(story: StoryLike, audio: AudioClip[], handoff: FestivalMusicHandoff): boolean {
+function runSceneToSongEnd(story: StoryLike, audio: AudioClip[], handoff: FestivalMusicHandoff, lengthOf: (f: Keyframe) => number): boolean {
   const run = handoff.runToEnd;
   const clip = audio.find((c) => c.id === handoff.clipId);
   const scene = story.scenes.find((sc) => sc.id === run?.sceneId);
@@ -429,7 +498,7 @@ function runSceneToSongEnd(story: StoryLike, audio: AudioClip[], handoff: Festiv
   let at = 0;
   for (const f of buildKeyframes(story)) {
     start.set(String(f.beat.id), at);
-    at += clipFrames(f);
+    at += lengthOf(f);
   }
   const songStart = start.get(clip.anchorId);
   const sceneStart = start.get(String(scene.dialogueBeats[0].id));
@@ -446,8 +515,37 @@ function runSceneToSongEnd(story: StoryLike, audio: AudioClip[], handoff: Festiv
   return true;
 }
 
-export function applyFestivalFinish(exportProject: ProjectState): { project: ProjectState; report: FestivalReport } {
+/**
+ * `voiceSeconds` and `musicSeconds` are the measured lengths of the film's voices and songs (the app's own maps). The
+ * finish times every shot the way the app plays it: a montage shot with a voice runs on that voice's length.
+ */
+export function applyFestivalFinish(
+  exportProject: ProjectState,
+  voiceSeconds?: ReadonlyMap<string, number>,
+  musicSeconds?: ReadonlyMap<string, number>,
+  /** for tests: entries that replace the festival data's own for this call (e.g. a retimeShots or moveCuts to try) */
+  data?: Partial<FestivalData>,
+): { project: ProjectState; report: FestivalReport } {
+  if (!data) return finish(exportProject, voiceSeconds, musicSeconds);
+  const saved = DATA;
+  DATA = { ...saved, ...data };
+  try {
+    return finish(exportProject, voiceSeconds, musicSeconds);
+  } finally {
+    DATA = saved;
+  }
+}
+
+function finish(
+  exportProject: ProjectState,
+  voiceSeconds?: ReadonlyMap<string, number>,
+  musicSeconds?: ReadonlyMap<string, number>,
+): { project: ProjectState; report: FestivalReport } {
   const story: StoryLike = clone(exportProject.story);
+  // The film's clock is the app's: a montage shot with a voice runs on its measured length (playedFrames), not on a
+  // guess from its words.
+  const voices: ReadonlyMap<string, number> = voiceSeconds?.size ? new Map([...BUNDLED_VOICE_SECONDS, ...voiceSeconds]) : BUNDLED_VOICE_SECONDS;
+  const lengthOf = (f: Keyframe): number => playedFrames(f, voices);
   const report: FestivalReport = {
     depthAdded: 0,
     depthKept: 0,
@@ -466,6 +564,9 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
     gradesRemoved: 0,
     noirLightingRemoved: 0,
     vignettesRemoved: 0,
+    retimeRefused: [],
+    moveCutsRefused: [],
+    warnings: [],
   };
   // Running order: a scene the festival leaves out is gone, and nothing leads to it.
   const dropped = new Set(DATA.dropScenes ?? []);
@@ -502,15 +603,89 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
       left -= frames;
     });
   }
-  // A single shot played longer (a longer video take): only it changes; the sound section below keeps the music and
-  // ambience laid across it running to the same picture.
-  const lengthenedMs = new Map<string, { wasMs: number; addedMs: number }>();
-  for (const scene of story.scenes) for (const beat of scene.dialogueBeats ?? []) {
-    const frames = DATA.retimeShots?.[String(beat.id)];
-    const was = Math.round(Number(beat.durationFrames) || 0);
-    if (!frames || !was || frames === was) continue;
-    lengthenedMs.set(String(beat.id), { wasMs: (was / FPS) * 1000, addedMs: ((frames - was) / FPS) * 1000 });
-    beat.durationFrames = frames;
+  // How far into its shot each line and effect ends, in frames: what a shorter shot must not cut.
+  const removedIds = new Set(DATA.removeClips ?? []);
+  const soundEnds = (shot: string): { id: string; end: number }[] => {
+    const ends: { id: string; end: number }[] = [];
+    for (const raw of exportProject.audioClips ?? []) {
+      if (removedIds.has(raw.id)) continue;
+      const clip = DATA.clipPatches?.[raw.id] ? { ...raw, ...DATA.clipPatches[raw.id] } : raw;
+      if (clip.anchorId === shot && (clip.lane === "voice" || clip.lane === "sfx")) ends.push({ id: clip.id, end: ((clip.offsetMs + clip.durationMs) / 1000) * FPS });
+    }
+    for (const sound of [...(DATA.sfx ?? []), ...(DATA.voices ?? [])]) {
+      if (sound.anchorId !== shot || sound.untilAnchorId || sound.loop) continue;
+      const ms = Math.min(sound.maxMs ?? Infinity, (sound.fileMs ?? 0) - (sound.inMs ?? 0));
+      if (ms > 0 && Number.isFinite(ms)) ends.push({ id: sound.id, end: (((sound.offsetMs ?? 0) + ms) / 1000) * FPS });
+    }
+    return ends;
+  };
+  // A single shot played longer or shorter (to fit a video take): only it changes; the sound section below keeps the
+  // music and ambience laid across it ending on the same picture. A montage shot gets a length of its own here.
+  const retimedMs = new Map<string, { wasMs: number; deltaMs: number }>();
+  if (DATA.retimeShots && Object.keys(DATA.retimeShots).length) {
+    const list = buildKeyframes(story);
+    const played = new Map(list.map((f) => [String(f.beat.id), lengthOf(f)]));
+    const nextOf = new Map(list.map((f, i) => [String(f.beat.id), list[i + 1]]));
+    const lCuts = new Set(DATA.lCuts ?? []);
+    for (const scene of story.scenes) for (const beat of scene.dialogueBeats ?? []) {
+      const id = String(beat.id);
+      const frames = Math.round(Number(DATA.retimeShots[id]) || 0);
+      const was = played.get(id) ?? Math.round(Number(beat.durationFrames) || 0);
+      if (!(frames > 0) || !was || frames === was) continue;
+      if (frames < was) {
+        // a line or effect that ended inside the shot must still end inside it (one already running on is an L-cut)
+        const cut = soundEnds(id).filter((sound) => sound.end <= was + 0.5 && sound.end > frames + 0.5 && !lCuts.has(sound.id));
+        if (cut.length) {
+          report.retimeRefused.push(`${id}: ${cut.map((sound) => `${sound.id} ends at frame ${Math.round(sound.end)}`).join(", ")}, past the new end (${frames}); list it in lCuts to let it run on`);
+          continue;
+        }
+      }
+      retimedMs.set(id, { wasMs: (was / FPS) * 1000, deltaMs: ((frames - was) / FPS) * 1000 });
+      const next = nextOf.get(id);
+      if (frames < was) carryCaptions(beat, frames, next?.beat, next ? lengthOf(next) : 0);
+      beat.durationFrames = frames;
+    }
+  }
+  // A cut moved: the shot ends sooner or later and the next one starts then, taking up the difference, so the film
+  // keeps its length. The next shot's sounds and subtitles stay where they were on the film's clock.
+  const startMoved = new Map<string, number>();
+  if (DATA.moveCuts && Object.keys(DATA.moveCuts).length) {
+    const inserted = new Set((DATA.inserts ?? []).map((i) => i.beatId));
+    const played = buildKeyframes(story);
+    for (const [id, raw] of Object.entries(DATA.moveCuts)) {
+      const d = Math.round(Number(raw) || 0);
+      if (!d) continue;
+      const i = played.findIndex((f) => String(f.beat.id) === id);
+      const a = played[i];
+      const b = played[i + 1];
+      if (!a || !b) {
+        report.moveCutsRefused.push(`${id}: ${a ? "it is the film's last shot" : "there is no such shot"}`);
+        continue;
+      }
+      const bId = String(b.beat.id);
+      const aLen = lengthOf(a);
+      const bLen = lengthOf(b);
+      const why =
+        DATA.videoShots?.[bId] || String(b.picture ?? "").startsWith("video:")
+          ? `the next shot (${bId}) is a video clip, which would fall out of step with its sound`
+          : b.picture && b.picture === a.picture
+            ? `the next shot (${bId}) shows the same picture: make one take across both instead`
+            : inserted.has(bId)
+              ? `the next shot (${bId}) is cut up by inserts`
+              : aLen + d < MIN_CLIP_FRAMES || bLen - d < MIN_CLIP_FRAMES
+                ? `a shot would be shorter than ${MIN_CLIP_FRAMES} frames`
+                : "";
+      if (why) {
+        report.moveCutsRefused.push(`${id}: ${why}`);
+        continue;
+      }
+      rescaleMove(a.beat, aLen, aLen + d);
+      rescaleMove(b.beat, bLen, bLen - d);
+      moveCaptions(a.beat, aLen, b.beat, bLen, d);
+      a.beat.durationFrames = aLen + d;
+      b.beat.durationFrames = bLen - d;
+      startMoved.set(bId, (startMoved.get(bId) ?? 0) + d);
+    }
   }
   report.cutawaysAdded = insertCutaways(story);
 
@@ -526,15 +701,16 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
     }
   }
   // ...and the closing song plays to its last note: the credits run as long as it has left.
-  for (const handoff of DATA.musicHandoffs ?? []) runSceneToSongEnd(story, exportProject.audioClips ?? [], handoff);
+  for (const handoff of DATA.musicHandoffs ?? []) runSceneToSongEnd(story, exportProject.audioClips ?? [], handoff, lengthOf);
 
-  // Every shot's real length (a montage shot has no durationFrames: it runs on its delay), in play order.
+  // Every shot's real length as the app plays it (a montage shot has no durationFrames: it runs on its voice, or its
+  // delay), in play order.
   const keyframes = buildKeyframes(story);
   const framesOf = new Map<string, number>();
   const order: string[] = [];
   for (const frame of keyframes) {
     const id = String(frame.beat.id);
-    framesOf.set(id, clipFrames(frame));
+    framesOf.set(id, lengthOf(frame));
     order.push(id);
   }
 
@@ -702,20 +878,26 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
     elapsed += framesOf.get(id) ?? 0;
   }
   const filmEndMs = (elapsed / FPS) * 1000;
-  // Music or ambience the export lays across a lengthened shot plays on by the time the shot gained, so it still ends
-  // on the same picture. (Voices and effects belong to their own shots and move with them.)
-  const acrossLengthened = (clip: AudioClip): number => {
+  // Music or ambience the export lays across a retimed shot plays on, or is trimmed, by the time the shot gained or
+  // lost, so it still ends on the same picture; one that ended in the time a shorter shot lost ends with the shot.
+  // (Voices and effects belong to their own shots and move with them.)
+  const acrossRetimed = (clip: AudioClip): number => {
     if (clip.lane !== "music" && clip.lane !== "ambience") return 0;
     const from = (startMs.get(clip.anchorId) ?? NaN) + clip.offsetMs;
-    let added = 0;
+    let delta = 0;
     for (const id of order) {
-      const shot = lengthenedMs.get(id);
+      const shot = retimedMs.get(id);
       if (!shot || !(from >= 0)) continue;
-      const shotWasEnd = (startMs.get(id) ?? 0) + shot.wasMs - from;
-      if (shotWasEnd > 0 && clip.durationMs + added > shotWasEnd) added += shot.addedMs;
+      const wasEnd = (startMs.get(id) ?? 0) + shot.wasMs - from;
+      const nowEnd = wasEnd + shot.deltaMs;
+      const end = clip.durationMs + delta;
+      if (wasEnd > 0 && end > wasEnd) delta += shot.deltaMs;
+      else if (shot.deltaMs < 0 && nowEnd >= 0 && end > nowEnd) delta += nowEnd - end;
     }
-    return Math.round(added);
+    return Math.round(delta);
   };
+  // A shot whose start a moved cut shifted: its own sounds keep their time on the film's clock.
+  const movedMs = (anchorId: string): number => ((startMoved.get(anchorId) ?? 0) / FPS) * 1000;
   // Sound: the export's mix, less what the festival replaces, plus its own.
   const removed = new Set(DATA.removeClips ?? []);
   const patches = DATA.clipPatches ?? {};
@@ -726,8 +908,16 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
       continue;
     }
     const patchedOnly = patches[clip.id] ? { ...clip, ...patches[clip.id] } : clip;
-    const longer = acrossLengthened(patchedOnly);
-    const patched = longer ? { ...patchedOnly, durationMs: patchedOnly.durationMs + longer } : patchedOnly;
+    const delta = acrossRetimed(patchedOnly);
+    if (delta < 0 && patchedOnly.lane === "music") {
+      // a song trimmed: say so if it played to its last note
+      const fileMs = (musicSeconds?.get(patchedOnly.src) ?? NaN) * 1000;
+      if (!(fileMs > 0) || patchedOnly.inMs + patchedOnly.durationMs >= fileMs - 100) {
+        report.warnings.push(`${patchedOnly.id} (${patchedOnly.src}): a shorter shot trims ${-delta} ms off its end${fileMs > 0 ? ", cutting the song's last note" : ""}`);
+      }
+    }
+    const moved = movedMs(patchedOnly.anchorId);
+    const patched = delta || moved ? { ...patchedOnly, durationMs: patchedOnly.durationMs + delta, offsetMs: patchedOnly.offsetMs - moved } : patchedOnly;
     // Dialogue at one level: each line is brought toward the film's median loudness, on top of the director's own
     // gain for the clip (a line set quieter on purpose stays quieter).
     const db = clip.lane === "voice" ? DATA.voiceGainDb?.[clip.src] : undefined;
@@ -743,7 +933,7 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
   };
   for (const sound of [...(DATA.sfx ?? []), ...(DATA.ambience ?? []), ...(DATA.music ?? []), ...(DATA.voices ?? [])]) {
     if (!framesOf.has(sound.anchorId)) continue;
-    const offsetMs = sound.offsetMs ?? 0;
+    const offsetMs = (sound.offsetMs ?? 0) - movedMs(sound.anchorId);
     const inMs = sound.inMs ?? 0;
     let durationMs = sound.untilAnchorId ? spanMs(sound.anchorId, sound.untilAnchorId) - offsetMs : (sound.fileMs ?? 0) - inMs;
     if (!sound.loop && sound.fileMs) durationMs = Math.min(durationMs, sound.fileMs - inMs);
@@ -794,7 +984,7 @@ export function applyFestivalFinish(exportProject: ProjectState): { project: Pro
   return { project: { ...exportProject, story, audioClips, updatedAt: Date.now() }, report };
 }
 
-export const FESTIVAL_DATA = DATA;
+export const FESTIVAL_DATA = BASE_DATA;
 
 /** Bump when the finishing code changes in a way the data does not show. */
-export const FESTIVAL_CODE_VERSION = 8;
+export const FESTIVAL_CODE_VERSION = 9;

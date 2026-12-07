@@ -22,7 +22,7 @@ import bundledEdits from "../../../../src/data/studio-edits.json";
 import { buildDirectorsCutById } from "../../../../src/core/directorsCut";
 import { applyStudioMusicSync, buildKeyframes, createProjectState, parseImportPayload } from "../../../../src/core/model";
 import { extractKnownMusicDurations } from "../../../../src/core/previewAudio";
-import { clipFrames, FPS } from "../../../../src/core/timing";
+import { FPS, playedFrames } from "../../../../src/core/timing";
 
 const argv = process.argv.slice(2);
 const flag = (name: string) => argv.indexOf(name);
@@ -47,9 +47,9 @@ let toEnd = 0;
 for (const f of buildKeyframes(festival.story)) {
   const id = String(f.beat.id);
   startMs.set(id, (at / FPS) * 1000);
-  if (id === beatId) frames = clipFrames(f);
-  if (toBeat && id === toBeat) toEnd = at + clipFrames(f);
-  at += clipFrames(f);
+  if (id === beatId) frames = playedFrames(f, voiceMap);
+  if (toBeat && id === toBeat) toEnd = at + playedFrames(f, voiceMap);
+  at += playedFrames(f, voiceMap);
 }
 // --to <beatId>: the track runs on to the end of that later shot (one long lip sync for a whole exchange, laid over
 // the speaker's shots with install_run_clip.py --any; the edit cuts away and back, and the clip stays in step)

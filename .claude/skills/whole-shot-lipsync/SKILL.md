@@ -244,9 +244,13 @@ npx vite-node scripts/festival/take-sheet.ts <out.jpg> <shot> [<shot> ...] --tit
    ```bash
    python3 .claude/skills/whole-shot-lipsync/scripts/install_clip.py <scratchpad>/track.mp3 <clip.mp4 or URL> <slug> [--cut-from <frame>] [--text "Vera: ..."]
    ```
-   It checks the clip's voice lines up with the track, conforms it to the shot's length plus 12 held frames (a clip shorter than its shot would loop), writes `public/film/video/festival/lipsync-<slug>.mp4`, and makes it the shot's video (`videoShots` in `src/data/festival-cut.json`). A track made with `--from` goes in as a cut instead (an `inserts` entry). `--cut-from` starts that cut later than the track did, and `--text` sets the cut's caption.
+   It checks the clip's voice lines up with the track, conforms it to the shot's length plus 12 spare frames, writes `public/film/video/festival/lipsync-<slug>.mp4`, and makes it the shot's video (`videoShots` in `src/data/festival-cut.json`). A clip shorter than its shot holds its last frame until the cut, a freeze the festival test now refuses (see step 6). A track made with `--from` goes in as a cut instead (an `inserts` entry). `--cut-from` starts that cut later than the track did, and `--text` sets the cut's caption.
 
-6. **Finish.** Run `npm run build:festival-cut` and `npx vitest run src/core/festival-cut.test.ts`, remove `lipsync-audio/`, then open a PR and merge it. The user has said there's no need to ask before merging.
+6. **Finish.**
+   - Run `npm run build:festival-cut`. It measures the new clip's frames and where it stops moving (`src/data/video-clips.json`).
+   - Run `npx vite-node scripts/festival/pin-clip-shots.ts` to pin the new shot's length. Add `--repin <shot>` for a shot whose length you changed on purpose.
+   - Run `npx vite-node scripts/festival/audit-video-fit.ts`, then `npx vitest run src/core/festival-cut.test.ts`. The test "never stands a picture still before its cut" fails if a clip runs out before its cut, or stops moving more than 6 frames before it. Fit the shot to the take (`retimeShots`, `moveCuts`, or the cut's `to`; see `docs/timeline-fits-video-plan.md`), not the take to the shot.
+   - Remove `lipsync-audio/`, then open a PR and merge it. The user has said there's no need to ask before merging.
 
 ## Choosing a model (priced Nov 2026, credits per second)
 
@@ -271,7 +275,7 @@ When comparing models, give each a **different shot** (the user's rule), so ever
 The user's note: no quick cut as soon as someone finishes talking. Leave a reasonable pause.
 
 The earlier lip-sync cutaways each ran exactly the length of their line, so the film cut back the instant the speaker stopped. Of 300 places where a line ends, 31 cut within 0.3 s, and 23 of those were these cutaways. `scripts/breaths.ts --write` now moves each lip-sync cut's end to half a second after the line. It never goes past:
-- the clip's 12 held frames, and the clip's last frame (so running it again never pushes a cut past its clip);
+- the take's last moving frame, on the film's clock (from `src/data/video-clips.json`). The pause then plays on the shot under the cut, never on a frozen face (decision 1a in `docs/timeline-fits-video-plan.md`, Dec 2026);
 - 120 ms before the next line;
 - the shot's end.
 
@@ -373,6 +377,11 @@ It reads as calm listening, not a frozen still (measured with `scripts/idle_chec
 - `lipsync-timings.ts --check` lists any drift.
 
 **Before installing a MiniMax take, check its sound is the track:** `scripts/sync_check.py <take.mp4> <track.mp3>` (0 ms in every voiced window; a window that doesn't match is a word the model lost or changed).
+
+**MiniMax can say a line late, and the lips follow its own copy** (batch five, Dec 2026). Mrs Noda's take (nw_b818) said "My husband" about 0.3 s after the track had it. The mouth matched the take's own sound, so laid over the film's voice, the lips would trail by 0.3 s.
+- `sync_check.py` shows it as a voiced window that doesn't match, or matches only at an offset.
+- Measure the lag on the take's own sound, then trim that many whole frames off the take's head before installing (7 frames there).
+- That only works when every line on the face is late by the same amount: check the other lines still match after the trim. If they don't, install the take in pieces, or make it again.
 
 If the test fails, either put the line back, or remake that lip sync (new track, new clip) and install it again. Never just re-record the timing to make the test pass: the lips would still be off. All 44 clips were recorded in step in Nov 2026.
 

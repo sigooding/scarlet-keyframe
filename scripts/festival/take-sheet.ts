@@ -27,7 +27,7 @@ import festivalData from "../../src/data/festival-cut.json";
 import { buildDirectorsCutById } from "../../src/core/directorsCut";
 import { applyStudioMusicSync, buildKeyframes, createProjectState, parseImportPayload } from "../../src/core/model";
 import { extractKnownMusicDurations } from "../../src/core/previewAudio";
-import { clipFrames, FPS } from "../../src/core/timing";
+import { FPS, playedFrames } from "../../src/core/timing";
 
 const ROOT = resolve(import.meta.dirname ?? ".", "../..");
 const args = process.argv.slice(2);
@@ -48,7 +48,7 @@ const film = buildDirectorsCutById(base, "festival", voiceMap, extractKnownMusic
 const frames = buildKeyframes(film.story);
 const starts: number[] = [];
 let clock = 0;
-for (const f of frames) { starts.push(clock); clock += clipFrames(f); }
+for (const f of frames) { starts.push(clock); clock += playedFrames(f, voiceMap); }
 
 const baseOf = (id: string) => id.replace(/~fc\d+$/, "");
 const dir = mkdtempSync(join(tmpdir(), "take-sheet-"));
@@ -108,7 +108,7 @@ if (!indices.length || missing.length) {
 const takeStart = starts[indices[0]];
 const shotStart = new Map<string, number>();
 frames.forEach((f, i) => { if (!shotStart.has(baseOf(String(f.beat.id)))) shotStart.set(baseOf(String(f.beat.id)), starts[i]); });
-const takeEnd = starts[indices[indices.length - 1]] + clipFrames(frames[indices[indices.length - 1]]);
+const takeEnd = starts[indices[indices.length - 1]] + playedFrames(frames[indices[indices.length - 1]], voiceMap);
 
 // one card per shot (its pieces together), in film order, with the context around the take
 type Card = {
@@ -136,12 +136,12 @@ function addCard(i: number, role: Card["role"]) {
     cards.push(card);
   }
   const shown = pictureOf(f);
-  const piece = `${seconds(starts[i] - takeStart)} to ${seconds(starts[i] + clipFrames(f) - takeStart)}`;
+  const piece = `${seconds(starts[i] - takeStart)} to ${seconds(starts[i] + playedFrames(f, voiceMap) - takeStart)}`;
   card.now.push(shown.startsWith("video:") ? `${piece}: clip ${shown.split("/").pop()}` : `${piece}: still ${shown.split("/").pop()}`);
   const offset = starts[i] - (shotStart.get(baseOf(id)) ?? starts[i]);
   const cut = (insertCuts.get(baseOf(id)) ?? []).find((c) => Math.abs(Number(c.from) - offset) <= 2);
   if (cut?.text && !/lip sync$/i.test(cut.text)) card.cuts.push(`cut from ${seconds(starts[i] - takeStart)}: ${cut.text}`);
-  card.frames += clipFrames(f);
+  card.frames += playedFrames(f, voiceMap);
 }
 for (let k = 1; k <= context; k += 1) {
   let i = indices[0] - k;

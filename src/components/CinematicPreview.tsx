@@ -1777,12 +1777,18 @@ function ShotLayer({
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid || !videoSrc) return;
+    // A shot that outlasts its clip holds the clip's last frame, never jumps back to its first: the preview and the
+    // export (which renders through this) show the same picture. Half a film frame short of the end lands inside the
+    // last frame at any frame rate a take comes in.
     const targetSec = Math.max(0, remappedLocalFrame / FPS);
-    if (Number.isFinite(vid.duration) && vid.duration > 0) {
-      vid.currentTime = targetSec % vid.duration;
-    } else {
-      vid.currentTime = targetSec;
-    }
+    const seek = () => {
+      const lastSec = Number.isFinite(vid.duration) && vid.duration > 0 ? Math.max(0, vid.duration - 0.5 / FPS) : Infinity;
+      vid.currentTime = Math.min(targetSec, lastSec);
+    };
+    seek();
+    if (vid.readyState >= 1) return;
+    vid.addEventListener("loadedmetadata", seek, { once: true });
+    return () => vid.removeEventListener("loadedmetadata", seek);
   }, [remappedLocalFrame, videoSrc]);
 
   // Keyframes are the sole camera: Scarlet Reel presets & CSS film-grade animations never run on the plate.

@@ -1,0 +1,1364 @@
+{
+ "/film/video/black-cove.mp4": {
+  "bytes": 9546441,
+  "fps": 30,
+  "frames": 240,
+  "lastMoving": 239
+ },
+ "/film/video/festival/alive-raid-train-has-passed.mp4": {
+  "bytes": 1443362,
+  "fps": 24,
+  "frames": 87,
+  "lastMoving": 86
+ },
+ "/film/video/festival/alive-s1-backstreet-rain.mp4": {
+  "bytes": 1646911,
+  "fps": 24,
+  "frames": 108,
+  "lastMoving": 95
+ },
+ "/film/video/festival/alive-s1-mara-walks-up-the-street.mp4": {
+  "bytes": 2405940,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 120
+ },
+ "/film/video/festival/alive-s1-old-man-comes-in-from-the-road.mp4": {
+  "bytes": 4641747,
+  "fps": 24,
+  "frames": 108,
+  "lastMoving": 96
+ },
+ "/film/video/festival/alive-s1-puddle-blood.mp4": {
+  "bytes": 1805846,
+  "fps": 24,
+  "frames": 61,
+  "lastMoving": 60
+ },
+ "/film/video/festival/alive-s1-purse-in-the-rain.mp4": {
+  "bytes": 1956926,
+  "fps": 24,
+  "frames": 81,
+  "lastMoving": 80
+ },
+ "/film/video/festival/alive-s1-rain-thickens.mp4": {
+  "bytes": 2149357,
+  "fps": 24,
+  "frames": 92,
+  "lastMoving": 91
+ },
+ "/film/video/festival/alive-s1-sedan-headlights.mp4": {
+  "bytes": 1858852,
+  "fps": 24,
+  "frames": 77,
+  "lastMoving": 76
+ },
+ "/film/video/festival/alive-s1-the-empty-crossing.mp4": {
+  "bytes": 3402760,
+  "fps": 24,
+  "frames": 93,
+  "lastMoving": 92
+ },
+ "/film/video/festival/alive-s1-vending-machine.mp4": {
+  "bytes": 1331042,
+  "fps": 24,
+  "frames": 77,
+  "lastMoving": 76
+ },
+ "/film/video/festival/alive-s100-kaneko-steam.mp4": {
+  "bytes": 2045568,
+  "fps": 24,
+  "frames": 169,
+  "lastMoving": 168
+ },
+ "/film/video/festival/alive-s12-gutters.mp4": {
+  "bytes": 2676050,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 131
+ },
+ "/film/video/festival/alive-s14a-headlights-swing.mp4": {
+  "bytes": 3541245,
+  "fps": 24,
+  "frames": 123,
+  "lastMoving": 122
+ },
+ "/film/video/festival/alive-s14a-lane-mouth.mp4": {
+  "bytes": 3790566,
+  "fps": 24,
+  "frames": 190,
+  "lastMoving": 189
+ },
+ "/film/video/festival/alive-s14a-red-bird-swings.mp4": {
+  "bytes": 2314272,
+  "fps": 24,
+  "frames": 159,
+  "lastMoving": 143
+ },
+ "/film/video/festival/alive-s14a-shuttered-door.mp4": {
+  "bytes": 1231410,
+  "fps": 24,
+  "frames": 90,
+  "lastMoving": 89
+ },
+ "/film/video/festival/alive-s14a-wipers.mp4": {
+  "bytes": 1806499,
+  "fps": 24,
+  "frames": 140,
+  "lastMoving": 139
+ },
+ "/film/video/festival/alive-s15-glass-towers.mp4": {
+  "bytes": 1429748,
+  "fps": 24,
+  "frames": 169,
+  "lastMoving": 168
+ },
+ "/film/video/festival/alive-s15-the-hive.mp4": {
+  "bytes": 3543887,
+  "fps": 24,
+  "frames": 184,
+  "lastMoving": 183
+ },
+ "/film/video/festival/alive-s16-narrow-corridor.mp4": {
+  "bytes": 1645353,
+  "fps": 24,
+  "frames": 118,
+  "lastMoving": 117
+ },
+ "/film/video/festival/alive-s2-blue-glow.mp4": {
+  "bytes": 1089806,
+  "fps": 24,
+  "frames": 87,
+  "lastMoving": 86
+ },
+ "/film/video/festival/alive-s2-clip-under-the-shelf.mp4": {
+  "bytes": 1311242,
+  "fps": 24,
+  "frames": 125,
+  "lastMoving": 120
+ },
+ "/film/video/festival/alive-s2-door-opens-behind-her.mp4": {
+  "bytes": 2124842,
+  "fps": 24,
+  "frames": 95,
+  "lastMoving": 94
+ },
+ "/film/video/festival/alive-s2-from-the-floor.mp4": {
+  "bytes": 1260548,
+  "fps": 24,
+  "frames": 92,
+  "lastMoving": 91
+ },
+ "/film/video/festival/alive-s2-journalist-waits.mp4": {
+  "bytes": 2017862,
+  "fps": 24,
+  "frames": 144,
+  "lastMoving": 142
+ },
+ "/film/video/festival/alive-s2-mara-bursts-in.mp4": {
+  "bytes": 1532793,
+  "fps": 24,
+  "frames": 48,
+  "lastMoving": 47
+ },
+ "/film/video/festival/alive-s2-the-notebook.mp4": {
+  "bytes": 1253316,
+  "fps": 24,
+  "frames": 77,
+  "lastMoving": 72
+ },
+ "/film/video/festival/alive-s2-two-pairs-of-shoes.mp4": {
+  "bytes": 1599251,
+  "fps": 24,
+  "frames": 61,
+  "lastMoving": 60
+ },
+ "/film/video/festival/alive-s25a-rain-on-the-window.mp4": {
+  "bytes": 881883,
+  "fps": 24,
+  "frames": 140,
+  "lastMoving": 139
+ },
+ "/film/video/festival/alive-s3-elevated-line.mp4": {
+  "bytes": 1086708,
+  "fps": 24,
+  "frames": 98,
+  "lastMoving": 95
+ },
+ "/film/video/festival/alive-s3-laundry-rain.mp4": {
+  "bytes": 1553320,
+  "fps": 24,
+  "frames": 87,
+  "lastMoving": 86
+ },
+ "/film/video/festival/alive-s3-lit-window.mp4": {
+  "bytes": 934231,
+  "fps": 24,
+  "frames": 97,
+  "lastMoving": 96
+ },
+ "/film/video/festival/alive-s30-light-ahead.mp4": {
+  "bytes": 2160600,
+  "fps": 24,
+  "frames": 116,
+  "lastMoving": 115
+ },
+ "/film/video/festival/alive-s30-only-thing-moving.mp4": {
+  "bytes": 3180048,
+  "fps": 24,
+  "frames": 128,
+  "lastMoving": 127
+ },
+ "/film/video/festival/alive-s31-the-inn.mp4": {
+  "bytes": 1077682,
+  "fps": 24,
+  "frames": 90,
+  "lastMoving": 89
+ },
+ "/film/video/festival/alive-s38-2am-headlights.mp4": {
+  "bytes": 2944948,
+  "fps": 24,
+  "frames": 147,
+  "lastMoving": 143
+ },
+ "/film/video/festival/alive-s4-rain-on-the-glass.mp4": {
+  "bytes": 1928824,
+  "fps": 24,
+  "frames": 131,
+  "lastMoving": 120
+ },
+ "/film/video/festival/alive-s5-flickering-tube.mp4": {
+  "bytes": 1111625,
+  "fps": 24,
+  "frames": 138,
+  "lastMoving": 137
+ },
+ "/film/video/festival/alive-s50-pickup-drives-on.mp4": {
+  "bytes": 2243878,
+  "fps": 24,
+  "frames": 107,
+  "lastMoving": 95
+ },
+ "/film/video/festival/alive-s53-she-wrings-the-cloth.mp4": {
+  "bytes": 1171343,
+  "fps": 24,
+  "frames": 73,
+  "lastMoving": 72
+ },
+ "/film/video/festival/alive-s61-under-the-expressway.mp4": {
+  "bytes": 2153720,
+  "fps": 24,
+  "frames": 108,
+  "lastMoving": 95
+ },
+ "/film/video/festival/alive-s67-steam-street.mp4": {
+  "bytes": 3125473,
+  "fps": 24,
+  "frames": 181,
+  "lastMoving": 180
+ },
+ "/film/video/festival/alive-s68-like-a-grandmother.mp4": {
+  "bytes": 1698738,
+  "fps": 24,
+  "frames": 105,
+  "lastMoving": 95
+ },
+ "/film/video/festival/alive-s7-detectives-room.mp4": {
+  "bytes": 796668,
+  "fps": 24,
+  "frames": 129,
+  "lastMoving": 128
+ },
+ "/film/video/festival/alive-s71-bulbs-swing.mp4": {
+  "bytes": 1155907,
+  "fps": 24,
+  "frames": 86,
+  "lastMoving": 85
+ },
+ "/film/video/festival/alive-s71-windows-wake.mp4": {
+  "bytes": 2661076,
+  "fps": 24,
+  "frames": 168,
+  "lastMoving": 167
+ },
+ "/film/video/festival/alive-s78-walkway.mp4": {
+  "bytes": 1105737,
+  "fps": 24,
+  "frames": 143,
+  "lastMoving": 142
+ },
+ "/film/video/festival/alive-s84-the-bulb.mp4": {
+  "bytes": 883908,
+  "fps": 24,
+  "frames": 121,
+  "lastMoving": 101
+ },
+ "/film/video/festival/alive-s93-wipers.mp4": {
+  "bytes": 1416330,
+  "fps": 24,
+  "frames": 106,
+  "lastMoving": 95
+ },
+ "/film/video/festival/alive-s98-they-watch-it-pass.mp4": {
+  "bytes": 2586912,
+  "fps": 24,
+  "frames": 258,
+  "lastMoving": 257
+ },
+ "/film/video/festival/alive-s98-train-passes.mp4": {
+  "bytes": 2216605,
+  "fps": 24,
+  "frames": 118,
+  "lastMoving": 117
+ },
+ "/film/video/festival/alive-service-incense.mp4": {
+  "bytes": 1013806,
+  "fps": 24,
+  "frames": 125,
+  "lastMoving": 124
+ },
+ "/film/video/festival/alive-service-rain-on-window.mp4": {
+  "bytes": 1365346,
+  "fps": 24,
+  "frames": 125,
+  "lastMoving": 124
+ },
+ "/film/video/festival/alive-service-umbrellas.mp4": {
+  "bytes": 2996799,
+  "fps": 24,
+  "frames": 125,
+  "lastMoving": 124
+ },
+ "/film/video/festival/alive-service-viaduct-dusk.mp4": {
+  "bytes": 1347963,
+  "fps": 24,
+  "frames": 125,
+  "lastMoving": 124
+ },
+ "/film/video/festival/alive-song-black-water-reflection.mp4": {
+  "bytes": 2705777,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 131
+ },
+ "/film/video/festival/alive-song-empty-crossing.mp4": {
+  "bytes": 2057638,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 131
+ },
+ "/film/video/festival/alive-song-empty-lounge.mp4": {
+  "bytes": 1478887,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 131
+ },
+ "/film/video/festival/alive-song-static-in-a-window.mp4": {
+  "bytes": 3346127,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 131
+ },
+ "/film/video/festival/car-passes.mp4": {
+  "bytes": 4526911,
+  "fps": 24,
+  "frames": 121,
+  "lastMoving": 120
+ },
+ "/film/video/festival/gemini-raid-doors-close.mp4": {
+  "bytes": 1299462,
+  "fps": 24,
+  "frames": 87,
+  "lastMoving": 71
+ },
+ "/film/video/festival/gemini-raid-unlit-lighter.mp4": {
+  "bytes": 851199,
+  "fps": 24,
+  "frames": 87,
+  "lastMoving": 71
+ },
+ "/film/video/festival/incense.mp4": {
+  "bytes": 1677695,
+  "fps": 24,
+  "frames": 121,
+  "lastMoving": 120
+ },
+ "/film/video/festival/kling-raid-flashlights.mp4": {
+  "bytes": 1400624,
+  "fps": 24,
+  "frames": 87,
+  "lastMoving": 72
+ },
+ "/film/video/festival/kling-raid-laundry.mp4": {
+  "bytes": 3129424,
+  "fps": 24,
+  "frames": 87,
+  "lastMoving": 72
+ },
+ "/film/video/festival/kling-raid-main-switch.mp4": {
+  "bytes": 1194360,
+  "fps": 24,
+  "frames": 87,
+  "lastMoving": 72
+ },
+ "/film/video/festival/kling-raid-single-file.mp4": {
+  "bytes": 1430853,
+  "fps": 24,
+  "frames": 87,
+  "lastMoving": 72
+ },
+ "/film/video/festival/kling-raid-three-strikes.mp4": {
+  "bytes": 1548556,
+  "fps": 24,
+  "frames": 87,
+  "lastMoving": 72
+ },
+ "/film/video/festival/kling-raid-wardrobe-barber-a.mp4": {
+  "bytes": 2206111,
+  "fps": 24,
+  "frames": 87,
+  "lastMoving": 74
+ },
+ "/film/video/festival/kling-raid-wardrobe-barber-b.mp4": {
+  "bytes": 2040771,
+  "fps": 24,
+  "frames": 87,
+  "lastMoving": 73
+ },
+ "/film/video/festival/lipsync-driver-and-jack-run-1.mp4": {
+  "bytes": 2132005,
+  "fps": 24,
+  "frames": 80,
+  "lastMoving": 79
+ },
+ "/film/video/festival/lipsync-driver-and-jack-run-2.mp4": {
+  "bytes": 1941574,
+  "fps": 24,
+  "frames": 75,
+  "lastMoving": 74
+ },
+ "/film/video/festival/lipsync-driver-and-jack-run-3.mp4": {
+  "bytes": 2666949,
+  "fps": 24,
+  "frames": 77,
+  "lastMoving": 61
+ },
+ "/film/video/festival/lipsync-harada-and-vera-a-letter-from-lawyers-1.mp4": {
+  "bytes": 3689959,
+  "fps": 24,
+  "frames": 240,
+  "lastMoving": 239
+ },
+ "/film/video/festival/lipsync-harada-and-vera-a-letter-from-lawyers-2.mp4": {
+  "bytes": 1651573,
+  "fps": 24,
+  "frames": 141,
+  "lastMoving": 133
+ },
+ "/film/video/festival/lipsync-harada-and-vera-which-detective.mp4": {
+  "bytes": 6223209,
+  "fps": 24,
+  "frames": 373,
+  "lastMoving": 361
+ },
+ "/film/video/festival/lipsync-ishida-and-jack-i-still-signed-it.mp4": {
+  "bytes": 7509994,
+  "fps": 24,
+  "frames": 292,
+  "lastMoving": 291
+ },
+ "/film/video/festival/lipsync-ishida-and-jack-you-never-call.mp4": {
+  "bytes": 5254595,
+  "fps": 24,
+  "frames": 196,
+  "lastMoving": 191
+ },
+ "/film/video/festival/lipsync-ishida-because-you-will-find-out.mp4": {
+  "bytes": 4901950,
+  "fps": 24,
+  "frames": 206,
+  "lastMoving": 201
+ },
+ "/film/video/festival/lipsync-ishida-did-she-mention-kanda-friends-there-work.mp4": {
+  "bytes": 835261,
+  "fps": 25,
+  "frames": 89,
+  "lastMoving": 87
+ },
+ "/film/video/festival/lipsync-ishida-first-flowers.mp4": {
+  "bytes": 5968471,
+  "fps": 24,
+  "frames": 228,
+  "lastMoving": 225
+ },
+ "/film/video/festival/lipsync-ishida-he-had-cancer.mp4": {
+  "bytes": 6507617,
+  "fps": 24,
+  "frames": 255,
+  "lastMoving": 254
+ },
+ "/film/video/festival/lipsync-ishida-i-have-carried-it.mp4": {
+  "bytes": 9835540,
+  "fps": 24,
+  "frames": 324,
+  "lastMoving": 323
+ },
+ "/film/video/festival/lipsync-ishida-in-the-bubble-years.mp4": {
+  "bytes": 4267973,
+  "fps": 24,
+  "frames": 163,
+  "lastMoving": 160
+ },
+ "/film/video/festival/lipsync-ishida-listening-the-photograph.mp4": {
+  "bytes": 2649981,
+  "fps": 24,
+  "frames": 108,
+  "lastMoving": 92
+ },
+ "/film/video/festival/lipsync-ishida-listening-was-that-you.mp4": {
+  "bytes": 1521269,
+  "fps": 24,
+  "frames": 113,
+  "lastMoving": 100
+ },
+ "/film/video/festival/lipsync-ishida-nine-oclock.mp4": {
+  "bytes": 8201769,
+  "fps": 24,
+  "frames": 270,
+  "lastMoving": 254
+ },
+ "/film/video/festival/lipsync-ishida-of-all-the-people.mp4": {
+  "bytes": 1279846,
+  "fps": 24,
+  "frames": 125,
+  "lastMoving": 112
+ },
+ "/film/video/festival/lipsync-ishida-sakais-thing.mp4": {
+  "bytes": 894815,
+  "fps": 24,
+  "frames": 79,
+  "lastMoving": 64
+ },
+ "/film/video/festival/lipsync-ishida-the-address.mp4": {
+  "bytes": 3176058,
+  "fps": 24,
+  "frames": 93,
+  "lastMoving": 92
+ },
+ "/film/video/festival/lipsync-ishida-the-skewer.mp4": {
+  "bytes": 1984473,
+  "fps": 24,
+  "frames": 77,
+  "lastMoving": 76
+ },
+ "/film/video/festival/lipsync-ishida-you-told-me-yourself.mp4": {
+  "bytes": 1323803,
+  "fps": 24,
+  "frames": 135,
+  "lastMoving": 120
+ },
+ "/film/video/festival/lipsync-jack-a-man-a-debt.mp4": {
+  "bytes": 1985238,
+  "fps": 24,
+  "frames": 177,
+  "lastMoving": 165
+ },
+ "/film/video/festival/lipsync-jack-and-ishida-confess-what.mp4": {
+  "bytes": 5242416,
+  "fps": 24,
+  "frames": 197,
+  "lastMoving": 191
+ },
+ "/film/video/festival/lipsync-jack-and-ishida-sakai-had-a-wife.mp4": {
+  "bytes": 5522488,
+  "fps": 24,
+  "frames": 240,
+  "lastMoving": 239
+ },
+ "/film/video/festival/lipsync-jack-and-ishida-the-shiohama-fire.mp4": {
+  "bytes": 8477786,
+  "fps": 24,
+  "frames": 316,
+  "lastMoving": 315
+ },
+ "/film/video/festival/lipsync-jack-and-ishida-why-tell-me.mp4": {
+  "bytes": 2702040,
+  "fps": 24,
+  "frames": 104,
+  "lastMoving": 103
+ },
+ "/film/video/festival/lipsync-jack-and-mara-at-the-curtain-two.mp4": {
+  "bytes": 6033667,
+  "fps": 24,
+  "frames": 131,
+  "lastMoving": 115
+ },
+ "/film/video/festival/lipsync-jack-and-mara-at-the-curtain.mp4": {
+  "bytes": 7985816,
+  "fps": 24,
+  "frames": 189,
+  "lastMoving": 173
+ },
+ "/film/video/festival/lipsync-jack-and-mara-i-called-her-a-coward-1.mp4": {
+  "bytes": 1002544,
+  "fps": 24,
+  "frames": 64,
+  "lastMoving": 63
+ },
+ "/film/video/festival/lipsync-jack-and-mara-i-called-her-a-coward-2.mp4": {
+  "bytes": 3739542,
+  "fps": 24,
+  "frames": 223,
+  "lastMoving": 222
+ },
+ "/film/video/festival/lipsync-jack-and-mara-i-called-her-a-coward-3.mp4": {
+  "bytes": 1374318,
+  "fps": 24,
+  "frames": 94,
+  "lastMoving": 93
+ },
+ "/film/video/festival/lipsync-jack-and-mara-prove-it.mp4": {
+  "bytes": 3936648,
+  "fps": 24,
+  "frames": 197,
+  "lastMoving": 181
+ },
+ "/film/video/festival/lipsync-jack-and-mrssakai-every-january.mp4": {
+  "bytes": 4517885,
+  "fps": 24,
+  "frames": 286,
+  "lastMoving": 285
+ },
+ "/film/video/festival/lipsync-jack-and-vera-before-the-kiss.mp4": {
+  "bytes": 4907113,
+  "fps": 24,
+  "frames": 190,
+  "lastMoving": 174
+ },
+ "/film/video/festival/lipsync-jack-and-vera-i-threw-it-in-the-bin.mp4": {
+  "bytes": 5625243,
+  "fps": 24,
+  "frames": 264,
+  "lastMoving": 263
+ },
+ "/film/video/festival/lipsync-jack-and-vera-on-the-floor.mp4": {
+  "bytes": 4292372,
+  "fps": 24,
+  "frames": 162,
+  "lastMoving": 146
+ },
+ "/film/video/festival/lipsync-jack-and-vera-pink-water.mp4": {
+  "bytes": 8872723,
+  "fps": 24,
+  "frames": 364,
+  "lastMoving": 348
+ },
+ "/film/video/festival/lipsync-jack-and-vera-she-sounds-like-she-was-right.mp4": {
+  "bytes": 3884890,
+  "fps": 24,
+  "frames": 214,
+  "lastMoving": 213
+ },
+ "/film/video/festival/lipsync-jack-and-vera-thats-a-lie.mp4": {
+  "bytes": 4738320,
+  "fps": 24,
+  "frames": 294,
+  "lastMoving": 288
+ },
+ "/film/video/festival/lipsync-jack-answers.mp4": {
+  "bytes": 764320,
+  "fps": 24,
+  "frames": 37,
+  "lastMoving": 24
+ },
+ "/film/video/festival/lipsync-jack-at-ishidas-desk.mp4": {
+  "bytes": 4690256,
+  "fps": 24,
+  "frames": 248,
+  "lastMoving": 232
+ },
+ "/film/video/festival/lipsync-jack-at-the-car-window.mp4": {
+  "bytes": 4200646,
+  "fps": 24,
+  "frames": 140,
+  "lastMoving": 124
+ },
+ "/film/video/festival/lipsync-jack-at-the-telephone.mp4": {
+  "bytes": 3158683,
+  "fps": 24,
+  "frames": 68,
+  "lastMoving": 52
+ },
+ "/film/video/festival/lipsync-jack-at-the-window-1.mp4": {
+  "bytes": 2203134,
+  "fps": 24,
+  "frames": 79,
+  "lastMoving": 78
+ },
+ "/film/video/festival/lipsync-jack-at-the-window-2.mp4": {
+  "bytes": 2256232,
+  "fps": 24,
+  "frames": 87,
+  "lastMoving": 70
+ },
+ "/film/video/festival/lipsync-jack-because-nobody-knows-where-you-are.mp4": {
+  "bytes": 669977,
+  "fps": 25,
+  "frames": 57,
+  "lastMoving": 56
+ },
+ "/film/video/festival/lipsync-jack-careful-steady.mp4": {
+  "bytes": 6526116,
+  "fps": 24,
+  "frames": 240,
+  "lastMoving": 225
+ },
+ "/film/video/festival/lipsync-jack-come-on-come-on.mp4": {
+  "bytes": 1778108,
+  "fps": 24,
+  "frames": 109,
+  "lastMoving": 64
+ },
+ "/film/video/festival/lipsync-jack-i-promised-her.mp4": {
+  "bytes": 7503591,
+  "fps": 24,
+  "frames": 276,
+  "lastMoving": 260
+ },
+ "/film/video/festival/lipsync-jack-i-told-him.mp4": {
+  "bytes": 4700380,
+  "fps": 24,
+  "frames": 200,
+  "lastMoving": 184
+ },
+ "/film/video/festival/lipsync-jack-i-trusted-him-i-m-so-sorry.mp4": {
+  "bytes": 1018740,
+  "fps": 25,
+  "frames": 89,
+  "lastMoving": 84
+ },
+ "/film/video/festival/lipsync-jack-in-the-car-we-have-to-move.mp4": {
+  "bytes": 722436,
+  "fps": 25,
+  "frames": 61,
+  "lastMoving": 58
+ },
+ "/film/video/festival/lipsync-jack-last-night-she-had-noodles.mp4": {
+  "bytes": 614992,
+  "fps": 25,
+  "frames": 53,
+  "lastMoving": 50
+ },
+ "/film/video/festival/lipsync-jack-listening-eyes-to-the-phone.mp4": {
+  "bytes": 897330,
+  "fps": 24,
+  "frames": 80,
+  "lastMoving": 64
+ },
+ "/film/video/festival/lipsync-jack-listening-grieving.mp4": {
+  "bytes": 3542628,
+  "fps": 24,
+  "frames": 125,
+  "lastMoving": 109
+ },
+ "/film/video/festival/lipsync-jack-listening-his-silence.mp4": {
+  "bytes": 4925260,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 116
+ },
+ "/film/video/festival/lipsync-jack-maybe-that-was-a-mistake.mp4": {
+  "bytes": 1015088,
+  "fps": 25,
+  "frames": 49,
+  "lastMoving": 48
+ },
+ "/film/video/festival/lipsync-jack-moving-you-out-of-here.mp4": {
+  "bytes": 4568260,
+  "fps": 24,
+  "frames": 271,
+  "lastMoving": 270
+ },
+ "/film/video/festival/lipsync-jack-no.mp4": {
+  "bytes": 899040,
+  "fps": 24,
+  "frames": 40,
+  "lastMoving": 24
+ },
+ "/film/video/festival/lipsync-jack-runners-dont-pack.mp4": {
+  "bytes": 3876998,
+  "fps": 24,
+  "frames": 216,
+  "lastMoving": 215
+ },
+ "/film/video/festival/lipsync-jack-tells-her.mp4": {
+  "bytes": 4754521,
+  "fps": 24,
+  "frames": 160,
+  "lastMoving": 144
+ },
+ "/film/video/festival/lipsync-jack-tomorrow-night.mp4": {
+  "bytes": 627646,
+  "fps": 25,
+  "frames": 33,
+  "lastMoving": 32
+ },
+ "/film/video/festival/lipsync-jack-twenty-years-ishida.mp4": {
+  "bytes": 643353,
+  "fps": 25,
+  "frames": 57,
+  "lastMoving": 56
+ },
+ "/film/video/festival/lipsync-journalist-at-the-door.mp4": {
+  "bytes": 2487151,
+  "fps": 24,
+  "frames": 60,
+  "lastMoving": 44
+ },
+ "/film/video/festival/lipsync-journalist-knows-her-name.mp4": {
+  "bytes": 4829258,
+  "fps": 24,
+  "frames": 110,
+  "lastMoving": 94
+ },
+ "/film/video/festival/lipsync-kaneko-come-back-with-your-sister.mp4": {
+  "bytes": 3957494,
+  "fps": 24,
+  "frames": 152,
+  "lastMoving": 136
+ },
+ "/film/video/festival/lipsync-kaneko-fifty-years.mp4": {
+  "bytes": 3357475,
+  "fps": 24,
+  "frames": 154,
+  "lastMoving": 138
+ },
+ "/film/video/festival/lipsync-mara-and-jack-and-then.mp4": {
+  "bytes": 3928149,
+  "fps": 24,
+  "frames": 161,
+  "lastMoving": 160
+ },
+ "/film/video/festival/lipsync-mara-and-jack-she-was-so-happy.mp4": {
+  "bytes": 5967302,
+  "fps": 24,
+  "frames": 298,
+  "lastMoving": 289
+ },
+ "/film/video/festival/lipsync-mara-did-he-kill-himself.mp4": {
+  "bytes": 584677,
+  "fps": 25,
+  "frames": 45,
+  "lastMoving": 44
+ },
+ "/film/video/festival/lipsync-mara-he-knew-me.mp4": {
+  "bytes": 4290110,
+  "fps": 24,
+  "frames": 258,
+  "lastMoving": 219
+ },
+ "/film/video/festival/lipsync-mara-i-have-to-tell-vera.mp4": {
+  "bytes": 665841,
+  "fps": 25,
+  "frames": 45,
+  "lastMoving": 42
+ },
+ "/film/video/festival/lipsync-mara-i-want-my-sister.mp4": {
+  "bytes": 5486214,
+  "fps": 24,
+  "frames": 254,
+  "lastMoving": 253
+ },
+ "/film/video/festival/lipsync-mara-is-she-eating.mp4": {
+  "bytes": 484771,
+  "fps": 25,
+  "frames": 33,
+  "lastMoving": 32
+ },
+ "/film/video/festival/lipsync-mara-mr-sakai-hold-on.mp4": {
+  "bytes": 8636205,
+  "fps": 24,
+  "frames": 170,
+  "lastMoving": 155
+ },
+ "/film/video/festival/lipsync-mara-not-tonight.mp4": {
+  "bytes": 694245,
+  "fps": 25,
+  "frames": 41,
+  "lastMoving": 40
+ },
+ "/film/video/festival/lipsync-mara-she-was-right-there.mp4": {
+  "bytes": 5289448,
+  "fps": 24,
+  "frames": 262,
+  "lastMoving": 260
+ },
+ "/film/video/festival/lipsync-mara-switching-off-lights.mp4": {
+  "bytes": 1947130,
+  "fps": 25,
+  "frames": 105,
+  "lastMoving": 100
+ },
+ "/film/video/festival/lipsync-mara-thank-you-for.mp4": {
+  "bytes": 745542,
+  "fps": 25,
+  "frames": 57,
+  "lastMoving": 56
+ },
+ "/film/video/festival/lipsync-mara-that-s-him.mp4": {
+  "bytes": 701096,
+  "fps": 24,
+  "frames": 32,
+  "lastMoving": 31
+ },
+ "/film/video/festival/lipsync-mara-the-bar-his-voice.mp4": {
+  "bytes": 1043443,
+  "fps": 24,
+  "frames": 61,
+  "lastMoving": 46
+ },
+ "/film/video/festival/lipsync-mara-they-have-my-passport.mp4": {
+  "bytes": 8739315,
+  "fps": 24,
+  "frames": 321,
+  "lastMoving": 320
+ },
+ "/film/video/festival/lipsync-mara-what-happened.mp4": {
+  "bytes": 443906,
+  "fps": 25,
+  "frames": 33,
+  "lastMoving": 32
+ },
+ "/film/video/festival/lipsync-mara-who-killed-him.mp4": {
+  "bytes": 543517,
+  "fps": 25,
+  "frames": 37,
+  "lastMoving": 36
+ },
+ "/film/video/festival/lipsync-mrs-noda-don-t-tell-my-husband.mp4": {
+  "bytes": 786898,
+  "fps": 25,
+  "frames": 45,
+  "lastMoving": 44
+ },
+ "/film/video/festival/lipsync-mrs-noda-my-husband.mp4": {
+  "bytes": 948192,
+  "fps": 24,
+  "frames": 89,
+  "lastMoving": 42
+ },
+ "/film/video/festival/lipsync-mrssakai-a-letter-in-english.mp4": {
+  "bytes": 3678808,
+  "fps": 24,
+  "frames": 236,
+  "lastMoving": 234
+ },
+ "/film/video/festival/lipsync-mrssakai-and-jack-the-police-already-came.mp4": {
+  "bytes": 5940721,
+  "fps": 24,
+  "frames": 347,
+  "lastMoving": 344
+ },
+ "/film/video/festival/lipsync-mrssakai-he-left-these-here.mp4": {
+  "bytes": 3758645,
+  "fps": 24,
+  "frames": 198,
+  "lastMoving": 197
+ },
+ "/film/video/festival/lipsync-mrssakai-he-started-going-to-temple.mp4": {
+  "bytes": 4616387,
+  "fps": 24,
+  "frames": 294,
+  "lastMoving": 293
+ },
+ "/film/video/festival/lipsync-mrssakai-quiet-grief.mp4": {
+  "bytes": 3340255,
+  "fps": 24,
+  "frames": 155,
+  "lastMoving": 139
+ },
+ "/film/video/festival/lipsync-mrssakai-when-the-doctor-told-him.mp4": {
+  "bytes": 3314258,
+  "fps": 24,
+  "frames": 230,
+  "lastMoving": 229
+ },
+ "/film/video/festival/lipsync-okada-i-looked-no.mp4": {
+  "bytes": 574467,
+  "fps": 24,
+  "frames": 71,
+  "lastMoving": 58
+ },
+ "/film/video/festival/lipsync-okada-no.mp4": {
+  "bytes": 305543,
+  "fps": 24,
+  "frames": 28,
+  "lastMoving": 27
+ },
+ "/film/video/festival/lipsync-oldman-after-twenty-years.mp4": {
+  "bytes": 2958387,
+  "fps": 24,
+  "frames": 83,
+  "lastMoving": 67
+ },
+ "/film/video/festival/lipsync-oldman-and-mara-dont-let-them-have.mp4": {
+  "bytes": 8851976,
+  "fps": 24,
+  "frames": 173,
+  "lastMoving": 157
+ },
+ "/film/video/festival/lipsync-sakai-listening-shakes-his-head.mp4": {
+  "bytes": 2553578,
+  "fps": 24,
+  "frames": 61,
+  "lastMoving": 45
+ },
+ "/film/video/festival/lipsync-vera-a-story-i-used-to-tell-her.mp4": {
+  "bytes": 6680222,
+  "fps": 24,
+  "frames": 333,
+  "lastMoving": 317
+ },
+ "/film/video/festival/lipsync-vera-and-jack-a-lifestyle.mp4": {
+  "bytes": 5699840,
+  "fps": 24,
+  "frames": 358,
+  "lastMoving": 350
+ },
+ "/film/video/festival/lipsync-vera-and-jack-do-you-believe-it.mp4": {
+  "bytes": 7562877,
+  "fps": 24,
+  "frames": 297,
+  "lastMoving": 293
+ },
+ "/film/video/festival/lipsync-vera-and-jack-paid-to-listen-1.mp4": {
+  "bytes": 1919472,
+  "fps": 24,
+  "frames": 103,
+  "lastMoving": 102
+ },
+ "/film/video/festival/lipsync-vera-and-jack-paid-to-listen-2.mp4": {
+  "bytes": 2048271,
+  "fps": 24,
+  "frames": 100,
+  "lastMoving": 99
+ },
+ "/film/video/festival/lipsync-vera-and-jack-paid-to-listen-3.mp4": {
+  "bytes": 2779405,
+  "fps": 24,
+  "frames": 149,
+  "lastMoving": 148
+ },
+ "/film/video/festival/lipsync-vera-and-jack-she-always-runs.mp4": {
+  "bytes": 7006418,
+  "fps": 24,
+  "frames": 241,
+  "lastMoving": 240
+ },
+ "/film/video/festival/lipsync-vera-and-jack-somewhere-like-this.mp4": {
+  "bytes": 6476446,
+  "fps": 24,
+  "frames": 290,
+  "lastMoving": 289
+ },
+ "/film/video/festival/lipsync-vera-and-jack-the-first-person.mp4": {
+  "bytes": 4971691,
+  "fps": 24,
+  "frames": 298,
+  "lastMoving": 293
+ },
+ "/film/video/festival/lipsync-vera-and-jack-the-lighter.mp4": {
+  "bytes": 13249227,
+  "fps": 24,
+  "frames": 365,
+  "lastMoving": 361
+ },
+ "/film/video/festival/lipsync-vera-and-jack-whats-this.mp4": {
+  "bytes": 5109227,
+  "fps": 24,
+  "frames": 270,
+  "lastMoving": 269
+ },
+ "/film/video/festival/lipsync-vera-at-the-wheel-1.mp4": {
+  "bytes": 4320595,
+  "fps": 24,
+  "frames": 171,
+  "lastMoving": 170
+ },
+ "/film/video/festival/lipsync-vera-at-the-wheel-2.mp4": {
+  "bytes": 3371823,
+  "fps": 24,
+  "frames": 138,
+  "lastMoving": 122
+ },
+ "/film/video/festival/lipsync-vera-breaks-off.mp4": {
+  "bytes": 2018004,
+  "fps": 24,
+  "frames": 118,
+  "lastMoving": 102
+ },
+ "/film/video/festival/lipsync-vera-come-back-safe-anyway.mp4": {
+  "bytes": 467682,
+  "fps": 25,
+  "frames": 45,
+  "lastMoving": 44
+ },
+ "/film/video/festival/lipsync-vera-he-was-different-here.mp4": {
+  "bytes": 4774944,
+  "fps": 24,
+  "frames": 211,
+  "lastMoving": 210
+ },
+ "/film/video/festival/lipsync-vera-i-believe-he-was-sad.mp4": {
+  "bytes": 7105757,
+  "fps": 24,
+  "frames": 336,
+  "lastMoving": 335
+ },
+ "/film/video/festival/lipsync-vera-i-brought-food.mp4": {
+  "bytes": 637213,
+  "fps": 25,
+  "frames": 41,
+  "lastMoving": 40
+ },
+ "/film/video/festival/lipsync-vera-i-m-not-going-to-tell-you-it-wasn-t-your.mp4": {
+  "bytes": 758086,
+  "fps": 25,
+  "frames": 73,
+  "lastMoving": 72
+ },
+ "/film/video/festival/lipsync-vera-i-stayed-awake.mp4": {
+  "bytes": 3720643,
+  "fps": 24,
+  "frames": 192,
+  "lastMoving": 191
+ },
+ "/film/video/festival/lipsync-vera-is-she-hurt.mp4": {
+  "bytes": 513970,
+  "fps": 25,
+  "frames": 37,
+  "lastMoving": 36
+ },
+ "/film/video/festival/lipsync-vera-it-isnt-yours-either.mp4": {
+  "bytes": 3868438,
+  "fps": 24,
+  "frames": 170,
+  "lastMoving": 155
+ },
+ "/film/video/festival/lipsync-vera-it-was-about-dad-it-is-always-about-dad.mp4": {
+  "bytes": 3183631,
+  "fps": 25,
+  "frames": 281,
+  "lastMoving": 279
+ },
+ "/film/video/festival/lipsync-vera-its-just-a-face.mp4": {
+  "bytes": 1572203,
+  "fps": 24,
+  "frames": 118,
+  "lastMoving": 107
+ },
+ "/film/video/festival/lipsync-vera-jack-what.mp4": {
+  "bytes": 1478952,
+  "fps": 24,
+  "frames": 62,
+  "lastMoving": 46
+ },
+ "/film/video/festival/lipsync-vera-liar-it-was-mine.mp4": {
+  "bytes": 1497860,
+  "fps": 25,
+  "frames": 93,
+  "lastMoving": 92
+ },
+ "/film/video/festival/lipsync-vera-listening-glances-back.mp4": {
+  "bytes": 1274712,
+  "fps": 24,
+  "frames": 75,
+  "lastMoving": 59
+ },
+ "/film/video/festival/lipsync-vera-listening-watches-the-officer.mp4": {
+  "bytes": 1398992,
+  "fps": 24,
+  "frames": 89,
+  "lastMoving": 72
+ },
+ "/film/video/festival/lipsync-vera-nobody-even-looked.mp4": {
+  "bytes": 4724492,
+  "fps": 24,
+  "frames": 203,
+  "lastMoving": 191
+ },
+ "/film/video/festival/lipsync-vera-reporting-on-me.mp4": {
+  "bytes": 3796953,
+  "fps": 24,
+  "frames": 189,
+  "lastMoving": 171
+ },
+ "/film/video/festival/lipsync-vera-she-gave-me-two.mp4": {
+  "bytes": 2700642,
+  "fps": 24,
+  "frames": 146,
+  "lastMoving": 131
+ },
+ "/film/video/festival/lipsync-vera-she-used-to-stand-over-me.mp4": {
+  "bytes": 6492445,
+  "fps": 24,
+  "frames": 299,
+  "lastMoving": 293
+ },
+ "/film/video/festival/lipsync-vera-she-was-four-she-doesn-t-remember-him.mp4": {
+  "bytes": 661350,
+  "fps": 25,
+  "frames": 73,
+  "lastMoving": 72
+ },
+ "/film/video/festival/lipsync-vera-so-you-ll-look.mp4": {
+  "bytes": 501273,
+  "fps": 25,
+  "frames": 37,
+  "lastMoving": 36
+ },
+ "/film/video/festival/lipsync-vera-that-s-me.mp4": {
+  "bytes": 591832,
+  "fps": 25,
+  "frames": 45,
+  "lastMoving": 44
+ },
+ "/film/video/festival/lipsync-vera-that-s-not-the-same-as-saying-she-isn-t.mp4": {
+  "bytes": 833837,
+  "fps": 25,
+  "frames": 65,
+  "lastMoving": 64
+ },
+ "/film/video/festival/lipsync-vera-voicemail-its-me-again-1.mp4": {
+  "bytes": 1236134,
+  "fps": 24,
+  "frames": 76,
+  "lastMoving": 75
+ },
+ "/film/video/festival/lipsync-vera-voicemail-its-me-again-2.mp4": {
+  "bytes": 3705823,
+  "fps": 24,
+  "frames": 254,
+  "lastMoving": 248
+ },
+ "/film/video/festival/lipsync-vera-voicemail-umbrella.mp4": {
+  "bytes": 3988505,
+  "fps": 24,
+  "frames": 264,
+  "lastMoving": 263
+ },
+ "/film/video/festival/lipsync-vera-why-didnt-you-tell-me.mp4": {
+  "bytes": 4519959,
+  "fps": 24,
+  "frames": 108,
+  "lastMoving": 92
+ },
+ "/film/video/festival/lipsync-vera-wrings-the-cloth.mp4": {
+  "bytes": 1334223,
+  "fps": 24,
+  "frames": 65,
+  "lastMoving": 49
+ },
+ "/film/video/festival/lipsync-vera-you-knew.mp4": {
+  "bytes": 788508,
+  "fps": 24,
+  "frames": 96,
+  "lastMoving": 42
+ },
+ "/film/video/festival/lipsync-youngofficer-whispers-on-the-phone.mp4": {
+  "bytes": 3219907,
+  "fps": 24,
+  "frames": 138,
+  "lastMoving": 120
+ },
+ "/film/video/festival/ltx-final-three-in-the-steam.mp4": {
+  "bytes": 4979030,
+  "fps": 24,
+  "frames": 316,
+  "lastMoving": 315
+ },
+ "/film/video/festival/ltx-hive-cut-open-a.mp4": {
+  "bytes": 2393426,
+  "fps": 24,
+  "frames": 108,
+  "lastMoving": 96
+ },
+ "/film/video/festival/ltx-hive-cut-open-b.mp4": {
+  "bytes": 1112556,
+  "fps": 24,
+  "frames": 58,
+  "lastMoving": 44
+ },
+ "/film/video/festival/ltx-passport-photo.mp4": {
+  "bytes": 2917953,
+  "fps": 24,
+  "frames": 202,
+  "lastMoving": 192
+ },
+ "/film/video/festival/rains-all-night.mp4": {
+  "bytes": 974402,
+  "fps": 24,
+  "frames": 121,
+  "lastMoving": 114
+ },
+ "/film/video/festival/red-shoe.mp4": {
+  "bytes": 3302158,
+  "fps": 24,
+  "frames": 121,
+  "lastMoving": 120
+ },
+ "/film/video/festival/s10-the-railway-building.mp4": {
+  "bytes": 4297498,
+  "fps": 24,
+  "frames": 156,
+  "lastMoving": 155
+ },
+ "/film/video/festival/s23-the-lanterns-sway.mp4": {
+  "bytes": 2614316,
+  "fps": 24,
+  "frames": 89,
+  "lastMoving": 88
+ },
+ "/film/video/festival/s29-jack-reads-the-receipt.mp4": {
+  "bytes": 1745893,
+  "fps": 24,
+  "frames": 99,
+  "lastMoving": 98
+ },
+ "/film/video/festival/s95-taillights.mp4": {
+  "bytes": 3794736,
+  "fps": 24,
+  "frames": 173,
+  "lastMoving": 170
+ },
+ "/film/video/festival/she-runs.mp4": {
+  "bytes": 4164797,
+  "fps": 24,
+  "frames": 121,
+  "lastMoving": 120
+ },
+ "/film/video/festival/train-above.mp4": {
+  "bytes": 2890711,
+  "fps": 24,
+  "frames": 121,
+  "lastMoving": 120
+ },
+ "/film/video/festival/train-loop-alive.mp4": {
+  "bytes": 2686646,
+  "fps": 24,
+  "frames": 134,
+  "lastMoving": 133
+ },
+ "/film/video/festival/train-over-hands.mp4": {
+  "bytes": 2608197,
+  "fps": 24,
+  "frames": 121,
+  "lastMoving": 120
+ },
+ "/film/video/scarlet-reel-logo.mp4": {
+  "bytes": 3635574,
+  "fps": 24,
+  "frames": 240,
+  "lastMoving": 239
+ }
+}

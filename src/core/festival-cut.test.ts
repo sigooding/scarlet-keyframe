@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
 import bundledAudioDurations from "../data/audio-durations.json";
 import bundledFilm from "../data/nobodys-witness-film.json";
 import bundledEdits from "../data/studio-edits.json";
 import directorExport from "../data/director-export.json";
 import festivalData from "../data/festival-cut.json";
 import mediaIndex from "../data/media-index.json";
+import videoClips from "../data/video-clips.json";
 import { buildDirectorsCutById, DIRECTORS_CUT_OPTIONS, refreshStaleBuiltInCuts, switchDirectorsCutWithState } from "./directorsCut";
 import {
   applyFestivalFinish,
@@ -24,11 +25,13 @@ import {
   type FestivalData,
 } from "./festivalCut";
 import { applyStudioMusicSync, buildKeyframes, createProjectState, parseImportPayload, type BeatLike, type StoryLike } from "./model";
-import { clipFrames } from "./timing";
+import { playedFrames } from "./timing";
 import { extractKnownMusicDurations } from "./previewAudio";
 
 const voiceMap = new Map(Object.entries(bundledAudioDurations as Record<string, number>));
 const musicMap = extractKnownMusicDurations(bundledEdits);
+/** A shot's length as the app plays it: a montage shot with a voice runs on the voice's measured length. */
+const played = (f: Parameters<typeof playedFrames>[0]) => playedFrames(f, voiceMap);
 const imported = parseImportPayload(bundledFilm, "nobodys-witness-film.json", { voiceDurations: voiceMap });
 const base = createProjectState({ ...imported, story: applyStudioMusicSync(imported.story, bundledEdits) }, [], bundledEdits);
 const exportCut = buildDirectorsCutById(base, "director-export", voiceMap, musicMap);
@@ -38,6 +41,42 @@ const videoShots = data.videoShots ?? {};
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 const beats = (s: StoryLike) => s.scenes.flatMap((sc) => sc.dialogueBeats ?? []);
 const exportBeats = new Map(beats(exportCut.story).map((b) => [String(b.id), b]));
+const baseId = (id: unknown) => String(id).replace(/~fc\d+$/, "");
+/** Where every shot starts and how long it runs, in frames as the app plays them (a cut-up shot counts as one). */
+const timeline = (project: typeof festival) => {
+  const start = new Map<string, number>();
+  const length = new Map<string, number>();
+  const order: string[] = [];
+  let total = 0;
+  for (const f of buildKeyframes(project.story)) {
+    const id = baseId(f.beat.id);
+    if (!start.has(id)) {
+      start.set(id, total);
+      order.push(id);
+    }
+    length.set(id, (length.get(id) ?? 0) + played(f));
+    total += played(f);
+  }
+  return { start, length, order, total };
+};
+type Timeline = ReturnType<typeof timeline>;
+/** When a sound starts on the film's clock, in ms. */
+const msAt = (t: Timeline, clip: { anchorId: string; offsetMs: number }) => ((t.start.get(clip.anchorId) ?? NaN) / 24) * 1000 + clip.offsetMs;
+/** The subtitles of neighbouring shots (and all their pieces) on the first one's clock, a subtitle split at a cut joined. */
+const subtitlesAcross = (project: typeof festival, ids: string[]) => {
+  const out: { text: string; inFrame: number; outFrame: number }[] = [];
+  let offset = 0;
+  for (const b of beats(project.story).filter((x) => ids.includes(baseId(x.id)))) {
+    for (const c of b.captions ?? []) {
+      const at = { text: String(c.text), inFrame: c.inFrame + offset, outFrame: c.outFrame + offset };
+      const last = out[out.length - 1];
+      if (last && last.text === at.text && last.outFrame === at.inFrame) last.outFrame = at.outFrame;
+      else out.push(at);
+    }
+    offset += Number(b.durationFrames);
+  }
+  return out;
+};
 
 describe("The Festival Cut", () => {
   it("is first in the cut menu", () => {
@@ -70,6 +109,28 @@ describe("The Festival Cut", () => {
       ...Object.keys(data.retimeShots ?? {}),
     ]);
     const droppedBeats = new Set(exportCut.story.scenes.filter((sc) => dropped.has(String(sc.id))).flatMap((sc) => (sc.dialogueBeats ?? []).map((b) => String(b.id))));
+    // a moved cut changes two shots' lengths (the shot's own end, and the start of the next), and the next shot's sounds
+    // keep their time on the film's clock
+    const exportFrames = buildKeyframes(exportCut.story);
+    const exportOrder = exportFrames.map((f) => String(f.beat.id));
+    const exportLen = new Map(exportFrames.map((f) => [String(f.beat.id), played(f)]));
+    const moved = new Map<string, number>();
+    const startShift = new Map<string, number>();
+    for (const [id, d] of Object.entries(data.moveCuts ?? {})) {
+      const next = exportOrder[exportOrder.indexOf(id) + 1];
+      moved.set(id, (moved.get(id) ?? 0) + d);
+      moved.set(next, (moved.get(next) ?? 0) - d);
+      startShift.set(next, (startShift.get(next) ?? 0) + d);
+    }
+    // subtitles shared by two shots (a moved cut, or a shot made shorter than a subtitle: the line plays on over the
+    // next shot) are checked on the pair's clock, after this loop
+    const shortened = new Set(Object.entries(data.retimeShots ?? {}).filter(([id, f]) => f < (exportLen.get(id) ?? 0)).map(([id]) => id));
+    const joinsNext = (id: string) => id in (data.moveCuts ?? {}) || shortened.has(id);
+    const paired = new Set(exportOrder.flatMap((id, k) => (joinsNext(id) ? [id, exportOrder[k + 1]] : [])));
+    const source = (id: string) => {
+      const gone = data.removeCaptions?.[id] ?? [];
+      return data.textPatches?.[id]?.captions ?? (exportBeats.get(id)!.captions ?? []).filter((c) => !gone.includes(String(c.text)));
+    };
     for (const [id, was] of exportBeats) {
       if (droppedBeats.has(id)) {
         expect(byId.has(id), id).toBe(false);
@@ -78,16 +139,21 @@ describe("The Festival Cut", () => {
       const pieces = [byId.get(id)!];
       for (let n = 1; byId.has(cutawayPieceId(id, n)); n += 1) pieces.push(byId.get(cutawayPieceId(id, n))!);
       expect(pieces.length > 1, id).toBe(inserts.has(id));
+      // a retimed shot runs its new length, a moved cut adds to one shot what it takes from the next
+      const want = (data.retimeShots?.[id] ?? exportLen.get(id)!) + (moved.get(id) ?? 0);
       if (pieces.length === 1) {
         // the credits' montage cards are re-timed to the closing song; every other shot keeps its length
-        if (!retimed.has(id)) expect(pieces[0].durationFrames, id).toBe(was.durationFrames);
+        if (data.retimeShots?.[id] !== undefined || moved.has(id)) expect(Number(pieces[0].durationFrames), id).toBe(want);
+        else if (!retimed.has(id)) expect(pieces[0].durationFrames, id).toBe(was.durationFrames);
+        if (paired.has(id)) continue;
         const gone = data.removeCaptions?.[id] ?? [];
         const rewritten = data.textPatches?.[id]?.captions;
         expect(pieces[0].captions, id).toEqual(rewritten ?? (gone.length ? (was.captions ?? []).filter((c) => !gone.includes(String(c.text))) : was.captions));
         continue;
       }
-      // a shot lengthened and then cut up runs its new length; any other keeps the director's
-      expect(pieces.reduce((t, p) => t + Number(p.durationFrames), 0), id).toBe(data.retimeShots?.[id] ?? was.durationFrames);
+      // a shot retimed and then cut up runs its new length; any other keeps the director's
+      expect(pieces.reduce((t, p) => t + Number(p.durationFrames), 0), id).toBe(want);
+      if (paired.has(id)) continue;
       // put the pieces' captions back on the shot's own clock and re-join any caption a cut split in two
       const rebuilt: { text: string; inFrame: number; outFrame: number }[] = [];
       let offset = 0;
@@ -100,9 +166,29 @@ describe("The Festival Cut", () => {
         }
         offset += Number(piece.durationFrames);
       }
-      const gone = data.removeCaptions?.[id] ?? [];
-      const source = data.textPatches?.[id]?.captions ?? (was.captions ?? []).filter((c) => !gone.includes(String(c.text)));
-      expect(rebuilt, id).toEqual(source.map((c) => ({ text: c.text, inFrame: c.inFrame, outFrame: c.outFrame })));
+      expect(rebuilt, id).toEqual(source(id).map((c) => ({ text: c.text, inFrame: c.inFrame, outFrame: c.outFrame })));
+    }
+    // across a moved cut or an L-cut, every subtitle keeps its time: on the pair's clock, the second shot starts where
+    // the first one ended before the cut moved
+    const runs: string[][] = [];
+    exportOrder.forEach((id, k) => {
+      if (!paired.has(id)) return;
+      if (k > 0 && joinsNext(exportOrder[k - 1]) && runs.length) runs[runs.length - 1].push(id);
+      else runs.push([id]);
+    });
+    for (const run of runs) {
+      const expected: { text: string; inFrame: number; outFrame: number }[] = [];
+      let offset = 0;
+      for (const id of run) {
+        for (const c of source(id)) {
+          const at = { text: String(c.text), inFrame: c.inFrame + offset, outFrame: c.outFrame + offset };
+          const last = expected[expected.length - 1];
+          if (last && last.text === at.text && last.outFrame === at.inFrame) last.outFrame = at.outFrame;
+          else expected.push(at);
+        }
+        offset += data.retimeShots?.[id] ?? exportLen.get(id)!;
+      }
+      expect(subtitlesAcross(festival, run), run.join(" + ")).toEqual(expected);
     }
     const removed = new Set(data.removeClips ?? []);
     const mine = new Map((festival.audioClips ?? []).map((c) => [c.id, c]));
@@ -125,8 +211,15 @@ describe("The Festival Cut", () => {
         continue;
       }
       const got = mine.get(clip.id);
-      if (got && (clip.lane === "music" || clip.lane === "ambience") && Object.keys(data.retimeShots ?? {}).length && got.durationMs > want.durationMs) {
-        // laid across a lengthened shot: it plays on by the time the shot gained (checked to the millisecond below)
+      const shiftMs = ((startShift.get(clip.anchorId) ?? 0) / 24) * 1000;
+      if (got && shiftMs) {
+        // its shot starts later or sooner (a moved cut): it keeps its time on the film's clock
+        expect(got.offsetMs, clip.id).toBeCloseTo(want.offsetMs - shiftMs, 6);
+        want.offsetMs = got.offsetMs;
+      }
+      if (got && (clip.lane === "music" || clip.lane === "ambience") && Object.keys(data.retimeShots ?? {}).length && got.durationMs !== want.durationMs) {
+        // laid across a retimed shot: it plays on, or is trimmed, by the time the shot gained or lost (checked to the
+        // millisecond below)
         expect({ ...got, durationMs: want.durationMs }, clip.id).toEqual(want);
         continue;
       }
@@ -140,38 +233,62 @@ describe("The Festival Cut", () => {
     expect(festival.originalStory).toEqual(base.originalStory);
   });
 
-  it("plays a lengthened shot for its new length, and the music and ambience across it still end on the same picture", () => {
-    const clock = (project: typeof festival) => {
-      const at = new Map<string, number>();
-      let ms = 0;
-      for (const f of buildKeyframes(project.story)) {
-        const id = String(f.beat.id).replace(/~fc\d+$/, "");
-        if (!at.has(id)) at.set(id, ms);
-        ms += (clipFrames(f) / 24) * 1000;
-      }
-      return at;
-    };
-    const was = clock(exportCut);
-    const now = clock(festival);
-    const exportOrder = [...was.keys()];
+  it("plays a retimed shot for its new length, and the music and ambience across it still end on the same picture", () => {
     const festivalBeats = new Map(beats(festival.story).map((b) => [String(b.id), b]));
     for (const [id, frames] of Object.entries(data.retimeShots ?? {})) {
-      // the shot, or all its pieces when it is also cut up (lengthened first, then split), run the new length
+      // the shot, or all its pieces when it is also cut up (retimed first, then split), run the new length
       let total = 0;
       for (let n = 0; festivalBeats.has(cutawayPieceId(id, n)); n += 1) total += Number(festivalBeats.get(cutawayPieceId(id, n))!.durationFrames);
-      expect(total, id).toBe(frames);
-      // a sound running past the shot ends the same distance into whatever comes after it
-      const next = exportOrder[exportOrder.indexOf(id) + 1];
-      for (const clip of exportCut.audioClips ?? []) {
-        if ((clip.lane !== "music" && clip.lane !== "ambience") || data.clipPatches?.[clip.id]?.durationMs) continue;
-        const start = (was.get(clip.anchorId) ?? NaN) + clip.offsetMs;
-        const end = start + clip.durationMs;
-        if (!(start < was.get(next)!) || !(end > was.get(next)!)) continue;
-        const after = (festival.audioClips ?? []).find((c) => c.id === clip.id)!;
-        const afterEnd = now.get(after.anchorId)! + after.offsetMs + after.durationMs;
-        expect(Math.abs(afterEnd - now.get(next)! - (end - was.get(next)!)), `${clip.id} across ${id}`).toBeLessThanOrEqual(1);
-      }
+      expect(total, id).toBe(frames + (data.moveCuts?.[id] ?? 0));
     }
+    // The export's clock mapped onto the festival's: a moment in a shot is the same moment into that shot, or the
+    // shot's new end if it got shorter than that. A moved cut keeps the pair's length, so the pair maps as one.
+    const was = timeline(exportCut);
+    const now = timeline(festival);
+    const joined = new Set(Object.keys(data.moveCuts ?? {}));
+    const map = (ms: number): number => {
+      // a sound ending on a cut ends with the shot before it
+      const f = (ms / 1000) * 24;
+      let k = was.order.findIndex((id) => f > was.start.get(id)! && f <= was.start.get(id)! + was.length.get(id)!);
+      if (k < 0) return NaN;
+      while (k > 0 && joined.has(was.order[k - 1])) k -= 1;
+      let lengthNow = 0;
+      for (let j = k; j < was.order.length; j += 1) {
+        lengthNow += now.length.get(was.order[j]) ?? 0;
+        if (!joined.has(was.order[j])) break;
+      }
+      const first = was.order[k];
+      return ((now.start.get(first)! + Math.min(f - was.start.get(first)!, lengthNow)) / 24) * 1000;
+    };
+    // the shots the festival retimes for its own reasons (the opening titles, the credits to the closing song) keep
+    // their sounds by other rules, checked elsewhere
+    const own = new Set([
+      ...(data.musicHandoffs ?? []).flatMap((h) => h.runToEnd?.fill ?? []),
+      ...exportCut.story.scenes.filter((sc) => String(sc.id) in (data.retimeScenes ?? {})).flatMap((sc) => (sc.dialogueBeats ?? []).map((b) => String(b.id))),
+    ]);
+    const filmEndMs = (was.total / 24) * 1000;
+    const mine = new Map((festival.audioClips ?? []).map((c) => [c.id, c]));
+    const handedOver = new Set((data.musicHandoffs ?? []).map((h) => h.clipId));
+    let checked = 0;
+    for (const clip of exportCut.audioClips ?? []) {
+      const after = mine.get(clip.id);
+      if (!after || handedOver.has(clip.id) || data.clipPatches?.[clip.id]?.durationMs || data.clipPatches?.[clip.id]?.offsetMs !== undefined) continue;
+      const start = msAt(was, clip);
+      const end = start + clip.durationMs;
+      if (!(end < filmEndMs) || was.order.some((id) => own.has(id) && (was.start.get(id)! / 24) * 1000 < end && ((was.start.get(id)! + was.length.get(id)!) / 24) * 1000 > start)) continue;
+      // voices and effects start with their own shots (checked above, in "keeps the director's edit"); music and
+      // ambience laid across a retimed shot play on, or are trimmed, so they end on the same picture
+      if (clip.lane !== "music" && clip.lane !== "ambience") continue;
+      expect(Math.abs(msAt(now, after) + after.durationMs - map(end)), `${clip.id} ends`).toBeLessThanOrEqual(1.5);
+      checked += 1;
+    }
+    expect(checked).toBeGreaterThan(20);
+  });
+
+  it("applies every retimeShots and moveCuts entry: none is refused", () => {
+    const { report } = applyFestivalFinish(exportCut, voiceMap, musicMap);
+    expect(report.retimeRefused).toEqual([]);
+    expect(report.moveCutsRefused).toEqual([]);
   });
 
   it("plays every shot that has a depth map in 2.5D, with the depth camera free to move", () => {
@@ -190,7 +307,7 @@ describe("The Festival Cut", () => {
   });
 
   it("breathes the new depth from 0.14 to 0.24 within the parallax limit, and leaves the director's rigs as they were but for that limit", () => {
-    const framesOf = new Map(buildKeyframes(festival.story).map((f) => [String(f.beat.id), clipFrames(f)]));
+    const framesOf = new Map(buildKeyframes(festival.story).map((f) => [String(f.beat.id), played(f)]));
     let added = 0;
     let limited = 0;
     for (const b of beats(festival.story)) {
@@ -240,7 +357,7 @@ describe("The Festival Cut", () => {
     for (const f of buildKeyframes(festival.story)) {
       const b = f.beat;
       if (!b.cinematic?.depthMap) continue;
-      const p = parallaxOf(b.animation, b.cinematic.depthAmount, clipFrames(f));
+      const p = parallaxOf(b.animation, b.cinematic.depthAmount, played(f));
       if (p > MAX_PARALLAX + 1e-6) over.push(`${b.id} ${p.toFixed(3)}`);
       if (String(f.sceneId).startsWith("nw_song_service_")) service += 1;
     }
@@ -287,9 +404,9 @@ describe("The Festival Cut", () => {
     expect(Math.abs(up.inMs + up.durationMs - handoff.songMs!)).toBeLessThan(50);
     // and the film ends with it
     const frames = buildKeyframes(festival.story);
-    const filmMs = (frames.reduce((t, f) => t + clipFrames(f), 0) / 24) * 1000;
+    const filmMs = (frames.reduce((t, f) => t + played(f), 0) / 24) * 1000;
     let creditsMs = 0;
-    for (const f of frames) if (f.sceneId === "nw_credits") creditsMs += (clipFrames(f) / 24) * 1000;
+    for (const f of frames) if (f.sceneId === "nw_credits") creditsMs += (played(f) / 24) * 1000;
     const creditsStartMs = filmMs - creditsMs;
     expect(Math.abs(creditsStartMs + up.durationMs - filmMs)).toBeLessThan(1000 / 24);
     expect(creditsMs).toBeGreaterThan(150000);
@@ -327,7 +444,7 @@ describe("The Festival Cut", () => {
     for (const f of frames) {
       if (String(f.beat.id) === low.anchorId) lowStart = ms;
       if (String(f.beat.id) === up.anchorId) upStart = ms;
-      ms += (clipFrames(f) / 24) * 1000;
+      ms += (played(f) / 24) * 1000;
     }
     expect(Math.abs(up.inMs - (upStart - lowStart - low.offsetMs))).toBeLessThan(2);
     expect(Math.abs(low.durationMs - (upStart - lowStart + handoff.fadeMs))).toBeLessThan(2);
@@ -371,7 +488,7 @@ describe("The Festival Cut", () => {
       if (exportBeats.get(String(b.id))?.cinematic?.depthMap || videoShots[String(b.id)]) continue;
       const keys = b.animation?.depthAmount;
       if (!keys) continue;
-      if (keys[keys.length - 1].frame < clipFrames(frame) - 2) short.push(String(b.id));
+      if (keys[keys.length - 1].frame < played(frame) - 2) short.push(String(b.id));
     }
     expect(short).toEqual([]);
   });
@@ -418,7 +535,7 @@ describe("The Festival Cut", () => {
     let at = 0;
     for (const f of buildKeyframes(festival.story)) {
       startMs.set(String(f.beat.id), (at / 24) * 1000);
-      at += clipFrames(f);
+      at += played(f);
     }
     const shownBy = new Map(beats(festival.story).filter((b) => String(b.background).includes("/lipsync-")).map((b) => [String(b.background).replace(/^video:/, ""), String(b.id)]));
     expect(Object.keys(timings).length).toBeGreaterThanOrEqual(44);
@@ -433,6 +550,54 @@ describe("The Festival Cut", () => {
         expect(nearest, `${clip}: ${line.voice} is ${Math.round(nearest)} ms from where the lips say it`).toBeLessThanOrEqual(1000 / 24);
       }
     }
+  });
+
+  it("pins the length of every shot with a clip: none changes until someone re-pins it", () => {
+    // A clip goes in fitted to its shot. A later edit that changes the shot's length (a montage shot's voice, a retime,
+    // a moved cut, a cutaway's ends) would leave the clip short, frozen on its last frame, or cut off. Decide, then
+    // re-pin: npx vite-node scripts/festival/pin-clip-shots.ts --repin <shot>
+    const pins = data.clipShotFrames ?? {};
+    const shown = new Map<string, number>();
+    for (const f of buildKeyframes(festival.story)) if (String(f.picture ?? f.beat.background ?? "").startsWith("video:")) shown.set(String(f.beat.id), played(f));
+    expect(Object.keys(pins).sort(), "every shot with a clip has a pin, and every pin a shot with a clip").toEqual([...shown.keys()].sort());
+    for (const [id, frames] of shown) expect(frames, `${id} was pinned at ${pins[id]} frames`).toBe(pins[id]);
+  });
+
+  it("never stands a picture still before its cut: no clip runs out before its shot ends, and none stops moving more than 6 frames before the cut", () => {
+    // The facts (frame rate, frames, last moving frame) come from npm run build:festival-cut (src/data/video-clips.json).
+    // The lists are the pauses known when this test went in (docs/timeline-fits-video-plan.md, on the app's lengths):
+    // a new one fails, so fit the shot to its take; a fixed one fails too, so take it off its list.
+    const pastEnd = new Set([
+      "nw_b10~fc1", "nw_b1008~fc1", "nw_b1099~fc1", "nw_b1131~fc1", "nw_b1301~fc1", "nw_b137~fc1", "nw_b1456~fc1", "nw_b1465~fc1",
+      "nw_b1469~fc1", "nw_b151~fc1", "nw_b157~fc1", "nw_b157~fc3", "nw_b1632~fc1", "nw_b1706~fc1", "nw_b1713~fc1", "nw_b1715~fc1",
+      "nw_b1719~fc1", "nw_b200~fc1", "nw_b266", "nw_b298", "nw_b346", "nw_b386~fc1", "nw_b523~fc2", "nw_b622~fc1", "nw_b625~fc1",
+      "nw_b629~fc1", "nw_b774", "nw_b780",
+    ]);
+    const still = new Set([
+      "nw_b10~fc1", "nw_b1008~fc1", "nw_b1099~fc1", "nw_b1131~fc1", "nw_b1131~fc3", "nw_b1226", "nw_b1301~fc1", "nw_b137~fc1",
+      "nw_b1444", "nw_b1465~fc1", "nw_b151~fc1", "nw_b157~fc1", "nw_b1632~fc1", "nw_b298", "nw_b346", "nw_b386~fc1", "nw_b523~fc2",
+      "nw_b605", "nw_b622~fc1", "nw_b629~fc1", "nw_b774", "nw_b780", "nw_b818", "nw_b847",
+    ]);
+    const facts = videoClips as Record<string, { bytes: number; fps: number; frames: number; lastMoving: number }>;
+    const runsOut: string[] = [];
+    const standsStill: string[] = [];
+    let pieces = 0;
+    for (const f of buildKeyframes(festival.story)) {
+      const picture = String(f.picture ?? f.beat.background ?? "");
+      if (!picture.startsWith("video:")) continue;
+      const clip = picture.slice(6);
+      const fact = facts[clip];
+      expect(fact, `${clip} has no clip facts: run npm run build:festival-cut`).toBeDefined();
+      expect(statSync(`public${clip}`).size, `${clip} changed since its facts were measured: run npm run build:festival-cut`).toBe(fact.bytes);
+      // on the film's clock (24 fps); a 25 fps take plays at its own speed
+      const shown = played(f);
+      if (shown - (fact.frames / fact.fps) * 24 > 0.5) runsOut.push(String(f.beat.id));
+      if (shown - ((fact.lastMoving + 1) / fact.fps) * 24 > 6 + 1e-9) standsStill.push(String(f.beat.id));
+      pieces += 1;
+    }
+    expect(pieces).toBeGreaterThan(200);
+    expect(runsOut.sort(), "pieces that run past the end of their clip").toEqual([...pastEnd].sort());
+    expect(standsStill.sort(), "pieces whose clip stops moving more than 6 frames before the cut").toEqual([...still].sort());
   });
 
   it("lights the practicals: a soft glow that breathes, never on a shot that already has its own lights", () => {
@@ -466,7 +631,7 @@ describe("The Festival Cut", () => {
     let t = 0;
     for (const f of frames) {
       if (!startMs.has(String(f.beat.id))) startMs.set(String(f.beat.id), t);
-      t += (clipFrames(f) / 24) * 1000;
+      t += (played(f) / 24) * 1000;
     }
     const at = (c: { anchorId: string; offsetMs: number }) => startMs.get(c.anchorId)! + c.offsetMs;
     const first = frames.findIndex((f) => String(f.beat.id) === bar.anchorId);
@@ -536,7 +701,7 @@ describe("The Festival Cut", () => {
     let t = 0;
     for (const f of order) {
       startMs.set(String(f.beat.id), t);
-      t += (clipFrames(f) / 24) * 1000;
+      t += (played(f) / 24) * 1000;
     }
     const indoor = order.filter((f) => /^nw_song_service_(0[5-9]|1\d|2[0-8])$/.test(String(f.scene.id))).map((f) => startMs.get(String(f.beat.id))!);
     const [from, to] = [Math.min(...indoor), Math.max(...indoor)];
@@ -627,6 +792,129 @@ describe("The Festival Cut", () => {
         expect(piece.background, piece.id as string).toBeTruthy();
       }
     }
+  });
+
+  describe("retiming a shot and moving a cut (docs/timeline-fits-video-plan.md)", () => {
+    const now = timeline(festival);
+    const finishWith = (extra: Partial<FestivalData>) => applyFestivalFinish(exportCut, voiceMap, musicMap, extra);
+    const clipsNow = new Map((festival.audioClips ?? []).map((c) => [c.id, c]));
+    const keyframes = buildKeyframes(exportCut.story);
+    const inserted = new Set((data.inserts ?? []).map((i) => i.beatId));
+    const ownTiming = new Set([
+      ...(data.musicHandoffs ?? []).flatMap((h) => h.runToEnd?.fill ?? []),
+      ...exportCut.story.scenes.filter((sc) => String(sc.id) in (data.retimeScenes ?? {}) || sc.id === data.creditCards?.sceneId).flatMap((sc) => (sc.dialogueBeats ?? []).map((b) => String(b.id))),
+    ]);
+    /** A plain still: a length of its own, no clip, not cut up, not already retimed or moved, not in the titles or credits. */
+    const plain = (f: (typeof keyframes)[number] | undefined) => {
+      const id = String(f?.beat.id);
+      return Boolean(f) && Number(f!.beat.durationFrames) > 0 && !videoShots[id] && !inserted.has(id) && !(id in (data.retimeShots ?? {})) && !(id in (data.moveCuts ?? {})) && !ownTiming.has(id);
+    };
+    const linesOf = (id: string) => (exportCut.audioClips ?? []).filter((c) => c.anchorId === id && (c.lane === "voice" || c.lane === "sfx"));
+    const endFrame = (c: { offsetMs: number; durationMs: number }) => ((c.offsetMs + c.durationMs) / 1000) * 24;
+
+    it("plays a shot made shorter for its new length: what follows plays sooner, and music across its end ends on the same picture", () => {
+      const f = keyframes.find((k, i) => {
+        const id = String(k.beat.id);
+        const lines = linesOf(id);
+        const caps = k.beat.captions ?? [];
+        return i > 50 && plain(k) && lines.length > 0 && Math.max(...lines.map(endFrame)) < Number(k.beat.durationFrames) - 24 && caps.every((c) => c.outFrame < Number(k.beat.durationFrames) - 12);
+      })!;
+      expect(f).toBeDefined();
+      const id = String(f.beat.id);
+      const len = Number(f.beat.durationFrames);
+      const { project, report } = finishWith({ retimeShots: { ...data.retimeShots, [id]: len - 12 } });
+      expect(report.retimeRefused).toEqual([]);
+      const after = timeline(project);
+      expect(after.length.get(id)).toBe(len - 12);
+      const next = now.order[now.order.indexOf(id) + 1];
+      expect(after.start.get(next)).toBe(now.start.get(next)! - 12);
+      const cutMs = ((now.start.get(id)! + len) / 24) * 1000;
+      let across = 0;
+      for (const clip of project.audioClips ?? []) {
+        const before = clipsNow.get(clip.id);
+        if (!before) continue;
+        const was = msAt(now, before);
+        // every sound of a later shot plays half a second sooner, its shot with it
+        if (now.start.get(before.anchorId)! > now.start.get(id)!) expect(msAt(after, clip) - was, clip.id).toBeCloseTo(-500, 6);
+        // music and ambience playing on past the cut end half a second sooner: on the same picture
+        if ((clip.lane === "music" || clip.lane === "ambience") && was < cutMs - 500 && was + before.durationMs > cutMs) {
+          expect(msAt(after, clip) + clip.durationMs - (was + before.durationMs), clip.id).toBeCloseTo(-500, 0);
+          across += 1;
+        }
+      }
+      expect(across).toBeGreaterThan(0);
+    });
+
+    it("never makes a shot shorter than a line that ends inside it, unless the line is listed to play on (an L-cut)", () => {
+      const f = keyframes.find((k, i) => i > 50 && plain(k) && plain(keyframes[i + 1]) && linesOf(String(k.beat.id)).some((c) => c.lane === "voice" && endFrame(c) > 30 && endFrame(c) < Number(k.beat.durationFrames) - 6))!;
+      expect(f).toBeDefined();
+      const id = String(f.beat.id);
+      const line = linesOf(id).find((c) => c.lane === "voice" && endFrame(c) > 30 && endFrame(c) < Number(f.beat.durationFrames) - 6)!;
+      const frames = Math.floor(endFrame(line)) - 12;
+      const refused = finishWith({ retimeShots: { ...data.retimeShots, [id]: frames } });
+      expect(refused.report.retimeRefused.join("\n")).toContain(`${id}: ${line.id} ends at frame`);
+      expect(timeline(refused.project).length.get(id)).toBe(Number(f.beat.durationFrames));
+      // listed as an L-cut, the line plays on over the next shot at its own time, and so does its subtitle
+      const { project, report } = finishWith({ retimeShots: { ...data.retimeShots, [id]: frames }, lCuts: [line.id] });
+      expect(report.retimeRefused).toEqual([]);
+      const after = timeline(project);
+      expect(after.length.get(id)).toBe(frames);
+      const played = (project.audioClips ?? []).find((c) => c.id === line.id)!;
+      expect(msAt(after, played) - ((after.start.get(id)! / 24) * 1000)).toBeCloseTo(msAt(now, clipsNow.get(line.id)!) - (now.start.get(id)! / 24) * 1000, 6);
+      const next = String(keyframes[keyframes.indexOf(f) + 1].beat.id);
+      const subtitles = subtitlesAcross(festival, [id, next]).map((c) => (c.inFrame >= Number(f.beat.durationFrames) ? { ...c, inFrame: c.inFrame - Number(f.beat.durationFrames) + frames, outFrame: c.outFrame - Number(f.beat.durationFrames) + frames } : c));
+      expect(subtitlesAcross(project, [id, next])).toEqual(subtitles);
+    });
+
+    it("gives a montage shot a length of its own when retimed (it runs on its voice until then)", () => {
+      const f = keyframes.find((k) => k.beat.audioUrl && !(Number(k.beat.durationFrames) > 0) && !videoShots[String(k.beat.id)] && !(String(k.beat.id) in (data.retimeShots ?? {})) && !ownTiming.has(String(k.beat.id)))!;
+      expect(f).toBeDefined();
+      const id = String(f.beat.id);
+      const len = played(f);
+      const { project, report } = finishWith({ retimeShots: { ...data.retimeShots, [id]: len + 24 } });
+      expect(report.retimeRefused).toEqual([]);
+      expect(beats(project.story).find((b) => String(b.id) === id)!.durationFrames).toBe(len + 24);
+      const after = timeline(project);
+      const next = now.order[now.order.indexOf(id) + 1];
+      expect(after.start.get(next)).toBe(now.start.get(next)! + 24);
+    });
+
+    it("moves a cut: the shot ends later or sooner, the next one takes up the difference, and every sound and subtitle keeps its time", () => {
+      const i = keyframes.findIndex((k, n) => {
+        const g = keyframes[n + 1];
+        return n > 50 && plain(k) && plain(g) && g.picture !== k.picture && Number(k.beat.durationFrames) > 48 && Number(g.beat.durationFrames) > 48 && linesOf(String(g.beat.id)).length > 0 && (g.beat.captions ?? []).length > 0 && Boolean(k.beat.animation);
+      });
+      expect(i).toBeGreaterThan(0);
+      const [a, b] = [String(keyframes[i].beat.id), String(keyframes[i + 1].beat.id)];
+      const [aLen, bLen] = [Number(keyframes[i].beat.durationFrames), Number(keyframes[i + 1].beat.durationFrames)];
+      for (const d of [12, -12]) {
+        const { project, report } = finishWith({ moveCuts: { ...data.moveCuts, [a]: d } });
+        expect(report.moveCutsRefused).toEqual([]);
+        const after = timeline(project);
+        expect([after.length.get(a), after.length.get(b), after.total]).toEqual([aLen + d, bLen - d, now.total]);
+        for (const clip of project.audioClips ?? []) {
+          const before = clipsNow.get(clip.id);
+          if (!before) continue;
+          expect(msAt(after, clip), clip.id).toBeCloseTo(msAt(now, before), 6);
+          expect(clip.durationMs, clip.id).toBe(before.durationMs);
+        }
+        expect(subtitlesAcross(project, [a, b])).toEqual(subtitlesAcross(festival, [a, b]));
+        // each shot's own camera move is laid over its new length
+        const lastKey = (beat: BeatLike | undefined) => Math.max(0, ...Object.values((beat?.animation ?? {}) as Record<string, unknown>).flatMap((keys) => (Array.isArray(keys) ? keys.map((k: { frame?: number }) => Number(k?.frame) || 0) : [])));
+        const was = lastKey(beats(festival.story).find((x) => String(x.id) === a));
+        const is = lastKey(beats(project.story).find((x) => String(x.id) === a));
+        if (was > 0) expect(Math.abs(is - Math.round((was * (aLen + d - 1)) / (aLen - 1)))).toBeLessThanOrEqual(1);
+      }
+    });
+
+    it("refuses to move a cut onto a video clip, or onto a still of the same picture", () => {
+      const ontoClip = keyframes.find((k, n) => videoShots[String(keyframes[n + 1]?.beat.id)] && !videoShots[String(k.beat.id)])!;
+      const ontoSame = keyframes.find((k, n) => keyframes[n + 1] && keyframes[n + 1].picture === k.picture && !videoShots[String(keyframes[n + 1].beat.id)] && !inserted.has(String(keyframes[n + 1].beat.id)))!;
+      const { report } = finishWith({ moveCuts: { [String(ontoClip.beat.id)]: -6, [String(ontoSame.beat.id)]: -6 } });
+      expect(report.moveCutsRefused.join("\n")).toContain(`${String(ontoClip.beat.id)}: the next shot`);
+      expect(report.moveCutsRefused.join("\n")).toMatch(/is a video clip/);
+      expect(report.moveCutsRefused.join("\n")).toMatch(/shows the same picture/);
+    });
   });
 
   it("never changes the Director's Export itself", () => {

@@ -15,7 +15,11 @@ prices and the install scripts:
 
 **Known problems to fix later:** `docs/festival-fixes.md` holds the user's review notes on installed shots and open story questions. Check it before remaking a shot.
 
-**Timeline fits video (plan, Dec 2026):** the user would rather change the timeline to fit each take than bend takes to fit their shots ("i want smooth cuts not pauses you see"). `docs/timeline-fits-video-plan.md` holds the audit, the proposed rule, the code work and the decisions the user still has to make. The audit found 26 frozen endings before cuts, 18 s in all. Until those decisions are made, don't pad a take with held frames and don't let a shot outlast its clip. After installing any clip, run `npx vite-node scripts/festival/audit-video-fit.ts`.
+**Timeline fits video (Dec 2026):** the user would rather change the timeline to fit each take than bend takes to fit their shots ("i want smooth cuts not pauses you see"). `docs/timeline-fits-video-plan.md` holds the audit, the rule, the code work and the decisions (made 7 Dec 2026).
+- The audit, on the app's own shot lengths, found 25 frozen endings before cuts, 14.3 s in all.
+- Don't pad a take with held frames, and don't let a shot outlast its clip. Fit the shot to the take with `retimeShots` (longer or shorter), `moveCuts` or a cut's `to`.
+- After installing any clip, run `npm run build:festival-cut` (it measures the clip), `npx vite-node scripts/festival/pin-clip-shots.ts` (it pins the shot's length; `--repin <shot>` records a length changed on purpose) and `npx vite-node scripts/festival/audit-video-fit.ts`.
+- The festival test fails when a clip runs out, or stands still more than 6 frames before its cut. Its lists of known cases only shrink.
 
 ## Rules that hold across sessions
 

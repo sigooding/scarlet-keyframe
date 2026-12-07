@@ -17,7 +17,7 @@ import bundledEdits from "../../../../src/data/studio-edits.json";
 import { buildDirectorsCutById } from "../../../../src/core/directorsCut";
 import { applyStudioMusicSync, buildKeyframes, createProjectState, parseImportPayload } from "../../../../src/core/model";
 import { extractKnownMusicDurations } from "../../../../src/core/previewAudio";
-import { clipFrames, FPS } from "../../../../src/core/timing";
+import { FPS, playedFrames } from "../../../../src/core/timing";
 
 const FILE = new URL("../../../../src/data/festival-cut.json", import.meta.url);
 const argv = process.argv.slice(2);
@@ -36,10 +36,10 @@ let at = 0;
 for (const f of buildKeyframes(festival.story)) {
   const id = String(f.beat.id);
   startMs.set(id, (at / FPS) * 1000);
-  lengthMs.set(id, (clipFrames(f) / FPS) * 1000);
+  lengthMs.set(id, (playedFrames(f, voiceMap) / FPS) * 1000);
   const bg = String(f.beat.background ?? "");
   if (bg.startsWith("video:/film/video/festival/lipsync-")) shownBy.set(bg.slice("video:".length), id);
-  at += clipFrames(f);
+  at += playedFrames(f, voiceMap);
 }
 const voices = (festival.audioClips ?? []).filter((c) => c.lane === "voice" && startMs.has(c.anchorId))
   .map((c) => ({ src: c.src, start: startMs.get(c.anchorId)! + c.offsetMs, end: startMs.get(c.anchorId)! + c.offsetMs + c.durationMs }));
