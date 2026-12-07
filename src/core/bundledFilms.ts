@@ -1,6 +1,7 @@
 import bundledFilm from "../data/nobodys-witness-film.json";
 import miamiViceFilm from "../data/miami-vice-film.json";
 import sweetJesusFilm from "../data/sweet-jesus-film.json";
+import yunasRevengeFilm from "../data/yunas-revenge-film.json";
 import bundledEdits from "../data/studio-edits.json";
 import { buildAudioClipsFromFilm } from "./audioClips";
 import { buildDirectorsCutProject } from "./directorsCut";
@@ -12,6 +13,7 @@ export const BUILT_IN_FILMS = [
   { id: "nobodys-witness-film", title: "Nobody's Witness" },
   { id: "sweet-jesus-film", title: "Sweet Jesus" },
   { id: "miami-vice-film", title: "Miami Vice - Salt Water" },
+  { id: "yunas-revenge-film", title: "Yuna's Revenge (trailer)" },
 ] as const;
 
 /** Create a fresh bundled project without applying another film's edits or media. */
@@ -29,8 +31,10 @@ export function createBundledFilm(
       audioClips: buildAudioClipsFromFilm(project.story, voiceDurations, musicDurations),
     };
   }
-  if (id === "miami-vice-film") {
-    const imported = parseImportPayload(miamiViceFilm, "miami-vice-film.json", { voiceDurations });
+  if (id === "miami-vice-film" || id === "yunas-revenge-film") {
+    const imported = id === "miami-vice-film"
+      ? parseImportPayload(miamiViceFilm, "miami-vice-film.json", { voiceDurations })
+      : parseImportPayload(yunasRevengeFilm, "yunas-revenge-film.json", { voiceDurations });
     const project = createProjectState(imported);
     return {
       ...project,
