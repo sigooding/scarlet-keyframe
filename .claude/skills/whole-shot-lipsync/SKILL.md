@@ -191,6 +191,35 @@ Check the clip's sound against the track (it should be the track, at 0 ms), wher
 
 HeyGen Avatar 6 Turbo is the fallback: for a face MiniMax won't render, or when only one picture and no cut is wanted. The HeyGen method below still holds for it.
 
+### Route 2: room and characters only (tested Dec 2026)
+
+Route 1, above, gives the model each shot's board. Route 2 gives it only the scene's place and its people:
+- one wide picture of the room or street, for the place and the light;
+- one picture per character, for face, hair and clothes.
+
+Every shot is then described in words: what it frames, where it cuts, how the camera moves. Offer it next to route 1 on the take sheet (see "Steps"), and let the user pick. Why it exists: some boards disagree with the shots around them (s69's b1112 board shows a Mara who looks like Vera), and the model copies whatever it's given.
+
+**The test: three 15 s MiniMax H3 takes, 16,359 credits.**
+- **The takes:**
+  - A: s69 b1109 + b1112, Jack and Mara in the Hive passage.
+  - B: s9 b213, Vera and Okada at his bar's door in the rain.
+  - C: s72 b1178 + b1183, Vera at the hotel bar when Ishida calls.
+- **The user's review:** "some came out really good". B and C went in; A was left out (the user's call).
+- **Characters held.** Each person was the same in every shot of a take, with their clothes and props: the rice-ball bundle, the red hair clip, the lighter and the gin and tonic.
+- **Cuts came early.** Seven of nine cuts came 0.06–0.32 s before the time asked, one 0.52 s early, and one 0.04 s late. All but one fell in a pause; A's third came just as Jack finished his line. Put a cut at least 0.5 s before the next line's first word, and 0.5 s after the last line ends.
+- **Camera moves came out as written:**
+  - a tracking shot backwards down the passage, ahead of two people walking;
+  - a tilt up from her hands to her face;
+  - slow push-ins on a face.
+
+  Say "the camera is still" for every other shot.
+- **An insert can carry readable text:** "ISHIDA" on the phone screen, in a 0.8 s insert.
+- **A character picture's background leaks into the take.** A's last shot used the wet street from s70-02 (the user's picture of Mara and Jack that night) instead of the passage. The prompt had said to use that picture "only for their faces, hair and clothes, not for its street", and the next shot in the film is back in the passage. Give character pictures whose background is the scene's own place, or crop them to the people.
+- **A second speaker's lines can move.** In B the model started Okada's two middle lines 0.63 s and 0.48 s early, right after the cut to him, and his lips follow the take's own sound.
+  - The film plays the take muted over its own voices, so the line went 0.55 s earlier to meet his lips: a `clipPatches` offset, with its subtitle moved in `textPatches`.
+  - `sync_check.py` shows such a line as unmatched windows. Run it again with `--range 1.5` and it prints how far the words moved.
+- **The model can add sound where the track has none:** a murmur on the phone while Vera listens. It doesn't matter in a muted clip, but check that the listener's mouth stays shut there (it did).
+
 ### The HeyGen method (the user's choice from Nov 2026, now the fallback)
 
 The passport-shot test settled it. The user found the result good, and better quality than before.
@@ -205,11 +234,15 @@ The passport-shot test settled it. The user found the result good, and better qu
 
 **Before anything is generated, show the user the shots** (the user's rule, Dec 2026: "show me the shots that you plan to use for vid gen in future so i can make suggestions on the take"). Make one sheet per planned take, send them, and wait for their suggestions before pricing and generating:
 ```bash
-npx vite-node scripts/festival/take-sheet.ts <out.jpg> <shot> [<shot> ...] --title "..." --plan "..." [--plan "..."] [--ref <picture>]
+npx vite-node scripts/festival/take-sheet.ts <out.jpg> <shot> [<shot> ...] --title "..." --plan "..." [--plan "..."] [--ref <picture>[::<job>]] [--alt-ref <picture>[::<job>]]
 ```
 - **Shots:** list each shot the take covers. A bare id takes in all its pieces, `<id>~fcN` one piece, and `<id>~fc0` the first piece only.
 - **What a card shows:** the picture the model gets, the shot's length and place on the film's clock, what plays there now, every line with its speaker and timing from the take's start, and the board's words.
-- **References:** add with `--ref`, including `video:/film/video/festival/<clip>.mp4` for a frame of a clip.
+- **References:** add with `--ref`, including `video:/film/video/festival/<clip>.mp4` for a frame of a clip. Put each picture's job after `::` and the sheet prints it under the picture: `--ref "/film/img/s9/411-it-was-mine.jpg::Vera: face, hair, coat"`.
+- **Offer both routes, and show the pictures each one sends** (the user, Dec 2026: "give me option in future to take that route but also give preview of images you will use before hand"):
+  - **Route 1, the boards:** the take's own pictures (orange cards) plus any `--ref` pictures (blue).
+  - **Route 2, room and characters only:** the scene's place and its people, given with `--alt-ref` (green cards). The model frames every shot itself, from cuts and camera moves described in words. See "Route 2" under "The method".
+  - The sheet's header says which pictures each route sends. The user picks a route with their suggestions. Write both prompts only once they have picked.
 - **Same picture:** a dimmed neighbour flagged "Same picture as the take" belongs in the take: its still next to the take would freeze the actor at the cut.
 - **Plan lines:** give the take's length (and the length it's made at), the track, each line and cut with its time, the action, the weather, the model and the price.
 - **Questions:** ask about anything in a picture that needs the user's call. In Dec 2026 two came up: a bullet hole already in the windscreen the round is meant to make, and a foreground figure who reads as the wrong person.
@@ -238,7 +271,7 @@ npx vite-node scripts/festival/take-sheet.ts <out.jpg> <shot> [<shot> ...] --tit
    - `minimax-h3`: pictures plus the track as references, its own cuts on time, about 364 a second at 768p (see "One generation per exchange").
    - `bytedance-seedance-v2.5` and `-flash`: several pictures plus audio with real action and its own cuts in one pass, but about 2,800 (Flash about 1,830) a second. Prompt it with the seedance-video skill.
 
-   Write the prompt from step 2's timings, e.g. *"She speaks. From 3.2 s to 5.0 s she stops and listens to him off-screen, a small nod, then answers."* Keep the camera still and the frame full 16:9: the app adds the shot's own camera move and letterbox. It adds no grade or noir lighting (the Festival Cut plays every clip in its own colours, Dec 2026), so don't ask the model for one.
+   Write the prompt from step 2's timings, e.g. *"She speaks. From 3.2 s to 5.0 s she stops and listens to him off-screen, a small nod, then answers."* Keep the frame full 16:9; the app adds the letterbox. The app adds no camera move to a clip (the user, Dec 2026: "better bypass camera movements on video files"), so the take's own camera is the shot's camera. Say "the camera is still" for most shots, and ask for a move where the shot needs one: a slow push-in on a reaction, tracking a walk, a tilt up from the hands. It adds no grade or noir lighting either (the Festival Cut plays every clip in its own colours, Dec 2026), so don't ask the model for one.
 
 5. **Install it.**
    ```bash
