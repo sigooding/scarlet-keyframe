@@ -210,7 +210,7 @@ Not on offer through the ElevenLabs connector (Nov 2026): Kling 4 Flash, the che
    ```bash
    python3 .claude/skills/kling-video/scripts/install_motion_clip.py <beatId> <clip.mp4 or URL> <slug> [--start S]
    ```
-   It conforms the clip to 1920×1080 at 24 fps and to the shot's length plus 12 held frames (a clip shorter than its shot would loop). It keeps the clip's own sound in the file (see Sound) and makes the clip the shot's video (`videoShots`). Use `--start` to skip into a 5 s clip used on a shorter shot.
+   It conforms the clip to 1920×1080 at 24 fps and to the shot's length plus 12 spare frames. A clip shorter than its shot holds its last frame until the cut, and the festival test now fails on that: fit the shot to the take instead (`docs/timeline-fits-video-plan.md`). After installing, run `npm run build:festival-cut` (clip facts) and `npx vite-node scripts/festival/pin-clip-shots.ts` (the shot's pin). It keeps the clip's own sound in the file (see Sound) and makes the clip the shot's video (`videoShots`). Use `--start` to skip into a 5 s clip used on a shorter shot.
 
 8. **Finish.** Run `npm run build:festival-cut` and `npx vitest run src/core/festival-cut.test.ts`, then open a PR and merge it. The user has said there's no need to ask before merging.
 

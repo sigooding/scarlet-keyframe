@@ -7,28 +7,34 @@
 //   public/film/depth/, if one exists. A hand-made map wins over a generated one:
 //     /film/depth/<folder>/<stem>-depth.jpg | -depth.png      (made for that picture, e.g. scene 77A)
 //     /film/depth/<folder>/<stem>/depth.png                   (npm run depth, or the film's own)
-// - pictureReplacements, practicalByPicture, videoShots, inserts, sfx, ambience, music, voices, removeClips, clipPatches, voiceGainDb, lipSyncTimings: kept as they are in
-//   the file; edit them by hand (practicalByPicture comes from scripts/festival/find_practicals.py).
+// - pictureReplacements, practicalByPicture, videoShots, inserts, sfx, ambience, music, voices, removeClips, clipPatches, voiceGainDb, lipSyncTimings,
+//   retimeShots, moveCuts, lCuts, clipShotFrames and the rest: kept as they are in the file; edit them by hand
+//   (practicalByPicture comes from scripts/festival/find_practicals.py, clipShotFrames from scripts/festival/pin-clip-shots.ts).
 // - cutoutsByPicture: for every picture, the newest people-N folder `npm run cutouts` made for it, if any:
 //     /film/depth/<folder>/<stem>/people-N/{depth.png, plate.jpg, cutout-*.png}, with its result.json (the command's
 //     --json result line, saved there: which cut-outs, at what depth)
 // - Every file the cut uses (depth maps, plates, cut-outs, repaired pictures, clips, sounds) is added to
 //   src/data/media-index.json.
+// - src/data/video-clips.json: every clip the cut shows -> its size in bytes, frame rate, frame count and last moving
+//   frame (scripts/festival/clip-facts.mjs), so the tests can check no picture stands still before its cut without
+//   decoding video. A clip is measured once, and again when its file's size changes. Without ffmpeg the old facts stay.
 //
 // Make the missing maps first:  npm run depth -- <picture> --model small   (one per picture; see README, Depth maps)
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { haveFfmpeg, measureClip } from "./festival/clip-facts.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = join(ROOT, "public");
 const OUT = join(ROOT, "src/data/festival-cut.json");
 const MEDIA_INDEX = join(ROOT, "src/data/media-index.json");
+const VIDEO_CLIPS = join(ROOT, "src/data/video-clips.json");
 
 const exported = JSON.parse(readFileSync(join(ROOT, "src/data/director-export.json"), "utf8"));
 const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
 const pictureReplacements = previous.pictureReplacements ?? {};
-const KEPT = ["practicalByPicture", "videoShots", "sfx", "ambience", "music", "voices", "removeClips", "clipPatches", "voiceGainDb", "dialogueLufs", "inserts", "dry", "creditCards", "titleCards", "dropScenes", "musicHandoffs", "lipSyncTimings", "removeCaptions", "textPatches", "retimeScenes", "retimeShots"];
+const KEPT = ["practicalByPicture", "videoShots", "sfx", "ambience", "music", "voices", "removeClips", "clipPatches", "voiceGainDb", "dialogueLufs", "inserts", "dry", "creditCards", "titleCards", "dropScenes", "musicHandoffs", "lipSyncTimings", "removeCaptions", "textPatches", "retimeScenes", "retimeShots", "lCuts", "moveCuts", "clipShotFrames"];
 
 const pictures = new Set();
 for (const scene of exported.story.scenes) {
@@ -99,3 +105,38 @@ if (index.size !== before) writeFileSync(MEDIA_INDEX, `${JSON.stringify([...inde
 console.log(`${pictures.size} pictures; ${Object.keys(depthByPicture).length} with a depth map; ${pictures.size - Object.keys(depthByPicture).length} without`);
 console.log(`${Object.keys(cutoutsByPicture).length} pictures with people cut out`);
 console.log(`${Object.keys(pictureReplacements).length} repaired pictures; ${index.size - before} files added to the media index`);
+
+// Clip facts for the tests: every clip the cut shows, measured once (again when its file's size changes).
+const shown = new Set(Object.values(out.videoShots ?? {}));
+for (const scene of exported.story.scenes) for (const beat of scene.dialogueBeats ?? []) if (String(beat.background).startsWith("video:")) shown.add(beat.background.slice(6));
+for (const insert of out.inserts ?? []) for (const cut of insert.cuts) if (cut.picture.startsWith("video:")) shown.add(cut.picture.slice(6));
+const oldFacts = existsSync(VIDEO_CLIPS) ? JSON.parse(readFileSync(VIDEO_CLIPS, "utf8")) : {};
+const facts = {};
+const todo = [];
+for (const clip of [...shown].sort()) {
+  const file = join(PUBLIC, clip);
+  if (!existsSync(file)) continue;
+  const bytes = statSync(file).size;
+  if (oldFacts[clip]?.bytes === bytes) facts[clip] = oldFacts[clip];
+  else todo.push({ clip, file, bytes });
+}
+let measured = 0;
+if (todo.length && !(await haveFfmpeg())) {
+  console.warn(`No ffmpeg: ${todo.length} clips keep their old facts or have none (src/data/video-clips.json)`);
+  for (const t of todo) if (oldFacts[t.clip]) facts[t.clip] = oldFacts[t.clip];
+} else {
+  await Promise.all(
+    Array.from({ length: 4 }, async () => {
+      for (let t = todo.shift(); t; t = todo.shift()) {
+        const m = await measureClip(t.file);
+        if (m) {
+          facts[t.clip] = { bytes: t.bytes, ...m };
+          measured += 1;
+        } else console.warn(`${t.clip}: not a clip ffmpeg can read`);
+      }
+    }),
+  );
+}
+const sorted = Object.fromEntries(Object.keys(facts).sort().map((k) => [k, facts[k]]));
+writeFileSync(VIDEO_CLIPS, `${JSON.stringify(sorted, null, 1)}\n`);
+console.log(`${Object.keys(sorted).length} clips with facts (${measured} measured now)`);

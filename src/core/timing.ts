@@ -72,6 +72,18 @@ export function clipFrames(frame: Keyframe, voiceSeconds?: number, pace = 1): nu
   return Math.max(1, Math.round(keyframeDuration(frame, voiceSeconds, pace) * FPS));
 }
 
+/**
+ * A shot's length as the app plays and exports it (buildTimelineClips with the measured voice lengths). A shot with a
+ * voice and no length of its own (a montage or song shot) runs on its voice's measured length. clipFrames without
+ * that length guesses it from the words, which can be far out: Mrs Noda's "My husband —" is 77 frames on screen and
+ * 107 guessed. Anything that has to agree with the film on screen (the Festival Cut's own timing, its tests, the
+ * lip-sync and take tools) uses this.
+ */
+export function playedFrames(frame: Keyframe, voiceSeconds?: ReadonlyMap<string, number>, pace = 1): number {
+  const ref = frame.beat.audioUrl;
+  return clipFrames(frame, ref ? voiceSeconds?.get(ref) : undefined, pace);
+}
+
 export function formatTimecode(frameNumber: number): string {
   const safe = Math.max(0, Math.floor(Number.isFinite(frameNumber) ? frameNumber : 0));
   const ff = safe % FPS;

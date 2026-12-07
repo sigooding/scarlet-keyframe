@@ -7,21 +7,20 @@
 // For each piece it prints how long it is on screen, how much clip it has, where the clip's last real movement is, and
 // so how long the picture is frozen before the cut ("frozen"), of which how much is past the clip's end ("past end").
 // It also says whether the piece is a cutaway (its shot comes back after it) or ends its shot, and what comes next:
-// that decides the fix (docs/timeline-fits-video-plan.md). Motion is the mean absolute difference between neighbouring
-// frames at 96x54 grey (0-255); a frame differing by less than 0.05 from the one before is a held frame.
-import { execFile } from "node:child_process";
-import { writeFileSync } from "node:fs";
-import { promisify } from "node:util";
+// that decides the fix (docs/timeline-fits-video-plan.md). Motion is measured as in scripts/festival/clip-facts.mjs (the
+// build's clip facts are used where a file hasn't changed).
+import { existsSync, statSync, writeFileSync } from "node:fs";
 import bundledAudioDurations from "../../src/data/audio-durations.json";
 import bundledFilm from "../../src/data/nobodys-witness-film.json";
 import bundledEdits from "../../src/data/studio-edits.json";
+import videoClips from "../../src/data/video-clips.json";
 import { buildDirectorsCutById } from "../../src/core/directorsCut";
 import { applyStudioMusicSync, buildKeyframes, createProjectState, parseImportPayload } from "../../src/core/model";
 import { extractKnownMusicDurations } from "../../src/core/previewAudio";
-import { clipFrames, FPS } from "../../src/core/timing";
+import { FPS, playedFrames } from "../../src/core/timing";
+// @ts-expect-error plain JS module shared with the build script
+import { measureClip } from "./clip-facts.mjs";
 
-const run = promisify(execFile);
-const W = 96, H = 54, HELD = 0.05;
 const arg = (name: string) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : undefined; };
 const minFrozen = Number(arg("--min") ?? 0.25);
 
@@ -32,32 +31,13 @@ const film = buildDirectorsCutById(base, "festival", voiceMap, extractKnownMusic
 const frames = buildKeyframes(film.story);
 
 type Clip = { fps: number; frames: number; lastMovingS: number };
+// the build's clip facts (src/data/video-clips.json) where the file is unchanged, else measured here the same way
+const facts = videoClips as Record<string, { bytes: number; fps: number; frames: number; lastMoving: number }>;
 async function measure(rel: string): Promise<Clip | null> {
   const file = `public${rel}`;
-  try {
-    const probe = await run("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", file]);
-    const [a, b] = probe.stdout.trim().split(/\s+/)[0].replace(/,$/, "").split("/").map(Number);
-    const fps = a / (b || 1);
-    const { stdout } = await run("ffmpeg", ["-nostdin", "-v", "error", "-i", file, "-vf", `scale=${W}:${H},format=gray`, "-f", "rawvideo", "-"],
-      { encoding: "buffer", maxBuffer: 1 << 30 });
-    const n = Math.floor(stdout.length / (W * H));
-    const diff: number[] = [0];
-    for (let i = 1; i < n; i += 1) {
-      let sum = 0;
-      for (let p = 0; p < W * H; p += 1) sum += Math.abs(stdout[i * W * H + p] - stdout[(i - 1) * W * H + p]);
-      diff.push(sum / (W * H));
-    }
-    // the last frame that moves, with a neighbour that moves too: a lone blip among held frames is the encoder
-    // starting a new keyframe, not movement
-    let lastMoving = 0;
-    for (let i = 1; i < n; i += 1) {
-      if (diff[i] >= HELD && ((diff[i - 1] ?? 0) >= HELD || (diff[i + 1] ?? 0) >= HELD)) lastMoving = i;
-    }
-    if (!(fps > 0) || n === 0) return null;
-    return { fps, frames: n, lastMovingS: (lastMoving + 1) / fps };
-  } catch {
-    return null; // not a decodable clip (a logo card, a missing file)
-  }
+  if (!existsSync(file)) return null; // not a clip file (a logo card)
+  const known = facts[rel]?.bytes === statSync(file).size ? facts[rel] : await measureClip(file);
+  return known ? { fps: known.fps, frames: known.frames, lastMovingS: (known.lastMoving + 1) / known.fps } : null;
 }
 
 const pieces: { id: string; scene: string; atS: number; frames: number; clip: string; next?: string; nextKind: string; cutaway: boolean }[] = [];
@@ -66,7 +46,7 @@ const baseOf = (id: string) => id.replace(/~fc\d+$/, "");
 const pictureOf = (f: any) => String(f?.picture ?? f?.beat?.background ?? "");
 frames.forEach((f: any, i) => {
   const pic = pictureOf(f);
-  const n = clipFrames(f);
+  const n = playedFrames(f, voiceMap);
   if (pic.startsWith("video:/film/video/festival/")) {
     const next: any = frames[i + 1];
     const nextPic = pictureOf(next);

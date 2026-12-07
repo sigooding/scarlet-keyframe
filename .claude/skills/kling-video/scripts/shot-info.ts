@@ -14,7 +14,7 @@ import bundledEdits from "../../../../src/data/studio-edits.json";
 import { buildDirectorsCutById } from "../../../../src/core/directorsCut";
 import { applyStudioMusicSync, buildKeyframes, createProjectState, parseImportPayload } from "../../../../src/core/model";
 import { extractKnownMusicDurations } from "../../../../src/core/previewAudio";
-import { clipFrames, FPS } from "../../../../src/core/timing";
+import { FPS, playedFrames } from "../../../../src/core/timing";
 import directorExport from "../../../../src/data/director-export.json";
 
 const ids = process.argv.slice(2);
@@ -26,7 +26,7 @@ const festival = buildDirectorsCutById(base, "festival", voiceMap, extractKnownM
 const frames = buildKeyframes(festival.story);
 const at = new Map(frames.map((f, i) => [String(f.beat.id), i]));
 const startFrameOf: number[] = [];
-frames.reduce((t, f, i) => { startFrameOf[i] = t; return t + clipFrames(f); }, 0);
+frames.reduce((t, f, i) => { startFrameOf[i] = t; return t + playedFrames(f, voiceMap); }, 0);
 const picture = (i: number) => (frames[i] ? String(frames[i].beat.background ?? frames[i].picture ?? "") : "");
 // the export's own picture for every shot (a festival video replaces the background, so look underneath it)
 const stillOf = new Map<string, string>();
@@ -36,7 +36,7 @@ for (const sc of (directorExport as any).story.scenes) {
   for (const b of sc.dialogueBeats ?? []) { stillOf.set(String(b.id), String(b.background ?? "")); ids2.push(String(b.id)); }
   sceneBeats.set(String(sc.id), ids2);
 }
-const lengthOf = (baseId: string) => frames.filter((f) => String(f.beat.id).replace(/~fc\d+$/, "") === baseId).reduce((t, f) => t + clipFrames(f), 0);
+const lengthOf = (baseId: string) => frames.filter((f) => String(f.beat.id).replace(/~fc\d+$/, "") === baseId).reduce((t, f) => t + playedFrames(f, voiceMap), 0);
 function sameRun(id: string): string[] {
   const baseId = id.replace(/~fc\d+$/, "");
   const pic = stillOf.get(baseId);
@@ -55,7 +55,7 @@ const out = ids.map((id) => {
   const i = at.get(id);
   if (i === undefined) return { id, error: "not in the Festival Cut" };
   const f = frames[i];
-  const n = clipFrames(f);
+  const n = playedFrames(f, voiceMap);
   const pic = picture(i);
   return {
     id,

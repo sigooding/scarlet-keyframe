@@ -3977,7 +3977,7 @@ export function buildDirectorsCutById(
   // The director's own edit is played as it was exported: no cut options, no re-timing, no regrade.
   if (resolvedCutId === "director-export") return buildDirectorExportProject(baseProject);
   if (resolvedCutId === "festival") {
-    const { project } = applyFestivalFinish(buildDirectorExportProject(baseProject));
+    const { project } = applyFestivalFinish(buildDirectorExportProject(baseProject), voiceDurations, musicDurations);
     return {
       ...project,
       directorsCutId: "festival",
