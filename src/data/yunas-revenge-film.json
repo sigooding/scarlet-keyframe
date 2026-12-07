@@ -1,0 +1,225 @@
+{
+ "id": "yunas-revenge-film",
+ "title": "Yuna's Revenge (trailer)",
+ "tagline": "Justice has a new name.",
+ "gameKind": "storyboard",
+ "startSceneId": "yr_trailer",
+ "characters": [
+  {
+   "id": "yr_stage",
+   "name": "Action",
+   "role": "Visual and sound directions",
+   "avatarUrl": ""
+  },
+  {
+   "id": "yr_narrator",
+   "name": "Narrator",
+   "role": "Trailer voice",
+   "avatarUrl": ""
+  },
+  {
+   "id": "yr_yuna",
+   "name": "Yuna",
+   "role": "A swordswoman out for revenge",
+   "avatarUrl": "/yunas-revenge/img/ref-face.jpg"
+  }
+ ],
+ "captionStyle": {
+  "position": "bottom",
+  "size": "M",
+  "backgroundBox": false,
+  "showSpeaker": false,
+  "italicNarration": true
+ },
+ "cutOptions": {
+  "aspectFraming": "16:9"
+ },
+ "productionStatus": "Finished trailer: 36 s, ten shots cut to the narration and score",
+ "independentStoryboardPictures": true,
+ "scenes": [
+  {
+   "id": "yr_trailer",
+   "title": "Yuna's Revenge: trailer",
+   "animaticMark": "01",
+   "nodeType": "cutscene",
+   "prose": "",
+   "musicMode": "track",
+   "musicUrl": "/yunas-revenge/audio/justice-has-a-new-name.mp3",
+   "musicLevel": 1,
+   "musicLoop": false,
+   "musicFadeSeconds": 0,
+   "dialogueBeats": [
+    {
+     "id": "yr_b01",
+     "characterId": "yr_stage",
+     "text": "",
+     "shotDescription": "Her eye in red light, a tear; the camera pulls back to show her drawing her sword in the dojo.",
+     "background": "video:/yunas-revenge/video/01-opening.mp4",
+     "backgroundHold": false,
+     "durationFrames": 194,
+     "captions": [
+      {
+       "text": "In a city that never forgets,",
+       "inFrame": 35,
+       "outFrame": 81,
+       "free": true,
+       "speaker": "Narrator",
+       "isNarration": true
+      },
+      {
+       "text": "one woman is about to make the past pay.",
+       "inFrame": 106,
+       "outFrame": 159,
+       "free": true,
+       "speaker": "Narrator",
+       "isNarration": true
+      },
+      {
+       "text": "When a shadow clan takes everything from her,",
+       "inFrame": 188,
+       "outFrame": 249,
+       "free": true,
+       "speaker": "Narrator",
+       "isNarration": true
+      }
+     ]
+    },
+    {
+     "id": "yr_b02",
+     "characterId": "yr_stage",
+     "text": "",
+     "shotDescription": "Night, rain: the four masked swordsmen walk away from her burning house.",
+     "background": "video:/yunas-revenge/video/02-clan.mp4",
+     "backgroundHold": false,
+     "durationFrames": 66,
+     "captions": []
+    },
+    {
+     "id": "yr_b03",
+     "characterId": "yr_stage",
+     "text": "",
+     "shotDescription": "Yuna walks a rain-soaked Shinjuku alley toward us, katana in hand, neon on the wet street.",
+     "background": "video:/yunas-revenge/video/03-alley.mp4",
+     "backgroundHold": false,
+     "durationFrames": 114,
+     "captions": [
+      {
+       "text": "the streets become her battlefield.",
+       "inFrame": 4,
+       "outFrame": 57,
+       "free": true,
+       "speaker": "Narrator",
+       "isNarration": true
+      },
+      {
+       "text": "From rain-soaked alleys to the rooftops of Tokyo,",
+       "inFrame": 73,
+       "outFrame": 158,
+       "free": true,
+       "speaker": "Narrator",
+       "isNarration": true
+      }
+     ]
+    },
+    {
+     "id": "yr_b04",
+     "characterId": "yr_stage",
+     "text": "",
+     "shotDescription": "Lightning over the rooftop: the masked swordsmen raise their blades; Yuna faces them, her back to us.",
+     "background": "video:/yunas-revenge/video/04-rooftop.mp4",
+     "backgroundHold": false,
+     "durationFrames": 51,
+     "captions": []
+    },
+    {
+     "id": "yr_b05",
+     "characterId": "yr_stage",
+     "text": "",
+     "shotDescription": "Dusk on a Tokyo rooftop: Yuna, sword in hand; the clan runs the roofs toward her; the man in the long coat waits in the lit doorway.",
+     "background": "video:/yunas-revenge/video/05-doorway.mp4",
+     "backgroundHold": false,
+     "durationFrames": 49,
+     "captions": [
+      {
+       "text": "she follows the trail of the man who pulled the trigger.",
+       "inFrame": 3,
+       "outFrame": 80,
+       "free": true,
+       "speaker": "Narrator",
+       "isNarration": true
+      }
+     ]
+    },
+    {
+     "id": "yr_b06",
+     "characterId": "yr_stage",
+     "text": "",
+     "shotDescription": "Rain, a gloved hand, a revolver: the shot.",
+     "background": "video:/yunas-revenge/video/06-trigger.mp4",
+     "backgroundHold": false,
+     "durationFrames": 44,
+     "captions": []
+    },
+    {
+     "id": "yr_b07",
+     "characterId": "yr_stage",
+     "text": "",
+     "shotDescription": "She lifts her sword into a high guard; a masked man leaps from the railing and lands running at her.",
+     "background": "video:/yunas-revenge/video/07-leap.mp4",
+     "backgroundHold": false,
+     "durationFrames": 45,
+     "captions": [
+      {
+       "text": "This winter...",
+       "inFrame": 35,
+       "outFrame": 58,
+       "free": true,
+       "speaker": "Narrator",
+       "isNarration": true
+      }
+     ]
+    },
+    {
+     "id": "yr_b08",
+     "characterId": "yr_stage",
+     "text": "",
+     "shotDescription": "Her hand tightens on the hilt; the blade slides out red; she looks up at us.",
+     "background": "video:/yunas-revenge/video/08-draw.mp4",
+     "backgroundHold": false,
+     "durationFrames": 89,
+     "captions": []
+    },
+    {
+     "id": "yr_b09",
+     "characterId": "yr_stage",
+     "text": "",
+     "shotDescription": "Sunset over Tokyo: on the high walkway she steps toward the man in the long coat.",
+     "background": "video:/yunas-revenge/video/09-bridge-step.mp4",
+     "backgroundHold": false,
+     "durationFrames": 76,
+     "captions": [
+      {
+       "text": "Justice has a new name.",
+       "inFrame": 1,
+       "outFrame": 101,
+       "free": true,
+       "speaker": "Narrator",
+       "isNarration": true
+      }
+     ]
+    },
+    {
+     "id": "yr_b10",
+     "characterId": "yr_stage",
+     "text": "",
+     "shotDescription": "YUNA'S REVENGE: her sword slashes through the title, leaving a red cut across it. Fade out.",
+     "background": "video:/yunas-revenge/video/10-title.mp4",
+     "backgroundHold": false,
+     "durationFrames": 136,
+     "captions": []
+    }
+   ],
+   "choices": []
+  }
+ ]
+}
