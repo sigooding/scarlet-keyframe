@@ -1079,6 +1079,12 @@
   "frames": 270,
   "lastMoving": 269
  },
+ "/film/video/festival/lipsync-vera-and-okada-the-hair-clip.mp4": {
+  "bytes": 11678831,
+  "fps": 24,
+  "frames": 372,
+  "lastMoving": 361
+ },
  "/film/video/festival/lipsync-vera-at-the-wheel-1.mp4": {
   "bytes": 4320595,
   "fps": 24,
@@ -1228,6 +1234,18 @@
   "fps": 25,
   "frames": 65,
   "lastMoving": 64
+ },
+ "/film/video/festival/lipsync-vera-the-call-from-ishida-1.mp4": {
+  "bytes": 3917566,
+  "fps": 24,
+  "frames": 173,
+  "lastMoving": 172
+ },
+ "/film/video/festival/lipsync-vera-the-call-from-ishida-2.mp4": {
+  "bytes": 4461854,
+  "fps": 24,
+  "frames": 203,
+  "lastMoving": 200
  },
  "/film/video/festival/lipsync-vera-voicemail-its-me-again-1.mp4": {
   "bytes": 1236134,

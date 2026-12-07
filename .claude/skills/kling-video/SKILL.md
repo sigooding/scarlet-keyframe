@@ -218,7 +218,7 @@ Not on offer through the ElevenLabs connector (Nov 2026): Kling 4 Flash, the che
 
 > [Who], [one action, with where it ends; hands on the objects they touch]. [What the rest of the frame does, kept small]. Locked-off static camera: the camera does not move or zoom. [Who] keep the same face, hair and clothes as in the first frame, and no one new appears. Photorealistic, natural motion, subtle film grain.
 
-- Keep the camera locked. The app moves the camera itself with the shot's keyframes and adds the letterbox, so a moving clip would double the move. The Festival Cut adds no grade or noir lighting (the user, Dec 2026): a clip plays in its own colours, so don't ask for a grade either.
+- Lock the camera unless the shot needs a move. The Festival Cut adds no camera move to a clip (the user, Dec 2026: "better bypass camera movements on video files"), so the clip's own camera is the shot's camera; ask in the prompt for a move the shot needs (a slow push-in, tracking a walk), and drop "camera movement" from the negative prompt then. The app adds the letterbox. It adds no grade or noir lighting either (the user, Dec 2026): a clip plays in its own colours, so don't ask for a grade.
 - Describe one action and give it an end point ("…then settle", "…let them fall closed behind them"). Open-ended motion is what drifts.
 - For Kling 3 Pro and 2.6 Pro, also send `negative_prompt`: `camera movement, zoom, morphing, warping, distorted hands, extra fingers, flicker, new people, text, cartoon`. Kling 4 has no negative prompt, so say what stays the same instead.
 - Name the people as they are in the frame ("the old woman at the stove", "Vera and Jack at the counter"), and keep the prompt under about 80 words.

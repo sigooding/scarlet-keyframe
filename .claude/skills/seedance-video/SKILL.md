@@ -76,7 +76,8 @@ last.
 - **Camera words it reads directly:** push-in or dolly-in, pull-back, pan, tilt, tracking or follow, orbit or arc, crane,
   handheld, static or locked-off, dolly zoom, one-take, FPV, bullet time, speed ramp, whip pan. Pair a rare term with what
   should visibly happen ("rack focus: the leaves blur while his face sharpens"). Our default is a static, locked-off
-  camera: the app adds the shot's own camera move.
+  camera, with a move only where the shot needs one: the Festival Cut adds no camera move to a clip (the user, Dec 2026:
+  "better bypass camera movements on video files"), so the clip's own camera is the shot's camera.
 - **Negatives work, and read best at the end.** `No subtitles` matters most: the model sometimes captions dialogue by
   itself, and the film has its own subtitles. Also: no music, no extra voices, no text on screen, no distortion, no
   deformation or drift.

@@ -312,7 +312,8 @@ describe("The Festival Cut", () => {
     let limited = 0;
     for (const b of beats(festival.story)) {
       const was = exportBeats.get(String(b.id));
-      if (!was || videoShots[String(b.id)]) continue;
+      // a clip (a video shot, or a cut-up shot's first piece playing one) has no depth and no move of the app's
+      if (!was || videoShots[String(b.id)] || String(b.background ?? "").startsWith("video:")) continue;
       const frames = framesOf.get(String(b.id)) ?? 1;
       if (was.cinematic?.depthMap && data.pictureReplacements[String(was.background)]) {
         // a rig made for a faulty picture moves to the repaired picture's map; its old plate and cut-outs go
@@ -461,6 +462,13 @@ describe("The Festival Cut", () => {
       return !(["zoom", "x", "y"] as const).some((ch) => (a[ch] ?? []).some((k, _i, all) => k.value !== all[0].value));
     });
     expect(still.map((b) => b.id)).toEqual([]);
+  });
+
+  it("plays every clip in its own framing: no camera move from the app on a video shot or a cutaway clip", () => {
+    // the user, Dec 2026: "better bypass camera movements on video files"
+    const clips = beats(festival.story).filter((b: BeatLike) => typeof b.background === "string" && b.background.startsWith("video:"));
+    expect(clips.length).toBeGreaterThan(100);
+    expect(clips.filter((b: BeatLike) => b.animation !== undefined).map((b: BeatLike) => b.id)).toEqual([]);
   });
 
   it("shows the repaired stills, and every file the cut uses is real and indexed", () => {

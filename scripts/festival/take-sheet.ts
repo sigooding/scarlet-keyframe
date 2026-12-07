@@ -3,7 +3,7 @@
 // suggestions on the take").
 //
 //   npx vite-node scripts/festival/take-sheet.ts <out.jpg> <shot> [<shot> ...] [--title "..."] [--plan "..."]...
-//        [--ref <picture>]... [--context N]
+//        [--ref <picture>[::<job>]]... [--alt-ref <picture>[::<job>]]... [--context N]
 //
 // One card per shot of the take: the picture the model would be given, the shot's id and scene, where it sits on the
 // Festival Cut's clock, how long it is, what the cut shows there now (a still or which clip), every line spoken while it
@@ -13,6 +13,13 @@
 // "<id>~fc0" is the shot's first piece only. Each --plan is one line of the planned take (length, track, action, cuts,
 // model, price), printed under the title. --ref adds a reference picture that isn't one of the shots' own
 // (/film/img/..., asset:<id>, or video:/film/video/... for a frame of a clip).
+//
+// Two routes (the user, Dec 2026: "give me option in future to take that route but also give preview of images you will
+// use before hand"). Route 1 sends the model the take's own pictures (the orange cards) plus the --ref pictures (blue).
+// Route 2, room and characters only, sends only the --alt-ref pictures (green): the scene's place and its people, and
+// the model frames every shot itself from the prompt. Give --alt-ref pictures to offer route 2 on the sheet; the header
+// then says which pictures each route sends. "::<job>" after a reference prints what it is for under it, e.g.
+// --alt-ref "/film/img/s72/69-the-wait.jpg::the lounge: room, light, pianist, clock".
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -32,11 +39,11 @@ import { FPS, playedFrames } from "../../src/core/timing";
 const ROOT = resolve(import.meta.dirname ?? ".", "../..");
 const args = process.argv.slice(2);
 const flag = (name: string) => args.flatMap((a, i) => (a === name && args[i + 1] !== undefined ? [args[i + 1]] : []));
-const valued = new Set(["--title", "--plan", "--ref", "--context"]);
+const valued = new Set(["--title", "--plan", "--ref", "--alt-ref", "--context"]);
 const plain = args.filter((a, i) => !valued.has(a) && !valued.has(args[i - 1] ?? ""));
 const [out, ...shots] = plain;
 if (!out || !shots.length) {
-  console.error("usage: take-sheet.ts <out.jpg> <shot> [<shot> ...] [--title t] [--plan line]... [--ref picture]... [--context N]");
+  console.error("usage: take-sheet.ts <out.jpg> <shot> [<shot> ...] [--title t] [--plan line]... [--ref picture[::job]]... [--alt-ref picture[::job]]... [--context N]");
   process.exit(1);
 }
 const context = Number(flag("--context")[0] ?? 1);
@@ -113,7 +120,7 @@ const takeEnd = starts[indices[indices.length - 1]] + playedFrames(frames[indice
 // one card per shot (its pieces together), in film order, with the context around the take
 type Card = {
   id: string; scene: string; startF: number; frames: number; picture: string; now: string[]; lines: string[]; board: string;
-  role: "take" | "before" | "after" | "ref"; samePicture?: boolean; cuts: string[];
+  role: "take" | "before" | "after" | "ref" | "alt"; samePicture?: boolean; cuts: string[]; job?: string;
 };
 const cards: Card[] = [];
 const pictureOf = (f: any) => String(f?.picture ?? f?.beat?.background ?? "");
@@ -180,7 +187,18 @@ for (const card of cards) {
 }
 const takePictures = new Set(cards.filter((c) => c.role === "take").map((c) => c.picture));
 for (const c of cards) if (c.role !== "take" && c.picture && takePictures.has(c.picture)) c.samePicture = true;
-for (const ref of flag("--ref")) cards.push({ id: ref.split("/").pop() ?? ref, scene: "reference", startF: -1, frames: 0, picture: ref, now: [], lines: [], board: "", role: "ref", cuts: [] });
+const refCard = (spec: string, role: "ref" | "alt"): Card => {
+  const [picture, job = ""] = spec.split("::");
+  return { id: picture.split("/").pop() ?? picture, scene: "reference", startF: -1, frames: 0, picture, now: [], lines: [], board: "", role, cuts: [], job };
+};
+for (const ref of flag("--ref")) cards.push(refCard(ref, "ref"));
+for (const ref of flag("--alt-ref")) cards.push(refCard(ref, "alt"));
+const routes = flag("--alt-ref").length > 0;
+const roleLabel = (r: Card["role"]) => (r === "take" ? "in the take" : r === "alt" ? "route 2 picture" : r === "ref" && routes ? "route 1 reference" : r);
+const blue = flag("--ref").length;
+const sends = routes
+  ? `Route 1 (the boards) sends the model the orange pictures${blue ? " and the blue ones" : ""}. Route 2 (room and characters only) sends only the green ones: the model frames every shot itself from the prompt. Check the setting behind each person in a green picture: the model can copy it into a shot (test A, Dec 2026, took its last shot's street from the character picture).`
+  : `The model gets the orange pictures${blue ? " and the blue ones" : ""}.`;
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const filmClock = (f: number) => { const s = f / FPS; return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`; };
@@ -190,21 +208,24 @@ body{margin:0;background:#111;color:#ddd;font:15px/1.35 "DejaVu Sans",sans-serif
 header{padding:18px 22px 6px} h1{margin:0 0 6px;font-size:24px;color:#fff} .plan{margin:2px 0;color:#cfc6b0}
 .meta{color:#999;margin-top:6px} .grid{display:flex;flex-wrap:wrap;gap:14px;padding:14px 22px 22px}
 .card{width:460px;background:#1c1c1c;border:3px solid #333;border-radius:8px;overflow:hidden}
-.card.take{border-color:#e0a030} .card.before,.card.after{opacity:.6} .card.ref{border-color:#5a8fd0}
+.card.take{border-color:#e0a030} .card.before,.card.after{opacity:.6} .card.ref{border-color:#5a8fd0} .card.alt{border-color:#4fbf7a}
 .card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
 .noimg{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#777;background:#000}
 .body{padding:8px 10px 10px} .id{font-weight:bold;color:#fff} .role{float:right;font-size:12px;text-transform:uppercase;color:#e0a030}
-.before .role,.after .role{color:#aaa} .ref .role{color:#7fb0ff} .small{color:#999;font-size:13px} .line{margin-top:4px;color:#f2e7cf}
+.before .role,.after .role{color:#aaa} .ref .role{color:#7fb0ff} .alt .role{color:#7fe0a0} .small{color:#999;font-size:13px} .line{margin-top:4px;color:#f2e7cf}
+.job{margin-top:4px;color:#e8e8e8;font-weight:bold} .sends{margin-top:6px;color:#fff}
 .board{margin-top:4px;color:#b9b2a2;font-style:italic} .same{margin-top:6px;color:#ff7a6a;font-weight:bold}
 </style><header><h1>${esc(title)}</h1>${flag("--plan").map((p) => `<div class="plan">${esc(p)}</div>`).join("")}
+<div class="sends">${esc(sends)}</div>
 <div class="meta">Take: ${filmClock(takeStart)} to ${filmClock(takeEnd)} on the Festival Cut's clock, ${seconds(takeEnd - takeStart)}. Orange: the take's shots. Dimmed: the shots either side. Times are from the take's start.</div></header>
 <div class="grid">${cards.map((c) => {
   const s = src(c.picture);
   return `<div class="card ${c.role}">${s ? `<img src="${s}">` : `<div class="noimg">${esc(c.picture || "no picture")}</div>`}<div class="body">
-<span class="role">${c.role === "take" ? "in the take" : c.role}</span><span class="id">${esc(c.id)}</span>
+<span class="role">${roleLabel(c.role)}</span><span class="id">${esc(c.id)}</span>
 ${c.startF >= 0 ? `<div class="small">${esc(c.scene)} · at ${filmClock(c.startF)} · ${seconds(c.frames)} · picture ${esc(c.picture.split("/").pop() ?? "")}</div>` : `<div class="small">${esc(c.picture)}</div>`}
 ${c.now.map((n) => `<div class="small">now ${esc(n)}</div>`).join("")}
 ${c.lines.map((l) => `<div class="line">${esc(l)}</div>`).join("")}
+${c.job ? `<div class="job">${esc(c.job)}</div>` : ""}
 ${c.board ? `<div class="board">board: ${esc(c.board)}</div>` : ""}
 ${c.cuts.map((t) => `<div class="board">${esc(t)}</div>`).join("")}
 ${c.samePicture ? `<div class="same">Same picture as the take: a still of it here would freeze the actor at the cut.</div>` : ""}</div></div>`;
