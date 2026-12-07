@@ -737,6 +737,10 @@ function finish(
         if (soften(beat, rig, length)) report.depthSoftened += 1;
         beat.cinematic = rig;
       }
+      // A clip plays in its own framing: the app adds no camera move to it, since a take that moves its own camera would
+      // get two moves, and the shot's push would jump wherever two shots of one take meet (the user, Dec 2026: "better
+      // bypass camera movements on video files"). This covers a cutaway piece that plays a clip; a video shot is below.
+      if (pic.startsWith("video:")) delete beat.animation;
       // A recreated still (asset:) is left as it is, unless it is given a real clip: then it plays like any video shot.
       const clipOnAsset = pic.startsWith("asset:") && Boolean(DATA.videoShots?.[String(beat.id)]);
       if ((!pic.startsWith("/film/img/") && !clipOnAsset) || beat.gap) continue;
@@ -750,7 +754,8 @@ function finish(
       cinematic.grain = true;
       cinematic.grainOpacity = 0.045;
 
-      // Motion: a real clip made from this picture. A video shot has no depth or cut-outs of its own.
+      // Motion: a real clip made from this picture. A video shot has no depth or cut-outs of its own, and no camera
+      // move: the clip plays in its own framing (see above).
       const video = DATA.videoShots?.[id];
       if (video) {
         beat.background = `video:${video}`;
@@ -760,11 +765,7 @@ function finish(
         if (!video.includes("/lipsync-") && (weather === "rain" || weather === "drizzle")) beat.particles = "none";
         for (const k of ["depthMap", "depthPlate", "depthCutouts", "depthAmount", "depthMotion", "depthFocus"]) delete cinematic[k];
         cinematic.mode = "static";
-        if (beat.animation) {
-          const anim = { ...beat.animation };
-          delete anim.depthAmount;
-          beat.animation = anim;
-        }
+        delete beat.animation;
         report.videoShots += 1;
         beat.cinematic = cinematic;
         continue;
