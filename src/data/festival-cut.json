@@ -4456,7 +4456,10 @@
   "nw_b636": "/film/video/festival/lipsync-vera-and-jack-whats-this.mp4",
   "nw_b718": "/film/video/festival/lipsync-mrssakai-and-jack-the-police-already-came.mp4",
   "nw_b732": "/film/video/festival/s29-jack-reads-the-receipt.mp4",
-  "nw_b985": "/film/video/festival/lipsync-mara-she-was-right-there.mp4"
+  "nw_b985": "/film/video/festival/lipsync-mara-she-was-right-there.mp4",
+  "nw_b1178": "/film/video/festival/lipsync-vera-the-call-from-ishida-1.mp4",
+  "nw_b1183": "/film/video/festival/lipsync-vera-the-call-from-ishida-2.mp4",
+  "nw_b213": "/film/video/festival/lipsync-vera-and-okada-the-hair-clip.mp4"
  },
  "sfx": [
   {
@@ -4968,6 +4971,9 @@
   "ac_mus_761": {
    "durationMs": 57333,
    "fadeOutMs": 2400
+  },
+  "ac_vox_105": {
+   "offsetMs": 5708.333333
   }
  },
  "voiceGainDb": {
@@ -7486,6 +7492,27 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-vera-and-okada-the-hair-clip.mp4": {
+   "shot": "nw_b213",
+   "lines": [
+    {
+     "voice": "/film/voice/s9/165-vera-shaken-it-was-mine-she-took.mp3",
+     "atMs": 0
+    },
+    {
+     "voice": "/film/voice/s9/165-okada-behind-the-counter-after--aged.mp3",
+     "atMs": 5708
+    },
+    {
+     "voice": "/film/voice/s9/165-vera-did-you-give-this-to-the.mp3",
+     "atMs": 9583
+    },
+    {
+     "voice": "/film/voice/s9/165-okada-they-didn-t-ask--aged.mp3",
+     "atMs": 12042
+    }
+   ]
+  },
   "/film/video/festival/lipsync-vera-at-the-wheel-1.mp4": {
    "shot": "nw_b379~fc1",
    "lines": [
@@ -7717,6 +7744,24 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-vera-the-call-from-ishida-1.mp4": {
+   "shot": "nw_b1178",
+   "lines": [
+    {
+     "voice": "/film/voice/s72/85-vera-no-thank-you.mp3",
+     "atMs": 2792
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-the-call-from-ishida-2.mp4": {
+   "shot": "nw_b1183",
+   "lines": [
+    {
+     "voice": "/film/voice/s72/86-vera-hello.mp3",
+     "atMs": 1833
+    }
+   ]
+  },
   "/film/video/festival/lipsync-vera-voicemail-its-me-again-1.mp4": {
    "shot": "nw_b90",
    "lines": []
@@ -7829,6 +7874,38 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b213": {
+   "captions": [
+    {
+     "text": "It was mine. She took it when we were kids. She never gave it back.",
+     "inFrame": 0,
+     "outFrame": 130,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "Behind the counter. After.",
+     "inFrame": 142,
+     "outFrame": 230,
+     "speaker": "OKADA",
+     "isNarration": false
+    },
+    {
+     "text": "Did you give this to the police?",
+     "inFrame": 230,
+     "outFrame": 289,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "They didn't ask.",
+     "inFrame": 289,
+     "outFrame": 341,
+     "speaker": "OKADA",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
@@ -7859,6 +7936,8 @@
   "nw_b1151": 156,
   "nw_b117": 77,
   "nw_b1173": 74,
+  "nw_b1178": 161,
+  "nw_b1183": 191,
   "nw_b1226": 84,
   "nw_b1235": 96,
   "nw_b1301~fc1": 58,
@@ -7912,6 +7991,7 @@
   "nw_b20": 96,
   "nw_b200~fc1": 33,
   "nw_b200~fc3": 65,
+  "nw_b213": 360,
   "nw_b224": 144,
   "nw_b25": 49,
   "nw_b26": 65,
