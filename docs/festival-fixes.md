@@ -19,7 +19,7 @@ The ElevenLabs connector would not show the credit balance (Dec 2026: "This conn
 Three 15 s takes made from only the room and the characters (the lip-sync skill, "Route 2"). The user: "some came out really good", and "don't install the jack and mara one - install rest".
 - **In:** B, scene 9 `nw_b213` (`lipsync-vera-and-okada-the-hair-clip.mp4`), and C, scene 72 `nw_b1178` + `nw_b1183` (`lipsync-vera-the-call-from-ishida-1/2.mp4`).
 - **B, a small sync gap.** The take starts Okada's "Behind the counter." 0.63 s early and "After." 0.48 s early. His line plays 0.55 s earlier in the film to meet his lips (`clipPatches` `ac_vox_105`, its subtitle in `textPatches` `nw_b213`), so each word is within about 0.08 s of his lips.
-- **Not in: A, scene 69 `nw_b1109` + `nw_b1112`** (Jack and Mara walking through the Hive). Its last shot, from 10.75 s, took the wet street from the character picture `s70-02` instead of the passage, and they stand instead of walking on. The raw take is generation `U2P9elYIhXF5VX9zyjEw` on the ElevenLabs flow `GNjWF52EEzMxE3M9ROKD`, if the user wants another look. A redo would need a character picture set in the passage.
+- **Not in: A, scene 69 `nw_b1109` + `nw_b1112`** (Jack and Mara walking through the Hive). Its last shot, from 10.75 s, took the wet street from the character picture `s70-02` instead of the passage, and they stand instead of walking on. The raw take is kept in `takes/minimax-route-2-tests/A-s69-hive-passage.mp4` (also generation `U2P9elYIhXF5VX9zyjEw` on the ElevenLabs flow `GNjWF52EEzMxE3M9ROKD`), if the user wants another look. A redo would need a character picture set in the passage.
 
 ## Batch four lip syncs (MiniMax H3, Dec 2026)
 

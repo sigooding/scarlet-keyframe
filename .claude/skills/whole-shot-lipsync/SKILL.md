@@ -283,6 +283,7 @@ npx vite-node scripts/festival/take-sheet.ts <out.jpg> <shot> [<shot> ...] --tit
    - Run `npm run build:festival-cut`. It measures the new clip's frames and where it stops moving (`src/data/video-clips.json`).
    - Run `npx vite-node scripts/festival/pin-clip-shots.ts` to pin the new shot's length. Add `--repin <shot>` for a shot whose length you changed on purpose.
    - Run `npx vite-node scripts/festival/audit-video-fit.ts`, then `npx vitest run src/core/festival-cut.test.ts`. The test "never stands a picture still before its cut" fails if a clip runs out before its cut, or stops moving more than 6 frames before it. Fit the shot to the take (`retimeShots`, `moveCuts`, or the cut's `to`; see `docs/timeline-fits-video-plan.md`), not the take to the shot.
+   - Keep every raw take that isn't wholly in the film (left out, waiting for a verdict, or longer than the film's copy): copy it into `takes/<folder>/` and add it to `takes/README.md`. The scratchpad is lost when the session ends (the user, Dec 2026: "make sure all are saved").
    - Remove `lipsync-audio/`, then open a PR and merge it. The user has said there's no need to ask before merging.
 
 ## Choosing a model (priced Nov 2026, credits per second)

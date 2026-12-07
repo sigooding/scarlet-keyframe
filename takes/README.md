@@ -1,0 +1,485 @@
+# Raw takes
+
+Every video take made for the Festival Cut that isn't wholly in the film: 175 files, 774 MB. They're kept so none is lost (the user, Dec 2026: "don't lose any clips they still maybe useable - make sure all are saved"). The app never loads them: the film plays only what's in `public/`.
+
+- **Kept here:** takes left out, other takes of the same shot, tests, takes still waiting for a verdict, and raw takes longer than the film's copy (the extra frames help when a shot is fitted to its take).
+- **Not kept twice:** a take the film holds whole, in `public/film/video/festival/` or `public/yunas-revenge/video/`. They're listed at the bottom.
+- **Not kept:** scratch renders made from these takes (review copies with labels, reels, side-by-side comparisons, encode tests, trims, previews) and old versions of installed clips that git history already holds.
+- **Second copies:** the generations also stay on the ElevenLabs flows that made them.
+- **Audio:** `audio/scratch-audio.zip` holds the scratch folder's 255 sound files: mostly the voice tracks built for the generations from the film's own voice files, plus voice and music tests.
+
+To use a take, install it as a new take with the lip-sync or Kling skill's install script, giving the file's path here. Show it to the user first, as with any take.
+
+Matching was done by comparing frames with the film's clips, so a take marked "not found in the film" can still be a near twin of one that is. The "Looks like" column names the film clip it matches best, when the match is close.
+
+## Folders
+
+| Folder | Files | Size | Made | What it is |
+|---|---:|---:|---|---|
+| [`minimax-batch-5/`](#minimax-batch-5) | 8 | 84.4 MB | 7 Dec 2026 | MiniMax H3 takes sent to the user for review in December 2026, still waiting for a verdict. None is in the film yet. |
+| [`minimax-route-2-tests/`](#minimax-route-2-tests) | 2 | 40.3 MB | 7 Dec 2026 | 15 s MiniMax H3 test takes made from only the room and the characters (7 Dec 2026). A was left out of the film; C is in it, but its last 0.4 s isn't. B is in the film whole, so it isn't kept twice. |
+| [`minimax-batch-4/`](#minimax-batch-4) | 6 | 56.5 MB | 4 Dec 2026 | MiniMax H3, batch four: takes left out, alternates, and takes longer than the film's copy. |
+| [`minimax-batch-3/`](#minimax-batch-3) | 3 | 25.3 MB | 4 Dec 2026 | MiniMax H3, batch three: as above. |
+| [`minimax-batch-2/`](#minimax-batch-2) | 8 | 96.3 MB | 3 Dec 2026 | MiniMax H3, batch two: as above. |
+| [`minimax-batch-1/`](#minimax-batch-1) | 3 | 50.3 MB | 3 Dec 2026 | MiniMax H3, the first batch: as above. |
+| [`trailer/`](#trailer) | 12 | 70.0 MB | 6 Dec to 7 Dec 2026 | MiniMax takes made for the trailer, as the model returned them. The trailer's cut plays from `public/yunas-revenge/video/`. |
+| [`model-tests/`](#model-tests) | 16 | 64.8 MB | 23 Nov to 25 Nov 2026 | Model tests from November 2026. In the names: k4 Kling 4, k3pro Kling 3 Pro, k26pro Kling 2.6 Pro, ltx LTX 2 Fast, g and gem Gemini Omni, minimax MiniMax H3 Max; `ab-veo` is a Veo take tried against Kling. |
+| [`motion-clips/`](#motion-clips) | 49 | 149.1 MB | 22 Nov to 28 Nov 2026 | Motion clips for shots without dialogue, mostly from November 2026, as the model returned them: alternates, and raw takes longer than the film's copy. |
+| [`lip-sync/`](#lip-sync) | 42 | 48.3 MB | 23 Nov to 4 Dec 2026 | Lip-sync takes from November and December 2026 that aren't wholly in the film: other takes of the same line, tests, and short takes that might be the film's own. |
+| [`scene-2/`](#scene-2) | 5 | 13.5 MB | 29 Nov 2026 | Takes made for scene 2. |
+| [`scene-4/`](#scene-4) | 1 | 7.1 MB | 3 Dec 2026 | Scene 4: Vera's voicemail, the first MiniMax H3 test. |
+| [`scene-14a/`](#scene-14a) | 2 | 33.3 MB | 29 Nov 2026 | Takes made for scene 14a. |
+| [`scene-53/`](#scene-53) | 5 | 8.6 MB | 29 Nov 2026 | Takes made for scene 53. |
+| [`scene-68/`](#scene-68) | 4 | 14.3 MB | 29 Nov 2026 | Takes made for scene 68. |
+| [`scene-80/`](#scene-80) | 4 | 2.8 MB | 29 Nov 2026 | Takes made for scene 80. |
+| [`other/`](#other) | 5 | 8.8 MB | 25 Nov to 3 Dec 2026 | Short test renders. |
+
+## minimax-batch-5
+
+MiniMax H3 takes sent to the user for review in December 2026, still waiting for a verdict. None is in the film yet.
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`1-s44-b818-mrs-noda.mp4`](minimax-batch-5/1-s44-b818-mrs-noda.mp4) | 9.4 s | 12.1 MB | 1344×768 | yes | not found in the film |  |
+| [`2-raid-b847-jack-truck.mp4`](minimax-batch-5/2-raid-b847-jack-truck.mp4) | 10.1 s | 17.2 MB | 1344×768 | yes | not found in the film |  |
+| [`3-song-b1226-you-knew.mp4`](minimax-batch-5/3-song-b1226-you-knew.mp4) | 5.2 s | 7.0 MB | 1344×768 | yes | not found in the film |  |
+| [`4-song-b1237-waiting.mp4`](minimax-batch-5/4-song-b1237-waiting.mp4) | 14.4 s | 19.4 MB | 1344×768 | yes | not found in the film |  |
+| [`5-s82a-b1412-ill-go.mp4`](minimax-batch-5/5-s82a-b1412-ill-go.mp4) | 11.5 s | 11.0 MB | 1344×768 | yes | not found in the film |  |
+| [`6-s25a-b644-sister.mp4`](minimax-batch-5/6-s25a-b644-sister.mp4) | 12.2 s | 13.2 MB | 1344×768 | yes | not found in the film |  |
+| [`8-s20-b509-letter-down.mp4`](minimax-batch-5/8-s20-b509-letter-down.mp4) | 5.2 s | 2.4 MB | 1344×768 | yes | not found in the film |  |
+| [`9-s20-b526-letter-back.mp4`](minimax-batch-5/9-s20-b526-letter-back.mp4) | 5.2 s | 2.1 MB | 1344×768 | yes | not found in the film |  |
+
+## minimax-route-2-tests
+
+15 s MiniMax H3 test takes made from only the room and the characters (7 Dec 2026). A was left out of the film; C is in it, but its last 0.4 s isn't. B is in the film whole, so it isn't kept twice.
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`A-s69-hive-passage.mp4`](minimax-route-2-tests/A-s69-hive-passage.mp4) | 15.1 s | 24.4 MB | 1344×768 | yes | not found in the film |  |
+| ↳ | | | | | Jack and Mara in the Hive (scene 69). The user left it out (Dec 2026): its last shot took s70-02's street, and they stand. ElevenLabs generation `U2P9elYIhXF5VX9zyjEw`, flow `GNjWF52EEzMxE3M9ROKD`. | |
+| [`C-s72-the-call.mp4`](minimax-route-2-tests/C-s72-the-call.mp4) | 15.1 s | 15.9 MB | 1344×768 | yes | longer than the film's copy (15.1 s; the film uses 14.7 s) | `lipsync-vera-the-call-from-ishida-1`, `lipsync-vera-the-call-from-ishida-2` |
+| ↳ | | | | | Vera takes Ishida's call (scene 72). In the film as `lipsync-vera-the-call-from-ishida-1` and `-2`, which use its first 14.67 s. Generation `IhCHo8MjCVjYenwFCZzp`, same flow. | |
+
+## minimax-batch-4
+
+MiniMax H3, batch four: takes left out, alternates, and takes longer than the film's copy.
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`s25a-b636.mp4`](minimax-batch-4/s25a-b636.mp4) | 11.5 s | 9.5 MB | 1344×768 | yes | not found in the film |  |
+| [`s25a-b644-B.mp4`](minimax-batch-4/s25a-b644-B.mp4) | 9.4 s | 7.4 MB | 1344×768 | yes | longer than the film's copy (9.4 s; the film uses 8.9 s) | `lipsync-jack-and-vera-she-sounds-like-she-was-right` |
+| [`s29-b728-A.mp4`](minimax-batch-4/s29-b728-A.mp4) | 12.2 s | 9.1 MB | 1344×768 | yes | not found in the film | `lipsync-jack-and-mrssakai-every-january` |
+| [`s60-b985.mp4`](minimax-batch-4/s60-b985.mp4) | 11.5 s | 9.6 MB | 1344×768 | yes | longer than the film's copy (11.5 s; the film uses 10.9 s) | `lipsync-mara-she-was-right-there` |
+| [`s60-b991-B.mp4`](minimax-batch-4/s60-b991-B.mp4) | 11.5 s | 12.1 MB | 1344×768 | yes | longer than the film's copy (11.5 s; the film uses 10.6 s) | `lipsync-mara-i-want-my-sister` |
+| [`s60-b996-B.mp4`](minimax-batch-4/s60-b996-B.mp4) | 7.3 s | 8.7 MB | 1344×768 | yes | longer than the film's copy (7.3 s; the film uses 6.7 s) | `lipsync-mara-and-jack-and-then` |
+
+## minimax-batch-3
+
+MiniMax H3, batch three: as above.
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`s10-b224.mp4`](minimax-batch-3/s10-b224.mp4) | 6.6 s | 8.1 MB | 1344×768 | yes | not found in the film | `s10-the-railway-building` |
+| [`s22-b551-B.mp4`](minimax-batch-3/s22-b551-B.mp4) | 9.4 s | 10.4 MB | 1344×768 | yes | not found in the film | `lipsync-vera-he-was-different-here` |
+| [`s23-b593.mp4`](minimax-batch-3/s23-b593.mp4) | 5.2 s | 6.8 MB | 1344×768 | yes | not found in the film |  |
+
+## minimax-batch-2
+
+MiniMax H3, batch two: as above.
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`s14a-b396-A.mp4`](minimax-batch-2/s14a-b396-A.mp4) | 11.5 s | 9.8 MB | 1344×768 | yes | not found in the film |  |
+| [`s14a-b396-B.mp4`](minimax-batch-2/s14a-b396-B.mp4) | 8.0 s | 9.0 MB | 1344×768 | yes | not found in the film |  |
+| [`s14a-b411-B.mp4`](minimax-batch-2/s14a-b411-B.mp4) | 11.5 s | 10.3 MB | 1344×768 | yes | not found in the film |  |
+| [`s14a-b423.mp4`](minimax-batch-2/s14a-b423.mp4) | 15.1 s | 19.9 MB | 1344×768 | yes | not found in the film |  |
+| [`s22-b555-B.mp4`](minimax-batch-2/s22-b555-B.mp4) | 11.5 s | 11.7 MB | 1344×768 | yes | longer than the film's copy (11.5 s; the film uses 11.0 s) | `lipsync-jack-and-vera-i-threw-it-in-the-bin` |
+| [`s23-b580-A.mp4`](minimax-batch-2/s23-b580-A.mp4) | 13.7 s | 14.9 MB | 1344×768 | yes | longer than the film's copy (13.7 s; the film uses 13.2 s) | `lipsync-jack-and-ishida-the-shiohama-fire` |
+| [`s23-b580-B.mp4`](minimax-batch-2/s23-b580-B.mp4) | 11.5 s | 12.2 MB | 1344×768 | yes | longer than the film's copy (11.5 s; the film uses 10.6 s) | `lipsync-ishida-he-had-cancer` |
+| [`s23-b580-C.mp4`](minimax-batch-2/s23-b580-C.mp4) | 8.0 s | 8.4 MB | 1344×768 | yes | not found in the film | `lipsync-jack-and-ishida-confess-what` |
+
+## minimax-batch-1
+
+MiniMax H3, the first batch: as above.
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`s14a-b423.mp4`](minimax-batch-1/s14a-b423.mp4) | 15.1 s | 19.4 MB | 1344×768 | yes | not found in the film |  |
+| [`s26-b668.mp4`](minimax-batch-1/s26-b668.mp4) | 15.1 s | 21.0 MB | 1344×768 | yes | not found in the film |  |
+| [`s4-voicemail-1.mp4`](minimax-batch-1/s4-voicemail-1.mp4) | 13.7 s | 9.9 MB | 1344×768 | yes | longer than the film's copy (13.7 s; the film uses 3.2 s) | `lipsync-vera-voicemail-its-me-again-1`, `lipsync-vera-voicemail-its-me-again-2` |
+
+## trailer
+
+MiniMax takes made for the trailer, as the model returned them. The trailer's cut plays from `public/yunas-revenge/video/`.
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`A-title.mp4`](trailer/A-title.mp4) | 5.2 s | 5.3 MB | 1344×768 | yes | not found in the film | `10-title` |
+| [`A2-slash.mp4`](trailer/A2-slash.mp4) | 5.2 s | 4.4 MB | 1344×768 | yes | not found in the film |  |
+| [`A3-title-slash.mp4`](trailer/A3-title-slash.mp4) | 5.2 s | 5.8 MB | 1344×768 | yes | not found in the film | `10-title` |
+| [`B-bridge.mp4`](trailer/B-bridge.mp4) | 5.2 s | 4.9 MB | 1344×768 | yes | not found in the film | `09-bridge-step` |
+| [`C-rooftop.mp4`](trailer/C-rooftop.mp4) | 5.2 s | 9.5 MB | 1344×768 | yes | not found in the film | `04-rooftop` |
+| [`D-draw.mp4`](trailer/D-draw.mp4) | 5.2 s | 5.1 MB | 1344×768 | yes | not found in the film | `08-draw` |
+| [`E-clan.mp4`](trailer/E-clan.mp4) | 5.2 s | 9.0 MB | 1344×768 | yes | not found in the film |  |
+| [`G-alley.mp4`](trailer/G-alley.mp4) | 5.2 s | 6.2 MB | 1344×768 | yes | not found in the film | `03-alley` |
+| [`H-trigger.mp4`](trailer/H-trigger.mp4) | 5.2 s | 4.4 MB | 1344×768 | yes | not found in the film |  |
+| [`I-rooftop-dusk.mp4`](trailer/I-rooftop-dusk.mp4) | 5.2 s | 7.2 MB | 1344×768 | yes | longer than the film's copy (5.2 s; the film uses 0.0 s) | `05-doorway`, `07-leap` |
+| [`close.mp4`](trailer/close.mp4) | 10.0 s | 4.3 MB | 1280×720 | yes | not found in the film |  |
+| [`zoom.mp4`](trailer/zoom.mp4) | 10.0 s | 4.0 MB | 1280×720 | yes | not found in the film |  |
+
+## model-tests
+
+Model tests from November 2026. In the names: k4 Kling 4, k3pro Kling 3 Pro, k26pro Kling 2.6 Pro, ltx LTX 2 Fast, g and gem Gemini Omni, minimax MiniMax H3 Max; `ab-veo` is a Veo take tried against Kling.
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`ab-veo.mp4`](model-tests/ab-veo.mp4) | 6.0 s | 1.2 MB | 1280×720 | no | not found in the film | `alive-s4-rain-on-the-glass` |
+| [`g1-r13.mp4`](model-tests/g1-r13.mp4) | 3.0 s | 2.1 MB | 1280×720 | yes | not found in the film |  |
+| [`g3-r17.mp4`](model-tests/g3-r17.mp4) | 3.0 s | 1.6 MB | 1280×720 | yes | may be the film's own take; small, so kept anyway | `gemini-raid-unlit-lighter` |
+| [`gem-r02.mp4`](model-tests/gem-r02.mp4) | 3.0 s | 1.9 MB | 1280×720 | yes | may be the film's own take; small, so kept anyway | `gemini-raid-doors-close` |
+| [`gem-r21.mp4`](model-tests/gem-r21.mp4) | 3.0 s | 2.0 MB | 1280×720 | yes | not found in the film |  |
+| [`l1-final-ltx.mp4`](model-tests/l1-final-ltx.mp4) | 14.1 s | 4.7 MB | 1920×1080 | no | longer than the film's copy (14.1 s; the film uses 13.2 s) | `ltx-final-three-in-the-steam` |
+| [`m1-final-minimax.mp4`](model-tests/m1-final-minimax.mp4) | 13.7 s | 11.8 MB | 1344×768 | yes | not found in the film |  |
+| [`t2b-r03-k3pro.mp4`](model-tests/t2b-r03-k3pro.mp4) | 3.0 s | 2.5 MB | 1920×1080 | no | not found in the film |  |
+| [`t2c-r03-k26pro.mp4`](model-tests/t2c-r03-k26pro.mp4) | 5.0 s | 10.2 MB | 1920×1080 | no | not found in the film |  |
+| [`t3-r11-k4.mp4`](model-tests/t3-r11-k4.mp4) | 3.0 s | 1.8 MB | 1280×720 | yes | may be the film's own take; small, so kept anyway | `kling-raid-main-switch` |
+| [`t4-r13-k4.mp4`](model-tests/t4-r13-k4.mp4) | 3.0 s | 2.3 MB | 1280×720 | yes | not found in the film | `kling-raid-flashlights` |
+| [`t5-r23-k4.mp4`](model-tests/t5-r23-k4.mp4) | 3.0 s | 2.7 MB | 1292×724 | yes | not found in the film |  |
+| [`t6-r25-k4.mp4`](model-tests/t6-r25-k4.mp4) | 3.0 s | 3.3 MB | 1280×720 | yes | not found in the film |  |
+| [`t7-r19r20.mp4`](model-tests/t7-r19r20.mp4) | 6.0 s | 6.5 MB | 1920×1080 | no | not found in the film |  |
+| [`t8-r23r24.mp4`](model-tests/t8-r23r24.mp4) | 6.0 s | 6.0 MB | 1920×1076 | no | not found in the film |  |
+| [`t9-r25-k3pro.mp4`](model-tests/t9-r25-k3pro.mp4) | 3.0 s | 4.1 MB | 1920×1080 | no | not found in the film |  |
+
+## motion-clips
+
+Motion clips for shots without dialogue, mostly from November 2026, as the model returned them: alternates, and raw takes longer than the film's copy.
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`a3-raw-s1-puddle-blood.mp4`](motion-clips/a3-raw-s1-puddle-blood.mp4) | 4.0 s | 3.5 MB | 1280×720 | no | not found in the film | `alive-s1-puddle-blood` |
+| [`a3-raw-s1-purse-in-the-rain.mp4`](motion-clips/a3-raw-s1-purse-in-the-rain.mp4) | 4.0 s | 2.8 MB | 1280×720 | no | longer than the film's copy (4.0 s; the film uses 3.4 s) | `alive-s1-purse-in-the-rain` |
+| [`a3-raw-s1-sedan-headlights.mp4`](motion-clips/a3-raw-s1-sedan-headlights.mp4) | 4.0 s | 3.0 MB | 1280×720 | no | longer than the film's copy (4.0 s; the film uses 3.2 s) | `alive-s1-sedan-headlights` |
+| [`a3-raw-s1-vending-machine.mp4`](motion-clips/a3-raw-s1-vending-machine.mp4) | 4.0 s | 2.1 MB | 1280×720 | no | longer than the film's copy (4.0 s; the film uses 3.2 s) | `alive-s1-vending-machine` |
+| [`a3-raw-s14a-shuttered-door.mp4`](motion-clips/a3-raw-s14a-shuttered-door.mp4) | 4.0 s | 1.6 MB | 1280×720 | no | not found in the film | `alive-s14a-shuttered-door` |
+| [`a3-raw-s15-glass-towers.mp4`](motion-clips/a3-raw-s15-glass-towers.mp4) | 8.0 s | 2.1 MB | 1280×720 | no | longer than the film's copy (8.0 s; the film uses 7.0 s) | `alive-s15-glass-towers` |
+| [`a3-raw-s16-narrow-corridor.mp4`](motion-clips/a3-raw-s16-narrow-corridor.mp4) | 6.0 s | 2.8 MB | 1280×720 | no | longer than the film's copy (6.0 s; the film uses 4.9 s) | `alive-s16-narrow-corridor` |
+| [`a3-raw-s2-blue-glow.mp4`](motion-clips/a3-raw-s2-blue-glow.mp4) | 4.0 s | 1.6 MB | 1280×720 | no | may be the film's own take; small, so kept anyway | `alive-s2-blue-glow` |
+| [`a3-raw-s25a-rain-on-the-window.mp4`](motion-clips/a3-raw-s25a-rain-on-the-window.mp4) | 6.0 s | 1.1 MB | 1280×720 | no | may be the film's own take; small, so kept anyway | `alive-s25a-rain-on-the-window` |
+| [`a3-raw-s3-lit-window.mp4`](motion-clips/a3-raw-s3-lit-window.mp4) | 4.0 s | 1.3 MB | 1280×720 | no | may be the film's own take; small, so kept anyway | `alive-s3-lit-window` |
+| [`a3-raw-s30-light-ahead.mp4`](motion-clips/a3-raw-s30-light-ahead.mp4) | 6.0 s | 3.4 MB | 1280×720 | no | longer than the film's copy (6.0 s; the film uses 4.8 s) | `alive-s30-light-ahead` |
+| [`a3-raw-s31-the-inn.mp4`](motion-clips/a3-raw-s31-the-inn.mp4) | 4.0 s | 1.4 MB | 1280×720 | no | may be the film's own take; small, so kept anyway | `alive-s31-the-inn` |
+| [`a3-raw-s5-flickering-tube.mp4`](motion-clips/a3-raw-s5-flickering-tube.mp4) | 6.0 s | 1.5 MB | 1280×720 | no | may be the film's own take; small, so kept anyway | `alive-s5-flickering-tube` |
+| [`a3-raw-s7-detectives-room.mp4`](motion-clips/a3-raw-s7-detectives-room.mp4) | 6.0 s | 1.2 MB | 1280×720 | no | may be the film's own take; small, so kept anyway | `alive-s7-detectives-room` |
+| [`a3-raw-s78-walkway.mp4`](motion-clips/a3-raw-s78-walkway.mp4) | 6.0 s | 1.4 MB | 1280×720 | no | may be the film's own take; small, so kept anyway | `alive-s78-walkway` |
+| [`a3-raw-s84-the-bulb.mp4`](motion-clips/a3-raw-s84-the-bulb.mp4) | 6.0 s | 1.1 MB | 1280×720 | no | may be the film's own take; small, so kept anyway | `alive-s84-the-bulb` |
+| [`a3-raw-s93-wipers.mp4`](motion-clips/a3-raw-s93-wipers.mp4) | 4.0 s | 1.8 MB | 1280×720 | no | may be the film's own take; small, so kept anyway | `alive-s93-wipers` |
+| [`a3-raw-service-viaduct-dusk.mp4`](motion-clips/a3-raw-service-viaduct-dusk.mp4) | 6.0 s | 2.0 MB | 1280×720 | no | may be the film's own take; small, so kept anyway | `alive-service-viaduct-dusk` |
+| [`alive-raw-s1-sedan-headlights.mp4`](motion-clips/alive-raw-s1-sedan-headlights.mp4) | 4.0 s | 3.7 MB | 1280×720 | no | not found in the film |  |
+| [`alive-raw-s100-kaneko-steam.mp4`](motion-clips/alive-raw-s100-kaneko-steam.mp4) | 8.0 s | 2.9 MB | 1280×720 | no | not found in the film | `alive-s100-kaneko-steam` |
+| [`alive-raw-s14a-headlights-swing.mp4`](motion-clips/alive-raw-s14a-headlights-swing.mp4) | 6.0 s | 4.9 MB | 1280×720 | no | not found in the film | `alive-s14a-headlights-swing` |
+| [`alive-raw-s14a-train-behind.mp4`](motion-clips/alive-raw-s14a-train-behind.mp4) | 6.0 s | 4.0 MB | 1280×720 | no | not found in the film |  |
+| [`alive-raw-s14a-wipers.mp4`](motion-clips/alive-raw-s14a-wipers.mp4) | 6.0 s | 2.2 MB | 1280×720 | no | not found in the film | `alive-s14a-wipers` |
+| [`alive-raw-s3-elevated-line.mp4`](motion-clips/alive-raw-s3-elevated-line.mp4) | 4.0 s | 1.4 MB | 1280×720 | no | may be the film's own take; small, so kept anyway | `alive-s3-elevated-line` |
+| [`alive-raw-s30-only-thing-moving.mp4`](motion-clips/alive-raw-s30-only-thing-moving.mp4) | 6.0 s | 4.4 MB | 1280×720 | no | not found in the film | `alive-s30-only-thing-moving` |
+| [`alive-raw-s5-flickering-tube.mp4`](motion-clips/alive-raw-s5-flickering-tube.mp4) | 6.0 s | 1.0 MB | 1280×720 | no | not found in the film | `alive-s5-flickering-tube` |
+| [`alive-raw-s51-fortieth-floor.mp4`](motion-clips/alive-raw-s51-fortieth-floor.mp4) | 8.0 s | 3.9 MB | 1280×720 | no | not found in the film |  |
+| [`alive-raw-s61-under-the-expressway.mp4`](motion-clips/alive-raw-s61-under-the-expressway.mp4) | 4.0 s | 3.0 MB | 1280×720 | no | not found in the film |  |
+| [`alive-raw-s67-steam-street.mp4`](motion-clips/alive-raw-s67-steam-street.mp4) | 8.0 s | 5.8 MB | 1280×720 | no | not found in the film |  |
+| [`alive-raw-s71-bulbs-swing.mp4`](motion-clips/alive-raw-s71-bulbs-swing.mp4) | 4.0 s | 1.6 MB | 1280×720 | no | not found in the film | `alive-s71-bulbs-swing` |
+| [`alive-raw-s71-windows-wake.mp4`](motion-clips/alive-raw-s71-windows-wake.mp4) | 8.0 s | 3.9 MB | 1280×720 | no | not found in the film | `alive-s71-windows-wake` |
+| [`alive-raw-s95-taillights.mp4`](motion-clips/alive-raw-s95-taillights.mp4) | 8.0 s | 4.7 MB | 1280×720 | no | not found in the film |  |
+| [`alive-raw-s98-train-passes.mp4`](motion-clips/alive-raw-s98-train-passes.mp4) | 6.0 s | 3.3 MB | 1280×720 | no | not found in the film |  |
+| [`alive-raw-service-incense.mp4`](motion-clips/alive-raw-service-incense.mp4) | 6.0 s | 1.5 MB | 1280×720 | no | may be the film's own take; small, so kept anyway | `alive-service-incense` |
+| [`alive-raw-service-rain-on-window.mp4`](motion-clips/alive-raw-service-rain-on-window.mp4) | 6.0 s | 1.9 MB | 1280×720 | no | may be the film's own take; small, so kept anyway | `alive-service-rain-on-window` |
+| [`alive-raw-service-umbrellas.mp4`](motion-clips/alive-raw-service-umbrellas.mp4) | 6.0 s | 4.6 MB | 1280×720 | no | longer than the film's copy (6.0 s; the film uses 5.2 s) | `alive-service-umbrellas` |
+| [`chain-part1.mp4`](motion-clips/chain-part1.mp4) | 8.0 s | 2.5 MB | 1280×720 | no | not found in the film | `alive-s98-they-watch-it-pass` |
+| [`chain-part2.mp4`](motion-clips/chain-part2.mp4) | 4.0 s | 1.0 MB | 1280×720 | no | may be the film's own take; small, so kept anyway | `alive-s98-they-watch-it-pass` |
+| [`lane.mp4`](motion-clips/lane.mp4) | 6.1 s | 6.5 MB | 1920×1080 | yes | not found in the film |  |
+| [`oldman.mp4`](motion-clips/oldman.mp4) | 4.0 s | 2.8 MB | 1280×720 | yes | not found in the film | `alive-s1-mara-walks-up-the-street`, `alive-s1-the-empty-crossing` |
+| [`oldman2-stab_raw.mp4`](motion-clips/oldman2-stab_raw.mp4) | 4.0 s | 6.4 MB | 1920×1080 | no | raw download of a take in the film | `alive-s1-old-man-comes-in-from-the-road` |
+| [`oldman2.mp4`](motion-clips/oldman2.mp4) | 4.0 s | 6.3 MB | 1920×1080 | no | not found in the film |  |
+| [`run141-ltx.mp4`](motion-clips/run141-ltx.mp4) | 8.0 s | 3.2 MB | 1920×1080 | yes | not found in the film | `ltx-passport-photo` |
+| [`train-before-after.mp4`](motion-clips/train-before-after.mp4) | 5.1 s | 0.7 MB | 1920×540 | yes | not found in the film |  |
+| [`train-gemini-raw.mp4`](motion-clips/train-gemini-raw.mp4) | 10.0 s | 4.4 MB | 1280×720 | yes | not found in the film | `train-loop-alive` |
+| [`train-test-move-clean.mp4`](motion-clips/train-test-move-clean.mp4) | 5.1 s | 1.0 MB | 1920×1080 | yes | may be the film's own take; small, so kept anyway | `train-loop-alive` |
+| [`train-test-move.mp4`](motion-clips/train-test-move.mp4) | 5.1 s | 5.5 MB | 1920×1080 | yes | not found in the film |  |
+| [`venc-raw-train.mp4`](motion-clips/venc-raw-train.mp4) | 5.1 s | 7.8 MB | 1280×720 | yes | raw download of a take in the film | `train-over-hands` |
+| [`venc-raw-viaduct.mp4`](motion-clips/venc-raw-viaduct.mp4) | 5.1 s | 6.6 MB | 1280×720 | yes | raw download of a take in the film |  |
+
+## lip-sync
+
+Lip-sync takes from November and December 2026 that aren't wholly in the film: other takes of the same line, tests, and short takes that might be the film's own.
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`au-raw-lipsync-jack-come-on-come-on.mp4`](lip-sync/au-raw-lipsync-jack-come-on-come-on.mp4) | 2.9 s | 0.9 MB | 1280×704 | yes | may be the film's own take; small, so kept anyway | `lipsync-jack-come-on-come-on` |
+| [`au-raw-lipsync-mara-that-s-him.mp4`](lip-sync/au-raw-lipsync-mara-that-s-him.mp4) | 1.3 s | 0.3 MB | 1280×704 | yes | not found in the film | `lipsync-mara-that-s-him` |
+| [`au-raw-lipsync-mara-the-bar-his-voice.mp4`](lip-sync/au-raw-lipsync-mara-the-bar-his-voice.mp4) | 2.0 s | 0.5 MB | 1280×704 | yes | not found in the film | `lipsync-mara-the-bar-his-voice` |
+| [`au-raw-lipsync-mrs-noda-my-husband.mp4`](lip-sync/au-raw-lipsync-mrs-noda-my-husband.mp4) | 1.8 s | 0.4 MB | 1280×704 | yes | not found in the film | `lipsync-mrs-noda-my-husband` |
+| [`au-raw-lipsync-okada-i-looked-no.mp4`](lip-sync/au-raw-lipsync-okada-i-looked-no.mp4) | 2.4 s | 0.3 MB | 1280×704 | yes | not found in the film | `lipsync-okada-i-looked-no` |
+| [`au-raw-lipsync-okada-no.mp4`](lip-sync/au-raw-lipsync-okada-no.mp4) | 1.2 s | 0.2 MB | 1280×704 | yes | not found in the film | `lipsync-okada-i-looked-no` |
+| [`au-raw-lipsync-vera-you-knew.mp4`](lip-sync/au-raw-lipsync-vera-you-knew.mp4) | 1.8 s | 0.3 MB | 1280×704 | yes | not found in the film | `lipsync-vera-you-knew` |
+| [`fb-f5.mp4`](lip-sync/fb-f5.mp4) | 3.1 s | 1.8 MB | 1920×1080 | yes | may be the film's own take; small, so kept anyway | `lipsync-vera-listening-watches-the-officer` |
+| [`hum-heygen.mp4`](lip-sync/hum-heygen.mp4) | 6.5 s | 4.8 MB | 1920×1080 | yes | not found in the film | `lipsync-vera-she-gave-me-two` |
+| [`ls-raw-0.mp4`](lip-sync/ls-raw-0.mp4) | 4.1 s | 0.9 MB | 1280×704 | yes | may be the film's own take; small, so kept anyway | `lipsync-mara-switching-off-lights` |
+| [`ls-raw-1.mp4`](lip-sync/ls-raw-1.mp4) | 1.6 s | 0.3 MB | 1280×704 | yes | not found in the film | `lipsync-mara-not-tonight` |
+| [`ls-raw-10.mp4`](lip-sync/ls-raw-10.mp4) | 3.6 s | 0.7 MB | 1280×704 | yes | may be the film's own take; small, so kept anyway | `lipsync-vera-liar-it-was-mine` |
+| [`ls-raw-2.mp4`](lip-sync/ls-raw-2.mp4) | 2.9 s | 0.3 MB | 1280×704 | yes | may be the film's own take; small, so kept anyway | `lipsync-vera-she-was-four-she-doesn-t-remember-him` |
+| [`ls-raw-3.mp4`](lip-sync/ls-raw-3.mp4) | 3.5 s | 0.4 MB | 1280×704 | yes | may be the film's own take; small, so kept anyway | `lipsync-ishida-did-she-mention-kanda-friends-there-work` |
+| [`ls-raw-4.mp4`](lip-sync/ls-raw-4.mp4) | 2.3 s | 0.3 MB | 1280×704 | yes | not found in the film | `lipsync-jack-twenty-years-ishida` |
+| [`ls-raw-5.mp4`](lip-sync/ls-raw-5.mp4) | 2.3 s | 0.3 MB | 1280×704 | yes | may be the film's own take; small, so kept anyway | `lipsync-jack-because-nobody-knows-where-you-are` |
+| [`ls-raw-6.mp4`](lip-sync/ls-raw-6.mp4) | 1.3 s | 0.2 MB | 1280×704 | yes | may be the film's own take; small, so kept anyway | `lipsync-mara-is-she-eating` |
+| [`ls-raw-7.mp4`](lip-sync/ls-raw-7.mp4) | 1.8 s | 0.3 MB | 1280×704 | yes | not found in the film | `lipsync-mara-did-he-kill-himself`, `lipsync-mara-what-happened` |
+| [`ls-raw-8.mp4`](lip-sync/ls-raw-8.mp4) | 3.4 s | 0.5 MB | 1280×704 | yes | may be the film's own take; small, so kept anyway | `lipsync-jack-i-trusted-him-i-m-so-sorry` |
+| [`ls-raw-9.mp4`](lip-sync/ls-raw-9.mp4) | 2.9 s | 0.3 MB | 1280×704 | yes | may be the film's own take; small, so kept anyway | `lipsync-vera-i-m-not-going-to-tell-you-it-wasn-t-your` |
+| [`ls2-raw-1.mp4`](lip-sync/ls2-raw-1.mp4) | 1.5 s | 0.2 MB | 1280×704 | yes | may be the film's own take; small, so kept anyway | `lipsync-vera-is-she-hurt` |
+| [`ls2-raw-10.mp4`](lip-sync/ls2-raw-10.mp4) | 1.5 s | 0.3 MB | 1280×704 | yes | not found in the film | `lipsync-mara-who-killed-him` |
+| [`ls2-raw-11.mp4`](lip-sync/ls2-raw-11.mp4) | 1.8 s | 0.3 MB | 1280×704 | yes | not found in the film | `lipsync-mara-i-have-to-tell-vera` |
+| [`ls2-raw-12.mp4`](lip-sync/ls2-raw-12.mp4) | 2.0 s | 0.5 MB | 1280×704 | yes | not found in the film | `lipsync-jack-maybe-that-was-a-mistake` |
+| [`ls2-raw-13.mp4`](lip-sync/ls2-raw-13.mp4) | 2.4 s | 0.3 MB | 1280×704 | yes | not found in the film | `lipsync-jack-in-the-car-we-have-to-move` |
+| [`ls2-raw-14.mp4`](lip-sync/ls2-raw-14.mp4) | 2.1 s | 0.3 MB | 1280×704 | yes | may be the film's own take; small, so kept anyway | `lipsync-jack-last-night-she-had-noodles` |
+| [`ls2-raw-15.mp4`](lip-sync/ls2-raw-15.mp4) | 2.6 s | 0.4 MB | 1280×704 | yes | may be the film's own take; small, so kept anyway | `lipsync-vera-that-s-not-the-same-as-saying-she-isn-t` |
+| [`ls2-raw-2.mp4`](lip-sync/ls2-raw-2.mp4) | 1.5 s | 0.2 MB | 1280×704 | yes | may be the film's own take; small, so kept anyway | `lipsync-vera-so-you-ll-look` |
+| [`ls2-raw-3.mp4`](lip-sync/ls2-raw-3.mp4) | 1.6 s | 0.3 MB | 1280×704 | yes | not found in the film | `lipsync-vera-at-the-wheel-2` |
+| [`ls2-raw-4.mp4`](lip-sync/ls2-raw-4.mp4) | 1.8 s | 0.2 MB | 1280×704 | yes | not found in the film | `lipsync-vera-come-back-safe-anyway` |
+| [`ls2-raw-5.mp4`](lip-sync/ls2-raw-5.mp4) | 1.8 s | 0.4 MB | 1280×704 | yes | not found in the film | `lipsync-mrs-noda-don-t-tell-my-husband` |
+| [`ls2-raw-6.mp4`](lip-sync/ls2-raw-6.mp4) | 1.3 s | 0.3 MB | 1280×704 | yes | may be the film's own take; small, so kept anyway | `lipsync-jack-tomorrow-night` |
+| [`ls2-raw-7.mp4`](lip-sync/ls2-raw-7.mp4) | 2.3 s | 0.3 MB | 1280×704 | yes | not found in the film | `lipsync-mara-thank-you-for` |
+| [`ls2-raw-8.mp4`](lip-sync/ls2-raw-8.mp4) | 1.8 s | 0.3 MB | 1280×704 | yes | not found in the film | `lipsync-vera-that-s-me` |
+| [`ls2-raw-9.mp4`](lip-sync/ls2-raw-9.mp4) | 1.3 s | 0.2 MB | 1280×704 | yes | not found in the film | `lipsync-mara-what-happened` |
+| [`ls3-raw-1.mp4`](lip-sync/ls3-raw-1.mp4) | 11.2 s | 1.5 MB | 1280×704 | yes | not found in the film | `lipsync-vera-it-was-about-dad-it-is-always-about-dad` |
+| [`ls5-raw-nw_b493.mp4`](lip-sync/ls5-raw-nw_b493.mp4) | 13.1 s | 13.6 MB | 1920×1080 | yes | not found in the film |  |
+| [`ls5-raw-nw_b641.mp4`](lip-sync/ls5-raw-nw_b641.mp4) | 7.0 s | 0.7 MB | 1280×704 | yes | not found in the film | `lipsync-vera-reporting-on-me` |
+| [`ls5-raw-nw_b725.mp4`](lip-sync/ls5-raw-nw_b725.mp4) | 7.0 s | 0.8 MB | 1280×704 | yes | not found in the film | `lipsync-mrssakai-a-letter-in-english`, `lipsync-mrssakai-and-jack-the-police-already-came` |
+| [`ls5-raw-nw_b736.mp4`](lip-sync/ls5-raw-nw_b736.mp4) | 5.8 s | 4.5 MB | 1920×1080 | yes | not found in the film | `lipsync-mrssakai-quiet-grief`, `lipsync-mrssakai-when-the-doctor-told-him` |
+| [`rawcheck-b866-raw.mp4`](lip-sync/rawcheck-b866-raw.mp4) | 8.0 s | 2.2 MB | 1920×1080 | no | raw download of a take in the film |  |
+| [`rawcheck-vera-why-raw.mp4`](lip-sync/rawcheck-vera-why-raw.mp4) | 3.9 s | 6.6 MB | 1920×1080 | yes | raw download of a take in the film | `lipsync-vera-why-didnt-you-tell-me` |
+
+## scene-2
+
+Takes made for scene 2.
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`b53.mp4`](scene-2/b53.mp4) | 3.0 s | 3.2 MB | 1920×1080 | no | not found in the film |  |
+| [`b57.mp4`](scene-2/b57.mp4) | 4.0 s | 3.5 MB | 1280×720 | yes | not found in the film | `alive-s2-door-opens-behind-her` |
+| [`b59.mp4`](scene-2/b59.mp4) | 3.0 s | 2.8 MB | 1920×1080 | no | not found in the film |  |
+| [`b63.mp4`](scene-2/b63.mp4) | 5.0 s | 2.0 MB | 1280×720 | yes | may be the film's own take; small, so kept anyway | `alive-s2-clip-under-the-shelf` |
+| [`b66.mp4`](scene-2/b66.mp4) | 3.0 s | 1.9 MB | 1280×720 | yes | not found in the film |  |
+
+## scene-4
+
+Scene 4: Vera's voicemail, the first MiniMax H3 test.
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`s4-minimax.mp4`](scene-4/s4-minimax.mp4) | 11.5 s | 7.1 MB | 1344×768 | yes | not found in the film | `lipsync-vera-voicemail-umbrella` |
+
+## scene-14a
+
+Takes made for scene 14a.
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`jack-14a.mp4`](scene-14a/jack-14a.mp4) | 11.0 s | 15.8 MB | 1920×1080 | yes | not found in the film |  |
+| [`vera-14a.mp4`](scene-14a/vera-14a.mp4) | 14.6 s | 17.5 MB | 1920×1080 | yes | longer than the film's copy (14.6 s; the film uses 12.9 s) | `lipsync-vera-at-the-wheel-1`, `lipsync-vera-at-the-wheel-2` |
+
+## scene-53
+
+Takes made for scene 53.
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`b883.mp4`](scene-53/b883.mp4) | 3.0 s | 1.9 MB | 1920×1080 | no | may be the film's own take; small, so kept anyway | `alive-s53-she-wrings-the-cloth` |
+| [`b887.mp4`](scene-53/b887.mp4) | 2.7 s | 1.1 MB | 1920×1080 | yes | may be the film's own take; small, so kept anyway | `lipsync-jack-listening-eyes-to-the-phone` |
+| [`b888.mp4`](scene-53/b888.mp4) | 2.1 s | 1.9 MB | 1920×1080 | yes | may be the film's own take; small, so kept anyway | `lipsync-vera-wrings-the-cloth` |
+| [`b891.mp4`](scene-53/b891.mp4) | 2.5 s | 1.7 MB | 1920×1080 | yes | may be the film's own take; small, so kept anyway | `lipsync-vera-listening-glances-back` |
+| [`b893.mp4`](scene-53/b893.mp4) | 2.0 s | 2.0 MB | 1920×1080 | yes | may be the film's own take; small, so kept anyway | `lipsync-vera-jack-what` |
+
+## scene-68
+
+Takes made for scene 68.
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`b1714.mp4`](scene-68/b1714.mp4) | 1.0 s | 1.1 MB | 1920×1080 | yes | may be the film's own take; small, so kept anyway | `lipsync-jack-no` |
+| [`b1716.mp4`](scene-68/b1716.mp4) | 6.0 s | 7.0 MB | 1920×1080 | yes | not found in the film | `lipsync-jack-tells-her` |
+| [`b1718.mp4`](scene-68/b1718.mp4) | 0.9 s | 0.9 MB | 1920×1080 | yes | may be the film's own take; small, so kept anyway | `lipsync-jack-answers` |
+| [`b1719.mp4`](scene-68/b1719.mp4) | 2.2 s | 5.4 MB | 1920×1072 | yes | not found in the film | `lipsync-jack-at-the-telephone` |
+
+## scene-80
+
+Takes made for scene 80.
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`b1349.mp4`](scene-80/b1349.mp4) | 5.1 s | 0.7 MB | 1280×720 | yes | may be the film's own take; small, so kept anyway | `lipsync-ishida-you-told-me-yourself` |
+| [`b1351.mp4`](scene-80/b1351.mp4) | 4.2 s | 0.8 MB | 1280×720 | yes | may be the film's own take; small, so kept anyway | `lipsync-ishida-listening-was-that-you` |
+| [`b1352.mp4`](scene-80/b1352.mp4) | 4.7 s | 0.8 MB | 1280×720 | yes | may be the film's own take; small, so kept anyway | `lipsync-ishida-of-all-the-people` |
+| [`b1360.mp4`](scene-80/b1360.mp4) | 2.8 s | 0.5 MB | 1280×720 | yes | may be the film's own take; small, so kept anyway | `lipsync-ishida-sakais-thing` |
+
+## other
+
+Short test renders.
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`a.mp4`](other/a.mp4) | 1.0 s | 1.9 MB | 1920×1080 | yes | not found in the film |  |
+| [`b.mp4`](other/b.mp4) | 1.0 s | 1.1 MB | 1920×1080 | yes | not found in the film |  |
+| [`review-aurora-jack-a-man-a-debt.mp4`](other/review-aurora-jack-a-man-a-debt.mp4) | 6.9 s | 1.9 MB | 1920×1080 | yes | review copy, the only copy found | `lipsync-jack-a-man-a-debt` |
+| [`scene14a-vera-and-jack-preview.mp4`](other/scene14a-vera-and-jack-preview.mp4) | 17.8 s | 2.6 MB | 1280×720 | yes | longer than the film's copy (17.8 s; the film uses 6.9 s) | `lipsync-jack-at-the-window-1`, `lipsync-jack-at-the-window-2` |
+| [`scene4-voicemail-in-film-preview.mp4`](other/scene4-voicemail-in-film-preview.mp4) | 20.6 s | 1.2 MB | 1280×720 | yes | may be the film's own take; small, so kept anyway | `lipsync-vera-voicemail-its-me-again-2`, `lipsync-vera-voicemail-umbrella` |
+
+## Raw takes the film holds whole (not kept twice)
+
+93 raw takes. Each name is the take's scratch name; the film's copy is on the right.
+
+<details><summary>Show the list</summary>
+
+| Raw take | In the film as |
+|---|---|
+| `a3-raw-s1-rain-thickens.mp4` | `film/video/festival/alive-s1-rain-thickens.mp4` |
+| `a3-raw-s12-gutters.mp4` | `film/video/festival/alive-s12-gutters.mp4` |
+| `a3-raw-s14a-lane-mouth.mp4` | `film/video/festival/alive-s14a-lane-mouth.mp4` |
+| `a3-raw-s14a-red-bird-swings.mp4` | `film/video/festival/alive-s14a-red-bird-swings.mp4` |
+| `a3-raw-s61-under-the-expressway.mp4` | `film/video/festival/alive-s61-under-the-expressway.mp4` |
+| `a3-raw-s67-steam-street.mp4` | `film/video/festival/alive-s67-steam-street.mp4` |
+| `a3-raw-song-empty-lounge.mp4` | `film/video/festival/alive-song-empty-lounge.mp4` |
+| `ab-kling.mp4` | `film/video/festival/alive-s4-rain-on-the-glass.mp4` |
+| `alive-raw-raid-train-has-passed.mp4` | `film/video/festival/alive-raid-train-has-passed.mp4` |
+| `alive-raw-s1-backstreet-rain.mp4` | `film/video/festival/alive-s1-backstreet-rain.mp4` |
+| `alive-raw-s15-the-hive.mp4` | `film/video/festival/alive-s15-the-hive.mp4` |
+| `alive-raw-s3-laundry-rain.mp4` | `film/video/festival/alive-s3-laundry-rain.mp4` |
+| `alive-raw-s38-2am-headlights.mp4` | `film/video/festival/alive-s38-2am-headlights.mp4` |
+| `alive-raw-s50-pickup-drives-on.mp4` | `film/video/festival/alive-s50-pickup-drives-on.mp4` |
+| `alive-raw-song-black-water-reflection.mp4` | `film/video/festival/alive-song-black-water-reflection.mp4` |
+| `alive-raw-song-empty-crossing.mp4` | `film/video/festival/alive-song-empty-crossing.mp4` |
+| `alive-raw-song-static-in-a-window.mp4` | `film/video/festival/alive-song-static-in-a-window.mp4` |
+| `aurora/heygen-fix-b641.mp4` | `film/video/festival/lipsync-vera-reporting-on-me.mp4` |
+| `b4/dl/clip.mp4` | `film/video/festival/alive-s1-mara-walks-up-the-street.mp4` |
+| `c53/b876.mp4` | `film/video/festival/lipsync-jack-and-vera-pink-water.mp4` |
+| `c53/b884.mp4` | `film/video/festival/lipsync-jack-and-vera-on-the-floor.mp4` |
+| `c53/b894.mp4` | `film/video/festival/lipsync-jack-careful-steady.mp4` |
+| `c53/b899.mp4` | `film/video/festival/lipsync-jack-and-vera-before-the-kiss.mp4` |
+| `c68/b1106.mp4` | `film/video/festival/lipsync-kaneko-come-back-with-your-sister.mp4` |
+| `c68/b1107.mp4` | `film/video/festival/alive-s68-like-a-grandmother.mp4` |
+| `c68/b1706a.mp4` | `film/video/festival/lipsync-jack-and-mara-at-the-curtain.mp4` |
+| `c68/b1706b.mp4` | `film/video/festival/lipsync-jack-and-mara-at-the-curtain-two.mp4` |
+| `c70/clip.mp4` | `film/video/festival/lipsync-driver-and-jack-run-3.mp4`, `film/video/festival/lipsync-driver-and-jack-run-2.mp4`, `film/video/festival/lipsync-driver-and-jack-run-1.mp4` |
+| `c80/b1344.mp4` | `film/video/festival/lipsync-jack-at-ishidas-desk.mp4` |
+| `dl-jack/clip.mp4` | `film/video/festival/lipsync-jack-i-told-him.mp4` |
+| `fb/f1.mp4` | `film/video/festival/lipsync-mrssakai-quiet-grief.mp4` |
+| `fb/f3.mp4` | `film/video/festival/lipsync-vera-breaks-off.mp4` |
+| `fb/f4.mp4` | `film/video/festival/lipsync-jack-at-the-car-window.mp4` |
+| `fb/f6.mp4` | `film/video/festival/lipsync-ishida-listening-the-photograph.mp4` |
+| `fb/f7.mp4` | `film/video/festival/lipsync-jack-listening-grieving.mp4` |
+| `fb/f8.mp4` | `film/video/festival/lipsync-youngofficer-whispers-on-the-phone.mp4` |
+| `fix/fix01.mp4` | `film/video/festival/lipsync-vera-and-jack-whats-this.mp4` |
+| `hive-crf24.mp4` | `film/video/festival/alive-s15-the-hive.mp4` |
+| `ish2-raw.mp4` | `film/video/festival/lipsync-ishida-nine-oclock.mp4` |
+| `kling/t1-r01-k4/clip.mp4` | `film/video/festival/kling-raid-single-file.mp4` |
+| `kling/t2a-r03-k4/clip.mp4` | `film/video/festival/kling-raid-three-strikes.mp4` |
+| `last/ltx-b1661/clip.mp4` | `film/video/festival/ltx-hive-cut-open-a.mp4`, `film/video/festival/ltx-hive-cut-open-b.mp4` |
+| `ls31/clip.mp4` | `film/video/festival/lipsync-oldman-after-twenty-years.mp4` |
+| `ls39/clip.mp4` | `film/video/festival/lipsync-mara-mr-sakai-hold-on.mp4` |
+| `ls4-raw-1.mp4` | `film/video/festival/lipsync-mara-he-knew-me.mp4` |
+| `ls42/clip.mp4` | `film/video/festival/lipsync-oldman-and-mara-dont-let-them-have.mp4` |
+| `ls5-raw-nw_b1497.mp4` | `film/video/festival/lipsync-kaneko-fifty-years.mp4` |
+| `ls5-raw-nw_b1635.mp4` | `film/video/festival/lipsync-jack-i-promised-her.mp4` |
+| `ls5-raw-nw_b355.mp4` | `film/video/festival/lipsync-vera-a-story-i-used-to-tell-her.mp4` |
+| `ls53/clip.mp4` | `film/video/festival/lipsync-journalist-at-the-door.mp4` |
+| `ls55/clip.mp4` | `film/video/festival/lipsync-journalist-knows-her-name.mp4` |
+| `mm/dl/s14a-b390.mp4` | `film/video/festival/lipsync-vera-and-jack-a-lifestyle.mp4` |
+| `mm/dl/s14a-b407.mp4` | `film/video/festival/lipsync-vera-and-jack-she-always-runs.mp4` |
+| `mm/dl/s14a-b430.mp4` | `film/video/festival/lipsync-jack-and-vera-thats-a-lie.mp4` |
+| `mm/dl/s20b-b519.mp4` | `film/video/festival/lipsync-jack-and-mara-i-called-her-a-coward-2.mp4`, `film/video/festival/lipsync-jack-and-mara-i-called-her-a-coward-1.mp4`, `film/video/festival/lipsync-jack-and-mara-i-called-her-a-coward-3.mp4` |
+| `mm/dl/s20b-b523.mp4` | `film/video/festival/lipsync-mara-they-have-my-passport.mp4` |
+| `mm/dl/s53a-b910.mp4` | `film/video/festival/lipsync-harada-and-vera-a-letter-from-lawyers-1.mp4`, `film/video/festival/lipsync-harada-and-vera-a-letter-from-lawyers-2.mp4` |
+| `mm/dl/s53a-b916.mp4` | `film/video/festival/lipsync-harada-and-vera-which-detective.mp4` |
+| `mm2/dl/s14a-b411-A.mp4` | `film/video/festival/lipsync-jack-runners-dont-pack.mp4` |
+| `mm2/dl/s22-b555-A.mp4` | `film/video/festival/lipsync-vera-i-believe-he-was-sad.mp4` |
+| `mm2/dl/s22-b555-C.mp4` | `film/video/festival/lipsync-vera-nobody-even-looked.mp4` |
+| `mm2/dl/s26-b668.mp4` | `film/video/festival/lipsync-vera-and-jack-the-lighter.mp4` |
+| `mm3/takes/s22-b548.mp4` | `film/video/festival/lipsync-vera-and-jack-somewhere-like-this.mp4` |
+| `mm3/takes/s22-b551-A.mp4` | `film/video/festival/lipsync-vera-he-was-different-here.mp4`, `film/video/festival/lipsync-vera-i-stayed-awake.mp4` |
+| `mm3/takes/s22-b553.mp4` | `film/video/festival/lipsync-vera-and-jack-do-you-believe-it.mp4` |
+| `mm3/takes/s22-b560.mp4` | `film/video/festival/lipsync-vera-and-jack-paid-to-listen-1.mp4`, `film/video/festival/lipsync-vera-and-jack-paid-to-listen-2.mp4`, `film/video/festival/lipsync-vera-and-jack-paid-to-listen-3.mp4` |
+| `mm3/takes/s22-b566.mp4` | `film/video/festival/lipsync-vera-and-jack-the-first-person.mp4` |
+| `mm3/takes/s23-b574.mp4` | `film/video/festival/lipsync-ishida-and-jack-you-never-call.mp4` |
+| `mm3/takes/s23-b578-A.mp4` | `film/video/festival/lipsync-ishida-the-skewer.mp4`, `film/video/festival/lipsync-ishida-in-the-bubble-years.mp4` |
+| `mm3/takes/s23-b578-B.mp4` | `film/video/festival/lipsync-jack-and-ishida-confess-what.mp4`, `film/video/festival/lipsync-ishida-first-flowers.mp4` |
+| `mm3/takes/s23-b584-A.mp4` | `film/video/festival/lipsync-ishida-because-you-will-find-out.mp4`, `film/video/festival/lipsync-jack-and-ishida-why-tell-me.mp4` |
+| `mm3/takes/s23-b584-B.mp4` | `film/video/festival/lipsync-ishida-and-jack-i-still-signed-it.mp4` |
+| `mm3/takes/s23-b589-A.mp4` | `film/video/festival/lipsync-ishida-i-have-carried-it.mp4` |
+| `mm3/takes/s23-b589-B.mp4` | `film/video/festival/lipsync-ishida-the-address.mp4`, `film/video/festival/lipsync-jack-and-ishida-sakai-had-a-wife.mp4` |
+| `mm3/takes/s95-b1567.mp4` | `film/video/festival/s95-taillights.mp4` |
+| `mm4/takes/s25a-b644-A.mp4` | `film/video/festival/lipsync-vera-she-used-to-stand-over-me.mp4` |
+| `mm4/takes/s29-b718.mp4` | `film/video/festival/lipsync-mrssakai-and-jack-the-police-already-came.mp4` |
+| `mm4/takes/s29-b726-A.mp4` | `film/video/festival/lipsync-mrssakai-he-started-going-to-temple.mp4` |
+| `mm4/takes/s29-b726-B.mp4` | `film/video/festival/lipsync-mrssakai-a-letter-in-english.mp4` |
+| `mm4/takes/s29-b726-C.mp4` | `film/video/festival/lipsync-mrssakai-when-the-doctor-told-him.mp4`, `film/video/festival/lipsync-jack-and-mrssakai-every-january.mp4` |
+| `mm4/takes/s29-b728-B.mp4` | `film/video/festival/lipsync-mrssakai-he-left-these-here.mp4`, `film/video/festival/s29-jack-reads-the-receipt.mp4` |
+| `mm4/takes/s60-b991-A.mp4` | `film/video/festival/lipsync-mara-and-jack-she-was-so-happy.mp4` |
+| `mm4/takes/s60-b996-A.mp4` | `film/video/festival/lipsync-jack-moving-you-out-of-here.mp4` |
+| `models/heygen-std-b1412.mp4` | `film/video/festival/lipsync-vera-it-isnt-yours-either.mp4` |
+| `models/omnihuman-b1434.mp4` | `film/video/festival/lipsync-vera-its-just-a-face.mp4` |
+| `s2c/b49/clip.mp4` | `film/video/festival/alive-s2-journalist-waits.mp4` |
+| `s2c/b60/clip.mp4` | `film/video/festival/alive-s2-from-the-floor.mp4` |
+| `s6-passport-shot-with-vera-cut.mp4` | `film/video/festival/ltx-passport-photo.mp4`, `film/video/festival/lipsync-vera-she-gave-me-two.mp4` |
+| `sakai/clip.mp4` | `film/video/festival/lipsync-sakai-listening-shakes-his-head.mp4` |
+| `skilltest/public/film/video/festival/lipsync-split-test.mp4` | `film/video/festival/lipsync-jack-i-told-him.mp4` |
+| `t6/takes/B-s9-okada-rain.mp4` | `film/video/festival/lipsync-vera-and-okada-the-hair-clip.mp4` |
+| `test2/listen.mp4` | `film/video/festival/lipsync-jack-listening-his-silence.mp4` |
+| `test2/two.mp4` | `film/video/festival/lipsync-jack-and-mara-prove-it.mp4` |
+
+</details>
+
+## Scratch renders not kept
+
+41 files, 113 MB, made from the takes above or from clips in the film.
+
+<details><summary>Show the list</summary>
+
+- `ab-veo-vs-kling.mp4`
+- `alive-reel.mp4`
+- `dl-mm/seg-a.mp4`
+- `dl-mm/seg-b.mp4`
+- `fix/lipsync-vera-and-jack-whats-this--before-fix01.mp4`
+- `fix/prev/s18-letter-from-the-sketchbook.mp4`
+- `fix/prev/s20-end-letter-back-v2.mp4`
+- `fix/prev/s20-end-letter-back.mp4`
+- `fix/prev/s20-letter-laid-down.mp4`
+- `fix/prev/s25a-fix01-plate.mp4`
+- `hive-crf22.mp4`
+- `lipsync-reel-2.mp4`
+- `lipsync-reel.mp4`
+- `long-lipsync-compare.mp4`
+- `loopcheck/b818.mp4`
+- `mm3/trim/b579a.mp4`
+- `mm3/trim/b586a.mp4`
+- `mm3/trim/b592.mp4`
+- `oldman2/stab.mp4`
+- `p1/exp/b774.mp4`
+- `plain/after.mp4`
+- `plain/before.mp4`
+- `preview-s1-crossing-then-old-man.mp4`
+- `review-aurora-vera-reporting-on-me.mp4`
+- `review-b498-jack-then-mara.mp4`
+- `review-heygen-fix-vera-reporting-on-me.mp4`
+- `review-heygen-standard-vera-newsroom.mp4`
+- `review-jack-listening.mp4`
+- `review-omnihuman-vera-office.mp4`
+- `review-sakai-head-shake.mp4`
+- `sound-restore/before/gemini-raid-doors-close.mp4`
+- `sound-restore/before/gemini-raid-unlit-lighter.mp4`
+- `sound-restore/before/kling-raid-flashlights.mp4`
+- `sound-restore/before/kling-raid-main-switch.mp4`
+- `sound-restore/before/kling-raid-single-file.mp4`
+- `sound-restore/before/kling-raid-three-strikes.mp4`
+- `sound-restore/t-a.mp4`
+- `sound-restore/t-b.mp4`
+- `ungraded/s18-ungraded.mp4`
+- `ungraded/s20-ungraded.mp4`
+- `ungraded/s25a-ungraded.mp4`
+
+</details>
