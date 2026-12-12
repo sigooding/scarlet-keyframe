@@ -56,3 +56,34 @@ Notes on the table:
 
 ## Elsewhere
 The user's own agent is making the empty sets and cast references with Nano Banana 3. Its prompt is agent-prompt-empty-sets-and-cast.md (here).
+
+## Review of the 8 batch takes (12 Dec 2026, 18:50 UTC)
+All eight rendered at 1280×720 and 24 fps, each 0.04 s longer than asked. None has been installed yet.
+
+**Pictures:** right in every take: the rooms, the props, the rain, who sits where, and the faces.
+
+**Cuts:** all 13 within 0.07 s of the time asked:
+- s6a: 3.33, 5.54, 8.0
+- s6b: 3.21, 7.42, 13.92, 22.12
+- s6c: 12.04
+- s10: 13.83 (review.py misses it: the scene is dark)
+- s62b: 8.67
+- s83: 16.54
+
+**Voices:** the takes play the film's own recordings, but HappyWan moved many lines, unlike take 3. Within each take the lips follow its own sound (lips_by_shot.py: in step wherever a face is tracked). Each line's move against the film, from line_env.py (here); + means later in the take:
+
+| take | moves |
+|---|---|
+| s6a | Ishida 0; Vera +0.40; Ishida +0.38; Vera -0.23; Ishida -0.29 |
+| s6b | Ishida +0.10, +0.23; Vera +0.26; Ishida +0.84; Vera +0.49; Ishida +0.33; Vera +0.32; Ishida +0.05 |
+| s6c | all on time (0.02-0.04): usable as it is |
+| s10 | Vera 0; Jack 0; Vera -0.20; Jack "Sit down" -1.04; Vera +0.66; Jack +0.37 |
+| s20b | Mara +0.40 (a long line, r 0.51: may be re-timed inside); Mara -0.16 |
+| s62a | Jack "Tomorrow night" weak match (r 0.46); Vera +0.46; Jack +1.08; Vera -0.03 |
+| s62b | Jack "I know" 0; "There's something" weak match (r 0.21); Vera "Okay" 0; Jack "old hotel" +1.24; Vera -0.29 |
+| s83 | Kurose 0, 0; Vera "Did you?" +0.45; Kurose's long line +0.35; "What is it you want?" +0.27 |
+
+**Options put to the user:**
+- (A) Move the film's lines to the takes: clipPatches offsets, with the subtitles moved in textPatches. Free.
+- (B) Re-sync the lips to the film's timing with Sync 2 Pro. Costs credits.
+- (C) Leave out the takes that don't fit.
