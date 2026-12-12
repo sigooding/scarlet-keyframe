@@ -364,7 +364,7 @@ Short test renders.
 
 ## Raw takes the film holds whole (not kept twice)
 
-100 raw takes. Each name is the take's scratch name; the film's copy is on the right.
+101 raw takes. Each name is the take's scratch name; the film's copy is on the right.
 
 <details><summary>Show the list</summary>
 
@@ -470,6 +470,7 @@ Short test renders.
 | `hw/dlb/s62a/take.mp4` | `film/video/festival/lipsync-jack-and-vera-like-a-date-1.mp4`, `film/video/festival/lipsync-jack-and-vera-like-a-date-2.mp4`, `film/video/festival/lipsync-jack-and-vera-like-a-date-3.mp4` |
 | `hw/dlb/s83/take.mp4` | `film/video/festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-1.mp4`, `film/video/festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-2.mp4` |
 | `r2/dl/take.mp4` | `film/video/festival/lipsync-vera-and-jack-thats-us.mp4` |
+| `inn/dlA/take.mp4` | `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-1.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-2.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-3.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-4.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-5.mp4` |
 
 </details>
 

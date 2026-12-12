@@ -4477,7 +4477,12 @@
   "nw_b1424": "/film/video/festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-2.mp4",
   "nw_b517": "/film/video/festival/lipsync-mara-he-wrote-to-vera.mp4",
   "nw_b1027": "/film/video/festival/lipsync-vera-and-jack-the-old-hotel.mp4",
-  "nw_b251": "/film/video/festival/lipsync-vera-and-jack-thats-us.mp4"
+  "nw_b251": "/film/video/festival/lipsync-vera-and-jack-thats-us.mp4",
+  "nw_b743": "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-1.mp4",
+  "nw_b748": "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-2.mp4",
+  "nw_b749": "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-3.mp4",
+  "nw_b750": "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-4.mp4",
+  "nw_b755": "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-5.mp4"
  },
  "sfx": [
   {
@@ -5161,6 +5166,33 @@
    "offsetMs": 9067,
    "src": "/film/voice/s10/167-vera-quietly-he-died-pause-that-year-repaced.mp3",
    "durationMs": 3910
+  },
+  "ac_vox_387": {
+   "offsetMs": 2460,
+   "src": "/film/voice/s32/172-mrsnoda-just-one-night-repaced.mp3",
+   "durationMs": 1450
+  },
+  "ac_vox_388": {
+   "offsetMs": 4067
+  },
+  "ac_vox_390": {
+   "offsetMs": 195
+  },
+  "ac_vox_391": {
+   "offsetMs": 1321,
+   "src": "/film/voice/s33/208-mrsnoda-kitchen-if-you-want-tea-just-repaced.mp3",
+   "durationMs": 9890
+  },
+  "ac_vox_392": {
+   "offsetMs": 11935
+  },
+  "ac_vox_393": {
+   "offsetMs": 13668
+  },
+  "ac_vox_394": {
+   "offsetMs": 1305,
+   "src": "/film/voice/s33/208-mrsnoda-if-it-s-too-steamy-the-repaced.mp3",
+   "durationMs": 5120
   }
  },
  "voiceGainDb": {
@@ -7548,6 +7580,58 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-1.mp4": {
+   "shot": "nw_b743",
+   "lines": [
+    {
+     "voice": "/film/voice/s32/172-mrsnoda-just-one-night-repaced.mp3",
+     "atMs": 2460
+    },
+    {
+     "voice": "/film/voice/s32/172-jack-just-one.mp3",
+     "atMs": 4067
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-2.mp4": {
+   "shot": "nw_b748",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-3.mp4": {
+   "shot": "nw_b749",
+   "lines": [
+    {
+     "voice": "/film/voice/s32/173-mrsnoda-upstairs-at-the-end-the-bath.mp3",
+     "atMs": 195
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-4.mp4": {
+   "shot": "nw_b750",
+   "lines": [
+    {
+     "voice": "/film/voice/s33/208-mrsnoda-kitchen-if-you-want-tea-just-repaced.mp3",
+     "atMs": 1321
+    },
+    {
+     "voice": "/film/voice/s33/208-jack-which-olympics.mp3",
+     "atMs": 11935
+    },
+    {
+     "voice": "/film/voice/s33/208-mrsnoda-dryly-exactly.mp3",
+     "atMs": 13668
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-5.mp4": {
+   "shot": "nw_b755",
+   "lines": [
+    {
+     "voice": "/film/voice/s33/208-mrsnoda-if-it-s-too-steamy-the-repaced.mp3",
+     "atMs": 1305
+    }
+   ]
+  },
   "/film/video/festival/lipsync-mrssakai-a-letter-in-english.mp4": {
    "shot": "nw_b726~fc1",
    "lines": [
@@ -8790,6 +8874,67 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b743": {
+   "captions": [
+    {
+     "text": "Just one night?",
+     "inFrame": 64,
+     "outFrame": 98,
+     "speaker": "MRS. NODA",
+     "isNarration": false
+    },
+    {
+     "text": "Just one.",
+     "inFrame": 98,
+     "outFrame": 156,
+     "speaker": "JACK",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b750": {
+   "captions": [
+    {
+     "text": "Kitchen. If you want tea, just take it. The back door sticks.",
+     "inFrame": 32,
+     "outFrame": 160,
+     "speaker": "MRS. NODA",
+     "isNarration": false
+    },
+    {
+     "text": "My husband says he'll fix it. He's said so since the Olympics.",
+     "inFrame": 160,
+     "outFrame": 278,
+     "speaker": "MRS. NODA",
+     "isNarration": false
+    },
+    {
+     "text": "Which Olympics?",
+     "inFrame": 291,
+     "outFrame": 328,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "Exactly.",
+     "inFrame": 328,
+     "outFrame": 372,
+     "speaker": "MRS. NODA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b755": {
+   "captions": [
+    {
+     "text": "If it's too steamy, the window opens. If you hit it hard enough.",
+     "inFrame": 36,
+     "outFrame": 168,
+     "speaker": "MRS. NODA",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
@@ -8809,7 +8954,11 @@
   "nw_b1027": 249,
   "nw_b1419": 397,
   "nw_b1424": 396,
-  "nw_b1025": 213
+  "nw_b1025": 213,
+  "nw_b748": 58,
+  "nw_b749": 270,
+  "nw_b750": 390,
+  "nw_b755": 183
  },
  "lCuts": [
   "ac_vox_656"
@@ -9007,7 +9156,12 @@
   "nw_b738": 104,
   "nw_b739": 78,
   "nw_b74": 86,
+  "nw_b743": 156,
+  "nw_b748": 58,
+  "nw_b749": 270,
   "nw_b75": 85,
+  "nw_b750": 390,
+  "nw_b755": 183,
   "nw_b76": 119,
   "nw_b774": 56,
   "nw_b780": 54,
