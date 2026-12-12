@@ -249,7 +249,10 @@ describe("The Festival Cut", () => {
     const map = (ms: number): number => {
       // a sound ending on a cut ends with the shot before it
       const f = (ms / 1000) * 24;
-      let k = was.order.findIndex((id) => f > was.start.get(id)! && f <= was.start.get(id)! + was.length.get(id)!);
+      // past the float noise of adding up the shots' starts, as festivalCut.ts compares (a sound ending exactly on a
+      // cut once looked 0.00000001 frames past it, and so mapped to the next shot's start)
+      const EPS = 1e-6;
+      let k = was.order.findIndex((id) => f > was.start.get(id)! + EPS && f <= was.start.get(id)! + was.length.get(id)! + EPS);
       if (k < 0) return NaN;
       while (k > 0 && joined.has(was.order[k - 1])) k -= 1;
       let lengthNow = 0;
@@ -579,12 +582,11 @@ describe("The Festival Cut", () => {
       "nw_b10~fc1", "nw_b1008~fc1", "nw_b1099~fc1", "nw_b1131~fc1", "nw_b1301~fc1", "nw_b137~fc1", "nw_b1456~fc1", "nw_b1465~fc1",
       "nw_b1469~fc1", "nw_b151~fc1", "nw_b157~fc1", "nw_b157~fc3", "nw_b1632~fc1", "nw_b1706~fc1", "nw_b1713~fc1", "nw_b1715~fc1",
       "nw_b1719~fc1", "nw_b200~fc1", "nw_b266", "nw_b298", "nw_b346", "nw_b386~fc1", "nw_b523~fc2", "nw_b622~fc1", "nw_b625~fc1",
-      "nw_b629~fc1", "nw_b774",
-    ]);
+      "nw_b629~fc1",     ]);
     const still = new Set([
       "nw_b10~fc1", "nw_b1008~fc1", "nw_b1099~fc1", "nw_b1131~fc1", "nw_b1131~fc3", "nw_b1226", "nw_b1301~fc1", "nw_b137~fc1",
       "nw_b1444", "nw_b1465~fc1", "nw_b151~fc1", "nw_b157~fc1", "nw_b1632~fc1", "nw_b298", "nw_b346", "nw_b386~fc1", "nw_b523~fc2",
-      "nw_b605", "nw_b622~fc1", "nw_b629~fc1", "nw_b774", "nw_b818", "nw_b847",
+      "nw_b605", "nw_b622~fc1", "nw_b629~fc1", "nw_b818", "nw_b847",
     ]);
     const facts = videoClips as Record<string, { bytes: number; fps: number; frames: number; lastMoving: number }>;
     const runsOut: string[] = [];

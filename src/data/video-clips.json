@@ -5,6 +5,30 @@
   "frames": 240,
   "lastMoving": 239
  },
+ "/film/video/festival/alive-inn-jack-arrives-1.mp4": {
+  "bytes": 2754400,
+  "fps": 24,
+  "frames": 133,
+  "lastMoving": 120
+ },
+ "/film/video/festival/alive-inn-receipt-and-payphone-1.mp4": {
+  "bytes": 2206017,
+  "fps": 24,
+  "frames": 156,
+  "lastMoving": 155
+ },
+ "/film/video/festival/alive-inn-receipt-and-payphone-2.mp4": {
+  "bytes": 1854942,
+  "fps": 24,
+  "frames": 118,
+  "lastMoving": 117
+ },
+ "/film/video/festival/alive-inn-receipt-and-payphone-3.mp4": {
+  "bytes": 1944809,
+  "fps": 24,
+  "frames": 147,
+  "lastMoving": 134
+ },
  "/film/video/festival/alive-raid-train-has-passed.mp4": {
   "bytes": 1443362,
   "fps": 24,
@@ -665,6 +689,30 @@
   "frames": 190,
   "lastMoving": 174
  },
+ "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-1.mp4": {
+  "bytes": 2049022,
+  "fps": 24,
+  "frames": 117,
+  "lastMoving": 116
+ },
+ "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-2.mp4": {
+  "bytes": 817498,
+  "fps": 24,
+  "frames": 68,
+  "lastMoving": 67
+ },
+ "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-3.mp4": {
+  "bytes": 505289,
+  "fps": 24,
+  "frames": 36,
+  "lastMoving": 35
+ },
+ "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-4.mp4": {
+  "bytes": 1612505,
+  "fps": 24,
+  "frames": 140,
+  "lastMoving": 127
+ },
  "/film/video/festival/lipsync-jack-and-vera-i-threw-it-in-the-bin.mp4": {
   "bytes": 5625243,
   "fps": 24,
@@ -1061,11 +1109,11 @@
   "frames": 153,
   "lastMoving": 152
  },
- "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-5.mp4": {
-  "bytes": 8157763,
+ "/film/video/festival/lipsync-mrsnoda-sorry-about-the-truck-1.mp4": {
+  "bytes": 8099013,
   "fps": 24,
-  "frames": 369,
-  "lastMoving": 356
+  "frames": 373,
+  "lastMoving": 360
  },
  "/film/video/festival/lipsync-mrssakai-a-letter-in-english.mp4": {
   "bytes": 3678808,
@@ -1193,6 +1241,12 @@
   "frames": 305,
   "lastMoving": 292
  },
+ "/film/video/festival/lipsync-vera-and-jack-did-you-find-anything-1.mp4": {
+  "bytes": 5033590,
+  "fps": 24,
+  "frames": 493,
+  "lastMoving": 480
+ },
  "/film/video/festival/lipsync-vera-and-jack-do-you-believe-it.mp4": {
   "bytes": 7562877,
   "fps": 24,
@@ -1282,12 +1336,6 @@
   "fps": 24,
   "frames": 118,
   "lastMoving": 102
- },
- "/film/video/festival/lipsync-vera-come-back-safe-anyway.mp4": {
-  "bytes": 467682,
-  "fps": 25,
-  "frames": 45,
-  "lastMoving": 44
  },
  "/film/video/festival/lipsync-vera-he-was-different-here.mp4": {
   "bytes": 4774944,

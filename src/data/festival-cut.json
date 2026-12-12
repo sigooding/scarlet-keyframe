@@ -4485,7 +4485,14 @@
   "nw_b755": "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-5.mp4",
   "nw_b778": "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-1.mp4",
   "nw_b779": "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-2.mp4",
-  "nw_b783": "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-5.mp4"
+  "nw_b783": "/film/video/festival/lipsync-mrsnoda-sorry-about-the-truck-1.mp4",
+  "nw_b757": "/film/video/festival/alive-inn-receipt-and-payphone-1.mp4",
+  "nw_b759": "/film/video/festival/alive-inn-receipt-and-payphone-2.mp4",
+  "nw_b761": "/film/video/festival/alive-inn-receipt-and-payphone-3.mp4",
+  "nw_b742": "/film/video/festival/alive-inn-jack-arrives-1.mp4",
+  "nw_b762": "/film/video/festival/lipsync-vera-and-jack-did-you-find-anything-1.mp4",
+  "nw_b773": "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-1.mp4",
+  "nw_b776": "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-4.mp4"
  },
  "sfx": [
   {
@@ -5209,9 +5216,32 @@
    "durationMs": 3270
   },
   "ac_vox_410": {
-   "offsetMs": 3278,
+   "offsetMs": 5008,
    "src": "/film/voice/s37/211-mrsnoda-sorry-about-the-truck-he-parks-repaced.mp3",
-   "durationMs": 9360
+   "durationMs": 10060
+  },
+  "ac_vox_397": {
+   "offsetMs": 2635
+  },
+  "ac_vox_398": {
+   "offsetMs": 3958
+  },
+  "ac_vox_399": {
+   "offsetMs": 6292
+  },
+  "ac_vox_400": {
+   "offsetMs": 10635
+  },
+  "ac_vox_401": {
+   "offsetMs": 16083
+  },
+  "ac_vox_404": {
+   "offsetMs": 360,
+   "src": "/film/voice/s36/210-jack-it-s-just-an-inn-there-repaced.mp3",
+   "durationMs": 3960
+  },
+  "ac_vox_405": {
+   "offsetMs": 488
   }
  },
  "voiceGainDb": {
@@ -5857,8 +5887,14 @@
     {
      "from": 0,
      "to": 56,
-     "picture": "video:/film/video/festival/lipsync-vera-come-back-safe-anyway.mp4",
+     "picture": "video:/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-2.mp4",
      "text": "Vera: Come back safe anyway."
+    },
+    {
+     "from": 56,
+     "to": 80,
+     "picture": "video:/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-3.mp4",
+     "text": "Come back safe anyway."
     }
    ]
   },
@@ -7014,6 +7050,32 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-1.mp4": {
+   "shot": "nw_b773",
+   "lines": [
+    {
+     "voice": "/film/voice/s36/210-jack-it-s-just-an-inn-there-repaced.mp3",
+     "atMs": 360
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-2.mp4": {
+   "shot": "nw_b774",
+   "lines": [
+    {
+     "voice": "/film/voice/s36/210-vera-come-back-safe-anyway.mp3",
+     "atMs": 488
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-3.mp4": {
+   "shot": "nw_b774~fc1",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-4.mp4": {
+   "shot": "nw_b776",
+   "lines": []
+  },
   "/film/video/festival/lipsync-jack-and-vera-i-threw-it-in-the-bin.mp4": {
    "shot": "nw_b555~fc1",
    "lines": [
@@ -7678,12 +7740,12 @@
     }
    ]
   },
-  "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-5.mp4": {
+  "/film/video/festival/lipsync-mrsnoda-sorry-about-the-truck-1.mp4": {
    "shot": "nw_b783",
    "lines": [
     {
      "voice": "/film/voice/s37/211-mrsnoda-sorry-about-the-truck-he-parks-repaced.mp3",
-     "atMs": 3278
+     "atMs": 5008
     }
    ]
   },
@@ -7921,6 +7983,31 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-vera-and-jack-did-you-find-anything-1.mp4": {
+   "shot": "nw_b762",
+   "lines": [
+    {
+     "voice": "/film/voice/s36/210-vera-mara.mp3",
+     "atMs": 2635
+    },
+    {
+     "voice": "/film/voice/s36/210-jack-it-s-me.mp3",
+     "atMs": 3958
+    },
+    {
+     "voice": "/film/voice/s36/210-vera-where-are-you-you-sound-like.mp3",
+     "atMs": 6292
+    },
+    {
+     "voice": "/film/voice/s36/210-jack-the-countryside-there-s-no-signal.mp3",
+     "atMs": 10635
+    },
+    {
+     "voice": "/film/voice/s36/210-vera-did-you-find-anything.mp3",
+     "atMs": 16083
+    }
+   ]
+  },
   "/film/video/festival/lipsync-vera-and-jack-do-you-believe-it.mp4": {
    "shot": "nw_b553",
    "lines": [
@@ -8144,15 +8231,6 @@
    "lines": [
     {
      "voice": "/film/voice/s6/58-vera-kanda-no-why.mp3",
-     "atMs": 0
-    }
-   ]
-  },
-  "/film/video/festival/lipsync-vera-come-back-safe-anyway.mp4": {
-   "shot": "nw_b774",
-   "lines": [
-    {
-     "voice": "/film/voice/s36/210-vera-come-back-safe-anyway.mp3",
      "atMs": 0
     }
    ]
@@ -9020,16 +9098,66 @@
    "captions": [
     {
      "text": "Sorry about the truck. He parks it like he's drunk.",
-     "inFrame": 79,
-     "outFrame": 183,
+     "inFrame": 121,
+     "outFrame": 231,
      "speaker": "MRS. NODA",
      "isNarration": false
     },
     {
      "text": "He's never drunk. The keys are always in it. Who would steal that?",
-     "inFrame": 183,
-     "outFrame": 313,
+     "inFrame": 231,
+     "outFrame": 361,
      "speaker": "MRS. NODA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b762": {
+   "captions": [
+    {
+     "text": "Mara?",
+     "inFrame": 63,
+     "outFrame": 95,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "It's me.",
+     "inFrame": 95,
+     "outFrame": 124,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "Where are you? You sound like you're calling from 1985.",
+     "inFrame": 151,
+     "outFrame": 255,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "The coast. An inn off the highway. The phone is pink.",
+     "inFrame": 255,
+     "outFrame": 368,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "Did you find anything?",
+     "inFrame": 386,
+     "outFrame": 481,
+     "speaker": "VERA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b774": {
+   "captions": [
+    {
+     "text": "Come back safe anyway.",
+     "inFrame": 12,
+     "outFrame": 64,
+     "speaker": "VERA",
      "isNarration": false
     }
    ]
@@ -9060,7 +9188,13 @@
   "nw_b778": 93,
   "nw_b779": 76,
   "nw_b780": 195,
-  "nw_b783": 357
+  "nw_b783": 361,
+  "nw_b761": 135,
+  "nw_b742": 121,
+  "nw_b762": 481,
+  "nw_b773": 105,
+  "nw_b774": 80,
+  "nw_b776": 128
  },
  "lCuts": [
   "ac_vox_656"
@@ -9258,19 +9392,27 @@
   "nw_b738": 104,
   "nw_b739": 78,
   "nw_b74": 86,
+  "nw_b742": 121,
   "nw_b743": 156,
   "nw_b748": 58,
   "nw_b749": 270,
   "nw_b75": 85,
   "nw_b750": 390,
   "nw_b755": 183,
+  "nw_b757": 144,
+  "nw_b759": 106,
   "nw_b76": 119,
+  "nw_b761": 135,
+  "nw_b762": 481,
+  "nw_b773": 105,
   "nw_b774": 56,
+  "nw_b774~fc1": 24,
+  "nw_b776": 128,
   "nw_b778": 93,
   "nw_b779": 76,
   "nw_b780": 54,
   "nw_b780~fc1": 141,
-  "nw_b783": 357,
+  "nw_b783": 361,
   "nw_b787": 135,
   "nw_b8": 65,
   "nw_b818": 77,

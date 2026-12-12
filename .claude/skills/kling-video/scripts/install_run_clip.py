@@ -28,8 +28,8 @@ argv = sys.argv[1:]
 opts = {k: argv[argv.index(k) + 1] for k in ("--start", "--lipsync") if k in argv}
 args = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] not in ("--start", "--lipsync"))]
 clip, slug, beats = args[0], args[1], args[2:]
-if len(beats) < 2:
-    sys.exit("give the run's beat ids, at least two (shot-info.ts sameRun)")
+if len(beats) < 2 and "--any" not in argv:
+    sys.exit("give the run's beat ids, at least two (shot-info.ts sameRun), or one shot with --any")
 start = float(opts.get("--start", 0))
 lipsync = "--lipsync" in opts
 
