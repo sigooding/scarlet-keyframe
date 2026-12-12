@@ -4,6 +4,8 @@ Pictures of each character in each look, on a plain mid-grey studio background. 
 
 Use with Route 2 in `.claude/skills/whole-shot-lipsync/SKILL.md`: give the video model the empty set plus these cast pictures, each labelled with its job via take-sheet `--alt-ref "<picture>::<job>"`, and describe every shot, cut and camera move in words.
 
+To make the missing ones, `docs/agent-prompt-empty-sets-and-cast.md` is the brief given to the user's own agent (Dec 2026).
+
 - `nw_vera/coat-head.jpg`, `coat-full.jpg` — Vera, dark coat + cream turtleneck (s4, s5, s6, s10, s14, s14a, s22, s25a, s26, s53a, s54, s59, s62, s82a)
 - `nw_jack/coat-head.jpg`, `coat-full.jpg` — Jack, dark coat + open white shirt (s10, s11, s14a, s17, s20, s21, s22, s25a, s26, s80, s98)
 - `nw_mara/coat-head.jpg` — Mara, dark coat (s1, s68, s69, s70, s71); full-length pending (vote skipped)

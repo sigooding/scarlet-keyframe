@@ -252,7 +252,7 @@ Every shot is then described in words: what it frames, where it cuts, how the ca
   | scene 98 take 3 | 2.9, 7.1, 21.9 | 2.92, 7.17, 21.92 |
   | scene 98 take 1 | 11.6, 20.45, 25.9 | 11.67, 20.42, 25.92 |
 
-  `scripts/fit-to-take/cuts.py <take> <expected s>...` measures them.
+  `scripts/fit-to-take/cuts.py <take> <expected s>...` measures them, and `review.py <take> <sheet.jpg> <times>...` makes a contact sheet for checking the rooms, faces and props by eye.
 - **Its sound moves the lines.** HappyWan follows the track, but its sound is its own:
   - words land 0.1 to 0.8 s from the track's times;
   - a line can come out shorter, or re-voiced (s6a's "I speak Japanese").

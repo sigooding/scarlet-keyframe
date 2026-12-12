@@ -4,6 +4,8 @@ Empty places: every place as its pictures show it, with nobody in it. Made by ed
 
 Use with Route 2 in `.claude/skills/whole-shot-lipsync/SKILL.md`: give the video model the empty set plus the cast pictures, each labelled with its job via take-sheet `--alt-ref "<picture>::<job>"`, and describe every shot, cut and camera move in words.
 
+To make the missing ones, `docs/agent-prompt-empty-sets-and-cast.md` is the brief given to the user's own agent (Dec 2026): how to find each place and look, the Nano Banana 3 edit prompt, the price, and how to save and index the pictures.
+
 - `vera-apartment-day/wide.jpg`, `reverse.jpg` — INT. VERA'S APARTMENT - CONTINUOUS (s4, s52, s79). Wide flagged: came out the same as reverse.
 - `jack-office-night/wide.jpg`, `reverse.jpg` — INT. JACK'S OFFICE - NIGHT (s10, s11, s18). Reverse flagged: same framing as wide.
 - `police-interview-night/wide.jpg`, `reverse.jpg` — INT. POLICE STATION, INTERVIEW ROOM (s6). Reverse flagged: duplicate of wide.
