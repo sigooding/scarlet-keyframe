@@ -4476,7 +4476,8 @@
   "nw_b1419": "/film/video/festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-1.mp4",
   "nw_b1424": "/film/video/festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-2.mp4",
   "nw_b517": "/film/video/festival/lipsync-mara-he-wrote-to-vera.mp4",
-  "nw_b1027": "/film/video/festival/lipsync-vera-and-jack-the-old-hotel.mp4"
+  "nw_b1027": "/film/video/festival/lipsync-vera-and-jack-the-old-hotel.mp4",
+  "nw_b251": "/film/video/festival/lipsync-vera-and-jack-thats-us.mp4"
  },
  "sfx": [
   {
@@ -5149,6 +5150,17 @@
   },
   "ac_vox_514": {
    "offsetMs": 1742
+  },
+  "ac_vox_127": {
+   "offsetMs": 3380
+  },
+  "ac_vox_128": {
+   "offsetMs": 7037
+  },
+  "ac_vox_129": {
+   "offsetMs": 9067,
+   "src": "/film/voice/s10/167-vera-quietly-he-died-pause-that-year-repaced.mp3",
+   "durationMs": 3910
   }
  },
  "voiceGainDb": {
@@ -7844,6 +7856,23 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-vera-and-jack-thats-us.mp4": {
+   "shot": "nw_b251",
+   "lines": [
+    {
+     "voice": "/film/voice/s10/167-vera-that-s-us-pause-before-we.mp3",
+     "atMs": 3380
+    },
+    {
+     "voice": "/film/voice/s10/167-jack-softly-your-father.mp3",
+     "atMs": 7037
+    },
+    {
+     "voice": "/film/voice/s10/167-vera-quietly-he-died-pause-that-year-repaced.mp3",
+     "atMs": 9067
+    }
+   ]
+  },
   "/film/video/festival/lipsync-vera-and-jack-the-first-person.mp4": {
    "shot": "nw_b566",
    "lines": [
@@ -8736,6 +8765,31 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b251": {
+   "captions": [
+    {
+     "text": "That's us. Before we left.",
+     "inFrame": 86,
+     "outFrame": 165,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "Your father.",
+     "inFrame": 169,
+     "outFrame": 218,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "He died. That year. Here.",
+     "inFrame": 218,
+     "outFrame": 321,
+     "speaker": "VERA",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
@@ -8856,6 +8910,7 @@
   "nw_b232": 332,
   "nw_b239": 293,
   "nw_b25": 49,
+  "nw_b251": 332,
   "nw_b26": 65,
   "nw_b266": 41,
   "nw_b298": 67,

@@ -220,6 +220,17 @@ Every shot is then described in words: what it frames, where it cuts, how the ca
   - `sync_check.py` shows such a line as unmatched windows. Run it again with `--range 1.5` and it prints how far the words moved.
 - **The model can add sound where the track has none:** a murmur on the phone while Vera listens. It doesn't matter in a muted clip, but check that the listener's mouth stays shut there (it did).
 
+**The HappyWan test (Dec 2026): the user's best method yet.** One 14 s HappyWan take of s10 b251 (Vera's old photograph falls face up on Jack's desk), 8,483 credits. The model got only three pictures: the empty office (`public/film/img/sets/jack-office-night/wide.jpg`) and the two cast heads (`cast/nw_vera/coat-head.jpg`, `cast/nw_jack/coat-head.jpg`). The four shots were described in words: an overhead insert of the desk, Vera's close-up, Jack's close-up, Vera again. The user: "thats the best video method we have used to date its really good".
+- **Cuts:** 2.04, 6.38 and 8.42 s, against 2.0, 6.3 and 8.4 asked.
+- **Faces and place:** the faces matched the cast pictures in every shot. The lamp, phone, window and rain matched the empty set. The photograph, envelope, photo-booth strip and red bird clip came out as described.
+- **Lips:** in step with the take's own sound (`lips_by_shot.py` r 0.81, 0.94, 0.84).
+- **Lines:** HappyWan moved them: Vera's first line 0.83 s late, the others 0.1–0.6 s. The film's lines were moved to the take (see "HappyWan" below).
+- **Why it worked:**
+  - The empty set was cut from the film's own picture with Nano Banana 3, so no board's mistakes came with it.
+  - The cast pictures are on plain grey, each with its job: "a locked reference for her face, hair, black coat and cream roll-neck. Use it only for her, never for its plain grey studio background."
+  - Every shot, cut, phrase and prop was written out.
+- **The prompt** is the model for the next ones; `takes/README.md` says where it's kept. Empty sets and cast pictures are indexed in `public/film/img/sets/` and `public/film/img/cast/`. Make the missing ones with Nano Banana 3 before a scene's take: the edit prompt is "Edit the provided image. Change: … Keep exactly the same: … Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly." The roadside inn's six rooms and Mrs. Noda were made that way, 153 credits a picture (204 with two references).
+
 ### The HeyGen method (the user's choice from Nov 2026, now the fallback)
 
 The passport-shot test settled it. The user found the result good, and better quality than before.
