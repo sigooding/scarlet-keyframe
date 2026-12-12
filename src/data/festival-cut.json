@@ -4485,7 +4485,10 @@
   "nw_b755": "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-5.mp4",
   "nw_b778": "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-1.mp4",
   "nw_b779": "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-2.mp4",
-  "nw_b783": "/film/video/festival/lipsync-mrsnoda-sorry-about-the-truck-1.mp4"
+  "nw_b783": "/film/video/festival/lipsync-mrsnoda-sorry-about-the-truck-1.mp4",
+  "nw_b757": "/film/video/festival/alive-inn-receipt-and-payphone-1.mp4",
+  "nw_b759": "/film/video/festival/alive-inn-receipt-and-payphone-2.mp4",
+  "nw_b761": "/film/video/festival/alive-inn-receipt-and-payphone-3.mp4"
  },
  "sfx": [
   {
@@ -9060,7 +9063,8 @@
   "nw_b778": 93,
   "nw_b779": 76,
   "nw_b780": 195,
-  "nw_b783": 361
+  "nw_b783": 361,
+  "nw_b761": 135
  },
  "lCuts": [
   "ac_vox_656"
