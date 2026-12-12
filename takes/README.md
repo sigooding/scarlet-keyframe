@@ -54,7 +54,7 @@ HappyWan (`happy-wan`, 720p) takes of scene 98, the rooftop (12 Dec 2026), made 
 | File | Length | Size | Picture | Sound | Why kept | Looks like |
 |---|---:|---:|---|---|---|---|
 | [`s98-b1617-b1622-take1-30s.mp4`](happywan-tests/s98-b1617-b1622-take1-30s.mp4) | 30.0 s | 24.6 MB | 1280×720 | yes | waiting for a verdict |  |
-| ↳ | | | | | Take 1, over nw_b1617 and nw_b1622. The user said its lip tracking was out. Generation `YEBNIaNQbWvVXJQAnHQZ`. | |
+| ↳ | | | | | Take 1, over nw_b1617 and nw_b1622 up to its frame 397 (split the shot there; take 2 covers the rest). The user said its lip tracking was out. Generation `YEBNIaNQbWvVXJQAnHQZ`. | |
 | [`s98-b1617-b1622-take1-30s-vera-resynced.mp4`](happywan-tests/s98-b1617-b1622-take1-30s-vera-resynced.mp4) | 30.0 s | 11.3 MB | 1280×720 | yes | waiting for a verdict |  |
 | ↳ | | | | | Take 1 with its first 12.5 s replaced by the Sync 2 Pro re-sync below, spliced at frame 280. | |
 | [`s98-take1-first-12.5s-sync2pro.mp4`](happywan-tests/s98-take1-first-12.5s-sync2pro.mp4) | 12.5 s | 4.7 MB | 1280×720 | yes | the re-sync used in the fixed take 1 |  |
