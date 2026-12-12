@@ -4492,14 +4492,7 @@
   "nw_b742": "/film/video/festival/alive-inn-jack-arrives-1.mp4",
   "nw_b762": "/film/video/festival/lipsync-vera-and-jack-did-you-find-anything-1.mp4",
   "nw_b773": "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-1.mp4",
-  "nw_b776": "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-4.mp4",
-  "nw_b789": "/film/video/festival/lipsync-mrnoda-we-re-closed-1.mp4",
-  "nw_cut_inn-raid_b1": "/film/video/festival/lipsync-mrnoda-we-re-closed-2.mp4",
-  "nw_cut_inn-raid_b2": "/film/video/festival/lipsync-mrnoda-we-re-closed-3.mp4",
-  "nw_cut_inn-raid_b3": "/film/video/festival/lipsync-mrnoda-we-re-closed-4.mp4",
-  "nw_cut_inn-raid_b4": "/film/video/festival/lipsync-mrnoda-we-re-closed-5.mp4",
-  "nw_cut_inn-raid_b5": "/film/video/festival/lipsync-mrnoda-we-re-closed-6.mp4",
-  "nw_b802": "/film/video/festival/lipsync-mrnoda-we-re-closed-7.mp4"
+  "nw_b776": "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-4.mp4"
  },
  "sfx": [
   {
@@ -5249,9 +5242,6 @@
   },
   "ac_vox_405": {
    "offsetMs": 488
-  },
-  "ac_vox_415": {
-   "offsetMs": 142
   }
  },
  "voiceGainDb": {
@@ -7659,39 +7649,6 @@
     }
    ]
   },
-  "/film/video/festival/lipsync-mrnoda-we-re-closed-1.mp4": {
-   "shot": "nw_b789",
-   "lines": []
-  },
-  "/film/video/festival/lipsync-mrnoda-we-re-closed-2.mp4": {
-   "shot": "nw_cut_inn-raid_b1",
-   "lines": []
-  },
-  "/film/video/festival/lipsync-mrnoda-we-re-closed-3.mp4": {
-   "shot": "nw_cut_inn-raid_b2",
-   "lines": []
-  },
-  "/film/video/festival/lipsync-mrnoda-we-re-closed-4.mp4": {
-   "shot": "nw_cut_inn-raid_b3",
-   "lines": []
-  },
-  "/film/video/festival/lipsync-mrnoda-we-re-closed-5.mp4": {
-   "shot": "nw_cut_inn-raid_b4",
-   "lines": []
-  },
-  "/film/video/festival/lipsync-mrnoda-we-re-closed-6.mp4": {
-   "shot": "nw_cut_inn-raid_b5",
-   "lines": []
-  },
-  "/film/video/festival/lipsync-mrnoda-we-re-closed-7.mp4": {
-   "shot": "nw_b802",
-   "lines": [
-    {
-     "voice": "/film/voice/s40/178-mrnoda-we-re-closed.mp3",
-     "atMs": 142
-    }
-   ]
-  },
   "/film/video/festival/lipsync-mrs-noda-my-husband.mp4": {
    "shot": "nw_b818",
    "lines": [
@@ -9237,14 +9194,7 @@
   "nw_b762": 481,
   "nw_b773": 105,
   "nw_b774": 80,
-  "nw_b776": 128,
-  "nw_b789": 97,
-  "nw_cut_inn-raid_b1": 72,
-  "nw_cut_inn-raid_b2": 71,
-  "nw_cut_inn-raid_b3": 57,
-  "nw_cut_inn-raid_b4": 59,
-  "nw_cut_inn-raid_b5": 16,
-  "nw_b802": 53
+  "nw_b776": 128
  },
  "lCuts": [
   "ac_vox_656"
@@ -9464,9 +9414,7 @@
   "nw_b780~fc1": 141,
   "nw_b783": 361,
   "nw_b787": 135,
-  "nw_b789": 97,
   "nw_b8": 65,
-  "nw_b802": 53,
   "nw_b818": 77,
   "nw_b847": 97,
   "nw_b865": 95,
@@ -9491,11 +9439,6 @@
   "nw_b991~fc1": 242,
   "nw_b996": 259,
   "nw_b996~fc1": 149,
-  "nw_cut_inn-raid_b1": 72,
-  "nw_cut_inn-raid_b2": 71,
-  "nw_cut_inn-raid_b3": 57,
-  "nw_cut_inn-raid_b4": 59,
-  "nw_cut_inn-raid_b5": 16,
   "nw_dc_intro_1": 190,
   "nw_dc_logo_1": 238,
   "nw_song_b14": 120,
