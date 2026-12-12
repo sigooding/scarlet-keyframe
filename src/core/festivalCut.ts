@@ -882,6 +882,9 @@ function finish(
   // Music or ambience the export lays across a retimed shot plays on, or is trimmed, by the time the shot gained or
   // lost, so it still ends on the same picture; one that ended in the time a shorter shot lost ends with the shot.
   // (Voices and effects belong to their own shots and move with them.)
+  // A clip that ends exactly on a retimed shot's old end ends in that shot, not past it: compare past the float noise
+  // of adding up the shots' starts (the inn's ambience once gained the next shot's 2 frames by 0.0000000003 ms).
+  const NOISE_MS = 1e-6;
   const acrossRetimed = (clip: AudioClip): number => {
     if (clip.lane !== "music" && clip.lane !== "ambience") return 0;
     const from = (startMs.get(clip.anchorId) ?? NaN) + clip.offsetMs;
@@ -892,8 +895,8 @@ function finish(
       const wasEnd = (startMs.get(id) ?? 0) + shot.wasMs - from;
       const nowEnd = wasEnd + shot.deltaMs;
       const end = clip.durationMs + delta;
-      if (wasEnd > 0 && end > wasEnd) delta += shot.deltaMs;
-      else if (shot.deltaMs < 0 && nowEnd >= 0 && end > nowEnd) delta += nowEnd - end;
+      if (wasEnd > 0 && end > wasEnd + NOISE_MS) delta += shot.deltaMs;
+      else if (shot.deltaMs < 0 && nowEnd >= 0 && end > nowEnd + NOISE_MS) delta += nowEnd - end;
     }
     return Math.round(delta);
   };

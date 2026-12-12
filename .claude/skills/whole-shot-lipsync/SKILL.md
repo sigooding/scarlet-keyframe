@@ -241,20 +241,22 @@ Every shot is then described in words: what it frames, where it cuts, how the ca
   4. `creative_connect_flow_nodes`: each picture to `reference_images`, the track to `reference_audios`.
   5. `creative_update_node` with the prompt as a parts list: text parts, and `image_reference` / `audio_reference` parts naming each reference's node id.
   6. `creative_run_flow_nodes` with `estimate_only`, then for real. Poll `creative_get_flow_run_status`, and download from `creative_get_generations`' `full_res_url`.
-- **Length and render time:** `duration_secs` lists 5, 10, 15, 20, 30 and 45, but other whole seconds work too (14, 16, 19, 26, 29 and 33 have). 15 s took about 15 minutes to render, 30 s about 23, 33 s about 28. Both 45 s tries of scene 98 failed with "Timed out while processing" after about 30 minutes, but the inn's 44 s take A finished in about 13. So a long take can work; if one times out, split the exchange where one speaker hands over to the other.
+- **Length and render time:** `duration_secs` lists 5, 10, 15, 20, 30 and 45, but other whole seconds work too (14, 16, 19, 26, 29 and 33 have). 15 s took about 15 minutes to render, 30 s about 23 (the inn's take C about 24), 33 s about 28. Both 45 s tries of scene 98 failed with "Timed out while processing" after about 30 minutes, but the inn's 44 s take A finished in about 13. So a long take can work; if one times out, split the exchange where one speaker hands over to the other.
 - **Price:** about 606 credits a second at 720p: 8,483 for 14 s, 18,178 for 30 s, 19,996 for 33 s. The estimate is the price. Its first takes were charged half that, until partway through the 12 Dec batch, so count the full rate.
 - **Prompt:** as for MiniMax ("One generation per exchange"): what happens, the place, the people, each reference's job, then `Shot N [a-bs]:` for every shot, with every phrase timed and the camera written out. Then the sound, and "keep the faces, hair and clothes exactly as in the references". Worked prompts, with their results, are in `examples/` beside this skill.
-- **Cuts land within 0.1 s of the times asked:**
+- **Cuts land within 0.1 s of the times asked**, unless an action in the shot runs long (the inn's stairs climb took 1.07 s more, and that cut came that much later):
 
   | Take | Asked (s) | Came (s) |
   |---|---|---|
   | b251 | 2.0, 6.3, 8.4 | 2.04, 6.38, 8.42 |
   | scene 98 take 3 | 2.9, 7.1, 21.9 | 2.92, 7.17, 21.92 |
   | scene 98 take 1 | 11.6, 20.45, 25.9 | 11.67, 20.42, 25.92 |
+  | inn take A | 8.9, 19.1, 36.4 | 8.92, 20.17, 36.42 |
+  | inn take C | 3.8, 7.0, 15.1 | 3.88, 7.04, 15.17 |
 
   `scripts/fit-to-take/cuts.py <take> <expected s>...` measures them, and `review.py <take> <sheet.jpg> <times>...` makes a contact sheet for checking the rooms, faces and props by eye.
 - **Its sound moves the lines.** HappyWan follows the track, but its sound is its own:
-  - words land 0.1 to 0.8 s from the track's times;
+  - words land 0.1 to 1.3 s from the track's times, early or late (up to 0.8 s in scene 98, up to 1.3 s at the inn);
   - a line can come out shorter, or re-voiced (s6a's "I speak Japanese").
 
   The lips follow its own sound. So the film's lines move to the take, not the other way round.

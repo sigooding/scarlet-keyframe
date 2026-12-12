@@ -4482,7 +4482,10 @@
   "nw_b748": "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-2.mp4",
   "nw_b749": "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-3.mp4",
   "nw_b750": "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-4.mp4",
-  "nw_b755": "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-5.mp4"
+  "nw_b755": "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-5.mp4",
+  "nw_b778": "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-1.mp4",
+  "nw_b779": "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-2.mp4",
+  "nw_b783": "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-5.mp4"
  },
  "sfx": [
   {
@@ -5193,6 +5196,22 @@
    "offsetMs": 1305,
    "src": "/film/voice/s33/208-mrsnoda-if-it-s-too-steamy-the-repaced.mp3",
    "durationMs": 5120
+  },
+  "ac_vox_407": {
+   "offsetMs": 518
+  },
+  "ac_vox_408": {
+   "offsetMs": 2685
+  },
+  "ac_vox_409": {
+   "offsetMs": 4205,
+   "src": "/film/voice/s37/211-mrsnoda-then-you-ll-understand-why-i-repaced.mp3",
+   "durationMs": 3270
+  },
+  "ac_vox_410": {
+   "offsetMs": 3278,
+   "src": "/film/voice/s37/211-mrsnoda-sorry-about-the-truck-he-parks-repaced.mp3",
+   "durationMs": 9360
   }
  },
  "voiceGainDb": {
@@ -5899,8 +5918,14 @@
     {
      "from": 0,
      "to": 54,
-     "picture": "video:/film/video/festival/lipsync-mrs-noda-don-t-tell-my-husband.mp4",
+     "picture": "video:/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-3.mp4",
      "text": "Mrs. noda: Don't tell my husband."
+    },
+    {
+     "from": 54,
+     "to": 195,
+     "picture": "video:/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-4.mp4",
+     "text": "Don't tell my husband."
     }
    ]
   },
@@ -7562,15 +7587,6 @@
     }
    ]
   },
-  "/film/video/festival/lipsync-mrs-noda-don-t-tell-my-husband.mp4": {
-   "shot": "nw_b780",
-   "lines": [
-    {
-     "voice": "/film/voice/s37/211-mrsnoda-don-t-tell-my-husband.mp3",
-     "atMs": 0
-    }
-   ]
-  },
   "/film/video/festival/lipsync-mrs-noda-my-husband.mp4": {
    "shot": "nw_b818",
    "lines": [
@@ -7629,6 +7645,45 @@
     {
      "voice": "/film/voice/s33/208-mrsnoda-if-it-s-too-steamy-the-repaced.mp3",
      "atMs": 1305
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-1.mp4": {
+   "shot": "nw_b778",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-2.mp4": {
+   "shot": "nw_b779",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-3.mp4": {
+   "shot": "nw_b780",
+   "lines": [
+    {
+     "voice": "/film/voice/s37/211-mrsnoda-don-t-tell-my-husband.mp3",
+     "atMs": 518
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-4.mp4": {
+   "shot": "nw_b780~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s37/211-jack-i-quit.mp3",
+     "atMs": 435
+    },
+    {
+     "voice": "/film/voice/s37/211-mrsnoda-then-you-ll-understand-why-i-repaced.mp3",
+     "atMs": 1955
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-5.mp4": {
+   "shot": "nw_b783",
+   "lines": [
+    {
+     "voice": "/film/voice/s37/211-mrsnoda-sorry-about-the-truck-he-parks-repaced.mp3",
+     "atMs": 3278
     }
    ]
   },
@@ -8935,6 +8990,49 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b780": {
+   "captions": [
+    {
+     "text": "Don't tell my husband.",
+     "inFrame": 12,
+     "outFrame": 62,
+     "speaker": "MRS. NODA",
+     "isNarration": false
+    },
+    {
+     "text": "I quit.",
+     "inFrame": 69,
+     "outFrame": 101,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "Then you'll understand why I don't want him to know.",
+     "inFrame": 101,
+     "outFrame": 195,
+     "speaker": "MRS. NODA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b783": {
+   "captions": [
+    {
+     "text": "Sorry about the truck. He parks it like he's drunk.",
+     "inFrame": 79,
+     "outFrame": 183,
+     "speaker": "MRS. NODA",
+     "isNarration": false
+    },
+    {
+     "text": "He's never drunk. The keys are always in it. Who would steal that?",
+     "inFrame": 183,
+     "outFrame": 313,
+     "speaker": "MRS. NODA",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
@@ -8958,7 +9056,11 @@
   "nw_b748": 58,
   "nw_b749": 270,
   "nw_b750": 390,
-  "nw_b755": 183
+  "nw_b755": 183,
+  "nw_b778": 93,
+  "nw_b779": 76,
+  "nw_b780": 195,
+  "nw_b783": 357
  },
  "lCuts": [
   "ac_vox_656"
@@ -9164,7 +9266,11 @@
   "nw_b755": 183,
   "nw_b76": 119,
   "nw_b774": 56,
+  "nw_b778": 93,
+  "nw_b779": 76,
   "nw_b780": 54,
+  "nw_b780~fc1": 141,
+  "nw_b783": 357,
   "nw_b787": 135,
   "nw_b8": 65,
   "nw_b818": 77,

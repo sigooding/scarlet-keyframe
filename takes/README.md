@@ -1,6 +1,6 @@
 # Raw takes
 
-Every video take made for the Festival Cut that isn't wholly in the film: 184 files, 895 MB. They're kept so none is lost (the user, Dec 2026: "don't lose any clips they still maybe useable - make sure all are saved"). The app never loads them: the film plays only what's in `public/`.
+Every video take made for the Festival Cut that isn't wholly in the film: 185 files, 895 MB. They're kept so none is lost (the user, Dec 2026: "don't lose any clips they still maybe useable - make sure all are saved"). The app never loads them: the film plays only what's in `public/`.
 
 - **Kept here:** takes left out, other takes of the same shot, tests, takes still waiting for a verdict, and raw takes longer than the film's copy (the extra frames help when a shot is fitted to its take).
 - **Not kept twice:** a take the film holds whole, in `public/film/video/festival/` or `public/yunas-revenge/video/`. They're listed at the bottom.
@@ -27,7 +27,7 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 | [`trailer/`](#trailer) | 12 | 70.0 MB | 6 Dec to 7 Dec 2026 | MiniMax takes made for the trailer, as the model returned them. The trailer's cut plays from `public/yunas-revenge/video/`. |
 | [`model-tests/`](#model-tests) | 16 | 64.8 MB | 23 Nov to 25 Nov 2026 | Model tests from November 2026. In the names: k4 Kling 4, k3pro Kling 3 Pro, k26pro Kling 2.6 Pro, ltx LTX 2 Fast, g and gem Gemini Omni, minimax MiniMax H3 Max; `ab-veo` is a Veo take tried against Kling. |
 | [`motion-clips/`](#motion-clips) | 49 | 149.1 MB | 22 Nov to 28 Nov 2026 | Motion clips for shots without dialogue, mostly from November 2026, as the model returned them: alternates, and raw takes longer than the film's copy. |
-| [`lip-sync/`](#lip-sync) | 42 | 48.3 MB | 23 Nov to 4 Dec 2026 | Lip-sync takes from November and December 2026 that aren't wholly in the film: other takes of the same line, tests, and short takes that might be the film's own. |
+| [`lip-sync/`](#lip-sync) | 43 | 49.1 MB | 23 Nov to 12 Dec 2026 | Lip-sync takes from November and December 2026 that aren't wholly in the film: other takes of the same line, tests, and short takes that might be the film's own. |
 | [`scene-2/`](#scene-2) | 5 | 13.5 MB | 29 Nov 2026 | Takes made for scene 2. |
 | [`scene-4/`](#scene-4) | 1 | 7.1 MB | 3 Dec 2026 | Scene 4: Vera's voicemail, the first MiniMax H3 test. |
 | [`scene-14a/`](#scene-14a) | 2 | 33.3 MB | 29 Nov 2026 | Takes made for scene 14a. |
@@ -286,6 +286,7 @@ Lip-sync takes from November and December 2026 that aren't wholly in the film: o
 | [`ls5-raw-nw_b736.mp4`](lip-sync/ls5-raw-nw_b736.mp4) | 5.8 s | 4.5 MB | 1920×1080 | yes | not found in the film | `lipsync-mrssakai-quiet-grief`, `lipsync-mrssakai-when-the-doctor-told-him` |
 | [`rawcheck-b866-raw.mp4`](lip-sync/rawcheck-b866-raw.mp4) | 8.0 s | 2.2 MB | 1920×1080 | no | raw download of a take in the film |  |
 | [`rawcheck-vera-why-raw.mp4`](lip-sync/rawcheck-vera-why-raw.mp4) | 3.9 s | 6.6 MB | 1920×1080 | yes | raw download of a take in the film | `lipsync-vera-why-didnt-you-tell-me` |
+| [`replaced-lipsync-mrs-noda-don-t-tell-my-husband.mp4`](lip-sync/replaced-lipsync-mrs-noda-don-t-tell-my-husband.mp4) | 1.8 s | 0.8 MB | 1920×1080 | no | the film's clip from 25 Nov 2026, replaced on 12 Dec 2026 by the inn's back-porch take (HappyWan, take C) |  |
 
 ## scene-2
 
@@ -364,7 +365,7 @@ Short test renders.
 
 ## Raw takes the film holds whole (not kept twice)
 
-101 raw takes. Each name is the take's scratch name; the film's copy is on the right.
+102 raw takes. Each name is the take's scratch name; the film's copy is on the right.
 
 <details><summary>Show the list</summary>
 
@@ -471,6 +472,7 @@ Short test renders.
 | `hw/dlb/s83/take.mp4` | `film/video/festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-1.mp4`, `film/video/festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-2.mp4` |
 | `r2/dl/take.mp4` | `film/video/festival/lipsync-vera-and-jack-thats-us.mp4` |
 | `inn/dlA/take.mp4` | `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-1.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-2.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-3.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-4.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-5.mp4` |
+| `inn/dlC/take.mp4` | `film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-1.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-2.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-3.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-4.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-5.mp4` |
 
 </details>
 
