@@ -1,6 +1,6 @@
 # Raw takes
 
-Every video take made for the Festival Cut that isn't wholly in the film: 175 files, 774 MB. They're kept so none is lost (the user, Dec 2026: "don't lose any clips they still maybe useable - make sure all are saved"). The app never loads them: the film plays only what's in `public/`.
+Every video take made for the Festival Cut that isn't wholly in the film: 185 files, 895 MB. They're kept so none is lost (the user, Dec 2026: "don't lose any clips they still maybe useable - make sure all are saved"). The app never loads them: the film plays only what's in `public/`.
 
 - **Kept here:** takes left out, other takes of the same shot, tests, takes still waiting for a verdict, and raw takes longer than the film's copy (the extra frames help when a shot is fitted to its take).
 - **Not kept twice:** a take the film holds whole, in `public/film/video/festival/` or `public/yunas-revenge/video/`. They're listed at the bottom.
@@ -16,6 +16,8 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 
 | Folder | Files | Size | Made | What it is |
 |---|---:|---:|---|---|
+| [`happywan-batch/`](#happywan-batch) | 2 | 37.5 MB | 12 Dec 2026 | HappyWan takes from the 12 Dec 2026 batch that the film doesn't hold whole. The other six are in the film whole, so they aren't kept twice. |
+| [`happywan-tests/`](#happywan-tests) | 7 | 83.4 MB | 12 Dec 2026 | HappyWan's first takes, of scene 98 (the rooftop), and two Nano Banana 3 pictures made for them. None is in the film yet: they're waiting for the user's verdict. |
 | [`minimax-batch-5/`](#minimax-batch-5) | 8 | 84.4 MB | 7 Dec 2026 | MiniMax H3 takes sent to the user for review in December 2026, still waiting for a verdict. None is in the film yet. |
 | [`minimax-route-2-tests/`](#minimax-route-2-tests) | 2 | 40.3 MB | 7 Dec 2026 | 15 s MiniMax H3 test takes made from only the room and the characters (7 Dec 2026). A was left out of the film; C is in it, but its last 0.4 s isn't. B is in the film whole, so it isn't kept twice. |
 | [`minimax-batch-4/`](#minimax-batch-4) | 6 | 56.5 MB | 4 Dec 2026 | MiniMax H3, batch four: takes left out, alternates, and takes longer than the film's copy. |
@@ -25,7 +27,7 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 | [`trailer/`](#trailer) | 12 | 70.0 MB | 6 Dec to 7 Dec 2026 | MiniMax takes made for the trailer, as the model returned them. The trailer's cut plays from `public/yunas-revenge/video/`. |
 | [`model-tests/`](#model-tests) | 16 | 64.8 MB | 23 Nov to 25 Nov 2026 | Model tests from November 2026. In the names: k4 Kling 4, k3pro Kling 3 Pro, k26pro Kling 2.6 Pro, ltx LTX 2 Fast, g and gem Gemini Omni, minimax MiniMax H3 Max; `ab-veo` is a Veo take tried against Kling. |
 | [`motion-clips/`](#motion-clips) | 49 | 149.1 MB | 22 Nov to 28 Nov 2026 | Motion clips for shots without dialogue, mostly from November 2026, as the model returned them: alternates, and raw takes longer than the film's copy. |
-| [`lip-sync/`](#lip-sync) | 42 | 48.3 MB | 23 Nov to 4 Dec 2026 | Lip-sync takes from November and December 2026 that aren't wholly in the film: other takes of the same line, tests, and short takes that might be the film's own. |
+| [`lip-sync/`](#lip-sync) | 43 | 49.1 MB | 23 Nov to 12 Dec 2026 | Lip-sync takes from November and December 2026 that aren't wholly in the film: other takes of the same line, tests, and short takes that might be the film's own. |
 | [`scene-2/`](#scene-2) | 5 | 13.5 MB | 29 Nov 2026 | Takes made for scene 2. |
 | [`scene-4/`](#scene-4) | 1 | 7.1 MB | 3 Dec 2026 | Scene 4: Vera's voicemail, the first MiniMax H3 test. |
 | [`scene-14a/`](#scene-14a) | 2 | 33.3 MB | 29 Nov 2026 | Takes made for scene 14a. |
@@ -33,6 +35,36 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 | [`scene-68/`](#scene-68) | 4 | 14.3 MB | 29 Nov 2026 | Takes made for scene 68. |
 | [`scene-80/`](#scene-80) | 4 | 2.8 MB | 29 Nov 2026 | Takes made for scene 80. |
 | [`other/`](#other) | 5 | 8.8 MB | 25 Nov to 3 Dec 2026 | Short test renders. |
+
+## happywan-batch
+
+HappyWan (`happy-wan`, 720p) takes from the 12 Dec 2026 batch, each made from the shots' own boards and one track of the exchange (ElevenLabs flow `EEx0NvuooI4kEnu1C2ni`). The film doesn't hold these two whole. The batch's other six are in the film whole, so they aren't kept twice (see the list at the bottom).
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`s6a-b119-b122-tea-29s.mp4`](happywan-batch/s6a-b119-b122-tea-29s.mp4) | 29.0 s | 19.6 MB | 1280×720 | yes | longer than the film's copy (29.0 s; the film uses 28.5 s) | `lipsync-vera-and-ishida-i-speak-japanese-1` to `-4` |
+| ↳ | | | | | Vera and Ishida over the tea (scene 6). The film uses its first 28.54 s over nw_b119 to nw_b122. Generation `fwiGMotEvyzPFUUKobWc`. | |
+| [`s62b-b1025-b1027-ten-oclock-19s.mp4`](happywan-batch/s62b-b1025-b1027-ten-oclock-19s.mp4) | 19.0 s | 17.9 MB | 1280×720 | yes | longer than the film's copy (19.0 s; the film uses 10.4 s) | `lipsync-vera-and-jack-the-old-hotel` |
+| ↳ | | | | | Jack and Vera at the crossing (scene 62). The film uses only its last 10.38 s, from 8.67 s, over nw_b1027. Its first shot, Jack's "I know. There's something I need to tell you…" over nw_b1025, isn't in the film. Generation `zlJaz5UvJhS3JaiTrs1G`. | |
+
+## happywan-tests
+
+HappyWan (`happy-wan`, 720p) takes of scene 98, the rooftop (12 Dec 2026), made from the shots' own boards and one track of the exchange (ElevenLabs flow `H4VmSQvv1nmLskgpaaYh`). None is in the film yet: they're waiting for the user's verdict. Two 45 s takes of the same scene timed out on ElevenLabs and made nothing.
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`s98-b1617-b1622-take1-30s.mp4`](happywan-tests/s98-b1617-b1622-take1-30s.mp4) | 30.0 s | 24.6 MB | 1280×720 | yes | waiting for a verdict |  |
+| ↳ | | | | | Take 1, over nw_b1617 and nw_b1622 up to its frame 397 (split the shot there; take 2 covers the rest). The user said its lip tracking was out. Generation `YEBNIaNQbWvVXJQAnHQZ`. | |
+| [`s98-b1617-b1622-take1-30s-vera-resynced.mp4`](happywan-tests/s98-b1617-b1622-take1-30s-vera-resynced.mp4) | 30.0 s | 11.3 MB | 1280×720 | yes | waiting for a verdict |  |
+| ↳ | | | | | Take 1 with its first 12.5 s replaced by the Sync 2 Pro re-sync below, spliced at frame 280. | |
+| [`s98-take1-first-12.5s-sync2pro.mp4`](happywan-tests/s98-take1-first-12.5s-sync2pro.mp4) | 12.5 s | 4.7 MB | 1280×720 | yes | the re-sync used in the fixed take 1 |  |
+| ↳ | | | | | Sync 2 Pro's re-sync of take 1's first 12.5 s. Generation `eHaoFAAsqDWRLxtCZsjr` (3,155 credits). | |
+| [`s98-b1622-b1627-take2-15s.mp4`](happywan-tests/s98-b1622-b1627-take2-15s.mp4) | 15.0 s | 12.7 MB | 1280×720 | yes | waiting for a verdict |  |
+| ↳ | | | | | Take 2, over the end of nw_b1622 (nw_b1622~fc1) and nw_b1627. Generation `BC8sGP27qHBy4I1NAytr`. | |
+| [`s98-b1637-b1648-take3-33s.mp4`](happywan-tests/s98-b1637-b1648-take3-33s.mp4) | 33.0 s | 28.6 MB | 1280×720 | yes | waiting for a verdict |  |
+| ↳ | | | | | Take 3, over nw_b1637 to nw_b1648; it would replace `alive-s98-they-watch-it-pass`. Cuts at 2.92, 7.17 and 21.92 s (asked for 2.9, 7.1 and 21.9), and its sound is the track. Generation `GWQGXxbayR8itqQtJrAF` (9,998 credits). | |
+
+Also here: `s98-jack-left-nano-banana-a.jpg` and `s98-jack-left-nano-banana-b.jpg`, two Nano Banana 3 edits of a scene 98 board with Jack moved to the left, made as references for these takes.
 
 ## minimax-batch-5
 
@@ -254,6 +286,7 @@ Lip-sync takes from November and December 2026 that aren't wholly in the film: o
 | [`ls5-raw-nw_b736.mp4`](lip-sync/ls5-raw-nw_b736.mp4) | 5.8 s | 4.5 MB | 1920×1080 | yes | not found in the film | `lipsync-mrssakai-quiet-grief`, `lipsync-mrssakai-when-the-doctor-told-him` |
 | [`rawcheck-b866-raw.mp4`](lip-sync/rawcheck-b866-raw.mp4) | 8.0 s | 2.2 MB | 1920×1080 | no | raw download of a take in the film |  |
 | [`rawcheck-vera-why-raw.mp4`](lip-sync/rawcheck-vera-why-raw.mp4) | 3.9 s | 6.6 MB | 1920×1080 | yes | raw download of a take in the film | `lipsync-vera-why-didnt-you-tell-me` |
+| [`replaced-lipsync-mrs-noda-don-t-tell-my-husband.mp4`](lip-sync/replaced-lipsync-mrs-noda-don-t-tell-my-husband.mp4) | 1.8 s | 0.8 MB | 1920×1080 | no | the film's clip from 25 Nov 2026, replaced on 12 Dec 2026 by the inn's back-porch take (HappyWan, take C) |  |
 
 ## scene-2
 
@@ -332,7 +365,7 @@ Short test renders.
 
 ## Raw takes the film holds whole (not kept twice)
 
-93 raw takes. Each name is the take's scratch name; the film's copy is on the right.
+102 raw takes. Each name is the take's scratch name; the film's copy is on the right.
 
 <details><summary>Show the list</summary>
 
@@ -431,6 +464,15 @@ Short test renders.
 | `t6/takes/B-s9-okada-rain.mp4` | `film/video/festival/lipsync-vera-and-okada-the-hair-clip.mp4` |
 | `test2/listen.mp4` | `film/video/festival/lipsync-jack-listening-his-silence.mp4` |
 | `test2/two.mp4` | `film/video/festival/lipsync-jack-and-mara-prove-it.mp4` |
+| `hw/dlb/s6b/take.mp4` | `film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-1.mp4`, `film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-2.mp4`, `film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-3.mp4`, `film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-4.mp4`, `film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-5.mp4` |
+| `hw/dlb/s6c/take.mp4` | `film/video/festival/lipsync-vera-and-ishida-stop-saying-that-1.mp4`, `film/video/festival/lipsync-vera-and-ishida-stop-saying-that-2.mp4` |
+| `hw/dlb/s10/take.mp4` | `film/video/festival/lipsync-vera-and-jack-depends-whos-calling-1.mp4`, `film/video/festival/lipsync-vera-and-jack-depends-whos-calling-2.mp4` |
+| `hw/dlb/s20b/take.mp4` | `film/video/festival/lipsync-mara-he-wrote-to-vera.mp4` |
+| `hw/dlb/s62a/take.mp4` | `film/video/festival/lipsync-jack-and-vera-like-a-date-1.mp4`, `film/video/festival/lipsync-jack-and-vera-like-a-date-2.mp4`, `film/video/festival/lipsync-jack-and-vera-like-a-date-3.mp4` |
+| `hw/dlb/s83/take.mp4` | `film/video/festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-1.mp4`, `film/video/festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-2.mp4` |
+| `r2/dl/take.mp4` | `film/video/festival/lipsync-vera-and-jack-thats-us.mp4` |
+| `inn/dlA/take.mp4` | `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-1.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-2.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-3.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-4.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-5.mp4` |
+| `inn/dlC/take.mp4` | `film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-1.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-2.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-3.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-4.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-5.mp4` |
 
 </details>
 

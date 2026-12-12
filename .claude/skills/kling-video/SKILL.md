@@ -222,7 +222,7 @@ Not on offer through the ElevenLabs connector (Nov 2026): Kling 4 Flash, the che
 - Describe one action and give it an end point ("…then settle", "…let them fall closed behind them"). Open-ended motion is what drifts.
 - For Kling 3 Pro and 2.6 Pro, also send `negative_prompt`: `camera movement, zoom, morphing, warping, distorted hands, extra fingers, flicker, new people, text, cartoon`. Kling 4 has no negative prompt, so say what stays the same instead.
 - Name the people as they are in the frame ("the old woman at the stove", "Vera and Jack at the counter"), and keep the prompt under about 80 words.
-- **Outside, mention the rain** (the user's rule, Dec 2026). Say it is falling and the street is wet and shining, and when the clip makes its own sound, ask for rain in it. Where the story has the rain stopped (scene 98), say that: wet streets, puddles, dripping eaves.
+- **Outside, mention the rain** (the user's rule, Dec 2026). Say it is falling and the street is wet and shining, and when the clip makes its own sound, ask for rain in it. Scene 98 has no rain (the user, Dec 2026: "no rain on that scene"): none falling and none in the sound, the rooftop as its pictures show it.
 
 ## Sound
 

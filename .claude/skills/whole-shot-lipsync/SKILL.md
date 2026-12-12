@@ -41,7 +41,7 @@ It holds every on-camera speaker's lines at their film times, with room tone bet
   - With two speakers, name both and say who says what, when ("Mara says… Vera says…"), each line timed.
   - It can cut away to an object mid-line (the phone, with "MARA" legible on its screen): the voice runs on over it.
   - **Say where it is: city, country, district.** "A commuter train on a rainy day" drew British suburbs past the window; the film is in Tokyo. Write "a Tokyo commuter train, the grey Japanese suburbs of west Tokyo sliding past" (the user's note, Dec 2026).
-  - **Mention the rain in every outside shot** (the user's rule, Dec 2026). Say it is falling and the street is wet and shining ("rain falls past the arch", "the road shining wet"), and put rain in the Audio line. Where the story has the rain stopped (scene 98), say that: wet streets, puddles, dripping eaves.
+  - **Mention the rain in every outside shot** (the user's rule, Dec 2026). Say it is falling and the street is wet and shining ("rain falls past the arch", "the road shining wet"), and put rain in the Audio line. Scene 98 has no rain (the user, Dec 2026: "no rain on that scene"): none falling and none in the sound, the rooftop as its pictures show it.
   - **A parked car: "stationary" is not enough.** Without it, batch one's b423 drove off down the street. In batch two the prompt said "the car is parked with the engine off and stays completely stationary the whole time: it never moves, nothing outside slides past the windows", and four of the five car takes still moved. The user rejected all four:
     - a view through the windscreen showed the road scrolling past;
     - in a two-shot from the front, the street slid by behind the car as if it were being tracked.
@@ -219,6 +219,67 @@ Every shot is then described in words: what it frames, where it cuts, how the ca
   - The film plays the take muted over its own voices, so the line went 0.55 s earlier to meet his lips: a `clipPatches` offset, with its subtitle moved in `textPatches`.
   - `sync_check.py` shows such a line as unmatched windows. Run it again with `--range 1.5` and it prints how far the words moved.
 - **The model can add sound where the track has none:** a murmur on the phone while Vera listens. It doesn't matter in a muted clip, but check that the listener's mouth stays shut there (it did).
+
+**The HappyWan test (Dec 2026): the user's best method yet.** One 14 s HappyWan take of s10 b251 (Vera's old photograph falls face up on Jack's desk), 8,483 credits. The model got only three pictures: the empty office (`public/film/img/sets/jack-office-night/wide.jpg`) and the two cast heads (`cast/nw_vera/coat-head.jpg`, `cast/nw_jack/coat-head.jpg`). The four shots were described in words: an overhead insert of the desk, Vera's close-up, Jack's close-up, Vera again. The user: "thats the best video method we have used to date its really good".
+- **Cuts:** 2.04, 6.38 and 8.42 s, against 2.0, 6.3 and 8.4 asked.
+- **Faces and place:** the faces matched the cast pictures in every shot. The lamp, phone, window and rain matched the empty set. The photograph, envelope, photo-booth strip and red bird clip came out as described.
+- **Lips:** in step with the take's own sound (`lips_by_shot.py` r 0.81, 0.94, 0.84).
+- **Lines:** HappyWan moved them: Vera's first line 0.83 s late, the others 0.1–0.6 s. The film's lines were moved to the take (see "HappyWan" below).
+- **Why it worked:**
+  - The empty set was cut from the film's own picture with Nano Banana 3, so no board's mistakes came with it.
+  - The cast pictures are on plain grey, each with its job: "a locked reference for her face, hair, black coat and cream roll-neck. Use it only for her, never for its plain grey studio background."
+  - Every shot, cut, phrase and prop was written out.
+- **The prompt** is the model for the next ones: it's in `examples/happywan-route2-s10-b251.md`, beside this skill, with the references it named. Empty sets and cast pictures are indexed in `public/film/img/sets/` and `public/film/img/cast/`. Make the missing ones with Nano Banana 3 before a scene's take: the edit prompt is "Edit the provided image. Change: … Keep exactly the same: … Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly." The roadside inn's six rooms and Mrs. Noda were made that way, 153 credits a picture (204 with two references).
+
+### HappyWan: long takes with cuts (tested Dec 2026)
+
+`happy-wan` is on the full ElevenLabs connector. One take runs 2 to 45 s, from up to 50 reference pictures and 10 audio references. It cuts where the prompt says and lip-syncs everyone on camera to the track.
+- **On a flow:**
+  1. `creative_create_flow`.
+  2. `creative_attach_reference_file` for each picture and the track, from raw.githubusercontent.com URLs at a commit.
+  3. `creative_add_flow_node` with `node_type: "video-generation"`, `model_id: "happy-wan"` and `model_parameters: {"resolution": "720p", "aspect_ratio": "16:9", "duration_secs": N, "generate_audio": true}`.
+  4. `creative_connect_flow_nodes`: each picture to `reference_images`, the track to `reference_audios`.
+  5. `creative_update_node` with the prompt as a parts list: text parts, and `image_reference` / `audio_reference` parts naming each reference's node id.
+  6. `creative_run_flow_nodes` with `estimate_only`, then for real. Poll `creative_get_flow_run_status`, and download from `creative_get_generations`' `full_res_url`.
+- **Length and render time:** `duration_secs` lists 5, 10, 15, 20, 30 and 45, but other whole seconds work too (14, 16, 19, 26, 29 and 33 have). 15 s took about 15 minutes to render, 30 s about 23 (the inn's take C about 24), 33 s about 28. Both 45 s tries of scene 98 failed with "Timed out while processing" after about 30 minutes, but the inn's 44 s take A finished in about 13. So a long take can work; if one times out, split the exchange where one speaker hands over to the other.
+- **Price:** about 606 credits a second at 720p: 8,483 for 14 s, 18,178 for 30 s, 19,996 for 33 s. The estimate is the price. Its first takes were charged half that, until partway through the 12 Dec batch, so count the full rate.
+- **Prompt:** as for MiniMax ("One generation per exchange"): what happens, the place, the people, each reference's job, then `Shot N [a-bs]:` for every shot, with every phrase timed and the camera written out. Then the sound, and "keep the faces, hair and clothes exactly as in the references". Worked prompts, with their results, are in `examples/` beside this skill.
+- **Cuts land within 0.1 s of the times asked**, unless an action in the shot runs long (the inn's stairs climb took 1.07 s more, and that cut came that much later):
+
+  | Take | Asked (s) | Came (s) |
+  |---|---|---|
+  | b251 | 2.0, 6.3, 8.4 | 2.04, 6.38, 8.42 |
+  | scene 98 take 3 | 2.9, 7.1, 21.9 | 2.92, 7.17, 21.92 |
+  | scene 98 take 1 | 11.6, 20.45, 25.9 | 11.67, 20.42, 25.92 |
+  | inn take A | 8.9, 19.1, 36.4 | 8.92, 20.17, 36.42 |
+  | inn take C | 3.8, 7.0, 15.1 | 3.88, 7.04, 15.17 |
+
+  `scripts/fit-to-take/cuts.py <take> <expected s>...` measures them, and `review.py <take> <sheet.jpg> <times>...` makes a contact sheet for checking the rooms, faces and props by eye.
+- **Its sound moves the lines.** HappyWan follows the track, but its sound is its own:
+  - words land 0.1 to 1.3 s from the track's times, early or late (up to 0.8 s in scene 98, up to 1.3 s at the inn);
+  - a line can come out shorter, or re-voiced (s6a's "I speak Japanese").
+
+  The lips follow its own sound. So the film's lines move to the take, not the other way round.
+- **An action timed late in a shot can come early.** In scene 98's 15 s take, Vera's hand came in at about 11 s, not 13.4.
+- **Fixing a board first.** A board with someone on the wrong side can be fixed with Nano Banana 3 before the take. Give it the board and the scene's other pictures, and ask for the person moved. Scene 98's b1622 had Jack on the right (the user: "jack on wrong side"); both fixed versions are in `takes/happywan-tests/`. With route 2 (empty sets and cast) this doesn't come up.
+- **Joining two trims of one track:** pass the file to ffmpeg twice (`-i T -i T`). One input fed to two trims came out 3.7 s long.
+
+**Fitting the film to the take ("gaps only").** The film plays the take muted over its own voice files, so each line must sit where the take says it. The scripts are in `scripts/fit-to-take/`. `<work>` is a scratch folder.
+1. **The take's shots and lines:** `npx vite-node .claude/skills/whole-shot-lipsync/scripts/fit-to-take/dump-runs.ts <work>/runs.json <name>:<first shot>:<seconds>` writes the shots the take covers (frames, subtitles) and the lines anchored to them, on the take's clock.
+2. **Find each phrase in the take:** `python3 .claude/skills/whole-shot-lipsync/scripts/fit-to-take/phrases.py <take.mp4> <work>/runs.json <name> <work>/align/<name>.json`. It splits each line into phrases at its pauses and finds each phrase in the take's sound by its envelope (searching ±2.5 s).
+   - `melmatch.py <take> <align.json>` gives a second opinion from a log-mel match and flags the phrases where the two differ.
+   - Settle those with `refine.py` (a narrow window around a centre) or `subphr.py` (split a phrase at its dips), both with `--write`.
+3. **The plan:** `<work>/plan.json` gets an entry `{"<name>": {"shots": [the take's shots in order], "frames": {shot: frames as the take cuts it}, "lines": [clip ids], "write": true}}`. The frames come from the take's cuts.
+4. **Re-pace:** `python3 .claude/skills/whole-shot-lipsync/scripts/fit-to-take/repace.py <work> <name>`.
+   - Each line moves to where the take says its first phrase.
+   - Where its phrases moved by different amounts, the line is cut at its pauses and the pauses are widened or narrowed, never a word. A pool-adjacent-violators fit keeps the phrases in order. The result is written as `<voice>-repaced.mp3` beside the original.
+   - Subtitles move with their speaker's words, and the shots get the take's lengths.
+   - It writes `<work>/plan-out/<name>.json` and `<work>/plan-out/<name>-voices.wav`.
+5. **Check:** `python3 .claude/skills/whole-shot-lipsync/scripts/fit-to-take/slide.py <take.mp4> <work>/plan-out/<name>-voices.wav`. Every window should be within 40 ms.
+6. **Merge and install:** `python3 .claude/skills/whole-shot-lipsync/scripts/fit-to-take/merge.py <work> <name>`. Then `install_run_clip.py <take> <slug> <shots...> --any --lipsync <work>/plan-out/<name>-voices.wav` (or `install_clip.py` for one shot), then the build, `pin-clip-shots.ts`, `audit-video-fit.ts` and the tests.
+   - Name a two-speaker clip `<a>-and-<b>-<words>`, each speaker as one word, as the voice files spell them (`mrsnoda-and-jack-just-one-night`). The sync guard reads the speakers from the name: `mrs-noda-and-jack-…` recorded only her lines.
+
+The 12 Dec batch (eight takes, route 1, 74,834 credits) and b251 were fitted this way: 13 of 13 windows within 40 ms on b251, and no new frozen endings in the audit.
 
 ### The HeyGen method (the user's choice from Nov 2026, now the fallback)
 

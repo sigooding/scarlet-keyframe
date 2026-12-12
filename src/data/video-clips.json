@@ -473,6 +473,36 @@
   "frames": 196,
   "lastMoving": 191
  },
+ "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-1.mp4": {
+  "bytes": 1424193,
+  "fps": 24,
+  "frames": 89,
+  "lastMoving": 88
+ },
+ "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-2.mp4": {
+  "bytes": 1409445,
+  "fps": 24,
+  "frames": 113,
+  "lastMoving": 112
+ },
+ "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-3.mp4": {
+  "bytes": 1903189,
+  "fps": 24,
+  "frames": 168,
+  "lastMoving": 167
+ },
+ "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-4.mp4": {
+  "bytes": 2404027,
+  "fps": 24,
+  "frames": 209,
+  "lastMoving": 208
+ },
+ "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-5.mp4": {
+  "bytes": 2245484,
+  "fps": 24,
+  "frames": 202,
+  "lastMoving": 189
+ },
  "/film/video/festival/lipsync-ishida-because-you-will-find-out.mp4": {
   "bytes": 4901950,
   "fps": 24,
@@ -640,6 +670,24 @@
   "fps": 24,
   "frames": 264,
   "lastMoving": 263
+ },
+ "/film/video/festival/lipsync-jack-and-vera-like-a-date-1.mp4": {
+  "bytes": 2202149,
+  "fps": 24,
+  "frames": 117,
+  "lastMoving": 116
+ },
+ "/film/video/festival/lipsync-jack-and-vera-like-a-date-2.mp4": {
+  "bytes": 1635496,
+  "fps": 24,
+  "frames": 89,
+  "lastMoving": 88
+ },
+ "/film/video/festival/lipsync-jack-and-vera-like-a-date-3.mp4": {
+  "bytes": 3611376,
+  "fps": 24,
+  "frames": 215,
+  "lastMoving": 202
  },
  "/film/video/festival/lipsync-jack-and-vera-on-the-floor.mp4": {
   "bytes": 4292372,
@@ -833,6 +881,18 @@
   "frames": 154,
   "lastMoving": 138
  },
+ "/film/video/festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-1.mp4": {
+  "bytes": 4595699,
+  "fps": 24,
+  "frames": 409,
+  "lastMoving": 408
+ },
+ "/film/video/festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-2.mp4": {
+  "bytes": 4077381,
+  "fps": 24,
+  "frames": 408,
+  "lastMoving": 395
+ },
  "/film/video/festival/lipsync-mara-and-jack-and-then.mp4": {
   "bytes": 3928149,
   "fps": 24,
@@ -856,6 +916,12 @@
   "fps": 24,
   "frames": 258,
   "lastMoving": 219
+ },
+ "/film/video/festival/lipsync-mara-he-wrote-to-vera.mp4": {
+  "bytes": 9686715,
+  "fps": 24,
+  "frames": 631,
+  "lastMoving": 624
  },
  "/film/video/festival/lipsync-mara-i-have-to-tell-vera.mp4": {
   "bytes": 665841,
@@ -935,17 +1001,71 @@
   "frames": 37,
   "lastMoving": 36
  },
- "/film/video/festival/lipsync-mrs-noda-don-t-tell-my-husband.mp4": {
-  "bytes": 786898,
-  "fps": 25,
-  "frames": 45,
-  "lastMoving": 44
- },
  "/film/video/festival/lipsync-mrs-noda-my-husband.mp4": {
   "bytes": 948192,
   "fps": 24,
   "frames": 89,
   "lastMoving": 42
+ },
+ "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-1.mp4": {
+  "bytes": 2680314,
+  "fps": 24,
+  "frames": 168,
+  "lastMoving": 167
+ },
+ "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-2.mp4": {
+  "bytes": 1246567,
+  "fps": 24,
+  "frames": 70,
+  "lastMoving": 69
+ },
+ "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-3.mp4": {
+  "bytes": 4144199,
+  "fps": 24,
+  "frames": 282,
+  "lastMoving": 281
+ },
+ "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-4.mp4": {
+  "bytes": 5958742,
+  "fps": 24,
+  "frames": 402,
+  "lastMoving": 401
+ },
+ "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-5.mp4": {
+  "bytes": 2708430,
+  "fps": 24,
+  "frames": 195,
+  "lastMoving": 182
+ },
+ "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-1.mp4": {
+  "bytes": 1598375,
+  "fps": 24,
+  "frames": 105,
+  "lastMoving": 104
+ },
+ "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-2.mp4": {
+  "bytes": 2042310,
+  "fps": 24,
+  "frames": 88,
+  "lastMoving": 87
+ },
+ "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-3.mp4": {
+  "bytes": 1428800,
+  "fps": 24,
+  "frames": 66,
+  "lastMoving": 64
+ },
+ "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-4.mp4": {
+  "bytes": 3120500,
+  "fps": 24,
+  "frames": 153,
+  "lastMoving": 152
+ },
+ "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-5.mp4": {
+  "bytes": 8157763,
+  "fps": 24,
+  "frames": 369,
+  "lastMoving": 356
  },
  "/film/video/festival/lipsync-mrssakai-a-letter-in-english.mp4": {
   "bytes": 3678808,
@@ -1019,11 +1139,59 @@
   "frames": 333,
   "lastMoving": 317
  },
+ "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-1.mp4": {
+  "bytes": 1227738,
+  "fps": 24,
+  "frames": 92,
+  "lastMoving": 91
+ },
+ "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-2.mp4": {
+  "bytes": 871155,
+  "fps": 24,
+  "frames": 65,
+  "lastMoving": 64
+ },
+ "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-3.mp4": {
+  "bytes": 922158,
+  "fps": 24,
+  "frames": 71,
+  "lastMoving": 70
+ },
+ "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-4.mp4": {
+  "bytes": 5350352,
+  "fps": 24,
+  "frames": 493,
+  "lastMoving": 492
+ },
+ "/film/video/festival/lipsync-vera-and-ishida-stop-saying-that-1.mp4": {
+  "bytes": 3240743,
+  "fps": 24,
+  "frames": 301,
+  "lastMoving": 300
+ },
+ "/film/video/festival/lipsync-vera-and-ishida-stop-saying-that-2.mp4": {
+  "bytes": 1375870,
+  "fps": 24,
+  "frames": 97,
+  "lastMoving": 95
+ },
  "/film/video/festival/lipsync-vera-and-jack-a-lifestyle.mp4": {
   "bytes": 5699840,
   "fps": 24,
   "frames": 358,
   "lastMoving": 350
+ },
+ "/film/video/festival/lipsync-vera-and-jack-depends-whos-calling-1.mp4": {
+  "bytes": 5115463,
+  "fps": 24,
+  "frames": 344,
+  "lastMoving": 343
+ },
+ "/film/video/festival/lipsync-vera-and-jack-depends-whos-calling-2.mp4": {
+  "bytes": 3700736,
+  "fps": 24,
+  "frames": 305,
+  "lastMoving": 292
  },
  "/film/video/festival/lipsync-vera-and-jack-do-you-believe-it.mp4": {
   "bytes": 7562877,
@@ -1061,6 +1229,12 @@
   "frames": 290,
   "lastMoving": 289
  },
+ "/film/video/festival/lipsync-vera-and-jack-thats-us.mp4": {
+  "bytes": 5112183,
+  "fps": 24,
+  "frames": 344,
+  "lastMoving": 336
+ },
  "/film/video/festival/lipsync-vera-and-jack-the-first-person.mp4": {
   "bytes": 4971691,
   "fps": 24,
@@ -1072,6 +1246,12 @@
   "fps": 24,
   "frames": 365,
   "lastMoving": 361
+ },
+ "/film/video/festival/lipsync-vera-and-jack-the-old-hotel.mp4": {
+  "bytes": 6059635,
+  "fps": 24,
+  "frames": 261,
+  "lastMoving": 248
  },
  "/film/video/festival/lipsync-vera-and-jack-whats-this.mp4": {
   "bytes": 5109227,
