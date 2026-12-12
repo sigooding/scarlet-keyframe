@@ -1,0 +1,14 @@
+# Cast references (Route 2)
+
+Pictures of each character in each look, on a plain mid-grey studio background. Made by editing the film's own pictures (sources and prompts in `index.json`).
+
+Use with Route 2 in `.claude/skills/whole-shot-lipsync/SKILL.md`: give the video model the empty set plus these cast pictures, each labelled with its job via take-sheet `--alt-ref "<picture>::<job>"`, and describe every shot, cut and camera move in words.
+
+- `nw_vera/coat-head.jpg`, `coat-full.jpg` — Vera, dark coat + cream turtleneck (s4, s5, s6, s10, s14, s14a, s22, s25a, s26, s53a, s54, s59, s62, s82a)
+- `nw_jack/coat-head.jpg`, `coat-full.jpg` — Jack, dark coat + open white shirt (s10, s11, s14a, s17, s20, s21, s22, s25a, s26, s80, s98)
+- `nw_mara/coat-head.jpg` — Mara, dark coat (s1, s68, s69, s70, s71); full-length pending (vote skipped)
+- `nw_mara/cardigan-head.jpg` — Mara, brown cardigan + grey t-shirt (s20, s20_b, s20_c, s25, s60); full-length pending (vote skipped)
+- `nw_ishida/suit-head.jpg`, `suit-full.jpg` — Ishida, grey suit (s6, s11, s23, s61, s80)
+- `nw_okada/apron-head.jpg` — Okada, white shirt + dark apron (s8, s9, s27a, s64, s81); full-length pending (vote skipped)
+
+Turned-down pictures are in `rejected/`. Missing looks (Vera home sweater, wine-red dress, chairman bun, rooftop fleece; Kaneko, Harada, Kurose; all minor cast) are still to make.
