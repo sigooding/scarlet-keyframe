@@ -265,6 +265,14 @@ Every shot is then described in words: what it frames, where it cuts, how the ca
   The lips follow its own sound. So the film's lines move to the take, not the other way round.
 - **An action timed late in a shot can come early.** In scene 98's 15 s take, Vera's hand came in at about 11 s, not 13.4.
 - **Padding the track to the take's length doesn't stop the re-pacing.** Our tracks already run the take's whole length with room tone in the gaps, and the 12 Dec takes with exact-length tracks (s6b, s10) were re-paced as much as the rest, while s6c (a shorter track) came out on time. Pad it anyway (it's free), but plan to fit the lines to the take afterwards.
+- **Spatial awareness.** The user asked for it (12 Dec 2026), after a take gave Jack two faces and props landed in the wrong hands. Before writing the prompt, write a short room map and put it in the prompt's opening lines:
+  - **The room.** Name its fixed points (door, counter, window, phone) and where each is.
+  - **The people.** Who is where, which side of the frame, near or far. Which way each faces, and where each one looks (at whom, or off which side of the frame).
+  - **The props.** Where each prop is, and who holds it from which shot on.
+  - **The cameras.** For each shot, where the camera stands and what it faces ("from the doorway, facing the counter; Mrs Noda on the right"). Keep the 180° line: the person on the left stays on the left in every shot, and eyelines meet (she looks off right, he looks off left).
+  - **Entrances and exits.** Where someone comes in and which way they go out.
+  - **One body, one place.** Never put the same person in two places in one frame. Avoid framings that show a person's back and their face together, such as an over-the-shoulder with a mirror or window.
+  - Then check every shot's pictures against the map, and drop or rewrite any shot that breaks it.
 - **No masked faces.** The raid's take E (five men in black masks) didn't work (the user, 12 Dec 2026: "forget masks because it dont work - seriously need to work on your prompting"). It was taken out of the film; the raid needs another way to show the men (no masks, or kept in the dark and the rain, unseen).
 - **Don't ask for an over-the-shoulder shot.** The inn's B2b asked for "a close shot over Jack's shoulder at the payphone" and drew two Jacks, one at the phone and one as the shoulder. That shot was left out. Ask for the person alone, from the side or the front.
 - **Say who holds each prop, and say a refusal plainly.** In the inn's take C, Mrs. Noda offered Jack her cigarettes and he took them, when in the film he doesn't (the user: "careful with prompting because jack took the cigarettes"). The retake (C4) says his hands stay in his coat pockets the whole shot, gives the offer its seconds, has him shake his head, and has her tuck the pack back in her apron pocket at a set time.
