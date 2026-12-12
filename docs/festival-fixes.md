@@ -14,6 +14,14 @@ The user's word: "do what you can for now and add note to finish later", with im
 
 The ElevenLabs connector would not show the credit balance (Dec 2026: "This connector requires additional permissions"). The user can reconnect it in the connector settings to fix that.
 
+## Roadside inn takes (HappyWan, Dec 2026)
+
+The user's review, 12 Dec 2026: "keep em just reference mistakes". These stay in the film as they are. The mistakes are noted here so later takes avoid them.
+- **B2a, the phone call, `nw_b762`** (`lipsync-vera-and-jack-did-you-find-anything-1.mp4`). The take stays on Vera for all 20 s, while Jack's lines play over her: "It's me." (about 4.0 s) and "The coast. An inn off the highway. The phone is pink." (10.6 to 15.0 s). The user: "keep the phone call but should have switched to Jack too". The fix, if ever wanted, is Jack at the lobby's pink payphone (`sets/inn-lobby-night/wide.jpg` and the Jack head), lip-synced to his two lines, cut into `nw_b762` as inserts. That would be a take of about 12 s, roughly 7,300 credits.
+- **B2b, `nw_b770`.** The take's first shot, over Jack's shoulder at the payphone, drew two Jacks. It was left out, and `nw_b770` stays a still.
+- **E, the raid's opening (`nw_b789` to `nw_b802`).** Masked men didn't work. Taken out of the film; the raw take is in `takes/happywan-inn/`.
+- **C4, `nw_b783`.** Mrs Noda's last line ends about 0.1 s before the cut, tighter than the half-second rule.
+
 ## Route 2 test takes (MiniMax H3, Dec 2026)
 
 Three 15 s takes made from only the room and the characters (the lip-sync skill, "Route 2"). The user: "some came out really good", and "don't install the jack and mara one - install rest".
