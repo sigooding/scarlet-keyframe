@@ -22,6 +22,14 @@ The user's review, 12 Dec 2026: "keep em just reference mistakes". These stay in
 - **E, the raid's opening (`nw_b789` to `nw_b802`).** Masked men didn't work. Taken out of the film; the raw take is in `takes/happywan-inn/`.
 - **C4, `nw_b783`.** Mrs Noda's last line ends about 0.1 s before the cut, tighter than the half-second rule.
 
+### Why they happened
+
+- **The phone call never cut to Jack.** The board holds `nw_b762` as one 20 s picture of Vera on the phone. The planned 38 s take covered both ends, but it timed out. When it was split, B2a got only Vera's flat and her head as references. A model can't cut to a person or a room it hasn't been given, so it stayed on her. The plan followed the boards' shot list instead of asking how a phone call should play.
+- **Two Jacks.** The prompt asked for a shot over Jack's shoulder. The only man the model had a picture of was Jack, so it gave the shoulder in front of the camera his face too. Every person in frame takes the face of a reference unless the prompt and the pictures keep them apart.
+- **The masks.** The model had no picture of a masked man, only words. It drew the men as dark hooded figures, half-masked and different from shot to shot, so they read as unclear rather than threatening. Faces it has a picture of hold; anything described only in words drifts.
+- **C4's tight ending.** HappyWan re-paces speech. It spoke Mrs Noda's lines 1.7 to 3.1 s later than the track, which pushed her last line up against the end of the take. A track padded with silence didn't stop that.
+- **In short:** the takes go wrong where the prompt leans on words for something the pictures don't show (a second room, a second man, a mask), and where the take is planned from the boards instead of from how the scene plays.
+
 ## Route 2 test takes (MiniMax H3, Dec 2026)
 
 Three 15 s takes made from only the room and the characters (the lip-sync skill, "Route 2"). The user: "some came out really good", and "don't install the jack and mara one - install rest".
