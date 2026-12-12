@@ -4485,7 +4485,7 @@
   "nw_b755": "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-5.mp4",
   "nw_b778": "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-1.mp4",
   "nw_b779": "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-2.mp4",
-  "nw_b783": "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-5.mp4"
+  "nw_b783": "/film/video/festival/lipsync-mrsnoda-sorry-about-the-truck-1.mp4"
  },
  "sfx": [
   {
@@ -5209,9 +5209,9 @@
    "durationMs": 3270
   },
   "ac_vox_410": {
-   "offsetMs": 3278,
+   "offsetMs": 5008,
    "src": "/film/voice/s37/211-mrsnoda-sorry-about-the-truck-he-parks-repaced.mp3",
-   "durationMs": 9360
+   "durationMs": 10060
   }
  },
  "voiceGainDb": {
@@ -7678,12 +7678,12 @@
     }
    ]
   },
-  "/film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-5.mp4": {
+  "/film/video/festival/lipsync-mrsnoda-sorry-about-the-truck-1.mp4": {
    "shot": "nw_b783",
    "lines": [
     {
      "voice": "/film/voice/s37/211-mrsnoda-sorry-about-the-truck-he-parks-repaced.mp3",
-     "atMs": 3278
+     "atMs": 5008
     }
    ]
   },
@@ -9020,15 +9020,15 @@
    "captions": [
     {
      "text": "Sorry about the truck. He parks it like he's drunk.",
-     "inFrame": 79,
-     "outFrame": 183,
+     "inFrame": 121,
+     "outFrame": 231,
      "speaker": "MRS. NODA",
      "isNarration": false
     },
     {
      "text": "He's never drunk. The keys are always in it. Who would steal that?",
-     "inFrame": 183,
-     "outFrame": 313,
+     "inFrame": 231,
+     "outFrame": 361,
      "speaker": "MRS. NODA",
      "isNarration": false
     }
@@ -9060,7 +9060,7 @@
   "nw_b778": 93,
   "nw_b779": 76,
   "nw_b780": 195,
-  "nw_b783": 357
+  "nw_b783": 361
  },
  "lCuts": [
   "ac_vox_656"

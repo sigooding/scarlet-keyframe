@@ -1,6 +1,6 @@
 # Raw takes
 
-Every video take made for the Festival Cut that isn't wholly in the film: 185 files, 895 MB. They're kept so none is lost (the user, Dec 2026: "don't lose any clips they still maybe useable - make sure all are saved"). The app never loads them: the film plays only what's in `public/`.
+Every video take made for the Festival Cut that isn't wholly in the film: 186 files, 923 MB. They're kept so none is lost (the user, Dec 2026: "don't lose any clips they still maybe useable - make sure all are saved"). The app never loads them: the film plays only what's in `public/`.
 
 - **Kept here:** takes left out, other takes of the same shot, tests, takes still waiting for a verdict, and raw takes longer than the film's copy (the extra frames help when a shot is fitted to its take).
 - **Not kept twice:** a take the film holds whole, in `public/film/video/festival/` or `public/yunas-revenge/video/`. They're listed at the bottom.
@@ -17,6 +17,7 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 | Folder | Files | Size | Made | What it is |
 |---|---:|---:|---|---|
 | [`happywan-batch/`](#happywan-batch) | 2 | 37.5 MB | 12 Dec 2026 | HappyWan takes from the 12 Dec 2026 batch that the film doesn't hold whole. The other six are in the film whole, so they aren't kept twice. |
+| [`happywan-inn/`](#happywan-inn) | 1 | 27.8 MB | 12 Dec 2026 | The roadside inn's HappyWan takes, made from the empty rooms and the cast (Route 2), that the film doesn't hold whole. The inn's other takes are in the film whole, so they aren't kept twice. |
 | [`happywan-tests/`](#happywan-tests) | 7 | 83.4 MB | 12 Dec 2026 | HappyWan's first takes, of scene 98 (the rooftop), and two Nano Banana 3 pictures made for them. None is in the film yet: they're waiting for the user's verdict. |
 | [`minimax-batch-5/`](#minimax-batch-5) | 8 | 84.4 MB | 7 Dec 2026 | MiniMax H3 takes sent to the user for review in December 2026, still waiting for a verdict. None is in the film yet. |
 | [`minimax-route-2-tests/`](#minimax-route-2-tests) | 2 | 40.3 MB | 7 Dec 2026 | 15 s MiniMax H3 test takes made from only the room and the characters (7 Dec 2026). A was left out of the film; C is in it, but its last 0.4 s isn't. B is in the film whole, so it isn't kept twice. |
@@ -46,6 +47,15 @@ HappyWan (`happy-wan`, 720p) takes from the 12 Dec 2026 batch, each made from th
 | ↳ | | | | | Vera and Ishida over the tea (scene 6). The film uses its first 28.54 s over nw_b119 to nw_b122. Generation `fwiGMotEvyzPFUUKobWc`. | |
 | [`s62b-b1025-b1027-ten-oclock-19s.mp4`](happywan-batch/s62b-b1025-b1027-ten-oclock-19s.mp4) | 19.0 s | 17.9 MB | 1280×720 | yes | longer than the film's copy (19.0 s; the film uses 10.4 s) | `lipsync-vera-and-jack-the-old-hotel` |
 | ↳ | | | | | Jack and Vera at the crossing (scene 62). The film uses only its last 10.38 s, from 8.67 s, over nw_b1027. Its first shot, Jack's "I know. There's something I need to tell you…" over nw_b1025, isn't in the film. Generation `zlJaz5UvJhS3JaiTrs1G`. | |
+
+## happywan-inn
+
+HappyWan (`happy-wan`, 720p) takes of the roadside inn, each made from the empty rooms and the cast heads on plain grey (Route 2), with one track of the exchange. The film doesn't hold these whole. The inn's other takes are in the film whole, so they aren't kept twice (see the list at the bottom).
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`inn-take-C-b778-b783-back-porch-30s.mp4`](happywan-inn/inn-take-C-b778-b783-back-porch-30s.mp4) | 30.0 s | 27.8 MB | 1280×720 | yes | longer than the film's copy (30.0 s; the film uses its first 15.2 s) | `lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-1` to `-4` |
+| ↳ | | | | | Jack and Mrs. Noda at the back door and on the porch. The film uses its first 15.17 s, over nw_b778 to nw_b780~fc1. Its porch shot over nw_b783 was replaced by the retake C4 on 12 Dec 2026, because Jack took the cigarettes Mrs. Noda offered (the user: "careful with prompting because jack took the cigarettes"). Generation `D2Bmv1bxFYANWBsIlC7a`. | |
 
 ## happywan-tests
 
@@ -472,7 +482,7 @@ Short test renders.
 | `hw/dlb/s83/take.mp4` | `film/video/festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-1.mp4`, `film/video/festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-2.mp4` |
 | `r2/dl/take.mp4` | `film/video/festival/lipsync-vera-and-jack-thats-us.mp4` |
 | `inn/dlA/take.mp4` | `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-1.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-2.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-3.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-4.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-5.mp4` |
-| `inn/dlC/take.mp4` | `film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-1.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-2.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-3.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-4.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-5.mp4` |
+| `inn2/dlC4/take.mp4` | `film/video/festival/lipsync-mrsnoda-sorry-about-the-truck-1.mp4` |
 
 </details>
 
