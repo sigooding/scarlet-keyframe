@@ -261,6 +261,8 @@ Every shot is then described in words: what it frames, where it cuts, how the ca
 
   The lips follow its own sound. So the film's lines move to the take, not the other way round.
 - **An action timed late in a shot can come early.** In scene 98's 15 s take, Vera's hand came in at about 11 s, not 13.4.
+- **Padding the track to the take's length doesn't stop the re-pacing.** Our tracks already run the take's whole length with room tone in the gaps, and the 12 Dec takes with exact-length tracks (s6b, s10) were re-paced as much as the rest, while s6c (a shorter track) came out on time. Pad it anyway (it's free), but plan to fit the lines to the take afterwards.
+- **Say who holds each prop, and say a refusal plainly.** In the inn's take C, Mrs. Noda offered Jack her cigarettes and he took them, when in the film he doesn't (the user: "careful with prompting because jack took the cigarettes"). The retake (C4) says his hands stay in his coat pockets the whole shot, gives the offer its seconds, has him shake his head, and has her tuck the pack back in her apron pocket at a set time.
 - **Fixing a board first.** A board with someone on the wrong side can be fixed with Nano Banana 3 before the take. Give it the board and the scene's other pictures, and ask for the person moved. Scene 98's b1622 had Jack on the right (the user: "jack on wrong side"); both fixed versions are in `takes/happywan-tests/`. With route 2 (empty sets and cast) this doesn't come up.
 - **Joining two trims of one track:** pass the file to ffmpeg twice (`-i T -i T`). One input fed to two trims came out 3.7 s long.
 
