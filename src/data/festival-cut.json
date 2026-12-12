@@ -4488,7 +4488,8 @@
   "nw_b783": "/film/video/festival/lipsync-mrsnoda-sorry-about-the-truck-1.mp4",
   "nw_b757": "/film/video/festival/alive-inn-receipt-and-payphone-1.mp4",
   "nw_b759": "/film/video/festival/alive-inn-receipt-and-payphone-2.mp4",
-  "nw_b761": "/film/video/festival/alive-inn-receipt-and-payphone-3.mp4"
+  "nw_b761": "/film/video/festival/alive-inn-receipt-and-payphone-3.mp4",
+  "nw_b742": "/film/video/festival/alive-inn-jack-arrives-1.mp4"
  },
  "sfx": [
   {
@@ -9064,7 +9065,8 @@
   "nw_b779": 76,
   "nw_b780": 195,
   "nw_b783": 361,
-  "nw_b761": 135
+  "nw_b761": 135,
+  "nw_b742": 121
  },
  "lCuts": [
   "ac_vox_656"

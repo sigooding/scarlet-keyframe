@@ -375,7 +375,7 @@ Short test renders.
 
 ## Raw takes the film holds whole (not kept twice)
 
-103 raw takes. Each name is the take's scratch name; the film's copy is on the right.
+104 raw takes. Each name is the take's scratch name; the film's copy is on the right.
 
 <details><summary>Show the list</summary>
 
@@ -484,6 +484,7 @@ Short test renders.
 | `inn/dlA/take.mp4` | `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-1.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-2.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-3.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-4.mp4`, `film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-5.mp4` |
 | `inn2/dlC4/take.mp4` | `film/video/festival/lipsync-mrsnoda-sorry-about-the-truck-1.mp4` |
 | `inn2/dlB1/take.mp4` | `film/video/festival/alive-inn-receipt-and-payphone-1.mp4`, `film/video/festival/alive-inn-receipt-and-payphone-2.mp4`, `film/video/festival/alive-inn-receipt-and-payphone-3.mp4` |
+| `inn2/dlD/take.mp4` | `film/video/festival/alive-inn-jack-arrives-1.mp4` |
 
 </details>
 
