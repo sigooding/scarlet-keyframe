@@ -11,4 +11,6 @@ Use with Route 2 in `.claude/skills/whole-shot-lipsync/SKILL.md`: give the video
 - `nw_ishida/suit-head.jpg`, `suit-full.jpg` — Ishida, grey suit (s6, s11, s23, s61, s80)
 - `nw_okada/apron-head.jpg` — Okada, white shirt + dark apron (s8, s9, s27a, s64, s81); full-length pending (vote skipped)
 
-Turned-down pictures are in `rejected/`. Missing looks (Vera home sweater, wine-red dress, chairman bun, rooftop fleece; Kaneko, Harada, Kurose; all minor cast) are still to make.
+- `nw_mrs_noda/apron-head.jpg` — Mrs. Noda, the inn's owner: dark green work jacket, grey top, beige apron, grey hair in a low bun (s32, s33, s37, the inn raid); full-length not made
+
+Turned-down pictures are in `rejected/`. Missing looks (Vera home sweater, wine-red dress, chairman bun, rooftop fleece; Kaneko, Harada, Kurose; Mr. Noda, seen only from behind or asleep; all other minor cast) are still to make.

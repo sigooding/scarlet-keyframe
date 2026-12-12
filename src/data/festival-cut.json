@@ -4459,7 +4459,24 @@
   "nw_b985": "/film/video/festival/lipsync-mara-she-was-right-there.mp4",
   "nw_b1178": "/film/video/festival/lipsync-vera-the-call-from-ishida-1.mp4",
   "nw_b1183": "/film/video/festival/lipsync-vera-the-call-from-ishida-2.mp4",
-  "nw_b213": "/film/video/festival/lipsync-vera-and-okada-the-hair-clip.mp4"
+  "nw_b213": "/film/video/festival/lipsync-vera-and-okada-the-hair-clip.mp4",
+  "nw_b119": "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-1.mp4",
+  "nw_b120": "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-2.mp4",
+  "nw_b121": "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-3.mp4",
+  "nw_b122": "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-4.mp4",
+  "nw_b127": "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-1.mp4",
+  "nw_b128": "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-2.mp4",
+  "nw_b163": "/film/video/festival/lipsync-vera-and-ishida-stop-saying-that-1.mp4",
+  "nw_b167": "/film/video/festival/lipsync-vera-and-ishida-stop-saying-that-2.mp4",
+  "nw_b232": "/film/video/festival/lipsync-vera-and-jack-depends-whos-calling-1.mp4",
+  "nw_b239": "/film/video/festival/lipsync-vera-and-jack-depends-whos-calling-2.mp4",
+  "nw_b1019": "/film/video/festival/lipsync-jack-and-vera-like-a-date-1.mp4",
+  "nw_b1020": "/film/video/festival/lipsync-jack-and-vera-like-a-date-2.mp4",
+  "nw_b1021": "/film/video/festival/lipsync-jack-and-vera-like-a-date-3.mp4",
+  "nw_b1419": "/film/video/festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-1.mp4",
+  "nw_b1424": "/film/video/festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-2.mp4",
+  "nw_b517": "/film/video/festival/lipsync-mara-he-wrote-to-vera.mp4",
+  "nw_b1027": "/film/video/festival/lipsync-vera-and-jack-the-old-hotel.mp4"
  },
  "sfx": [
   {
@@ -4974,6 +4991,164 @@
   },
   "ac_vox_105": {
    "offsetMs": 5708.333333
+  },
+  "ac_vox_51": {
+   "offsetMs": -190
+  },
+  "ac_vox_52": {
+   "offsetMs": 285,
+   "src": "/film/voice/s6/55-vera-coolly-i-speak-japanese-repaced.mp3",
+   "durationMs": 2030
+  },
+  "ac_vox_53": {
+   "offsetMs": 2728,
+   "src": "/film/voice/s6/55-ishida-of-course-but-this-is-a-repaced.mp3",
+   "durationMs": 5630
+  },
+  "ac_vox_54": {
+   "offsetMs": 9308,
+   "src": "/film/voice/s6/55-vera-the-officer-looked-at-the-screen-repaced.mp3",
+   "durationMs": 4625
+  },
+  "ac_vox_55": {
+   "offsetMs": 15178,
+   "src": "/film/voice/s6/55-ishida-nothing-is-wrong-we-just-like-repaced.mp3",
+   "durationMs": 3970
+  },
+  "ac_vox_56": {
+   "offsetMs": 319,
+   "src": "/film/voice/s6/321-ishida-name-height-what-she-was-wearing-repaced.mp3",
+   "durationMs": 3570
+  },
+  "ac_vox_57": {
+   "offsetMs": 1165,
+   "src": "/film/voice/s6/322-ishida-voss-you-grew-up-here-repaced.mp3",
+   "durationMs": 3060
+  },
+  "ac_vox_58": {
+   "offsetMs": 4843
+  },
+  "ac_vox_59": {
+   "offsetMs": 7620,
+   "src": "/film/voice/s6/322-ishida-and-your-parents-they-are-in-repaced.mp3",
+   "durationMs": 2360
+  },
+  "ac_vox_60": {
+   "offsetMs": 9991,
+   "src": "/film/voice/s6/322-vera-my-mother-is-my-father-died-repaced.mp3",
+   "durationMs": 2350
+  },
+  "ac_vox_61": {
+   "offsetMs": 13830
+  },
+  "ac_vox_62": {
+   "offsetMs": 15038,
+   "src": "/film/voice/s6/322-vera-here-when-i-was-a-child-repaced.mp3",
+   "durationMs": 1860
+  },
+  "ac_vox_63": {
+   "offsetMs": 17436,
+   "src": "/film/voice/s6/322-ishida-gently-i-m-sorry-pause-did-repaced.mp3",
+   "durationMs": 3973
+  },
+  "ac_vox_81": {
+   "offsetMs": 20
+  },
+  "ac_vox_82": {
+   "offsetMs": 2247
+  },
+  "ac_vox_83": {
+   "offsetMs": 5783,
+   "src": "/film/voice/s6/59-vera-angry-stop-saying-that-stop-saying-repaced.mp3",
+   "durationMs": 5860
+  },
+  "ac_vox_114": {
+   "offsetMs": 1810
+  },
+  "ac_vox_115": {
+   "offsetMs": 4458
+  },
+  "ac_vox_116": {
+   "offsetMs": 6822,
+   "src": "/film/voice/s10/166-vera-mr-okada-the-bar-in-kanda-repaced.mp3",
+   "durationMs": 2750
+  },
+  "ac_vox_117": {
+   "offsetMs": 10200
+  },
+  "ac_vox_118": {
+   "offsetMs": 399,
+   "src": "/film/voice/s10/166-vera-evenly-my-sister-has-been-missing-repaced.mp3",
+   "durationMs": 5240
+  },
+  "ac_vox_119": {
+   "offsetMs": 6927,
+   "src": "/film/voice/s10/166-jack-flatly-i-don-t-do-missing-repaced.mp3",
+   "durationMs": 5490
+  },
+  "ac_vox_258": {
+   "offsetMs": 290,
+   "src": "/film/voice/s20/194-mara-he-wrote-to-vera-mr-sakai-repaced.mp3",
+   "durationMs": 17841
+  },
+  "ac_vox_259": {
+   "offsetMs": 18550,
+   "src": "/film/voice/s20/194-mara-i-sent-them-both-a-photo-repaced.mp3",
+   "durationMs": 6790
+  },
+  "ac_vox_509": {
+   "offsetMs": -2290,
+   "src": "/film/voice/s62/231-jack-tomorrow-repaced.mp3",
+   "durationMs": 3530
+  },
+  "ac_vox_510": {
+   "offsetMs": 1802
+  },
+  "ac_vox_511": {
+   "offsetMs": 4039
+  },
+  "ac_vox_512": {
+   "offsetMs": 7429,
+   "src": "/film/voice/s62/231-vera-my-sister-repaced.mp3",
+   "durationMs": 1950
+  },
+  "ac_vox_515": {
+   "offsetMs": 1583
+  },
+  "ac_vox_516": {
+   "offsetMs": 4416,
+   "src": "/film/voice/s62/231-jack-old-hotel-repaced.mp3",
+   "durationMs": 4071
+  },
+  "ac_vox_517": {
+   "offsetMs": 9155
+  },
+  "ac_vox_652": {
+   "offsetMs": 1583,
+   "src": "/film/voice/s83/111-kurose-gently-when-my-secretary-said-the-repaced.mp3",
+   "durationMs": 6080
+  },
+  "ac_vox_653": {
+   "offsetMs": 8508,
+   "src": "/film/voice/s83/111-kurose-evenly-he-sat-where-you-re-repaced.mp3",
+   "durationMs": 6040
+  },
+  "ac_vox_654": {
+   "offsetMs": 15533
+  },
+  "ac_vox_655": {
+   "offsetMs": 248,
+   "src": "/film/voice/s83/112-kurose-calmly-to-him-i-don-t-repaced.mp3",
+   "durationMs": 13350
+  },
+  "ac_vox_656": {
+   "offsetMs": 14896
+  },
+  "ac_vox_513": {
+   "offsetMs": 450
+  },
+  "ac_vox_514": {
+   "offsetMs": 1742
   }
  },
  "voiceGainDb": {
@@ -5268,10 +5443,22 @@
    "beatId": "nw_b129",
    "cuts": [
     {
-     "from": 157,
-     "to": 354,
-     "picture": "/film/img/s6/57-he-waits.jpg",
+     "from": 0,
+     "to": 156,
+     "picture": "video:/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-3.mp4",
+     "text": "She fills it in. Her handwriting is fast and square. Ishida reads it upside down as she writes, without seeming to."
+    },
+    {
+     "from": 156,
+     "to": 353,
+     "picture": "video:/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-4.mp4",
      "text": "Ishida reads her form upside down as she answers."
+    },
+    {
+     "from": 353,
+     "to": 543,
+     "picture": "video:/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-5.mp4",
+     "text": "She fills it in. Her handwriting is fast and square. Ishida reads it upside down as she writes, without seeming to."
     }
    ]
   },
@@ -6429,6 +6616,62 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-1.mp4": {
+   "shot": "nw_b127",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-2.mp4": {
+   "shot": "nw_b128",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/321-ishida-name-height-what-she-was-wearing-repaced.mp3",
+     "atMs": 319
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-3.mp4": {
+   "shot": "nw_b129",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/322-ishida-voss-you-grew-up-here-repaced.mp3",
+     "atMs": 1165
+    },
+    {
+     "voice": "/film/voice/s6/56-vera-until-i-was-nine-what-s.mp3",
+     "atMs": 4843
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-4.mp4": {
+   "shot": "nw_b129~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/322-ishida-and-your-parents-they-are-in-repaced.mp3",
+     "atMs": 1120
+    },
+    {
+     "voice": "/film/voice/s6/322-vera-my-mother-is-my-father-died-repaced.mp3",
+     "atMs": 3491
+    },
+    {
+     "voice": "/film/voice/s6/322-ishida-here.mp3",
+     "atMs": 7330
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-5.mp4": {
+   "shot": "nw_b129~fc2",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/322-vera-here-when-i-was-a-child-repaced.mp3",
+     "atMs": 330
+    },
+    {
+     "voice": "/film/voice/s6/322-ishida-gently-i-m-sorry-pause-did-repaced.mp3",
+     "atMs": 2728
+    }
+   ]
+  },
   "/film/video/festival/lipsync-ishida-because-you-will-find-out.mp4": {
    "shot": "nw_b586",
    "lines": [
@@ -6712,6 +6955,41 @@
     {
      "voice": "/film/voice/s22/197-vera-i-threw-it-in-the-bin-money.mp3",
      "atMs": 2958
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-vera-like-a-date-1.mp4": {
+   "shot": "nw_b1019",
+   "lines": [
+    {
+     "voice": "/film/voice/s62/231-jack-tomorrow-repaced.mp3",
+     "atMs": 2085
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-vera-like-a-date-2.mp4": {
+   "shot": "nw_b1020",
+   "lines": [
+    {
+     "voice": "/film/voice/s62/231-jack-tomorrow-repaced.mp3",
+     "atMs": -2290
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-vera-like-a-date-3.mp4": {
+   "shot": "nw_b1021",
+   "lines": [
+    {
+     "voice": "/film/voice/s62/231-vera-like-a-date.mp3",
+     "atMs": 1802
+    },
+    {
+     "voice": "/film/voice/s62/231-jack-like-a-date.mp3",
+     "atMs": 4039
+    },
+    {
+     "voice": "/film/voice/s62/231-vera-my-sister-repaced.mp3",
+     "atMs": 7429
     }
    ]
   },
@@ -7028,6 +7306,36 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-1.mp4": {
+   "shot": "nw_b1419",
+   "lines": [
+    {
+     "voice": "/film/voice/s83/111-kurose-gently-when-my-secretary-said-the-repaced.mp3",
+     "atMs": 1583
+    },
+    {
+     "voice": "/film/voice/s83/111-kurose-evenly-he-sat-where-you-re-repaced.mp3",
+     "atMs": 8508
+    },
+    {
+     "voice": "/film/voice/s83/111-vera-evenly-did-you.mp3",
+     "atMs": 15533
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-2.mp4": {
+   "shot": "nw_b1424",
+   "lines": [
+    {
+     "voice": "/film/voice/s83/112-kurose-calmly-to-him-i-don-t-repaced.mp3",
+     "atMs": 248
+    },
+    {
+     "voice": "/film/voice/s83/112-kurose-calmly-what-is-it-you-want.mp3",
+     "atMs": 14896
+    }
+   ]
+  },
   "/film/video/festival/lipsync-mara-and-jack-and-then.mp4": {
    "shot": "nw_b996~fc1",
    "lines": [
@@ -7069,6 +7377,19 @@
     {
      "voice": "/film/voice/s25/202-mara-tearfully-he-knew-me-he-saw.mp3",
      "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mara-he-wrote-to-vera.mp4": {
+   "shot": "nw_b517",
+   "lines": [
+    {
+     "voice": "/film/voice/s20/194-mara-he-wrote-to-vera-mr-sakai-repaced.mp3",
+     "atMs": 290
+    },
+    {
+     "voice": "/film/voice/s20/194-mara-i-sent-them-both-a-photo-repaced.mp3",
+     "atMs": 18550
     }
    ]
   },
@@ -7334,6 +7655,70 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-1.mp4": {
+   "shot": "nw_b119",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/54-ishida-gently-you-must-be-cold.mp3",
+     "atMs": 3143
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-2.mp4": {
+   "shot": "nw_b120",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/54-ishida-gently-you-must-be-cold.mp3",
+     "atMs": -190
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-3.mp4": {
+   "shot": "nw_b121",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-4.mp4": {
+   "shot": "nw_b122",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/55-vera-coolly-i-speak-japanese-repaced.mp3",
+     "atMs": 285
+    },
+    {
+     "voice": "/film/voice/s6/55-ishida-of-course-but-this-is-a-repaced.mp3",
+     "atMs": 2728
+    },
+    {
+     "voice": "/film/voice/s6/55-vera-the-officer-looked-at-the-screen-repaced.mp3",
+     "atMs": 9308
+    },
+    {
+     "voice": "/film/voice/s6/55-ishida-nothing-is-wrong-we-just-like-repaced.mp3",
+     "atMs": 15178
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-ishida-stop-saying-that-1.mp4": {
+   "shot": "nw_b163",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/59-vera-urgently-is-she-dead.mp3",
+     "atMs": 20
+    },
+    {
+     "voice": "/film/voice/s6/59-ishida-no-reason-she-is-dead.mp3",
+     "atMs": 2247
+    },
+    {
+     "voice": "/film/voice/s6/59-vera-angry-stop-saying-that-stop-saying-repaced.mp3",
+     "atMs": 5783
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-ishida-stop-saying-that-2.mp4": {
+   "shot": "nw_b167",
+   "lines": []
+  },
   "/film/video/festival/lipsync-vera-and-jack-a-lifestyle.mp4": {
    "shot": "nw_b390",
    "lines": [
@@ -7348,6 +7733,40 @@
     {
      "voice": "/film/voice/s14a/337-vera-gently-then-i-won-t-miss.mp3",
      "atMs": 12167
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-jack-depends-whos-calling-1.mp4": {
+   "shot": "nw_b232",
+   "lines": [
+    {
+     "voice": "/film/voice/s10/166-vera-are-you-the-one-they-call.mp3",
+     "atMs": 1810
+    },
+    {
+     "voice": "/film/voice/s10/166-jack-dryly-depends-who-s-calling.mp3",
+     "atMs": 4458
+    },
+    {
+     "voice": "/film/voice/s10/166-vera-mr-okada-the-bar-in-kanda-repaced.mp3",
+     "atMs": 6822
+    },
+    {
+     "voice": "/film/voice/s10/166-jack-calmly-sit-down.mp3",
+     "atMs": 10200
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-jack-depends-whos-calling-2.mp4": {
+   "shot": "nw_b239",
+   "lines": [
+    {
+     "voice": "/film/voice/s10/166-vera-evenly-my-sister-has-been-missing-repaced.mp3",
+     "atMs": 399
+    },
+    {
+     "voice": "/film/voice/s10/166-jack-flatly-i-don-t-do-missing-repaced.mp3",
+     "atMs": 6927
     }
    ]
   },
@@ -7468,6 +7887,23 @@
     {
      "voice": "/film/voice/s26/257-vera-that-s-not-a-habit-that.mp3",
      "atMs": 10083
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-jack-the-old-hotel.mp4": {
+   "shot": "nw_b1027",
+   "lines": [
+    {
+     "voice": "/film/voice/s62/231-vera-okay.mp3",
+     "atMs": 1583
+    },
+    {
+     "voice": "/film/voice/s62/231-jack-old-hotel-repaced.mp3",
+     "atMs": 4416
+    },
+    {
+     "voice": "/film/voice/s62/231-vera-ten-oclock.mp3",
+     "atMs": 9155
     }
    ]
   },
@@ -7906,6 +8342,400 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b122": {
+   "captions": [
+    {
+     "text": "I speak Japanese.",
+     "inFrame": 7,
+     "outFrame": 65,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "Of course. But this is a difficult thing.",
+     "inFrame": 65,
+     "outFrame": 145,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    },
+    {
+     "text": "It is easier in your own language.",
+     "inFrame": 145,
+     "outFrame": 210,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    },
+    {
+     "text": "The officer made a phone call the moment he had my sister's name.",
+     "inFrame": 223,
+     "outFrame": 315,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "Then you came.",
+     "inFrame": 315,
+     "outFrame": 343,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "A foreign passport. We like to take care with these things.",
+     "inFrame": 369,
+     "outFrame": 481,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b129": {
+   "captions": [
+    {
+     "text": "Voss. You grew up here?",
+     "inFrame": 33,
+     "outFrame": 116,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    },
+    {
+     "text": "Until I was nine.",
+     "inFrame": 116,
+     "outFrame": 162,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "And your parents? They are in America?",
+     "inFrame": 183,
+     "outFrame": 240,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    },
+    {
+     "text": "My mother is. My father died.",
+     "inFrame": 240,
+     "outFrame": 306,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "Here?",
+     "inFrame": 332,
+     "outFrame": 361,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    },
+    {
+     "text": "Here. When I was a child.",
+     "inFrame": 361,
+     "outFrame": 418,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "I'm sorry. Did your sister ever talk about him?",
+     "inFrame": 418,
+     "outFrame": 524,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b163": {
+   "captions": [
+    {
+     "text": "Is she dead?",
+     "inFrame": 0,
+     "outFrame": 38,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "We have no reason to believe so.",
+     "inFrame": 59,
+     "outFrame": 122,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    },
+    {
+     "text": "Stop saying that.",
+     "inFrame": 139,
+     "outFrame": 179,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "Stop saying what you have no reason to believe and tell me what you know.",
+     "inFrame": 179,
+     "outFrame": 289,
+     "speaker": "VERA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b232": {
+   "captions": [
+    {
+     "text": "Are you the one they call Jack?",
+     "inFrame": 48,
+     "outFrame": 107,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "Depends who's calling.",
+     "inFrame": 107,
+     "outFrame": 164,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "Mr. Okada. The bar in Kanda.",
+     "inFrame": 164,
+     "outFrame": 240,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "Sit down.",
+     "inFrame": 245,
+     "outFrame": 287,
+     "speaker": "JACK",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b239": {
+   "captions": [
+    {
+     "text": "My sister has been missing for four days.",
+     "inFrame": 14,
+     "outFrame": 87,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "The police say to go home and wait.",
+     "inFrame": 87,
+     "outFrame": 150,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "I don't do missing persons. People who go missing usually want to.",
+     "inFrame": 166,
+     "outFrame": 293,
+     "speaker": "JACK",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b517": {
+   "captions": [
+    {
+     "text": "He wrote to Vera. Mr. Sakai.",
+     "inFrame": 7,
+     "outFrame": 56,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "She threw it in the bin without even answering. I took it out.",
+     "inFrame": 56,
+     "outFrame": 176,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "I called him. He said he had Dad's papers.",
+     "inFrame": 176,
+     "outFrame": 254,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "He said to come to the bar at one o'clock.",
+     "inFrame": 254,
+     "outFrame": 325,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "There'd be a man from a newspaper there too, so it couldn't be buried again.",
+     "inFrame": 325,
+     "outFrame": 445,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "I sent them both a photo so they'd know me. He wrote back one line.",
+     "inFrame": 445,
+     "outFrame": 572,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "\"You have his face.\"",
+     "inFrame": 572,
+     "outFrame": 619,
+     "speaker": "MARA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b1021": {
+   "captions": [
+    {
+     "text": "Like a date?",
+     "inFrame": 48,
+     "outFrame": 82,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "Like a date.",
+     "inFrame": 97,
+     "outFrame": 133,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "Jack, my sister —",
+     "inFrame": 178,
+     "outFrame": 203,
+     "speaker": "VERA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b1027": {
+   "captions": [
+    {
+     "text": "Okay.",
+     "inFrame": 38,
+     "outFrame": 76,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "The old hotel by the station. The lounge. Ten o'clock.",
+     "inFrame": 106,
+     "outFrame": 220,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "Ten o'clock.",
+     "inFrame": 220,
+     "outFrame": 249,
+     "speaker": "VERA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b1419": {
+   "captions": [
+    {
+     "text": "When my secretary said the daughter of Daniel Voss",
+     "inFrame": 38,
+     "outFrame": 122,
+     "speaker": "KUROSE",
+     "isNarration": false
+    },
+    {
+     "text": "wanted to see me, I didn't believe her.",
+     "inFrame": 122,
+     "outFrame": 194,
+     "speaker": "KUROSE",
+     "isNarration": false
+    },
+    {
+     "text": "He sat where you're sitting. He looked at me the way you are.",
+     "inFrame": 209,
+     "outFrame": 315,
+     "speaker": "KUROSE",
+     "isNarration": false
+    },
+    {
+     "text": "As if I'd done something.",
+     "inFrame": 315,
+     "outFrame": 373,
+     "speaker": "KUROSE",
+     "isNarration": false
+    },
+    {
+     "text": "Did you?",
+     "inFrame": 373,
+     "outFrame": 397,
+     "speaker": "VERA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b1424": {
+   "captions": [
+    {
+     "text": "To him? I don't remember. Your father was a good man, Miss Voss.",
+     "inFrame": 6,
+     "outFrame": 158,
+     "speaker": "KUROSE",
+     "isNarration": false
+    },
+    {
+     "text": "I mean that sincerely. There are not many.",
+     "inFrame": 158,
+     "outFrame": 263,
+     "speaker": "KUROSE",
+     "isNarration": false
+    },
+    {
+     "text": "Good men are very expensive.",
+     "inFrame": 263,
+     "outFrame": 336,
+     "speaker": "KUROSE",
+     "isNarration": false
+    },
+    {
+     "text": "What is it you want?",
+     "inFrame": 358,
+     "outFrame": 396,
+     "speaker": "KUROSE",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b1025": {
+   "captions": [
+    {
+     "text": "Jack, my sister —",
+     "inFrame": 0,
+     "outFrame": 12,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "I know.",
+     "inFrame": 12,
+     "outFrame": 42,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "There's something I need to tell you. I want to tell you properly.",
+     "inFrame": 42,
+     "outFrame": 153,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "Not in an office. Not on a train.",
+     "inFrame": 153,
+     "outFrame": 213,
+     "speaker": "JACK",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
@@ -7915,13 +8745,30 @@
   "nw_b9": 120,
   "nw_b526": 264,
   "nw_b1235": 96,
-  "nw_b213": 360
+  "nw_b213": 360,
+  "nw_b120": 53,
+  "nw_b121": 59,
+  "nw_b127": 77,
+  "nw_b163": 289,
+  "nw_b232": 332,
+  "nw_b1021": 203,
+  "nw_b1027": 249,
+  "nw_b1419": 397,
+  "nw_b1424": 396,
+  "nw_b1025": 213
  },
+ "lCuts": [
+  "ac_vox_656"
+ ],
  "clipShotFrames": {
   "nw_b1001": 96,
   "nw_b1008~fc1": 42,
   "nw_b1012": 258,
+  "nw_b1019": 105,
   "nw_b102": 126,
+  "nw_b1020": 77,
+  "nw_b1021": 203,
+  "nw_b1027": 249,
   "nw_b1096": 169,
   "nw_b1099~fc1": 61,
   "nw_b10~fc1": 52,
@@ -7938,8 +8785,17 @@
   "nw_b1173": 74,
   "nw_b1178": 161,
   "nw_b1183": 191,
+  "nw_b119": 80,
+  "nw_b120": 53,
+  "nw_b121": 59,
+  "nw_b122": 481,
   "nw_b1226": 84,
   "nw_b1235": 96,
+  "nw_b127": 77,
+  "nw_b128": 101,
+  "nw_b129": 156,
+  "nw_b129~fc1": 197,
+  "nw_b129~fc2": 190,
   "nw_b1301~fc1": 58,
   "nw_b1306": 131,
   "nw_b1344": 236,
@@ -7950,7 +8806,9 @@
   "nw_b137~fc1": 81,
   "nw_b141": 56,
   "nw_b1412": 158,
+  "nw_b1419": 397,
   "nw_b141~fc1": 134,
+  "nw_b1424": 396,
   "nw_b1434": 106,
   "nw_b1444": 109,
   "nw_b1456~fc1": 49,
@@ -7965,12 +8823,14 @@
   "nw_b1567": 161,
   "nw_b157~fc1": 44,
   "nw_b157~fc3": 66,
+  "nw_b163": 289,
   "nw_b1632~fc1": 98,
   "nw_b1635": 264,
   "nw_b1648": 246,
   "nw_b1659": 106,
   "nw_b1661": 96,
   "nw_b1662": 46,
+  "nw_b167": 85,
   "nw_b1675": 157,
   "nw_b1687": 304,
   "nw_b1706": 177,
@@ -7993,6 +8853,8 @@
   "nw_b200~fc3": 65,
   "nw_b213": 360,
   "nw_b224": 144,
+  "nw_b232": 332,
+  "nw_b239": 293,
   "nw_b25": 49,
   "nw_b26": 65,
   "nw_b266": 41,
@@ -8024,6 +8886,7 @@
   "nw_b48": 69,
   "nw_b49": 132,
   "nw_b498": 185,
+  "nw_b517": 619,
   "nw_b519": 52,
   "nw_b520": 211,
   "nw_b521": 82,
