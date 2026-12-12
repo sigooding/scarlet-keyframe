@@ -241,7 +241,7 @@ Every shot is then described in words: what it frames, where it cuts, how the ca
   4. `creative_connect_flow_nodes`: each picture to `reference_images`, the track to `reference_audios`.
   5. `creative_update_node` with the prompt as a parts list: text parts, and `image_reference` / `audio_reference` parts naming each reference's node id.
   6. `creative_run_flow_nodes` with `estimate_only`, then for real. Poll `creative_get_flow_run_status`, and download from `creative_get_generations`' `full_res_url`.
-- **Length and render time:** `duration_secs` lists 5, 10, 15, 20, 30 and 45, but other whole seconds work too (14, 16, 19, 26, 29 and 33 have). 15 s took about 15 minutes to render, 30 s about 23 (the inn's take C about 24), 33 s about 28. Both 45 s tries of scene 98 failed with "Timed out while processing" after about 30 minutes, but the inn's 44 s take A finished in about 13. So a long take can work; if one times out, split the exchange where one speaker hands over to the other.
+- **Length and render time:** `duration_secs` lists 5, 10, 15, 20, 30 and 45, but other whole seconds work too (14, 16, 19, 26, 29 and 33 have). 15 s took about 15 minutes to render, 30 s about 23 (the inn's take C about 24), 33 s about 28. Both 45 s tries of scene 98 failed with "Timed out while processing" after about 30 minutes, but the inn's 44 s take A finished in about 13. So a long take can work; if one times out, split the exchange where one speaker hands over to the other. The inn's 38 s phone call also timed out (after about 35 minutes, 12 Dec 2026), while every take of 21 s or less has finished, in 8 to 20 minutes. The user thinks the model is slow because it is new and busy. Keep takes to about 20 s.
 - **Price:** about 606 credits a second at 720p: 8,483 for 14 s, 18,178 for 30 s, 19,996 for 33 s. The estimate is the price. Its first takes were charged half that, until partway through the 12 Dec batch, so count the full rate.
 - **Prompt:** as for MiniMax ("One generation per exchange"): what happens, the place, the people, each reference's job, then `Shot N [a-bs]:` for every shot, with every phrase timed and the camera written out. Then the sound, and "keep the faces, hair and clothes exactly as in the references". Worked prompts, with their results, are in `examples/` beside this skill.
 - **Cuts land within 0.1 s of the times asked**, unless an action in the shot runs long (the inn's stairs climb took 1.07 s more, and that cut came that much later):
@@ -253,15 +253,19 @@ Every shot is then described in words: what it frames, where it cuts, how the ca
   | scene 98 take 1 | 11.6, 20.45, 25.9 | 11.67, 20.42, 25.92 |
   | inn take A | 8.9, 19.1, 36.4 | 8.92, 20.17, 36.42 |
   | inn take C | 3.8, 7.0, 15.1 | 3.88, 7.04, 15.17 |
+  | inn take B1 | 6.0, 10.42 | 6.00, 10.42 |
+  | inn take B2b | 6.0, 10.33, 13.75 | 6.00, 10.38, 13.71 |
+  | inn take E | 4.0, 7.0, 10.0, 12.3, 14.8 | 4.04, 7.04, 10.00, 12.38, 14.83 |
 
   `scripts/fit-to-take/cuts.py <take> <expected s>...` measures them, and `review.py <take> <sheet.jpg> <times>...` makes a contact sheet for checking the rooms, faces and props by eye.
 - **Its sound moves the lines.** HappyWan follows the track, but its sound is its own:
-  - words land 0.1 to 1.3 s from the track's times, early or late (up to 0.8 s in scene 98, up to 1.3 s at the inn);
+  - words land 0 to 3.1 s from the track's times, early or late (up to 0.8 s in scene 98; at the inn up to 1.3 s in takes A and C, 1.7 to 3.1 s late in the porch retake C4, 1.7 s early in the raid's take E, and within 10 ms in B2a);
   - a line can come out shorter, or re-voiced (s6a's "I speak Japanese").
 
   The lips follow its own sound. So the film's lines move to the take, not the other way round.
 - **An action timed late in a shot can come early.** In scene 98's 15 s take, Vera's hand came in at about 11 s, not 13.4.
 - **Padding the track to the take's length doesn't stop the re-pacing.** Our tracks already run the take's whole length with room tone in the gaps, and the 12 Dec takes with exact-length tracks (s6b, s10) were re-paced as much as the rest, while s6c (a shorter track) came out on time. Pad it anyway (it's free), but plan to fit the lines to the take afterwards.
+- **Don't ask for an over-the-shoulder shot.** The inn's B2b asked for "a close shot over Jack's shoulder at the payphone" and drew two Jacks, one at the phone and one as the shoulder. That shot was left out. Ask for the person alone, from the side or the front.
 - **Say who holds each prop, and say a refusal plainly.** In the inn's take C, Mrs. Noda offered Jack her cigarettes and he took them, when in the film he doesn't (the user: "careful with prompting because jack took the cigarettes"). The retake (C4) says his hands stay in his coat pockets the whole shot, gives the offer its seconds, has him shake his head, and has her tuck the pack back in her apron pocket at a set time.
 - **Fixing a board first.** A board with someone on the wrong side can be fixed with Nano Banana 3 before the take. Give it the board and the scene's other pictures, and ask for the person moved. Scene 98's b1622 had Jack on the right (the user: "jack on wrong side"); both fixed versions are in `takes/happywan-tests/`. With route 2 (empty sets and cast) this doesn't come up.
 - **Joining two trims of one track:** pass the file to ffmpeg twice (`-i T -i T`). One input fed to two trims came out 3.7 s long.
