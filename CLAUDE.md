@@ -12,6 +12,7 @@ prices and the install scripts:
 - **Motion clips (Kling, LTX, Gemini, MiniMax), a clip's own sound, one clip over several shots:** `.claude/skills/kling-video/SKILL.md`. MiniMax H3 works for shots without characters too (the user, Dec 2026).
 - **Dialogue scenes with references in `public/film/img/vid_references`:** one generation per exchange, not one clip per beat. Upload all the scene's reference shots and one track with the whole exchange, and prompt who speaks and where the cuts fall. See "One generation per exchange" in the lip-sync skill.
 - **Seedance (several pictures and a track in one generation, timed cuts, editing or extending a clip):** `.claude/skills/seedance-video/SKILL.md`. Bind each picture and the track to a named person in the prompt with reference parts, write each line's words in `{ }`, and direct the acting with visible cues, not force verbs.
+- **Route 2 references (empty sets + cast):** `public/film/img/sets/README.md` and `public/film/img/cast/README.md` (indexes in `index.json` beside them).
 
 **Known problems to fix later:** `docs/festival-fixes.md` holds the user's review notes on installed shots and open story questions. Check it before remaking a shot.
 
