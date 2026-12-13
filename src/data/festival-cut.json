@@ -4352,9 +4352,9 @@
   "nw_b1001": "/film/video/festival/alive-s61-under-the-expressway.mp4",
   "nw_b1096": "/film/video/festival/alive-s67-steam-street.mp4",
   "nw_b8": "/film/video/festival/lipsync-mara-opening-not-tonight-2.mp4",
-  "nw_b15": "/film/video/festival/alive-s1-rain-thickens.mp4",
-  "nw_b1724": "/film/video/festival/alive-s1-puddle-blood.mp4",
-  "nw_b48": "/film/video/festival/alive-s1-purse-in-the-rain.mp4",
+  "nw_b15": "/film/video/festival/s1-scrap-watch-doorway-3.mp4",
+  "nw_b1724": "/film/video/festival/s1-the-key-she-runs-2.mp4",
+  "nw_b48": "/film/video/festival/s1-the-key-she-runs-4.mp4",
   "nw_b67": "/film/video/festival/alive-s2-blue-glow.mp4",
   "nw_b75": "/film/video/festival/alive-s3-lit-window.mp4",
   "nw_b187": "/film/video/festival/alive-s7-detectives-room.mp4",
@@ -4396,7 +4396,7 @@
   "nw_b1434": "/film/video/festival/lipsync-vera-its-just-a-face.mp4",
   "nw_b25": "/film/video/festival/lipsync-sakai-listening-shakes-his-head.mp4",
   "nw_b9": "/film/video/festival/lipsync-mara-opening-not-tonight-3.mp4",
-  "nw_b18": "/film/video/festival/alive-s1-the-empty-crossing.mp4",
+  "nw_b18": "/film/video/festival/s1-scrap-watch-doorway-5.mp4",
   "nw_b20": "/film/video/festival/alive-s1-old-man-comes-in-from-the-road.mp4",
   "nw_b31": "/film/video/festival/lipsync-oldman-after-twenty-years.mp4",
   "nw_b55": "/film/video/festival/lipsync-journalist-knows-her-name.mp4",
@@ -4493,7 +4493,14 @@
   "nw_b762": "/film/video/festival/lipsync-vera-and-jack-did-you-find-anything-1.mp4",
   "nw_b773": "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-1.mp4",
   "nw_b776": "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-4.mp4",
-  "nw_b12": "/film/video/festival/lipsync-mara-opening-not-tonight-7.mp4"
+  "nw_b12": "/film/video/festival/lipsync-mara-opening-not-tonight-7.mp4",
+  "nw_b13": "/film/video/festival/s1-scrap-watch-doorway-1.mp4",
+  "nw_b14": "/film/video/festival/s1-scrap-watch-doorway-2.mp4",
+  "nw_b17": "/film/video/festival/s1-scrap-watch-doorway-4.mp4",
+  "nw_b35": "/film/video/festival/lipsync-maskedman-first-position-done-1.mp4",
+  "nw_b37": "/film/video/festival/lipsync-maskedman-first-position-done-2.mp4",
+  "nw_b46": "/film/video/festival/s1-the-key-she-runs-1.mp4",
+  "nw_b47": "/film/video/festival/s1-the-key-she-runs-3.mp4"
  },
  "sfx": [
   {
@@ -5246,6 +5253,11 @@
   },
   "ac_vox_2": {
    "offsetMs": 50
+  },
+  "ac_vox_9": {
+   "offsetMs": 2405,
+   "src": "/film/voice/s1/12-maskedman-first-position-done-moving-to-second-repaced.mp3",
+   "durationMs": 2390
   }
  },
  "voiceGainDb": {
@@ -7694,6 +7706,19 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-maskedman-first-position-done-1.mp4": {
+   "shot": "nw_b35",
+   "lines": [
+    {
+     "voice": "/film/voice/s1/12-maskedman-first-position-done-moving-to-second-repaced.mp3",
+     "atMs": 2405
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-maskedman-first-position-done-2.mp4": {
+   "shot": "nw_b37",
+   "lines": []
+  },
   "/film/video/festival/lipsync-mrs-noda-my-husband.mp4": {
    "shot": "nw_b818",
    "lines": [
@@ -9217,6 +9242,17 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b35": {
+   "captions": [
+    {
+     "text": "First position done. Moving to second.",
+     "inFrame": 58,
+     "outFrame": 118,
+     "speaker": "MASKED MAN",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
@@ -9254,7 +9290,18 @@
   "nw_b6": 95,
   "nw_b8": 74,
   "nw_b10": 148,
-  "nw_b12": 52
+  "nw_b12": 52,
+  "nw_b13": 92,
+  "nw_b14": 74,
+  "nw_b15": 71,
+  "nw_b17": 72,
+  "nw_b18": 52,
+  "nw_b35": 118,
+  "nw_b37": 70,
+  "nw_b46": 68,
+  "nw_b1724": 45,
+  "nw_b47": 73,
+  "nw_b48": 55
  },
  "lCuts": [
   "ac_vox_656"
@@ -9298,6 +9345,7 @@
   "nw_b129": 156,
   "nw_b129~fc1": 197,
   "nw_b129~fc2": 190,
+  "nw_b13": 92,
   "nw_b1301~fc1": 58,
   "nw_b1306": 131,
   "nw_b1344": 236,
@@ -9306,6 +9354,7 @@
   "nw_b1352": 113,
   "nw_b1360": 67,
   "nw_b137~fc1": 81,
+  "nw_b14": 74,
   "nw_b141": 56,
   "nw_b1412": 158,
   "nw_b1419": 397,
@@ -9318,7 +9367,7 @@
   "nw_b1465~fc1": 94,
   "nw_b1469~fc1": 76,
   "nw_b1497": 142,
-  "nw_b15": 80,
+  "nw_b15": 71,
   "nw_b151~fc1": 92,
   "nw_b155": 106,
   "nw_b1558": 94,
@@ -9335,6 +9384,7 @@
   "nw_b167": 85,
   "nw_b1675": 157,
   "nw_b1687": 304,
+  "nw_b17": 72,
   "nw_b1706": 177,
   "nw_b1706~fc1": 60,
   "nw_b1706~fc2": 119,
@@ -9346,8 +9396,8 @@
   "nw_b1718": 25,
   "nw_b1719~fc1": 46,
   "nw_b1719~fc2": 56,
-  "nw_b1724": 49,
-  "nw_b18": 81,
+  "nw_b1724": 45,
+  "nw_b18": 52,
   "nw_b187": 117,
   "nw_b190": 96,
   "nw_b20": 96,
@@ -9365,8 +9415,10 @@
   "nw_b31": 71,
   "nw_b324": 120,
   "nw_b346": 280,
+  "nw_b35": 118,
   "nw_b355": 321,
   "nw_b365": 128,
+  "nw_b37": 70,
   "nw_b370": 178,
   "nw_b379": 128,
   "nw_b379~fc1": 159,
@@ -9386,7 +9438,9 @@
   "nw_b439": 157,
   "nw_b442": 172,
   "nw_b449": 106,
-  "nw_b48": 69,
+  "nw_b46": 68,
+  "nw_b47": 73,
+  "nw_b48": 55,
   "nw_b49": 132,
   "nw_b498": 185,
   "nw_b517": 619,
