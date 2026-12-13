@@ -35,56 +35,8 @@
   "frames": 87,
   "lastMoving": 86
  },
- "/film/video/festival/alive-s1-backstreet-rain.mp4": {
-  "bytes": 1646911,
-  "fps": 24,
-  "frames": 108,
-  "lastMoving": 95
- },
- "/film/video/festival/alive-s1-mara-walks-up-the-street.mp4": {
-  "bytes": 2405940,
-  "fps": 24,
-  "frames": 132,
-  "lastMoving": 120
- },
- "/film/video/festival/alive-s1-old-man-comes-in-from-the-road.mp4": {
-  "bytes": 4641747,
-  "fps": 24,
-  "frames": 108,
-  "lastMoving": 96
- },
- "/film/video/festival/alive-s1-puddle-blood.mp4": {
-  "bytes": 1805846,
-  "fps": 24,
-  "frames": 61,
-  "lastMoving": 60
- },
- "/film/video/festival/alive-s1-purse-in-the-rain.mp4": {
-  "bytes": 1956926,
-  "fps": 24,
-  "frames": 81,
-  "lastMoving": 80
- },
- "/film/video/festival/alive-s1-rain-thickens.mp4": {
-  "bytes": 2149357,
-  "fps": 24,
-  "frames": 92,
-  "lastMoving": 91
- },
  "/film/video/festival/alive-s1-sedan-headlights.mp4": {
   "bytes": 1858852,
-  "fps": 24,
-  "frames": 77,
-  "lastMoving": 76
- },
- "/film/video/festival/alive-s1-the-empty-crossing.mp4": {
-  "bytes": 3402760,
-  "fps": 24,
-  "frames": 93,
-  "lastMoving": 92
- },
- "/film/video/festival/alive-s1-vending-machine.mp4": {
-  "bytes": 1331042,
   "fps": 24,
   "frames": 77,
   "lastMoving": 76
@@ -995,11 +947,47 @@
   "frames": 170,
   "lastMoving": 155
  },
- "/film/video/festival/lipsync-mara-not-tonight.mp4": {
-  "bytes": 694245,
-  "fps": 25,
-  "frames": 41,
-  "lastMoving": 40
+ "/film/video/festival/lipsync-mara-opening-not-tonight-1.mp4": {
+  "bytes": 1560527,
+  "fps": 24,
+  "frames": 107,
+  "lastMoving": 106
+ },
+ "/film/video/festival/lipsync-mara-opening-not-tonight-2.mp4": {
+  "bytes": 1927355,
+  "fps": 24,
+  "frames": 86,
+  "lastMoving": 85
+ },
+ "/film/video/festival/lipsync-mara-opening-not-tonight-3.mp4": {
+  "bytes": 2352224,
+  "fps": 24,
+  "frames": 123,
+  "lastMoving": 122
+ },
+ "/film/video/festival/lipsync-mara-opening-not-tonight-4.mp4": {
+  "bytes": 397903,
+  "fps": 24,
+  "frames": 16,
+  "lastMoving": 15
+ },
+ "/film/video/festival/lipsync-mara-opening-not-tonight-5.mp4": {
+  "bytes": 2911429,
+  "fps": 24,
+  "frames": 143,
+  "lastMoving": 142
+ },
+ "/film/video/festival/lipsync-mara-opening-not-tonight-6.mp4": {
+  "bytes": 563365,
+  "fps": 24,
+  "frames": 25,
+  "lastMoving": 24
+ },
+ "/film/video/festival/lipsync-mara-opening-not-tonight-7.mp4": {
+  "bytes": 1226615,
+  "fps": 24,
+  "frames": 64,
+  "lastMoving": 52
  },
  "/film/video/festival/lipsync-mara-she-was-right-there.mp4": {
   "bytes": 5289448,
@@ -1048,6 +1036,18 @@
   "fps": 25,
   "frames": 37,
   "lastMoving": 36
+ },
+ "/film/video/festival/lipsync-maskedman-first-position-done-1.mp4": {
+  "bytes": 3047955,
+  "fps": 24,
+  "frames": 130,
+  "lastMoving": 129
+ },
+ "/film/video/festival/lipsync-maskedman-first-position-done-2.mp4": {
+  "bytes": 1811763,
+  "fps": 24,
+  "frames": 82,
+  "lastMoving": 81
  },
  "/film/video/festival/lipsync-mrs-noda-my-husband.mp4": {
   "bytes": 948192,
@@ -1174,12 +1174,6 @@
   "fps": 24,
   "frames": 173,
   "lastMoving": 157
- },
- "/film/video/festival/lipsync-sakai-listening-shakes-his-head.mp4": {
-  "bytes": 2553578,
-  "fps": 24,
-  "frames": 61,
-  "lastMoving": 45
  },
  "/film/video/festival/lipsync-vera-a-story-i-used-to-tell-her.mp4": {
   "bytes": 6680222,
@@ -1552,6 +1546,96 @@
   "fps": 24,
   "frames": 121,
   "lastMoving": 120
+ },
+ "/film/video/festival/s1-scrap-watch-doorway-1.mp4": {
+  "bytes": 2550307,
+  "fps": 24,
+  "frames": 104,
+  "lastMoving": 103
+ },
+ "/film/video/festival/s1-scrap-watch-doorway-2.mp4": {
+  "bytes": 1675311,
+  "fps": 24,
+  "frames": 86,
+  "lastMoving": 85
+ },
+ "/film/video/festival/s1-scrap-watch-doorway-3.mp4": {
+  "bytes": 1412099,
+  "fps": 24,
+  "frames": 83,
+  "lastMoving": 82
+ },
+ "/film/video/festival/s1-scrap-watch-doorway-4.mp4": {
+  "bytes": 1747611,
+  "fps": 24,
+  "frames": 84,
+  "lastMoving": 83
+ },
+ "/film/video/festival/s1-scrap-watch-doorway-5.mp4": {
+  "bytes": 1243372,
+  "fps": 24,
+  "frames": 64,
+  "lastMoving": 51
+ },
+ "/film/video/festival/s1-the-key-she-runs-1.mp4": {
+  "bytes": 2054386,
+  "fps": 24,
+  "frames": 80,
+  "lastMoving": 79
+ },
+ "/film/video/festival/s1-the-key-she-runs-2.mp4": {
+  "bytes": 1986878,
+  "fps": 24,
+  "frames": 57,
+  "lastMoving": 56
+ },
+ "/film/video/festival/s1-the-key-she-runs-3.mp4": {
+  "bytes": 2604785,
+  "fps": 24,
+  "frames": 85,
+  "lastMoving": 84
+ },
+ "/film/video/festival/s1-the-key-she-runs-4.mp4": {
+  "bytes": 1624365,
+  "fps": 24,
+  "frames": 67,
+  "lastMoving": 54
+ },
+ "/film/video/festival/s1-the-old-man-refuses-1.mp4": {
+  "bytes": 1760390,
+  "fps": 24,
+  "frames": 109,
+  "lastMoving": 108
+ },
+ "/film/video/festival/s1-the-old-man-refuses-2.mp4": {
+  "bytes": 1479289,
+  "fps": 24,
+  "frames": 79,
+  "lastMoving": 78
+ },
+ "/film/video/festival/s1-the-old-man-refuses-3.mp4": {
+  "bytes": 1457568,
+  "fps": 24,
+  "frames": 60,
+  "lastMoving": 59
+ },
+ "/film/video/festival/s1-the-old-man-refuses-4.mp4": {
+  "bytes": 1312962,
+  "fps": 24,
+  "frames": 60,
+  "lastMoving": 59
+ },
+ "/film/video/festival/s1-the-old-man-refuses-5.mp4": {
+  "bytes": 1016051,
+  "fps": 24,
+  "frames": 62,
+  "lastMoving": 61
+ },
+ "/film/video/festival/s1-the-old-man-refuses-6.mp4": {
+  "bytes": 924167,
+  "fps": 24,
+  "frames": 63,
+  "lastMoving": 50
  },
  "/film/video/festival/s10-the-railway-building.mp4": {
   "bytes": 4297498,
