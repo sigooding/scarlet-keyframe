@@ -35,18 +35,6 @@
   "frames": 87,
   "lastMoving": 86
  },
- "/film/video/festival/alive-s1-backstreet-rain.mp4": {
-  "bytes": 1646911,
-  "fps": 24,
-  "frames": 108,
-  "lastMoving": 95
- },
- "/film/video/festival/alive-s1-mara-walks-up-the-street.mp4": {
-  "bytes": 2405940,
-  "fps": 24,
-  "frames": 132,
-  "lastMoving": 120
- },
  "/film/video/festival/alive-s1-old-man-comes-in-from-the-road.mp4": {
   "bytes": 4641747,
   "fps": 24,
@@ -82,12 +70,6 @@
   "fps": 24,
   "frames": 93,
   "lastMoving": 92
- },
- "/film/video/festival/alive-s1-vending-machine.mp4": {
-  "bytes": 1331042,
-  "fps": 24,
-  "frames": 77,
-  "lastMoving": 76
  },
  "/film/video/festival/alive-s100-kaneko-steam.mp4": {
   "bytes": 2045568,
@@ -995,11 +977,47 @@
   "frames": 170,
   "lastMoving": 155
  },
- "/film/video/festival/lipsync-mara-not-tonight.mp4": {
-  "bytes": 694245,
-  "fps": 25,
-  "frames": 41,
-  "lastMoving": 40
+ "/film/video/festival/lipsync-mara-opening-not-tonight-1.mp4": {
+  "bytes": 1560527,
+  "fps": 24,
+  "frames": 107,
+  "lastMoving": 106
+ },
+ "/film/video/festival/lipsync-mara-opening-not-tonight-2.mp4": {
+  "bytes": 1927355,
+  "fps": 24,
+  "frames": 86,
+  "lastMoving": 85
+ },
+ "/film/video/festival/lipsync-mara-opening-not-tonight-3.mp4": {
+  "bytes": 2352224,
+  "fps": 24,
+  "frames": 123,
+  "lastMoving": 122
+ },
+ "/film/video/festival/lipsync-mara-opening-not-tonight-4.mp4": {
+  "bytes": 397903,
+  "fps": 24,
+  "frames": 16,
+  "lastMoving": 15
+ },
+ "/film/video/festival/lipsync-mara-opening-not-tonight-5.mp4": {
+  "bytes": 2911429,
+  "fps": 24,
+  "frames": 143,
+  "lastMoving": 142
+ },
+ "/film/video/festival/lipsync-mara-opening-not-tonight-6.mp4": {
+  "bytes": 563365,
+  "fps": 24,
+  "frames": 25,
+  "lastMoving": 24
+ },
+ "/film/video/festival/lipsync-mara-opening-not-tonight-7.mp4": {
+  "bytes": 1226615,
+  "fps": 24,
+  "frames": 64,
+  "lastMoving": 52
  },
  "/film/video/festival/lipsync-mara-she-was-right-there.mp4": {
   "bytes": 5289448,

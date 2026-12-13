@@ -4325,7 +4325,7 @@
   "nw_b605": "/film/video/festival/lipsync-mara-he-knew-me.mp4",
   "nw_b355": "/film/video/festival/lipsync-vera-a-story-i-used-to-tell-her.mp4",
   "nw_b659": "/film/video/festival/train-loop-alive.mp4",
-  "nw_b6": "/film/video/festival/alive-s1-backstreet-rain.mp4",
+  "nw_b6": "/film/video/festival/lipsync-mara-opening-not-tonight-1.mp4",
   "nw_b26": "/film/video/festival/alive-s1-sedan-headlights.mp4",
   "nw_b73": "/film/video/festival/alive-s3-laundry-rain.mp4",
   "nw_b74": "/film/video/festival/alive-s3-elevated-line.mp4",
@@ -4351,7 +4351,7 @@
   "nw_b76": "/film/video/festival/alive-s4-rain-on-the-glass.mp4",
   "nw_b1001": "/film/video/festival/alive-s61-under-the-expressway.mp4",
   "nw_b1096": "/film/video/festival/alive-s67-steam-street.mp4",
-  "nw_b8": "/film/video/festival/alive-s1-vending-machine.mp4",
+  "nw_b8": "/film/video/festival/lipsync-mara-opening-not-tonight-2.mp4",
   "nw_b15": "/film/video/festival/alive-s1-rain-thickens.mp4",
   "nw_b1724": "/film/video/festival/alive-s1-puddle-blood.mp4",
   "nw_b48": "/film/video/festival/alive-s1-purse-in-the-rain.mp4",
@@ -4395,7 +4395,7 @@
   "nw_b1412": "/film/video/festival/lipsync-vera-it-isnt-yours-either.mp4",
   "nw_b1434": "/film/video/festival/lipsync-vera-its-just-a-face.mp4",
   "nw_b25": "/film/video/festival/lipsync-sakai-listening-shakes-his-head.mp4",
-  "nw_b9": "/film/video/festival/alive-s1-mara-walks-up-the-street.mp4",
+  "nw_b9": "/film/video/festival/lipsync-mara-opening-not-tonight-3.mp4",
   "nw_b18": "/film/video/festival/alive-s1-the-empty-crossing.mp4",
   "nw_b20": "/film/video/festival/alive-s1-old-man-comes-in-from-the-road.mp4",
   "nw_b31": "/film/video/festival/lipsync-oldman-after-twenty-years.mp4",
@@ -4492,7 +4492,8 @@
   "nw_b742": "/film/video/festival/alive-inn-jack-arrives-1.mp4",
   "nw_b762": "/film/video/festival/lipsync-vera-and-jack-did-you-find-anything-1.mp4",
   "nw_b773": "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-1.mp4",
-  "nw_b776": "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-4.mp4"
+  "nw_b776": "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-4.mp4",
+  "nw_b12": "/film/video/festival/lipsync-mara-opening-not-tonight-7.mp4"
  },
  "sfx": [
   {
@@ -5242,6 +5243,9 @@
   },
   "ac_vox_405": {
    "offsetMs": 488
+  },
+  "ac_vox_2": {
+   "offsetMs": 50
   }
  },
  "voiceGainDb": {
@@ -5747,10 +5751,22 @@
    "beatId": "nw_b10",
    "cuts": [
     {
-     "from": 48,
-     "to": 100,
-     "picture": "video:/film/video/festival/lipsync-mara-not-tonight.mp4",
+     "from": 0,
+     "to": 4,
+     "picture": "video:/film/video/festival/lipsync-mara-opening-not-tonight-4.mp4",
+     "text": "Her phone lights up: VERA. She watches it ring."
+    },
+    {
+     "from": 4,
+     "to": 135,
+     "picture": "video:/film/video/festival/lipsync-mara-opening-not-tonight-5.mp4",
      "text": "Mara: Not tonight."
+    },
+    {
+     "from": 135,
+     "to": 148,
+     "picture": "video:/film/video/festival/lipsync-mara-opening-not-tonight-6.mp4",
+     "text": "Her phone lights up: VERA. She watches it ring."
     }
    ]
   },
@@ -7568,14 +7584,43 @@
     }
    ]
   },
-  "/film/video/festival/lipsync-mara-not-tonight.mp4": {
+  "/film/video/festival/lipsync-mara-opening-not-tonight-1.mp4": {
+   "shot": "nw_b6",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-mara-opening-not-tonight-2.mp4": {
+   "shot": "nw_b8",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-mara-opening-not-tonight-3.mp4": {
+   "shot": "nw_b9",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-mara-opening-not-tonight-4.mp4": {
+   "shot": "nw_b10",
+   "lines": [
+    {
+     "voice": "/film/voice/s1/05-mara-tired-not-tonight.mp3",
+     "atMs": 50
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mara-opening-not-tonight-5.mp4": {
    "shot": "nw_b10~fc1",
    "lines": [
     {
      "voice": "/film/voice/s1/05-mara-tired-not-tonight.mp3",
-     "atMs": 8
+     "atMs": -117
     }
    ]
+  },
+  "/film/video/festival/lipsync-mara-opening-not-tonight-6.mp4": {
+   "shot": "nw_b10~fc2",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-mara-opening-not-tonight-7.mp4": {
+   "shot": "nw_b12",
+   "lines": []
   },
   "/film/video/festival/lipsync-mara-she-was-right-there.mp4": {
    "shot": "nw_b985",
@@ -9161,13 +9206,24 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b10": {
+   "captions": [
+    {
+     "text": "Not tonight.",
+     "inFrame": 6,
+     "outFrame": 54,
+     "speaker": "MARA",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
   "nw_title": 1376
  },
  "retimeShots": {
-  "nw_b9": 120,
+  "nw_b9": 111,
   "nw_b526": 264,
   "nw_b1235": 96,
   "nw_b213": 360,
@@ -9194,12 +9250,17 @@
   "nw_b762": 481,
   "nw_b773": 105,
   "nw_b774": 80,
-  "nw_b776": 128
+  "nw_b776": 128,
+  "nw_b6": 95,
+  "nw_b8": 74,
+  "nw_b10": 148,
+  "nw_b12": 52
  },
  "lCuts": [
   "ac_vox_656"
  ],
  "clipShotFrames": {
+  "nw_b10": 4,
   "nw_b1001": 96,
   "nw_b1008~fc1": 42,
   "nw_b1012": 258,
@@ -9210,7 +9271,8 @@
   "nw_b1027": 249,
   "nw_b1096": 169,
   "nw_b1099~fc1": 61,
-  "nw_b10~fc1": 52,
+  "nw_b10~fc1": 131,
+  "nw_b10~fc2": 13,
   "nw_b1106": 140,
   "nw_b1107": 93,
   "nw_b1131~fc1": 39,
@@ -9225,6 +9287,7 @@
   "nw_b1178": 161,
   "nw_b1183": 191,
   "nw_b119": 80,
+  "nw_b12": 52,
   "nw_b120": 53,
   "nw_b121": 59,
   "nw_b122": 481,
@@ -9362,7 +9425,7 @@
   "nw_b59": 49,
   "nw_b592": 81,
   "nw_b593": 77,
-  "nw_b6": 96,
+  "nw_b6": 95,
   "nw_b60": 80,
   "nw_b605": 252,
   "nw_b622~fc1": 61,
@@ -9414,7 +9477,7 @@
   "nw_b780~fc1": 141,
   "nw_b783": 361,
   "nw_b787": 135,
-  "nw_b8": 65,
+  "nw_b8": 74,
   "nw_b818": 77,
   "nw_b847": 97,
   "nw_b865": 95,
@@ -9427,7 +9490,7 @@
   "nw_b893": 50,
   "nw_b894": 228,
   "nw_b899": 178,
-  "nw_b9": 120,
+  "nw_b9": 111,
   "nw_b90": 64,
   "nw_b91": 242,
   "nw_b910~fc1": 228,
