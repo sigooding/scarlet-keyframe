@@ -83,3 +83,13 @@ How the letter moves now:
 Still open:
 - In the take, "Keep it." comes out whispered, then "Give it to her — when it's over." is spoken. If the user wants it all spoken, re-record it (about 70 credits, one take, then replace the file).
 - The new line is in the Festival Cut only. The screenplay and boards in PlayFrame don't have it yet.
+
+## Scene 1 redo (HappyWan, 13 Dec 2026)
+
+The opening street, remade from a high view of the lane, its two views and the cast heads (the user: "redo the opening street scene must make spatial and logical sense"). Five takes are in the film: 1 (b6 to b12), 2 (b13 to b18), 3 (b20 to b1723), 5 (b35, b37) and 7 (b46 to b48).
+- **Still the old clips and boards:** b26 to b33 (the sedan, "After twenty years", the shot) and b38 to b42 (she kneels, the key, "Don't let them have it").
+  - Take 4, the shooting, was blocked by the provider ("may violate our Terms of Service"). A retake should keep the gun and the shot off screen.
+  - Take 6, the kneeling exchange, didn't start: the account had 1,731 credits left and it needs 12,119. Its prompt is set on the flow, ready to run after a top-up.
+- **Take 5:** the film stops at its 7.8 s cut, because the old man's body vanishes from the lane after it. The sedan came out white.
+- **Take 7:** in the puddle shot (b1724) the blood pours down from above instead of seeping in.
+- **Take 1:** Mara's lips said "Not tonight" 2 s before the take's sound did. The line now follows her lips.

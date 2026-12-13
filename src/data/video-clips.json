@@ -35,12 +35,6 @@
   "frames": 87,
   "lastMoving": 86
  },
- "/film/video/festival/alive-s1-old-man-comes-in-from-the-road.mp4": {
-  "bytes": 4641747,
-  "fps": 24,
-  "frames": 108,
-  "lastMoving": 96
- },
  "/film/video/festival/alive-s1-sedan-headlights.mp4": {
   "bytes": 1858852,
   "fps": 24,
@@ -1181,12 +1175,6 @@
   "frames": 173,
   "lastMoving": 157
  },
- "/film/video/festival/lipsync-sakai-listening-shakes-his-head.mp4": {
-  "bytes": 2553578,
-  "fps": 24,
-  "frames": 61,
-  "lastMoving": 45
- },
  "/film/video/festival/lipsync-vera-a-story-i-used-to-tell-her.mp4": {
   "bytes": 6680222,
   "fps": 24,
@@ -1612,6 +1600,42 @@
   "fps": 24,
   "frames": 67,
   "lastMoving": 54
+ },
+ "/film/video/festival/s1-the-old-man-refuses-1.mp4": {
+  "bytes": 1760390,
+  "fps": 24,
+  "frames": 109,
+  "lastMoving": 108
+ },
+ "/film/video/festival/s1-the-old-man-refuses-2.mp4": {
+  "bytes": 1479289,
+  "fps": 24,
+  "frames": 79,
+  "lastMoving": 78
+ },
+ "/film/video/festival/s1-the-old-man-refuses-3.mp4": {
+  "bytes": 1457568,
+  "fps": 24,
+  "frames": 60,
+  "lastMoving": 59
+ },
+ "/film/video/festival/s1-the-old-man-refuses-4.mp4": {
+  "bytes": 1312962,
+  "fps": 24,
+  "frames": 60,
+  "lastMoving": 59
+ },
+ "/film/video/festival/s1-the-old-man-refuses-5.mp4": {
+  "bytes": 1016051,
+  "fps": 24,
+  "frames": 62,
+  "lastMoving": 61
+ },
+ "/film/video/festival/s1-the-old-man-refuses-6.mp4": {
+  "bytes": 924167,
+  "fps": 24,
+  "frames": 63,
+  "lastMoving": 50
  },
  "/film/video/festival/s10-the-railway-building.mp4": {
   "bytes": 4297498,
