@@ -1,6 +1,6 @@
 # Raw takes
 
-Every video take made for the Festival Cut that isn't wholly in the film: 200 files, 990 MB. They're kept so none is lost (the user, Dec 2026: "don't lose any clips they still maybe useable - make sure all are saved"). The app never loads them: the film plays only what's in `public/`.
+Every video take made for the Festival Cut that isn't wholly in the film: 200 files, 1,000 MB. They're kept so none is lost (the user, Dec 2026: "don't lose any clips they still maybe useable - make sure all are saved"). The app never loads them: the film plays only what's in `public/`.
 
 - **Kept here:** takes left out, other takes of the same shot, tests, takes still waiting for a verdict, and raw takes longer than the film's copy (the extra frames help when a shot is fitted to its take).
 - **Not kept twice:** a take the film holds whole, in `public/film/video/festival/` or `public/yunas-revenge/video/`. They're listed at the bottom.
@@ -17,8 +17,8 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 | Folder | Files | Size | Made | What it is |
 |---|---:|---:|---|---|
 | [`happywan-batch/`](#happywan-batch) | 2 | 37.5 MB | 12 Dec 2026 | HappyWan takes from the 12 Dec 2026 batch that the film doesn't hold whole. The other six are in the film whole, so they aren't kept twice. |
-| [`happywan-scene-1/`](#happywan-scene-1) | 1 | 9.5 MB | 13 Dec 2026 | The scene 1 redo's HappyWan takes (the opening street, made from a map of the lane, its two views and the cast heads) that the film doesn't hold whole. Takes 1, 2, 3 and 7 are in the film whole. |
-| [`scene-1-previous/`](#scene-1-previous) | 10 | 25.1 MB | Nov 2026 | Scene 1's earlier clips, taken out of the film when the redo's takes replaced them (13 Dec 2026). |
+| [`happywan-scene-1/`](#happywan-scene-1) | 2 | 22.5 MB | 13 Dec 2026 | The scene 1 redo's HappyWan takes (the opening street, made from a map of the lane, its two views and the cast heads) that the film doesn't hold whole. Takes 1, 2 and 7 are in the film whole. |
+| [`scene-1-previous/`](#scene-1-previous) | 9 | 22.7 MB | Nov 2026 | Scene 1's earlier clips, taken out of the film when the redo's takes replaced them (13 Dec 2026). |
 | [`happywan-inn/`](#happywan-inn) | 3 | 60.7 MB | 12 Dec 2026 | The roadside inn's HappyWan takes, made from the empty rooms and the cast (Route 2), that the film doesn't hold whole. The inn's other takes are in the film whole, so they aren't kept twice. |
 | [`happywan-tests/`](#happywan-tests) | 7 | 83.4 MB | 12 Dec 2026 | HappyWan's first takes, of scene 98 (the rooftop), and two Nano Banana 3 pictures made for them. None is in the film yet: they're waiting for the user's verdict. |
 | [`minimax-batch-5/`](#minimax-batch-5) | 8 | 84.4 MB | 7 Dec 2026 | MiniMax H3 takes sent to the user for review in December 2026, still waiting for a verdict. None is in the film yet. |
@@ -56,6 +56,8 @@ HappyWan (`happy-wan`, 720p) takes of the scene 1 redo (13 Dec 2026, the user: "
 
 | File | Length | Size | Picture | Sound | Why kept | Looks like |
 |---|---:|---:|---|---|---|---|
+| [`s1-take-3-b20-b1723-old-man-refuses-15s.mp4`](happywan-scene-1/s1-take-3-b20-b1723-old-man-refuses-15s.mp4) | 15.0 s | 13.0 MB | 1280×720 | yes | the film leaves out 8.83 to 10.83 s | `s1-the-old-man-refuses-1` to `-6` (no `-4`) |
+| ↳ | | | | | The old man comes in from the road, sees Mara, recognises her and turns his back. He was asked to shake his head, "barely", and he doesn't: he closes his eyes. So the old head-shake clip went back over nw_b25 (the user, 13 Dec 2026: "put the old head shake clip back"), and this take's 8.83 to 10.83 s isn't in the film. Generation `jmirL5AQWU69BTUPtV03`. | |
 | [`s1-take-5-b35-b37-radio-men-leave-10s.mp4`](happywan-scene-1/s1-take-5-b35-b37-radio-men-leave-10s.mp4) | 10.0 s | 9.5 MB | 1280×720 | yes | longer than the film's copy (10.0 s; the film uses its first 7.8 s) | `lipsync-maskedman-first-position-done-1`, `-2` |
 | ↳ | | | | | The man in black speaks into his radio over the old man, then the two men walk back to the car. After the 7.8 s cut the car pulls away, but the old man's body has gone from the lane, so the film stops at the cut. The car came out white. Generation `U3NQ4XKek2BEQJXIx9Gi`. | |
 
@@ -70,7 +72,6 @@ Scene 1's clips from before the redo, as the film played them. The redo's takes 
 | [`alive-s1-mara-walks-up-the-street.mp4`](scene-1-previous/alive-s1-mara-walks-up-the-street.mp4) | 5.5 s | 2.3 MB | 1920×1080 | yes | replaced (nw_b9) | |
 | [`lipsync-mara-not-tonight.mp4`](scene-1-previous/lipsync-mara-not-tonight.mp4) | 1.6 s | 0.7 MB | 1920×1080 | no | replaced (nw_b10) | |
 | [`alive-s1-old-man-comes-in-from-the-road.mp4`](scene-1-previous/alive-s1-old-man-comes-in-from-the-road.mp4) | 4.5 s | 4.5 MB | 1920×1080 | yes | replaced (nw_b20) | |
-| [`lipsync-sakai-listening-shakes-his-head.mp4`](scene-1-previous/lipsync-sakai-listening-shakes-his-head.mp4) | 2.5 s | 2.4 MB | 1920×1080 | no | replaced (nw_b25) | |
 | [`alive-s1-rain-thickens.mp4`](scene-1-previous/alive-s1-rain-thickens.mp4) | 3.8 s | 2.1 MB | 1920×1080 | no | replaced (nw_b15) | |
 | [`alive-s1-the-empty-crossing.mp4`](scene-1-previous/alive-s1-the-empty-crossing.mp4) | 3.9 s | 3.3 MB | 1920×1080 | yes | replaced (nw_b18) | |
 | [`alive-s1-puddle-blood.mp4`](scene-1-previous/alive-s1-puddle-blood.mp4) | 2.5 s | 1.8 MB | 1920×1080 | no | replaced (nw_b1724) | |
@@ -409,7 +410,7 @@ Short test renders.
 
 ## Raw takes the film holds whole (not kept twice)
 
-109 raw takes. Each name is the take's scratch name; the film's copy is on the right.
+108 raw takes. Each name is the take's scratch name; the film's copy is on the right.
 
 <details><summary>Show the list</summary>
 
@@ -521,7 +522,6 @@ Short test renders.
 | `inn2/dlD/take.mp4` | `film/video/festival/alive-inn-jack-arrives-1.mp4` |
 | `s1/t1/take.mp4` | `film/video/festival/lipsync-mara-opening-not-tonight-1.mp4` to `-7.mp4` |
 | `s1/t2/take.mp4` | `film/video/festival/s1-scrap-watch-doorway-1.mp4` to `-5.mp4` |
-| `s1/t3/take.mp4` | `film/video/festival/s1-the-old-man-refuses-1.mp4` to `-6.mp4` |
 | `s1/t7/take.mp4` | `film/video/festival/s1-the-key-she-runs-1.mp4` to `-4.mp4` |
 | `inn2/dlB2a/take.mp4` | `film/video/festival/lipsync-vera-and-jack-did-you-find-anything-1.mp4` |
 
