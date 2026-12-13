@@ -92,4 +92,5 @@ The opening street, remade from a high view of the lane, its two views and the c
   - Take 6, the kneeling exchange, didn't start: the account had 1,731 credits left and it needs 12,119. Its prompt is set on the flow, ready to run after a top-up.
 - **Take 5:** the film stops at its 7.8 s cut, because the old man's body vanishes from the lane after it. The sedan came out white.
 - **Take 7:** in the puddle shot (b1724) the blood pours down from above instead of seeping in.
+- **Take 3:** the old man doesn't shake his head (he closes his eyes). The old head-shake clip is back over b25 at the user's request, but it looks north (the bar behind him) while take 3's close-ups on either side look south (the crossing behind him), and its face is darker. A short retake of the shake, facing south, would fix both.
 - **Take 1:** Mara's lips said "Not tonight" 2 s before the take's sound did. The line now follows her lips.
