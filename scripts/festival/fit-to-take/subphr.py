@@ -6,7 +6,7 @@ import json, os, subprocess, sys
 import numpy as np
 take, aj = sys.argv[1], sys.argv[2]
 specs = [a for i, a in enumerate(sys.argv[3:], 3) if not a.startswith("--") and sys.argv[i - 1] not in ("--db", "--min")]
-PUB = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../../../public"))
+PUB = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../public"))
 def pcm(p, band):
     af = ["-af", "highpass=f=300,lowpass=f=3000"] if band else []
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-ac", "1", "-ar", "16000", *af, "-f", "f32le", "-"], capture_output=True, check=True).stdout

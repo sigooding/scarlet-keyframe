@@ -71,6 +71,8 @@ const out = ids.map((id) => {
     next: picture(i + 1),
     alreadyVideo: pic.startsWith("video:"),
     split: at.has(`${id.replace(/~fc\d+$/, "")}~fc1`),
+    // the whole shot's length (every piece together); `frames` is this piece's own length
+    totalFrames: lengthOf(id.replace(/~fc\d+$/, "")),
     ...(() => {
       const run = sameRun(id);
       if (run.length < 2) return { sameRun: run };

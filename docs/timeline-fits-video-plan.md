@@ -2,9 +2,16 @@
 
 The user, 4 Dec 2026: "i think changing timeline to fit video might be better", then "i want smooth cuts not pauses you see". This is the plan for that.
 
-**Status (7 Dec 2026):**
-- The decisions are made (see "Decisions", at the end). The user: "you choose use minimax where possible".
+**Status (14 Dec 2026):**
+- The decisions are made (see "Decisions", at the end).
 - Phase 1 (tools and tests) is done; see "Phase 1, as built".
+- **Code work 8 (installers fit the timeline) is done, 14 Dec 2026.** All four installers fit the timeline to the take
+  by default (trim to last moving frame, `retimeShots` or the cut's `to`, `lCuts` for a line the shorter shot would chop,
+  re-pin); `--hold` keeps the old padded way. Helper: `scripts/festival/fit_take.py`. The fit-to-take line scripts moved
+  to `scripts/festival/fit-to-take/`.
+- **HappyWan (Route 2) is now the main video method** (the user, 14 Dec 2026: "i want happywan mainly used"); MiniMax H3
+  and HeyGen Avatar 6 Turbo are fallbacks. See `.claude/skills/happywan-video/SKILL.md` and `CLAUDE.md`.
+- Items 9 (`sameRun` across scene boundaries) and 10 (`videoTakes` ledger) are not built yet.
 - The group D takes and the same-picture takes were made with MiniMax H3 and are waiting for the user's review.
 
 **Correction (7 Dec 2026):** the first audit (4 Dec) timed montage and song shots by guessing their voices' lengths from their words, but the app and the export time them on the measured voices. So the "drift" in the montage table below never happened on screen. Every tool and test now uses the app's lengths (`playedFrames` in `src/core/timing.ts`). The figures in this document are the re-run on the app's lengths, except where marked.
@@ -212,7 +219,7 @@ The other two same-picture runs don't freeze, but the actor stops or starts at a
    - Build the ledger (free).
    - List every clip whose take ran longer than its shot, with what was cut.
    - Re-install the ones worth it at the take's length, lengthening their shots. Previews first. The film grows by what goes back in.
-5. **New takes follow the rule** (code work 8 and 9). Then update the Kling, lip-sync and Seedance skills and CLAUDE.md.
+5. **New takes follow the rule** (code work 8 and 9). **Done 14 Dec 2026 for code work 8 and the docs** (CLAUDE.md, happywan-video added, whole-shot-lipsync, Kling and Seedance skills updated). Code work 9 (`sameRun` across scenes) is still open.
 
 ## Decisions (made 7 Dec 2026)
 

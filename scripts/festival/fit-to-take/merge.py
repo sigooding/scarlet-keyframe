@@ -6,7 +6,7 @@ Then install the take with install_run_clip.py --any --lipsync <work>/plan-out/<
 install_clip.py (one shot), and run the build, pin-clip-shots.ts, audit-video-fit.ts and the tests."""
 import json, os, sys
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../../.."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 F = f"{ROOT}/src/data/festival-cut.json"
 work, names = sys.argv[1], sys.argv[2:]
 if not names:

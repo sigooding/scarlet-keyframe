@@ -6,7 +6,7 @@ Long after midnight Jack can't sleep; at the back door he finds Mrs. Noda smokin
 - **Track:** `shot-voice-track.ts nw_b778 mrsnoda+jack <out.mp3> --to nw_b783`: both voices at their film times, room tone in the gaps.
 - **Result:** both sets as their pictures, both faces as the cast pictures, the rain pouring off the roof edge, the cigarette smoke, her near-smile, the truck by the gate, and the slow push-in asked for in Shot 4.
   - Cuts at 3.88, 7.04 and 15.17 s, for 3.8, 7.0 and 15.1 asked.
-  - "Don't tell my husband." came 0.56 s late, "I quit." on time, and the five porch lines 0.57 to 1.29 s late. They were fitted with `scripts/fit-to-take/`: 22 of 29 windows within 40 ms.
+  - "Don't tell my husband." came 0.56 s late, "I quit." on time, and the five porch lines 0.57 to 1.29 s late. They were fitted with `scripts/festival/fit-to-take/`: 22 of 29 windows within 40 ms.
   - "Then you'll understand why I don't want him to know." is the one the fit can't follow: HappyWan says "Then you'll" 0.4 s late and the rest 0.13 to 0.2 s early. It is placed for the rest of the line (an override in `plan.json`, `"lags": {"ac_vox_409": [-170, -190, -130, -200, -180]}`), where lips and voice agree best (r 0.51), so "Then you'll" reads a little early.
 
 ## The prompt

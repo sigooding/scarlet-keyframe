@@ -1,5 +1,58 @@
 # Changes in this branch
 
+## HappyWan is the main video method; the take decides the shot's length (14 December 2026)
+
+The video rules and skills now agree on one default and one fit rule. HappyWan (`happy-wan`, 720p, Route 2:
+empty sets + cast heads) is the main method for all dialogue and character work, one take per exchange of up to
+45 s; HeyGen and MiniMax H3 are fallbacks; Kling, LTX and Gemini are for shots without characters; Seedance only
+if the user asks. The "never cut / ONE clip covering the whole shot" rule is gone, and the installers now fit the
+timeline to the take (trim to its last moving frame, `retimeShots` or the cut's `to`, auto `lCuts`) instead of
+padding the shot with held frames. The festival test refuses held frames and unknown installer flags.
+
+### Files changed
+
+Docs and skills
+- `CLAUDE.md` — rewritten: decision table (HappyWan first, 45 s max), HappyWan essentials, "Timeline fits video",
+  standing rules; says which file wins when documents disagree (`CLAUDE.md` first, newer date next).
+- `.claude/skills/happywan-video/SKILL.md` — **new** (208 lines): the method, prices (~606 credits/s, 14 s = 8,483),
+  render times, Route 2 rules, the flow call, install flow, fallbacks, prompt template, test notes.
+- `.claude/skills/happywan-video/examples/happywan-route2-inn-a.md`, `-inn-c.md`, `-s10-b251.md` — moved from
+  `whole-shot-lipsync/examples/` (path to `fit-to-take` updated).
+- `.claude/skills/whole-shot-lipsync/SKILL.md` — rewritten (298 lines): no "never cut"; track, models table
+  (HappyWan first), take-sheet steps, checking, installers, fit-to-take, sync, gotchas.
+- `.claude/skills/whole-shot-lipsync/history/nov-2026.md` — **new** (171 lines): the Nov–Dec 2026 logs moved out of
+  the skill; the old "MiniMax is the default" line marked superseded.
+- `.claude/skills/kling-video/SKILL.md` — description and "A longer take than the shot" rewritten for the
+  fit-by-default installers (`--hold` legacy, `--out`, `inserts`); full script paths.
+- `.claude/skills/seedance-video/SKILL.md` — HappyWan Route 2 is the main method; Seedance only if the user asks.
+- `docs/timeline-fits-video-plan.md` — status: 14 Dec 2026 (code work 8 done; 9 and 10 open; HappyWan main).
+- `docs/festival-fixes.md` — rows 02 and 04/09/10/11/13 name HappyWan as the main method.
+
+Scripts
+- `scripts/festival/install_common.py` — **new**: shared helpers (duration, fps, `last_moving`, `has_sound`,
+  `detect_cuts` (pure Python, no numpy), `film_frames`, `load_cut`/`save_cut`, `allow_l_cuts`, `parse_opts` which
+  rejects unknown flags).
+- `scripts/festival/fit_take.py` — **new**: `measure`, `set_shot_length`, `apply_fit`, `shot_info`; CLI
+  `python3 scripts/festival/fit_take.py <shot> <take.mp4> [--in S] [--out S]` previews what a take wants.
+- `scripts/festival/fit-to-take/` — the 11 fit-to-take scripts moved here from
+  `.claude/skills/whole-shot-lipsync/scripts/fit-to-take/` (`cuts.py`, `dump-runs.ts`, `melmatch.py`,
+  `melmatch_lib.py`, `merge.py`, `phrases.py`, `refine.py`, `repace.py`, `review.py`, `slide.py`, `subphr.py`),
+  paths fixed.
+- `.claude/skills/whole-shot-lipsync/scripts/install_clip.py` — rewritten: fits the shot to the take's real length
+  (trim to last moving frame, `retimeShots` or the cut's `to`, auto `lCuts`, auto-pin); `--hold` keeps the old tpad
+  way; unknown flags are errors.
+- `.claude/skills/kling-video/scripts/install_run_clip.py` — rewritten (the HappyWan installer): one take over a
+  run (`sameRun`) or `--any` shots across cuts, `--fit-cuts` takes the take's own cuts, pieces over `inserts`,
+  auto-fit and `lCuts`.
+- `.claude/skills/kling-video/scripts/install_motion_clip.py` — rewritten: fit by default, `--start`/`--out`,
+  `--hold` legacy, refuses a split shot or a same-picture run (`--single` overrides).
+- `.claude/skills/kling-video/scripts/install_transition_clip.py` — rewritten: splits the take at its detected cut
+  at real time, fits both shots, `--hold` legacy.
+- `.claude/skills/kling-video/scripts/shot-info.ts` — adds `totalFrames` (the whole shot's length when split).
+
+Validation: `npx vitest run` green (70 files, 856 tests); `npx vitest run src/core/festival-cut.test.ts` 36/36;
+`src/data/festival-cut.json` restored untouched. No credits spent.
+
 ## The Witness Cut: no narration (11 November 2026)
 
 The Witness Cut no longer shows the screenplay's description. Original Uncut shows the text of 1,031 silent

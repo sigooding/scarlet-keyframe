@@ -8,8 +8,8 @@ The user's word: "do what you can for now and add note to finish later", with im
 
 | Item | Shot | What to make | About |
 | --- | --- | --- | --- |
-| 02 | nw_b644, first take | Vera's lines again, facing the camera (below) | 4,400 credits (MiniMax H3, one take) |
-| 04, 09, 10, 11, 13 | see below | only if the user asks: they passed these | MiniMax H3, 4,000 to 5,000 each |
+| 02 | nw_b644, first take | Vera's lines again, facing the camera (below) | about 4,400 credits (MiniMax H3, one take); a HappyWan take is the main method now |
+| 04, 09, 10, 11, 13 | see below | only if the user asks: they passed these | HappyWan (Route 2) main method; MiniMax H3 ~4,000–5,000 each |
 | 01, letter | nw_b636, nw_b479, nw_b509, nw_b526 | optional: the stills below as real motion (Kling, LTX or MiniMax H3) | 1,000 to 3,000 each |
 
 The ElevenLabs connector would not show the credit balance (Dec 2026: "This connector requires additional permissions"). The user can reconnect it in the connector settings to fix that.

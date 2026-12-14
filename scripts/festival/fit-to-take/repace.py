@@ -7,7 +7,7 @@ plan.json[name]: {"shots": [ids in the take, in order], "frames": {id: frames}, 
 per phrase]} (optional overrides), "write": true to write the voice files into public/}"""
 import json, os, re, subprocess, sys
 import numpy as np
-PUB = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../../../public"))
+PUB = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../public"))
 HW, name = sys.argv[1], sys.argv[2]
 R = json.load(open(f"{HW}/runs.json"))[name]
 A = {L["id"]: L for L in json.load(open(f"{HW}/align/{name}.json"))}

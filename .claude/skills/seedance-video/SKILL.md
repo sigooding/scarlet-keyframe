@@ -5,9 +5,11 @@ description: Prompt and run Seedance 2.5, 2.5 Flash, 2.5 Edit and 2.5 Extend for
 
 # Seedance 2.5
 
-Seedance reads a prompt like a shot brief: every clause becomes a directive it tries to hold. It is the only model in the
-connector that takes several pictures, a voice track and a prompt in one pass and cuts between shots by itself, so it is
-the model for "one generation per exchange". Building the track and installing the clip are in that section of
+Seedance reads a prompt like a shot brief: every clause becomes a directive it tries to hold. It takes several pictures,
+a voice track and a prompt in one pass and cuts between shots by itself — as HappyWan (`happy-wan`) and MiniMax H3
+(`minimax-h3`) do too. **It is not the default: HappyWan with Route 2 references is the main method since Dec 2026
+(`.claude/skills/happywan-video/SKILL.md`). Use Seedance only if the user asks for it** (it is the dearest at about
+1,830 credits a second for Flash, 2,800 for 2.5). Building the track and installing the clip are in
 `.claude/skills/whole-shot-lipsync/SKILL.md`; this skill is about the generation and the prompt.
 
 It condenses the official Seedance 2.5 prompt guide (Dreamina / BytePlus) and Runware's Seedance 2.5 prompting guide,

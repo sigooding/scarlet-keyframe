@@ -1,13 +1,13 @@
 // For each take: the festival shots it covers (start frame, frames, captions) and the voice clips anchored to them.
 //   npx vite-node dump-runs.ts <out.json> <name>:<firstBeat>:<seconds> ...
 import { writeFileSync } from "node:fs";
-import bundledAudioDurations from "../../../../../src/data/audio-durations.json";
-import bundledFilm from "../../../../../src/data/nobodys-witness-film.json";
-import bundledEdits from "../../../../../src/data/studio-edits.json";
-import { buildDirectorsCutById } from "../../../../../src/core/directorsCut";
-import { applyStudioMusicSync, buildKeyframes, createProjectState, parseImportPayload } from "../../../../../src/core/model";
-import { extractKnownMusicDurations } from "../../../../../src/core/previewAudio";
-import { FPS, playedFrames } from "../../../../../src/core/timing";
+import bundledAudioDurations from "../../../src/data/audio-durations.json";
+import bundledFilm from "../../../src/data/nobodys-witness-film.json";
+import bundledEdits from "../../../src/data/studio-edits.json";
+import { buildDirectorsCutById } from "../../../src/core/directorsCut";
+import { applyStudioMusicSync, buildKeyframes, createProjectState, parseImportPayload } from "../../../src/core/model";
+import { extractKnownMusicDurations } from "../../../src/core/previewAudio";
+import { FPS, playedFrames } from "../../../src/core/timing";
 const [out, ...specs] = process.argv.slice(2);
 const voiceMap = new Map(Object.entries(bundledAudioDurations as Record<string, number>));
 const imported = parseImportPayload(bundledFilm, "nobodys-witness-film.json", { voiceDurations: voiceMap });

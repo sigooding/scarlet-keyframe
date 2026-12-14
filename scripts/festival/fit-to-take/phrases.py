@@ -7,7 +7,7 @@ import json, os, subprocess, sys
 import numpy as np
 take, runs, name, out = sys.argv[1:5]
 S = float(sys.argv[sys.argv.index("--search") + 1]) if "--search" in sys.argv else 2.5
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../../../public"))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../public"))
 def pcm(p, sr, band):
     af = ["-af", "highpass=f=300,lowpass=f=3000"] if band else []
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-ac", "1", "-ar", str(sr), *af, "-f", "f32le", "-"], capture_output=True, check=True).stdout
