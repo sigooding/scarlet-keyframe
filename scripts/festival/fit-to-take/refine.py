@@ -5,7 +5,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 take, aj = sys.argv[1], sys.argv[2]
 specs = [a for a in sys.argv[3:] if not a.startswith("--")]
-PUB = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../../../public"))
+PUB = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../public"))
 def pcm(p, sr, band):
     af = ["-af", "highpass=f=300,lowpass=f=3000"] if band else []
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-ac", "1", "-ar", str(sr), *af, "-f", "f32le", "-"], capture_output=True, check=True).stdout

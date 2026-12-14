@@ -1,9 +1,11 @@
 ---
 name: kling-video
-description: Turn a Nobody's Witness / Scarlet Keyframe still into a real-motion clip with Kling (Kling 4, Kling 3 Pro, Kling 2.6 Pro), Gemini Omni Flash or LTX 2 Fast (long takes) through the ElevenLabs connector, and lay it over its Festival Cut shot. Use this whenever the user wants a shot "alive", "in video", moving or animated, image-to-video, the Hive escape or another action sequence as video, or asks about Kling, video tests, video prompting or a clip's own sound, even if they never name Kling.
+description: Turn a Nobody's Witness / Scarlet Keyframe still into a real-motion clip with Kling (Kling 4, Kling 3 Pro, Kling 2.6 Pro), Gemini Omni Flash or LTX 2 Fast (long takes) through the ElevenLabs connector, and lay it over its Festival Cut shot - for shots without characters, action beats, or a single still brought alive. For dialogue and talking shots use HappyWan (happywan-video/SKILL.md) - the main method since Dec 2026, which replaces MiniMax H3 as the default for exchanges. Use this whenever the user wants a shot "alive", "in video", moving or animated, image-to-video, the Hive escape or another action sequence as video, or asks about Kling, video tests, video prompting or a clip's own sound, even if they never name Kling.
 ---
 
 # Kling video for the Festival Cut
+
+**When to use this skill (Dec 2026):** for **shots without characters** (a street, a room, a prop, a car, a light) and **action beats** — motion from a still. **Dialogue and any scene with people talking goes to HappyWan** (`.claude/skills/happywan-video/SKILL.md`, the main method since Dec 2026): HappyWan with Route 2 references makes one take of the whole exchange with lip sync and cuts. MiniMax H3, HeyGen etc. remain fallbacks for lip sync (see `whole-shot-lipsync/SKILL.md`). This skill's model notes, prices and installer are current for motion clips.
 
 ## What the tests showed
 
@@ -11,8 +13,8 @@ Eight Hive-escape shots (Nov 2026) were made in one batch, one take each, and no
 
 | Model | Settings | Cost | How it behaves |
 |---|---|---|---|
-| `kling-4` | 720p; 3–30 s in whole seconds; start frame (+ end frame); no negative prompt | 951 credits a second (3 s = 2,854) | The most natural and restrained. Faces hold up even in close-up motion. It softens forceful action: "strikes the pipe three times" came out as a reach and a tap. **Default for quiet, face and atmosphere shots.** |
-| `kling-3-pro` | 1080p; 3–15 s; `generate_audio: false` (sound costs 50% more); negative prompt | about 679 a second (3 s = 2,036) | Real force (full swings), heads turn on cue, and it's 1080p. It's also cheaper than Kling 4 at 720p. Fast moves blur. **Default for action beats.** |
+| `kling-4` | 720p; 3–30 s in whole seconds; start frame (+ end frame); no negative prompt | 951 credits a second (3 s = 2,854) | The most natural and restrained. Faces hold up even in close-up motion. It softens forceful action: "strikes the pipe three times" came out as a reach and a tap. **The pick for quiet, face and atmosphere motion shots (with HappyWan the main method for dialogue).** |
+| `kling-3-pro` | 1080p; 3–15 s; `generate_audio: false` (sound costs 50% more); negative prompt | about 679 a second (3 s = 2,036) | Real force (full swings), heads turn on cue, and it's 1080p. It's also cheaper than Kling 4 at 720p. Fast moves blur. **The pick for action beats.** |
 | `kling-o3-pro`, `kling-omni-video` | 1080p (4K option); 3–15 s; start + end frame, reference images | 3,393 per 5 s (about 679 a second) | Untested. Same price as Kling 3 Pro. |
 | `kling-2.6-pro` | 1080p; 5 or 10 s only; negative prompt | 2,121 per 5 s | The most literal and theatrical: big two-handed blows, a burst of steam. Only the cheapest when the shot itself runs about 5 or 10 s. |
 
@@ -51,9 +53,9 @@ It was tried on the film's last shot before the credits (nw_b1687, "The three of
 
 The user also noted that **MiniMax H3 Max made good sound of its own**: worth keeping in mind when a shot's sound matters as much as its picture. LTX's sound was switched off in this test, so it's unjudged. Its sound is free, so keep it on next time.
 
-**Use LTX for long takes.** MiniMax won't take `aspect_ratio` with a start frame (it follows the picture). Neither MiniMax nor Kling 3 Pro lets `enhance_prompt` be set.
-MiniMax H3 without Max (`minimax-h3`) takes reference pictures and a voice track instead of a start frame, and lip-syncs to the track with cuts of its own: see the whole-shot-lipsync skill (scene 4).
-**MiniMax H3 is for shots without characters too** (the user, Dec 2026: "minimax can be used in scenes without characters too"): a street, a room, a prop, an establishing shot. Give it the shot's picture(s) as `reference_images`, say where it is (Tokyo, the district) and what moves, mention the rain if it's outside (see Prompt template), and lock the props, as in the whole-shot-lipsync skill. A track wired to `reference_audios` (the shot's own ambience or score) becomes its sound. It costs about 364 credits a second at 768p: under Kling and Gemini, above LTX.
+**Use LTX for long takes without dialogue.** MiniMax won't take `aspect_ratio` with a start frame (it follows the picture). Neither MiniMax nor Kling 3 Pro lets `enhance_prompt` be set.
+MiniMax H3 without Max (`minimax-h3`) takes reference pictures and a voice track instead of a start frame, and lip-syncs to the track with cuts of its own: a fallback for dialogue (HappyWan in `happywan-video` is the main method).
+**MiniMax H3 is for shots without characters too** (the user, Dec 2026: "minimax can be used in scenes without characters too"; HappyWan also does them): a street, a room, a prop, an establishing shot. Give it the shot's picture(s) as `reference_images`, say where it is (Tokyo, the district) and what moves, mention the rain if it's outside (see Prompt template), and lock the props, as in the whole-shot-lipsync skill. A track wired to `reference_audios` (the shot's own ambience or score) becomes its sound. It costs about 364 credits a second at 768p: under Kling and Gemini, above LTX.
 
 Gemini Omni Flash 1.2 (12 s at 720p = 5,109), Wan 2.6 (15 s = 9,089) and Seedance 2.0 Mini (12 s = 10,994) also make long takes, at higher cost.
 
@@ -81,7 +83,7 @@ When the film holds one picture over several beats, make one clip for the whole 
   ```bash
   python3 .claude/skills/kling-video/scripts/install_run_clip.py <clip> <slug> <beatId> <beatId> [...]
   ```
-  It cuts the clip at the shots' exact frame boundaries at real speed, with no stretching. Each piece's 12 spare frames are the clip's own next frames, so the join is seamless: tested, shot 1 ends on source frame 70 and shot 2 starts on frame 71. It keeps the clip's sound, and `--lipsync` does the same for a lip sync. The Hive cut open was done before this existed, with `install_transition_clip.py`, which speed-fits; that one is for two different pictures.
+  It cuts the clip at the shots' exact frame boundaries at real speed, with no stretching. Each piece's spare frames are the clip's own next frames (up to 12), so the join is seamless: tested, shot 1 ends on source frame 70 and shot 2 starts on frame 71. It keeps the clip's sound, and `--lipsync` names pieces for a lip sync. **The take decides the lengths:** if the clip's real movement is shorter than the shots, the shots are fitted to the take's own cuts (or cut where it stops moving) and written to `retimeShots`; `--hold` keeps the old padded way. The Hive cut open was done before this existed, with `install_transition_clip.py`; that one is for two different pictures (it now plays each half at real time and fits the two shots to the take).
   With `--any` it lays one long clip over any shots on the film's clock (a whole dialogue exchange), including pieces of a shot split by `inserts` (`<id>~fcN`): each piece's part goes in as the insert cut over its exact frames (scene 14a, Nov 2026).
 
 **The passport photo** (scene 6, nw_b141, b141–b144 joined, 7.9 s). The user's example, made with LTX 2 Fast at 8 s for 1,939 credits, with sound on (free).
@@ -112,7 +114,7 @@ Both held the camera still. Faces, clothes and hands held up all the way through
 - **Frames:** the empty street (beats 13–14's picture) as the start frame, and his picture as the end frame.
 - **Negative prompt:** `running, jogging, sprinting, slow motion, …`.
 - **Pace:** it worked. After one quick step round the corner he walks briskly, hand at his coat, and ends exactly on his picture.
-- **Camera:** the two pictures are framed differently, so Kling pushed the camera in 46% over the 4 s to get from one to the other. `scripts/lock_camera.py` took the move out by lining every frame up with the last frame's framing. Some drift is left, about 4% at most, and the early frames are a little softer.
+- **Camera:** the two pictures are framed differently, so Kling pushed the camera in 46% over the 4 s to get from one to the other. `.claude/skills/kling-video/scripts/lock_camera.py` took the move out by lining every frame up with the last frame's framing. Some drift is left, about 4% at most, and the early frames are a little softer.
 - **Rule:** before using a start and end frame, check that the two pictures share one framing; if they don't, run `lock_camera.py` on the result.
 
 **The empty street itself** (beats 13–14, nw_b18) was made with LTX 2 Fast from its own picture: 6 s, 1,454 credits, with free sound (rain and a crossing chime). It kept the rain, the ripples and the green light, and no one appeared. But it crept the camera in although the prompt said the camera stays completely still: about 3% over the shot's 3.4 s, and 9% by 6 s. Use the start of an LTX clip, not its end.
@@ -158,12 +160,12 @@ The user found Kling's published prompting guide (sources: kling.ai/release-note
 
 ## A longer take than the shot
 
-To play a clip longer than its shot, lengthen the shot in `retimeShots` in `src/data/festival-cut.json` (beat id → frames, e.g. `"nw_b9": 120` for 5 s). Then install the clip as usual: `shot-info.ts` and the installers read the new length.
-- Only that shot changes. Everything after it plays later.
-- Voices and effects belong to their own shots and move with them.
-- Music and ambience that run across the shot play on by the added time, so they still end on the same picture. The festival test checks this to the millisecond.
-- It's not for a shot already split into pieces (`inserts`): lengthen it before cutting it up.
-- The user asks for these lengths. Don't lengthen a shot on your own judgement.
+Since Dec 2026 **the take decides the shot's length** and the installer does it: `install_motion_clip.py` (or `install_run_clip.py`, `install_transition_clip.py`) trims the take to its real moving frames and writes `retimeShots` for the shot (beat id → frames), then re-pins it. You can also set it by hand in `src/data/festival-cut.json` (e.g. `"nw_b9": 120` for 5 s) and then install with `--hold`, or with `--out S` to cut a longer take to a wanted length.
+- Only that shot changes. Everything after it plays later or sooner.
+- Voices and effects belong to their own shots and move with them; a line that would end past a shortened shot goes in `lCuts` (the voice plays on over the next shot).
+- Music and ambience that run across the shot play on by the added time (or are trimmed by what it lost), so they still end on the same picture. The festival test checks this to the millisecond.
+- It's not for a shot already split into pieces (`inserts`) unless the piece is the shot's last cut; lay a clip over a piece with `install_clip.py` / `install_run_clip.py --any`.
+- Never stretch a take to a shorter shot's length (`--hold` with a speed fit is gone): if the shot is too short for the take, the shot grows; if the take is too short for the shot, the shot shrinks or the take is remade longer.
 
 ## Testing models
 
@@ -208,9 +210,9 @@ Not on offer through the ElevenLabs connector (Nov 2026): Kling 4 Flash, the che
 
 7. **Install.**
    ```bash
-   python3 .claude/skills/kling-video/scripts/install_motion_clip.py <beatId> <clip.mp4 or URL> <slug> [--start S]
+   python3 .claude/skills/kling-video/scripts/install_motion_clip.py <beatId> <clip.mp4 or URL> <slug> [--start S] [--out S]
    ```
-   It conforms the clip to 1920×1080 at 24 fps and to the shot's length plus 12 spare frames. A clip shorter than its shot holds its last frame until the cut, and the festival test now fails on that: fit the shot to the take instead (`docs/timeline-fits-video-plan.md`). After installing, run `npm run build:festival-cut` (clip facts) and `npx vite-node scripts/festival/pin-clip-shots.ts` (the shot's pin). It keeps the clip's own sound in the file (see Sound) and makes the clip the shot's video (`videoShots`). Use `--start` to skip into a 5 s clip used on a shorter shot.
+   It conforms the clip to 1920×1080 at 24 fps, trims it to its real moving part (a held tail is dropped), and **sets the shot to that length** in `retimeShots` (re-pinning the shot). Nothing is padded and nothing is sped up: the take decides the shot's length (`docs/timeline-fits-video-plan.md`). `--start` skips into the take; `--out` ends it early; `--hold` keeps the shot's present length and pads a short take on its last frame (the festival test refuses that). It keeps the clip's own sound in the file (see Sound) and makes the clip the shot's video (`videoShots`). For two shots in one clip use `install_transition_clip.py` (its halves are played at real time and the shots fitted to them).
 
 8. **Finish.** Run `npm run build:festival-cut` and `npx vitest run src/core/festival-cut.test.ts`, then open a PR and merge it. The user has said there's no need to ask before merging.
 
@@ -272,7 +274,7 @@ Lay it over both shots with:
 ```bash
 python3 .claude/skills/kling-video/scripts/install_transition_clip.py <beatA> <beatB> <clip> <slug>
 ```
-It finds the cut, fits each half to its shot with a small speed change (6 s stretched to 6.25 s puts a 3 s cut exactly on the seam), and sets both `videoShots`.
+It finds the seam (the strongest picture change in the take), plays each half at real time, and fits the two shots to the halves' lengths (`retimeShots`, re-pinned), setting both `videoShots`. `--hold` restores the old speed-fit-to-shot way.
 
 **Results (door → candlelit kitchen, wardrobe → barber's; Kling 3 Pro, 6 s):**
 - Neither clip made a hard cut. Kling hid each change behind something passing the lens: the door edge, Jack's shoulder. That reads better than a cut.
@@ -288,8 +290,8 @@ A continuous camera move through to shot 2 ("the camera glides forward behind th
 
 - Kling 3 Pro nodes show `enhance_prompt: true` on the canvas, but the parameter can't be set; it's rejected as unknown.
 
-- Generate whole seconds that cover the shot. A 3.1 s shot gets 3 s, and the installer holds the last frame for the remainder.
+- **The take decides the shot's length.** Generate the length the action needs (with about half a second spare at each end), then install: `install_motion_clip.py` trims the clip to its real moving part and sets the shot to that length in `retimeShots` (never padded on held frames, never sped up). `--start S` skips into a take; `--out S` ends it; `--hold` keeps the old padded way, which the festival test refuses.
 - The aspect follows the picture: one came back 1292×724. The installer crops to 1920×1080.
-- Dialogue shots go through `whole-shot-lipsync`, because Kling invents its own voices.
+- Dialogue shots go through HappyWan (`happywan-video`), or the fallbacks in `whole-shot-lipsync`, because Kling invents its own voices.
 - Video clips go in the Festival Cut only. The Director's Export stays pictures-only.
 - The user is happy for generated images (ElevenLabs image models) to fill gaps, for example an end frame so one shot flows into the next. This hasn't been tried yet.

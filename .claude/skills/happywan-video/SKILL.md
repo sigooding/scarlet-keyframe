@@ -1,0 +1,208 @@
+---
+name: happywan-video
+description: Make video for Nobody's Witness / Scarlet Keyframe with HappyWan (`happy-wan`, 720p) through the ElevenLabs connector - the main method for all dialogue and video work since Dec 2026. One take covers a whole exchange or scene (up to 45 s, the model's maximum): several reference pictures plus one voice track, the model cutting between shots and lip-syncing each speaker to the track. Uses Route 2 references (empty sets + cast heads). Use this whenever the user asks for a video take, a lip sync, a talking shot, "the HappyWan method", "make them talk", "a scene at a time", dialogue video, or asks to make a shot alive with people in it, even if they never name HappyWan - and read it before any other video skill.
+---
+
+# HappyWan video: the main method (from Dec 2026)
+
+**HappyWan (`happy-wan`) with Route 2 references is how video is made from now on.** The user, 12 Dec 2026: "in the future the whole movie will be done using this video technique… we'll do a scene at a time", and on the first Route 2 take (scene 10's photographs): "thats the best video method we have used to date its really good".
+
+One HappyWan take covers one dialogue exchange or a run of consecutive shots, whatever the shots are (one shot, a shot/reverse-shot, several rooms). It cuts where the prompt says, lip-syncs every on-camera speaker to the voice track, and takes its own sound from the track.
+
+**What this skill supersedes.** Before Dec 2026 the lip-sync skill (`whole-shot-lipsync`) and CLAUDE.md named other models as "the default": MiniMax H3 (Nov–Dec 2026), HeyGen Avatar 6 Turbo (Nov 2026), Seedance 2.5 Flash (Nov 2026). Those are now **fallbacks only** (see "When not to use HappyWan" below). Anything in another skill or in old notes that calls one of them "the default", or says to make "ONE clip per shot" with one picture, is older than this method. Where documents disagree, the newer date wins, and this skill + CLAUDE.md are newer than the rest.
+
+## The method at a glance
+
+1. **Pick the shots.** `shot-info.ts` around the exchange; `sameRun` shows same-picture runs (merge them). Take a sheet, show the user, wait for their suggestions (CLAUDE.md: show the shots before generating).
+2. **Build one track for the whole take:** `shot-voice-track.ts <first beat> <speaker>+<speaker> <out.mp3> --to <last beat>`. Both voices at their film times, room tone in the gaps. (At least a near-silent track fails on HappyWan: always lay room tone or weather under it.)
+3. **Pick Route 2 references:** the empty room(s) and the cast heads on plain grey. Show both routes on the sheet if the room is not ready.
+4. **Write the prompt** (template below): the room map and spatial awareness, each reference's job, every shot with `Shot N [a–bs]:`, every line timed, the camera, the sound, then "keep the faces, hair and clothes exactly as in the references".
+5. **Generate one take.** `creative_create_flow`, attach the pictures and track by raw GitHub URL at a commit, add a `video-generation` node with `model_id: "happy-wan"`, `model_parameters: {"resolution": "720p", "aspect_ratio": "16:9", "duration_secs": N, "generate_audio": true}`, connect the pictures to `reference_images` and the track to `reference_audios` (**not** `connect_from`, which wires `start_frame`), set the prompt as a parts list (`text`, `image_reference`, `audio_reference` with the node ids), price with `estimate_only`, run once. One take per exchange: never call a generation again to retry.
+6. **Look at the take, send it to the user raw, then fit and install.**
+   - `review.py <take> <sheet.jpg> <times...>` and `cuts.py <take> <expected s>...` (in `scripts/festival/fit-to-take/`) show the rooms, faces, props and where the model actually cut.
+   - Fit the film's lines to the take: `scripts/festival/fit-to-take/` (`dump-runs.ts` → `phrases.py` → `repace.py` → `slide.py` → `merge.py`). HappyWan's sound moves the lines by 0–3 s; the film plays the take muted over its own voice files, so the lines move to where the take says them (never the words, only the gaps).
+   - Install: `install_run_clip.py <take> <slug> <shots...> --any --lipsync <work>/plan-out/<name>-voices.wav` (pieces laid over the shots' exact frames; the shots are already fitted by `merge.py`'s `retimeShots`), or `install_clip.py <track.mp3> <take> <slug>` for a single shot.
+   - `npm run build:festival-cut`, `audit-video-fit.ts`, `npx vitest run src/core/festival-cut.test.ts`. Keep the raw take in `takes/` unless the film holds it whole.
+
+## Length, price and render time
+
+- **Cost:** about **606 credits a second at 720p**: 8,483 for 14 s, 18,178 for 30 s, 19,996 for 33 s. The `estimate_only` figure is the price. Early takes were charged half; count the full rate.
+- **Lengths:** `duration_secs` accepts 5, 10, 15, 20, 30 and 45, and other whole seconds too (14, 16, 19, 26, 29, 33 have all worked).
+- **Render time:** 15 s took about 15 minutes; 21 s or less has always finished (8–20 min). 30 s about 23 min; 33 s about 28 min; the inn's 44 s take A finished in about 13.
+- **Take up to 45 s (the model's maximum).** The user (14 Dec 2026): "45s for happy wan" — use the full length when an exchange needs it rather than splitting it. Some long tries did time out ("Timed out while processing" after 30–35 min: two 45 s tries of scene 98 and the inn's 38 s call), so if one times out, split the exchange where one speaker hands over to the other. The user thinks the model is slow because it is new and busy.
+- **Sound** is free on HappyWan (`generate_audio: true`). It follows the track, but it is the model's own copy of it: words land 0 to 3.1 s from the track's times and a line can come out shorter or re-voiced. That's why the lines are fitted to the take afterwards.
+
+## Route 2: empty sets + cast heads (the default references)
+
+The user's method, first used for the roadside inn and scene 10. The model is given **no board of any shot**. It gets:
+- **the place, empty**: a wide picture of the set from each direction a camera looks (for outside scenes, a map/aerial of the whole place plus the two directions, e.g. `public/film/img/sets/backstreet-kanda-night/{aerial,north,south}.jpg`);
+- **the people**: each character's cast head on plain grey (`public/film/img/cast/<id>/...-head.jpg`), cast as "Use it only for her face, hair and clothes, never for its plain grey studio background".
+
+Photos are indexed in `public/film/img/sets/README.md` / `cast/README.md` with `index.json` beside them. Making a new empty room is a Nano Banana 3 edit of the scene's best board (or a clean board from the existing art); put it under `sets/<place>/` with an entry in the README + index.
+
+**Each picture gets a job in the prompt** (the worked prompts in `examples/` show the style):
+`[picture: \`public/film/img/sets/jack-office-night/wide.jpg\`] is Jack's office, empty: use it for the room, the desk, the green lamp, the telephone… Nobody is in it; Vera and Jack are added as described.`
+`[picture: \`public/film/img/cast/nw_vera/coat-head.jpg\`] is Vera: a locked reference for her face, hair, black coat and cream roll-neck. Use it only for her, never for its plain grey studio background.`
+`[track: \`the track (shot-voice-track.ts, above)\`] is the scene's dialogue: … Use it as the take's soundtrack exactly as it is, from 0 seconds. Each line is spoken at exactly its time in it, by the person named, with that person's lips moving in sync with every syllable…`
+
+**Route 1 (the boards)** is the old way: give the model each shot's own still. It is still offered on the sheet for a scene whose empty sets are not ready, and works for a one-room scene with one or two characters. Prefer Route 2 whenever the sets exist: the user asked for it, and it stops boards with the wrong number of people, wrong sides or built-in props from leaking into the take.
+
+**Route 2 rules learned in the tests (see `examples/` and the history in `whole-shot-lipsync/SKILL.md`):**
+- **Write the whole shot in words.** Since no board is sent, every cut, framing, camera move, action, prop and time must be in the prompt. The prompt is the storyboard.
+- **The room map in the opening lines** (spatial awareness, the user Dec 2026): name the room's fixed points, who is where (left/right of frame, near/far), which way each faces and looks, where each prop is and who holds it, where each camera stands per shot, and where people enter and leave. Keep the 180° line.
+- **Ask for the pace** and force real-time speed: end with "All movement is at natural, real-time speed, never sped up…". "Walks fast" made Mara rush in; "hurries" made the old man jog; "barely" read as nothing.
+- **Timed lines in the shot text** (from the track): `From 2.55 to 3.35 seconds Vera says quietly: "That's us."` The model's cuts land within about 0.1 s of the asked times, unless an action runs long.
+- **A shooting can be blocked** ("may violate our Terms of Service"): keep the gun and the shot off screen, cut away to a face or the rain on the sound of it. Refusals aren't charged, but don't keep retrying (one take per shot).
+- **Masked faces don't work** (the raid take): leave masks out, or keep the men in the dark and the rain.
+- **Don't ask for an over-the-shoulder shot** (it drew two Jacks). Ask for the person alone, from the side or the front.
+- **A phone call cuts to both ends:** plan both rooms and both heads, cut to each speaker on their lines, or make each end its own take.
+- **Say who holds each prop** and what the hands do; props drift otherwise. **"A prop that arrives must arrive on screen"** — if a line brings something in, the room's first picture must not already show it.
+- **Keep a speaking face turned slightly towards the camera**: not full profile.
+- **A near-silent track fails**: always have room tone or weather under the voice (`shot-voice-track.ts` does this by default); a digital-silence track failed twice and charged twice.
+- **Ask for a small gesture plainly, with its time** ("at 9.5 s he turns his head slowly to his left, then to his right, once: no"), and check it frame by frame.
+- **Lock the camera in every shot** unless the shot asks for a move ("The camera is still."). The Festival Cut adds no camera move to a clip (CLAUDE.md), so the take's camera is the shot's camera.
+- **Rain outside** in every outside prompt (CLAUDE.md), except scene 98.
+- **Join two trims of one track** by passing the file to ffmpeg twice (`-i T -i T`); one input fed to two trims came out 3.7 s long.
+- **Cuts land where asked** (b251: asked 2.0/6.3/8.4, came 2.04/6.38/8.42; scene 98 take 3: 2.9/7.1/21.9 → 2.92/7.17/21.92). `cuts.py` measures them.
+
+## Technical: the flow call (checked Dec 2026)
+
+- `happy-wan` is on the full ElevenLabs connector. One take runs 2 to 45 s, from up to 50 reference pictures and 10 audio references. It cuts where the prompt says and lip-syncs everyone on camera.
+- On a flow:
+  1. `creative_create_flow`.
+  2. `creative_attach_reference_file` for each picture and the track, from `raw.githubusercontent.com/.../<sha>/...` URLs (commit the files to a branch/commit first, remove the scratch folder before the PR).
+  3. `creative_add_flow_node` with `node_type: "video-generation"`, `model_id: "happy-wan"`, `model_parameters: {"resolution": "720p", "aspect_ratio": "16:9", "duration_secs": N, "generate_audio": true}`.
+  4. `creative_connect_flow_nodes`: each picture to `reference_images`, the track to `reference_audios`. **`connect_from` on the node wires `start_frame`/`end_frame` instead** — disconnect and reconnect with `target_port: "reference_images"`, then read the node back with `creative_get_flow_node` before running.
+  5. `creative_update_node` with the prompt as a **parts list**: text parts, and `image_reference` / `audio_reference` parts naming each reference's node id. (The worked prompts in `examples/` show the exact text, with each `[picture: …]` / `[track: …]` standing for one of those parts.)
+  6. `creative_run_flow_nodes` with `estimate_only`, then for real. Poll `creative_get_flow_run_status`; download the master from `creative_get_generations`' `full_res_url`.
+- **Not the default in the connector's price list** — always price with `estimate_only` (free) before running.
+
+## Installing a HappyWan take
+
+Details for installers are in `whole-shot-lipsync/SKILL.md` ("Installing"): all four installers follow the rule **the take decides the shot's length** (`docs/timeline-fits-video-plan.md`): the held tail is dropped, the shot gets `retimeShots` (or its insert cut's `to`), never held frames. The fit helper is `scripts/festival/fit_take.py`.
+
+- **One exchange over several shots:** `install_run_clip.py <take> <slug> <shots...> --any --lipsync <track>` after `merge.py`. Pieces go in as `videoShots` (whole shots) or `inserts` cuts (pieces `~fcN`).
+- **One shot:** `install_clip.py <track.mp3> <take> <slug>` (it trims to the take's real movement and fits the shot).
+- **A same-picture run:** the shots are merged into one take; `install_run_clip.py` lays the one take across them.
+- After installing: `npm run build:festival-cut`, `npx vite-node scripts/festival/audit-video-fit.ts`, `npx vitest run src/core/festival-cut.test.ts`. The installers re-pin the shots they retime.
+- **Name a clip for its speakers** (`lipsync-<a>-and-<b>-<words>` or `<a>-and-<b>-…`): the sync guard reads the speakers from the name.
+- **Keep the raw take:** if the film doesn't hold it whole (longer than the film's copy, a different trim, not installed), copy it to `takes/happywan-<scene>/` and add it to `takes/README.md` before the PR.
+
+## When NOT to use HappyWan
+
+- **A single face talking, close-up, one shot, under ~15 s, no cuts needed** — HeyGen Avatar 6 Turbo (one picture + track, ~303 credits/s, the user scored it 10/10) is still the cheap, high-quality *fallback* for this one case (and it's the only option when a head is small in the frame). Use it only when a HappyWan take is not possible: HappyWan is the main method and the user wants it used. (MiniMax H3, ~364/s, 768p, ≤15 s, also cuts on time with the track: second fallback; Seedance 2.5 Flash (~1,830/s) only if the user asks.)
+- **A shot with no characters** (a street, a room, a prop, a car, an establishing shot): no voice track is needed. HappyWan can do it with Route 2 references, or use Kling/LTX/Gemini/MiniMax from the `kling-video` skill (cheaper for a single still-to-motion shot: LTX 2 Fast ~242/s, Gemini ~439/s, Kling 4 ~951/s). See `kling-video/SKILL.md`.
+- **A face that must do a big physical action** with no dialogue: the motion models follow actions better; see `kling-video/SKILL.md`.
+
+## Prompt template (Route 2)
+
+Worked, as-sent examples with results: `examples/happywan-route2-s10-b251.md` (scene 10 photographs, 14 s, four cuts, 8,483 credits), `examples/happywan-route2-inn-a.md` (inn take A, 44 s), `examples/happywan-route2-inn-c.md`.
+
+````text
+A [tone] scene from a feature film: one N-second take with hard cuts between K shots. [One line: what happens.]
+
+[The place], [city, district], [time of day]. [Weather if outside: "It is raining outside: …"]. [The room's fixed points and light, in words: the desk, the lamp, the window, the door, the counter…]
+
+[Character] is … (age, hair, clothes, bearing). [Character 2] is … They are [who is where: left/right, near/far, facing what].
+
+References:
+[picture: `public/film/img/sets/<place>/wide.jpg`] is [the place], empty: use it for [the room and its contents]. Nobody is in it; [the characters] are added as described.
+[picture: `public/film/img/cast/<id>/<head>.jpg`] is [Name]: a locked reference for [face, hair, clothes]. Use it only for [him/her], never for its plain grey studio background.
+[track: `the track (shot-voice-track.ts, above)`] is the scene's dialogue: [Name]'s and [Name]'s own voices over [the scene's quiet]. Use it as the take's soundtrack exactly as it is, from 0 seconds. Each line is spoken at exactly its time in it, by the person named, with that person's lips moving in sync with every syllable: the lips start moving when the voice starts and close when it stops. Nobody's lips move anywhere else; whoever is not speaking keeps their mouth closed and listens.
+
+The props: [each prop, where it is, who holds it from which shot on; prints/pictures are still: "nobody in it moves or speaks"].
+
+Shot 1 [0-<t>s]: [framing, as the reference], the camera is still. [Who is where, what they do, when.] From <a> to <b> seconds [Name] says quietly: "<line>".
+Shot 2 [<t>-<t2>s]: hard cut to [framing]. … The camera is still.
+…
+
+Voices: only the [two] voices in the dialogue track, at its times. Sound: [the scene's own sounds: rain on the roof, a train, the room's quiet]. No music.
+
+Keep [both] faces, hair and clothes exactly as in the references. Nobody else is in the room. No text anywhere. The camera stays still in every shot. All movement is at natural, real-time speed, never sped up: people walk at a normal, steady walking pace unless a shot says they run.
+````
+
+## Detailed notes from the tests (Dec 2026)
+
+These are the original notes, kept as written; paths to the fit scripts are `scripts/festival/fit-to-take/`.
+
+
+### HappyWan: long takes with cuts (tested Dec 2026)
+
+`happy-wan` is on the full ElevenLabs connector. One take runs 2 to 45 s, from up to 50 reference pictures and 10 audio references. It cuts where the prompt says and lip-syncs everyone on camera to the track.
+- **On a flow:**
+  1. `creative_create_flow`.
+  2. `creative_attach_reference_file` for each picture and the track, from raw.githubusercontent.com URLs at a commit.
+  3. `creative_add_flow_node` with `node_type: "video-generation"`, `model_id: "happy-wan"` and `model_parameters: {"resolution": "720p", "aspect_ratio": "16:9", "duration_secs": N, "generate_audio": true}`.
+  4. `creative_connect_flow_nodes`: each picture to `reference_images`, the track to `reference_audios`.
+  5. `creative_update_node` with the prompt as a parts list: text parts, and `image_reference` / `audio_reference` parts naming each reference's node id.
+  6. `creative_run_flow_nodes` with `estimate_only`, then for real. Poll `creative_get_flow_run_status`, and download from `creative_get_generations`' `full_res_url`.
+- **Length and render time:** `duration_secs` lists 5, 10, 15, 20, 30 and 45, but other whole seconds work too (14, 16, 19, 26, 29 and 33 have). 15 s took about 15 minutes to render, 30 s about 23 (the inn's take C about 24), 33 s about 28. Both 45 s tries of scene 98 failed with "Timed out while processing" after about 30 minutes, but the inn's 44 s take A finished in about 13. So a long take can work; if one times out, split the exchange where one speaker hands over to the other. The inn's 38 s phone call also timed out (after about 35 minutes, 12 Dec 2026), while every take of 21 s or less has finished, in 8 to 20 minutes. The user thinks the model is slow because it is new and busy. **Use up to 45 s** (the user, 14 Dec 2026: "45s for happy wan").
+- **Scene 1 lessons (the opening street, 13 Dec 2026):**
+  - **`connect_from` wires frames, not references.** `creative_add_flow_node`'s `connect_from` put the first pictures on `start_frame` / `end_frame`. Disconnect them and reconnect each with `target_port: "reference_images"` (and the track to `reference_audios`), then read the node back with `creative_get_flow_node` before running.
+  - **A near-silent track fails.** Take 1's track was digital silence with one 1.7 s line (mean −40 dB), and the run failed twice with "Error from model provider", charged both times. The same track with the scene's rain under the voice (`public/film/sfx/loop-window-rain.mp3` at +5 dB, mean about −26 dB) went through first time. Always lay the scene's room tone or weather under the whole track.
+  - **A map of the place as a reference.** For an outside scene, give the model a high view of the whole place (a Nano Banana 3 edit of the boards: `public/film/img/sets/backstreet-kanda-night/aerial.jpg`) and the two directions the cameras look (`north.jpg`, `south.jpg`), and write the layout in words in the prompt's first lines ("looking NORTH, the barbershop is on the LEFT"). Take 1 kept every side of the lane right across four cuts.
+  - **Ask for the pace.** "Walks fast" made Mara rush in (the user: "she comes in quite fast"). End every prompt with "All movement is at natural, real-time speed, never sped up: people walk at a normal, steady walking pace unless a shot says they run", and give each walk its own pace ("at an old man's pace, slow and uneven").
+  - **The lips can follow the prompt's times, not the track.** Take 1's sound kept "Not tonight" at 13.7 s, but her mouth said it from 11.7 to 13.7 s (the user: "the lipsync is out"). `lips_by_shot.py --max-lag 3 --show` found it. The line was fitted to the lips: set the phrase's `lag` in the align file by hand, then `repace.py`.
+  - **Ask for a small gesture plainly, with its time.** Take 3 asked for "he shakes his head, barely", and he closed his eyes instead (the user: "sakai doesn't shake his head?"). "Barely" reads as almost nothing. Write the movement out: "at 9.5 s he turns his head slowly to his left, then to his right, once: no". Check a gesture frame by frame (every 0.4 s) before describing the take to the user.
+  - **A shooting can be blocked.** Take 4 (a man raises a suppressed pistol and the old man falls) failed with "This generation may violate our Terms of Service and has been blocked." Keep the gun and the shot off screen: cut away to a face or the rain on the sound of it.
+- **Price:** about 606 credits a second at 720p: 8,483 for 14 s, 18,178 for 30 s, 19,996 for 33 s. The estimate is the price. Its first takes were charged half that, until partway through the 12 Dec batch, so count the full rate.
+- **Prompt:** as for MiniMax ("One generation per exchange"): what happens, the place, the people, each reference's job, then `Shot N [a-bs]:` for every shot, with every phrase timed and the camera written out. Then the sound, and "keep the faces, hair and clothes exactly as in the references". Worked prompts, with their results, are in `examples/` beside this skill.
+- **Cuts land within 0.1 s of the times asked**, unless an action in the shot runs long (the inn's stairs climb took 1.07 s more, and that cut came that much later):
+
+  | Take | Asked (s) | Came (s) |
+  |---|---|---|
+  | b251 | 2.0, 6.3, 8.4 | 2.04, 6.38, 8.42 |
+  | scene 98 take 3 | 2.9, 7.1, 21.9 | 2.92, 7.17, 21.92 |
+  | scene 98 take 1 | 11.6, 20.45, 25.9 | 11.67, 20.42, 25.92 |
+  | inn take A | 8.9, 19.1, 36.4 | 8.92, 20.17, 36.42 |
+  | inn take C | 3.8, 7.0, 15.1 | 3.88, 7.04, 15.17 |
+  | inn take B1 | 6.0, 10.42 | 6.00, 10.42 |
+  | inn take B2b | 6.0, 10.33, 13.75 | 6.00, 10.38, 13.71 |
+  | inn take E | 4.0, 7.0, 10.0, 12.3, 14.8 | 4.04, 7.04, 10.00, 12.38, 14.83 |
+
+  `scripts/festival/fit-to-take/cuts.py <take> <expected s>...` measures them, and `review.py <take> <sheet.jpg> <times>...` makes a contact sheet for checking the rooms, faces and props by eye.
+- **Its sound moves the lines.** HappyWan follows the track, but its sound is its own:
+  - words land 0 to 3.1 s from the track's times, early or late (up to 0.8 s in scene 98; at the inn up to 1.3 s in takes A and C, 1.7 to 3.1 s late in the porch retake C4, 1.7 s early in the raid's take E, and within 10 ms in B2a);
+  - a line can come out shorter, or re-voiced (s6a's "I speak Japanese").
+
+  The lips follow its own sound. So the film's lines move to the take, not the other way round.
+- **An action timed late in a shot can come early.** In scene 98's 15 s take, Vera's hand came in at about 11 s, not 13.4.
+- **Padding the track to the take's length doesn't stop the re-pacing.** Our tracks already run the take's whole length with room tone in the gaps, and the 12 Dec takes with exact-length tracks (s6b, s10) were re-paced as much as the rest, while s6c (a shorter track) came out on time. Pad it anyway (it's free), but plan to fit the lines to the take afterwards.
+- **Spatial awareness.** The user asked for it (12 Dec 2026), after a take gave Jack two faces and props landed in the wrong hands. Before writing the prompt, write a short room map and put it in the prompt's opening lines:
+  - **The room.** Name its fixed points (door, counter, window, phone) and where each is.
+  - **The people.** Who is where, which side of the frame, near or far. Which way each faces, and where each one looks (at whom, or off which side of the frame).
+  - **The props.** Where each prop is, and who holds it from which shot on.
+  - **The cameras.** For each shot, where the camera stands and what it faces ("from the doorway, facing the counter; Mrs Noda on the right"). Keep the 180° line: the person on the left stays on the left in every shot, and eyelines meet (she looks off right, he looks off left).
+  - **Entrances and exits.** Where someone comes in and which way they go out.
+  - **One body, one place.** Never put the same person in two places in one frame. Avoid framings that show a person's back and their face together, such as an over-the-shoulder with a mirror or window.
+  - Then check every shot's pictures against the map, and drop or rewrite any shot that breaks it.
+- **A phone call cuts to both ends.** The inn's B2a stayed on Vera for 20 s while Jack spoke from the payphone (the user: "should have switched to Jack too"). On a call, each speaker gets their own shot on their own lines. Plan both rooms: give the take both sets and both heads, and tell it to cut to Jack at the payphone on his lines and back to Vera on hers. Or make each end its own take and cut them together. A take that shows only one end works only when the other end is meant to be unseen.
+- **No masked faces.** The raid's take E (five men in black masks) didn't work (the user, 12 Dec 2026: "forget masks because it dont work - seriously need to work on your prompting"). It was taken out of the film; the raid needs another way to show the men (no masks, or kept in the dark and the rain, unseen).
+- **Don't ask for an over-the-shoulder shot.** The inn's B2b asked for "a close shot over Jack's shoulder at the payphone" and drew two Jacks, one at the phone and one as the shoulder. That shot was left out. Ask for the person alone, from the side or the front.
+- **Say who holds each prop, and say a refusal plainly.** In the inn's take C, Mrs. Noda offered Jack her cigarettes and he took them, when in the film he doesn't (the user: "careful with prompting because jack took the cigarettes"). The retake (C4) says his hands stay in his coat pockets the whole shot, gives the offer its seconds, has him shake his head, and has her tuck the pack back in her apron pocket at a set time.
+- **Fixing a board first.** A board with someone on the wrong side can be fixed with Nano Banana 3 before the take. Give it the board and the scene's other pictures, and ask for the person moved. Scene 98's b1622 had Jack on the right (the user: "jack on wrong side"); both fixed versions are in `takes/happywan-tests/`. With route 2 (empty sets and cast) this doesn't come up.
+- **Joining two trims of one track:** pass the file to ffmpeg twice (`-i T -i T`). One input fed to two trims came out 3.7 s long.
+
+**Fitting the film to the take ("gaps only").** The film plays the take muted over its own voice files, so each line must sit where the take says it. The scripts are in `scripts/festival/fit-to-take/`. `<work>` is a scratch folder.
+1. **The take's shots and lines:** `npx vite-node scripts/festival/fit-to-take/dump-runs.ts <work>/runs.json <name>:<first shot>:<seconds>` writes the shots the take covers (frames, subtitles) and the lines anchored to them, on the take's clock.
+2. **Find each phrase in the take:** `python3 scripts/festival/fit-to-take/phrases.py <take.mp4> <work>/runs.json <name> <work>/align/<name>.json`. It splits each line into phrases at its pauses and finds each phrase in the take's sound by its envelope (searching ±2.5 s).
+   - `melmatch.py <take> <align.json>` gives a second opinion from a log-mel match and flags the phrases where the two differ.
+   - Settle those with `refine.py` (a narrow window around a centre) or `subphr.py` (split a phrase at its dips), both with `--write`.
+3. **The plan:** `<work>/plan.json` gets an entry `{"<name>": {"shots": [the take's shots in order], "frames": {shot: frames as the take cuts it}, "lines": [clip ids], "write": true}}`. The frames come from the take's cuts.
+4. **Re-pace:** `python3 scripts/festival/fit-to-take/repace.py <work> <name>`.
+   - Each line moves to where the take says its first phrase.
+   - Where its phrases moved by different amounts, the line is cut at its pauses and the pauses are widened or narrowed, never a word. A pool-adjacent-violators fit keeps the phrases in order. The result is written as `<voice>-repaced.mp3` beside the original.
+   - Subtitles move with their speaker's words, and the shots get the take's lengths.
+   - It writes `<work>/plan-out/<name>.json` and `<work>/plan-out/<name>-voices.wav`.
+5. **Check:** `python3 scripts/festival/fit-to-take/slide.py <take.mp4> <work>/plan-out/<name>-voices.wav`. Every window should be within 40 ms.
+6. **Merge and install:** `python3 scripts/festival/fit-to-take/merge.py <work> <name>`. Then `install_run_clip.py <take> <slug> <shots...> --any --lipsync <work>/plan-out/<name>-voices.wav` (or `install_clip.py` for one shot), then the build, `pin-clip-shots.ts`, `audit-video-fit.ts` and the tests.
+   - Name a two-speaker clip `<a>-and-<b>-<words>`, each speaker as one word, as the voice files spell them (`mrsnoda-and-jack-just-one-night`). The sync guard reads the speakers from the name: `mrs-noda-and-jack-…` recorded only her lines.
+
+The 12 Dec batch (eight takes, route 1, 74,834 credits) and b251 were fitted this way: 13 of 13 windows within 40 ms on b251, and no new frozen endings in the audit.
+
+## History in brief
+
+- **Nov 2026:** the first HappyWan takes were of scene 98 (the rooftop); held in `takes/happywan-tests/`.
+- **12 Dec 2026:** eight Route 1 takes (74,834 credits) and the first Route 2 takes: the roadside inn (take A 44 s, B1/B2b, C 30 s, E 21 s; `takes/happywan-inn/`) and scene 10's photographs (s10 b251). Fitted with the fit-to-take scripts.
+- **13 Dec 2026:** scene 1 redo (opening street) from a map of the lane, two views and cast heads (`takes/happywan-scene-1/`; takes 1, 2 and 7 in the film whole).
+- **The older model logs** (MiniMax batches, the HeyGen method, the Nov 2026 scene-by-scene lip syncs) are history only, in `whole-shot-lipsync/history/nov-2026.md`.

@@ -4,7 +4,7 @@ The user's best take yet (Dec 2026: "thats the best video method we have used to
 
 - **Pictures:** the empty office and the two cast heads, nothing else. No board of the shot went in.
 - **Track:** `npx vite-node .claude/skills/whole-shot-lipsync/scripts/shot-voice-track.ts nw_b251 vera+jack <out.mp3>`: both voices at their film times, room tone in the gaps.
-- **Result:** cuts at 2.04, 6.38 and 8.42 s (asked for 2.0, 6.3 and 8.4); faces and room as the references; the lines moved 0.1 to 0.8 s and were fitted afterwards with `scripts/fit-to-take/`.
+- **Result:** cuts at 2.04, 6.38 and 8.42 s (asked for 2.0, 6.3 and 8.4); faces and room as the references; the lines moved 0.1 to 0.8 s and were fitted afterwards with `scripts/festival/fit-to-take/`.
 
 ## The prompt
 

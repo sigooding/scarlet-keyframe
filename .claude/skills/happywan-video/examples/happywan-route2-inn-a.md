@@ -6,7 +6,7 @@ Jack checks in; Mrs. Noda gives him his key and shows him the stairs, the kitche
 - **Track:** `shot-voice-track.ts nw_b743 mrsnoda+jack <out.mp3> --to nw_b755`: both voices at their film times, room tone in the gaps.
 - **Result:** each room as its empty set, both faces as the cast pictures, Mr. Noda from behind watching baseball, the key on its wooden tag, the lamp flickering on the landing, steam off the tub, rain on the corridor window.
   - Cuts at 8.92, 20.17 and 36.42 s, for 8.9, 19.1 and 36.4 asked. The stairs ran 1.07 s long while she climbed, so the corridor shot is that much shorter.
-  - The stairs lines came exactly on the track. The lobby lines came 0.6 and 1.1 s early, the bath ones 1.1 to 1.3 s late, and the corridor ones re-paced by up to 0.4 s. All were fitted with `scripts/fit-to-take/`: 47 of 49 windows within 40 ms.
+  - The stairs lines came exactly on the track. The lobby lines came 0.6 and 1.1 s early, the bath ones 1.1 to 1.3 s late, and the corridor ones re-paced by up to 0.4 s. All were fitted with `scripts/festival/fit-to-take/`: 47 of 49 windows within 40 ms.
   - Lips: the faces are only about 45 px tall in these wide shots, too small for `lips_by_shot.py` until cropped and enlarged. On the crops the corridor is in step, and the stairs read up to 0.25 s early on "I'll show you".
 
 ## The prompt
