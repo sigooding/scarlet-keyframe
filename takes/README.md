@@ -16,7 +16,7 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 
 | Folder | Files | Size | Made | What it is |
 |---|---:|---:|---|---|
-| [`greybox-guides/`](#greybox-guides) | 5 | 4.3 MB | 15 Dec 2026 | Grey-box guides (rough 3D rehearsals given to HappyWan as its blocking and camera reference) and the 3D street plan of scene 1's lane. Made with `scripts/festival/greybox/`. |
+| [`greybox-guides/`](#greybox-guides) | 7 | 8.5 MB | 15 Dec 2026 | Grey-box guides (rough 3D rehearsals given to HappyWan as its blocking and camera reference) and the 3D street plan of scene 1's lane. Made with `scripts/festival/greybox/`. |
 | [`plans-and-sketches/`](#plans-and-sketches) | 22 | 12 MB | 15 Dec 2026 | Stylesheets, plans, continuity and take sheets, kept to speed up later takes. |
 | [`happywan-batch/`](#happywan-batch) | 2 | 37.5 MB | 12 Dec 2026 | HappyWan takes from the 12 Dec 2026 batch that the film doesn't hold whole. The other six are in the film whole, so they aren't kept twice. |
 | [`happywan-scene-1/`](#happywan-scene-1) | 2 | 22.5 MB | 13 Dec 2026 | The scene 1 redo's HappyWan takes (the opening street, made from a map of the lane, its two views and the cast heads) that the film doesn't hold whole. Takes 1, 2 and 7 are in the film whole. |
@@ -588,6 +588,8 @@ Short test renders.
 - `s1-lane-plan.jpg`: the lane in 3D. The top half is a labelled plan with north up; the bottom half is an oblique view with Sakai's eyeline to Mara (yellow), his walk (blue) and the close-up camera (orange).
 - `s1-b39-b42-greybox-guide.mp4`: 18 s, 1280x720, 24 fps, v2 (15 Dec 2026). Scene 1's T6 in six cameras: the sedan leaves, Mara waits in the doorway, leans out, steps out and hurries to Sakai (not a run: the user, "she runs out too fast"), her bag spills, she kneels at his head; "Mr. Sakai?" and the phone; the key pressed into her hand; her POV on him ("Don't let them have it"); his POV on her ("Have what? I don't —"); her POV, he's gone. The reference video for the T6 HappyWan take (18 s + 18 s guide = 21,814 credits).
 - `s1-b39-b42-plan.jpg`: the T6 plan from above: the body, her path from the doorway, the bag, the cameras S1 and S2, the sedan's exit.
+- `s1-greybox-animatic.mp4`: the whole of scene 1 as a grey-box animatic (15 Dec 2026), 108.8 s, 1280x720, with the film's own voices and sound and each shot labelled with its board and action. It runs on the film's clock from b6, except T6 (b39-b42), which keeps its 18 s guide, so the shots after it are 1.96 s later than in the film. Rough on purpose: blocking, cameras and timing; figures without noses or eyes. Rendered with `node render.cjs anim ... 0-2611`. A frame per shot can later go to image generation as the composition for its board.
+- `s1-greybox-animatic-sheet.jpg`: one frame from each of its 30 shots, labelled.
 
 ## plans-and-sketches
 

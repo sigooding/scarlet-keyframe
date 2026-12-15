@@ -713,7 +713,7 @@ const ACAMS = [
   [98.8,  'key', null, 40, 'b46 in her hand: the brass key on its tag'],
   [101.63, [0.9, 0.25, -8.5], [0.05, 0.0, -9.5], 35, 'b1724 a puddle, leaking blood'],
   [103.51, [0.7, 1.3, -6.0], [-0.3, 1.2, -20.0], 35, 'b47 she runs for the bar'],
-  [106.55, 'bag', null, 28, 'b48 her bag, open in the rain where it fell, behind the crates; she runs on'],
+  [106.55, 'bag', null, 24, 'b48 her bag, open in the rain where it fell, behind the crates; she runs on'],
 ];
 let anim = false;
 function setAnim(on) { anim = on; A.visible = on; }
@@ -739,7 +739,7 @@ function frameAnim(F) {
   else if (c[1] === 'hand') { mara.root.updateMatrixWorld(true); const p = new THREE.Vector3(0, -0.1, 0).applyMatrix4(mara.wristR.matrixWorld);
     cam.fov = lensFov(c[3]); cam.position.set(p.x + 0.25, p.y + 0.45, p.z - 0.55); cam.lookAt(p); }
   else if (c[1] === 'bag') { cam.fov = lensFov(c[3]); // low by his head, looking past the crate's corner: her bag where it fell, behind the crates; she runs on up the lane
-    cam.position.set(bag.position.x + 0.6, 0.55, bag.position.z + 1.5); cam.lookAt(bag.position.x + 0.15, 0.25, bag.position.z - 1.0); }
+    cam.position.set(bag.position.x + 1.15, 0.5, bag.position.z + 1.05); cam.lookAt(bag.position.x + 0.25, 0.3, bag.position.z - 1.3); }
   else { cam.fov = lensFov(c[3]); cam.position.set(...c[1]); cam.lookAt(...c[2]); }
   cam.updateProjectionMatrix();
 }
