@@ -1,0 +1,6 @@
+{
+  "name": "greybox-motion-guide",
+  "private": true,
+  "description": "Grey-box 3D layout and motion guides for HappyWan reference videos",
+  "dependencies": { "three": "0.187.0" }
+}
