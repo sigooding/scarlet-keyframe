@@ -941,11 +941,23 @@
   "frames": 33,
   "lastMoving": 32
  },
- "/film/video/festival/lipsync-mara-mr-sakai-hold-on.mp4": {
-  "bytes": 8636205,
+ "/film/video/festival/lipsync-mara-mr-sakai-hold-on-t6-1.mp4": {
+  "bytes": 2602443,
   "fps": 24,
-  "frames": 170,
-  "lastMoving": 155
+  "frames": 123,
+  "lastMoving": 122
+ },
+ "/film/video/festival/lipsync-mara-mr-sakai-hold-on-t6-2.mp4": {
+  "bytes": 2505302,
+  "fps": 24,
+  "frames": 134,
+  "lastMoving": 133
+ },
+ "/film/video/festival/lipsync-mara-mr-sakai-hold-on-t6-3.mp4": {
+  "bytes": 1188876,
+  "fps": 24,
+  "frames": 47,
+  "lastMoving": 46
  },
  "/film/video/festival/lipsync-mara-opening-not-tonight-1.mp4": {
   "bytes": 1560527,

@@ -5262,6 +5262,18 @@
    "offsetMs": 2405,
    "src": "/film/voice/s1/12-maskedman-first-position-done-moving-to-second-repaced.mp3",
    "durationMs": 2390
+  },
+  "ac_vox_13": {
+   "offsetMs": 4650
+  },
+  "ac_vox_14": {
+   "offsetMs": 6727
+  },
+  "ac_vox_15": {
+   "offsetMs": 1716.667
+  },
+  "ac_vox_16": {
+   "offsetMs": 4458.333
   }
  },
  "voiceGainDb": {
@@ -6130,9 +6142,15 @@
    "beatId": "nw_b39",
    "cuts": [
     {
-     "from": 36,
-     "to": 194,
-     "picture": "video:/film/video/festival/lipsync-mara-mr-sakai-hold-on.mp4",
+     "from": 0,
+     "to": 111,
+     "picture": "video:/film/video/festival/lipsync-mara-mr-sakai-hold-on-t6-1.mp4",
+     "text": "Mara runs to the old man. Her bag slides off her shoulder and spills across the wet street. She doesn't notice."
+    },
+    {
+     "from": 111,
+     "to": 233,
+     "picture": "video:/film/video/festival/lipsync-mara-mr-sakai-hold-on-t6-2.mp4",
      "text": "Mara: Mr Sakai... Hold on, I'll call..."
     }
    ]
@@ -6141,8 +6159,14 @@
    "beatId": "nw_b42",
    "cuts": [
     {
-     "from": 30,
-     "to": 191,
+     "from": 0,
+     "to": 35,
+     "picture": "video:/film/video/festival/lipsync-mara-mr-sakai-hold-on-t6-3.mp4",
+     "text": "His hand comes out of his coat with something small and brass in it. He presses it into her palm and closes her fingers over it."
+    },
+    {
+     "from": 35,
+     "to": 196,
      "picture": "video:/film/video/festival/lipsync-oldman-and-mara-dont-let-them-have.mp4",
      "text": "Old man: Don't let them have... Mara: Have what?"
     }
@@ -7587,18 +7611,26 @@
     }
    ]
   },
-  "/film/video/festival/lipsync-mara-mr-sakai-hold-on.mp4": {
+  "/film/video/festival/lipsync-mara-mr-sakai-hold-on-t6-1.mp4": {
+   "shot": "nw_b39",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-mara-mr-sakai-hold-on-t6-2.mp4": {
    "shot": "nw_b39~fc1",
    "lines": [
     {
      "voice": "/film/voice/s1/14-mara-trembling-voice-mr-sakai.mp3",
-     "atMs": 300
+     "atMs": 25
     },
     {
      "voice": "/film/voice/s1/14-mara-breathless-hold-on-i-ll-call.mp3",
-     "atMs": 2917
+     "atMs": 2102
     }
    ]
+  },
+  "/film/video/festival/lipsync-mara-mr-sakai-hold-on-t6-3.mp4": {
+   "shot": "nw_b42",
+   "lines": []
   },
   "/film/video/festival/lipsync-mara-opening-not-tonight-1.mp4": {
    "shot": "nw_b6",
@@ -9253,6 +9285,42 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b39": {
+   "captions": [
+    {
+     "text": "Mr. Sakai?",
+     "inFrame": 116,
+     "outFrame": 161,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "Hold on, I'll call an ambulance.",
+     "inFrame": 161,
+     "outFrame": 233,
+     "speaker": "MARA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b42": {
+   "captions": [
+    {
+     "text": "Don't let them have it.",
+     "inFrame": 46,
+     "outFrame": 107,
+     "speaker": "OLD MAN",
+     "isNarration": false
+    },
+    {
+     "text": "Have what? I don't —",
+     "inFrame": 107,
+     "outFrame": 174,
+     "speaker": "MARA",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
@@ -9307,7 +9375,9 @@
   "nw_b24": 48,
   "nw_b25": 48,
   "nw_b1722": 50,
-  "nw_b1723": 51
+  "nw_b1723": 51,
+  "nw_b39": 233,
+  "nw_b42": 196
  },
  "lCuts": [
   "ac_vox_656"
@@ -9436,12 +9506,14 @@
   "nw_b379~fc3": 126,
   "nw_b379~fc4": 75,
   "nw_b386~fc1": 50,
+  "nw_b39": 111,
   "nw_b390": 346,
-  "nw_b39~fc1": 158,
+  "nw_b39~fc1": 122,
   "nw_b404": 147,
   "nw_b407": 229,
   "nw_b411": 216,
   "nw_b417": 78,
+  "nw_b42": 35,
   "nw_b42~fc1": 161,
   "nw_b430": 282,
   "nw_b437": 111,
