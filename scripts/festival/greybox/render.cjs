@@ -17,7 +17,9 @@ const server = http.createServer((req, res) => {
 });
 server.listen(0, '127.0.0.1', async () => {
   const port = server.address().port;
-  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-proxy-server'] });
+  // The repo pins its own Playwright; in a cloud session the browser that matches the pre-installed one is here.
+  const exe = ['/opt/pw-browsers/chromium'].find((p) => fs.existsSync(p));
+  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-proxy-server'], ...(exe ? { executablePath: exe } : {}) });
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     page.on('console', (m) => console.log('page:', m.text()));

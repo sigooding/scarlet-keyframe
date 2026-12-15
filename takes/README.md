@@ -16,10 +16,11 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 
 | Folder | Files | Size | Made | What it is |
 |---|---:|---:|---|---|
-| [`greybox-guides/`](#greybox-guides) | 3 | 3.4 MB | 15 Dec 2026 | Grey-box guides (rough 3D rehearsals given to HappyWan as its blocking and camera reference) and the 3D street plan of scene 1's lane. Made with `scripts/festival/greybox/`. |
+| [`greybox-guides/`](#greybox-guides) | 7 | 8.5 MB | 15 Dec 2026 | Grey-box guides (rough 3D rehearsals given to HappyWan as its blocking and camera reference) and the 3D street plan of scene 1's lane. Made with `scripts/festival/greybox/`. |
+| [`plans-and-sketches/`](#plans-and-sketches) | 22 | 12 MB | 15 Dec 2026 | Stylesheets, plans, continuity and take sheets, kept to speed up later takes. |
 | [`happywan-batch/`](#happywan-batch) | 2 | 37.5 MB | 12 Dec 2026 | HappyWan takes from the 12 Dec 2026 batch that the film doesn't hold whole. The other six are in the film whole, so they aren't kept twice. |
-| [`happywan-scene-1/`](#happywan-scene-1) | 2 | 22.5 MB | 13 Dec 2026 | The scene 1 redo's HappyWan takes (the opening street, made from a map of the lane, its two views and the cast heads) that the film doesn't hold whole. Takes 1, 2 and 7 are in the film whole. |
-| [`scene-1-previous/`](#scene-1-previous) | 10 | 25.2 MB | Nov 2026 | Scene 1's earlier clips, taken out of the film when the redo's takes replaced them (13 and 15 Dec 2026). |
+| [`happywan-scene-1/`](#happywan-scene-1) | 3 | 37.0 MB | 15 Dec 2026 | The scene 1 redo's HappyWan takes (the opening street, made from a map of the lane, its two views and the cast heads) that the film doesn't hold whole. Takes 1, 2 and 7 are in the film whole. |
+| [`scene-1-previous/`](#scene-1-previous) | 11 | 33.4 MB | Nov 2026 | Scene 1's earlier clips, taken out of the film when the redo's takes replaced them (13 and 15 Dec 2026). |
 | [`happywan-inn/`](#happywan-inn) | 3 | 60.7 MB | 12 Dec 2026 | The roadside inn's HappyWan takes, made from the empty rooms and the cast (Route 2), that the film doesn't hold whole. The inn's other takes are in the film whole, so they aren't kept twice. |
 | [`happywan-tests/`](#happywan-tests) | 7 | 83.4 MB | 12 Dec 2026 | HappyWan's first takes, of scene 98 (the rooftop), and two Nano Banana 3 pictures made for them. None is in the film yet: they're waiting for the user's verdict. |
 | [`minimax-batch-5/`](#minimax-batch-5) | 8 | 84.4 MB | 7 Dec 2026 | MiniMax H3 takes sent to the user for review in December 2026, still waiting for a verdict. None is in the film yet. |
@@ -60,6 +61,8 @@ HappyWan (`happy-wan`, 720p) takes of the scene 1 redo (13 Dec 2026, the user: "
 | [`s1-take-3-b20-b1723-old-man-refuses-15s.mp4`](happywan-scene-1/s1-take-3-b20-b1723-old-man-refuses-15s.mp4) | 15.0 s | 13.0 MB | 1280×720 | yes | the film leaves out 8.83 to 10.83 s | `s1-the-old-man-refuses-1` to `-6` (no `-4`) |
 | ↳ | | | | | The old man comes in from the road, sees Mara, recognises her and turns his back. He was asked to shake his head, "barely", and he doesn't: he closes his eyes. So the old head-shake clip went back over nw_b25 (the user, 13 Dec 2026: "put the old head shake clip back"), and this take's 8.83 to 10.83 s isn't in the film. Generation `jmirL5AQWU69BTUPtV03`. | |
 | [`s1-take-5-b35-b37-radio-men-leave-10s.mp4`](happywan-scene-1/s1-take-5-b35-b37-radio-men-leave-10s.mp4) | 10.0 s | 9.5 MB | 1280×720 | yes | longer than the film's copy (10.0 s; the film uses its first 7.8 s) | `lipsync-maskedman-first-position-done-1`, `-2` |
+| [`s1-t6-b39-b42-greybox-take.mp4`](happywan-scene-1/s1-t6-b39-b42-greybox-take.mp4) | 18.0 s | 14.5 MB | 1280×720 | yes | longer than the film's copy (18.0 s; the film uses its first 11.17 s, shots 1 to 3) | `lipsync-mara-mr-sakai-hold-on-t6-1` to `-3` (nw_b39 and the first 35 frames of nw_b42) |
+| ↳ | | | | | T6, Mara and the dying Sakai, made with the 18 s grey-box guide (21,814 credits); it cuts on the guide's times. Installed 15 Dec 2026 (the user: "Install T6 keep old b42"): shots 1 to 3 (she runs to him, "Mr. Sakai? Hold on, I'll call an ambulance.", the key pressed into her hand) replaced b39 and the start of b42. Shots 4 to 6 ("Don't let them have it." / "Have what?") are left out: the sound is right but the lips aren't (Sakai's lips 1.5 s early, Mara's "Have what?" not formed), so the old b42 lip sync `lipsync-oldman-and-mara-dont-let-them-have` stays, 5 frames later, with its lines and subtitles moved with it. In shot 2 she bends over him rather than kneeling. Generation `FBoSA2A6tPn7NVzRFIyt`. | |
 | ↳ | | | | | The man in black speaks into his radio over the old man, then the two men walk back to the car. After the 7.8 s cut the car pulls away, but the old man's body has gone from the lane, so the film stops at the cut. The car came out white. Generation `U3NQ4XKek2BEQJXIx9Gi`. | |
 
 ## scene-1-previous
@@ -78,6 +81,7 @@ Scene 1's clips from before the redo, as the film played them. The redo's takes 
 | [`alive-s1-puddle-blood.mp4`](scene-1-previous/alive-s1-puddle-blood.mp4) | 2.5 s | 1.8 MB | 1920×1080 | no | replaced (nw_b1724) | |
 | [`alive-s1-purse-in-the-rain.mp4`](scene-1-previous/alive-s1-purse-in-the-rain.mp4) | 3.4 s | 1.9 MB | 1920×1080 | no | replaced (nw_b48) | |
 | [`lipsync-sakai-listening-shakes-his-head.mp4`](scene-1-previous/lipsync-sakai-listening-shakes-his-head.mp4) | 2.5 s | 2.5 MB | 1920×1080 | no | replaced (nw_b25), 15 Dec 2026, by the grey-box take | Faces north, unlike the close-ups either side. |
+| [`lipsync-mara-mr-sakai-hold-on.mp4`](scene-1-previous/lipsync-mara-mr-sakai-hold-on.mp4) | 7.1 s | 8.2 MB | 1920×1080 | no | replaced (nw_b39~fc1), 15 Dec 2026, by T6 | Mara kneeling over him: "Mr. Sakai? Hold on, I'll call an ambulance." |
 
 ## happywan-inn
 
@@ -461,7 +465,7 @@ Short test renders.
 | `kling/t2a-r03-k4/clip.mp4` | `film/video/festival/kling-raid-three-strikes.mp4` |
 | `last/ltx-b1661/clip.mp4` | `film/video/festival/ltx-hive-cut-open-a.mp4`, `film/video/festival/ltx-hive-cut-open-b.mp4` |
 | `ls31/clip.mp4` | `film/video/festival/lipsync-oldman-after-twenty-years.mp4` |
-| `ls39/clip.mp4` | `film/video/festival/lipsync-mara-mr-sakai-hold-on.mp4` |
+| `ls39/clip.mp4` | `takes/scene-1-previous/lipsync-mara-mr-sakai-hold-on.mp4` (left the film 15 Dec 2026) |
 | `ls4-raw-1.mp4` | `film/video/festival/lipsync-mara-he-knew-me.mp4` |
 | `ls42/clip.mp4` | `film/video/festival/lipsync-oldman-and-mara-dont-let-them-have.mp4` |
 | `ls5-raw-nw_b1497.mp4` | `film/video/festival/lipsync-kaneko-fifty-years.mp4` |
@@ -584,3 +588,21 @@ Short test renders.
 - `s1-b24-b25-greybox-guide.mp4`: 4 s, 1280x720, 24 fps. This is scene 1's close-up of Sakai (b24 and b25 as one shot). He walks in looking back at the road, sees Mara, and stops 3 m from her. Then he shakes his head and raises his left hand, palm towards her (stay there), and his eyes drop. It was the reference video for the first HappyWan grey-box test (15 Dec 2026).
 - `s1-b24-b25-greybox-test-4s.mp4`: the first HappyWan take made with a grey-box guide (15 Dec 2026, 720p, 4 s, 4,848 credits: the take and the guide were each billed at ~606 credits a second). Its references were the guide, the lane looking south and Sakai's head. It follows the guide closely: the look back, the walk, the stop, the barbershop on the right, the hand raised towards her, and his eyes dropping at the end. No grey shapes leaked into the picture. The head shake is small. In the film whole since 15 Dec 2026, as `s1-sakai-no-stay-there-1/2.mp4` on b24 and b25 (the user: "perfect"); kept here because it was made with its guide.
 - `s1-lane-plan.jpg`: the lane in 3D. The top half is a labelled plan with north up; the bottom half is an oblique view with Sakai's eyeline to Mara (yellow), his walk (blue) and the close-up camera (orange).
+- `s1-b39-b42-greybox-guide.mp4`: 18 s, 1280x720, 24 fps, v2 (15 Dec 2026). Scene 1's T6 in six cameras: the sedan leaves, Mara waits in the doorway, leans out, steps out and hurries to Sakai (not a run: the user, "she runs out too fast"), her bag spills, she kneels at his head; "Mr. Sakai?" and the phone; the key pressed into her hand; her POV on him ("Don't let them have it"); his POV on her ("Have what? I don't —"); her POV, he's gone. The reference video for the T6 HappyWan take (18 s + 18 s guide = 21,814 credits).
+- `s1-b39-b42-plan.jpg`: the T6 plan from above: the body, her path from the doorway, the bag, the cameras S1 and S2, the sedan's exit.
+- `s1-greybox-animatic.mp4`: the whole of scene 1 as a grey-box animatic (15 Dec 2026), 108.8 s, 1280x720, with the film's own voices and sound and each shot labelled with its board and action. It runs on the film's clock from b6, except T6 (b39-b42), which keeps its 18 s guide, so the shots after it are 1.96 s later than in the film. Rough on purpose: blocking, cameras and timing; figures without noses or eyes. Rendered with `node render.cjs anim ... 0-2611`. A frame per shot can later go to image generation as the composition for its board.
+- `s1-greybox-animatic-sheet.jpg`: one frame from each of its 30 shots, labelled.
+
+## plans-and-sketches
+
+Plans, stylesheets and take sheets kept so later takes start from them (the user, 15 Dec 2026: "keep all sketches plans and 3d layouts to speedup future use"). Take sheets come from `scripts/festival/take-sheet.ts`; the 3D layouts live in `scripts/festival/greybox/`, their renders in `greybox-guides/`; empty-set plans in `public/film/img/sets/<place>/`.
+
+- `s1-backstreet-stylesheet.jpg`: scene 1's stylesheet: the labelled plan of the lane (north up, cameras C1–C4, the rules of left and right), the aerial map, north and south views, Mara and Sakai.
+- `s1-boards.jpg`: scene 1's boards in order, before the redo.
+- `s1-continuity-sheet.jpg`: frames from scene 1's installed shots and takes, from the shooting to Mara running (checked for the bag, the cap, the key, the sedan).
+- `s1-lane-greybox-overhead-test.jpg`: the first overhead test of the lane model.
+- `s1-take1-sheet.jpg`, `s1-take2-sheet.jpg`, `s1-take3-sheet.jpg`, `s1-take5-sheet.jpg`, `s1-take7-sheet.jpg`: take sheets of the scene 1 redo; `s1-take6-greybox-sheet.jpg`: T6 with the grey-box guide (its plan lines give the v1 times; the take used v2: shot 1 runs 0–4.6 s).
+- `s98-happywan-sheet.jpg`, `s98-take1-sheet.jpg`, `s98-take2-sheet.jpg`, `s98-take3-sheet.jpg`: scene 98's HappyWan take sheets.
+- `s10-b251-route2-sheet.jpg`: the first Route 2 take (scene 10, the photographs).
+- `inn-takeA-sheet.jpg`, `inn-takeB-C4-sheet.jpg`, `inn-takeC-sheet.jpg`, `inn-next-sheet.jpg`: the roadside inn's take sheets.
+- `inn-set-lobby-sheet.jpg`, `inn-set-bath-sheet.jpg`, `inn-set-misc-sheet.jpg`: the inn's empty-room sheets.

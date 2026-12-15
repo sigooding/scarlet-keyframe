@@ -121,6 +121,29 @@ Voices: only the [two] voices in the dialogue track, at its times. Sound: [the s
 Keep [both] faces, hair and clothes exactly as in the references. Nobody else is in the room. No text anywhere. The camera stays still in every shot. All movement is at natural, real-time speed, never sped up: people walk at a normal, steady walking pace unless a shot says they run.
 ````
 
+## Grey-box guides as a reference video (trial, Dec 2026)
+
+`scripts/festival/greybox/` renders a rough 3D rehearsal of a shot or a whole take; wire it to `reference_videos`.
+It is billed for its own full length at the take's rate: (take + guide) x ~606 credits a second.
+- **b24-b25 (4 s, no dialogue):** followed the guide closely; installed ("perfect").
+- **T6, b39-b42 (18 s, four lines, 21,814 credits):** blocking, cuts, cameras and props matched the guide, but the lip sync
+  failed. Mara's "Have what? I don't -" barely moves her lips, and Sakai's mouth runs about 1.5 s early (`lips_by_shot.py`).
+  The sound was kept: three lines match our track exactly (r 0.99) and Sakai's is there but slightly reshaped (r 0.45);
+  only the lips failed (the user: "the sound is there just not the lipsyncing"). Why it went wrong:
+  1. The prompt said to match the rehearsal "exactly", and the grey figures never speak: their faces are still. The guide
+     told the model nobody talks while the track said they do.
+  2. Her line started 0.1 s after the cut, with no lead-in for the face.
+  3. Two voices sat in one track with lines close together, so the model had to guess who speaks when.
+- **Next time with dialogue:**
+  - Make the guide figures talk. A plain dark mouth block on the face patch should open with the speaker's line, driven by
+    the line's loudness, with no other detail.
+  - Write in the prompt that the rehearsal shows where people are, not their faces, and that the lips follow the track.
+    In each shot's text, name the speaker's mouth with the words and times ("From 13.7 to 15.6 s her lips form every
+    word of 'Have what? I don't -'; before 13.7 and after 15.6 her mouth is closed"), not only the line.
+  - Start each line at least 0.4 s after a cut.
+  - Name the words and the speaker for every line (already done).
+  - Try one audio reference per speaker if the mixed track fails again.
+
 ## Detailed notes from the tests (Dec 2026)
 
 These are the original notes, kept as written; paths to the fit scripts are `scripts/festival/fit-to-take/`.
