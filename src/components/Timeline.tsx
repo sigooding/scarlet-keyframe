@@ -68,6 +68,14 @@ import type { BrowseMediaTarget, InspectorTab, UploadMediaTarget } from "./Inspe
 import { TrackFxPanel } from "./TrackFxPanel";
 import { isTrackFxActive, type TrackFx } from "../core/audioFx";
 import { decodeDraggedAsset } from "./MediaBin";
+import { OverlayTrackHeader, OverlayTrackLane } from "./OverlayTrack";
+import {
+  clampVolume01,
+  findOverlappingGapRange,
+  isVideoRef,
+  overlayClipEndFrame,
+  type OverlayClip,
+} from "../core/overlayTrack";
 import { Tracks } from "./Tracks";
 import type { AudioSpanTarget } from "./AudioClipTools";
 import { nextClipOnLane, type AudioClipTool } from "../core/audioEdits";
@@ -175,6 +183,23 @@ export interface TimelineProps {
   onDropFile: (file: File, frameId: string) => void;
   onDropImageAsset?: (ref: string, frameId: string) => void;
   onDropAudioAsset?: (lane: AudioLaneId, ref: string, dropStartMs: number) => void;
+  /** Second video/image keyframe row (V2 Fill — plays in Video gaps). */
+  overlayClips?: readonly OverlayClip[];
+  selectedOverlayClipId?: string | null;
+  overlayEnabled?: boolean;
+  onToggleOverlayEnabled?: () => void;
+  onSelectOverlayClip?: (clipId: string | null, jumpToFrame?: number) => void;
+  onDropAssetOnOverlay?: (ref: string, dropFrame: number) => void;
+  onDropFileOnOverlay?: (file: File, dropFrame: number) => void;
+  onMoveOverlayClipPreview?: (clipId: string, nextStartFrame: number) => void;
+  onTrimOverlayClipPreview?: (clipId: string, edge: "left" | "right", nextFrame: number) => void;
+  onSplitOverlayClip?: (clipId: string) => void;
+  onDuplicateOverlayClip?: (clipId: string) => void;
+  onDeleteOverlayClip?: (clipId: string) => void;
+  onFitOverlayClipToGap?: (clipId: string) => void;
+  onPromoteOverlayClipToV1?: (clipId: string) => void;
+  onToggleOverlayVideoAudio?: (clipId: string) => void;
+  onToggleClipVideoAudio?: (frameId: string) => void;
   resolvedAudioClips?: ResolvedAudioClip[];
   audioDurations?: ReadonlyMap<string, number>;
   multiSelection?: MultiLaneSelection;
@@ -351,6 +376,22 @@ export function Timeline({
   onDropFile,
   onDropImageAsset,
   onDropAudioAsset,
+  overlayClips = [],
+  selectedOverlayClipId = null,
+  overlayEnabled = true,
+  onToggleOverlayEnabled,
+  onSelectOverlayClip,
+  onDropAssetOnOverlay,
+  onDropFileOnOverlay,
+  onMoveOverlayClipPreview,
+  onTrimOverlayClipPreview,
+  onSplitOverlayClip,
+  onDuplicateOverlayClip,
+  onDeleteOverlayClip,
+  onFitOverlayClipToGap,
+  onPromoteOverlayClipToV1,
+  onToggleOverlayVideoAudio,
+  onToggleClipVideoAudio,
   resolvedAudioClips = [],
   audioDurations,
   multiSelection = EMPTY_MULTI_SELECTION,
@@ -678,6 +719,11 @@ export function Timeline({
     clientY: number;
     isGap: boolean;
   } | null>(null);
+  const [overlayMenu, setOverlayMenu] = useState<{
+    clipId: string;
+    clientX: number;
+    clientY: number;
+  } | null>(null);
 
   /** The right-click menu on a sound clip: cut it, trim it to the playhead, fill a span, crossfade it. */
   const [audioMenu, setAudioMenu] = useState<{ clipId: string; clientX: number; clientY: number } | null>(null);
@@ -694,6 +740,19 @@ export function Timeline({
       window.removeEventListener("keydown", closeOnEscape);
     };
   }, [audioMenu]);
+  useEffect(() => {
+    if (!overlayMenu) return;
+    const close = () => setOverlayMenu(null);
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOverlayMenu(null);
+    };
+    window.addEventListener("pointerdown", close);
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      window.removeEventListener("pointerdown", close);
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [overlayMenu]);
   const pictureInputRef = useRef<HTMLInputElement | null>(null);
   const pictureInputTargetRef = useRef<string | null>(null);
 
@@ -1985,6 +2044,18 @@ export function Timeline({
                   </div>
                 )}
 
+                {header.id === "video" && !hiddenLanes.has("overlay") && (
+                  <OverlayTrackHeader
+                    clipCount={overlayClips.length}
+                    height={laneHeights.overlay}
+                    overlayEnabled={overlayEnabled}
+                    onToggleOverlayEnabled={() => onToggleOverlayEnabled?.()}
+                    onToggleLaneVisible={handleToggleLaneVisible}
+                    onResizeLane={handleResizeLane}
+                    onResetLaneHeight={handleResetLaneHeight}
+                  />
+                )}
+
                 {header.id === "video" && (
                   <DepthCutoutLaneHeaders
                     sublaneCount={cutoutSublaneCount}
@@ -2908,6 +2979,34 @@ export function Timeline({
           </>
           )}
 
+          {!hiddenLanes.has("overlay") && (
+            <OverlayTrackLane
+              clips={clips}
+              overlayClips={overlayClips}
+              selectedOverlayClipId={selectedOverlayClipId}
+              overlayEnabled={overlayEnabled}
+              pxPerFrame={pxPerFrame}
+              height={laneHeights.overlay}
+              snapEnabled={snapEnabled}
+              playheadFrame={playheadFrame}
+              minVisibleFrame={minVisibleFrame}
+              maxVisibleFrame={maxVisibleFrame}
+              resolveMedia={resolveMedia}
+              rawFrameFromClientX={rawFrameFromClientX}
+              onSetSnapGuide={setSnapGuideFrame}
+              onSelectOverlayClip={(clipId, jumpToFrame) => onSelectOverlayClip?.(clipId, jumpToFrame)}
+              onDropAssetOnOverlay={onDropAssetOnOverlay}
+              onDropFileOnOverlay={onDropFileOnOverlay}
+              onDragStart={onDragStart}
+              onDragEnd={onDragEnd}
+              onMoveOverlayClipPreview={onMoveOverlayClipPreview}
+              onTrimOverlayClipPreview={onTrimOverlayClipPreview}
+              onOpenOverlayMenu={(clip, clientX, clientY) =>
+                setOverlayMenu({ clipId: clip.id, clientX, clientY })
+              }
+            />
+          )}
+
           <DepthCutoutCanvasLanes
             clips={clips}
             visibleClips={visibleClips}
@@ -3119,6 +3218,7 @@ export function Timeline({
               [
                 { id: "captions", label: "Captions" },
                 { id: "video", label: "Video" },
+                { id: "overlay", label: "V2 Fill" },
                 { id: "depth", label: "Depth Maps" },
                 { id: "cutouts", label: "Cutouts" },
                 { id: "voice", label: "Voice" },
@@ -3462,7 +3562,31 @@ export function Timeline({
                     openPicturePicker(frameId);
                   }}
                 >
-                  <span>Replace picture…</span>
+                  <span>Replace picture or video…</span>
+                </button>
+              )}
+
+              {!clipMenu.isGap && targetClip && isVideoRef(targetClip.keyframe.picture) && onToggleClipVideoAudio && (
+                <button
+                  type="button"
+                  className="diamond-menu-item"
+                  data-testid="clip-menu-toggle-video-audio"
+                  onClick={() => {
+                    const frameId = clipMenu.frameId;
+                    setClipMenu(null);
+                    onToggleClipVideoAudio(frameId);
+                  }}
+                >
+                  <span>
+                    {targetClip.keyframe.beat.videoAudioEnabled
+                      ? "Mute video's audio"
+                      : "Use video's audio"}
+                  </span>
+                  <small>
+                    {targetClip.keyframe.beat.videoAudioEnabled
+                      ? `${Math.round(clampVolume01(targetClip.keyframe.beat.videoAudioVolume, 1) * 100)}%`
+                      : "off"}
+                  </small>
                 </button>
               )}
 
@@ -3528,11 +3652,137 @@ export function Timeline({
           );
         })()}
 
+      {overlayMenu &&
+        (() => {
+          const ov = overlayClips.find((item) => item.id === overlayMenu.clipId);
+          if (!ov) return null;
+          const ovIsVideo = isVideoRef(ov.picture);
+          const ovEnd = overlayClipEndFrame(ov);
+          const overlappingGap = findOverlappingGapRange(clips, ov.startFrame, ovEnd);
+          const canSplitOv = playheadFrame > ov.startFrame && playheadFrame < ovEnd;
+          return (
+            <div
+              className="diamond-easing-menu clip-context-menu"
+              data-testid="overlay-context-menu"
+              role="menu"
+              style={{
+                left: Math.min(
+                  typeof window !== "undefined" ? window.innerWidth - 240 : overlayMenu.clientX,
+                  overlayMenu.clientX,
+                ),
+                top: Math.min(
+                  typeof window !== "undefined" ? window.innerHeight - 320 : overlayMenu.clientY,
+                  overlayMenu.clientY,
+                ),
+              }}
+              onPointerDown={(e) => e.stopPropagation()}
+            >
+              <div className="diamond-menu-head">
+                <span>V2 Fill · {ovIsVideo ? "Video" : "Still"}</span>
+                <small>{formatTimecode(ov.startFrame)} · {ov.durationFrames}f</small>
+              </div>
+              {onPromoteOverlayClipToV1 && (
+                <button
+                  type="button"
+                  className="diamond-menu-item is-primary"
+                  data-testid="overlay-menu-promote"
+                  onClick={() => {
+                    const id = ov.id;
+                    setOverlayMenu(null);
+                    onPromoteOverlayClipToV1(id);
+                  }}
+                >
+                  <span>Move to Video row (V1)</span>
+                </button>
+              )}
+              {overlappingGap && onFitOverlayClipToGap && (
+                <button
+                  type="button"
+                  className="diamond-menu-item"
+                  data-testid="overlay-menu-fit-gap"
+                  onClick={() => {
+                    const id = ov.id;
+                    setOverlayMenu(null);
+                    onFitOverlayClipToGap(id);
+                  }}
+                >
+                  <span>Fit to gap underneath</span>
+                  <small>{overlappingGap.durationFrames}f</small>
+                </button>
+              )}
+              {ovIsVideo && onToggleOverlayVideoAudio && (
+                <button
+                  type="button"
+                  className="diamond-menu-item"
+                  data-testid="overlay-menu-toggle-audio"
+                  onClick={() => {
+                    const id = ov.id;
+                    setOverlayMenu(null);
+                    onToggleOverlayVideoAudio(id);
+                  }}
+                >
+                  <span>{ov.videoAudioEnabled ? "Mute video's audio" : "Use video's audio"}</span>
+                  <small>
+                    {ov.videoAudioEnabled
+                      ? `${Math.round(clampVolume01(ov.videoAudioVolume, 1) * 100)}%`
+                      : "off"}
+                  </small>
+                </button>
+              )}
+              {onSplitOverlayClip && (
+                <button
+                  type="button"
+                  className="diamond-menu-item"
+                  data-testid="overlay-menu-split"
+                  disabled={!canSplitOv}
+                  onClick={() => {
+                    const id = ov.id;
+                    setOverlayMenu(null);
+                    onSplitOverlayClip(id);
+                  }}
+                >
+                  <span>Split at playhead</span>
+                </button>
+              )}
+              {onDuplicateOverlayClip && (
+                <button
+                  type="button"
+                  className="diamond-menu-item"
+                  data-testid="overlay-menu-duplicate"
+                  onClick={() => {
+                    const id = ov.id;
+                    setOverlayMenu(null);
+                    onDuplicateOverlayClip(id);
+                  }}
+                >
+                  <span>Duplicate</span>
+                </button>
+              )}
+              <hr className="diamond-menu-sep" />
+              {onDeleteOverlayClip && (
+                <button
+                  type="button"
+                  className="diamond-menu-item"
+                  data-testid="overlay-menu-delete"
+                  onClick={() => {
+                    const id = ov.id;
+                    setOverlayMenu(null);
+                    onDeleteOverlayClip(id);
+                  }}
+                >
+                  <span>Delete from V2 Fill</span>
+                  <small>Del</small>
+                </button>
+              )}
+            </div>
+          );
+        })()}
+
       {/* File picker for context-menu Replace / Add picture actions */}
       <input
         ref={pictureInputRef}
         type="file"
-        accept="image/*"
+        accept="image/*,video/*"
         data-testid="clip-picture-input"
         style={{ display: "none" }}
         onChange={(event) => {
@@ -3807,11 +4057,17 @@ function ClipItem({
         event.stopPropagation();
         setDropHover(false);
         const draggedAsset = decodeDraggedAsset(event);
-        if (draggedAsset && draggedAsset.kind === "image" && onDropImageAsset) {
+        if (
+          draggedAsset &&
+          (draggedAsset.kind === "image" || draggedAsset.kind === "video") &&
+          onDropImageAsset
+        ) {
           onDropImageAsset(draggedAsset.ref, kf.id);
           return;
         }
-        const file = [...event.dataTransfer.files].find((f) => f.type.startsWith("image/"));
+        const file = [...event.dataTransfer.files].find(
+          (f) => f.type.startsWith("image/") || f.type.startsWith("video/"),
+        );
         if (file) onDropFile(file, kf.id);
       }}
       title={
@@ -3860,6 +4116,15 @@ function ClipItem({
             {kf.beat.audioUrl && width >= 44 && (
               <span className="timeline-clip-vox-badge" title={`Voice: ${kf.beat.audioUrl}`}>
                 ◉
+              </span>
+            )}
+            {isVideoRef(picture) && kf.beat.videoAudioEnabled && width >= 44 && (
+              <span
+                className="timeline-clip-audio-badge"
+                data-testid={`clip-video-audio-badge-${kf.id}`}
+                title={`Video audio ON (${Math.round(clampVolume01(kf.beat.videoAudioVolume, 1) * 100)}%)`}
+              >
+                🔊
               </span>
             )}
             {width >= 58 && (

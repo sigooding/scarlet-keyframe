@@ -442,6 +442,7 @@ export function clearFrameCutouts(project: ProjectState, frameId: string): Proje
 export type TimelineLaneId =
   | "captions"
   | "video"
+  | "overlay"
   | "depth"
   | "cutouts"
   | "voice"
@@ -463,6 +464,7 @@ export interface LaneHeightSpec {
 export const TIMELINE_LANE_ORDER: readonly TimelineLaneId[] = [
   "captions",
   "video",
+  "overlay",
   "depth",
   "cutouts",
   "voice",
@@ -487,6 +489,14 @@ export const LANE_HEIGHT_SPECS: Record<ResizableLaneKey, LaneHeightSpec> = {
     compactHeight: 54,
     minHeight: 44,
     maxHeight: 220,
+  },
+  overlay: {
+    id: "overlay",
+    label: "V2 Fill",
+    defaultHeight: 64,
+    compactHeight: 40,
+    minHeight: 36,
+    maxHeight: 160,
   },
   depth: {
     id: "depth",
@@ -552,6 +562,7 @@ export function createDefaultLaneHeights(): LaneHeightMap {
   return {
     captions: LANE_HEIGHT_SPECS.captions.defaultHeight,
     video: LANE_HEIGHT_SPECS.video.defaultHeight,
+    overlay: LANE_HEIGHT_SPECS.overlay.defaultHeight,
     depth: LANE_HEIGHT_SPECS.depth.defaultHeight,
     cutouts: LANE_HEIGHT_SPECS.cutouts.defaultHeight,
     cutoutSublane: LANE_HEIGHT_SPECS.cutoutSublane.defaultHeight,
@@ -566,6 +577,7 @@ export function createCompactLaneHeights(): LaneHeightMap {
   return {
     captions: LANE_HEIGHT_SPECS.captions.compactHeight,
     video: LANE_HEIGHT_SPECS.video.compactHeight,
+    overlay: LANE_HEIGHT_SPECS.overlay.compactHeight,
     depth: LANE_HEIGHT_SPECS.depth.compactHeight,
     cutouts: LANE_HEIGHT_SPECS.cutouts.compactHeight,
     cutoutSublane: LANE_HEIGHT_SPECS.cutoutSublane.compactHeight,

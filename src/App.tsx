@@ -24,7 +24,25 @@ import {
   type InspectorTab,
   type UploadMediaTarget,
 } from "./components/Inspector";
-import { MediaBin } from "./components/MediaBin";
+import { decodeDraggedAsset, MediaBin } from "./components/MediaBin";
+import {
+  addOverlayClip,
+  buildActiveVideoAudioClips,
+  DEFAULT_OVERLAY_DURATION_FRAMES,
+  deleteOverlayClip,
+  duplicateOverlayClip,
+  findGapRangeAtFrame,
+  fitOverlayClipToGap,
+  isVideoRef,
+  moveOverlayClip,
+  promoteOverlayClipToV1,
+  resolveFrameWithOverlay,
+  splitOverlayClipAt,
+  trimOverlayClipLeft,
+  trimOverlayClipRight,
+  updateOverlayClip,
+  type OverlayClip,
+} from "./core/overlayTrack";
 import type { TrackFx } from "./core/audioFx";
 import { applyStoredTrackFx, storeTrackFx } from "./core/trackFxStore";
 import type { SceneFrameLite } from "./core/sceneImages";
@@ -558,6 +576,11 @@ export default function App() {
   );
   const [duckDepth, setDuckDepth] = useState(DEFAULT_DUCK_DEPTH);
   const [mediaBinOpen, setMediaBinOpen] = useState(false);
+  const [overlayEnabled, setOverlayEnabled] = useState(true);
+  const [selectedOverlayClipId, setSelectedOverlayClipId] = useState<string | null>(null);
+  const selectedOverlayClipIdRef = useRef<string | null>(null);
+  selectedOverlayClipIdRef.current = selectedOverlayClipId;
+  const [viewerDropHover, setViewerDropHover] = useState(false);
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>("clip");
   // The light or flare being edited in the Clip tab's "Lights & flares" panel, and whether a click on the picture places it.
   const [lightEdit, setLightEdit] = useState<PointEditState>({ target: null, placing: false });
@@ -1126,19 +1149,47 @@ export default function App() {
     () => clipAtFrame(clips, playheadFrame) || clips[0],
     [clips, playheadFrame],
   );
-  const viewerFrame = activeClip?.keyframe;
-  const viewerLocalFrame = activeClip
+  const overlayClips = useMemo<OverlayClip[]>(
+    () => (Array.isArray(project?.story.overlayClips) ? project!.story.overlayClips : []),
+    [project?.story.overlayClips],
+  );
+  const selectedOverlayClip = useMemo(
+    () => (selectedOverlayClipId ? overlayClips.find((c) => c.id === selectedOverlayClipId) ?? null : null),
+    [overlayClips, selectedOverlayClipId],
+  );
+  const primaryViewerFrame = activeClip?.keyframe;
+  const primaryViewerLocalFrame = activeClip
     ? Math.max(0, Math.min(activeClip.durationFrames - 1, playheadFrame - activeClip.startFrame))
     : 0;
+  const resolvedOverlayView = useMemo(
+    () =>
+      primaryViewerFrame
+        ? resolveFrameWithOverlay(
+            primaryViewerFrame,
+            primaryViewerLocalFrame,
+            activeClip?.durationFrames ?? 0,
+            playheadFrame,
+            overlayClips,
+            overlayEnabled,
+          )
+        : undefined,
+    [primaryViewerFrame, primaryViewerLocalFrame, activeClip?.durationFrames, playheadFrame, overlayClips, overlayEnabled],
+  );
+  const viewerOverlayClip = resolvedOverlayView?.overlayClip;
+  const viewerFrame = resolvedOverlayView?.frame ?? primaryViewerFrame;
+  const viewerLocalFrame = resolvedOverlayView?.localFrame ?? primaryViewerLocalFrame;
+  const viewerClipDurationFrames = resolvedOverlayView?.durationFrames ?? activeClip?.durationFrames;
   const activeRun = activeClip ? pictureRuns[activeClip.index] : undefined;
-  const viewerPresetFrame = activeRun
-    ? Math.max(0, playheadFrame - activeRun.runStartFrame)
-    : viewerLocalFrame;
-  const viewerShotKeyId = activeRun?.runKeyId ?? viewerFrame?.id;
+  const viewerPresetFrame = viewerOverlayClip
+    ? viewerLocalFrame
+    : activeRun
+      ? Math.max(0, playheadFrame - activeRun.runStartFrame)
+      : viewerLocalFrame;
+  const viewerShotKeyId = viewerOverlayClip ? `overlay:${viewerOverlayClip.id}` : activeRun?.runKeyId ?? viewerFrame?.id;
 
   const activeTransition = useMemo(
-    () => activeTransitionAtFrame(clips, playheadFrame),
-    [clips, playheadFrame],
+    () => (viewerOverlayClip ? undefined : activeTransitionAtFrame(clips, playheadFrame)),
+    [clips, playheadFrame, viewerOverlayClip],
   );
   const outgoingRun = activeTransition ? pictureRuns[activeTransition.outgoingClip.index] : undefined;
   const incomingRun = activeTransition ? pictureRuns[activeTransition.incomingClip.index] : undefined;
@@ -1699,6 +1750,7 @@ export default function App() {
       const cleanIds = ids.length ? ids : primaryId ? [primaryId] : [];
       selectedIdsRef.current = cleanIds;
       setSelectedFrameIds(cleanIds);
+      setSelectedOverlayClipId(null);
       if (primaryId || cleanIds[0]) {
         setSelectedFrameId(primaryId || cleanIds[0]);
       }
@@ -1785,6 +1837,7 @@ export default function App() {
     selectedIdsRef.current = [];
     setMultiSelection(EMPTY_MULTI_SELECTION);
     setSelectedFrameIds([]);
+    setSelectedOverlayClipId(null);
     setSelectedCaption(null);
     setEditingMarkerId(null);
     setCcStyleOpen(false);
@@ -2320,6 +2373,11 @@ export default function App() {
       const target = browser?.target;
       const targetFrameId = browser?.frameId || selectedFrame?.id;
       if (!project || !selectedFrame || !target || !targetFrameId) return;
+      if (target === "picture" && selectedOverlayClipIdRef.current) {
+        handleUpdateOverlayClip(selectedOverlayClipIdRef.current, { picture: asset.ref }, isVideoRef(asset.ref) ? "V2 video changed" : "V2 picture changed");
+        setBrowser(null);
+        return;
+      }
       if (target === "picture") setFramePicture(asset.ref);
       else if (target === "scenePicture")
         editProject(
@@ -2568,10 +2626,24 @@ export default function App() {
   const handleDrop = (event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     setDragOver(false);
+    setViewerDropHover(false);
     const target = (event.target as HTMLElement).closest<HTMLElement>("[data-frame-id]");
     const frameId = target?.dataset.frameId || selectedFrame?.id;
-    const image = [...event.dataTransfer.files].find((file) => file.type.startsWith("image/"));
-    if (image && frameId) void saveUploadedFile(image, { kind: "image", target: "picture", frameId });
+    const draggedAsset = decodeDraggedAsset(event);
+    if (draggedAsset && (draggedAsset.kind === "image" || draggedAsset.kind === "video") && frameId) {
+      editProject(
+        (current) => setPicture(current, frameId, draggedAsset.ref),
+        draggedAsset.kind === "video" ? "Video dropped on shot" : "Picture dropped on shot",
+      );
+      setSelectedFrameId(frameId);
+      setSelectedFrameIds([frameId]);
+      setSelectedOverlayClipId(null);
+      return;
+    }
+    const mediaFile = [...event.dataTransfer.files].find(
+      (file) => file.type.startsWith("image/") || file.type.startsWith("video/"),
+    );
+    if (mediaFile && frameId) void saveUploadedFile(mediaFile, { kind: "image", target: "picture", frameId });
   };
 
   const handleTimelineDrop = useCallback((file: File, frameId: string) => {
@@ -2648,6 +2720,56 @@ export default function App() {
           source: "scarlett-witness",
         });
       }
+    }
+    return [...output.values()].sort((a, b) => a.folder.localeCompare(b.folder) || a.name.localeCompare(b.name));
+  }, [project, resolveMedia, folderFiles, publicPaths, videoCopiesVersion]);
+
+  const videoBrowserItems = useMemo<BrowserAsset[]>(() => {
+    if (!project) return [];
+    const assets = new Map(project.assets.map((asset) => [asset.id, asset]));
+    const output = new Map<string, BrowserAsset>();
+    const addVideoRef = (rawRef: string, folderHint?: string, sourceHint?: string, sizeHint?: number) => {
+      const ref = rawRef.startsWith("video:") ? rawRef : `video:${rawRef}`;
+      if (output.has(ref)) return;
+      const assetId = ref.match(/(?:^|:)asset:([^/?#]+)/)?.[1];
+      const asset = assetId ? assets.get(assetId) : undefined;
+      const path = referencedPath(ref) || "";
+      const name = asset?.name || path.split("/").pop() || ref;
+      const mediaSrc = resolveMedia(ref);
+      output.set(ref, {
+        id: ref,
+        ref,
+        name,
+        folder:
+          folderHint ??
+          (asset
+            ? asset.source === "upload"
+              ? "Uploads"
+              : "Project library"
+            : path.split("/").slice(0, -1).join("/") || "film/video"),
+        src: posterFor(mediaSrc),
+        mediaSrc,
+        size: sizeHint ?? asset?.size ?? folderFiles.get(path)?.size,
+        missing: !mediaSrc,
+        source: sourceHint ?? asset?.source ?? "Video",
+        kind: "video",
+      });
+    };
+    project.assets
+      .filter((asset) => asset.type === "video")
+      .forEach((asset) => addVideoRef(`video:asset:${asset.id}`, asset.source === "upload" ? "Uploads" : "Project library", asset.source, asset.size));
+    for (const ref of collectMediaReferences(project.story, project.audioClips)) {
+      if (/\.(?:mp4|webm|mov|m4v)(?:[?#].*)?$/i.test(ref)) {
+        addVideoRef(ref.startsWith("asset:") ? `video:${ref}` : ref);
+      }
+    }
+    for (const [path, file] of folderFiles) {
+      if (!/\.(?:mp4|webm|mov|m4v)$/i.test(path)) continue;
+      addVideoRef(`video:/${path}`, path.split("/").slice(0, -1).join("/"), "Linked public folder", file.size);
+    }
+    for (const path of publicPaths) {
+      if (!/\.(?:mp4|webm)$/i.test(path)) continue;
+      addVideoRef(`video:/${path}`, path.split("/").slice(0, -1).join("/"), "Video");
     }
     return [...output.values()].sort((a, b) => a.folder.localeCompare(b.folder) || a.name.localeCompare(b.name));
   }, [project, resolveMedia, folderFiles, publicPaths, videoCopiesVersion]);
@@ -3760,8 +3882,9 @@ export default function App() {
     (assetRef: string, frameId: string) => {
       editProject(
         (current) => setPicture(current, frameId, assetRef),
-        "Picture dropped on shot",
+        isVideoRef(assetRef) ? "Video dropped on shot" : "Picture dropped on shot",
       );
+      setSelectedOverlayClipId(null);
       setSelectedFrameId(frameId);
       setSelectedFrameIds([frameId]);
       setMultiSelection({
@@ -3770,6 +3893,183 @@ export default function App() {
         audioClipIds: [],
         keyframes: [],
       });
+    },
+    [editProject],
+  );
+
+  const handleSelectOverlayClip = useCallback(
+    (clipId: string | null, jumpToFrame?: number) => {
+      setSelectedOverlayClipId(clipId);
+      if (clipId) {
+        setInspectorTab("clip");
+        if (jumpToFrame !== undefined) {
+          setPlayheadFrame(Math.max(0, Math.min(Math.max(0, totalFrames - 1), Math.round(jumpToFrame))));
+        }
+      }
+    },
+    [totalFrames],
+  );
+
+  const handleDropAssetOnOverlay = useCallback(
+    (assetRef: string, dropFrame: number) => {
+      const gap = findGapRangeAtFrame(clips, dropFrame);
+      const startFrame = gap ? gap.startFrame : Math.max(0, Math.round(dropFrame));
+      const durationFrames = gap ? gap.durationFrames : DEFAULT_OVERLAY_DURATION_FRAMES;
+      let createdId = "";
+      editProject((current) => {
+        const res = addOverlayClip(current, {
+          startFrame,
+          durationFrames,
+          picture: assetRef,
+        });
+        createdId = res.clip.id;
+        return res.project;
+      }, isVideoRef(assetRef) ? "Video added to V2 Fill" : "Still added to V2 Fill");
+      if (createdId) {
+        setSelectedOverlayClipId(createdId);
+        setInspectorTab("clip");
+      }
+    },
+    [clips, editProject],
+  );
+
+  const handleDropFileOnOverlay = useCallback(
+    async (file: File, dropFrame: number) => {
+      const current = projectRef.current;
+      if (!current) return;
+      const isVideoUpload = file.type.startsWith("video/");
+      if (!file.type.startsWith("image/") && !isVideoUpload) return;
+      const asset = await createUploadAsset(file);
+      const latest = projectRef.current;
+      if (!latest || latest.id !== current.id) return;
+      const ref = isVideoUpload ? `video:asset:${asset.id}` : `asset:${asset.id}`;
+      const gap = findGapRangeAtFrame(clips, dropFrame);
+      const startFrame = gap ? gap.startFrame : Math.max(0, Math.round(dropFrame));
+      const durationFrames = gap ? gap.durationFrames : DEFAULT_OVERLAY_DURATION_FRAMES;
+      const withAsset: ProjectState = {
+        ...latest,
+        assets: [...latest.assets, asset],
+        updatedAt: Date.now(),
+      };
+      const res = addOverlayClip(withAsset, {
+        startFrame,
+        durationFrames,
+        picture: ref,
+        label: file.name,
+      });
+      applyProject(res.project, isVideoUpload ? "Video uploaded to V2 Fill" : "Still uploaded to V2 Fill");
+      setSelectedOverlayClipId(res.clip.id);
+      setInspectorTab("clip");
+    },
+    [applyProject, clips],
+  );
+
+  const handleUpdateOverlayClip = useCallback(
+    (clipId: string, patch: Partial<Omit<OverlayClip, "id">>, label = "V2 Fill clip updated") => {
+      editProject((current) => updateOverlayClip(current, clipId, patch), label);
+    },
+    [editProject],
+  );
+
+  const handleMoveOverlayClipPreview = useCallback(
+    (clipId: string, nextStartFrame: number) => {
+      previewProjectEdit((current) => moveOverlayClip(current, clipId, nextStartFrame));
+    },
+    [previewProjectEdit],
+  );
+
+  const handleTrimOverlayClipPreview = useCallback(
+    (clipId: string, edge: "left" | "right", nextFrame: number) => {
+      previewProjectEdit((current) =>
+        edge === "left"
+          ? trimOverlayClipLeft(current, clipId, nextFrame)
+          : trimOverlayClipRight(current, clipId, nextFrame),
+      );
+    },
+    [previewProjectEdit],
+  );
+
+  const handleSplitOverlayClip = useCallback(
+    (clipId: string) => {
+      const current = projectRef.current;
+      if (!current) return;
+      const res = splitOverlayClipAt(current, clipId, playheadRef.current);
+      if (!res) {
+        setEditLabel("Move playhead inside the V2 Fill clip to split it");
+        return;
+      }
+      applyProject(res.project, "V2 Fill clip split");
+      setSelectedOverlayClipId(res.rightId);
+    },
+    [applyProject],
+  );
+
+  const handleDuplicateOverlayClip = useCallback(
+    (clipId: string) => {
+      const current = projectRef.current;
+      if (!current) return;
+      const res = duplicateOverlayClip(current, clipId);
+      if (!res) return;
+      applyProject(res.project, "V2 Fill clip duplicated");
+      setSelectedOverlayClipId(res.insertedId);
+    },
+    [applyProject],
+  );
+
+  const handleDeleteOverlayClip = useCallback(
+    (clipId: string) => {
+      editProject((current) => deleteOverlayClip(current, clipId), "V2 Fill clip deleted");
+      if (selectedOverlayClipIdRef.current === clipId) setSelectedOverlayClipId(null);
+    },
+    [editProject],
+  );
+
+  const handleFitOverlayClipToGap = useCallback(
+    (clipId: string) => {
+      editProject((current) => fitOverlayClipToGap(current, clipId, clips), "V2 Fill clip fitted to gap");
+    },
+    [clips, editProject],
+  );
+
+  const handlePromoteOverlayClipToV1 = useCallback(
+    (clipId: string) => {
+      const current = projectRef.current;
+      if (!current) return;
+      const res = promoteOverlayClipToV1(current, clipId, clips);
+      if (!res.targetFrameId) return;
+      applyProject(res.project, "Moved V2 Fill clip to Video row (V1)");
+      setSelectedOverlayClipId(null);
+      setSelection([res.targetFrameId], res.targetFrameId);
+    },
+    [applyProject, clips, setSelection],
+  );
+
+  const handleToggleOverlayVideoAudio = useCallback(
+    (clipId: string) => {
+      editProject((current) => {
+        const hit = (current.story.overlayClips ?? []).find((c) => c.id === clipId);
+        if (!hit || !isVideoRef(hit.picture)) return current;
+        const nextEnabled = !hit.videoAudioEnabled;
+        return updateOverlayClip(current, clipId, {
+          videoAudioEnabled: nextEnabled ? true : undefined,
+          ...(nextEnabled && hit.videoAudioVolume === undefined ? { videoAudioVolume: 1 } : {}),
+        });
+      }, "V2 video audio toggled");
+    },
+    [editProject],
+  );
+
+  const handleToggleClipVideoAudio = useCallback(
+    (frameId: string) => {
+      editProject((current) => {
+        const kf = buildKeyframes(current.story).find((f) => f.id === frameId);
+        if (!kf || !isVideoRef(kf.picture)) return current;
+        const nextEnabled = !kf.beat.videoAudioEnabled;
+        const withToggle = setBeatField(current, frameId, "videoAudioEnabled", nextEnabled ? true : undefined);
+        return nextEnabled && kf.beat.videoAudioVolume === undefined
+          ? setBeatField(withToggle, frameId, "videoAudioVolume", 1)
+          : withToggle;
+      }, "Video audio toggled");
     },
     [editProject],
   );
@@ -3924,6 +4224,10 @@ export default function App() {
 
   const executeDelete = useCallback(
     (forceRipple = false) => {
+      if (selectedOverlayClipIdRef.current) {
+        handleDeleteOverlayClip(selectedOverlayClipIdRef.current);
+        return;
+      }
       let sel = multiSelectionRef.current;
 
       if (isMultiSelectionEmpty(sel)) {
@@ -3943,7 +4247,7 @@ export default function App() {
 
       runDeleteForSelection(sel, forceRipple);
     },
-    [handleDeleteSelectedCaptions, runDeleteForSelection],
+    [handleDeleteOverlayClip, handleDeleteSelectedCaptions, runDeleteForSelection],
   );
 
   const mergeCandidateIds = useMemo(
@@ -4348,6 +4652,7 @@ export default function App() {
       ) => {
         const wavBytes = await renderTimelineAudioOfflineWav({
           resolvedClips: resolvedAudioClips,
+          videoAudioClips: buildActiveVideoAudioClips(clips, overlayClips, overlayEnabled, FPS),
           resolveMedia,
           trackMix,
           duckDepth,
@@ -4379,6 +4684,8 @@ export default function App() {
     clips,
     duckDepth,
     loading,
+    overlayClips,
+    overlayEnabled,
     project,
     renderParams,
     resolveMedia,
@@ -5112,7 +5419,11 @@ export default function App() {
       const picture = clip.keyframe.picture;
       if (clip.keyframe.beat.gap || !picture?.startsWith("video:")) continue;
       const clipSrc = resolveMedia(picture.slice(6));
-      const src = clipSrc ? proxyFor(clipSrc) : undefined;
+      const src = clipSrc
+        ? clip.keyframe.beat.videoAudioEnabled
+          ? clipSrc
+          : proxyFor(clipSrc)
+        : undefined;
       if (src && !out.includes(src)) out.push(src);
     }
     return out;
@@ -5376,8 +5687,8 @@ export default function App() {
           localFrame={viewerLocalFrame}
           presetFrame={viewerPresetFrame}
           shotKeyId={viewerShotKeyId}
-          carriedStartPose={activeClip?.carriedStartPose}
-          clipDurationFrames={activeClip?.durationFrames}
+          carriedStartPose={viewerOverlayClip ? undefined : activeClip?.carriedStartPose}
+          clipDurationFrames={viewerClipDurationFrames}
           playheadFrame={playheadFrame}
           totalFrames={totalFrames}
           captionStyle={captionStyle}
@@ -5394,6 +5705,7 @@ export default function App() {
           incomingPresetFrame={incomingPresetFrame}
           incomingShotKeyId={incomingShotKeyId}
           videoLevel={effectiveTrackLevel(trackMix, "video")}
+          overlayActive={Boolean(viewerOverlayClip)}
           resolveMedia={resolveMedia}
           playing={false}
           soundOn={false}
@@ -5634,6 +5946,7 @@ export default function App() {
             open={mediaBinOpen}
             onClose={() => setMediaBinOpen(false)}
             imageAssets={imageBrowserItems}
+            videoAssets={videoBrowserItems}
             audioAssets={audioBrowserItems}
             frames={binSceneFrames}
             selectedSceneId={selectedFrame?.sceneId}
@@ -5642,6 +5955,8 @@ export default function App() {
               if (hit) setSelection([frameId], frameId, hit.startFrame);
             }}
             onApplyImageToSelection={(ref) => setFramePicture(ref)}
+            onApplyVideoToSelection={(ref) => setFramePicture(ref)}
+            onAddToOverlayAtPlayhead={(ref) => handleDropAssetOnOverlay(ref, playheadRef.current)}
             onInsertAudioAtPlayhead={(ref) =>
               handleAddAudioClipOnLane("sfx", ref, frameToMs(playheadRef.current))
             }
@@ -5862,7 +6177,48 @@ export default function App() {
               </div>
             </header>
 
-            <div ref={previewStageRef} className="preview-stage">
+            <div
+              ref={previewStageRef}
+              className={`preview-stage ${viewerDropHover ? "is-drop-hover" : ""}`}
+              data-testid="preview-stage"
+              onDragOver={(event) => {
+                const types = [...event.dataTransfer.types];
+                if (types.includes("application/x-frame24-asset") || types.includes("Files")) {
+                  event.preventDefault();
+                  if (!viewerDropHover) setViewerDropHover(true);
+                }
+              }}
+              onDragLeave={(event) => {
+                if (event.currentTarget === event.target) setViewerDropHover(false);
+              }}
+              onDrop={(event) => {
+                const dragged = decodeDraggedAsset(event);
+                const targetFrameId = activeClip?.keyframe.id || selectedFrame?.id;
+                if (dragged && (dragged.kind === "image" || dragged.kind === "video") && targetFrameId) {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  setViewerDropHover(false);
+                  handleDropAssetOnClip(dragged.ref, targetFrameId);
+                  return;
+                }
+                const mediaFile = [...event.dataTransfer.files].find(
+                  (file) => file.type.startsWith("image/") || file.type.startsWith("video/"),
+                );
+                if (mediaFile && targetFrameId) {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  setViewerDropHover(false);
+                  void saveUploadedFile(mediaFile, { kind: "image", target: "picture", frameId: targetFrameId });
+                } else {
+                  setViewerDropHover(false);
+                }
+              }}
+            >
+              {viewerDropHover && (
+                <div className="preview-drop-banner" aria-hidden="true">
+                  Drop to replace current shot
+                </div>
+              )}
               <VideoPreloader srcs={upcomingClipSrcs} />
               <div
                 className="preview-inner"
@@ -5882,12 +6238,14 @@ export default function App() {
                   carriedStartPose={
                     comparePreviewState
                       ? comparePreviewState.carriedStartPose
-                      : activeClip?.carriedStartPose
+                      : viewerOverlayClip
+                        ? undefined
+                        : activeClip?.carriedStartPose
                   }
                   clipDurationFrames={
                     comparePreviewState
                       ? comparePreviewState.clipDurationFrames
-                      : activeClip?.durationFrames
+                      : viewerClipDurationFrames
                   }
                   playheadFrame={
                     comparePreviewState ? comparePreviewState.playheadFrame : playheadFrame
@@ -5953,6 +6311,7 @@ export default function App() {
                       : incomingShotKeyId
                   }
                   videoLevel={effectiveTrackLevel(trackMix, "video")}
+                  overlayActive={!comparePreviewState && Boolean(viewerOverlayClip)}
                   resolveMedia={resolveMedia}
                   playing={playback}
                   playRate={playback && direction > 0 ? playSpeed : 0}
@@ -6270,6 +6629,16 @@ export default function App() {
                 : 0
             }
             onConvertAllToKeyframes={handleConvertAllToKeyframes}
+            selectedOverlayClip={selectedOverlayClip}
+            selectedOverlayClipSrc={selectedOverlayClip ? resolveMedia(selectedOverlayClip.picture) : undefined}
+            onClearOverlaySelection={() => setSelectedOverlayClipId(null)}
+            onUpdateOverlayClip={handleUpdateOverlayClip}
+            onFitOverlayClipToGap={handleFitOverlayClipToGap}
+            onPromoteOverlayClipToV1={handlePromoteOverlayClipToV1}
+            onSplitOverlayClip={handleSplitOverlayClip}
+            onDuplicateOverlayClip={handleDuplicateOverlayClip}
+            onDeleteOverlayClip={handleDeleteOverlayClip}
+            onBrowseOverlayMedia={() => openBrowser("image", "picture")}
             onPlayVoice={() => {
               if (activeAudioClip && activeAudioClip.lane === "voice") {
                 webAudioEngine.previewClip(activeAudioClip, resolveMedia);
@@ -6548,6 +6917,22 @@ export default function App() {
             onDropFile={handleTimelineDrop}
             onDropImageAsset={handleDropAssetOnClip}
             onDropAudioAsset={handleAddAudioClipOnLane}
+            overlayClips={overlayClips}
+            selectedOverlayClipId={selectedOverlayClipId}
+            overlayEnabled={overlayEnabled}
+            onToggleOverlayEnabled={() => setOverlayEnabled((v) => !v)}
+            onSelectOverlayClip={handleSelectOverlayClip}
+            onDropAssetOnOverlay={handleDropAssetOnOverlay}
+            onDropFileOnOverlay={handleDropFileOnOverlay}
+            onMoveOverlayClipPreview={handleMoveOverlayClipPreview}
+            onTrimOverlayClipPreview={handleTrimOverlayClipPreview}
+            onSplitOverlayClip={handleSplitOverlayClip}
+            onDuplicateOverlayClip={handleDuplicateOverlayClip}
+            onDeleteOverlayClip={handleDeleteOverlayClip}
+            onFitOverlayClipToGap={handleFitOverlayClipToGap}
+            onPromoteOverlayClipToV1={handlePromoteOverlayClipToV1}
+            onToggleOverlayVideoAudio={handleToggleOverlayVideoAudio}
+            onToggleClipVideoAudio={handleToggleClipVideoAudio}
             showCaptions={showCaptions}
             onToggleShowCaptions={() => setShowCaptions((v) => !v)}
             selectedCaption={selectedCaption}
@@ -6678,7 +7063,7 @@ export default function App() {
         <div className="drop-overlay">
           <div>
             <span>＋</span>
-            <strong>DROP A STILL</strong>
+            <strong>DROP A STILL OR VIDEO</strong>
             <small>Original bytes are stored in this project</small>
           </div>
         </div>
