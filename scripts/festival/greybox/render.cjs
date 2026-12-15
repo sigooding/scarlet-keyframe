@@ -1,6 +1,8 @@
 // node render.cjs <shot> <outDir> <frames: "0-95" or "0,20,40"> [page: index.html]
 // Serves this folder on localhost, opens index.html in headless Chromium (SwiftShader WebGL),
-// renders the requested frames of one camera setup and writes PNGs.
+// renders the requested frames of one camera setup and writes PNGs. The page may carry a query
+// (e.g. "bar.html?w=1920&h=1080"). If the page has GB.meta(), each frame's meta goes beside it as JSON
+// (bar.js: the labels' and cameras' pixel positions, for the plan sheet).
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const ROOT = __dirname;
@@ -35,6 +37,8 @@ server.listen(0, '127.0.0.1', async () => {
     for (const f of frames) {
       const url = await page.evaluate((n) => GB.frame(n), f);
       fs.writeFileSync(path.join(outDir, `f${String(f).padStart(4, '0')}.png`), Buffer.from(url.split(',')[1], 'base64'));
+      const meta = await page.evaluate(() => (typeof GB.meta === 'function' ? GB.meta() : null));
+      if (meta) fs.writeFileSync(path.join(outDir, `f${String(f).padStart(4, '0')}.json`), JSON.stringify(meta));
     }
     console.log(`${frames.length} frames in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   } finally { await browser.close(); server.close(); }
