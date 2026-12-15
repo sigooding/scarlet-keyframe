@@ -196,17 +196,26 @@ function figure({ height, coat, skin = 0xbfbfbf, legs, kind }) {
   r.neck = new THREE.Group(); r.neck.position.y = torsoLen; r.spine.add(r.neck);
   add(new THREE.CylinderGeometry(0.05, 0.056, 0.06, 12), skin, r.neck, 0, 0.02, 0);
   r.head = new THREE.Group(); r.head.position.y = 0.025; r.neck.add(r.head);
-  add(new THREE.SphereGeometry(0.115, 24, 18), skin, r.head, 0, 0.118, 0);
+  add(new THREE.SphereGeometry(0.115, 24, 18), kind === 'man' ? 0x3a3c40 : skin, r.head, 0, 0.118, 0);
+  // no nose, eyes or brows on show (the user: "we don't need noses and such fine details"): a flat darker patch
+  // on the front of the head says which way the face points. The eye and brow groups stay (hidden) for the poses.
+  const face = add(new THREE.SphereGeometry(0.08, 16, 10), kind === 'man' ? 0x5a5d61 : 0x8a8d91, r.head, 0, 0.11, 0.075);
+  face.scale.set(1, 1.05, 0.5);
   const nose = add(new THREE.ConeGeometry(0.021, 0.052, 12), skin, r.head, 0, 0.1, 0.122);
-  nose.rotation.x = Math.PI / 2;
+  nose.rotation.x = Math.PI / 2; nose.visible = false;
   for (const [k, s] of [['L', 1], ['R', -1]]) {
     const e = new THREE.Group(); e.position.set(s * 0.043, 0.138, 0.094); r.head.add(e);
     add(new THREE.SphereGeometry(0.022, 16, 12), 0xf0f0f0, e);
     add(new THREE.SphereGeometry(0.0115, 12, 8), 0x101112, e, 0, 0, 0.0165);
-    r['eye' + k] = e;
+    r['eye' + k] = e; e.visible = false;
     r['brow' + k] = add(new THREE.BoxGeometry(0.045, 0.009, 0.012), 0x45484c, r.head, s * 0.044, 0.168, 0.108);
+    r['brow' + k].visible = false;
   }
-  if (kind === 'sakai') {                                                          // flat cap
+  if (kind === 'man') {                                                            // a hood and cap, no face to read
+    const hood = add(new THREE.SphereGeometry(0.135, 20, 12), 0x222427, r.head, 0, 0.13, -0.03);
+    hood.scale.set(1, 1.05, 1.05);
+    add(new THREE.BoxGeometry(0.2, 0.016, 0.09), 0x1c1e21, r.head, 0, 0.215, 0.12).rotation.x = 0.12;
+  } else if (kind === 'sakai') {                                                   // flat cap
     const crown = add(new THREE.SphereGeometry(0.126, 24, 12), 0x75787c, r.head, 0, 0.206, -0.004);
     crown.scale.set(1.0, 0.42, 1.06);
     const brim = add(new THREE.BoxGeometry(0.2, 0.014, 0.085), 0x6c6f73, r.head, 0, 0.196, 0.118);
@@ -526,6 +535,214 @@ function planLabels6() {
   ribbon(DOOR6, WAY6, 0.1, 0xfff27a, 0.05); ribbon(WAY6, KNEEL6, 0.1, 0xfff27a, 0.05);
 }
 
+// ---------------------------------------------------------------- scene 1 animatic (the whole scene, 108.84 s)
+// The film's own clock from b6 (0 s) to the end of b48, except T6 (b39-b42), which runs its 18 s guide, so every
+// shot after it is 1.96 s later than in the film. Rough on purpose: blocking, cameras and timing, no detail.
+// It reuses the b24-b25 block (sakai, mara) and T6. Times are seconds; t = frame / 24.
+const A = new THREE.Group(); A.visible = false; scene.add(A);
+const man1 = figure({ height: 1.8, coat: 0x2e3034, legs: 0x26282b, skin: 0x9a9a9a, kind: 'man' });
+const man2 = figure({ height: 1.77, coat: 0x2e3034, legs: 0x26282b, skin: 0x9a9a9a, kind: 'man' });
+A.add(man1.root, man2.root);
+const gun = box(0.04, 0.09, 0.2, 0, -0.1, 0.08, 0x111214, { parent: man1.wristR });
+const flash = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), glow(0xfff2b0)); flash.position.set(0, -0.12, 0.25); man1.wristR.add(flash);
+const carA = new THREE.Group(); A.add(carA);                            // the black sedan; its front is local +z
+box(1.75, 0.75, 4.6, 0, 0.55, 0, 0x2f3236, { cast: true, parent: carA });
+box(1.55, 0.55, 2.3, 0, 1.2, -0.2, 0x26292d, { cast: true, parent: carA });
+const beams = [];
+for (const s of [-1, 1]) {
+  box(0.3, 0.12, 0.05, s * 0.65, 0.75, 2.31, glow(0xfff4d6), { parent: carA });
+  box(0.32, 0.1, 0.05, s * 0.65, 0.8, -2.31, glow(0xff2a2a), { parent: carA });
+  const b = new THREE.Mesh(new THREE.ConeGeometry(1.6, 16, 20, 1, true),
+    new THREE.MeshBasicMaterial({ color: 0xfff4d6, transparent: true, opacity: 0.12, depthWrite: false, side: THREE.FrontSide }));
+  b.rotation.x = -Math.PI / 2; b.position.set(s * 0.65, 0.95, 2.33 + 8); carA.add(b); beams.push(b);
+}
+const phoneA = box(0.075, 0.15, 0.012, 0, -0.1, 0.03, glow(0xcfe3ff), { parent: mara.wristR });
+const noteA = box(0.12, 0.1, 0.004, 0, -0.1, 0.03, glow(0xeeeeee), { parent: mara.wristR });
+const puddle = new THREE.Mesh(new THREE.CircleGeometry(0.42, 24), mat(0x5a1b1b)); puddle.rotation.x = -Math.PI / 2;
+puddle.position.set(0.05, 0.006, -9.45); puddle.scale.set(1.3, 0.8, 1); A.add(puddle);
+
+const lerpV = (a, b, u) => new THREE.Vector3(mixv(a[0], b[0], u), 0, mixv(a[1], b[1], u));
+const headTo = (a, b) => Math.atan2(b[0] - a[0], b[1] - a[1]);           // a figure faces +z; heading towards b
+function rest(r) {                                                        // stand still, arms down
+  r.hips.position.y = r.legLen; r.hips.rotation.set(0, 0, 0);
+  for (const k of ['legL', 'legR', 'kneeL', 'kneeR', 'spine', 'neck', 'head', 'shoulderL', 'shoulderR', 'elbowL', 'elbowR', 'wristL', 'wristR']) r[k].rotation.set(0, 0, 0);
+  r.shoulderL.rotation.z = -0.07; r.shoulderR.rotation.z = 0.07; r.elbowL.rotation.x = r.elbowR.rotation.x = -0.15;
+}
+function gait(r, dist, amt, stride = 1.2, swing = 0.4) {                   // legs and arms for walking or running
+  const ph = 2 * Math.PI * dist / stride;
+  r.hips.position.y = r.legLen + 0.015 * amt * (Math.abs(Math.cos(ph)) - 0.5);
+  r.legL.rotation.x = -0.42 * amt * Math.sin(ph); r.legR.rotation.x = 0.42 * amt * Math.sin(ph);
+  r.kneeL.rotation.x = 0.55 * amt * Math.max(0, Math.sin(ph + 1.2)); r.kneeR.rotation.x = 0.55 * amt * Math.max(0, -Math.sin(ph + 1.2));
+  r.shoulderL.rotation.x = swing * amt * Math.sin(ph); r.shoulderR.rotation.x = -swing * amt * Math.sin(ph);
+  return ph;
+}
+// a walk along waypoints [[t, x, z], ...]: position, heading and gait (amt 0 when the time is outside the path)
+function path(r, keys, t, { stride = 1.2, swing = 0.4, turn = 0.35 } = {}) {
+  let i = 1; while (i < keys.length - 1 && t > keys[i][0]) i++;
+  const [t0, x0, z0] = keys[i - 1], [t1, x1, z1] = keys[i];
+  const u = clamp01((t - t0) / (t1 - t0));
+  r.root.position.set(mixv(x0, x1, u), 0, mixv(z0, z1, u));
+  const moving = t > keys[0][0] && t < keys[keys.length - 1][0] && (x0 !== x1 || z0 !== z1);
+  if (x0 !== x1 || z0 !== z1) r.root.rotation.y = Math.atan2(x1 - x0, z1 - z0);
+  let d = 0; for (let j = 1; j < i; j++) d += Math.hypot(keys[j][1] - keys[j - 1][1], keys[j][2] - keys[j - 1][2]);
+  d += u * Math.hypot(x1 - x0, z1 - z0);
+  const ramp = Math.min(clamp01((t - keys[0][0]) / turn), clamp01((keys[keys.length - 1][0] - t) / turn));
+  return gait(r, d, moving ? ramp : 0, stride, swing);
+}
+// lying where take 5 left him: the T6 pose, read once from sakai6
+const LIE = (() => { poseSakai6(0); sakai6.root.updateMatrixWorld(true); const o = { pos: sakai6.root.position.clone(), q: sakai6.root.quaternion.clone(), rot: {} };
+  for (const k of ['legL', 'legR', 'kneeL', 'kneeR', 'spine', 'neck', 'head', 'shoulderL', 'shoulderR', 'elbowL', 'elbowR', 'wristL', 'wristR']) o.rot[k] = sakai6[k].rotation.clone(); return o; })();
+
+const MARA_DOOR = [-2.45, -12.1], MARA_STOP = [0.1, -5.9];
+function poseMaraA(t) {
+  const m = mara; rest(m);
+  if (t < 26.5) {                                   // walks fast up the lane from the road, arms folded; stops; phone, note, watch
+    path(m, [[3.0, 0.8, 5.5], [11.6, ...MARA_STOP]], t, { swing: 0.05 });
+    if (t >= 11.6) m.root.rotation.y = Math.PI;      // facing north, up the lane
+    const fold = 1 - span(t, 11.0, 11.6);
+    m.shoulderL.rotation.set(-0.45 * fold, 0, -0.3 * fold); m.shoulderR.rotation.set(-0.45 * fold, 0, 0.3 * fold);
+    m.elbowL.rotation.set(-1.9 * fold, 0, 0); m.elbowR.rotation.set(-1.9 * fold, 0, 0);
+    m.spine.rotation.x = 0.1;
+    const hold = span(t, 11.1, 11.7) * (1 - span(t, 23.6, 24.1));          // right hand up in front: the phone, then the note
+    m.shoulderR.rotation.x += -0.55 * hold; m.elbowR.rotation.x += -1.25 * hold;
+    m.head.rotation.x = 0.45 * hold * (1 - span(t, 23.9, 24.3)) ;
+    const watch = span(t, 25.0, 25.4) * (1 - span(t, 26.1, 26.5));          // looks to the bar, checks her watch
+    m.shoulderL.rotation.x += -0.6 * watch; m.elbowL.rotation.x += -1.4 * watch; m.elbowL.rotation.y = 0.6 * watch;
+    if (t > 24.1 && t < 25.0) m.head.rotation.x = -0.05;
+    if (t >= 25.0) m.head.rotation.x = 0.4 * watch;
+  } else if (t < 31.6) {                            // into the doorway behind the crates
+    path(m, [[26.5, ...MARA_STOP], [30.1, -1.3, -11.0], [31.5, ...MARA_DOOR]], t);
+  } else {                                          // hidden in the doorway, watching the lane; leans out at b23
+    m.root.position.set(...[MARA_DOOR[0], 0, MARA_DOOR[1]]);
+    m.root.rotation.y = mixv(headTo(MARA_DOOR, [0.2, 2.0]), Math.atan2(MARK.x - MARA.x, MARK.z - MARA.z), span(t, 36.0, 38.0));
+    const lean = span(t, 39.6, 40.4) * (1 - span(t, 47.0, 48.5)) + 0.6 * span(t, 63.0, 63.5);
+    m.spine.rotation.set(0.1 + 0.12 * lean, 0, -0.18 * span(t, 39.6, 40.4) * (1 - span(t, 47.0, 48.5)));
+    m.root.position.x += 0.18 * span(t, 39.6, 40.4) * (1 - span(t, 47.0, 48.5));
+    const shock = span(t, 64.4, 64.7);                                       // hand to her mouth at the shot
+    m.shoulderR.rotation.set(-0.5 - 1.6 * shock, 0, 0.1); m.elbowR.rotation.x = -0.9 - 1.0 * shock;
+    m.shoulderL.rotation.set(-0.15, 0, -0.08); m.elbowL.rotation.x = -0.3;
+  }
+  m.root.visible = t >= 3.0;
+  phoneA.visible = t > 11.4 && t < 20.0; noteA.visible = t >= 20.0 && t < 23.9;
+}
+function poseMaraRun(t) {                           // b47-b48: gets up from him and runs north for the bar
+  const m = mara; rest(m);
+  path(m, [[103.6, -0.6, -11.0], [108.84, -0.1, -22.0]], t, { stride: 1.7, swing: 0.7, turn: 0.4 });
+  m.spine.rotation.x = 0.25;
+  phoneA.visible = noteA.visible = false;
+}
+function poseSakaiA(t) {
+  const s = sakai; rest(s); s.root.visible = t >= 32.5;
+  s.spine.rotation.x = 0.14; s.shoulderR.rotation.set(-0.38, 0, 0.3); s.elbowR.rotation.x = -1.35;   // hand pressed to his side
+  if (t < 41.88) {
+    path(s, [[32.5, 0.5, 2.8], [41.88, START.x, START.z]], t, { stride: 1.0, swing: 0.25 });
+    s.root.rotation.y = HEADING + (t < 40 ? 0 : 0) ; s.neck.rotation.y = -0.95 * span(t, 38.5, 39.5);  // looks back at the road
+    s.root.rotation.y = Math.atan2(START.x - 0.5, START.z - 2.8);
+  } else if (t < 64.55) {                           // at his mark; turns his back on her to face the road
+    s.root.position.copy(MARK);
+    s.root.rotation.y = mixv(HEADING, 0, span(t, 48.1, 50.0));
+    s.head.rotation.x = 0.1 * span(t, 58.0, 59.0);
+    s.neck.rotation.y = 0.03 * Math.sin(t * 7) * span(t, 61.3, 61.5) * (1 - span(t, 63.3, 63.5));     // speaks: "After twenty years."
+  } else {                                          // the shot: knees go, he falls on his back across the lane, head west
+    const u = span(t, 64.55, 65.9, 'i');
+    const stand = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, 0));
+    s.root.position.copy(MARK).lerp(LIE.pos, u); s.root.position.y = mixv(0, LIE.pos.y, u);
+    s.root.quaternion.copy(stand).slerp(LIE.q, u);
+    s.hips.position.y = mixv(s.legLen, s.legLen, u) - 0.35 * span(t, 64.55, 64.9) * (1 - u);
+    for (const k in LIE.rot) { const r0 = s[k].rotation, r1 = LIE.rot[k]; r0.set(mixv(r0.x, r1.x, u), mixv(r0.y, r1.y, u), mixv(r0.z, r1.z, u)); }
+    s.kneeL.rotation.x += 0.9 * span(t, 64.55, 64.9) * (1 - u); s.kneeR.rotation.x += 0.9 * span(t, 64.55, 64.9) * (1 - u);
+  }
+}
+const M1_STOP = [-1.2, -6.6], M2_STOP = [0.6, -6.9];
+function poseMen(t) {
+  for (const [r, door, stop] of [[man1, [-1.1, 1.0], M1_STOP], [man2, [1.1, 1.0], M2_STOP]]) {
+    rest(r); r.root.visible = t >= 55.6 && t < 78.1;
+    if (t < 75.3) path(r, [[55.6, ...door], [61.6, ...stop]], t, { swing: 0.2 });
+    else path(r, [[75.5, ...stop], [78.0, ...door]], t, { swing: 0.2 });
+    if (t >= 61.6 && t < 75.5) r.root.rotation.y = Math.atan2(MARK.x - stop[0], MARK.z - stop[1]);
+  }
+  const aim = span(t, 63.5, 64.0) * (1 - span(t, 65.6, 66.2));             // man1 raises the gun, fires at 64.6
+  man1.shoulderR.rotation.set(-1.45 * aim, 0, 0.05); man1.elbowR.rotation.x = -0.1 * aim;
+  gun.visible = man1.root.visible && t > 62.5 && t < 75.0;
+  flash.visible = t > 64.58 && t < 64.68;
+  const ear = span(t, 71.4, 71.9) * (1 - span(t, 74.8, 75.3));             // touches his ear: "first position done"
+  man1.shoulderL.rotation.set(-0.5 * ear, 0, -1.2 * ear); man1.elbowL.rotation.x = -2.2 * ear;
+}
+function poseCarA(t) {
+  carA.visible = t >= 50.1 && t < 80.8;
+  let x, z, h;
+  if (t < 51.5) { const u = clamp01((t - 50.1) / 1.4); x = mixv(-16, -3, u); z = 3.4; h = Math.PI / 2; }
+  else if (t < 78.3) {                              // turns in to face up the lane and stops across its mouth
+    const u = span(t, 51.5, 52.7, 'o'), a = [-3, 3.4], c = [0, 3.4], b = [0, 1.0];
+    x = (1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u * u * b[0]; z = (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u * u * b[1];
+    h = mixv(Math.PI / 2, Math.PI, u);
+  } else if (t < 79.6) { const u = span(t, 78.3, 79.6); x = mixv(0, -2.0, u); z = mixv(1.0, 3.3, u); h = mixv(Math.PI, Math.PI / 2, u); }
+  else { const u = clamp01((t - 79.6) / 1.2); x = mixv(-2.0, 1.5, u); z = 3.3; h = Math.PI / 2; }
+  carA.position.set(x, 0, z); carA.rotation.y = h;
+  beams.forEach((b) => { b.visible = t > 51.8 && t < 79.4; });
+}
+const T6_FROM = 80.8, T6_TO = 98.8, A_END = 108.84, A_FRAMES = Math.round(A_END * 24);
+// [start s, camera position, target, lens mm, name]; 'b24' and 't6' hand over to those blocks' own cameras
+const ACAMS = [
+  [0.0,   [1.2, 7.0, -24.0], [-0.2, 0.0, -2.0], 30, 'b6 rain: high and wide from the lit window, down the lane to the road'],
+  [3.96,  [-1.3, 1.45, -7.5], [1.9, 2.2, -1.8], 35, 'b8 the vending machine, the lit window high up'],
+  [7.05,  [0.25, 1.5, -9.6], [0.2, 1.3, -3.0], 40, 'b9 Mara walks fast up the lane towards us, arms folded'],
+  [11.67, [-0.5, 1.6, -8.4], [0.1, 1.3, -5.9], 40, 'b10 the phone rings: VERA. "Not tonight."'],
+  [17.84, 'hand', null, 35, 'b12 she declines it'],
+  [20.0,  'hand', null, 40, 'b13 the scrap: 1.00 Sakai'],
+  [23.84, [1.9, 1.5, -4.4], [0.1, 1.35, -6.0], 30, 'b14 she looks down the lane to the bar, checks her watch'],
+  [26.92, [0.6, 1.7, 2.6], [-0.8, 1.2, -12.0], 28, 'b15 the rain thickens: wide from the road end'],
+  [29.88, [0.9, 1.4, -16.5], [-1.9, 1.0, -11.0], 35, 'b17 into the doorway behind the crates'],
+  [32.88, [-1.6, 1.6, -12.9], [0.3, 1.2, 2.0], 35, 'b18 her view to the road: the crossing chimes'],
+  [35.05, [-1.6, 1.6, -12.9], [0.0, 1.3, -2.0], 50, 'b20 the old man comes in from the road, hand to his side'],
+  [39.09, [-0.6, 1.55, -10.7], [-2.3, 1.45, -12.0], 50, 'b23 she leans out of the shadow'],
+  [41.88, 'b24', null, 0, 'b24-b25 he sees her, stops, shakes his head, hand up: stay there'],
+  [45.88, [2.1, 1.6, -7.8], [-1.5, 1.2, -10.8], 30, 'b1722 a man refusing a stranger'],
+  [47.96, [-1.6, 1.6, -12.9], [-0.6, 1.3, -9.4], 50, 'b1723 he turns his back on her to face the road'],
+  [50.09, [-0.2, 1.7, -15.5], [0.0, 1.0, 0.0], 35, 'b26 headlights: the sedan stops across the mouth of the lane'],
+  [52.8,  [-1.3, 1.2, -11.6], [0.0, 1.2, 0.0], 28, 'b27 high beams down the lane'],
+  [55.34, [-0.3, 1.5, -13.6], [0.0, 1.4, 0.0], 50, 'b28 two men get out and walk in'],
+  [57.96, [0.45, 1.5, -7.9], [-0.75, 1.45, -9.65], 50, 'b29 the old man does not move'],
+  [61.3,  [0.25, 1.5, -8.4], [-0.75, 1.5, -9.65], 65, 'b31 "After twenty years."'],
+  [64.25, [2.1, 1.5, -4.8], [-0.6, 1.1, -8.4], 28, 'b32 the shot'],
+  [66.3,  [-0.9, 0.6, -12.8], [0.0, 0.8, -6.0], 30, 'b33 like a door closing: he lies in the lane'],
+  [70.3,  [-0.6, 1.6, -9.0], [-1.15, 1.6, -6.6], 50, 'b35 one of them touches his ear: "first position done"'],
+  [75.21, [-1.6, 1.6, -12.9], [0.0, 1.0, 0.0], 35, 'b37 they walk back to the sedan, never look at the doorway'],
+  [78.13, [-0.2, 1.7, -15.5], [0.0, 1.0, 0.0], 35, 'b38 it pulls away, the beams swing off the lane'],
+  [80.8,  't6', null, 0, 'b39-b42 T6: she goes to him, the key, his last words'],
+  [98.8,  'key', null, 40, 'b46 in her hand: the brass key on its tag'],
+  [101.63, [0.9, 0.25, -8.5], [0.05, 0.0, -9.5], 35, 'b1724 a puddle, leaking blood'],
+  [103.51, [0.7, 1.3, -6.0], [-0.3, 1.2, -20.0], 35, 'b47 she runs for the bar'],
+  [106.55, 'bag', null, 35, 'b48 her bag, open in the rain'],
+];
+let anim = false;
+function setAnim(on) { anim = on; A.visible = on; }
+function frameAnim(F) {
+  const t = F / 24;
+  let c = ACAMS[0]; for (const x of ACAMS) if (t >= x[0]) c = x;
+  const inT6 = t >= T6_FROM && t < T6_TO, after = t >= T6_TO;
+  seq6(inT6 || after); A.visible = true;
+  if (inT6) { poseT6(Math.min(431, Math.round((t - T6_FROM) * 24))); man1.root.visible = man2.root.visible = carA.visible = false; puddle.visible = false; }
+  else if (after) {                                 // T6's last frame holds: him, the bag, the key; Mara runs at b47
+    poseT6(431); car.visible = false; puddle.visible = true;
+    man1.root.visible = man2.root.visible = carA.visible = false;
+    const run = t >= 103.51; mara6.root.visible = !run; mara.root.visible = run; if (run) { poseMaraRun(t); key.visible = false; }
+  } else {
+    puddle.visible = false; poseCarA(t); poseMen(t);
+    if (t >= 41.88 && t < 45.88) { poseSakai(Math.round((t - 41.88) * 24)); rest(mara); poseMaraA(t); }
+    else { poseSakaiA(t); poseMaraA(t); }
+  }
+  if (c[1] === 'b24') { cam.fov = lensFov(CU_LENS); cam.position.copy(CU_POS); cam.lookAt(CU_TARGET); }
+  else if (c[1] === 't6') camT6(Math.min(431, Math.round((t - T6_FROM) * 24)));
+  else if (c[1] === 'key') { mara6.root.updateMatrixWorld(true); const p = new THREE.Vector3(0, -0.08, 0).applyMatrix4(mara6.wristL.matrixWorld);
+    cam.fov = lensFov(c[3]); cam.position.set(p.x + 0.45, p.y + 0.5, p.z + 0.3); cam.lookAt(p); }
+  else if (c[1] === 'hand') { mara.root.updateMatrixWorld(true); const p = new THREE.Vector3(0, -0.1, 0).applyMatrix4(mara.wristR.matrixWorld);
+    cam.fov = lensFov(c[3]); cam.position.set(p.x + 0.25, p.y + 0.45, p.z - 0.55); cam.lookAt(p); }
+  else if (c[1] === 'bag') { cam.fov = lensFov(c[3]); cam.position.set(bag.position.x + 0.8, 0.45, bag.position.z + 0.35); cam.lookAt(bag.position.x + 0.2, 0.2, bag.position.z - 2.5); }
+  else { cam.fov = lensFov(c[3]); cam.position.set(...c[1]); cam.lookAt(...c[2]); }
+  cam.updateProjectionMatrix();
+}
+
 // ---------------------------------------------------------------- jobs
 const labels = new THREE.Group(); annot.add(labels);
 const film = (on) => { scene.fog = on ? new THREE.Fog(BG, 22, 80) : null; renderer.localClippingEnabled = !on; CLIP.constant = on ? 1000 : 2.3; annot.visible = !on; };
@@ -535,15 +752,17 @@ const SHOTS = {
   plan: () => { film(false); withLabels(planLabels); cam.fov = lensFov(35); cam.position.set(-0.5, 36, -5.0); cam.up.set(0, 0, -1); cam.lookAt(-0.5, 0, -5.0); },
   t6: () => { film(true); seq6(true); camT6(0); },
   plan6: () => { film(false); seq6(true); annot24.forEach((o) => { o.visible = false; }); withLabels(planLabels6); cam.fov = lensFov(28); cam.position.set(-0.3, 17, -11.0); cam.up.set(0, 0, -1); cam.lookAt(-0.3, 0, -11.0); },
+  anim: () => { film(true); setAnim(true); },
   oblique: () => { film(false); withLabels(obliqueLabels); cam.fov = lensFov(28); cam.position.set(5.8, 6.4, -8.0); cam.lookAt(-1.3, 0.7, -10.6); },
 };
 let shot = 'cu', t6on = false;
 function seq6(on) { t6on = on; T6.visible = on; sakai.root.visible = mara.root.visible = !on; }
 window.GB = {
   ready: false,
-  setShot(name) { shot = name; cam.up.set(0, 1, 0); seq6(false); for (const c of [...labels.children]) labels.remove(c); SHOTS[name](); cam.updateProjectionMatrix(); },
+  setShot(name) { shot = name; cam.up.set(0, 1, 0); seq6(false); setAnim(false); for (const c of [...labels.children]) labels.remove(c); SHOTS[name](); cam.updateProjectionMatrix(); },
   frame(f) {
-    if (t6on) { poseT6(f); if (shot === 't6') camT6(f); } else poseSakai(f);
+    if (anim) frameAnim(f);
+    else if (t6on) { poseT6(f); if (shot === 't6') camT6(f); } else poseSakai(f);
     renderer.render(scene, cam); return renderer.domElement.toDataURL('image/png');
   },
   pos6(f) {
@@ -551,12 +770,14 @@ window.GB = {
     return { sakaiHead: w(sakai6.head, 0, 0.118, 0), sakaiFaceFwd: w(sakai6.head, 0, 0.118, 0.5), maraHead: w(mara6.head, 0, 0.118, 0), maraFaceFwd: w(mara6.head, 0, 0.118, 0.5),
       sakaiHandL: w(sakai6.wristL, 0, -0.07, 0), maraHandL: w(mara6.wristL, 0, -0.07, 0), maraHandR: w(mara6.wristR, 0, -0.07, 0), maraHips: w(mara6.hips), sakaiChest: w(sakai6.spine, 0, 0.3, 0) };
   },
+  animCams: () => ACAMS.map(([t, , , mm, name]) => ({ t, frame: Math.round(t * 24), mm, name })),
+  animFrames: () => A_FRAMES,
   cams6: () => T6CAMS.map(([f, , , mm, name]) => ({ f, mm, name })),
   info: () => ({ CU_POS: CU_POS.toArray(), CU_TARGET: CU_TARGET.toArray(), START: START.toArray(), MARK: MARK.toArray(), heading: HEADING }),
 };
 annotate();
 const annot24 = [...annot.children];                                    // b24-b25's own marks, hidden on the T6 plan
-for (const o of scene.children) if (o !== annot && o !== sakai.root && o !== mara.root && o !== T6)
+for (const o of scene.children) if (o !== annot && o !== sakai.root && o !== mara.root && o !== T6 && o !== A)
   o.traverse((m) => { if (m.material && !m.material.clippingPlanes?.length) m.material.clippingPlanes = [CLIP]; });
 GB.setShot('cu');
 GB.ready = true;
