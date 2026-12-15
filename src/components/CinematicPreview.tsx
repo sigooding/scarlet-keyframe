@@ -40,6 +40,14 @@ import {
 } from "../sequence/animate";
 import type { ActiveTransition } from "../sequence/transitions";
 import { sampleDrive, type DriveOffset } from "../core/cameraDrive";
+import { posterFor, proxyFor, useVideoCopies } from "../core/videoProxies";
+
+/** While playing, a clip further than this out of step with the playhead jumps back into step (once a second at most);
+ *  closer than this it is steered by its speed. */
+const PLAY_DRIFT_JUMP_SEC = 0.25;
+const PLAY_JUMP_COOLDOWN_MS = 1000;
+/** A jump lands this far ahead of the playhead, for the time the jump itself takes. */
+const PLAY_JUMP_LEAD_SEC = 0.06;
 
 export interface CinematicPreviewProps {
   frame: Keyframe;
@@ -76,6 +84,9 @@ export interface CinematicPreviewProps {
   videoLevel?: number;
   resolveMedia: (value: string | undefined) => string | undefined;
   playing: boolean;
+  /** How fast the transport plays forward (1, 2, …); 0 while stopped, scrubbing or shuttling back. A video shot
+   *  plays by itself at this speed instead of being stepped frame by frame. Defaults to 1 while `playing`. */
+  playRate?: number;
   soundOn: boolean;
   showCaption: boolean;
   showMark: boolean;
@@ -167,6 +178,7 @@ export function CinematicPreview({
   videoLevel = 1,
   resolveMedia,
   playing,
+  playRate,
   soundOn,
   showCaption,
   showMark,
@@ -887,6 +899,8 @@ export function CinematicPreview({
                 imageSrc={item.shotImageSrc}
                 imagePosition={item.shotImagePosition}
                 resolveMedia={resolveMedia}
+                playRate={renderMode ? 0 : (playRate ?? (playing ? 1 : 0))}
+                lightCopies={!renderMode}
                 soundOn={item.shotSoundOn}
                 plateTestId={item.plateTestId}
                 forceUncropped={item.forceUncropped}
@@ -1727,6 +1741,8 @@ function ShotLayer({
   imageSrc,
   imagePosition,
   resolveMedia,
+  playRate = 0,
+  lightCopies = false,
   soundOn,
   plateTestId,
   forceUncropped = false,
@@ -1745,6 +1761,10 @@ function ShotLayer({
   imageSrc?: string;
   imagePosition?: string;
   resolveMedia: (value: string | undefined) => string | undefined;
+  /** > 0: the transport plays forward at this speed, and a video plays by itself. 0: every frame is a jump. */
+  playRate?: number;
+  /** Play the editor's light copy of a clip and show its first-frame still while it loads (never on the render page). */
+  lightCopies?: boolean;
   soundOn: boolean;
   plateTestId: string;
   forceUncropped?: boolean;
@@ -1771,8 +1791,16 @@ function ShotLayer({
   const picture = frame.picture || "";
   const isGradient = picture.startsWith("gradient:");
   const videoValue = picture.startsWith("video:") ? picture.slice(6) : "";
-  const videoSrc = videoValue ? resolveMedia(videoValue) : undefined;
+  const clipSrc = videoValue ? resolveMedia(videoValue) : undefined;
+  useVideoCopies(); // re-render when the light copies arrive
+  // While editing, the viewer plays the clip's light copy (960 px, a keyframe every half second) when one is ready:
+  // the 1080p clips mostly carry one keyframe, so each jump into them decoded the clip from its start.
+  const videoSrc = clipSrc && lightCopies ? proxyFor(clipSrc) : clipSrc;
+  const videoPoster = clipSrc && lightCopies ? posterFor(clipSrc) : undefined;
   const plateUrl = isGradient ? picture : imageSrc || storyboardGradient(picture);
+  // A speed ramp bends the clip's clock, so it is stepped frame by frame even while playing.
+  const nativeRate = playRate > 0 && !speedRamp ? playRate : 0;
+  const lastJumpAtRef = useRef(0);
 
   useEffect(() => {
     const vid = videoRef.current;
@@ -1781,15 +1809,49 @@ function ShotLayer({
     // export (which renders through this) show the same picture. Half a film frame short of the end lands inside the
     // last frame at any frame rate a take comes in.
     const targetSec = Math.max(0, remappedLocalFrame / FPS);
+    const lastSec = () => (Number.isFinite(vid.duration) && vid.duration > 0 ? Math.max(0, vid.duration - 0.5 / FPS) : Infinity);
+
+    if (nativeRate > 0) {
+      // Playing: the clip plays by itself and is only steered. Jumping to every frame (what this did before) made the
+      // browser seek 24 times a second, and a clip with few keyframes never kept up.
+      const end = lastSec();
+      if (targetSec >= end) {
+        if (!vid.paused) vid.pause();
+        if (Number.isFinite(end) && !vid.seeking && Math.abs(vid.currentTime - end) > 0.5 / FPS) vid.currentTime = end;
+        return;
+      }
+      const drift = vid.currentTime - targetSec;
+      const now = performance.now();
+      if (vid.paused) {
+        if (Math.abs(drift) > 0.5 / FPS) vid.currentTime = targetSec;
+        vid.playbackRate = nativeRate;
+        lastJumpAtRef.current = now;
+        void vid.play().catch(() => {});
+        return;
+      }
+      if (Math.abs(drift) > PLAY_DRIFT_JUMP_SEC && !vid.seeking && now - lastJumpAtRef.current > PLAY_JUMP_COOLDOWN_MS) {
+        // Well out of step (a slow load, a stall): one jump, a little ahead to cover the time the jump takes.
+        vid.currentTime = Math.min(lastSec(), targetSec + PLAY_JUMP_LEAD_SEC * nativeRate);
+        lastJumpAtRef.current = now;
+        return;
+      }
+      // A little out of step: lean on the speed rather than jump, which would stall the picture.
+      const rate = nativeRate * (1 + Math.max(-0.08, Math.min(0.08, -drift * 0.5)));
+      if (Math.abs(vid.playbackRate - rate) > 0.004) vid.playbackRate = rate;
+      return;
+    }
+
+    // Stopped, scrubbing, shuttling back, and every frame of an export: frame-exact.
+    if (!vid.paused) vid.pause();
+    if (vid.playbackRate !== 1) vid.playbackRate = 1;
     const seek = () => {
-      const lastSec = Number.isFinite(vid.duration) && vid.duration > 0 ? Math.max(0, vid.duration - 0.5 / FPS) : Infinity;
-      vid.currentTime = Math.min(targetSec, lastSec);
+      vid.currentTime = Math.min(targetSec, lastSec());
     };
     seek();
     if (vid.readyState >= 1) return;
     vid.addEventListener("loadedmetadata", seek, { once: true });
     return () => vid.removeEventListener("loadedmetadata", seek);
-  }, [remappedLocalFrame, videoSrc]);
+  }, [remappedLocalFrame, videoSrc, nativeRate]);
 
   // Keyframes are the sole camera: Scarlet Reel presets & CSS film-grade animations never run on the plate.
   const effectiveCinematic = useMemo<Record<string, any>>(
@@ -1997,6 +2059,8 @@ function ShotLayer({
           ref={videoRef}
           className={`cin-preview-video ${gradeClass}`.trim()}
           src={videoSrc}
+          poster={videoPoster}
+          data-clip-src={clipSrc}
           style={{
             transform: plateTransform,
             animation: "none",

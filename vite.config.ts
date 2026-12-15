@@ -9,6 +9,7 @@ import { mediaLibraryPlugin } from "./vite-plugins/media-library";
 import { mp4ExportApiPlugin } from "./vite-plugins/mp4-export-api";
 import { publicPreviewAssetsPlugin } from "./vite-plugins/public-preview-assets";
 import { skipThumbsInSingleFileBuild } from "./vite-plugins/skip-thumbs-in-single-file-build";
+import { videoProxiesPlugin } from "./vite-plugins/video-proxies";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -58,6 +59,12 @@ export default defineConfig(({ mode }) => {
         // .onnx files of your own for the cut-out models, as JSON: {"people":"..","matte":"..","inpaint":".."}
         modelFiles: parseModelFiles(process.env.SCARLET_KEYFRAME_CUTOUT_MODEL_FILES),
         allowedHosts: [HOST],
+      }),
+      // Light copies of the film's clips and their first-frame stills for the editor's viewer, made in the background
+      // (public/proxies/, never committed). Before the public/ server, so /proxies/ is answered here.
+      videoProxiesPlugin({
+        publicDir: path.join(__dirname, "public"),
+        build: process.env.SCARLET_KEYFRAME_VIDEO_PROXIES !== "off",
       }),
       // Serves public/ from the repository on `npm run serve` (no copy).
       ...(isLocalServe ? [publicPreviewAssetsPlugin({ publicDir: path.join(__dirname, "public") })] : []),

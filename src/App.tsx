@@ -191,6 +191,8 @@ import type { CinematicSettings } from "../vendor/scarlet-reel/types";
 import type { PointEditState } from "./components/LightsFlaresPanel";
 import { servesLocalMedia } from "./core/servedMedia";
 import { awaitThumbIndex } from "./core/thumbs";
+import { posterFor, proxyFor, useVideoCopies } from "./core/videoProxies";
+import { VideoPreloader } from "./components/VideoPreloader";
 import { BUILT_IN_FILMS, createBundledFilm } from "./core/bundledFilms";
 import { countEmptySweetJesusOpeningShots, fillEmptySweetJesusOpeningShots, upgradeSweetJesusOpening } from "./core/sweetJesusOpening";
 import { effectiveFilmCutOptions } from "./core/filmFraming";
@@ -2576,6 +2578,7 @@ export default function App() {
     void saveUploadedFile(file, { kind: "image", target: "picture", frameId });
   }, []);
 
+  const videoCopiesVersion = useVideoCopies();
   const imageBrowserItems = useMemo<BrowserAsset[]>(() => {
     if (!project) return [];
     const assets = new Map(project.assets.map((asset) => [asset.id, asset]));
@@ -2585,15 +2588,18 @@ export default function App() {
       const asset = assetId ? assets.get(assetId) : undefined;
       const path = referencedPath(ref) || "";
       const name = asset?.name || path.split("/").pop() || ref;
+      const isVideo = ref.startsWith("video:");
       output.set(ref, {
         id: ref,
         ref,
         name,
         folder: asset ? (asset.source === "upload" ? "Uploads" : "Project library") : path.split("/").slice(0, -1).join("/"),
-        src: resolveMedia(ref),
+        // A film clip is listed by the still of its first frame (never the clip itself in a picture's place).
+        src: isVideo ? posterFor(resolveMedia(ref)) : resolveMedia(ref),
         size: asset?.size || folderFiles.get(path)?.size,
         missing: !resolveMedia(ref) && !ref.startsWith("gradient:"),
         source: asset?.source || "Project film",
+        ...(isVideo ? { kind: "video" as const } : {}),
       });
     }
     for (const [path, file] of folderFiles) {
@@ -2621,7 +2627,9 @@ export default function App() {
             ref,
             name: path.split("/").pop() || path,
             folder: path.split("/").slice(0, -1).join("/"),
-            src: undefined, // a still of it would have to be decoded; the name and the VIDEO mark say what it is
+            // The still of its first frame once the server has made it (see src/core/videoProxies.ts); until then the
+            // name and the VIDEO mark say what it is.
+            src: posterFor(resolveMedia(ref)),
             source: "Video",
             kind: "video",
           });
@@ -2642,7 +2650,7 @@ export default function App() {
       }
     }
     return [...output.values()].sort((a, b) => a.folder.localeCompare(b.folder) || a.name.localeCompare(b.name));
-  }, [project, resolveMedia, folderFiles, publicPaths]);
+  }, [project, resolveMedia, folderFiles, publicPaths, videoCopiesVersion]);
 
   const binSceneFrames = useMemo<SceneFrameLite[]>(
     () =>
@@ -5093,6 +5101,22 @@ export default function App() {
 
   const viewerImageSrc = viewerFrame ? resolveMedia(viewerFrame.picture) : undefined;
   const selectedImageSrc = selectedFrame ? resolveMedia(selectedFrame.picture) : undefined;
+  // The next two film clips within a few seconds of the shot on screen load ahead of their cuts (VideoPreloader).
+  const upcomingClipSrcs = useMemo(() => {
+    if (!activeClip) return [];
+    const out: string[] = [];
+    const horizon = activeClip.endFrame + 6 * FPS;
+    for (let i = activeClip.index + 1; i < clips.length && out.length < 2; i += 1) {
+      const clip = clips[i];
+      if (clip.startFrame > horizon) break;
+      const picture = clip.keyframe.picture;
+      if (clip.keyframe.beat.gap || !picture?.startsWith("video:")) continue;
+      const clipSrc = resolveMedia(picture.slice(6));
+      const src = clipSrc ? proxyFor(clipSrc) : undefined;
+      if (src && !out.includes(src)) out.push(src);
+    }
+    return out;
+  }, [activeClip, clips, resolveMedia, videoCopiesVersion]);
   const prevOnionSrc = useMemo(() => {
     if (!activeClip || activeClip.index <= 0) return undefined;
     const prevKf = clips[activeClip.index - 1]?.keyframe;
@@ -5839,6 +5863,7 @@ export default function App() {
             </header>
 
             <div ref={previewStageRef} className="preview-stage">
+              <VideoPreloader srcs={upcomingClipSrcs} />
               <div
                 className="preview-inner"
                 style={viewerZoom !== 1 ? { transform: `scale(${viewerZoom})` } : undefined}
@@ -5930,6 +5955,7 @@ export default function App() {
                   videoLevel={effectiveTrackLevel(trackMix, "video")}
                   resolveMedia={resolveMedia}
                   playing={playback}
+                  playRate={playback && direction > 0 ? playSpeed : 0}
                   soundOn={soundOn}
                   showCaption={showCaptions}
                   showMark={showMarks}

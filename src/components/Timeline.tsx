@@ -12,6 +12,7 @@ import type { BeatAnimation, NoteMarker } from "../core/model";
 import { insertionSlotAtFrame, type ReorderDestination } from "../core/edits";
 import { pictureLabel, storyboardGradient } from "../core/helpers";
 import { thumbFor } from "../core/thumbs";
+import { posterFor, useVideoCopies } from "../core/videoProxies";
 import { useThumbIndex } from "./useThumbIndex";
 import { firstLine, sceneLabel } from "../core/model";
 import {
@@ -408,8 +409,10 @@ export function Timeline({
   onClearInOut,
   onToggleLoop,
 }: TimelineProps) {
-  // Re-render the lanes once thumbnails are known (see src/core/thumbs.ts).
+  // Re-render the lanes once thumbnails are known (see src/core/thumbs.ts), and film clips' first-frame stills
+  // (src/core/videoProxies.ts).
   useThumbIndex();
+  useVideoCopies();
   const [cutoutsExpanded, setCutoutsExpanded] = useState(false);
   const [manualCutoutSublanes, setManualCutoutSublanes] = useState(2);
   const [selectedCutoutLayer, setSelectedCutoutLayer] =
@@ -2384,14 +2387,18 @@ export function Timeline({
           >
             {visibleClips.map((clip) => {
               const rawSrc = resolveMedia(clip.keyframe.picture);
+              const isVideoClip = Boolean(clip.keyframe.picture?.startsWith("video:"));
               const imageThumb =
                 !clip.keyframe.beat.gap &&
                 rawSrc &&
                 !rawSrc.startsWith("gradient:") &&
                 !rawSrc.startsWith("emoji:")
-                  ? // Lists and lanes use the 400 px thumbnail; the viewer keeps
-                    // the original.
-                    thumbFor(rawSrc)
+                  ? isVideoClip
+                    ? // A film clip shows the still of its first frame (never the clip in an <img>).
+                      posterFor(rawSrc)
+                    : // Lists and lanes use the 400 px thumbnail; the viewer keeps
+                      // the original.
+                      thumbFor(rawSrc)
                   : undefined;
               const prevClip = clip.index > 0 ? clips[clip.index - 1] : undefined;
               const rawAlign: TransitionAlignment =

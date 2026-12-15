@@ -38,9 +38,15 @@ The user would rather change the timeline to fit each take than bend takes to fi
 - **The rule: the take decides the shot's length.** Never pad a take with held frames, never speed a take up or slow it down to fit, and never let a shot outlast its clip.
 - The four installers (`whole-shot-lipsync/scripts/install_clip.py`, `kling-video/scripts/install_run_clip.py`, `install_motion_clip.py`, `install_transition_clip.py`) now **fit the timeline by default**: they trim the take to its real moving part (the last moving frame, no held tail), write `retimeShots` (or the insert cut's `to`), add any line the shorter shot would chop to `lCuts` (it plays on over the next picture), re-pin the shot, and print what moved. `--hold` keeps the old padded way; the festival test refuses it.
 - The fit helper is `scripts/festival/fit_take.py` (`python3 scripts/festival/fit_take.py <shot> <take.mp4>` is a dry run).
-- After installing any clip: `npm run build:festival-cut` (it measures the clip into `src/data/video-clips.json`), `npx vite-node scripts/festival/pin-clip-shots.ts` (the installers re-pin what they retime; `--repin <shot>` for a hand-changed length) and `npx vite-node scripts/festival/audit-video-fit.ts`.
+- After installing any clip: `npm run build:festival-cut` (it measures the clip into `src/data/video-clips.json`), `npx vite-node scripts/festival/pin-clip-shots.ts` (the installers re-pin what they retime; `--repin <shot>` for a hand-changed length) and `npx vite-node scripts/festival/audit-video-fit.ts`, then `npx vite-node scripts/festival/video-map.ts` (the clip map).
 - The festival test fails when a clip runs out, or stands still more than 6 frames before its cut. Its lists of known cases only shrink.
 - A line or sound that would be cut off by a shorter shot: list it in `lCuts` (the voice plays on over the next shot). A line that runs longer than the shot's new end by more than the breath means the take is too short: remake it or keep the frames.
+
+## The editor and its clips (Dec 2026)
+
+- **Smooth playback:** the viewer plays a clip by itself while the transport runs (it used to jump to every frame, and the one-keyframe 1080p clips froze), and plays the editor's **light copies** (`public/proxies/`: 960 px, a keyframe every 12 frames, plus a first-frame still that is the clip's thumbnail and poster). The servers make them in the background (`vite-plugins/video-proxies.ts`, `npm run proxies`); they are never committed, and the export never uses them. README: "Smooth playback: the light copies".
+- **Where the clips are:** `docs/festival-video-clips.md` lists every clip in film order with the editor's timecode. After installing or swapping clips, run `npx vite-node scripts/festival/video-map.ts`.
+- **The user edits the Festival Cut in the editor** (15 Dec 2026: "I'll go through the shots with the editor and adjust problem shots myself"). Those edits live in their browser. When new `festival-cut.json` data reaches main, the editor rebuilds the cut and keeps their old version only as the snapshot "Before the Festival Cut update", and it does not merge them. So when you merge a data change, tell them, and ask them to export their edits (Export > Portable Bundle) so they can be folded into the repository's cut.
 
 ## Rules that hold across sessions
 
