@@ -79,6 +79,7 @@ import {
 } from "../sequence/animate";
 import { mapTransitionKind } from "../sequence/transitions";
 import { MakeLipSyncRow, type MakeLipSyncRowProps } from "./MakeLipSyncRow";
+import { posterFor, proxyFor, useVideoCopies } from "../core/videoProxies";
 
 export type InspectorTab = "clip" | "voice" | "sfx" | "music" | "ambience";
 
@@ -290,6 +291,9 @@ const EASINGS: KeyEasing[] = [
 
 export function Inspector(props: InspectorProps) {
   const { project, frame, localFrame, clipDurationFrames } = props;
+  useVideoCopies(); // a film clip's first-frame still appears once the server has made it
+  const isVideoPicture = Boolean(frame?.picture?.startsWith("video:"));
+  const videoPoster = isVideoPicture ? posterFor(props.pictureSrc) : undefined;
   const [fallbackTab, setFallbackTab] = useState<InspectorTab>("clip");
   const [jsonError, setJsonError] = useState("");
   const [presetMenuOpen, setPresetMenuOpen] = useState(false);
@@ -1034,6 +1038,14 @@ export function Inspector(props: InspectorProps) {
                   <div className="picture-empty is-gap-thumb">
                     <span>GAP · BLACK</span>
                   </div>
+                ) : isVideoPicture && props.pictureSrc ? (
+                  // A film clip: the still of its first frame, or the clip itself (paused on its first frame) until
+                  // the still is made. Never the clip in an <img>.
+                  videoPoster ? (
+                    <img src={videoPoster} alt="First frame of the shot's clip" data-testid="clip-picture-poster" />
+                  ) : (
+                    <video src={proxyFor(props.pictureSrc)} muted playsInline preload="metadata" aria-label="The shot's clip" />
+                  )
                 ) : props.pictureSrc && !props.pictureSrc.startsWith("gradient:") && !props.pictureSrc.startsWith("emoji:") ? (
                   <img src={props.pictureSrc} alt="Current keyframe picture" />
                 ) : frame.picture?.startsWith("gradient:") ? (
@@ -1058,7 +1070,17 @@ export function Inspector(props: InspectorProps) {
                         ? "Scene plate"
                         : frame.carried
                           ? "Inherited from previous clip"
-                          : "Clip picture"}
+                          : isVideoPicture
+                            ? "Film clip"
+                            : "Clip picture"}
+                    {isVideoPicture && props.pictureSrc && !beat.gap && (
+                      <>
+                        {" · "}
+                        <a href={props.pictureSrc} target="_blank" rel="noreferrer" data-testid="open-clip">
+                          open the clip
+                        </a>
+                      </>
+                    )}
                   </small>
                 </div>
               </div>

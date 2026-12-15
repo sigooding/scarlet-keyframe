@@ -53,7 +53,7 @@ Photos are indexed in `public/film/img/sets/README.md` / `cast/README.md` with `
 - **Ask for the pace** and force real-time speed: end with "All movement is at natural, real-time speed, never sped up…". "Walks fast" made Mara rush in; "hurries" made the old man jog; "barely" read as nothing.
 - **Timed lines in the shot text** (from the track): `From 2.55 to 3.35 seconds Vera says quietly: "That's us."` The model's cuts land within about 0.1 s of the asked times, unless an action runs long.
 - **A shooting can be blocked** ("may violate our Terms of Service"): keep the gun and the shot off screen, cut away to a face or the rain on the sound of it. Refusals aren't charged, but don't keep retrying (one take per shot).
-- **Masked faces don't work** (the raid take): leave masks out, or keep the men in the dark and the rain.
+- **Masks need a picture, not only words** (the raid take, 12 Dec 2026). Scene 1's men wear black balaclavas (the user, 15 Dec 2026: "make sure prompted as wearing balaclavas"): give the take a head reference of a man in a black balaclava, let the grey-box figures wear them, and say it for each man in every shot.
 - **Don't ask for an over-the-shoulder shot** (it drew two Jacks). Ask for the person alone, from the side or the front.
 - **A phone call cuts to both ends:** plan both rooms and both heads, cut to each speaker on their lines, or make each end its own take.
 - **Say who holds each prop** and what the hands do; props drift otherwise. **"A prop that arrives must arrive on screen"** — if a line brings something in, the room's first picture must not already show it.
@@ -123,7 +123,8 @@ Keep [both] faces, hair and clothes exactly as in the references. Nobody else is
 
 ## Grey-box guides as a reference video (trial, Dec 2026)
 
-`scripts/festival/greybox/` renders a rough 3D rehearsal of a shot or a whole take; wire it to `reference_videos`.
+`scripts/festival/greybox/` renders a rough 3D rehearsal of a shot or a whole take; wire it to `reference_videos`. Why and how
+we use it (the user's six points: continuity, plans, sets, action, animatics, start and end frames) is in its README.
 It is billed for its own full length at the take's rate: (take + guide) x ~606 credits a second.
 - **b24-b25 (4 s, no dialogue):** followed the guide closely; installed ("perfect").
 - **T6, b39-b42 (18 s, four lines, 21,814 credits):** blocking, cuts, cameras and props matched the guide, but the lip sync
@@ -143,6 +144,11 @@ It is billed for its own full length at the take's rate: (take + guide) x ~606 c
   - Start each line at least 0.4 s after a cut.
   - Name the words and the speaker for every line (already done).
   - Try one audio reference per speaker if the mixed track fails again.
+- **T6 in the film (15 Dec 2026):** first only shots 1 to 3 went in, with the old b42 lip sync kept for the two lines. Its
+  look (another jacket, another street) broke the cut (the user: "b39 to b42 cut dosent work. style change in video"),
+  so T6 went in whole, its lines where its own sound has them. The fix to try for the lips is a video lip-sync model run
+  over the raw take's shots 4 and 5 (the user: "maybe run the old one through a lipsync model later"). Never mix a
+  take with an older clip of the same exchange: costume, set and light all change at the cut.
 
 ## Detailed notes from the tests (Dec 2026)
 
@@ -200,7 +206,7 @@ These are the original notes, kept as written; paths to the fit scripts are `scr
   - **One body, one place.** Never put the same person in two places in one frame. Avoid framings that show a person's back and their face together, such as an over-the-shoulder with a mirror or window.
   - Then check every shot's pictures against the map, and drop or rewrite any shot that breaks it.
 - **A phone call cuts to both ends.** The inn's B2a stayed on Vera for 20 s while Jack spoke from the payphone (the user: "should have switched to Jack too"). On a call, each speaker gets their own shot on their own lines. Plan both rooms: give the take both sets and both heads, and tell it to cut to Jack at the payphone on his lines and back to Vera on hers. Or make each end its own take and cut them together. A take that shows only one end works only when the other end is meant to be unseen.
-- **No masked faces.** The raid's take E (five men in black masks) didn't work (the user, 12 Dec 2026: "forget masks because it dont work - seriously need to work on your prompting"). It was taken out of the film; the raid needs another way to show the men (no masks, or kept in the dark and the rain, unseen).
+- **Masked faces need a picture, not only words.** The raid's take E (five men in black masks) didn't work (the user, 12 Dec 2026: "forget masks because it dont work - seriously need to work on your prompting"). It was taken out of the film. The model had no picture of a masked man, so every shot drew a different half-mask. On 15 Dec 2026 the user asked for scene 1's men to be "prompted as wearing balaclavas", and that newer note wins for scene 1. Give the take a cast head of a man in a black balaclava (eye slit only, on plain grey), let the grey-box figures wear them, and name the balaclava for each man in every shot. The raid still needs its own answer.
 - **Don't ask for an over-the-shoulder shot.** The inn's B2b asked for "a close shot over Jack's shoulder at the payphone" and drew two Jacks, one at the phone and one as the shoulder. That shot was left out. Ask for the person alone, from the side or the front.
 - **Say who holds each prop, and say a refusal plainly.** In the inn's take C, Mrs. Noda offered Jack her cigarettes and he took them, when in the film he doesn't (the user: "careful with prompting because jack took the cigarettes"). The retake (C4) says his hands stay in his coat pockets the whole shot, gives the offer its seconds, has him shake his head, and has her tuck the pack back in her apron pocket at a set time.
 - **Fixing a board first.** A board with someone on the wrong side can be fixed with Nano Banana 3 before the take. Give it the board and the scene's other pictures, and ask for the person moved. Scene 98's b1622 had Jack on the right (the user: "jack on wrong side"); both fixed versions are in `takes/happywan-tests/`. With route 2 (empty sets and cast) this doesn't come up.

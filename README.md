@@ -413,13 +413,52 @@ the top. Three ways to put one on a shot:
 - **Upload…** in the Clip tab takes an `.mp4` or `.webm` as well as a still. It is filed like any other upload and
   the `video:` is written for you. (A depth map, a clean plate and a cut-out are always stills, so a video is
   refused there.)
-- **Choose picture…** lists the videos under `public/` beside the stills, marked **VIDEO · it plays**; they have no
-  thumbnail, since making one would mean decoding the clip.
+- **Choose picture…** lists the videos under `public/` beside the stills, marked **VIDEO · it plays**, with a still
+  of each clip's first frame once the server has made it (below).
 - The **Picture path** box takes any reference by hand: `/film/img/…`, `video:/film/video/….mp4`, or a `gradient:`.
+  The Inspector shows the clip's first frame and an *open the clip* link that plays the file on its own.
 
 What a video shot does not get: the depth camera and cut-outs (there is nothing to displace — the parallax layer is
-for stills), and its own thumbnail in the lanes. MP4 export renders it by seeking the clip frame by frame, which is
-slower than a still, so try a short range before committing a sequence of them.
+for stills).
+
+### Smooth playback: the light copies (Dec 2026)
+
+The film's clips are 1080p, and most carry **a single keyframe** (the video models deliver them that way: 178 of the
+282 festival clips). A browser asked for frame N of such a clip decodes every frame from the clip's start up to N.
+The viewer used to jump the clip to each new frame while playing, 24 times a second, so it never kept up: measured
+in Chromium, a 10 s clip showed **1 frame out of 96** in four seconds of playback, and one jump while scrubbing took
+150–1,000 ms. Now:
+
+- **While playing, a clip plays by itself** and is only steered to the playhead (a little faster or slower; one jump
+  if it falls well behind). Stopped, scrubbing, stepping or shuttling back, every frame is exact as before. The
+  render page (MP4 export) still steps every frame exactly.
+- **Light copies.** `npm run serve` and `npm run dev` make, in the background, a copy of every clip under
+  `public/film/video/` that is 960 px wide with a keyframe every 12 frames and no sound, plus a still of its first
+  frame, under `public/proxies/` (mirroring the clip's path; never committed). The viewer plays the copy while you
+  edit — a jump takes 5–13 ms instead of up to a second — and the export always uses the clip itself. The first run
+  takes a few minutes (the server prints its progress; the viewer switches to each copy as it is ready); after that
+  only new or replaced clips are copied. A clip replaced under the same name plays from the original until its new
+  copy is made. `npm run proxies` makes them all at once (`-- --force` remakes them); set
+  `SCARLET_KEYFRAME_VIDEO_PROXIES=off` to stop the servers making them.
+- **Stills** of each clip's first frame are the clip's thumbnail in the timeline, the Inspector and the picture
+  chooser, and the viewer's poster while a clip loads at a cut, so a cut never flashes black.
+- **The next clips load ahead:** the two film clips after the shot on screen start loading before their cuts.
+
+### Where the clips are
+
+`docs/festival-video-clips.md` lists every clip the Festival Cut plays, in film order, with the editor's timecode,
+the scene and shot, and the file (`npx vite-node scripts/festival/video-map.ts` rewrites it). The clips are in
+`public/film/video/festival/`; takes that are not wholly in the film are in `takes/` (see `takes/README.md`). To
+swap one, replace the file under the same name (same length), or point the shot's *Picture path* at another clip;
+the document says more.
+
+### Your edits, and updates to a built-in cut
+
+Edits you make in the editor are saved in this browser. The Festival Cut and the Director's Export are **built from
+the repository's data**: when a pull brings new data for the cut you are on, the editor rebuilds that cut from it the
+next time it opens, and keeps your previous version as the snapshot **"Before the Festival Cut update"** (Snapshots).
+Your edits are kept, but they are not merged into the new cut. So pull before you start a round of edits, and back
+up with Export > Portable Bundle (.reel.json) when you finish one.
 
 ## Cutting and shaping a sound clip
 

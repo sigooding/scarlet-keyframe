@@ -7,6 +7,7 @@
     "dev": "vite",
     "serve": "node scripts/serve-local.mjs",
     "thumbs": "node scripts/make-thumbs.mjs",
+    "proxies": "node scripts/make-proxies.mjs",
     "check:thumbs": "node scripts/check-thumbs.mjs",
     "check:serve": "node scripts/check-serve.mjs",
     "depth": "node scripts/make-depth.mjs",

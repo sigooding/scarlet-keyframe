@@ -6,6 +6,8 @@ Unselected files/
 .cache/
 dist-local/
 public/thumbs/
+# The editor's light copies of the film clips (made by the servers / npm run proxies, never committed)
+public/proxies/
 public/.thumbs-check-parked/
 .depth-venv/
 .lipsync-venv/

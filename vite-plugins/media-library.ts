@@ -79,6 +79,8 @@ function walkMedia(root: string, out: Set<string>): void {
       if (entry.name.startsWith(".")) continue;
       const rel = `${here.rel}/${entry.name}`;
       if (entry.isDirectory()) {
+        // The editor's light copies of the clips (vite-plugins/video-proxies.ts) are not media of their own.
+        if (here.rel === "" && entry.name === "proxies") continue;
         stack.push({ dir: path.join(here.dir, entry.name), rel });
       } else if (entry.isFile() && MEDIA_EXT_MIME[path.extname(entry.name).toLowerCase()]) {
         out.add(rel);

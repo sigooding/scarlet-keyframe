@@ -20,7 +20,7 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 | [`plans-and-sketches/`](#plans-and-sketches) | 22 | 12 MB | 15 Dec 2026 | Stylesheets, plans, continuity and take sheets, kept to speed up later takes. |
 | [`happywan-batch/`](#happywan-batch) | 2 | 37.5 MB | 12 Dec 2026 | HappyWan takes from the 12 Dec 2026 batch that the film doesn't hold whole. The other six are in the film whole, so they aren't kept twice. |
 | [`happywan-scene-1/`](#happywan-scene-1) | 3 | 37.0 MB | 15 Dec 2026 | The scene 1 redo's HappyWan takes (the opening street, made from a map of the lane, its two views and the cast heads) that the film doesn't hold whole. Takes 1, 2 and 7 are in the film whole. |
-| [`scene-1-previous/`](#scene-1-previous) | 11 | 33.4 MB | Nov 2026 | Scene 1's earlier clips, taken out of the film when the redo's takes replaced them (13 and 15 Dec 2026). |
+| [`scene-1-previous/`](#scene-1-previous) | 12 | 41.8 MB | Nov 2026 | Scene 1's earlier clips, taken out of the film when the redo's takes replaced them (13 and 15 Dec 2026). |
 | [`happywan-inn/`](#happywan-inn) | 3 | 60.7 MB | 12 Dec 2026 | The roadside inn's HappyWan takes, made from the empty rooms and the cast (Route 2), that the film doesn't hold whole. The inn's other takes are in the film whole, so they aren't kept twice. |
 | [`happywan-tests/`](#happywan-tests) | 7 | 83.4 MB | 12 Dec 2026 | HappyWan's first takes, of scene 98 (the rooftop), and two Nano Banana 3 pictures made for them. None is in the film yet: they're waiting for the user's verdict. |
 | [`minimax-batch-5/`](#minimax-batch-5) | 8 | 84.4 MB | 7 Dec 2026 | MiniMax H3 takes sent to the user for review in December 2026, still waiting for a verdict. None is in the film yet. |
@@ -61,8 +61,8 @@ HappyWan (`happy-wan`, 720p) takes of the scene 1 redo (13 Dec 2026, the user: "
 | [`s1-take-3-b20-b1723-old-man-refuses-15s.mp4`](happywan-scene-1/s1-take-3-b20-b1723-old-man-refuses-15s.mp4) | 15.0 s | 13.0 MB | 1280×720 | yes | the film leaves out 8.83 to 10.83 s | `s1-the-old-man-refuses-1` to `-6` (no `-4`) |
 | ↳ | | | | | The old man comes in from the road, sees Mara, recognises her and turns his back. He was asked to shake his head, "barely", and he doesn't: he closes his eyes. So the old head-shake clip went back over nw_b25 (the user, 13 Dec 2026: "put the old head shake clip back"), and this take's 8.83 to 10.83 s isn't in the film. Generation `jmirL5AQWU69BTUPtV03`. | |
 | [`s1-take-5-b35-b37-radio-men-leave-10s.mp4`](happywan-scene-1/s1-take-5-b35-b37-radio-men-leave-10s.mp4) | 10.0 s | 9.5 MB | 1280×720 | yes | longer than the film's copy (10.0 s; the film uses its first 7.8 s) | `lipsync-maskedman-first-position-done-1`, `-2` |
-| [`s1-t6-b39-b42-greybox-take.mp4`](happywan-scene-1/s1-t6-b39-b42-greybox-take.mp4) | 18.0 s | 14.5 MB | 1280×720 | yes | longer than the film's copy (18.0 s; the film uses its first 11.17 s, shots 1 to 3) | `lipsync-mara-mr-sakai-hold-on-t6-1` to `-3` (nw_b39 and the first 35 frames of nw_b42) |
-| ↳ | | | | | T6, Mara and the dying Sakai, made with the 18 s grey-box guide (21,814 credits); it cuts on the guide's times. Installed 15 Dec 2026 (the user: "Install T6 keep old b42"): shots 1 to 3 (she runs to him, "Mr. Sakai? Hold on, I'll call an ambulance.", the key pressed into her hand) replaced b39 and the start of b42. Shots 4 to 6 ("Don't let them have it." / "Have what?") are left out: the sound is right but the lips aren't (Sakai's lips 1.5 s early, Mara's "Have what?" not formed), so the old b42 lip sync `lipsync-oldman-and-mara-dont-let-them-have` stays, 5 frames later, with its lines and subtitles moved with it. In shot 2 she bends over him rather than kneeling. Generation `FBoSA2A6tPn7NVzRFIyt`. | |
+| [`s1-t6-b39-b42-greybox-take.mp4`](happywan-scene-1/s1-t6-b39-b42-greybox-take.mp4) | 18.0 s | 14.5 MB | 1280×720 | yes | the film holds it whole, but muted and in four pieces: this is the raw take with its own sound, the source for a lip-sync pass on shots 4 and 5 | `lipsync-mara-mr-sakai-hold-on-t6-1` to `-3`, `lipsync-oldman-and-mara-dont-let-them-have-t6-1` (b39, b42) |
+| ↳ | | | | | T6, Mara and the dying Sakai, made with the 18 s grey-box guide (21,814 credits); it cuts on the guide's times. Installed 15 Dec 2026 in two steps. First only shots 1 to 3 went in, and the old b42 lip sync was kept for "Don't let them have it." / "Have what?" (the user: "Install T6 keep old b42"). That clip's look didn't match (the user: "b39 to b42 cut dosent work. style change in video. maybe run the old one through a lipsync model later"), so shots 4 to 6 went in too. Their lips don't follow the words: Sakai's mouth moves around his line but not on it, and Mara's stays open through "Have what?". The lines play where the take's own sound has them. A video lip-sync model run over shots 4 and 5 (11.17 to 16.21 s) would fix the mouths. In shot 2 she bends over him rather than kneeling. Generation `FBoSA2A6tPn7NVzRFIyt`. | |
 | ↳ | | | | | The man in black speaks into his radio over the old man, then the two men walk back to the car. After the 7.8 s cut the car pulls away, but the old man's body has gone from the lane, so the film stops at the cut. The car came out white. Generation `U3NQ4XKek2BEQJXIx9Gi`. | |
 
 ## scene-1-previous
@@ -82,6 +82,7 @@ Scene 1's clips from before the redo, as the film played them. The redo's takes 
 | [`alive-s1-purse-in-the-rain.mp4`](scene-1-previous/alive-s1-purse-in-the-rain.mp4) | 3.4 s | 1.9 MB | 1920×1080 | no | replaced (nw_b48) | |
 | [`lipsync-sakai-listening-shakes-his-head.mp4`](scene-1-previous/lipsync-sakai-listening-shakes-his-head.mp4) | 2.5 s | 2.5 MB | 1920×1080 | no | replaced (nw_b25), 15 Dec 2026, by the grey-box take | Faces north, unlike the close-ups either side. |
 | [`lipsync-mara-mr-sakai-hold-on.mp4`](scene-1-previous/lipsync-mara-mr-sakai-hold-on.mp4) | 7.1 s | 8.2 MB | 1920×1080 | no | replaced (nw_b39~fc1), 15 Dec 2026, by T6 | Mara kneeling over him: "Mr. Sakai? Hold on, I'll call an ambulance." |
+| [`lipsync-oldman-and-mara-dont-let-them-have.mp4`](scene-1-previous/lipsync-oldman-and-mara-dont-let-them-have.mp4) | 7.2 s | 8.4 MB | 1920×1080 | no | replaced (nw_b42~fc1), 15 Dec 2026, by T6 | "Don't let them have it." / "Have what? I don't —", in sync, but Mara in a black leather jacket and a different street: it didn't cut with T6. |
 
 ## happywan-inn
 
@@ -467,7 +468,7 @@ Short test renders.
 | `ls31/clip.mp4` | `film/video/festival/lipsync-oldman-after-twenty-years.mp4` |
 | `ls39/clip.mp4` | `takes/scene-1-previous/lipsync-mara-mr-sakai-hold-on.mp4` (left the film 15 Dec 2026) |
 | `ls4-raw-1.mp4` | `film/video/festival/lipsync-mara-he-knew-me.mp4` |
-| `ls42/clip.mp4` | `film/video/festival/lipsync-oldman-and-mara-dont-let-them-have.mp4` |
+| `ls42/clip.mp4` | `takes/scene-1-previous/lipsync-oldman-and-mara-dont-let-them-have.mp4` (left the film 15 Dec 2026) |
 | `ls5-raw-nw_b1497.mp4` | `film/video/festival/lipsync-kaneko-fifty-years.mp4` |
 | `ls5-raw-nw_b1635.mp4` | `film/video/festival/lipsync-jack-i-promised-her.mp4` |
 | `ls5-raw-nw_b355.mp4` | `film/video/festival/lipsync-vera-a-story-i-used-to-tell-her.mp4` |

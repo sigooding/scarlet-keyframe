@@ -1781,6 +1781,7 @@ kbd {
 }
 
 .picture-current img,
+.picture-current video,
 .picture-empty {
   width: 88px;
   height: 50px;
