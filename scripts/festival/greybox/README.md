@@ -59,6 +59,17 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
 - Camera setups (`SHOTS`): `anim` (the animatic), `t6` (the T6 guide, 432 frames), `plan6` (its labelled plan), `cu` (close-up b24–b25, the guide), `plan` (top-down,
   labelled), and `oblique` (3D view with his eyeline to her). In the plan and oblique
   views, buildings are cut down to 2.3 m so the lane shows.
+- `bar.js` + `bar.html`: **Okada's small bar, Kanda** (scenes 2, 8, 27a, 64, 81). One room 3.7 x 8 m with
+  the street door south, the counter and bottle wall west, the rain windows east, and at the north end the lifting
+  flap with its gate, the gap between the crates and the ice bin, the TV on its high shelf and the noren doorway to
+  the back room. Jobs: `stills` (ten set cameras V1-V10, by night and by day), `plan` (top-down, north to the
+  right), `block` (the five scenes' moves), `over` (roof off), and `shots` (a set camera with the cast in place,
+  e.g. `s2-waits`: the journalist on the far stool). Pass the page with a size: `node render.cjs plan out 0
+  'bar.html?w=1920&h=1080'`. Each frame writes its labels' and cameras' pixel positions beside it as JSON
+  (`GB.meta()`), and `bar-sheets.py` draws the labelled plan, the views, the blocking and the audit of the film's
+  33 bar pictures from them (`takes/greybox-guides/bar-*.jpg`). The empty night set
+  (`public/film/img/sets/small-bar-night/in.jpg`) was made from V1 with GPT Image 2.5 Sunburst, and
+  `colour_match.py` matched its colours to the film's scene 2 frames.
 - `s6.js` + `s6.html`: **scene 6, the interview room** (b118–b186, 205.21 s). Same units and
   jointed `figure()` as the lane: the room (x -1.8..1.8, z -2.4..2.0, ceiling 2.5), the frosted
   rain window with the tissue box on its sill, the ceiling tube, the grey table, two chairs,

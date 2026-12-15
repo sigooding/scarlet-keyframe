@@ -1,19 +1,273 @@
 [
-  {"file": "vera-apartment-day/wide.jpg", "place": "vera-apartment-day", "slugline": "INT. VERA'S APARTMENT - CONTINUOUS", "view": "wide", "scenes": ["nw_s4", "nw_s52", "nw_s79"], "sources": ["public/film/img/s4/33-the-apartment.jpg", "public/film/img/s4/386-at-the-window.jpg"], "prompt": "Reference 1 provides Vera's apartment exactly: same camera, framing, grey daylight through rain-streaked window. Take out every person. Keep table, old boxy television, smartphone, curtains, frosted window. Add nothing new. Note: this wide came out the same as the reverse; flagged for redo."},
-  {"file": "vera-apartment-day/reverse.jpg", "place": "vera-apartment-day", "slugline": "INT. VERA'S APARTMENT - CONTINUOUS", "view": "reverse", "scenes": ["nw_s4", "nw_s52", "nw_s79"], "sources": ["public/film/img/s4/386-at-the-window.jpg", "public/film/img/s4/33-the-apartment.jpg"], "prompt": "Reference 1 provides the reverse view of Vera's apartment exactly. Take out every person. Keep window, curtains, television, low table. Add nothing new."},
-  {"file": "jack-office-night/wide.jpg", "place": "jack-office-night", "slugline": "INT. JACK'S OFFICE - NIGHT", "view": "wide", "scenes": ["nw_s10", "nw_s11", "nw_s18"], "sources": ["public/film/img/s10/164-depends-whos-calling.jpg", "public/film/img/s11/249-the-line.jpg"], "prompt": "Reference 1 provides Jack's office at night exactly. Take out every person. Keep green banker's lamp, rotary phone, wooden desk, filing cabinet, small television. Add nothing new."},
-  {"file": "jack-office-night/reverse.jpg", "place": "jack-office-night", "slugline": "INT. JACK'S OFFICE - NIGHT", "view": "reverse", "scenes": ["nw_s10", "nw_s11", "nw_s18"], "sources": ["public/film/img/s11/249-the-line.jpg", "public/film/img/s10/164-depends-whos-calling.jpg"], "prompt": "Reference 1 provides the reverse view of Jack's office at night exactly. Take out every person. Keep green banker's lamp, rotary phone, wooden desk. Note: this reverse came out the same framing as the wide; flagged for redo."},
-  {"file": "police-interview-night/wide.jpg", "place": "police-interview-night", "slugline": "INT. POLICE STATION, INTERVIEW ROOM - MOMENTS LATER", "view": "wide", "scenes": ["nw_s6"], "sources": ["public/film/img/s6/51-the-interview-room.jpg", "public/film/img/s6_picks/55-i-speak-japanese-v1.jpg"], "prompt": "Reference 1 provides the police interview room exactly. Take out every person. Keep table, two chairs, frosted window with rain. Add nothing new."},
-  {"file": "police-interview-night/reverse.jpg", "place": "police-interview-night", "slugline": "INT. POLICE STATION, INTERVIEW ROOM - MOMENTS LATER", "view": "reverse", "scenes": ["nw_s6"], "sources": ["public/film/img/s6_picks/55-i-speak-japanese-v1.jpg", "public/film/img/s6/51-the-interview-room.jpg"], "prompt": "Reference 1 provides the reverse view of the police interview room exactly. Take out every person. Keep table, chairs, frosted window with rain. Note: this reverse came out the same as the wide; flagged for redo."},
-  {"file": "inn-lobby-night/wide.jpg", "place": "inn-lobby-night", "slugline": "INT. ROADSIDE INN, LOBBY - NIGHT", "view": "wide", "scenes": ["nw_s32", "nw_s35", "nw_s36"], "sources": ["public/film/img/s32/32-00-the-faded-lobby.jpg"], "prompt": "Edit the provided image. Change: take every person out of the room: the grey-haired woman in the apron behind the reception counter, and the man in the chair with his back to us watching the small television (the empty chair stays). Fill where they were with the counter, wall, doorway and floor. Keep the pink payphone, the key board with its hanging room keys, both old televisions, the steep wooden staircase at the back, the counter, the beige armchairs. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."},
-  {"file": "inn-stairs-night/up.jpg", "place": "inn-stairs-night", "slugline": "INT. ROADSIDE INN, STAIRS - NIGHT", "view": "up", "scenes": ["nw_s32"], "sources": ["public/film/img/s32/171-upstairs-at-the-end.jpg"], "prompt": "Edit the provided image. Change: take both people off the staircase (the grey-haired woman in the green jacket and apron, and the man in the dark coat). Fill where they stood with the empty wooden steps, the handrail and the pale walls up to the landing. Keep the narrow steep wooden staircase, the handrail, the small round lamp at the top. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."},
-  {"file": "inn-corridor-night/wide.jpg", "place": "inn-corridor-night", "slugline": "INT. ROADSIDE INN, GROUND-FLOOR CORRIDOR - NIGHT", "view": "wide", "scenes": ["nw_s33", "nw_s37"], "sources": ["public/film/img/s33/458-the-back-door-sticks.jpg"], "prompt": "Edit the provided image. Change: take both people out of the corridor (the grey-haired woman in the green jacket and apron, and the man in the dark coat holding a bag). Fill where they stood with the empty corridor. Keep the frosted-glass sliding doors on the left, the open kitchen on the right with its hanging pots, steel counters and steel back door, the rain on the window at the far end, the small lamp, the ceiling lamp. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."},
-  {"file": "inn-bath-night/wide.jpg", "place": "inn-bath-night", "slugline": "INT. ROADSIDE INN, BATHROOM - NIGHT", "view": "wide", "scenes": ["nw_s33"], "sources": ["public/film/img/s33/206-the-window-swollen-shut.jpg"], "prompt": "Edit the provided image. Change: take both people out (the grey-haired woman holding the door handle, and the man in the dark coat in the doorway). Fill where they stood with the open wooden door, the doorway and the corridor beyond, with the kitchen's pots and steel back door visible through it. Keep the old cream tiles stained with age, the square wooden bathtub with steam rising, the small frosted window swollen shut, the tap and pipe. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."},
-  {"file": "inn-room-night/wide.jpg", "place": "inn-room-night", "slugline": "INT. ROADSIDE INN, JACK'S ROOM - NIGHT", "view": "wide", "scenes": ["nw_s34"], "sources": ["public/film/img/s34/172-twenty-years-of-januaries.jpg"], "prompt": "Edit the provided image. Change: take the man in the white shirt sitting cross-legged at the low table out of the room. Fill where he sat with the tatami floor, the low table's edge and the futon behind. Keep the tatami room, the low table with the old paper receipts, the table lamp, the folded white futon, the sliding paper and wardrobe doors, the window with rain running down the glass, the dark coat on the floor. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."},
-  {"file": "inn-back-porch-night/wide.jpg", "place": "inn-back-porch-night", "slugline": "EXT. ROADSIDE INN, BACK PORCH - NIGHT (RAIN)", "view": "wide", "scenes": ["nw_s37"], "sources": ["public/film/img/s37/460-parked-crooked.jpg"], "prompt": "Edit the provided image. Change: take both people out (the man in the long dark coat in the kitchen doorway, and the old woman in the green jacket and apron sitting on the step smoking). Fill where they were with the empty doorway, the kitchen behind it, the wooden porch boards and the step. Keep the kitchen doorway with its shelves and pots in warm light, the roof edge with rain pouring off it, the heavy rain falling, the muddy yard with puddles shining, the old dark pickup truck parked crooked, the wooden fence and gate, the street lamp, the cold blue night. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."},
-{"file": "vera-apartment-night/wide.jpg", "place": "vera-apartment-night", "slugline": "INT. VERA'S APARTMENT - NIGHT", "view": "wide", "scenes": ["nw_s36"], "sources": ["public/film/img/s36/208-come-back-safe-anyway.jpg"], "prompt": "Nano Banana 3 edit of the board of nw_b762 (Vera on the floor against the bed, on the phone): take Vera out and keep the dark flat at night, the bed, the big window with the cold blue night and rain on the glass. Came out a little wider than the board. Made 12 Dec 2026 for the inn's phone call; not used there (the user: use Vera's own board as the reference)."},
-{"file": "backstreet-kanda-night/north.jpg", "place": "backstreet-kanda-night", "slugline": "EXT. BACKSTREET, KANDA - NIGHT", "view": "north", "scenes": ["nw_s1", "nw_s12"], "sources": ["public/film/img/s1/01-backstreet.jpg"], "prompt": "The board itself, already empty: looking north up the lane from the road. Barbershop left (west), vending machine on the right-hand corner, the bar's glow at the far end."},
-{"file": "backstreet-kanda-night/south.jpg", "place": "backstreet-kanda-night", "slugline": "EXT. BACKSTREET, KANDA - NIGHT", "view": "south", "scenes": ["nw_s1", "nw_s12"], "sources": ["public/film/img/s1/383-the-empty-lane.jpg"], "prompt": "The board itself, already empty: looking south down the lane to the road and the pedestrian crossing. Barbershop right, vending machine left."},
-{"file": "backstreet-kanda-night/aerial.jpg", "place": "backstreet-kanda-night", "slugline": "EXT. BACKSTREET, KANDA - NIGHT", "view": "aerial", "scenes": ["nw_s1", "nw_s12"], "sources": ["backstreet-kanda-night/north.jpg", "backstreet-kanda-night/south.jpg", "backstreet-kanda-night/plan.jpg"], "prompt": "Nano Banana 3, made 13 Dec 2026 as the picture map of the lane for HappyWan: a high angle from a third-floor window on the east side down the whole empty lane. The road and crossing along the bottom, the barbershop (blue awning, pole, scooter, yellow crates) on the left near the road, the vending machine on the right-hand corner, the bar's amber glow at the far end. Rain, wet street."},
-{"file": "backstreet-kanda-night/plan.jpg", "place": "backstreet-kanda-night", "slugline": "EXT. BACKSTREET, KANDA - NIGHT", "view": "plan", "scenes": ["nw_s1"], "sources": [], "prompt": "Drawn plan (not generated), north up: where everything is, where each person moves in scene 1, and the four camera positions. For planning; not given to video models as a shot."}
+ {
+  "file": "vera-apartment-day/wide.jpg",
+  "place": "vera-apartment-day",
+  "slugline": "INT. VERA'S APARTMENT - CONTINUOUS",
+  "view": "wide",
+  "scenes": [
+   "nw_s4",
+   "nw_s52",
+   "nw_s79"
+  ],
+  "sources": [
+   "public/film/img/s4/33-the-apartment.jpg",
+   "public/film/img/s4/386-at-the-window.jpg"
+  ],
+  "prompt": "Reference 1 provides Vera's apartment exactly: same camera, framing, grey daylight through rain-streaked window. Take out every person. Keep table, old boxy television, smartphone, curtains, frosted window. Add nothing new. Note: this wide came out the same as the reverse; flagged for redo."
+ },
+ {
+  "file": "vera-apartment-day/reverse.jpg",
+  "place": "vera-apartment-day",
+  "slugline": "INT. VERA'S APARTMENT - CONTINUOUS",
+  "view": "reverse",
+  "scenes": [
+   "nw_s4",
+   "nw_s52",
+   "nw_s79"
+  ],
+  "sources": [
+   "public/film/img/s4/386-at-the-window.jpg",
+   "public/film/img/s4/33-the-apartment.jpg"
+  ],
+  "prompt": "Reference 1 provides the reverse view of Vera's apartment exactly. Take out every person. Keep window, curtains, television, low table. Add nothing new."
+ },
+ {
+  "file": "jack-office-night/wide.jpg",
+  "place": "jack-office-night",
+  "slugline": "INT. JACK'S OFFICE - NIGHT",
+  "view": "wide",
+  "scenes": [
+   "nw_s10",
+   "nw_s11",
+   "nw_s18"
+  ],
+  "sources": [
+   "public/film/img/s10/164-depends-whos-calling.jpg",
+   "public/film/img/s11/249-the-line.jpg"
+  ],
+  "prompt": "Reference 1 provides Jack's office at night exactly. Take out every person. Keep green banker's lamp, rotary phone, wooden desk, filing cabinet, small television. Add nothing new."
+ },
+ {
+  "file": "jack-office-night/reverse.jpg",
+  "place": "jack-office-night",
+  "slugline": "INT. JACK'S OFFICE - NIGHT",
+  "view": "reverse",
+  "scenes": [
+   "nw_s10",
+   "nw_s11",
+   "nw_s18"
+  ],
+  "sources": [
+   "public/film/img/s11/249-the-line.jpg",
+   "public/film/img/s10/164-depends-whos-calling.jpg"
+  ],
+  "prompt": "Reference 1 provides the reverse view of Jack's office at night exactly. Take out every person. Keep green banker's lamp, rotary phone, wooden desk. Note: this reverse came out the same framing as the wide; flagged for redo."
+ },
+ {
+  "file": "police-interview-night/wide.jpg",
+  "place": "police-interview-night",
+  "slugline": "INT. POLICE STATION, INTERVIEW ROOM - MOMENTS LATER",
+  "view": "wide",
+  "scenes": [
+   "nw_s6"
+  ],
+  "sources": [
+   "public/film/img/s6/51-the-interview-room.jpg",
+   "public/film/img/s6_picks/55-i-speak-japanese-v1.jpg"
+  ],
+  "prompt": "Reference 1 provides the police interview room exactly. Take out every person. Keep table, two chairs, frosted window with rain. Add nothing new."
+ },
+ {
+  "file": "police-interview-night/reverse.jpg",
+  "place": "police-interview-night",
+  "slugline": "INT. POLICE STATION, INTERVIEW ROOM - MOMENTS LATER",
+  "view": "reverse",
+  "scenes": [
+   "nw_s6"
+  ],
+  "sources": [
+   "public/film/img/s6_picks/55-i-speak-japanese-v1.jpg",
+   "public/film/img/s6/51-the-interview-room.jpg"
+  ],
+  "prompt": "Reference 1 provides the reverse view of the police interview room exactly. Take out every person. Keep table, chairs, frosted window with rain. Note: this reverse came out the same as the wide; flagged for redo."
+ },
+ {
+  "file": "inn-lobby-night/wide.jpg",
+  "place": "inn-lobby-night",
+  "slugline": "INT. ROADSIDE INN, LOBBY - NIGHT",
+  "view": "wide",
+  "scenes": [
+   "nw_s32",
+   "nw_s35",
+   "nw_s36"
+  ],
+  "sources": [
+   "public/film/img/s32/32-00-the-faded-lobby.jpg"
+  ],
+  "prompt": "Edit the provided image. Change: take every person out of the room: the grey-haired woman in the apron behind the reception counter, and the man in the chair with his back to us watching the small television (the empty chair stays). Fill where they were with the counter, wall, doorway and floor. Keep the pink payphone, the key board with its hanging room keys, both old televisions, the steep wooden staircase at the back, the counter, the beige armchairs. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."
+ },
+ {
+  "file": "inn-stairs-night/up.jpg",
+  "place": "inn-stairs-night",
+  "slugline": "INT. ROADSIDE INN, STAIRS - NIGHT",
+  "view": "up",
+  "scenes": [
+   "nw_s32"
+  ],
+  "sources": [
+   "public/film/img/s32/171-upstairs-at-the-end.jpg"
+  ],
+  "prompt": "Edit the provided image. Change: take both people off the staircase (the grey-haired woman in the green jacket and apron, and the man in the dark coat). Fill where they stood with the empty wooden steps, the handrail and the pale walls up to the landing. Keep the narrow steep wooden staircase, the handrail, the small round lamp at the top. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."
+ },
+ {
+  "file": "inn-corridor-night/wide.jpg",
+  "place": "inn-corridor-night",
+  "slugline": "INT. ROADSIDE INN, GROUND-FLOOR CORRIDOR - NIGHT",
+  "view": "wide",
+  "scenes": [
+   "nw_s33",
+   "nw_s37"
+  ],
+  "sources": [
+   "public/film/img/s33/458-the-back-door-sticks.jpg"
+  ],
+  "prompt": "Edit the provided image. Change: take both people out of the corridor (the grey-haired woman in the green jacket and apron, and the man in the dark coat holding a bag). Fill where they stood with the empty corridor. Keep the frosted-glass sliding doors on the left, the open kitchen on the right with its hanging pots, steel counters and steel back door, the rain on the window at the far end, the small lamp, the ceiling lamp. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."
+ },
+ {
+  "file": "inn-bath-night/wide.jpg",
+  "place": "inn-bath-night",
+  "slugline": "INT. ROADSIDE INN, BATHROOM - NIGHT",
+  "view": "wide",
+  "scenes": [
+   "nw_s33"
+  ],
+  "sources": [
+   "public/film/img/s33/206-the-window-swollen-shut.jpg"
+  ],
+  "prompt": "Edit the provided image. Change: take both people out (the grey-haired woman holding the door handle, and the man in the dark coat in the doorway). Fill where they stood with the open wooden door, the doorway and the corridor beyond, with the kitchen's pots and steel back door visible through it. Keep the old cream tiles stained with age, the square wooden bathtub with steam rising, the small frosted window swollen shut, the tap and pipe. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."
+ },
+ {
+  "file": "inn-room-night/wide.jpg",
+  "place": "inn-room-night",
+  "slugline": "INT. ROADSIDE INN, JACK'S ROOM - NIGHT",
+  "view": "wide",
+  "scenes": [
+   "nw_s34"
+  ],
+  "sources": [
+   "public/film/img/s34/172-twenty-years-of-januaries.jpg"
+  ],
+  "prompt": "Edit the provided image. Change: take the man in the white shirt sitting cross-legged at the low table out of the room. Fill where he sat with the tatami floor, the low table's edge and the futon behind. Keep the tatami room, the low table with the old paper receipts, the table lamp, the folded white futon, the sliding paper and wardrobe doors, the window with rain running down the glass, the dark coat on the floor. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."
+ },
+ {
+  "file": "inn-back-porch-night/wide.jpg",
+  "place": "inn-back-porch-night",
+  "slugline": "EXT. ROADSIDE INN, BACK PORCH - NIGHT (RAIN)",
+  "view": "wide",
+  "scenes": [
+   "nw_s37"
+  ],
+  "sources": [
+   "public/film/img/s37/460-parked-crooked.jpg"
+  ],
+  "prompt": "Edit the provided image. Change: take both people out (the man in the long dark coat in the kitchen doorway, and the old woman in the green jacket and apron sitting on the step smoking). Fill where they were with the empty doorway, the kitchen behind it, the wooden porch boards and the step. Keep the kitchen doorway with its shelves and pots in warm light, the roof edge with rain pouring off it, the heavy rain falling, the muddy yard with puddles shining, the old dark pickup truck parked crooked, the wooden fence and gate, the street lamp, the cold blue night. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."
+ },
+ {
+  "file": "vera-apartment-night/wide.jpg",
+  "place": "vera-apartment-night",
+  "slugline": "INT. VERA'S APARTMENT - NIGHT",
+  "view": "wide",
+  "scenes": [
+   "nw_s36"
+  ],
+  "sources": [
+   "public/film/img/s36/208-come-back-safe-anyway.jpg"
+  ],
+  "prompt": "Nano Banana 3 edit of the board of nw_b762 (Vera on the floor against the bed, on the phone): take Vera out and keep the dark flat at night, the bed, the big window with the cold blue night and rain on the glass. Came out a little wider than the board. Made 12 Dec 2026 for the inn's phone call; not used there (the user: use Vera's own board as the reference)."
+ },
+ {
+  "file": "backstreet-kanda-night/north.jpg",
+  "place": "backstreet-kanda-night",
+  "slugline": "EXT. BACKSTREET, KANDA - NIGHT",
+  "view": "north",
+  "scenes": [
+   "nw_s1",
+   "nw_s12"
+  ],
+  "sources": [
+   "public/film/img/s1/01-backstreet.jpg"
+  ],
+  "prompt": "The board itself, already empty: looking north up the lane from the road. Barbershop left (west), vending machine on the right-hand corner, the bar's glow at the far end."
+ },
+ {
+  "file": "backstreet-kanda-night/south.jpg",
+  "place": "backstreet-kanda-night",
+  "slugline": "EXT. BACKSTREET, KANDA - NIGHT",
+  "view": "south",
+  "scenes": [
+   "nw_s1",
+   "nw_s12"
+  ],
+  "sources": [
+   "public/film/img/s1/383-the-empty-lane.jpg"
+  ],
+  "prompt": "The board itself, already empty: looking south down the lane to the road and the pedestrian crossing. Barbershop right, vending machine left."
+ },
+ {
+  "file": "backstreet-kanda-night/aerial.jpg",
+  "place": "backstreet-kanda-night",
+  "slugline": "EXT. BACKSTREET, KANDA - NIGHT",
+  "view": "aerial",
+  "scenes": [
+   "nw_s1",
+   "nw_s12"
+  ],
+  "sources": [
+   "backstreet-kanda-night/north.jpg",
+   "backstreet-kanda-night/south.jpg",
+   "backstreet-kanda-night/plan.jpg"
+  ],
+  "prompt": "Nano Banana 3, made 13 Dec 2026 as the picture map of the lane for HappyWan: a high angle from a third-floor window on the east side down the whole empty lane. The road and crossing along the bottom, the barbershop (blue awning, pole, scooter, yellow crates) on the left near the road, the vending machine on the right-hand corner, the bar's amber glow at the far end. Rain, wet street."
+ },
+ {
+  "file": "backstreet-kanda-night/plan.jpg",
+  "place": "backstreet-kanda-night",
+  "slugline": "EXT. BACKSTREET, KANDA - NIGHT",
+  "view": "plan",
+  "scenes": [
+   "nw_s1"
+  ],
+  "sources": [],
+  "prompt": "Drawn plan (not generated), north up: where everything is, where each person moves in scene 1, and the four camera positions. For planning; not given to video models as a shot."
+ },
+ {
+  "file": "small-bar-night/in.jpg",
+  "place": "small-bar-night",
+  "slugline": "INT. SMALL BAR, KANDA - NIGHT",
+  "view": "in",
+  "scenes": [
+   "nw_s2",
+   "nw_s64"
+  ],
+  "sources": [
+   "takes/greybox-guides/bar-V1-in-night.jpg",
+   "public/film/img/s2_new2/style-sheets/location-current-bar.jpg"
+  ],
+  "prompt": "GPT Image 2.5 Sunburst, 1K, high, 675 credits (15 Dec 2026). Reference 1, the 3D model of this bar from this camera, gives the camera, perspective and where everything is; Reference 2, the bar as it looks in the film, gives the materials, colours, light and film grain. The empty bar at 12:45 at night in the rain, from just inside the street door looking in: the counter of dark polished wood on the left with a brass foot rail, the back bar's three lit shelves of whisky, shochu and sake bottles, the handwritten menu tags along the top, a small radio; six oxblood-red stools; the window wall on the right with rain running down, two small tables with chairs, a coat on a hook; at the far end a small CRT television high in the left corner, switched on, the end of the counter with its lifting flap, beer crates behind it, and the noren doorway to the back room right of centre; beams, a duct and three pendant lamps; damp dark boards. Only the room's own lamps and the blue rain light; nobody in the bar. Colours then matched to the film's scene 2 frames (scripts/festival/greybox/colour_match.py)."
+ },
+ {
+  "file": "small-bar-night/plan.jpg",
+  "place": "small-bar-night",
+  "slugline": "INT. SMALL BAR, KANDA",
+  "view": "plan",
+  "scenes": [
+   "nw_s2",
+   "nw_s8",
+   "nw_s27a",
+   "nw_s64",
+   "nw_s81"
+  ],
+  "sources": [],
+  "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/bar.js, north to the right: every item labelled, the ten set cameras, sizes and the rules (the mirror law, the flap, the gate and the gap at the far end). For planning; not given to video models as a shot."
+ }
 ]
