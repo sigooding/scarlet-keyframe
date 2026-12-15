@@ -16,6 +16,7 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 
 | Folder | Files | Size | Made | What it is |
 |---|---:|---:|---|---|
+| [`greybox-guides/`](#greybox-guides) | 3 | 3.4 MB | 15 Dec 2026 | Grey-box guides (rough 3D rehearsals given to HappyWan as its blocking and camera reference) and the 3D street plan of scene 1's lane. Made with `scripts/festival/greybox/`. |
 | [`happywan-batch/`](#happywan-batch) | 2 | 37.5 MB | 12 Dec 2026 | HappyWan takes from the 12 Dec 2026 batch that the film doesn't hold whole. The other six are in the film whole, so they aren't kept twice. |
 | [`happywan-scene-1/`](#happywan-scene-1) | 2 | 22.5 MB | 13 Dec 2026 | The scene 1 redo's HappyWan takes (the opening street, made from a map of the lane, its two views and the cast heads) that the film doesn't hold whole. Takes 1, 2 and 7 are in the film whole. |
 | [`scene-1-previous/`](#scene-1-previous) | 9 | 22.7 MB | Nov 2026 | Scene 1's earlier clips, taken out of the film when the redo's takes replaced them (13 Dec 2026). |
@@ -576,3 +577,9 @@ Short test renders.
 - `ungraded/s25a-ungraded.mp4`
 
 </details>
+
+## greybox-guides
+
+- `s1-b24-b25-greybox-guide.mp4`: 4 s, 1280x720, 24 fps. This is scene 1's close-up of Sakai (b24 and b25 as one shot). He walks in looking back at the road, sees Mara, and stops 3 m from her. Then he shakes his head and raises his left hand, palm towards her (stay there), and his eyes drop. It was the reference video for the first HappyWan grey-box test (15 Dec 2026).
+- `s1-b24-b25-greybox-test-4s.mp4`: the first HappyWan take made with a grey-box guide (15 Dec 2026, 720p, 4 s, 4,848 credits: the take and the guide were each billed at ~606 credits a second). Its references were the guide, the lane looking south and Sakai's head. It follows the guide closely: the look back, the walk, the stop, the barbershop on the right, the hand raised towards her, and his eyes dropping at the end. No grey shapes leaked into the picture. The head shake is small. Not in the film; it is waiting for the user's verdict.
+- `s1-lane-plan.jpg`: the lane in 3D. The top half is a labelled plan with north up; the bottom half is an oblique view with Sakai's eyeline to Mara (yellow), his walk (blue) and the close-up camera (orange).

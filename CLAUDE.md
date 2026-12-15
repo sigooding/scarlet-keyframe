@@ -27,6 +27,7 @@ This repo is the Scarlet Keyframe animatic editor and the film "Nobody's Witness
   - **Price:** about **606 credits a second** (14 s = 8,483). Render ≈ 15 min for 15 s; 21 s or less always finishes.
   - **After the take:** look at it (contact sheet, cuts), send the raw take to the user, fit the lines to the take, install, build, audit, test (below).
 - **The user's best method note (Dec 2026) is HappyWan + Route 2**: scene 10's photographs take was the example; the inn was the first scene done whole.
+- **Grey-box guides (Dec 2026, on trial):** `scripts/festival/greybox/` is a 3D model of scene 1's lane, with the figures, the blocking and the cameras. It renders a free motion guide that HappyWan takes as a reference video, which gives it exact positions, eyelines, pace and gestures. The guide is billed at the take's rate, so a take with one costs double. The plan and the first guide are in `takes/greybox-guides/`; see the README there.
 - **Known problems to fix later:** `docs/festival-fixes.md` holds the user's review notes on installed shots and open story questions. Check it before remaking a shot.
 
 ## Timeline fits video (Dec 2026)
