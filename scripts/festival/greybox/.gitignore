@@ -2,3 +2,4 @@ node_modules
 frames/
 out/
 test/
+s6/*.wav

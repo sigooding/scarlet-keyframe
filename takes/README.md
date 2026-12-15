@@ -16,7 +16,7 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 
 | Folder | Files | Size | Made | What it is |
 |---|---:|---:|---|---|
-| [`greybox-guides/`](#greybox-guides) | 7 | 8.5 MB | 15 Dec 2026 | Grey-box guides (rough 3D rehearsals given to HappyWan as its blocking and camera reference) and the 3D street plan of scene 1's lane. Made with `scripts/festival/greybox/`. |
+| [`greybox-guides/`](#greybox-guides) | 10 | 20 MB | 15 Dec 2026 | Grey-box guides (rough 3D rehearsals given to HappyWan as its blocking and camera reference), the 3D plan of scene 1's lane and the interview room of scene 6, and two grey-box animatics (scenes 1 and 6). Made with `scripts/festival/greybox/`. |
 | [`plans-and-sketches/`](#plans-and-sketches) | 22 | 12 MB | 15 Dec 2026 | Stylesheets, plans, continuity and take sheets, kept to speed up later takes. |
 | [`happywan-batch/`](#happywan-batch) | 2 | 37.5 MB | 12 Dec 2026 | HappyWan takes from the 12 Dec 2026 batch that the film doesn't hold whole. The other six are in the film whole, so they aren't kept twice. |
 | [`happywan-scene-1/`](#happywan-scene-1) | 3 | 37.0 MB | 15 Dec 2026 | The scene 1 redo's HappyWan takes (the opening street, made from a map of the lane, its two views and the cast heads) that the film doesn't hold whole. Takes 1, 2 and 7 are in the film whole. |
@@ -592,6 +592,9 @@ Short test renders.
 - `s1-b39-b42-plan.jpg`: the T6 plan from above: the body, her path from the doorway, the bag, the cameras S1 and S2, the sedan's exit.
 - `s1-greybox-animatic.mp4`: the whole of scene 1 as a grey-box animatic (15 Dec 2026), 108.8 s, 1280x720, with the film's own voices and sound and each shot labelled with its board and action. It runs on the film's clock from b6, except T6 (b39-b42), which keeps its 18 s guide, so the shots after it are 1.96 s later than in the film. Rough on purpose: blocking, cameras and timing; figures without noses or eyes. Rendered with `node render.cjs anim ... 0-2611`. A frame per shot can later go to image generation as the composition for its board.
 - `s1-greybox-animatic-sheet.jpg`: one frame from each of its 30 shots, labelled.
+- `s6-greybox-animatic.mp4`: the whole of scene 6 (the interview room, b118–b186) as a grey-box animatic (15 Dec 2026), 205.2 s, 1280x720, 24 fps, on the Festival Cut's own clock (4,925 frames, from the film frame 9831), with the scene's own voices, the police-station ambience and the two sound effects. Thirty-five shots, each on its own fixed camera: the wide of the empty room, Ishida setting the paper cup of tea before Vera and sitting, the form and pen sliding over, her wallet and Mara's photograph, the photo squared to the form, the cup crushed and the tea across the table, his card slid over, Vera standing, taking her umbrella and leaving, and Ishida alone wiping the spill and pocketing the photo. Each shot is labelled with its board, action and (where someone speaks) the words. Rendered with `node render.cjs anim frames/anim6 0-4924 s6.html`; the shot table and sound mix come from `scripts/festival/animatic-track.ts nw_s6 scripts/festival/greybox/s6 --wav`.
+- `s6-greybox-animatic-sheet.jpg`: one frame from each of its 35 shots, numbered in order.
+- `s6-room-plan.jpg`: the interview room in 3D from above (north up): the table, the two chairs, Vera's umbrella, the window and tissue box, the door, and the camera marks for the wide, the two over-the-shoulder cameras and the table inserts.
 
 ## plans-and-sketches
 
