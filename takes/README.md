@@ -16,7 +16,8 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 
 | Folder | Files | Size | Made | What it is |
 |---|---:|---:|---|---|
-| [`greybox-guides/`](#greybox-guides) | 3 | 3.4 MB | 15 Dec 2026 | Grey-box guides (rough 3D rehearsals given to HappyWan as its blocking and camera reference) and the 3D street plan of scene 1's lane. Made with `scripts/festival/greybox/`. |
+| [`greybox-guides/`](#greybox-guides) | 5 | 4.3 MB | 15 Dec 2026 | Grey-box guides (rough 3D rehearsals given to HappyWan as its blocking and camera reference) and the 3D street plan of scene 1's lane. Made with `scripts/festival/greybox/`. |
+| [`plans-and-sketches/`](#plans-and-sketches) | 22 | 12 MB | 15 Dec 2026 | Stylesheets, plans, continuity and take sheets, kept to speed up later takes. |
 | [`happywan-batch/`](#happywan-batch) | 2 | 37.5 MB | 12 Dec 2026 | HappyWan takes from the 12 Dec 2026 batch that the film doesn't hold whole. The other six are in the film whole, so they aren't kept twice. |
 | [`happywan-scene-1/`](#happywan-scene-1) | 2 | 22.5 MB | 13 Dec 2026 | The scene 1 redo's HappyWan takes (the opening street, made from a map of the lane, its two views and the cast heads) that the film doesn't hold whole. Takes 1, 2 and 7 are in the film whole. |
 | [`scene-1-previous/`](#scene-1-previous) | 10 | 25.2 MB | Nov 2026 | Scene 1's earlier clips, taken out of the film when the redo's takes replaced them (13 and 15 Dec 2026). |
@@ -584,3 +585,19 @@ Short test renders.
 - `s1-b24-b25-greybox-guide.mp4`: 4 s, 1280x720, 24 fps. This is scene 1's close-up of Sakai (b24 and b25 as one shot). He walks in looking back at the road, sees Mara, and stops 3 m from her. Then he shakes his head and raises his left hand, palm towards her (stay there), and his eyes drop. It was the reference video for the first HappyWan grey-box test (15 Dec 2026).
 - `s1-b24-b25-greybox-test-4s.mp4`: the first HappyWan take made with a grey-box guide (15 Dec 2026, 720p, 4 s, 4,848 credits: the take and the guide were each billed at ~606 credits a second). Its references were the guide, the lane looking south and Sakai's head. It follows the guide closely: the look back, the walk, the stop, the barbershop on the right, the hand raised towards her, and his eyes dropping at the end. No grey shapes leaked into the picture. The head shake is small. In the film whole since 15 Dec 2026, as `s1-sakai-no-stay-there-1/2.mp4` on b24 and b25 (the user: "perfect"); kept here because it was made with its guide.
 - `s1-lane-plan.jpg`: the lane in 3D. The top half is a labelled plan with north up; the bottom half is an oblique view with Sakai's eyeline to Mara (yellow), his walk (blue) and the close-up camera (orange).
+- `s1-b39-b42-greybox-guide.mp4`: 18 s, 1280x720, 24 fps, v2 (15 Dec 2026). Scene 1's T6 in six cameras: the sedan leaves, Mara waits in the doorway, leans out, steps out and hurries to Sakai (not a run: the user, "she runs out too fast"), her bag spills, she kneels at his head; "Mr. Sakai?" and the phone; the key pressed into her hand; her POV on him ("Don't let them have it"); his POV on her ("Have what? I don't —"); her POV, he's gone. The reference video for the T6 HappyWan take (18 s + 18 s guide = 21,814 credits).
+- `s1-b39-b42-plan.jpg`: the T6 plan from above: the body, her path from the doorway, the bag, the cameras S1 and S2, the sedan's exit.
+
+## plans-and-sketches
+
+Plans, stylesheets and take sheets kept so later takes start from them (the user, 15 Dec 2026: "keep all sketches plans and 3d layouts to speedup future use"). Take sheets come from `scripts/festival/take-sheet.ts`; the 3D layouts live in `scripts/festival/greybox/`, their renders in `greybox-guides/`; empty-set plans in `public/film/img/sets/<place>/`.
+
+- `s1-backstreet-stylesheet.jpg`: scene 1's stylesheet: the labelled plan of the lane (north up, cameras C1–C4, the rules of left and right), the aerial map, north and south views, Mara and Sakai.
+- `s1-boards.jpg`: scene 1's boards in order, before the redo.
+- `s1-continuity-sheet.jpg`: frames from scene 1's installed shots and takes, from the shooting to Mara running (checked for the bag, the cap, the key, the sedan).
+- `s1-lane-greybox-overhead-test.jpg`: the first overhead test of the lane model.
+- `s1-take1-sheet.jpg`, `s1-take2-sheet.jpg`, `s1-take3-sheet.jpg`, `s1-take5-sheet.jpg`, `s1-take7-sheet.jpg`: take sheets of the scene 1 redo; `s1-take6-greybox-sheet.jpg`: T6 with the grey-box guide (its plan lines give the v1 times; the take used v2: shot 1 runs 0–4.6 s).
+- `s98-happywan-sheet.jpg`, `s98-take1-sheet.jpg`, `s98-take2-sheet.jpg`, `s98-take3-sheet.jpg`: scene 98's HappyWan take sheets.
+- `s10-b251-route2-sheet.jpg`: the first Route 2 take (scene 10, the photographs).
+- `inn-takeA-sheet.jpg`, `inn-takeB-C4-sheet.jpg`, `inn-takeC-sheet.jpg`, `inn-next-sheet.jpg`: the roadside inn's take sheets.
+- `inn-set-lobby-sheet.jpg`, `inn-set-bath-sheet.jpg`, `inn-set-misc-sheet.jpg`: the inn's empty-room sheets.
