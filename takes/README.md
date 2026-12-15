@@ -16,7 +16,8 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 
 | Folder | Files | Size | Made | What it is |
 |---|---:|---:|---|---|
-| [`greybox-guides/`](#greybox-guides) | 10 | 20 MB | 15 Dec 2026 | Grey-box guides (rough 3D rehearsals given to HappyWan as its blocking and camera reference), the 3D plan of scene 1's lane and the interview room of scene 6, and two grey-box animatics (scenes 1 and 6). Made with `scripts/festival/greybox/`. |
+| [`greybox-guides/`](#greybox-guides) | 16 | 24 MB | 15 Dec 2026 | Grey-box guides (rough 3D rehearsals given to HappyWan as its blocking and camera reference), the 3D plan of scene 1's lane and the interview room of scene 6, two grey-box animatics (scenes 1 and 6), and Okada's bar: its plan, set views, blocking and the audit of its pictures. Made with `scripts/festival/greybox/`. |
+| [`bar-sets/`](#bar-sets) | 2 | 0.6 MB | 15 Dec 2026 | The two raw pictures of the empty bar at night made from the 3D plan (GPT Image 2.5 Sunburst, the one chosen, and Nano Banana 3). |
 | [`plans-and-sketches/`](#plans-and-sketches) | 22 | 12 MB | 15 Dec 2026 | Stylesheets, plans, continuity and take sheets, kept to speed up later takes. |
 | [`happywan-batch/`](#happywan-batch) | 2 | 37.5 MB | 12 Dec 2026 | HappyWan takes from the 12 Dec 2026 batch that the film doesn't hold whole. The other six are in the film whole, so they aren't kept twice. |
 | [`happywan-scene-1/`](#happywan-scene-1) | 3 | 37.0 MB | 15 Dec 2026 | The scene 1 redo's HappyWan takes (the opening street, made from a map of the lane, its two views and the cast heads) that the film doesn't hold whole. Takes 1, 2 and 7 are in the film whole. |
@@ -40,6 +41,13 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 | [`scene-68/`](#scene-68) | 4 | 14.3 MB | 29 Nov 2026 | Takes made for scene 68. |
 | [`scene-80/`](#scene-80) | 4 | 2.8 MB | 29 Nov 2026 | Takes made for scene 80. |
 | [`other/`](#other) | 5 | 8.8 MB | 25 Nov to 3 Dec 2026 | Short test renders. |
+
+## bar-sets
+
+The empty bar at night, looking in from the street door, made on 15 Dec 2026 from the 3D plan (`greybox-guides/bar-V1-in-night.jpg`, the layout) and the scene 2 master still (`public/film/img/s2_new2/style-sheets/location-current-bar.jpg`, the look and colours). Both are as the models returned them.
+
+- `bar-night-in-sunburst-raw.jpg`: GPT Image 2.5 Sunburst, 1280x720, 675 credits. Chosen by the user: the counter stops at its far end, so the way behind the bar shows ("1st one has so thats better"). With its colours matched to the film's scene 2 frames (`scripts/festival/greybox/colour_match.py`, global Lab match) and scaled to 1920x1080, it is the set `public/film/img/sets/small-bar-night/in.jpg`.
+- `bar-night-in-nanobanana3-raw.jpg`: Nano Banana 3, 1344x756, 407 credits. Left out: flatter and brighter, its menu tags copy the grey box's pattern, and its counter runs into the far wall with no way behind it ("thats got no entry to back of bar").
 
 ## happywan-batch
 
@@ -596,6 +604,13 @@ Short test renders.
 - `s6-greybox-animatic.mp4`: the whole of scene 6 (the interview room, b118–b186) as a grey-box animatic (15 Dec 2026), 205.2 s, 1280x720, 24 fps, on the Festival Cut's own clock (4,925 frames, from the film frame 9831), with the scene's own voices, the police-station ambience and the two sound effects. Thirty-five shots, each on its own fixed camera: the wide of the empty room, Ishida setting the paper cup of tea before Vera and sitting, the form and pen sliding over, her wallet and Mara's photograph, the photo squared to the form, the cup crushed and the tea across the table, his card slid over, Vera standing, taking her umbrella and leaving, and Ishida alone wiping the spill and pocketing the photo. Each shot is labelled with its board, action and (where someone speaks) the words. Rendered with `node render.cjs anim frames/anim6 0-4924 s6.html`; the shot table and sound mix come from `scripts/festival/animatic-track.ts nw_s6 scripts/festival/greybox/s6 --wav`.
 - `s6-greybox-animatic-sheet.jpg`: one frame from each of its 35 shots, numbered in order.
 - `s6-room-plan.jpg`: the interview room in 3D from above (north up): the table, the two chairs, Vera's umbrella, the window and tissue box, the door, and the camera marks for the wide, the two over-the-shoulder cameras and the table inserts.
+
+- `bar-plan.jpg`: Okada's small bar (scenes 2, 8, 27a, 64, 81) from above, north to the right: every item labelled, the ten set cameras V1–V10, the room's size, and the rules (the mirror law, the far end with the flap, the gate and the gap, the near end, night and day). The same plan is `public/film/img/sets/small-bar-night/plan.jpg`.
+- `bar-views.jpg`: the ten set cameras, by night (scene 2) and by day (scenes 8, 27a, 81), with what each one sees. The references for remaking the bar's pictures.
+- `bar-blocking.jpg`: who moves where in each of the five bar scenes, top-down, with numbered moves.
+- `bar-audit.jpg`: the bar's 33 pictures in the Festival Cut checked against the plan (15 Dec 2026): 15 fit, 2 fit with a slip (the TV by the door), 14 are mirrored (the day scenes 8, 27a and 81: the counter on the left while looking at the door) and 2 scene 2 clips stage Mara's hiding place by the door. It gives the 3D view to remake each one from.
+- `bar-V1-in-night.jpg`: camera V1 (in from the street door) at night, the layout reference for the empty night set.
+- `bar-s2-waits-layout.jpg`: the same camera with the journalist on the far stool, his notebook and beer (`node render.cjs shots ... 0 'bar.html?w=1920&h=1080'`), the layout for remaking scene 2's opening.
 
 ## plans-and-sketches
 

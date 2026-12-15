@@ -18,6 +18,8 @@
 //              windows at the bottom). No labels: the plan sheet's labels are drawn from GB.meta().
 //   'block'  — frame i is the i-th scene's blocking (BLOCKS), top-down, with the figures in place.
 //   'over'   — frame 0: the whole bar from above the street corner, roof off (night); frame 1: day.
+//   'shots'  — frame i renders SHOTS[i]: a set camera with the cast in place (the layout of one of the
+//              film's pictures, to remake it), e.g. 's2-waits': the journalist on the far stool.
 // Rough on purpose: layout, sizes, light and where things are. Figures have no noses or eyes (the user:
 // "we don't need noses and such fine details").
 import * as THREE from 'three';
@@ -669,7 +671,9 @@ function setState(s) {
   for (const r of Object.values(CAST)) r.root.visible = false;
   mop.visible = false; crateCarry.visible = false;
 }
-const EMPTY_NIGHT = { tv: true, props: [] };                                 // scene 2's room before anyone comes in
+const EMPTY_NIGHT = { tv: true, flapUp: true, gateOpen: true, props: [] };   // scene 2's room before anyone comes in: the flap
+// up and the gate open at the far end (Okada went through to the back), so the way behind the counter shows from the
+// door (the user, 15 Dec 2026, choosing the set picture that shows it: "thats got no entry to back of bar")
 const EMPTY_DAY = { chairsUp: true, mat: true, tv: false, props: [] };        // scenes 8, 27a, 81: closed, the mat down
 
 // ---------------------------------------------------------------- cameras
@@ -728,7 +732,7 @@ const HD = { N: Math.PI, S: 0, E: Math.PI / 2, W: -Math.PI / 2 };
 const head = (a, b) => Math.atan2(b[0] - a[0], b[1] - a[1]);
 const BLOCKS = [
   { id: 's2', title: 'Scene 2 — night: Mara in, the men in, two shots, the men out',
-    state: { tv: true, props: ['notebook', 'beer'], stoolOver: true, flapUp: false },
+    state: { tv: true, props: ['notebook', 'beer'], stoolOver: true, flapUp: true, gateOpen: true },
     figures: [
       ['journalist', 'lie', 0.3, -6.15, Math.atan2(0.85, -0.5)],
       ['mara', 'crouch', -0.95, -6.8, HD.E],
@@ -803,6 +807,25 @@ function placeBlock(b) {
   if (b.id === 's2') { crateCarry.visible = true; crateCarry.position.set(0.9, 1.0, -8.72); }
 }
 
+// ---------------------------------------------------------------- shots: a set camera with the cast in place
+// The layout of one of the film's pictures, to remake it: who is where, from which camera, by which light
+// (the user, 15 Dec 2026: "maybe we need to add location for reporter for this image").
+const SHOTS = [
+  { id: 's2-waits', title: 'Scene 2 (nw_b49): the journalist waits on the far stool, his notebook and a flat beer in front of him',
+    cam: 'V1', light: 'night', state: { tv: true, flapUp: true, gateOpen: true, props: ['notebook', 'beer'] },
+    figures: [['journalist', 'sit', STOOL_X, STOOLS[5], HD.W]] },
+];
+function drawShot(s) {
+  setLight(s.light);
+  setState(s.state);
+  for (const [who, kind, x, z, hd, extra] of s.figures) pose(CAST[who], kind, x, z, hd, extra || {});
+  roof.visible = true; outside.visible = true; rain.visible = true; tall.visible = true;
+  const c = CAMS.find((v) => v.id === s.cam);
+  aimCam(c);
+  renderer.render(scene, cam);
+  current = { kind: 'shot', name: s.id, light: s.light, cam: c, camera: cam };
+}
+
 // ---------------------------------------------------------------- jobs
 let shot = 'stills';
 const LABELLED = [];   // anchors the sheet tools label (world points)
@@ -857,6 +880,7 @@ window.GB = {
     else if (shot === 'plan') drawPlan('plan');
     else if (shot === 'block') drawPlan('plan', BLOCKS[f]);
     else if (shot === 'over') drawOver(f === 1 ? 'day' : 'night');
+    else if (shot === 'shots') drawShot(SHOTS[f]);
     return renderer.domElement.toDataURL('image/png');
   },
   // what the sheet tools need to label the last frame: the anchors and the cameras projected to pixels
@@ -865,7 +889,7 @@ window.GB = {
     const out = { w: W, h: H, kind: current.kind, anchors: {}, cams: [] };
     for (const [k, p] of Object.entries(ANCHORS)) out.anchors[k] = project(p, c);
     for (const v of CAMS) out.cams.push({ id: v.id, name: v.name, what: v.what, mm: v.mm, pos: project(v.pos, c), target: project(v.target, c), world: { pos: v.pos, target: v.target } });
-    if (current.kind === 'still') Object.assign(out, { name: current.name, light: current.light, cam: current.cam.id, what: current.cam.what });
+    if (current.kind === 'still' || current.kind === 'shot') Object.assign(out, { name: current.name, light: current.light, cam: current.cam.id, what: current.cam.what });
     if (current.block) {
       const b = current.block;
       out.block = { id: b.id, title: b.title,
@@ -874,7 +898,7 @@ window.GB = {
         figures: b.figures.map(([who, kind, x, z]) => ({ who, kind, px: project([x, 0.02, z], c) })) };
     }
     // one metre on the plan, in pixels (for the scale bar)
-    if (current.kind !== 'still' && current.kind !== 'over') {
+    if (current.kind === 'plan' || current.kind === 'block') {
       const a = project([0, 0, 0], c), b2 = project([0, 0, -1], c);
       out.pxPerM = Math.hypot(b2[0] - a[0], b2[1] - a[1]);
       out.room = { corners: [[RX0, RZ1], [RX1, RZ1], [RX1, RZ0], [RX0, RZ0]].map(([x, z]) => project([x, 0, z], c)) };
@@ -883,7 +907,8 @@ window.GB = {
   },
   stills: () => STILLS.map((s, i) => ({ i, name: s.name, what: s.cam.what })),
   blocks: () => BLOCKS.map((b, i) => ({ i, id: b.id, title: b.title })),
-  info: () => ({ w: W, h: H, stills: STILLS.length, blocks: BLOCKS.length, cams: CAMS.map((c) => c.id + ' ' + c.name) }),
+  shots: () => SHOTS.map((s, i) => ({ i, id: s.id, title: s.title, cam: s.cam, light: s.light })),
+  info: () => ({ w: W, h: H, stills: STILLS.length, blocks: BLOCKS.length, shots: SHOTS.length, cams: CAMS.map((c) => c.id + ' ' + c.name) }),
 };
 setLight('night'); setState(EMPTY_NIGHT);
 window.GB.ready = true;
