@@ -25,8 +25,41 @@ fast they move and where the camera is; the cast heads and set pictures give the
 - Camera setups (`SHOTS`): `anim` (the animatic), `t6` (the T6 guide, 432 frames), `plan6` (its labelled plan), `cu` (close-up b24–b25, the guide), `plan` (top-down,
   labelled), and `oblique` (3D view with his eyeline to her). In the plan and oblique
   views, buildings are cut down to 2.3 m so the lane shows.
+- `s6.js` + `s6.html`: **scene 6, the interview room** (b118–b186, 205.21 s). Same units and
+  jointed `figure()` as the lane: the room (x -1.8..1.8, z -2.4..2.0, ceiling 2.5), the frosted
+  rain window with the tissue box on its sill, the ceiling tube, the grey table, two chairs,
+  Vera's pale-blue umbrella on her chair, and the props the scene turns on: paper cup of tea (and
+  its crushed self), the MISSING PERSON form with her handwriting, the pen, her wallet, Mara's
+  passport photo, the spill of tea, the tissue, his ISHIDA card. Vera sits at the west end
+  (screen left), Ishida at the east end (screen right). Their blocking runs continuously from
+  frame 0 to 4924: Ishida sets the cup down and sits (b119); the form and pen slide across and
+  she writes while he reads it upside down (b127–b129); the pen stops (b137); her wallet and the
+  photograph (b141); he squares the photo to the form (b145); she crumples the cup and the tea
+  runs across the table (b167); he slides his card over (b179); she stands, takes the umbrella
+  and leaves by the south door (b179); he wipes the spill, then puts the photo in his inside
+  pocket (b184–b185).
+- `s6/nw_s6.json`: the scene's **shot table, lines, captions and sound**, written from the
+  Festival Cut by `npx vite-node scripts/festival/animatic-track.ts nw_s6 scripts/festival/greybox/s6 --wav`.
+  That script is the single source for the scene-6 animatic's clock: which shot covers which
+  frames, where the 41 voice lines and 56 captions fall (the film's own lines, cues and timings),
+  and where the sfx and the ambience fall. Re-run it after any retime, re-voice or re-cut of the
+  scene; the script's keyframe times in `s6.js` (blocking) are tied to this cut's frames.
+- `s6/nw_s6-track.wav` (not kept in Git: `s6/*.wav` is ignored): the scene's sound mixed with
+  ffmpeg at the cut's own clip times, gains and fades, from the Festival Cut's `audioClips`
+  (voices level-matched, `loop-police-station.mp3` ambience across the whole scene,
+  paper-cup-crumple at 132.00 s, doors-close-softly at 195.83 s), peak-trimmed to -0.5 dB.
+- The scene 6 animatic (`anim` on `s6.html`, 4,925 frames = 205.21 s at 24 fps): the whole scene,
+  shot by shot on the Festival Cut's own clock, 35 fixed cameras (`SCAM_SPECS`, one per shot: the
+  wide in b118/b119/b147/b149/b163, the mid two-shots, the over-the-shoulder singles, the table
+  inserts and the close-ups), each shot labelled with its beat and action in the same black bar
+  as the scene 1 animatic. Muxed with the wav it is `takes/greybox-guides/s6-greybox-animatic.mp4`.
+  `GB.animCams()` lists the 35 cameras; `GB.frame(f)` returns the PNG (with the label bar) of any
+  frame. The `plan` shot renders the labelled room plan (`s6-room-plan.jpg`).
 - `render.cjs`: serves this folder, opens it in headless Chromium (SwiftShader WebGL, works
-  in a cloud session) and writes PNG frames. 96 frames take about 15 s.
+  in a cloud session) and writes PNG frames. 96 frames take about 15 s. `node render.cjs <shot>
+  <outDir> <frames> [page]`: the page is `index.html` (scene 1) unless given, e.g. `s6.html`.
+  In a cloud session `CHROMIUM_PATH` and `CHROMIUM_ARGS` can name a browser and extra flags
+  (e.g. the bundled Linux Chromium from `@sparticuz/chromium` with `LD_LIBRARY_PATH`).
 
 ```bash
 cd scripts/festival/greybox && npm install
@@ -36,6 +69,13 @@ node render.cjs plan frames/plan 95
 node render.cjs t6 frames/t6 0-431      # 18 s guide, about 70 s to render
 node render.cjs plan6 frames/plan6 150
 node render.cjs anim frames/anim 0-2611   # the scene 1 animatic, about 15 min
+
+# scene 6 (s6.html): build the shot table + sound track from the Festival Cut, then the animatic
+npx vite-node scripts/festival/animatic-track.ts nw_s6 scripts/festival/greybox/s6 --wav
+node render.cjs anim frames/anim6 0-4924 s6.html     # 4,925 frames, about 20 min
+node render.cjs plan frames/plan6 0 s6.html            # the labelled room plan
+ffmpeg -framerate 24 -i frames/anim6/f%04d.png -i s6/nw_s6-track.wav \
+  -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest s6-greybox-animatic.mp4
 ```
 In a cloud session `render.cjs` uses the pre-installed Chromium at `/opt/pw-browsers/chromium`.
 

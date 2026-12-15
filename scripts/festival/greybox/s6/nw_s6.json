@@ -1,0 +1,2293 @@
+{
+ "made": "2026-12-15",
+ "sceneId": "nw_s6",
+ "title": "6 — The interview room",
+ "fps": 24,
+ "filmStartFrame": 9831,
+ "frames": 4925,
+ "durationMs": 205208.3,
+ "shots": [
+  {
+   "index": 0,
+   "beatId": "nw_b118",
+   "mark": "6",
+   "number": 1,
+   "startFrame": 0,
+   "frames": 53,
+   "startMs": 0,
+   "picture": "/film/img/s6/51-the-interview-room.jpg",
+   "isVideo": false,
+   "board": "Small. A table, two chairs, a box of tissues nobody has touched in years. Rain on a frosted window.",
+   "text": "Small. A table, two chairs, a box of tissues nobody has touched in years. Rain on a frosted window.",
+   "captions": []
+  },
+  {
+   "index": 1,
+   "beatId": "nw_b119",
+   "mark": "6",
+   "number": 2,
+   "startFrame": 53,
+   "frames": 80,
+   "startMs": 2208.3,
+   "picture": "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-1.mp4",
+   "isVideo": true,
+   "board": "DETECTIVE ISHIDA (50s) sets a paper cup of tea in front of Vera. Gentle. Unhurried. Tired, in a way that looks like decency.",
+   "text": "DETECTIVE ISHIDA (50s) sets a paper cup of tea in front of Vera. Gentle. Unhurried. Tired, in a way that looks like decency.",
+   "captions": []
+  },
+  {
+   "index": 2,
+   "beatId": "nw_b120",
+   "mark": "6",
+   "number": 3,
+   "startFrame": 133,
+   "frames": 53,
+   "startMs": 5541.7,
+   "picture": "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-2.mp4",
+   "isVideo": true,
+   "board": "You must be cold.",
+   "text": "You must be cold.",
+   "captions": []
+  },
+  {
+   "index": 3,
+   "beatId": "nw_b121",
+   "mark": "6",
+   "number": 4,
+   "startFrame": 186,
+   "frames": 59,
+   "startMs": 7750,
+   "picture": "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-3.mp4",
+   "isVideo": true,
+   "board": "His English is excellent.",
+   "text": "His English is excellent.",
+   "captions": []
+  },
+  {
+   "index": 4,
+   "beatId": "nw_b122",
+   "mark": "6",
+   "number": 5,
+   "startFrame": 245,
+   "frames": 481,
+   "startMs": 10208.3,
+   "picture": "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-4.mp4",
+   "isVideo": true,
+   "board": "I speak Japanese.",
+   "text": "I speak Japanese.",
+   "captions": [
+    {
+     "speaker": "VERA",
+     "text": "I speak Japanese.",
+     "inFrame": 7,
+     "outFrame": 65,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "Of course. But this is a difficult thing.",
+     "inFrame": 65,
+     "outFrame": 145,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "It is easier in your own language.",
+     "inFrame": 145,
+     "outFrame": 210,
+     "isNarration": false
+    },
+    {
+     "speaker": "VERA",
+     "text": "The officer made a phone call the moment he had my sister's name.",
+     "inFrame": 223,
+     "outFrame": 315,
+     "isNarration": false
+    },
+    {
+     "speaker": "VERA",
+     "text": "Then you came.",
+     "inFrame": 315,
+     "outFrame": 343,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "A foreign passport. We like to take care with these things.",
+     "inFrame": 369,
+     "outFrame": 481,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "beatId": "nw_b127",
+   "mark": "6",
+   "number": 6,
+   "startFrame": 726,
+   "frames": 77,
+   "startMs": 30250,
+   "picture": "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-1.mp4",
+   "isVideo": true,
+   "board": "He slides a form across the table, and a pen. MISSING PERSON, in Japanese, with an English line beneath.",
+   "text": "He slides a form across the table, and a pen. MISSING PERSON, in Japanese, with an English line beneath.",
+   "captions": []
+  },
+  {
+   "index": 6,
+   "beatId": "nw_b128",
+   "mark": "6",
+   "number": 7,
+   "startFrame": 803,
+   "frames": 101,
+   "startMs": 33458.3,
+   "picture": "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-2.mp4",
+   "isVideo": true,
+   "board": "Name. Height. What she was wearing, if you know.",
+   "text": "Name. Height. What she was wearing, if you know.",
+   "captions": []
+  },
+  {
+   "index": 7,
+   "beatId": "nw_b129",
+   "mark": "6",
+   "number": 8,
+   "startFrame": 904,
+   "frames": 156,
+   "startMs": 37666.7,
+   "picture": "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-3.mp4",
+   "isVideo": true,
+   "board": "She fills it in. Her handwriting is fast and square. Ishida reads it upside down as she writes, without seeming to.",
+   "text": "She fills it in. Her handwriting is fast and square. Ishida reads it upside down as she writes, without seeming to.",
+   "captions": [
+    {
+     "speaker": "ISHIDA",
+     "text": "Voss. You grew up here?",
+     "inFrame": 33,
+     "outFrame": 116,
+     "isNarration": false
+    },
+    {
+     "speaker": "VERA",
+     "text": "Until I was nine.",
+     "inFrame": 116,
+     "outFrame": 156,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "beatId": "nw_b129~fc1",
+   "mark": "6",
+   "number": 9,
+   "startFrame": 1060,
+   "frames": 197,
+   "startMs": 44166.7,
+   "picture": "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-4.mp4",
+   "isVideo": true,
+   "board": "Ishida reads her form upside down as she answers.",
+   "text": "Ishida reads her form upside down as she answers.",
+   "captions": [
+    {
+     "speaker": "VERA",
+     "text": "Until I was nine.",
+     "inFrame": 0,
+     "outFrame": 6,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "And your parents? They are in America?",
+     "inFrame": 27,
+     "outFrame": 84,
+     "isNarration": false
+    },
+    {
+     "speaker": "VERA",
+     "text": "My mother is. My father died.",
+     "inFrame": 84,
+     "outFrame": 150,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "Here?",
+     "inFrame": 176,
+     "outFrame": 197,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "beatId": "nw_b129~fc2",
+   "mark": "6",
+   "number": 10,
+   "startFrame": 1257,
+   "frames": 190,
+   "startMs": 52375,
+   "picture": "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-5.mp4",
+   "isVideo": true,
+   "board": "She fills it in. Her handwriting is fast and square. Ishida reads it upside down as she writes, without seeming to.",
+   "text": "She fills it in. Her handwriting is fast and square. Ishida reads it upside down as she writes, without seeming to.",
+   "captions": [
+    {
+     "speaker": "ISHIDA",
+     "text": "Here?",
+     "inFrame": 0,
+     "outFrame": 8,
+     "isNarration": false
+    },
+    {
+     "speaker": "VERA",
+     "text": "Here. When I was a child.",
+     "inFrame": 8,
+     "outFrame": 65,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "I'm sorry. Did your sister ever talk about him?",
+     "inFrame": 65,
+     "outFrame": 171,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "beatId": "nw_b137",
+   "mark": "6",
+   "number": 11,
+   "startFrame": 1447,
+   "frames": 31,
+   "startMs": 60291.7,
+   "picture": "/film/img/s6/323-the-pen-stops.jpg",
+   "isVideo": false,
+   "board": "The pen stops.",
+   "text": "The pen stops.",
+   "captions": []
+  },
+  {
+   "index": 11,
+   "beatId": "nw_b137~fc1",
+   "mark": "6",
+   "number": 12,
+   "startFrame": 1478,
+   "frames": 81,
+   "startMs": 61583.3,
+   "picture": "/film/video/festival/lipsync-vera-she-was-four-she-doesn-t-remember-him.mp4",
+   "isVideo": true,
+   "board": "Vera: She was four. She doesn't remember him.",
+   "text": "Vera: She was four. She doesn't remember him.",
+   "captions": [
+    {
+     "speaker": "VERA",
+     "text": "She was four. She doesn't remember him.",
+     "inFrame": 5,
+     "outFrame": 81,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "beatId": "nw_b137~fc2",
+   "mark": "6",
+   "number": 13,
+   "startFrame": 1559,
+   "frames": 76,
+   "startMs": 64958.3,
+   "picture": "/film/img/s6/323-the-pen-stops.jpg",
+   "isVideo": false,
+   "board": "The pen stops.",
+   "text": "The pen stops.",
+   "captions": [
+    {
+     "speaker": "VERA",
+     "text": "She was four. She doesn't remember him.",
+     "inFrame": 0,
+     "outFrame": 1,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "A recent photograph?",
+     "inFrame": 30,
+     "outFrame": 76,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "beatId": "nw_b141",
+   "mark": "6",
+   "number": 14,
+   "startFrame": 1635,
+   "frames": 56,
+   "startMs": 68125,
+   "picture": "/film/video/festival/ltx-passport-photo.mp4",
+   "isVideo": true,
+   "board": "Vera takes her wallet from her bag.",
+   "text": "Vera takes her wallet from her bag.",
+   "captions": []
+  },
+  {
+   "index": 14,
+   "beatId": "nw_b141~fc1",
+   "mark": "6",
+   "number": 15,
+   "startFrame": 1691,
+   "frames": 134,
+   "startMs": 70458.3,
+   "picture": "/film/video/festival/lipsync-vera-she-gave-me-two.mp4",
+   "isVideo": true,
+   "board": "Vera: She gave me two when she renewed. In case.",
+   "text": "Vera: She gave me two when she renewed. In case.",
+   "captions": [
+    {
+     "speaker": "VERA",
+     "text": "She gave me two when she renewed. In case.",
+     "inFrame": 12,
+     "outFrame": 96,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "In case.",
+     "inFrame": 96,
+     "outFrame": 134,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "beatId": "nw_b145",
+   "mark": "6",
+   "number": 16,
+   "startFrame": 1825,
+   "frames": 96,
+   "startMs": 76041.7,
+   "picture": "/film/img/festival/s6/325-squared-to-the-corner-r1.jpg",
+   "isVideo": false,
+   "board": "He takes it by the edges. Looks at it a moment. Sets it on the form, squares it to the corner.",
+   "text": "He takes it by the edges. Looks at it a moment. Sets it on the form, squares it to the corner.",
+   "captions": [
+    {
+     "speaker": "ISHIDA",
+     "text": "When did you last see her?",
+     "inFrame": 46,
+     "outFrame": 96,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "beatId": "nw_b147",
+   "mark": "6",
+   "number": 17,
+   "startFrame": 1921,
+   "frames": 94,
+   "startMs": 80041.7,
+   "picture": "/film/img/s6/56-three-days-ago.jpg",
+   "isVideo": false,
+   "board": "Thursday. At my apartment. We had dinner.",
+   "text": "Thursday. At my apartment. We had dinner.",
+   "captions": []
+  },
+  {
+   "index": 17,
+   "beatId": "nw_b148",
+   "mark": "6",
+   "number": 18,
+   "startFrame": 2015,
+   "frames": 48,
+   "startMs": 83958.3,
+   "picture": "asset:recreated-uncut-148",
+   "isVideo": false,
+   "board": "And how did she seem?",
+   "text": "And how did she seem?",
+   "captions": []
+  },
+  {
+   "index": 18,
+   "beatId": "nw_b149",
+   "mark": "6",
+   "number": 19,
+   "startFrame": 2063,
+   "frames": 83,
+   "startMs": 85958.3,
+   "picture": "/film/img/s6/56-three-days-ago.jpg",
+   "isVideo": false,
+   "board": "Vera hesitates.",
+   "text": "Vera hesitates.",
+   "captions": [
+    {
+     "speaker": "VERA",
+     "text": "Normal.",
+     "inFrame": 35,
+     "outFrame": 83,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "beatId": "nw_b151",
+   "mark": "6",
+   "number": 20,
+   "startFrame": 2146,
+   "frames": 183,
+   "startMs": 89416.7,
+   "picture": "/film/img/s6/57-he-waits.jpg",
+   "isVideo": false,
+   "board": "Ishida waits, kindly, as if he knows there is more. She doesn't give it.",
+   "text": "Ishida waits, kindly, as if he knows there is more. She doesn't give it.",
+   "captions": [
+    {
+     "speaker": "ISHIDA",
+     "text": "Did she ever speak of your family?",
+     "inFrame": 42,
+     "outFrame": 95,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "Anything she had been thinking about?",
+     "inFrame": 95,
+     "outFrame": 152,
+     "isNarration": false
+    },
+    {
+     "speaker": "VERA",
+     "text": "No.",
+     "inFrame": 152,
+     "outFrame": 183,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 20,
+   "beatId": "nw_b151~fc1",
+   "mark": "6",
+   "number": 21,
+   "startFrame": 2329,
+   "frames": 92,
+   "startMs": 97041.7,
+   "picture": "/film/video/festival/lipsync-ishida-did-she-mention-kanda-friends-there-work.mp4",
+   "isVideo": true,
+   "board": "Ishida: Did she mention Kanda? Friends there? Work?",
+   "text": "Ishida: Did she mention Kanda? Friends there? Work?",
+   "captions": [
+    {
+     "speaker": "ISHIDA",
+     "text": "Did she mention Kanda? Friends there? Work?",
+     "inFrame": 0,
+     "outFrame": 92,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 21,
+   "beatId": "nw_b155",
+   "mark": "6",
+   "number": 22,
+   "startFrame": 2421,
+   "frames": 106,
+   "startMs": 100875,
+   "picture": "/film/video/festival/lipsync-vera-breaks-off.mp4",
+   "isVideo": true,
+   "board": "Kanda? No. Why —",
+   "text": "Kanda? No. Why —",
+   "captions": [
+    {
+     "speaker": "VERA",
+     "text": "Kanda? No. Why —",
+     "inFrame": 0,
+     "outFrame": 79,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 22,
+   "beatId": "nw_b157",
+   "mark": "6",
+   "number": 23,
+   "startFrame": 2527,
+   "frames": 123,
+   "startMs": 105291.7,
+   "picture": "/film/img/s6/157-the-shootings-in-kanda.jpg",
+   "isVideo": false,
+   "board": "The shootings. In Kanda. It was on the news.",
+   "text": "The shootings. In Kanda. It was on the news.",
+   "captions": [
+    {
+     "speaker": "VERA",
+     "text": "The shootings. In Kanda. It was on the news.",
+     "inFrame": 0,
+     "outFrame": 100,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 23,
+   "beatId": "nw_b157~fc1",
+   "mark": "6",
+   "number": 24,
+   "startFrame": 2650,
+   "frames": 44,
+   "startMs": 110416.7,
+   "picture": "/film/video/festival/lipsync-vera-is-she-hurt.mp4",
+   "isVideo": true,
+   "board": "Vera: Is she hurt?",
+   "text": "Vera: Is she hurt?",
+   "captions": [
+    {
+     "speaker": "VERA",
+     "text": "Is she hurt?",
+     "inFrame": 5,
+     "outFrame": 44,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 24,
+   "beatId": "nw_b157~fc2",
+   "mark": "6",
+   "number": 25,
+   "startFrame": 2694,
+   "frames": 74,
+   "startMs": 112250,
+   "picture": "/film/img/s6/157-the-shootings-in-kanda.jpg",
+   "isVideo": false,
+   "board": "The shootings. In Kanda. It was on the news.",
+   "text": "The shootings. In Kanda. It was on the news.",
+   "captions": [
+    {
+     "speaker": "VERA",
+     "text": "Is she hurt?",
+     "inFrame": 0,
+     "outFrame": 3,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "We have no reason to believe she is hurt.",
+     "inFrame": 3,
+     "outFrame": 74,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 25,
+   "beatId": "nw_b157~fc3",
+   "mark": "6",
+   "number": 26,
+   "startFrame": 2768,
+   "frames": 66,
+   "startMs": 115333.3,
+   "picture": "/film/video/festival/lipsync-vera-that-s-not-the-same-as-saying-she-isn-t.mp4",
+   "isVideo": true,
+   "board": "Vera: That's not the same as saying she isn't.",
+   "text": "Vera: That's not the same as saying she isn't.",
+   "captions": [
+    {
+     "speaker": "VERA",
+     "text": "That's not the same as saying she isn't.",
+     "inFrame": 0,
+     "outFrame": 66,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 26,
+   "beatId": "nw_b157~fc4",
+   "mark": "6",
+   "number": 27,
+   "startFrame": 2834,
+   "frames": 45,
+   "startMs": 118083.3,
+   "picture": "/film/img/s6/157-the-shootings-in-kanda.jpg",
+   "isVideo": false,
+   "board": "The shootings. In Kanda. It was on the news.",
+   "text": "The shootings. In Kanda. It was on the news.",
+   "captions": [
+    {
+     "speaker": "VERA",
+     "text": "That's not the same as saying she isn't.",
+     "inFrame": 0,
+     "outFrame": 3,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "Miss Voss —",
+     "inFrame": 3,
+     "outFrame": 45,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 27,
+   "beatId": "nw_b163",
+   "mark": "6",
+   "number": 28,
+   "startFrame": 2879,
+   "frames": 289,
+   "startMs": 119958.3,
+   "picture": "/film/video/festival/lipsync-vera-and-ishida-stop-saying-that-1.mp4",
+   "isVideo": true,
+   "board": "Is she dead?",
+   "text": "Is she dead?",
+   "captions": [
+    {
+     "speaker": "VERA",
+     "text": "Is she dead?",
+     "inFrame": 0,
+     "outFrame": 38,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "We have no reason to believe so.",
+     "inFrame": 59,
+     "outFrame": 122,
+     "isNarration": false
+    },
+    {
+     "speaker": "VERA",
+     "text": "Stop saying that.",
+     "inFrame": 139,
+     "outFrame": 179,
+     "isNarration": false
+    },
+    {
+     "speaker": "VERA",
+     "text": "Stop saying what you have no reason to believe and tell me what you know.",
+     "inFrame": 179,
+     "outFrame": 289,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 28,
+   "beatId": "nw_b167",
+   "mark": "6",
+   "number": 29,
+   "startFrame": 3168,
+   "frames": 85,
+   "startMs": 132000,
+   "picture": "/film/video/festival/lipsync-vera-and-ishida-stop-saying-that-2.mp4",
+   "isVideo": true,
+   "board": "The cup crumples in her fist. Hot tea runs over her fingers and onto the table, across the corner of the form. She doesn't seem to feel it.",
+   "text": "The cup crumples in her fist. Hot tea runs over her fingers and onto the table, across the corner of the form. She doesn't seem to feel it.",
+   "captions": []
+  },
+  {
+   "index": 29,
+   "beatId": "nw_b168",
+   "mark": "6",
+   "number": 30,
+   "startFrame": 3253,
+   "frames": 460,
+   "startMs": 135541.7,
+   "picture": "/film/img/retakes_2026_10_20/408-a-matter-between-criminal-groups-r1.jpg",
+   "isVideo": false,
+   "board": "What I know is that two men were killed in Kanda, and that it is a matter between criminal groups. And that your sister is a young woman who has not called her sister for three days. Those may be two separate things.",
+   "text": "What I know is that two men were killed in Kanda, and that it is a matter between criminal groups. And that your sister is a young woman who has not called her sister for three days. Those may be two separate things.",
+   "captions": [
+    {
+     "speaker": "ISHIDA",
+     "text": "What I know is that two men were killed in Kanda,",
+     "inFrame": 0,
+     "outFrame": 72,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "and that it is a matter between criminal groups.",
+     "inFrame": 72,
+     "outFrame": 148,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "And that your sister is a young woman who has not called her sister for three days.",
+     "inFrame": 148,
+     "outFrame": 273,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "Those may be two separate things.",
+     "inFrame": 273,
+     "outFrame": 328,
+     "isNarration": false
+    },
+    {
+     "speaker": "VERA",
+     "text": "May be.",
+     "inFrame": 348,
+     "outFrame": 380,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "May be.",
+     "inFrame": 380,
+     "outFrame": 411,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 30,
+   "beatId": "nw_b173",
+   "mark": "6",
+   "number": 31,
+   "startFrame": 3713,
+   "frames": 502,
+   "startMs": 154708.3,
+   "picture": "/film/img/s6/61-in-japanese.jpg",
+   "isVideo": false,
+   "board": "She is my sister. I have been calling her for days. If you know where she is, tell me.",
+   "text": "She is my sister. I have been calling her for days. If you know where she is, tell me.",
+   "captions": [
+    {
+     "speaker": "VERA",
+     "text": "She is my sister. I have been calling her for days.",
+     "inFrame": 0,
+     "outFrame": 90,
+     "isNarration": false
+    },
+    {
+     "speaker": "VERA",
+     "text": "If you know where she is, tell me.",
+     "inFrame": 90,
+     "outFrame": 153,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "I do not know where she is. That is the truth.",
+     "inFrame": 169,
+     "outFrame": 248,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "And if, on the off chance, she did see something she should not have,",
+     "inFrame": 286,
+     "outFrame": 522,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 31,
+   "beatId": "nw_b176",
+   "mark": "6",
+   "number": 32,
+   "startFrame": 4215,
+   "frames": 204,
+   "startMs": 175625,
+   "picture": "/film/img/s6/409-rain-on-the-frosted-window.jpg",
+   "isVideo": false,
+   "board": "Silence. Rain on the frosted window.",
+   "text": "Silence. Rain on the frosted window.",
+   "captions": [
+    {
+     "speaker": "ISHIDA",
+     "text": "Go home, Miss Voss. Keep your phone on. If she calls, call me first.",
+     "inFrame": 49,
+     "outFrame": 178,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "Any hour.",
+     "inFrame": 178,
+     "outFrame": 204,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 32,
+   "beatId": "nw_b179",
+   "mark": "6",
+   "number": 33,
+   "startFrame": 4419,
+   "frames": 304,
+   "startMs": 184125,
+   "picture": "/film/img/s6/62-the-card.jpg",
+   "isVideo": false,
+   "board": "He slides his card across the wet table. She looks at it. Then takes it. Stands. Picks up the blue umbrella.",
+   "text": "He slides his card across the wet table. She looks at it. Then takes it. Stands. Picks up the blue umbrella.",
+   "captions": [
+    {
+     "speaker": "VERA",
+     "text": "You would have told me if she was dead. Wouldn't you?",
+     "inFrame": 51,
+     "outFrame": 151,
+     "isNarration": false
+    },
+    {
+     "speaker": "ISHIDA",
+     "text": "Of course, I'm sure we will find her, you have my word.",
+     "inFrame": 171,
+     "outFrame": 281,
+     "isNarration": false
+    }
+   ]
+  },
+  {
+   "index": 33,
+   "beatId": "nw_b184",
+   "mark": "6",
+   "number": 34,
+   "startFrame": 4723,
+   "frames": 95,
+   "startMs": 196791.7,
+   "picture": "/film/img/s6/326-no-trace.jpg",
+   "isVideo": false,
+   "board": "Ishida sits alone a moment. He wipes the spilled tea from the table with the tissue, slowly, carefully, until there is no trace of it.",
+   "text": "Ishida sits alone a moment. He wipes the spilled tea from the table with the tissue, slowly, carefully, until there is no trace of it.",
+   "captions": []
+  },
+  {
+   "index": 34,
+   "beatId": "nw_b185",
+   "mark": "6",
+   "number": 35,
+   "startFrame": 4818,
+   "frames": 107,
+   "startMs": 200750,
+   "picture": "/film/img/s6/327-the-inside-pocket.jpg",
+   "isVideo": false,
+   "board": "Then he picks up the passport photo, dry at the edges, looks at Mara's face, and slides it into his inside pocket.",
+   "text": "Then he picks up the passport photo, dry at the edges, looks at Mara's face, and slides it into his inside pocket.",
+   "captions": []
+  }
+ ],
+ "lines": [
+  {
+   "speaker": "ISHIDA",
+   "text": "",
+   "startMs": 5351.7,
+   "endMs": 7180.7,
+   "voiceFile": "54-ishida-gently-you-must-be-cold.mp3"
+  },
+  {
+   "speaker": "VERA",
+   "text": "I speak Japanese.",
+   "startMs": 10493.3,
+   "endMs": 12523.3,
+   "voiceFile": "55-vera-coolly-i-speak-japanese-repaced.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "Of course. But this is a difficult thing.",
+   "startMs": 12936.3,
+   "endMs": 18566.3,
+   "voiceFile": "55-ishida-of-course-but-this-is-a-repaced.mp3"
+  },
+  {
+   "speaker": "VERA",
+   "text": "The officer made a phone call the moment he had my sister's name.",
+   "startMs": 19516.3,
+   "endMs": 24141.3,
+   "voiceFile": "55-vera-the-officer-looked-at-the-screen-repaced.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "A foreign passport. We like to take care with these things.",
+   "startMs": 25386.3,
+   "endMs": 29356.3,
+   "voiceFile": "55-ishida-nothing-is-wrong-we-just-like-repaced.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "",
+   "startMs": 33777.3,
+   "endMs": 37347.3,
+   "voiceFile": "321-ishida-name-height-what-she-was-wearing-repaced.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "Voss. You grew up here?",
+   "startMs": 38831.7,
+   "endMs": 41891.7,
+   "voiceFile": "322-ishida-voss-you-grew-up-here-repaced.mp3"
+  },
+  {
+   "speaker": "VERA",
+   "text": "Until I was nine.",
+   "startMs": 42509.7,
+   "endMs": 44102.7,
+   "voiceFile": "56-vera-until-i-was-nine-what-s.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "",
+   "startMs": 45286.7,
+   "endMs": 47646.7,
+   "voiceFile": "322-ishida-and-your-parents-they-are-in-repaced.mp3"
+  },
+  {
+   "speaker": "VERA",
+   "text": "",
+   "startMs": 47657.7,
+   "endMs": 50007.7,
+   "voiceFile": "322-vera-my-mother-is-my-father-died-repaced.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "",
+   "startMs": 51496.7,
+   "endMs": 52358.7,
+   "voiceFile": "322-ishida-here.mp3"
+  },
+  {
+   "speaker": "VERA",
+   "text": "",
+   "startMs": 52704.7,
+   "endMs": 54564.7,
+   "voiceFile": "322-vera-here-when-i-was-a-child-repaced.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "",
+   "startMs": 55102.7,
+   "endMs": 59075.7,
+   "voiceFile": "322-ishida-gently-i-m-sorry-pause-did-repaced.mp3"
+  },
+  {
+   "speaker": "VERA",
+   "text": "",
+   "startMs": 61591.7,
+   "endMs": 64464.7,
+   "voiceFile": "323-vera-evenly-she-was-four-she-doesn.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "",
+   "startMs": 66208.3,
+   "endMs": 67801.3,
+   "voiceFile": "324-ishida-a-recent-photograph.mp3"
+  },
+  {
+   "speaker": "VERA",
+   "text": "",
+   "startMs": 70758.3,
+   "endMs": 73945.3,
+   "voiceFile": "324-vera-she-gave-me-two-when-she.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "",
+   "startMs": 74458.3,
+   "endMs": 75712.3,
+   "voiceFile": "324-ishida-in-case.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "When did you last see her?",
+   "startMs": 77758.3,
+   "endMs": 79508.3,
+   "voiceFile": "56-ishida-when-did-you-last-see-your.mp3"
+  },
+  {
+   "speaker": "VERA",
+   "text": "",
+   "startMs": 80041.7,
+   "endMs": 83620.7,
+   "voiceFile": "56-vera-three-days-ago-at-my-apartment.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "",
+   "startMs": 83958.3,
+   "endMs": 85630.3,
+   "voiceFile": "57-ishida-and-how-did-she-seem.mp3"
+  },
+  {
+   "speaker": "VERA",
+   "text": "Normal.",
+   "startMs": 87216.7,
+   "endMs": 88888.7,
+   "voiceFile": "57-vera-hesitantly-normal.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "Did she ever speak of your family?",
+   "startMs": 91166.7,
+   "endMs": 95398.7,
+   "voiceFile": "57-ishida-did-she-ever-speak-of-your.mp3"
+  },
+  {
+   "speaker": "VERA",
+   "text": "No.",
+   "startMs": 95750,
+   "endMs": 96690,
+   "voiceFile": "57-vera-no.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "",
+   "startMs": 97041.7,
+   "endMs": 100541.7,
+   "voiceFile": "58-ishida-did-she-ever-mention-kanda-friends.mp3"
+  },
+  {
+   "speaker": "VERA",
+   "text": "Kanda? No. Why —",
+   "startMs": 100875,
+   "endMs": 103827,
+   "voiceFile": "58-vera-kanda-no-why.mp3"
+  },
+  {
+   "speaker": "VERA",
+   "text": "The shootings. In Kanda. It was on the news.",
+   "startMs": 105291.7,
+   "endMs": 109105.7,
+   "voiceFile": "58-vera-realising-the-shootings-in-kanda-it.mp3"
+  },
+  {
+   "speaker": "VERA",
+   "text": "",
+   "startMs": 110425,
+   "endMs": 111862,
+   "voiceFile": "58-vera-is-she-hurt.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "",
+   "startMs": 112375,
+   "endMs": 114987,
+   "voiceFile": "58-ishida-we-have-no-reason-to-believe.mp3"
+  },
+  {
+   "speaker": "VERA",
+   "text": "",
+   "startMs": 115333.3,
+   "endMs": 117867.3,
+   "voiceFile": "58-vera-that-s-not-the-same-as.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "",
+   "startMs": 118208.3,
+   "endMs": 119645.3,
+   "voiceFile": "59-ishida-miss-voss.mp3"
+  },
+  {
+   "speaker": "VERA",
+   "text": "Is she dead?",
+   "startMs": 119978.3,
+   "endMs": 121232.3,
+   "voiceFile": "59-vera-urgently-is-she-dead.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "We have no reason to believe so.",
+   "startMs": 122205.3,
+   "endMs": 124504.3,
+   "voiceFile": "59-ishida-no-reason-she-is-dead.mp3"
+  },
+  {
+   "speaker": "VERA",
+   "text": "Stop saying that.",
+   "startMs": 125741.3,
+   "endMs": 131601.3,
+   "voiceFile": "59-vera-angry-stop-saying-that-stop-saying-repaced.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "What I know is that two men were killed in Kanda,",
+   "startMs": 135541.7,
+   "endMs": 148890.7,
+   "voiceFile": "59-ishida-what-i-know-is-that-two.mp3"
+  },
+  {
+   "speaker": "VERA",
+   "text": "May be.",
+   "startMs": 149841.7,
+   "endMs": 150860.7,
+   "voiceFile": "60-vera-may-be.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "May be.",
+   "startMs": 151375,
+   "endMs": 152315,
+   "voiceFile": "60-ishida-may-be.mp3"
+  },
+  {
+   "speaker": "VERA",
+   "text": "She is my sister. I have been calling her for days.",
+   "startMs": 154508.3,
+   "endMs": 160568.3,
+   "voiceFile": "61-vera-low-controlled-she-is-my-sister.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "",
+   "startMs": 162553.3,
+   "endMs": 176868.3,
+   "voiceFile": "61-ishida-quietly-i-do-not-know-where.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "Go home, Miss Voss. Keep your phone on. If she calls, call me first.",
+   "startMs": 177666.7,
+   "endMs": 183805.7,
+   "voiceFile": "62-ishida-go-home-miss-voss-keep-your.mp3"
+  },
+  {
+   "speaker": "VERA",
+   "text": "You would have told me if she was dead. Wouldn't you?",
+   "startMs": 186050,
+   "endMs": 189864,
+   "voiceFile": "62-vera-you-would-have-told-me-if.mp3"
+  },
+  {
+   "speaker": "ISHIDA",
+   "text": "Of course, I'm sure we will find her, you have my word.",
+   "startMs": 191250,
+   "endMs": 195482,
+   "voiceFile": "62-ishida-of-course.mp3"
+  }
+ ],
+ "captions": [
+  {
+   "startFrame": 133,
+   "endFrame": 185,
+   "speaker": "ISHIDA",
+   "text": "You must be cold.",
+   "free": false
+  },
+  {
+   "startFrame": 252,
+   "endFrame": 310,
+   "speaker": "VERA",
+   "text": "I speak Japanese.",
+   "free": false
+  },
+  {
+   "startFrame": 310,
+   "endFrame": 390,
+   "speaker": "ISHIDA",
+   "text": "Of course. But this is a difficult thing.",
+   "free": false
+  },
+  {
+   "startFrame": 390,
+   "endFrame": 455,
+   "speaker": "ISHIDA",
+   "text": "It is easier in your own language.",
+   "free": false
+  },
+  {
+   "startFrame": 468,
+   "endFrame": 560,
+   "speaker": "VERA",
+   "text": "The officer made a phone call the moment he had my sister's name.",
+   "free": false
+  },
+  {
+   "startFrame": 560,
+   "endFrame": 588,
+   "speaker": "VERA",
+   "text": "Then you came.",
+   "free": false
+  },
+  {
+   "startFrame": 614,
+   "endFrame": 726,
+   "speaker": "ISHIDA",
+   "text": "A foreign passport. We like to take care with these things.",
+   "free": false
+  },
+  {
+   "startFrame": 803,
+   "endFrame": 904,
+   "speaker": "ISHIDA",
+   "text": "Name. Height. What she was wearing, if you know.",
+   "free": false
+  },
+  {
+   "startFrame": 937,
+   "endFrame": 1020,
+   "speaker": "ISHIDA",
+   "text": "Voss. You grew up here?",
+   "free": false
+  },
+  {
+   "startFrame": 1020,
+   "endFrame": 1060,
+   "speaker": "VERA",
+   "text": "Until I was nine.",
+   "free": false
+  },
+  {
+   "startFrame": 1060,
+   "endFrame": 1066,
+   "speaker": "VERA",
+   "text": "Until I was nine.",
+   "free": false
+  },
+  {
+   "startFrame": 1087,
+   "endFrame": 1144,
+   "speaker": "ISHIDA",
+   "text": "And your parents? They are in America?",
+   "free": false
+  },
+  {
+   "startFrame": 1144,
+   "endFrame": 1210,
+   "speaker": "VERA",
+   "text": "My mother is. My father died.",
+   "free": false
+  },
+  {
+   "startFrame": 1236,
+   "endFrame": 1257,
+   "speaker": "ISHIDA",
+   "text": "Here?",
+   "free": false
+  },
+  {
+   "startFrame": 1257,
+   "endFrame": 1265,
+   "speaker": "ISHIDA",
+   "text": "Here?",
+   "free": false
+  },
+  {
+   "startFrame": 1265,
+   "endFrame": 1322,
+   "speaker": "VERA",
+   "text": "Here. When I was a child.",
+   "free": false
+  },
+  {
+   "startFrame": 1322,
+   "endFrame": 1428,
+   "speaker": "ISHIDA",
+   "text": "I'm sorry. Did your sister ever talk about him?",
+   "free": false
+  },
+  {
+   "startFrame": 1483,
+   "endFrame": 1559,
+   "speaker": "VERA",
+   "text": "She was four. She doesn't remember him.",
+   "free": false
+  },
+  {
+   "startFrame": 1559,
+   "endFrame": 1560,
+   "speaker": "VERA",
+   "text": "She was four. She doesn't remember him.",
+   "free": false
+  },
+  {
+   "startFrame": 1589,
+   "endFrame": 1635,
+   "speaker": "ISHIDA",
+   "text": "A recent photograph?",
+   "free": false
+  },
+  {
+   "startFrame": 1703,
+   "endFrame": 1787,
+   "speaker": "VERA",
+   "text": "She gave me two when she renewed. In case.",
+   "free": false
+  },
+  {
+   "startFrame": 1787,
+   "endFrame": 1825,
+   "speaker": "ISHIDA",
+   "text": "In case.",
+   "free": false
+  },
+  {
+   "startFrame": 1871,
+   "endFrame": 1921,
+   "speaker": "ISHIDA",
+   "text": "When did you last see her?",
+   "free": false
+  },
+  {
+   "startFrame": 1921,
+   "endFrame": 2015,
+   "speaker": "VERA",
+   "text": "Thursday. At my apartment. We had dinner.",
+   "free": false
+  },
+  {
+   "startFrame": 2015,
+   "endFrame": 2063,
+   "speaker": "ISHIDA",
+   "text": "And how did she seem?",
+   "free": false
+  },
+  {
+   "startFrame": 2098,
+   "endFrame": 2146,
+   "speaker": "VERA",
+   "text": "Normal.",
+   "free": false
+  },
+  {
+   "startFrame": 2188,
+   "endFrame": 2241,
+   "speaker": "ISHIDA",
+   "text": "Did she ever speak of your family?",
+   "free": false
+  },
+  {
+   "startFrame": 2241,
+   "endFrame": 2298,
+   "speaker": "ISHIDA",
+   "text": "Anything she had been thinking about?",
+   "free": false
+  },
+  {
+   "startFrame": 2298,
+   "endFrame": 2329,
+   "speaker": "VERA",
+   "text": "No.",
+   "free": false
+  },
+  {
+   "startFrame": 2329,
+   "endFrame": 2421,
+   "speaker": "ISHIDA",
+   "text": "Did she mention Kanda? Friends there? Work?",
+   "free": false
+  },
+  {
+   "startFrame": 2421,
+   "endFrame": 2500,
+   "speaker": "VERA",
+   "text": "Kanda? No. Why —",
+   "free": false
+  },
+  {
+   "startFrame": 2527,
+   "endFrame": 2627,
+   "speaker": "VERA",
+   "text": "The shootings. In Kanda. It was on the news.",
+   "free": false
+  },
+  {
+   "startFrame": 2655,
+   "endFrame": 2694,
+   "speaker": "VERA",
+   "text": "Is she hurt?",
+   "free": false
+  },
+  {
+   "startFrame": 2694,
+   "endFrame": 2697,
+   "speaker": "VERA",
+   "text": "Is she hurt?",
+   "free": false
+  },
+  {
+   "startFrame": 2697,
+   "endFrame": 2768,
+   "speaker": "ISHIDA",
+   "text": "We have no reason to believe she is hurt.",
+   "free": false
+  },
+  {
+   "startFrame": 2768,
+   "endFrame": 2834,
+   "speaker": "VERA",
+   "text": "That's not the same as saying she isn't.",
+   "free": false
+  },
+  {
+   "startFrame": 2834,
+   "endFrame": 2837,
+   "speaker": "VERA",
+   "text": "That's not the same as saying she isn't.",
+   "free": false
+  },
+  {
+   "startFrame": 2837,
+   "endFrame": 2879,
+   "speaker": "ISHIDA",
+   "text": "Miss Voss —",
+   "free": false
+  },
+  {
+   "startFrame": 2879,
+   "endFrame": 2917,
+   "speaker": "VERA",
+   "text": "Is she dead?",
+   "free": false
+  },
+  {
+   "startFrame": 2938,
+   "endFrame": 3001,
+   "speaker": "ISHIDA",
+   "text": "We have no reason to believe so.",
+   "free": false
+  },
+  {
+   "startFrame": 3018,
+   "endFrame": 3058,
+   "speaker": "VERA",
+   "text": "Stop saying that.",
+   "free": false
+  },
+  {
+   "startFrame": 3058,
+   "endFrame": 3168,
+   "speaker": "VERA",
+   "text": "Stop saying what you have no reason to believe and tell me what you know.",
+   "free": false
+  },
+  {
+   "startFrame": 3253,
+   "endFrame": 3325,
+   "speaker": "ISHIDA",
+   "text": "What I know is that two men were killed in Kanda,",
+   "free": false
+  },
+  {
+   "startFrame": 3325,
+   "endFrame": 3401,
+   "speaker": "ISHIDA",
+   "text": "and that it is a matter between criminal groups.",
+   "free": false
+  },
+  {
+   "startFrame": 3401,
+   "endFrame": 3526,
+   "speaker": "ISHIDA",
+   "text": "And that your sister is a young woman who has not called her sister for three days.",
+   "free": false
+  },
+  {
+   "startFrame": 3526,
+   "endFrame": 3581,
+   "speaker": "ISHIDA",
+   "text": "Those may be two separate things.",
+   "free": false
+  },
+  {
+   "startFrame": 3601,
+   "endFrame": 3633,
+   "speaker": "VERA",
+   "text": "May be.",
+   "free": false
+  },
+  {
+   "startFrame": 3633,
+   "endFrame": 3664,
+   "speaker": "ISHIDA",
+   "text": "May be.",
+   "free": false
+  },
+  {
+   "startFrame": 3713,
+   "endFrame": 3803,
+   "speaker": "VERA",
+   "text": "She is my sister. I have been calling her for days.",
+   "free": false
+  },
+  {
+   "startFrame": 3803,
+   "endFrame": 3866,
+   "speaker": "VERA",
+   "text": "If you know where she is, tell me.",
+   "free": false
+  },
+  {
+   "startFrame": 3882,
+   "endFrame": 3961,
+   "speaker": "ISHIDA",
+   "text": "I do not know where she is. That is the truth.",
+   "free": true
+  },
+  {
+   "startFrame": 3999,
+   "endFrame": 4235,
+   "speaker": "ISHIDA",
+   "text": "And if, on the off chance, she did see something she should not have,",
+   "free": true
+  },
+  {
+   "startFrame": 4264,
+   "endFrame": 4393,
+   "speaker": "ISHIDA",
+   "text": "Go home, Miss Voss. Keep your phone on. If she calls, call me first.",
+   "free": false
+  },
+  {
+   "startFrame": 4393,
+   "endFrame": 4419,
+   "speaker": "ISHIDA",
+   "text": "Any hour.",
+   "free": true
+  },
+  {
+   "startFrame": 4470,
+   "endFrame": 4570,
+   "speaker": "VERA",
+   "text": "You would have told me if she was dead. Wouldn't you?",
+   "free": false
+  },
+  {
+   "startFrame": 4590,
+   "endFrame": 4700,
+   "speaker": "ISHIDA",
+   "text": "Of course, I'm sure we will find her, you have my word.",
+   "free": false
+  }
+ ],
+ "sounds": [
+  {
+   "id": "ac_amb_781",
+   "lane": "ambience",
+   "files": [
+    "/film/sfx/loop-police-station.mp3"
+   ],
+   "src": "file:/film/sfx/loop-police-station.mp3",
+   "startMs": -42750,
+   "endMs": 211458,
+   "gain": 0.65,
+   "loop": true,
+   "fadeInMs": 300,
+   "fadeOutMs": 300,
+   "inMs": 0,
+   "durationMs": 254208
+  },
+  {
+   "id": "ac_vox_51",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/54-ishida-gently-you-must-be-cold.mp3"
+   ],
+   "src": "/film/voice/s6/54-ishida-gently-you-must-be-cold.mp3",
+   "startMs": 5351.7,
+   "endMs": 7180.7,
+   "gain": 1.679,
+   "loop": false,
+   "fadeInMs": 12,
+   "fadeOutMs": 24,
+   "inMs": 0,
+   "durationMs": 1829
+  },
+  {
+   "id": "ac_vox_52",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/55-vera-coolly-i-speak-japanese-repaced.mp3"
+   ],
+   "src": "/film/voice/s6/55-vera-coolly-i-speak-japanese-repaced.mp3",
+   "startMs": 10493.3,
+   "endMs": 12523.3,
+   "gain": 0.75,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 2030
+  },
+  {
+   "id": "ac_vox_53",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/55-ishida-of-course-but-this-is-a-repaced.mp3"
+   ],
+   "src": "/film/voice/s6/55-ishida-of-course-but-this-is-a-repaced.mp3",
+   "startMs": 12936.3,
+   "endMs": 18566.3,
+   "gain": 1,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 5630
+  },
+  {
+   "id": "ac_vox_54",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/55-vera-the-officer-looked-at-the-screen-repaced.mp3"
+   ],
+   "src": "/film/voice/s6/55-vera-the-officer-looked-at-the-screen-repaced.mp3",
+   "startMs": 19516.3,
+   "endMs": 24141.3,
+   "gain": 1,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 4625
+  },
+  {
+   "id": "ac_vox_55",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/55-ishida-nothing-is-wrong-we-just-like-repaced.mp3"
+   ],
+   "src": "/film/voice/s6/55-ishida-nothing-is-wrong-we-just-like-repaced.mp3",
+   "startMs": 25386.3,
+   "endMs": 29356.3,
+   "gain": 1,
+   "loop": false,
+   "fadeInMs": 12,
+   "fadeOutMs": 24,
+   "inMs": 0,
+   "durationMs": 3970
+  },
+  {
+   "id": "ac_vox_56",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/321-ishida-name-height-what-she-was-wearing-repaced.mp3"
+   ],
+   "src": "/film/voice/s6/321-ishida-name-height-what-she-was-wearing-repaced.mp3",
+   "startMs": 33777.3,
+   "endMs": 37347.3,
+   "gain": 0.822,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 3570
+  },
+  {
+   "id": "ac_vox_57",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/322-ishida-voss-you-grew-up-here-repaced.mp3"
+   ],
+   "src": "/film/voice/s6/322-ishida-voss-you-grew-up-here-repaced.mp3",
+   "startMs": 38831.7,
+   "endMs": 41891.7,
+   "gain": 1,
+   "loop": false,
+   "fadeInMs": 12,
+   "fadeOutMs": 24,
+   "inMs": 0,
+   "durationMs": 3060
+  },
+  {
+   "id": "ac_vox_58",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/56-vera-until-i-was-nine-what-s.mp3"
+   ],
+   "src": "/film/voice/s6/56-vera-until-i-was-nine-what-s.mp3",
+   "startMs": 42509.7,
+   "endMs": 44102.7,
+   "gain": 0.776,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 1593
+  },
+  {
+   "id": "ac_vox_59",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/322-ishida-and-your-parents-they-are-in-repaced.mp3"
+   ],
+   "src": "/film/voice/s6/322-ishida-and-your-parents-they-are-in-repaced.mp3",
+   "startMs": 45286.7,
+   "endMs": 47646.7,
+   "gain": 1,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 2360
+  },
+  {
+   "id": "ac_vox_60",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/322-vera-my-mother-is-my-father-died-repaced.mp3"
+   ],
+   "src": "/film/voice/s6/322-vera-my-mother-is-my-father-died-repaced.mp3",
+   "startMs": 47657.7,
+   "endMs": 50007.7,
+   "gain": 0.832,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 2350
+  },
+  {
+   "id": "ac_vox_61",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/322-ishida-here.mp3"
+   ],
+   "src": "/film/voice/s6/322-ishida-here.mp3",
+   "startMs": 51496.7,
+   "endMs": 52358.7,
+   "gain": 1,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 862
+  },
+  {
+   "id": "ac_vox_62",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/322-vera-here-when-i-was-a-child-repaced.mp3"
+   ],
+   "src": "/film/voice/s6/322-vera-here-when-i-was-a-child-repaced.mp3",
+   "startMs": 52704.7,
+   "endMs": 54564.7,
+   "gain": 1,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 1860
+  },
+  {
+   "id": "ac_vox_63",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/322-ishida-gently-i-m-sorry-pause-did-repaced.mp3"
+   ],
+   "src": "/film/voice/s6/322-ishida-gently-i-m-sorry-pause-did-repaced.mp3",
+   "startMs": 55102.7,
+   "endMs": 59075.7,
+   "gain": 1.216,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 3973
+  },
+  {
+   "id": "ac_vox_64",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/323-vera-evenly-she-was-four-she-doesn.mp3"
+   ],
+   "src": "/film/voice/s6/323-vera-evenly-she-was-four-she-doesn.mp3",
+   "startMs": 61591.7,
+   "endMs": 64464.7,
+   "gain": 1,
+   "loop": false,
+   "fadeInMs": 12,
+   "fadeOutMs": 24,
+   "inMs": 0,
+   "durationMs": 2873
+  },
+  {
+   "id": "ac_vox_65",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/324-ishida-a-recent-photograph.mp3"
+   ],
+   "src": "/film/voice/s6/324-ishida-a-recent-photograph.mp3",
+   "startMs": 66208.3,
+   "endMs": 67801.3,
+   "gain": 1,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 1593
+  },
+  {
+   "id": "ac_vox_66",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/324-vera-she-gave-me-two-when-she.mp3"
+   ],
+   "src": "/film/voice/s6/324-vera-she-gave-me-two-when-she.mp3",
+   "startMs": 70758.3,
+   "endMs": 73945.3,
+   "gain": 0.822,
+   "loop": false,
+   "fadeInMs": 12,
+   "fadeOutMs": 24,
+   "inMs": 0,
+   "durationMs": 3187
+  },
+  {
+   "id": "ac_vox_67",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/324-ishida-in-case.mp3"
+   ],
+   "src": "/film/voice/s6/324-ishida-in-case.mp3",
+   "startMs": 74458.3,
+   "endMs": 75712.3,
+   "gain": 1,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 1254
+  },
+  {
+   "id": "ac_vox_68",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/56-ishida-when-did-you-last-see-your.mp3"
+   ],
+   "src": "/film/voice/s6/56-ishida-when-did-you-last-see-your.mp3",
+   "startMs": 77758.3,
+   "endMs": 79508.3,
+   "gain": 0.841,
+   "loop": false,
+   "fadeInMs": 12,
+   "fadeOutMs": 24,
+   "inMs": 0,
+   "durationMs": 1750
+  },
+  {
+   "id": "ac_vox_69",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/56-vera-three-days-ago-at-my-apartment.mp3"
+   ],
+   "src": "/film/voice/s6/56-vera-three-days-ago-at-my-apartment.mp3",
+   "startMs": 80041.7,
+   "endMs": 83620.7,
+   "gain": 1,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 3579
+  },
+  {
+   "id": "ac_vox_70",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/57-ishida-and-how-did-she-seem.mp3"
+   ],
+   "src": "/film/voice/s6/57-ishida-and-how-did-she-seem.mp3",
+   "startMs": 83958.3,
+   "endMs": 85630.3,
+   "gain": 1,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 1672
+  },
+  {
+   "id": "ac_vox_71",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/57-vera-hesitantly-normal.mp3"
+   ],
+   "src": "/film/voice/s6/57-vera-hesitantly-normal.mp3",
+   "startMs": 87216.7,
+   "endMs": 88888.7,
+   "gain": 0.708,
+   "loop": false,
+   "fadeInMs": 12,
+   "fadeOutMs": 24,
+   "inMs": 0,
+   "durationMs": 1672
+  },
+  {
+   "id": "ac_vox_72",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/57-ishida-did-she-ever-speak-of-your.mp3"
+   ],
+   "src": "/film/voice/s6/57-ishida-did-she-ever-speak-of-your.mp3",
+   "startMs": 91166.7,
+   "endMs": 95398.7,
+   "gain": 1,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 4232
+  },
+  {
+   "id": "ac_vox_73",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/57-vera-no.mp3"
+   ],
+   "src": "/film/voice/s6/57-vera-no.mp3",
+   "startMs": 95750,
+   "endMs": 96690,
+   "gain": 1,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 940
+  },
+  {
+   "id": "ac_vox_74",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/58-ishida-did-she-ever-mention-kanda-friends.mp3"
+   ],
+   "src": "/film/voice/s6/58-ishida-did-she-ever-mention-kanda-friends.mp3",
+   "startMs": 97041.7,
+   "endMs": 100541.7,
+   "gain": 0.794,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 3500
+  },
+  {
+   "id": "ac_vox_75",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/58-vera-kanda-no-why.mp3"
+   ],
+   "src": "/film/voice/s6/58-vera-kanda-no-why.mp3",
+   "startMs": 100875,
+   "endMs": 103827,
+   "gain": 1,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 2952
+  },
+  {
+   "id": "ac_vox_76",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/58-vera-realising-the-shootings-in-kanda-it.mp3"
+   ],
+   "src": "/film/voice/s6/58-vera-realising-the-shootings-in-kanda-it.mp3",
+   "startMs": 105291.7,
+   "endMs": 109105.7,
+   "gain": 0.684,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 3814
+  },
+  {
+   "id": "ac_vox_77",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/58-vera-is-she-hurt.mp3"
+   ],
+   "src": "/film/voice/s6/58-vera-is-she-hurt.mp3",
+   "startMs": 110425,
+   "endMs": 111862,
+   "gain": 1.318,
+   "loop": false,
+   "fadeInMs": 12,
+   "fadeOutMs": 24,
+   "inMs": 0,
+   "durationMs": 1437
+  },
+  {
+   "id": "ac_vox_78",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/58-ishida-we-have-no-reason-to-believe.mp3"
+   ],
+   "src": "/film/voice/s6/58-ishida-we-have-no-reason-to-believe.mp3",
+   "startMs": 112375,
+   "endMs": 114987,
+   "gain": 0.767,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 2612
+  },
+  {
+   "id": "ac_vox_79",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/58-vera-that-s-not-the-same-as.mp3"
+   ],
+   "src": "/film/voice/s6/58-vera-that-s-not-the-same-as.mp3",
+   "startMs": 115333.3,
+   "endMs": 117867.3,
+   "gain": 1,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 2534
+  },
+  {
+   "id": "ac_vox_80",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/59-ishida-miss-voss.mp3"
+   ],
+   "src": "/film/voice/s6/59-ishida-miss-voss.mp3",
+   "startMs": 118208.3,
+   "endMs": 119645.3,
+   "gain": 0.822,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 1437
+  },
+  {
+   "id": "ac_vox_81",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/59-vera-urgently-is-she-dead.mp3"
+   ],
+   "src": "/film/voice/s6/59-vera-urgently-is-she-dead.mp3",
+   "startMs": 119978.3,
+   "endMs": 121232.3,
+   "gain": 0.708,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 1254
+  },
+  {
+   "id": "ac_vox_82",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/59-ishida-no-reason-she-is-dead.mp3"
+   ],
+   "src": "/film/voice/s6/59-ishida-no-reason-she-is-dead.mp3",
+   "startMs": 122205.3,
+   "endMs": 124504.3,
+   "gain": 0.733,
+   "loop": false,
+   "fadeInMs": 12,
+   "fadeOutMs": 24,
+   "inMs": 0,
+   "durationMs": 2299
+  },
+  {
+   "id": "ac_vox_83",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/59-vera-angry-stop-saying-that-stop-saying-repaced.mp3"
+   ],
+   "src": "/film/voice/s6/59-vera-angry-stop-saying-that-stop-saying-repaced.mp3",
+   "startMs": 125741.3,
+   "endMs": 131601.3,
+   "gain": 0.646,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 5860
+  },
+  {
+   "id": "ac_sfx_84",
+   "lane": "sfx",
+   "files": [
+    "/film/sfx/paper-cup-crumple.mp3"
+   ],
+   "src": "/film/sfx/paper-cup-crumple.mp3",
+   "startMs": 132000,
+   "endMs": 134064,
+   "gain": 0.8,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 2064
+  },
+  {
+   "id": "ac_vox_85",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/59-ishida-what-i-know-is-that-two.mp3"
+   ],
+   "src": "/film/voice/s6/59-ishida-what-i-know-is-that-two.mp3",
+   "startMs": 135541.7,
+   "endMs": 148890.7,
+   "gain": 0.841,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 13349
+  },
+  {
+   "id": "ac_vox_86",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/60-vera-may-be.mp3"
+   ],
+   "src": "/film/voice/s6/60-vera-may-be.mp3",
+   "startMs": 149841.7,
+   "endMs": 150860.7,
+   "gain": 0.676,
+   "loop": false,
+   "fadeInMs": 12,
+   "fadeOutMs": 24,
+   "inMs": 0,
+   "durationMs": 1019
+  },
+  {
+   "id": "ac_vox_87",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/60-ishida-may-be.mp3"
+   ],
+   "src": "/film/voice/s6/60-ishida-may-be.mp3",
+   "startMs": 151375,
+   "endMs": 152315,
+   "gain": 0.832,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 940
+  },
+  {
+   "id": "ac_vox_88",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/61-vera-low-controlled-she-is-my-sister.mp3"
+   ],
+   "src": "/film/voice/s6/61-vera-low-controlled-she-is-my-sister.mp3",
+   "startMs": 154508.3,
+   "endMs": 160568.3,
+   "gain": 1.567,
+   "loop": false,
+   "fadeInMs": 12,
+   "fadeOutMs": 24,
+   "inMs": 0,
+   "durationMs": 6060
+  },
+  {
+   "id": "ac_vox_89",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/61-ishida-quietly-i-do-not-know-where.mp3"
+   ],
+   "src": "/film/voice/s6/61-ishida-quietly-i-do-not-know-where.mp3",
+   "startMs": 162553.3,
+   "endMs": 176868.3,
+   "gain": 1,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 14315
+  },
+  {
+   "id": "ac_vox_90",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/62-ishida-go-home-miss-voss-keep-your.mp3"
+   ],
+   "src": "/film/voice/s6/62-ishida-go-home-miss-voss-keep-your.mp3",
+   "startMs": 177666.7,
+   "endMs": 183805.7,
+   "gain": 1,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 6139
+  },
+  {
+   "id": "ac_vox_91",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/62-vera-you-would-have-told-me-if.mp3"
+   ],
+   "src": "/film/voice/s6/62-vera-you-would-have-told-me-if.mp3",
+   "startMs": 186050,
+   "endMs": 189864,
+   "gain": 0.804,
+   "loop": false,
+   "fadeInMs": 12,
+   "fadeOutMs": 24,
+   "inMs": 0,
+   "durationMs": 3814
+  },
+  {
+   "id": "ac_vox_92",
+   "lane": "voice",
+   "files": [
+    "/film/voice/s6/62-ishida-of-course.mp3"
+   ],
+   "src": "/film/voice/s6/62-ishida-of-course.mp3",
+   "startMs": 191250,
+   "endMs": 195482,
+   "gain": 1,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 4232
+  },
+  {
+   "id": "ac_sfx_93",
+   "lane": "sfx",
+   "files": [
+    "/film/sfx/doors-close-softly.mp3"
+   ],
+   "src": "/film/sfx/doors-close-softly.mp3",
+   "startMs": 195833.3,
+   "endMs": 200901.3,
+   "gain": 0.6,
+   "loop": false,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "inMs": 0,
+   "durationMs": 5068
+  },
+  {
+   "id": "ac_amb_782",
+   "lane": "ambience",
+   "files": [
+    "/film/sfx/loop-police-station.mp3",
+    "/film/sfx/police-radio-low.mp3"
+   ],
+   "src": "file:/film/sfx/loop-police-station.mp3+file:/film/sfx/police-radio-low.mp3",
+   "startMs": 205208.3,
+   "endMs": 227875,
+   "gain": 0.65,
+   "loop": true,
+   "fadeInMs": 300,
+   "fadeOutMs": 300,
+   "inMs": 0,
+   "durationMs": 22666.666667
+  }
+ ]
+}
