@@ -27,6 +27,24 @@ export interface CutOptions {
   preservePerCutEdits?: boolean;
 }
 
+export interface OverlayClip {
+  id: string;
+  /** Starting frame on the timeline (0-based, inclusive). */
+  startFrame: number;
+  /** Duration in frames (>= MIN_CLIP_FRAMES). */
+  durationFrames: number;
+  /** Media reference: `/film/img/...`, `video:/film/video/...`, `asset:...`, `video:asset:...`, or `gradient:...`. */
+  picture: string;
+  /** Optional display label / note. */
+  label?: string;
+  /** When `picture` is a `video:` clip, play its built-in audio track while this clip is active in a gap. */
+  videoAudioEnabled?: boolean;
+  /** Built-in video audio volume in [0, 1] (defaults to 1). */
+  videoAudioVolume?: number;
+  /** Optional trim offset into the source video in frames (0-based, defaults to 0). */
+  inFrame?: number;
+}
+
 export interface StoryLike extends AnyRecord {
   id?: string;
   title?: string;
@@ -36,6 +54,8 @@ export interface StoryLike extends AnyRecord {
   markers?: NoteMarker[];
   captionStyle?: CaptionStyle;
   cutOptions?: CutOptions;
+  /** Second row of video/image keyframes (V2 Fill). Plays wherever the primary Video row has a gap. */
+  overlayClips?: OverlayClip[];
 }
 
 export interface SceneLike extends AnyRecord {
@@ -125,6 +145,10 @@ export interface BeatLike extends AnyRecord {
   silent?: boolean;
   durationFrames?: number;
   animation?: BeatAnimation;
+  /** When `background` is a `video:` clip, play its built-in audio track during playback/export. */
+  videoAudioEnabled?: boolean;
+  /** Built-in video audio volume in [0, 1] (defaults to 1). */
+  videoAudioVolume?: number;
 }
 
 export interface ProjectAsset {
@@ -533,6 +557,9 @@ export function collectMediaReferences(
       visitCinematic(beat.cinematic);
     }
   }
+  for (const overlay of story.overlayClips ?? []) {
+    add(overlay.picture);
+  }
   for (const clip of audioClips ?? []) {
     if (!clip.src) continue;
     for (const part of clip.src.split("+")) {
@@ -576,6 +603,7 @@ export function collectImageReferences(story: StoryLike, assets: ProjectAsset[] 
     });
     if (scene.credits && Array.isArray(scene.credits.montage)) scene.credits.montage.forEach(add);
   });
+  (story.overlayClips ?? []).forEach((overlay) => add(overlay.picture));
   assets.filter((asset) => asset.type === "image").forEach((asset) => imageRefs.add(`asset:${asset.id}`));
   return [...imageRefs];
 }

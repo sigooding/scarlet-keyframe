@@ -82,6 +82,8 @@ export interface CinematicPreviewProps {
   incomingPresetFrame?: number;
   incomingShotKeyId?: string;
   videoLevel?: number;
+  /** True when the current frame is being supplied by a V2 Fill clip inside a V1 gap. */
+  overlayActive?: boolean;
   resolveMedia: (value: string | undefined) => string | undefined;
   playing: boolean;
   /** How fast the transport plays forward (1, 2, …); 0 while stopped, scrubbing or shuttling back. A video shot
@@ -176,6 +178,7 @@ export function CinematicPreview({
   incomingPresetFrame,
   incomingShotKeyId,
   videoLevel = 1,
+  overlayActive = false,
   resolveMedia,
   playing,
   playRate,
@@ -587,6 +590,7 @@ export function CinematicPreview({
       data-testid="cinematic-preview"
       data-aspect-framing={effectiveAspectFraming}
       data-gap={frame.beat.gap ? "true" : undefined}
+      data-overlay-active={overlayActive ? "true" : undefined}
       data-transition-kind={transition?.kind || "none"}
       data-transition-progress={transition ? p.toFixed(4) : undefined}
       data-placing-point={isPlacingPoint ? "true" : undefined}
@@ -901,6 +905,8 @@ export function CinematicPreview({
                 resolveMedia={resolveMedia}
                 playRate={renderMode ? 0 : (playRate ?? (playing ? 1 : 0))}
                 lightCopies={!renderMode}
+                videoLevel={clampedVideoLevel}
+                renderMode={renderMode}
                 soundOn={item.shotSoundOn}
                 plateTestId={item.plateTestId}
                 forceUncropped={item.forceUncropped}
@@ -1482,6 +1488,11 @@ export function CinematicPreview({
           </span>
         </div>
       )}
+      {overlayActive && !renderMode && (
+        <div className="cin-overlay-active-badge" data-testid="viewer-overlay-badge">
+          V2 FILL
+        </div>
+      )}
 
       {/* Top-left Ken Burns & Instant Cut-Compare controls */}
       {!renderMode && !isFullscreen && (onToggleKenBurns || onToggleCompare || onChangeCompareTarget) && (
@@ -1743,6 +1754,8 @@ function ShotLayer({
   resolveMedia,
   playRate = 0,
   lightCopies = false,
+  videoLevel = 1,
+  renderMode = false,
   soundOn,
   plateTestId,
   forceUncropped = false,
@@ -1765,6 +1778,9 @@ function ShotLayer({
   playRate?: number;
   /** Play the editor's light copy of a clip and show its first-frame still while it loads (never on the render page). */
   lightCopies?: boolean;
+  /** Video track mix level [0, 1] (0 when muted or another track is soloed). */
+  videoLevel?: number;
+  renderMode?: boolean;
   soundOn: boolean;
   plateTestId: string;
   forceUncropped?: boolean;
@@ -1792,19 +1808,28 @@ function ShotLayer({
   const isGradient = picture.startsWith("gradient:");
   const videoValue = picture.startsWith("video:") ? picture.slice(6) : "";
   const clipSrc = videoValue ? resolveMedia(videoValue) : undefined;
+  const videoAudioEnabled = Boolean(frame.beat.videoAudioEnabled);
+  const rawVideoAudioVolume = Number(frame.beat.videoAudioVolume);
+  const videoAudioVolume = clamp01(Number.isFinite(rawVideoAudioVolume) ? rawVideoAudioVolume : 1);
+  const effectiveVideoVolume = clamp01(videoAudioVolume * clamp01(videoLevel));
   useVideoCopies(); // re-render when the light copies arrive
-  // While editing, the viewer plays the clip's light copy (960 px, a keyframe every half second) when one is ready:
-  // the 1080p clips mostly carry one keyframe, so each jump into them decoded the clip from its start.
-  const videoSrc = clipSrc && lightCopies ? proxyFor(clipSrc) : clipSrc;
+  // While editing, muted clips play the light copy (960 px, keyframe every half second, NO audio track `-an`).
+  // Clips with `videoAudioEnabled` play the original `clipSrc` so their built-in audio track is actually heard!
+  const videoSrc = clipSrc && lightCopies && !videoAudioEnabled ? proxyFor(clipSrc) : clipSrc;
   const videoPoster = clipSrc && lightCopies ? posterFor(clipSrc) : undefined;
   const plateUrl = isGradient ? picture : imageSrc || storyboardGradient(picture);
   // A speed ramp bends the clip's clock, so it is stepped frame by frame even while playing.
   const nativeRate = playRate > 0 && !speedRamp ? playRate : 0;
+  const wantVideoAudio = Boolean(
+    videoAudioEnabled && soundOn && !renderMode && effectiveVideoVolume > 0 && nativeRate > 0,
+  );
   const lastJumpAtRef = useRef(0);
 
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid || !videoSrc) return;
+    vid.muted = !wantVideoAudio;
+    vid.volume = effectiveVideoVolume;
     // A shot that outlasts its clip holds the clip's last frame, never jumps back to its first: the preview and the
     // export (which renders through this) show the same picture. Half a film frame short of the end lands inside the
     // last frame at any frame rate a take comes in.
@@ -1851,7 +1876,7 @@ function ShotLayer({
     if (vid.readyState >= 1) return;
     vid.addEventListener("loadedmetadata", seek, { once: true });
     return () => vid.removeEventListener("loadedmetadata", seek);
-  }, [remappedLocalFrame, videoSrc, nativeRate]);
+  }, [remappedLocalFrame, videoSrc, nativeRate, wantVideoAudio, effectiveVideoVolume]);
 
   // Keyframes are the sole camera: Scarlet Reel presets & CSS film-grade animations never run on the plate.
   const effectiveCinematic = useMemo<Record<string, any>>(
@@ -2061,12 +2086,14 @@ function ShotLayer({
           src={videoSrc}
           poster={videoPoster}
           data-clip-src={clipSrc}
+          data-video-audio={videoAudioEnabled ? "on" : "off"}
+          data-video-volume={effectiveVideoVolume.toFixed(2)}
           style={{
             transform: plateTransform,
             animation: "none",
             transition: "none",
           }}
-          muted
+          muted={!wantVideoAudio}
           playsInline
           preload="auto"
         />
