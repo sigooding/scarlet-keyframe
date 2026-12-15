@@ -402,63 +402,66 @@ const spill = [[0.22, 0.05, 0x9aa3b4], [-0.18, 0.2, 0xb7b0a2], [0.05, -0.26, 0x7
 const phone = box(0.075, 0.15, 0.012, 0, -0.1, 0.03, glow(0xcfe3ff), { parent: mara6.wristR });
 const key = box(0.035, 0.06, 0.012, 0, 0, 0, glow(0xf4cf4f), { parent: T6 });
 
+const sOf6 = track([[0, 0], [48, 0], [62, 0.45, 'i'], [92, L6 - 0.25, 'lin'], [100, L6, 'o']]);   // metres along her path
+const hurry6 = track([[0, 0], [48, 0], [54, 0.55, 'io'], [62, 1, 'io'], [93, 1], [100, 0, 'io']]);   // a frightened hurry, not a sprint
 function poseMara6(f) {
   const m = mara6;
-  const s = L6 * span(f, 22, 50), runAmt = span(f, 22, 27) * (1 - span(f, 44, 50));
-  const k = span(f, 46, 60);                                            // kneel amount
+  // still while the car goes (f0-29), leans out to look (f29-48), steps out (f48-62), hurries to him, kneels (f96-110)
+  const s = sOf6(f), runAmt = hurry6(f);
+  const k = span(f, 96, 110);                                            // kneel amount
   const p = along6(s);
   m.root.position.copy(p);
-  let h = f < 22 ? H_LOOK : s < L1 ? H1 : H2;
-  if (f >= 19 && f < 26) h = mixv(H_LOOK, H1, span(f, 19, 26));
+  let h = f < 48 ? H_LOOK : s < L1 ? H1 : H2;
+  if (f >= 46 && f < 54) h = mixv(H_LOOK, H1, span(f, 46, 54));
   if (s > L1 - 0.3 && s < L1 + 0.3) h = mixv(H1, H2, clamp01((s - L1 + 0.3) / 0.6));
-  h = mixv(h, HK, span(f, 44, 56));
+  h = mixv(h, HK, span(f, 92, 104));
   m.root.rotation.y = h;
-  const ph = 2 * Math.PI * s / 1.5;
+  const ph = 2 * Math.PI * s / 1.2;
   // legs: running gait, then onto her knees
   const thigh = -0.15 * k, kneeB = (Math.PI / 2 + 0.12) * k;
-  m.hips.position.y = mixv(m.legLen + 0.03 * runAmt * (Math.abs(Math.cos(ph)) - 0.5), m.thighLen + 0.06, k);
-  m.legL.rotation.x = mixv(-0.75 * runAmt * Math.sin(ph), thigh, k);
-  m.legR.rotation.x = mixv(0.75 * runAmt * Math.sin(ph), thigh, k);
-  m.kneeL.rotation.x = mixv(0.05 + 1.0 * runAmt * Math.max(0, Math.sin(ph + 1.2)), kneeB, k);
-  m.kneeR.rotation.x = mixv(0.05 + 1.0 * runAmt * Math.max(0, -Math.sin(ph + 1.2)), kneeB, k);
+  m.hips.position.y = mixv(m.legLen + 0.02 * runAmt * (Math.abs(Math.cos(ph)) - 0.5), m.thighLen + 0.06, k);
+  m.legL.rotation.x = mixv(-0.5 * runAmt * Math.sin(ph), thigh, k);
+  m.legR.rotation.x = mixv(0.5 * runAmt * Math.sin(ph), thigh, k);
+  m.kneeL.rotation.x = mixv(0.05 + 0.65 * runAmt * Math.max(0, Math.sin(ph + 1.2)), kneeB, k);
+  m.kneeR.rotation.x = mixv(0.05 + 0.65 * runAmt * Math.max(0, -Math.sin(ph + 1.2)), kneeB, k);
   // body: still in the doorway, leaning to watch the car go; runs; leans over him; a little closer for "Have what?"
-  const lean = mixv(0.05 + 0.06 * span(f, 4, 14) * (1 - span(f, 20, 24)) + 0.28 * runAmt, 0.5 + 0.08 * span(f, 312, 330), k);
+  const lean = mixv(0.05 + 0.12 * span(f, 29, 40) * (1 - span(f, 46, 54)) + 0.15 * runAmt, 0.5 + 0.08 * span(f, 328, 346), k);
   m.spine.rotation.set(lean, 0, 0);
   // arms
-  const toPocket = span(f, 127, 146) * (1 - span(f, 146, 162));         // right hand to her coat pocket…
-  const phoneUp = span(f, 150, 170) * (1 - span(f, 200, 214));          // …and the phone up in front of her
+  const toPocket = span(f, 160, 176) * (1 - span(f, 176, 190));         // right hand to her coat pocket…
+  const phoneUp = span(f, 182, 198) * (1 - span(f, 226, 238));          // …and the phone up in front of her
   const onHim = k * (1 - toPocket) * (1 - phoneUp);
-  const recv = span(f, 206, 216);                                        // left hand turns up for the key
-  const grip = span(f, 230, 242);
-  const swingR = 0.6 * runAmt * Math.sin(ph), idleR = -0.4 * (1 - runAmt) * (1 - k);   // standing: hand on the strap
+  const recv = span(f, 231, 241);                                        // left hand turns up for the key
+  const grip = span(f, 255, 267);
+  const swingR = 0.4 * runAmt * Math.sin(ph), idleR = -0.4 * (1 - runAmt) * (1 - k);   // standing: hand on the strap
   m.shoulderR.rotation.set(mixv(swingR + idleR, -1.05, onHim) - 0.1 * toPocket - 0.75 * phoneUp, 0, 0.1 + 0.2 * phoneUp);
-  m.elbowR.rotation.x = mixv(mixv(-0.9 * (1 - runAmt) * (1 - k) - 1.3 * runAmt, -0.45, onHim) - 0.5 * toPocket, -1.75, phoneUp);
+  m.elbowR.rotation.x = mixv(mixv(-0.9 * (1 - runAmt) * (1 - k) - 0.9 * runAmt, -0.45, onHim) - 0.5 * toPocket, -1.75, phoneUp);
   m.wristR.rotation.x = 0.25 * phoneUp + 0.08 * phoneUp * Math.sin(f / 3);
-  m.shoulderL.rotation.set(mixv(-0.6 * runAmt * Math.sin(ph) - 0.1, mixv(-0.95, -1.05, recv), k), 0, mixv(-0.06, -0.12, k));
-  m.elbowL.rotation.x = mixv(-0.25 - 1.2 * runAmt, mixv(-0.45, -0.6, recv) + 0.2 * grip, k);
+  m.shoulderL.rotation.set(mixv(-0.4 * runAmt * Math.sin(ph) - 0.1, mixv(-0.95, -1.05, recv), k), 0, mixv(-0.06, -0.12, k));
+  m.elbowL.rotation.x = mixv(-0.25 - 0.8 * runAmt, mixv(-0.45, -0.6, recv) + 0.2 * grip, k);
   m.wristL.rotation.y = 2.6 * recv;                                    // palm up
   m.wristL.rotation.x = -0.3 * recv;
   // head: watches the road, then him; the phone; back to him; bewildered tilt
-  const atPhone = span(f, 166, 174) * (1 - span(f, 196, 206));
-  m.neck.rotation.y = f < 22 ? 0.05 + 0.1 * span(f, 4, 16) : mixv(0, -0.22, k) + 0.08 * Math.sin(f / 9) * k * (1 - atPhone);
-  m.head.rotation.x = mixv(0.05, 0.42, k) - 0.12 * atPhone + 0.06 * span(f, 206, 214);
-  m.head.rotation.z = 0.12 * span(f, 318, 338);                        // a bewildered tilt on "Have what?"
+  const atPhone = span(f, 196, 204) * (1 - span(f, 220, 230));
+  m.neck.rotation.y = f < 48 ? 0.05 + 0.15 * span(f, 29, 40) : mixv(0, -0.22, k) + 0.08 * Math.sin(f / 9) * k * (1 - atPhone);
+  m.head.rotation.x = mixv(0.05, 0.42, k) - 0.12 * atPhone + 0.06 * span(f, 231, 239);
+  m.head.rotation.z = 0.12 * span(f, 334, 354);                        // a bewildered tilt on "Have what?"
   const ey = mixv(0.1, -0.12, k), ep = mixv(0.0, 0.25, k);
   m.eyeL.rotation.set(ep, ey, 0); m.eyeR.rotation.set(ep, ey, 0);
-  m.browL.position.y = m.browR.position.y = 0.168 + 0.012 * span(f, 314, 322);
+  m.browL.position.y = m.browR.position.y = 0.168 + 0.012 * span(f, 330, 338);
   // the bag on her right hip slides off at f33 and spills where it lands
   m.root.updateMatrixWorld(true);
   const onHip = new THREE.Vector3(-0.27, 0.92, -0.04).applyMatrix4(m.root.matrixWorld);
-  if (f < 33) { bag.position.copy(onHip); bag.rotation.set(0, h, 0.15); }
+  if (f < 72) { bag.position.copy(onHip); bag.rotation.set(0, h, 0.15); }
   else {
-    const p33 = new THREE.Vector3(-0.27, 0.92, -0.04).applyMatrix4(new THREE.Matrix4().compose(along6(L6 * span(33, 22, 50)), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, H1, 0)), new THREE.Vector3(1, 1, 1)));
-    const land = new THREE.Vector3(p33.x - 0.12, 0.06, p33.z - 0.18), t = clamp01((f - 33) / 8);
+    const p33 = new THREE.Vector3(-0.27, 0.92, -0.04).applyMatrix4(new THREE.Matrix4().compose(along6(sOf6(72)), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, H1, 0)), new THREE.Vector3(1, 1, 1)));
+    const land = new THREE.Vector3(p33.x - 0.12, 0.06, p33.z - 0.18), t = clamp01((f - 72) / 8);
     bag.position.set(mixv(p33.x, land.x, t), mixv(p33.y, land.y, t * t), mixv(p33.z, land.z, t));
     bag.rotation.set(1.3 * t, H1 + 0.4 * t, 0.15 + 0.9 * t);
-    spill.forEach((o) => { const u = span(f, 40, 47, 'o'); o.visible = f >= 40; o.position.set(land.x + o.dx * u, 0.02, land.z + o.dz * u); o.rotation.y = o.dx * 7; });
+    spill.forEach((o) => { const u = span(f, 79, 86, 'o'); o.visible = f >= 79; o.position.set(land.x + o.dx * u, 0.02, land.z + o.dz * u); o.rotation.y = o.dx * 7; });
   }
-  if (f < 40) spill.forEach((o) => { o.visible = false; });
-  phone.visible = f >= 150;
+  if (f < 79) spill.forEach((o) => { o.visible = false; });
+  phone.visible = f >= 182;
 }
 
 function poseSakai6(f) {
@@ -467,43 +470,43 @@ function poseSakai6(f) {
   s.root.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
   s.legL.rotation.set(0, 0, 0.07); s.legR.rotation.set(0, 0, -0.05);
   s.kneeL.rotation.x = 0.12; s.kneeR.rotation.x = 0.05;
-  s.spine.rotation.set(0.02 * Math.sin(2 * Math.PI * f / 70) * (1 - span(f, 360, 380)), 0, 0); // shallow breathing, then none
+  s.spine.rotation.set(0.02 * Math.sin(2 * Math.PI * f / 70) * (1 - span(f, 370, 388)), 0, 0); // shallow breathing, then none
   // left hand (north side, towards her) pressed to his chest; it brings out the key and closes her fingers on it
-  const give = span(f, 208, 224) * (1 - span(f, 300, 330)), press = span(f, 224, 240);
+  const give = span(f, 233, 249) * (1 - span(f, 318, 345)), press = span(f, 249, 265);
   s.shoulderL.rotation.set(mixv(-0.3, -0.5, give), 0, mixv(-0.45, -0.62, give));
   s.elbowL.rotation.x = mixv(-2.6, -1.6 + 0.12 * press, give);
   s.wristL.rotation.x = mixv(0.1, -0.25, give);
   s.shoulderR.rotation.set(-0.12, 0, -0.32);                           // right arm lies on the street, palm down
   s.elbowR.rotation.x = -0.15;
   // head: face up, turns to her as she kneels; slowly back as he goes; still
-  const toHer = span(f, 52, 72) * (1 - span(f, 352, 380, 'io'));
-  s.neck.rotation.y = 0.62 * toHer + 0.04 * Math.sin(f / 11) * toHer * (1 - span(f, 300, 340));
+  const toHer = span(f, 100, 118) * (1 - span(f, 362, 386, 'io'));
+  s.neck.rotation.y = 0.62 * toHer + 0.04 * Math.sin(f / 11) * toHer * (1 - span(f, 318, 350));
   s.head.rotation.x = -0.1 - 0.06 * toHer;
   const ey = 0.35 * toHer, ep = -0.15 * toHer;
   s.eyeL.rotation.set(ep, ey, 0); s.eyeR.rotation.set(ep, ey, 0);
-  s.browL.position.y = s.browR.position.y = 0.168 + 0.008 * span(f, 246, 252) * (1 - span(f, 300, 320));
+  s.browL.position.y = s.browR.position.y = 0.168 + 0.008 * span(f, 274, 280) * (1 - span(f, 316, 330));
   // the key: in his hand from f200, in her palm from f236
   s.root.updateMatrixWorld(true); mara6.root.updateMatrixWorld(true);
-  key.visible = f >= 200;
-  const holder = f < 236 ? s.wristL : mara6.wristL;
+  key.visible = f >= 225;
+  const holder = f < 261 ? s.wristL : mara6.wristL;
   key.position.set(0, -0.08, 0.025).applyMatrix4(holder.matrixWorld);
   key.quaternion.setFromRotationMatrix(holder.matrixWorld);
 }
 
 const T6CAMS = [   // [first frame, position, target, lens mm, name]
   [0,   [0.75, 1.62, -15.8], [-0.75, 0.75, -9.4], 28, 'S1 wide from beside the doorway, looking south'],
-  [62,  [-0.15, 0.55, -8.15], [-0.7, 0.6, -10.65], 30, 'S2 low two-shot from the south, looking north'],
-  [208, [0.22, 0.98, -9.72], [-0.5, 0.45, -10.2], 40, 'S3 close on their hands: the key'],
-  [244, [-0.45, 0.8, -10.3], [-0.74, 0.14, -10.12], 40, 'S4 her point of view: close on him from just in front of her face; he looks up at her, just past the lens'],
-  [310, [-0.66, 0.27, -10.16], [-0.6, 0.98, -10.38], 40, 'S5 his point of view: close on her from beside his head; she looks down at him, just past the lens'],
-  [383, [-0.45, 0.8, -10.3], [-0.74, 0.14, -10.12], 55, 'S6 her point of view again, tighter: he is gone'],
+  [110, [-0.15, 0.55, -8.15], [-0.7, 0.6, -10.65], 30, 'S2 low two-shot from the south, looking north'],
+  [233, [0.22, 0.98, -9.72], [-0.5, 0.45, -10.2], 40, 'S3 close on their hands: the key'],
+  [266, [-0.45, 0.8, -10.3], [-0.74, 0.14, -10.12], 40, 'S4 her point of view: close on him from just in front of her face; he looks up at her, just past the lens'],
+  [326, [-0.66, 0.27, -10.16], [-0.6, 0.98, -10.38], 40, 'S5 his point of view: close on her from beside his head; she looks down at him, just past the lens'],
+  [388, [-0.45, 0.8, -10.3], [-0.74, 0.14, -10.12], 55, 'S6 her point of view again, tighter: he is gone'],
 ];
 function camT6(f) {
   let c = T6CAMS[0]; for (const x of T6CAMS) if (f >= x[0]) c = x;
   cam.fov = lensFov(c[3]); cam.position.set(...c[1]); cam.lookAt(...c[2]); cam.updateProjectionMatrix();
 }
 function poseT6(f) {
-  car.position.set(2.0 + 0.016 * f * f, 0, 3.2); car.visible = f < 40;
+  car.position.set(1.5 + 0.009 * f * f, 0, 3.2); car.visible = f < 45;
   poseSakai6(f); poseMara6(f); poseSakai6(f);
 }
 function planLabels6() {
