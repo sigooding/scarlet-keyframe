@@ -5270,10 +5270,10 @@
    "offsetMs": 6727
   },
   "ac_vox_15": {
-   "offsetMs": 1716.667
+   "offsetMs": 1607
   },
   "ac_vox_16": {
-   "offsetMs": 4458.333
+   "offsetMs": 3769
   }
  },
  "voiceGainDb": {
@@ -6166,8 +6166,8 @@
     },
     {
      "from": 35,
-     "to": 196,
-     "picture": "video:/film/video/festival/lipsync-oldman-and-mara-dont-let-them-have.mp4",
+     "to": 200,
+     "picture": "video:/film/video/festival/lipsync-oldman-and-mara-dont-let-them-have-t6-1.mp4",
      "text": "Old man: Don't let them have... Mara: Have what?"
     }
    ]
@@ -7948,16 +7948,16 @@
     }
    ]
   },
-  "/film/video/festival/lipsync-oldman-and-mara-dont-let-them-have.mp4": {
+  "/film/video/festival/lipsync-oldman-and-mara-dont-let-them-have-t6-1.mp4": {
    "shot": "nw_b42~fc1",
    "lines": [
     {
      "voice": "/film/voice/s1/15-oldman-strained-don-t-let-them-have.mp3",
-     "atMs": 258
+     "atMs": 149
     },
     {
      "voice": "/film/voice/s1/15-mara-bewildered-have-what-i-don-t.mp3",
-     "atMs": 3000
+     "atMs": 2311
     }
    ]
   },
@@ -9308,15 +9308,15 @@
    "captions": [
     {
      "text": "Don't let them have it.",
-     "inFrame": 46,
-     "outFrame": 107,
+     "inFrame": 43,
+     "outFrame": 90,
      "speaker": "OLD MAN",
      "isNarration": false
     },
     {
      "text": "Have what? I don't —",
-     "inFrame": 107,
-     "outFrame": 174,
+     "inFrame": 90,
+     "outFrame": 157,
      "speaker": "MARA",
      "isNarration": false
     }
@@ -9377,7 +9377,7 @@
   "nw_b1722": 50,
   "nw_b1723": 51,
   "nw_b39": 233,
-  "nw_b42": 196
+  "nw_b42": 200
  },
  "lCuts": [
   "ac_vox_656"
@@ -9514,7 +9514,7 @@
   "nw_b411": 216,
   "nw_b417": 78,
   "nw_b42": 35,
-  "nw_b42~fc1": 161,
+  "nw_b42~fc1": 165,
   "nw_b430": 282,
   "nw_b437": 111,
   "nw_b439": 157,
