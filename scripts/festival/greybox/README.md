@@ -5,6 +5,40 @@ blocking and camera reference (`reference_videos`). The idea comes from the "reh
 in grey boxes first" method: simple shapes show where people stand, where they look, how
 fast they move and where the camera is; the cast heads and set pictures give the look.
 
+## Why and how we use it (the user's notes, 15 Dec 2026)
+
+The user kept these as the reasons for building scenes in grey boxes, and the way to use them:
+
+1. **Continuity across takes.** One model keeps every take of a place consistent: left and right, the 180° line,
+   and where props and bodies lie. That's exactly what broke in take 5, where his body vanished.
+   *How:* pose the model at the start and end of each take and put those frames and the overhead plan on the take
+   sheet. The next take's guide starts from the last one's end state, for example Sakai lying head west at
+   (−0.73, −10.1) and the bag behind the crates.
+2. **Plans and shot lists.** Labelled top-down plans like the T6 plan can be rendered automatically for every
+   scene, for the take sheets and for the user to mark up.
+   *How:* a `plan` job per scene (like `plan6`), with each figure, mark and camera labelled. Keep it in
+   `takes/greybox-guides/` and pass it to `take-sheet.ts` with `--ref`.
+3. **Reusing sets.** A set built once serves every later scene there. A day version or a different weather is a
+   small change to the lighting.
+   *How:* one file per place, next to `lane.js`. A later scene there reuses it and changes only the light, the
+   weather and the props.
+4. **Action and stunts.** For fights, chases, a car pulling away or the shooting (T4), the guide fixes the timing
+   and paths, which is where video models guess worst.
+   *How:* keyframe the action on the film's clock, render a guide no longer than the take, and give it to HappyWan
+   as the blocking and camera reference (`reference_videos`). The guide is billed for its own length.
+5. **Animatic and pitch reels.** Grey-box passes of whole sequences can be timed against the film's voice tracks as
+   a moving animatic, at no credit cost.
+   *How:* the `anim` job (scene 1), with `shot-voice-track.ts` for the sound and the shots' subtitles. Each shot
+   acts out its beat's narration loosely; what reads on screen comes first (the user: "loosly use the beats
+   narrattion", "visual more important"). Props never pop in or out between shots: a phone goes into a pocket
+   before the note comes out.
+6. **Start and end frames.** A rendered frame can set the composition for a still or a video's first frame, so cuts
+   between takes match.
+   *How:* render the frame at the cut from the shot's camera, give it to image generation with the set and cast
+   pictures as the composition, and use the result as the board or the take's first frame.
+
+## What is here
+
 - `lane.js`: scene 1's Kanda backstreet. The lane runs north to south, x = east,
   z = south, in metres. It has the barbershop and Mara's doorway on the west side, crates
   and a scooter, the vending machine on the east corner, the telegraph pole and lamp, the
