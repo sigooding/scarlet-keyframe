@@ -17,7 +17,8 @@ scene.background = new THREE.Color(BG);
 scene.fog = new THREE.Fog(BG, 22, 80);
 
 // Flat, even light so shapes read clearly. Only figures, poles and props cast shadows.
-scene.add(new THREE.HemisphereLight(0xe6e9ee, 0x3c3f44, 1.7));
+const hemi = new THREE.HemisphereLight(0xe6e9ee, 0x3c3f44, 1.7);
+scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffffff, 1.3);
 sun.position.set(6, 30, -7);
 sun.target.position.set(0, 0, -15);
@@ -111,6 +112,7 @@ for (const zc of [-9.75, -8.65]) { const wh = cyl(0.21, 0.21, 0.1, -1.55, 0.21, 
 box(0.75, 1.83, 1.0, HW - 0.38, 0.915, -1.8, 0xa7aaae, { cast: true });
 box(0.02, 1.35, 0.82, HW - 0.765, 1.05, -1.8, glow(0xf2f6ff));
 cyl(0.2, 0.18, 0.6, HW - 0.3, 0.3, -0.95, 0x74777b);                             // wire bin
+box(0.05, 1.1, 1.0, HW - 0.06, 6.6, -1.4, glow(0xffd28f));                       // b8: high up, one lit window, a radio behind it
 
 // Telegraph pole with the street lamp, east edge of the lane.
 const POLE = [1.95, -6.0];
@@ -132,8 +134,8 @@ wire([POLE[0] - 0.7, 8.2, POLE[1]], [-HW, 7.0, -2], 0.3);
 
 // The bar at the north end: a lit amber sign.
 box(20, 8, 6, 0, 4, NORTH - 3, bmat(0x85888c), { parent: buildings });
-box(1.0, 2.1, 0.1, -0.9, 1.05, NORTH + 0.02, 0x3d4045);
-box(1.3, 0.45, 0.12, -0.9, 2.75, NORTH + 0.08, glow(0xffb45c));
+box(1.0, 2.1, 0.1, -0.9, 1.05, NORTH + 0.02, glow(0x8a5a2c));                    // its door, lit amber from inside
+box(2.0, 0.6, 0.12, -0.9, 2.75, NORTH + 0.08, glow(0xffb45c));
 
 // Across the road (south side): guard rail with a gap at the crossing, crossing lights, houses, lamps.
 for (const s of [-1, 1]) {
@@ -196,11 +198,10 @@ function figure({ height, coat, skin = 0xbfbfbf, legs, kind }) {
   r.neck = new THREE.Group(); r.neck.position.y = torsoLen; r.spine.add(r.neck);
   add(new THREE.CylinderGeometry(0.05, 0.056, 0.06, 12), skin, r.neck, 0, 0.02, 0);
   r.head = new THREE.Group(); r.head.position.y = 0.025; r.neck.add(r.head);
-  add(new THREE.SphereGeometry(0.115, 24, 18), kind === 'man' ? 0x3a3c40 : skin, r.head, 0, 0.118, 0);
+  add(new THREE.SphereGeometry(0.115, 24, 18), kind === 'man' ? 0x1b1c1f : skin, r.head, 0, 0.118, 0);
   // no nose, eyes or brows on show (the user: "we don't need noses and such fine details"): a flat darker patch
   // on the front of the head says which way the face points. The eye and brow groups stay (hidden) for the poses.
-  const face = add(new THREE.SphereGeometry(0.08, 16, 10), kind === 'man' ? 0x5a5d61 : 0x8a8d91, r.head, 0, 0.11, 0.075);
-  face.scale.set(1, 1.05, 0.5);
+  if (kind !== 'man') add(new THREE.SphereGeometry(0.08, 16, 10), 0x8a8d91, r.head, 0, 0.11, 0.075).scale.set(1, 1.05, 0.5);
   const nose = add(new THREE.ConeGeometry(0.021, 0.052, 12), skin, r.head, 0, 0.1, 0.122);
   nose.rotation.x = Math.PI / 2; nose.visible = false;
   for (const [k, s] of [['L', 1], ['R', -1]]) {
@@ -211,10 +212,8 @@ function figure({ height, coat, skin = 0xbfbfbf, legs, kind }) {
     r['brow' + k] = add(new THREE.BoxGeometry(0.045, 0.009, 0.012), 0x45484c, r.head, s * 0.044, 0.168, 0.108);
     r['brow' + k].visible = false;
   }
-  if (kind === 'man') {                                                            // a hood and cap, no face to read
-    const hood = add(new THREE.SphereGeometry(0.135, 20, 12), 0x222427, r.head, 0, 0.13, -0.03);
-    hood.scale.set(1, 1.05, 1.05);
-    add(new THREE.BoxGeometry(0.2, 0.016, 0.09), 0x1c1e21, r.head, 0, 0.215, 0.12).rotation.x = 0.12;
+  if (kind === 'man') {   // a black balaclava (the user, 15 Dec 2026: "make sure prompted as wearing balaclavas"): one pale eye slit
+    add(new THREE.BoxGeometry(0.11, 0.026, 0.04), 0x8d9095, r.head, 0, 0.142, 0.1);
   } else if (kind === 'sakai') {                                                   // flat cap
     const crown = add(new THREE.SphereGeometry(0.126, 24, 12), 0x75787c, r.head, 0, 0.206, -0.004);
     crown.scale.set(1.0, 0.42, 1.06);
@@ -224,6 +223,7 @@ function figure({ height, coat, skin = 0xbfbfbf, legs, kind }) {
     const top = add(new THREE.SphereGeometry(0.124, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.55), 0xd2cfc6, r.head, 0, 0.122, -0.01);
     top.rotation.x = -0.25;
     add(new THREE.BoxGeometry(0.24, 0.3, 0.07), 0xd2cfc6, r.head, 0, 0.0, -0.085);
+    add(new THREE.BoxGeometry(0.03, 0.05, 0.065), glow(0xd8262b), r.head, -0.118, 0.17, -0.01);   // the red bird clip, right side
   }
   return r;
 }
