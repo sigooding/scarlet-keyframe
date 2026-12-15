@@ -19,7 +19,7 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 | [`greybox-guides/`](#greybox-guides) | 3 | 3.4 MB | 15 Dec 2026 | Grey-box guides (rough 3D rehearsals given to HappyWan as its blocking and camera reference) and the 3D street plan of scene 1's lane. Made with `scripts/festival/greybox/`. |
 | [`happywan-batch/`](#happywan-batch) | 2 | 37.5 MB | 12 Dec 2026 | HappyWan takes from the 12 Dec 2026 batch that the film doesn't hold whole. The other six are in the film whole, so they aren't kept twice. |
 | [`happywan-scene-1/`](#happywan-scene-1) | 2 | 22.5 MB | 13 Dec 2026 | The scene 1 redo's HappyWan takes (the opening street, made from a map of the lane, its two views and the cast heads) that the film doesn't hold whole. Takes 1, 2 and 7 are in the film whole. |
-| [`scene-1-previous/`](#scene-1-previous) | 9 | 22.7 MB | Nov 2026 | Scene 1's earlier clips, taken out of the film when the redo's takes replaced them (13 Dec 2026). |
+| [`scene-1-previous/`](#scene-1-previous) | 10 | 25.2 MB | Nov 2026 | Scene 1's earlier clips, taken out of the film when the redo's takes replaced them (13 and 15 Dec 2026). |
 | [`happywan-inn/`](#happywan-inn) | 3 | 60.7 MB | 12 Dec 2026 | The roadside inn's HappyWan takes, made from the empty rooms and the cast (Route 2), that the film doesn't hold whole. The inn's other takes are in the film whole, so they aren't kept twice. |
 | [`happywan-tests/`](#happywan-tests) | 7 | 83.4 MB | 12 Dec 2026 | HappyWan's first takes, of scene 98 (the rooftop), and two Nano Banana 3 pictures made for them. None is in the film yet: they're waiting for the user's verdict. |
 | [`minimax-batch-5/`](#minimax-batch-5) | 8 | 84.4 MB | 7 Dec 2026 | MiniMax H3 takes sent to the user for review in December 2026, still waiting for a verdict. None is in the film yet. |
@@ -77,6 +77,7 @@ Scene 1's clips from before the redo, as the film played them. The redo's takes 
 | [`alive-s1-the-empty-crossing.mp4`](scene-1-previous/alive-s1-the-empty-crossing.mp4) | 3.9 s | 3.3 MB | 1920×1080 | yes | replaced (nw_b18) | |
 | [`alive-s1-puddle-blood.mp4`](scene-1-previous/alive-s1-puddle-blood.mp4) | 2.5 s | 1.8 MB | 1920×1080 | no | replaced (nw_b1724) | |
 | [`alive-s1-purse-in-the-rain.mp4`](scene-1-previous/alive-s1-purse-in-the-rain.mp4) | 3.4 s | 1.9 MB | 1920×1080 | no | replaced (nw_b48) | |
+| [`lipsync-sakai-listening-shakes-his-head.mp4`](scene-1-previous/lipsync-sakai-listening-shakes-his-head.mp4) | 2.5 s | 2.5 MB | 1920×1080 | no | replaced (nw_b25), 15 Dec 2026, by the grey-box take | Faces north, unlike the close-ups either side. |
 
 ## happywan-inn
 
@@ -505,7 +506,7 @@ Short test renders.
 | `s2c/b49/clip.mp4` | `film/video/festival/alive-s2-journalist-waits.mp4` |
 | `s2c/b60/clip.mp4` | `film/video/festival/alive-s2-from-the-floor.mp4` |
 | `s6-passport-shot-with-vera-cut.mp4` | `film/video/festival/ltx-passport-photo.mp4`, `film/video/festival/lipsync-vera-she-gave-me-two.mp4` |
-| `sakai/clip.mp4` | `film/video/festival/lipsync-sakai-listening-shakes-his-head.mp4` |
+| `sakai/clip.mp4` | `takes/scene-1-previous/lipsync-sakai-listening-shakes-his-head.mp4` (left the film 15 Dec 2026) |
 | `skilltest/public/film/video/festival/lipsync-split-test.mp4` | `film/video/festival/lipsync-jack-i-told-him.mp4` |
 | `t6/takes/B-s9-okada-rain.mp4` | `film/video/festival/lipsync-vera-and-okada-the-hair-clip.mp4` |
 | `test2/listen.mp4` | `film/video/festival/lipsync-jack-listening-his-silence.mp4` |
@@ -581,5 +582,5 @@ Short test renders.
 ## greybox-guides
 
 - `s1-b24-b25-greybox-guide.mp4`: 4 s, 1280x720, 24 fps. This is scene 1's close-up of Sakai (b24 and b25 as one shot). He walks in looking back at the road, sees Mara, and stops 3 m from her. Then he shakes his head and raises his left hand, palm towards her (stay there), and his eyes drop. It was the reference video for the first HappyWan grey-box test (15 Dec 2026).
-- `s1-b24-b25-greybox-test-4s.mp4`: the first HappyWan take made with a grey-box guide (15 Dec 2026, 720p, 4 s, 4,848 credits: the take and the guide were each billed at ~606 credits a second). Its references were the guide, the lane looking south and Sakai's head. It follows the guide closely: the look back, the walk, the stop, the barbershop on the right, the hand raised towards her, and his eyes dropping at the end. No grey shapes leaked into the picture. The head shake is small. Not in the film; it is waiting for the user's verdict.
+- `s1-b24-b25-greybox-test-4s.mp4`: the first HappyWan take made with a grey-box guide (15 Dec 2026, 720p, 4 s, 4,848 credits: the take and the guide were each billed at ~606 credits a second). Its references were the guide, the lane looking south and Sakai's head. It follows the guide closely: the look back, the walk, the stop, the barbershop on the right, the hand raised towards her, and his eyes dropping at the end. No grey shapes leaked into the picture. The head shake is small. In the film whole since 15 Dec 2026, as `s1-sakai-no-stay-there-1/2.mp4` on b24 and b25 (the user: "perfect"); kept here because it was made with its guide.
 - `s1-lane-plan.jpg`: the lane in 3D. The top half is a labelled plan with north up; the bottom half is an oblique view with Sakai's eyeline to Mara (yellow), his walk (blue) and the close-up camera (orange).

@@ -1175,12 +1175,6 @@
   "frames": 173,
   "lastMoving": 157
  },
- "/film/video/festival/lipsync-sakai-listening-shakes-his-head.mp4": {
-  "bytes": 2553578,
-  "fps": 24,
-  "frames": 61,
-  "lastMoving": 45
- },
  "/film/video/festival/lipsync-vera-a-story-i-used-to-tell-her.mp4": {
   "bytes": 6680222,
   "fps": 24,
@@ -1553,6 +1547,18 @@
   "frames": 121,
   "lastMoving": 120
  },
+ "/film/video/festival/s1-sakai-no-stay-there-1.mp4": {
+  "bytes": 1387111,
+  "fps": 24,
+  "frames": 60,
+  "lastMoving": 59
+ },
+ "/film/video/festival/s1-sakai-no-stay-there-2.mp4": {
+  "bytes": 957837,
+  "fps": 24,
+  "frames": 49,
+  "lastMoving": 48
+ },
  "/film/video/festival/s1-scrap-watch-doorway-1.mp4": {
   "bytes": 2550307,
   "fps": 24,
@@ -1618,12 +1624,6 @@
   "fps": 24,
   "frames": 79,
   "lastMoving": 78
- },
- "/film/video/festival/s1-the-old-man-refuses-3.mp4": {
-  "bytes": 1457568,
-  "fps": 24,
-  "frames": 60,
-  "lastMoving": 59
  },
  "/film/video/festival/s1-the-old-man-refuses-5.mp4": {
   "bytes": 1016051,
