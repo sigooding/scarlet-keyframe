@@ -176,7 +176,8 @@ back (b1473). Okada's was the told version of a shown thing, so it went. **Not a
 **One real consequence, open.** With Okada's clip ending at 15.369 s, Vera's next line (`ac_vox_372`) starts at 18.953 s
 — a **3.58 s hole** over b707 ("Vera stays where she is on the floor"). The full recording would have overrun her by
 ~1 s, so the trim was needed, but the timeline was laid out for the shorter un-aged take (16.5 s) and never re-closed.
-Long silence may be right there; it is a pacing call, not a story one. Don't close it without asking.
+**Settled 16 Dec 2026: the user heard it and said "fine as is."** The silence stays — Vera has just learned her sister
+crouched there while two men died, and the hole plays as the beat. Don't close it, and don't raise it again.
 
 ## 5c. Repetition: what is a deliberate echo and what is told twice
 
