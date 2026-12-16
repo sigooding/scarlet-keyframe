@@ -25,6 +25,8 @@
 //   'coverage' — frame i = camera segment i (one per shot; b179 has two) at its middle, no caption bar.
 //   'stills'   — frame i = STILLS[i]: the empty room from the eight set cameras V1-V8, no people, no labels
 //                (references for remaking the room's pictures: the film only has the north view).
+//   'refs'     — frame i = SET_REFS[i]: the empty room looking east (behind Ishida) and west (behind Vera), wide,
+//                from the south side of the line: the layouts for the Route 2 pictures of the two side walls.
 //   'plan'     — top-down, north up, the cast in place mid-scene: frame 0 the room (PLAN, render it 1400x1620),
 //                frame 1 the table and the cameras round it (COVER_WIN, 1400x860). No labels: s6-sheets.py draws
 //                them from GB.meta(). 'block' — frame i = BLOCKS[i], the scene's moves, top-down, the cast at that
@@ -1191,15 +1193,34 @@ function viewMode(kind) {
   shell.visible = true;
   setLight(top ? 'plan' : 'film');
 }
-function drawStill(i) {
-  const s = STILLS[i];
+function emptyRoom() {
   viewMode('still');
   vera.root.visible = false; ishida.root.visible = false;
   for (const p of [cup, cupCrushed, form, pen, photo, card, puddle, tissue, wallet]) p.visible = false;
   umb.visible = false; setDoor(0); chairsEmpty(true);
+}
+function drawStill(i) {
+  const s = STILLS[i];
+  emptyRoom();
   aim(s.cam.pos, s.cam.target, s.cam.mm);
   renderer.render(scene, cam);
   current = { kind: 'still', i, name: s.name, cam: s.cam, camera: cam };
+}
+// Route 2 references (16 Dec 2026, the scene 6 remakes): the empty room in the two directions the singles look,
+// from the south side of the line, wide. Ishida's singles look east, past him to the bare east wall (the window
+// only ever at the LEFT); Vera's look west, to the bare west wall (the window only ever at the RIGHT).
+const SET_REFS = [
+  { name: 'east-behind-ishida', mm: 22, pos: [-1.25, 1.4, 0.5], target: [1.5, 0.95, -0.75],
+    what: 'Looking east, the way Ishida\'s singles look: his chair at the east end of the table against the bare east wall; the window at the LEFT edge.' },
+  { name: 'west-behind-vera', mm: 22, pos: [1.25, 1.4, 0.5], target: [-1.5, 0.95, -0.75],
+    what: 'Looking west, the way Vera\'s singles look: her chair at the west end of the table against the bare west wall; the window and the pilaster at the RIGHT edge.' },
+];
+function drawRef(i) {
+  const r = SET_REFS[i];
+  emptyRoom();
+  aim(r.pos, r.target, r.mm);
+  renderer.render(scene, cam);
+  current = { kind: 'still', i, name: r.name, cam: { id: r.name, what: r.what }, camera: cam };
 }
 function drawPlan(block = null, win = PLAN) {
   viewMode(block ? 'block' : 'plan');
@@ -1242,6 +1263,7 @@ window.GB = {
   setShot(name) { shot = name; },
   frame(f) {
     if (shot === 'stills') drawStill(f);
+    else if (shot === 'refs') drawRef(f);
     else if (shot === 'plan') drawPlan(null, PLAN_WINS[f] || PLAN);
     else if (shot === 'block') drawPlan(BLOCKS[f]);
     else if (shot === 'over') drawOver(f === 1);
@@ -1295,6 +1317,7 @@ window.GB = {
     return out;
   },
   stills: () => STILLS.map((s, i) => ({ i, name: s.name, what: s.cam.what })),
+  refs: () => SET_REFS.map((r, i) => ({ i, name: r.name, mm: r.mm, what: r.what })),
   blocks: () => BLOCKS.map((b, i) => ({ i, id: b.id, title: b.title, frame: b.frame })),
   animCams: () => SCAMS.map((c, i) => ({ i, shot: c.shot, part: c.part, frame: c.frame, frames: c.frames, t: c.frame / 24, setup: c.setup, mm: c.mm, label: c.label, beat: c.beatId })),
   setups: () => Object.entries(SETUPS).map(([id, s]) => ({ id, name: s.name, what: s.what, mm: s.mm, pos: s.pos, target: s.target })),
