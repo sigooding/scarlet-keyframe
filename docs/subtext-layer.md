@@ -140,6 +140,31 @@ Two consequences to hold in mind:
 - **Open:** whether the screenplay should follow the Festival Cut's line. Not a fault — the architecture expects the
   divergence — but the two cuts answer Jack's question differently, and only the user can decide which is canon.
 
+## 5b. Scene 61 — "Twenty years ago." is cut on purpose. Don't restore it.
+
+The user cut it, 16 Dec 2026: *"i took twenty years ago out of it because the 20yr theme was getting too repetative."*
+They are right about the weight: the phrase lands **19 times** in the screenplay, **10 of them spoken aloud**
+(b298, b300, b559, b587, b603, b671, b1014, b1351, b1390, b1622). b1014 was the seventh time an audience heard it.
+
+**How the cut is implemented** — this looks like a bug and is not one:
+- `ac_vox_506` (`/film/voice/s61/230-ishida-where-else-would-the-voss-girl.mp3`) has `durationMs` **3863**, against a
+  real file length of **5.25 s**. The trim lands inside the sentence gap at 3.48–3.91 s, so the clip ends clean after
+  "You took me there yourself." The shot's caption stops at the same place, correctly.
+- The words are still in the recording (3.91–5.00 s) and still in the screenplay beat. That divergence is deliberate.
+- A duration audit will flag this clip as "cut short". **It is meant to be.** Leave it.
+
+**Why the line still carries the layer without the date.** The date is already in a *picture*, which is the register
+this layer wants. Scene 11 (`nw_s11`, "Two men laughing") opens on b286 — *"Two men at a tiny noodle counter, laughing,
+steam in the air: DANIEL VOSS, and a much younger JACK, still in a cheap police-issue suit"* — and b287, *"Behind them,
+the same noodle shop sign."* **Ishida is in that same scene** (b290–b300, closing on "You found enough twenty years
+ago"). So the audience is shown where Jack learned Kaneko's, and shown Ishida standing next to the man who learned it.
+"You took me there yourself." then dates itself against that image without a number in it. Scene 100 closes the ring:
+Jack back at the same counter, "a space beside him" (b1681).
+
+**Also found in that audit, and not examined:** `ac_vox_371` (`/film/voice/s27a/292-okada-i-was-in-the-back-moving--aged.mp3`)
+plays 13.79 s of an 18.39 s file. It is the only other short-trimmed voice clip of 580. Ask before touching it — it may
+be another deliberate cut.
+
 ## 6. Shots to make (none exist yet)
 
 Cheapest first. All silent; no new dialogue.
