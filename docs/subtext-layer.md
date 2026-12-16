@@ -161,9 +161,21 @@ ago"). So the audience is shown where Jack learned Kaneko's, and shown Ishida st
 "You took me there yourself." then dates itself against that image without a number in it. Scene 100 closes the ring:
 Jack back at the same counter, "a space beside him" (b1681).
 
-**Also found in that audit, and not examined:** `ac_vox_371` (`/film/voice/s27a/292-okada-i-was-in-the-back-moving--aged.mp3`)
-plays 13.79 s of an 18.39 s file. It is the only other short-trimmed voice clip of 580. Ask before touching it — it may
-be another deliberate cut.
+**The other short clip is the same move, 16 Dec 2026.** `ac_vox_371` (s27a, `292-okada-i-was-in-the-back-moving--aged.mp3`)
+plays **13.786 s of 18.364 s**, dropping Okada's last two sentences: *"He said 'excuse me' when he came in. Like a
+customer."* **Mara already says those exact words** — b611: *"That's what he said when he came into the bar. 'Excuse
+me.' Like a customer."* The film also shows it (b58, the masked man's "Shitsurei shimasu"), draws it (b609, EXCUSE ME in
+Mara's block capitals), rhymes it (b1129, the driver uses the same words on the way to the Hive) and brings the drawing
+back (b1473). Okada's was the told version of a shown thing, so it went. **Not a video fit and not a bug** — there is no
+`videoShots`, `clipPatches` or `retimeShots` entry for `nw_b705`.
+
+**Both trims carry the same fingerprint:** the clip ends ~45 ms before the final sentence's onset, inside the silence
+(s61: gap 3.48–3.91, cut at 3.863; s27a: gap 12.84–13.83, cut at 13.786). If a third turns up, assume deliberate and ask.
+
+**One real consequence, open.** With Okada's clip ending at 15.369 s, Vera's next line (`ac_vox_372`) starts at 18.953 s
+— a **3.58 s hole** over b707 ("Vera stays where she is on the floor"). The full recording would have overrun her by
+~1 s, so the trim was needed, but the timeline was laid out for the shorter un-aged take (16.5 s) and never re-closed.
+Long silence may be right there; it is a pacing call, not a story one. Don't close it without asking.
 
 ## 6. Shots to make (none exist yet)
 
