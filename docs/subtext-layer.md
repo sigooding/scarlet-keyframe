@@ -106,11 +106,39 @@ same way, by her.
   and takes a gunman with his hands. It also kills scene 63 — alone with the only copy in the world and a sleeping
   caretaker, a suppressor burns it; instead he keeps it, posts it to her door and says "Start with my part". And it
   curdles Daniel's "I don't blame him" (b1330). The film's proposition is cowardice, not villainy.
-- **Jack paid off by Kurose.** See §2. If the user still wants it, there is one version that costs a single insert and
-  resolves the poverty: **he was offered the money and refused it, but took the order anyway** — an envelope of cash,
-  never opened, twenty years old, in the box under the notebook and the clipping in scene 11. It rhymes with the
-  envelope Kurose slides across the glass to Vera, which she doesn't look at (b1427), and the envelope Jack writes
-  nothing on (b1288). Three envelopes; the film already has two.
+- **Jack paid off by Kurose.** Settled, 16 Dec 2026 — the user: "no money". **No money ever changed hands, and none
+  was ever offered.** Jack was not bought and was not worth buying (§2). Don't plant an envelope of cash, and don't
+  reopen this: the poverty is the point. The two envelopes the film does have stay as they are — the one Kurose slides
+  across the glass to Vera, which she won't look at (b1427), and the one Jack writes nothing on (b1288).
+
+## 5a. Scene 80 — the layer's loudest moment is already installed
+
+**The Festival Cut has replaced Ishida's answer, and the new line points straight at Jack.** The two cuts now say
+different things in this scene, which is intended: the screenplay is the base and `textPatches` is the Festival Cut.
+
+| | Jack: "Twenty years ago. Daniel. Was that you?" (b1351) |
+| --- | --- |
+| **Screenplay / Director's Export** (b1352) | "I have never killed anyone in my life. I only ever told people where to find them." |
+| **Festival Cut** (`textPatches` b1352, `clipPatches` ac_vox_621) | **"Of all the people around here, you should know how things work with Kurose."** |
+
+The Festival Cut plays an angry reading (`99-ishida-angry-of-all-the-people-around-here.mp3`, 4,206 ms, gain 0.83);
+b1360 is reordered to "Sakai's thing. Where is it?" (`99-ishida-firmly-…`, 2,194 ms).
+
+Under this layer the replacement is the better line, and it is as close as the film ever comes to saying the thing out
+loud. Ishida refuses to take Daniel's death and throws it back: **you know, Jack. You have known since Shiohama. Don't
+stand there and ask me.** It also re-points b1362 — "For the first time, he looks afraid" — because he has just told a
+man with blood on his knuckles that they are the same, and watched him walk out with the evidence.
+
+Two consequences to hold in mind:
+
+- **The scene's title, "Where to find them", comes from the line the Festival Cut drops.** The title is now orphaned in
+  that cut. Leave it (it still describes Ishida exactly), or retitle; the user's call, nothing is broken.
+- **Ishida as the informer rather than the killer** rested on that line. In the Festival Cut it now rests on b1349
+  ("You told me yourself, Jack. You always tell the wrong person"), b1012-b1014 (he arranges the car himself, no
+  paperwork, no department), b1465 ("It was his driver"), and Kurose collecting him at the end (b1565, b1572). That is
+  enough, but don't cut any of those.
+- **Open:** whether the screenplay should follow the Festival Cut's line. Not a fault — the architecture expects the
+  divergence — but the two cuts answer Jack's question differently, and only the user can decide which is canon.
 
 ## 6. Shots to make (none exist yet)
 
