@@ -161,7 +161,8 @@ ago"). So the audience is shown where Jack learned Kaneko's, and shown Ishida st
 "You took me there yourself." then dates itself against that image without a number in it. Scene 100 closes the ring:
 Jack back at the same counter, "a space beside him" (b1681).
 
-**The other short clip is the same move, 16 Dec 2026.** `ac_vox_371` (s27a, `292-okada-i-was-in-the-back-moving--aged.mp3`)
+**The other short clip is the same move, confirmed by the user, 16 Dec 2026:** *"think it was a delibrate cut cos it was
+repetative."* `ac_vox_371` (s27a, `292-okada-i-was-in-the-back-moving--aged.mp3`)
 plays **13.786 s of 18.364 s**, dropping Okada's last two sentences: *"He said 'excuse me' when he came in. Like a
 customer."* **Mara already says those exact words** — b611: *"That's what he said when he came into the bar. 'Excuse
 me.' Like a customer."* The film also shows it (b58, the masked man's "Shitsurei shimasu"), draws it (b609, EXCUSE ME in
@@ -176,6 +177,34 @@ back (b1473). Okada's was the told version of a shown thing, so it went. **Not a
 — a **3.58 s hole** over b707 ("Vera stays where she is on the floor"). The full recording would have overrun her by
 ~1 s, so the trim was needed, but the timeline was laid out for the shorter un-aged take (16.5 s) and never re-closed.
 Long silence may be right there; it is a pacing call, not a story one. Don't close it without asking.
+
+## 5c. Repetition: what is a deliberate echo and what is told twice
+
+Two trims in two days were both for repetition (§5b), so this is the standing list. A phrase said twice is usually
+**deliberate** in this film — it is built on echoes. Don't cut one without checking it against this.
+
+**Deliberate. Leave them.**
+- **Mara's message, word for word twice** — recorded at Kaneko's (b1689–b1693, scene 68) and played back after she is
+  dead (b1698–b1702, scene 76). Identical by design. Changing either breaks the other.
+- **"Shitsurei shimasu. (Excuse me.)"** — the masked man at the bar (b58) and the driver taking Mara to the Hive
+  (b1129). The second is the film's coldest hinge. It only works because nothing has worn the phrase out in between,
+  which is why Okada's description of it went (§5b).
+- **"You're the first person I've trusted since she disappeared."** — Vera to Jack, asleep on the counter (b567), then
+  reprised over the lighter as she cries (b1284, `nw_song_bad-guy_56`). The reprise drops *"Did you know that?"*, which
+  is the right instinct: a memory comes back barer. One of the layer's best moments — her own trust played back while
+  she holds his lighter. Keep both.
+- **"You left your umbrella. You'll get soaked."** — Vera, b92 and b495. A character tic, her way of making a man stay.
+
+**Told twice, and the one worth a look.**
+- **The redevelopment exposition.** Ishida, b581: *"He'd been asking about the redevelopment money. Who owns what.
+  Whose friends vote on what."* Harada, b914: *"Kondo was six months on the redevelopment money. Who owns what. Whose
+  friends sit on which committee."* Same beat, same construction, two speakers, thirty scenes apart. Harada's is the
+  stronger — it is her reporter, her paper, and it carries *"He never touched a gang in his life,"* which is the point
+  of her scene. Ishida's is the one to shorten if either goes. **Not cut. Ask the user first.**
+
+**How to check a candidate:** the test is not "has this been said before" but "has it been *shown* before." Okada's
+"excuse me" went because the film shows it (b58), draws it (b609) and rhymes it (b1129). A line that pays off a picture
+stays; a line that describes one goes.
 
 ## 6. Shots to make (none exist yet)
 
