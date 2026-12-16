@@ -1,9 +1,9 @@
 {
- "made": "2026-12-15",
+ "made": "2026-12-16",
  "sceneId": "nw_s6",
  "title": "6 — The interview room",
  "fps": 24,
- "filmStartFrame": 9831,
+ "filmStartFrame": 9835,
  "frames": 4925,
  "durationMs": 205208.3,
  "shots": [
@@ -2271,23 +2271,6 @@
    "fadeOutMs": 0,
    "inMs": 0,
    "durationMs": 5068
-  },
-  {
-   "id": "ac_amb_782",
-   "lane": "ambience",
-   "files": [
-    "/film/sfx/loop-police-station.mp3",
-    "/film/sfx/police-radio-low.mp3"
-   ],
-   "src": "file:/film/sfx/loop-police-station.mp3+file:/film/sfx/police-radio-low.mp3",
-   "startMs": 205208.3,
-   "endMs": 227875,
-   "gain": 0.65,
-   "loop": true,
-   "fadeInMs": 300,
-   "fadeOutMs": 300,
-   "inMs": 0,
-   "durationMs": 22666.666667
   }
  ]
 }

@@ -81,6 +81,25 @@ Two scene 2 clips stage it wrongly and need remaking, from the bar's 3D views (`
 
 The 14 mirrored day pictures (scenes 8, 27a and 81) are listed in `takes/greybox-guides/bar-audit.jpg`.
 
+## Scene 6: which side the window is on (found 16 Dec 2026)
+
+Not a review note: the rebuilt 3D room (`scripts/festival/greybox/s6.js`) checked against the film's 35 scene 6 shots (`takes/greybox-guides/s6-audit.jpg`). The film's wides put the one window centred in the north wall, Vera at the west end of the table (screen left), Ishida at the east end (screen right), every camera south of the line between them. So in a single of Ishida the window can only show at his LEFT, and in a single of Vera only at her RIGHT. Ten shots break that; whether to remake them is the user's call. Remake each from the model's camera named here (the setup letters are on `takes/greybox-guides/s6-plan.jpg`, the views on `s6-coverage.jpg`).
+
+| Shot | Picture or clip | What is wrong | Camera |
+| --- | --- | --- | --- |
+| nw_b120 | `lipsync-vera-and-ishida-i-speak-japanese-2.mp4` (picture 54) | the window on Ishida's right | C |
+| nw_b129~fc1 | `lipsync-ishida-and-vera-you-grew-up-here-4.mp4` | the window on Ishida's right | C |
+| nw_b151 | `57-he-waits.jpg` | the window on Ishida's right | C |
+| nw_b151~fc1 | `lipsync-ishida-did-she-mention-kanda-friends-there-work.mp4` | the window on Ishida's right | C |
+| nw_b168 | `408-a-matter-between-criminal-groups-r1.jpg` | over Vera: the window on Ishida's right | D |
+| nw_b122 | `lipsync-vera-and-ishida-i-speak-japanese-4.mp4` | the window straight behind Vera (picture 55 has it at her right, as it should be) | F |
+| nw_b137, nw_b137~fc2 | `323-the-pen-stops.jpg` | the window straight behind Vera | E |
+| nw_b137~fc1 | `lipsync-vera-she-was-four-she-doesn-t-remember-him.mp4` | the window straight behind Vera | E |
+| nw_b141~fc1 | `lipsync-vera-she-gave-me-two.mp4` | the window straight behind Vera | F |
+| nw_b128 (small) | `lipsync-ishida-and-vera-you-grew-up-here-2.mp4` | her umbrella hangs on the far wall; it leans on her chair | D |
+
+b120 and b122 are inside one HappyWan take (b119–b122), and b128 and b129~fc1 inside another (b127–b129~fc2): remaking them means remaking that exchange, with the room's sides said in the prompt.
+
 ## Story
 
 **The Sakai letter now goes from Mara to Jack** (fixed Dec 2026 with option 3, "both"). The user found the hole: Mara never gave Jack the letter, yet he leaves it at Vera's door in scenes 77–79.
