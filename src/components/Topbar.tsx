@@ -39,8 +39,6 @@ export interface TopbarProps {
   projectChoices?: ReadonlyArray<{ id: string; title: string }>;
   onSelectProject?: (id: string) => void;
   switchingProject?: boolean;
-  onDownloadScreenplay?: () => void;
-  onShowCharacterReferences?: () => void;
 }
 
 function formatTotalRuntime(seconds: number): string {
@@ -79,8 +77,6 @@ export function Topbar({
   projectChoices,
   onSelectProject,
   switchingProject = false,
-  onDownloadScreenplay,
-  onShowCharacterReferences,
 }: TopbarProps) {
   const [cutMenuOpen, setCutMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
@@ -474,26 +470,6 @@ export function Topbar({
           >
             <span className="topbar-convert-wide">Convert all to keyframes</span>
             <span className="topbar-convert-compact">Keyframes</span>
-          </button>
-        )}
-        {onDownloadScreenplay && (
-          <button
-            className="button button-quiet"
-            onClick={onDownloadScreenplay}
-            data-testid="download-screenplay"
-            title="Download the original Fountain screenplay draft"
-          >
-            Screenplay ↓
-          </button>
-        )}
-        {onShowCharacterReferences && (
-          <button
-            className="button button-quiet"
-            onClick={onShowCharacterReferences}
-            data-testid="character-references-button"
-            title="Browse the voted character reference sheets"
-          >
-            Characters
           </button>
         )}
         <button className="button button-quiet" onClick={onImport}>

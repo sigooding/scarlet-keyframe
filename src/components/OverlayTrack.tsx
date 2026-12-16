@@ -118,6 +118,9 @@ export interface OverlayTrackLaneProps {
   playheadFrame: number;
   minVisibleFrame: number;
   maxVisibleFrame: number;
+  /** The timeline's scroll position: where the visible part of the lane starts. The visible
+   *  frame range includes an off-screen margin, so it cannot place the empty-row hint. */
+  viewStartPx?: number;
   resolveMedia: (value: string | undefined) => string | undefined;
   rawFrameFromClientX: (clientX: number) => number;
   onSetSnapGuide: (frame: number | null) => void;
@@ -148,6 +151,7 @@ export function OverlayTrackLane({
   playheadFrame,
   minVisibleFrame,
   maxVisibleFrame,
+  viewStartPx,
   resolveMedia,
   rawFrameFromClientX,
   onSetSnapGuide,
@@ -256,7 +260,7 @@ export function OverlayTrackLane({
       {overlayClips.length === 0 && !dropGhost && (
         <div
           className="overlay-empty-hint"
-          style={{ left: Math.max(0, minVisibleFrame) * pxPerFrame + 12 }}
+          style={{ left: Math.max(0, viewStartPx ?? minVisibleFrame * pxPerFrame) + 12 }}
           aria-hidden="true"
         >
           Drag a shot down here, or drop a video or still from the Bin · it plays wherever the Video row has a gap

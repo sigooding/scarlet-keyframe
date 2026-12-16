@@ -177,7 +177,7 @@ parallax plates and the preloader, which keep the full-size files by design).
   the single self-contained `dist/index.html`.
 - `vite-plugins/public-preview-assets.ts` serves `public/` in preview with sirv (new devDependency): Range requests
   (206) for audio and video, ETag/304, and 30-day cache for `/film/img`, `/film/audio`, `/film/depth`,
-  `/miami-vice`, `/reels`, `/img`, `/audio`, `/fonts`.
+  `/reels`, `/img`, `/audio`, `/fonts`.
 - `vite-plugins/mp4-export-api.ts` is the MP4 export API, moved out of `vite.config.ts` and registered by
   **both** `configureServer` and `configurePreviewServer`, so Export > MP4 and `npm run export` work against
   `npm run serve` (and the frames render from the production build). `vite-plugins/media-library.ts` is the
@@ -256,88 +256,6 @@ The workspace was reset to the base checkout during this session. The previously
 
 - Use Ctrl+A (Cmd+A on Mac), or **Select all images** in the timeline, to select all still-image frames. Text fields keep their normal Select All shortcut; videos, gaps, gradients and other non-image frames are excluded.
 - In the Clip inspector, expand **Camera & effects → Grade & texture** and change a setting. It applies to every selected image frame in one undoable edit; camera, timing, audio and other effects are preserved. Other effect groups still affect only the current frame.
-
-## Miami Vice - Salt Water (new film, first slice)
-
-An original feature in the season-four register, night-heavy Miami, compiled from a
-Fountain screenplay.
-
-- `src/data/miami-vice.fountain` - the screenplay: 95 scenes, 442 beats. A dock foreman
-  who counts the crates twice, a relief charity with a laundering route through Nassau
-  called Salt Water, a federal agent running a witness by letting half of it through, and
-  a surveillance man who has been handing their movements to a bookie for eight months.
-- `scripts/build-miami-vice.mjs` (`npm run build:miami-vice`) - compiles the Fountain
-  draft into `src/data/miami-vice-film.json` (ids `mv_*`).
-- `public/miami-vice/characters/*.png` - ten generated casting plates: Crockett, Tubbs,
-  Castillo, Gina, Trudy, Switek, Zito, Izzy, plus two originals for the new plot, Marta
-  Escobar (the charity director) and Ray Coburn (the federal agent).
-- `scripts/build-miami-vice-previews.sh` (`npm run build:miami-vice-previews`) - 1024x576
-  JPEG previews into `src/assets/miami-vice/portraits/`; the originals are never touched.
-- `src/core/miamiViceCharacters.ts` + `src/data/miami-vice-characters.json` - cast
-  references with wardrobe and continuity notes; `src/components/MiamiViceCast.tsx` is
-  the gallery, reachable from the topbar when the Miami Vice film is open.
-- `src/core/bundledFilms.ts` - `miami-vice-film` is now a selectable built-in film; the
-  screenplay downloads from the topbar button.
-
-Draft length after the Act II pass: 115 scenes / 994 beats, 86 minutes of compiled beat
-time. Compiled beat time runs roughly a third of screen time (dialogue is timed at
-fourteen characters a second and action shots cap at nine seconds), so this is a feature
-draft. Act III gets the same treatment next, then locations, props and keyframes.
-
-Act III added: Lupe running from the county home to Tubbs' car, Marta's telephone call in a
-rain-soaked booth - she is Coburn's witness and she has scheduled the truth for a Wednesday - Izzy driving the
-donation truck in, the shootout in the racking, Prieto's answer, Coburn's car with a child in it, the causeway
-standoff where Tubbs has the shot and lowers it, and the ledger traded for a twelve-year-old.
-
-Draft length after the Act III pass: 122 scenes / 1,192 beats, 102.6 minutes of compiled beat time, which is roughly
-a two-hour film once action shots play out. Locations, props and keyframes come next.
-
-Act II added: the buy money and its band numbers, a bank room with no name on the door,
-Switek taking two thousand dollars in a parking lot, the tape of the truck that leaves at
-three, the mule who walks behind it, Eddie's autopsy (a broken arm, graphite on the palm),
-Crockett recording his own badge number below decks, Coburn's locker, and the Miramar,
-where Burnett is spent to pull Gina out of a van.
-
-## Miami Vice - cast fix, first location plates, music supervision
-
-- **Tubbs recast.** The casting plate for Ricardo Tubbs was regenerated: close-cropped
-  hair, clean-shaven, charcoal suit over an open collar with a thin gold chain, and an
-  explicit "no moustache, no sunglasses, no weapon" line in the prompt. The preview was
-  rebuilt; the original in `public/miami-vice/characters/` is the new one.
-- **Nine location plates** (`public/miami-vice/locations/`, previews in
-  `src/assets/miami-vice/locations/` at 1280x720), described in
-  `src/data/miami-vice-locations.json` with camera design and continuity notes and keyed
-  to their scenes through `MIAMI_VICE_LOCATION_BY_SCENE`: the OCB bullpen, the container
-  yard, the St. Vitus, the warehouse on the river, the Carlyle bar, Marta's office, the
-  causeway, the thrift store and the Hotel Miramar pool. Roughly a dozen remain - the
-  Castillo office, the Marin kitchen, Izzy's lot, the bookie's back room, the bank room
-  with no name, the airstrip, the hospital, Ocean Drive and the rest.
-- **Music**: `docs/miami-vice-music.md` and 29 cues in `src/data/miami-vice-music.json`,
-  keyed to scene ids. Original synth score in the Jan Hammer register, five licensed
-  period songs (Glenn Frey x2, Sade, Phil Collins, Jan Hammer), and source music in every
-  location - salsa at the docks, a ball game in the bookie's back room, a house pianist
-  at the Carlyle, a cover band at the Miramar.
-- `npm run build:miami-vice-locations` added. Suite is 34 files / 244 tests green.
-
-## Miami Vice - location plates, second batch
-
-Ten more plates, for nineteen in total covering 84 of the film's 122 scenes:
-
-Castillo's office, the Marin kitchen, Izzy's lot, the bookie's back room, the bank room
-with no name on the door, the Everglades airstrip, the hospital corridor, Ocean Drive,
-county family services, and the glass office inside the warehouse.
-
-Each plate carries camera design notes and continuity notes in
-`src/data/miami-vice-locations.json`, and is keyed to its scenes through
-`MIAMI_VICE_LOCATION_BY_SCENE`.
-
-Still to plate (38 scenes, roughly fifteen more sheets): the federal building, the OCB
-evidence room and cage, the interrogation room, the locker room, the hallway, the Little
-Havana cafeteria, Switek's car and apartment, the sorting room, the river channel, the
-surveillance van, the warehouse loading dock, the dog track, the rooftops, the morgue, the
-St. Vitus cabin, the Carlyle suite and street, the school, Gina's apartment, the alley, the
-Miramar corridor, Tubbs' car, the beach at dawn and the cemetery. Then the prop sheets,
-then two to three keyframes a scene.
 
 ## Nobody's Witness — 359 "Eat. Then go." retake (4 November 2026)
 

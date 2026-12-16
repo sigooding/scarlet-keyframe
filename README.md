@@ -216,38 +216,6 @@ layers these buttons write are found at once, and again after a reload, it adds 
 (Without that the plate was not found and the viewer drew the original picture, people and all, under the cut-outs: everyone
 appeared twice.)
 
-## Miami Vice - Salt Water
-
-Select **Miami Vice - Salt Water** in the film selector to open an original feature in the season-four register:
-pastels draining into shadow, night-heavy Miami, and the season-four squad (Crockett, Tubbs, Castillo, Gina, Trudy,
-Switek, Zito and Izzy) alongside two characters written for this story - Marta Escobar, who runs a relief charity, and
-Ray Coburn, a federal agent twenty-two months under. A dock foreman counts the crates twice; a Nassau trust with no
-name on it is called Salt Water; a twelve-year-old keeps her father's watch.
-
-The draft is a full feature: 122 scenes and 1,192 storyboard frames, with editable shot directions and timed dialogue
-and non-dialogue closed captions. Dialogue recordings, music and sound effects are **not yet
-produced**, and the **Screenplay** button downloads the Fountain draft (it does not incorporate timeline edits).
-
-Choose **Characters** while the film is open to browse the ten generated casting plates, with wardrobe and continuity
-notes. Locations, props and scene keyframes are built in two steps: reference plates first, then
-keyframes that stage the beat with the cast and props in the room. The nineteen location plates built so far live in
-`src/data/miami-vice-locations.json`: the OCB bullpen, container yard, the St. Vitus, the warehouse and its
-glass office, the Carlyle bar, Marta's office, the causeway, the thrift store, the Miramar pool, Castillo's
-office, the Marin kitchen, Izzy's lot, the bookie's back room, the bank room with no name, the airstrip,
-the hospital, Ocean Drive and county family services.
-
-`docs/miami-vice-music.md` is the sound supervision note: an original synth score in the Jan Hammer register, five
-licensed period songs, source music in every location, and 29 cues keyed to scene ids in
-`src/data/miami-vice-music.json`.
-
-Regenerate the compiled storyboard after editing the screenplay:
-
-```bash
-npm run build:miami-vice            # src/data/miami-vice.fountain -> src/data/miami-vice-film.json
-npm run build:miami-vice-previews   # public/miami-vice/characters/*.png -> src/assets/miami-vice/portraits/*.jpg
-npm run build:miami-vice-locations  # public/miami-vice/locations/*.png   -> src/assets/miami-vice/locations/*.jpg
-```
-
 ## Nobody's Witness
 
 Nobody's Witness is built into the app (`src/data/nobodys-witness-film.json`), so it opens with no server. It comes
@@ -334,7 +302,7 @@ sound. A bundle that embedded them all could not be written, and could not be re
 `DEFAULT_EMBED_BUDGET_BYTES` (64 MB), the rest stay paths, and the export says how many of each. Open such a bundle
 beside the repository and every path resolves as usual.
 
-A small project (Miami Vice, Yuna's Revenge) stays fully self-contained: it never reaches the budget.
+A small project (Yuna's Revenge) stays fully self-contained: it never reaches the budget.
 
 **Opening a Nobody's Witness bundle** puts it in the cut menu as the **Director's Export**, exactly as exported (every
 caption and sound clip), and the bundled film stays the source the other cuts are built from, so it survives a reload
