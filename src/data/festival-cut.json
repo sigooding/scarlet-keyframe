@@ -5274,6 +5274,10 @@
   },
   "ac_vox_16": {
    "offsetMs": 3769
+  },
+  "ac_vox_781": {
+   "src": "/film/voice/s77a/nw_b1300-kurose-knew-when-to-stop--no-im-told.mp3",
+   "durationMs": 4911
   }
  },
  "voiceGainDb": {
@@ -5560,7 +5564,8 @@
   "/film/voice/s98/157-vera-earnestly-somebody-from-mara-s-family.mp3": -1.8,
   "/film/voice/s98/157-vera-unsteadily-i-m-not-flying-home.mp3": -2.1,
   "/film/voice/s98/157-vera-warmly-kaneko-s-opening-a-new.mp3": -1.7,
-  "/film/voice/s98/157-vera-wistfully-i-don-t-know-what.mp3": 1.6
+  "/film/voice/s98/157-vera-wistfully-i-don-t-know-what.mp3": 1.6,
+  "/film/voice/s77a/nw_b1300-kurose-knew-when-to-stop--no-im-told.mp3": 4.2
  },
  "dialogueLufs": -19,
  "inserts": [
@@ -9318,6 +9323,45 @@
      "inFrame": 90,
      "outFrame": 157,
      "speaker": "MARA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b1296": {
+   "captions": [
+    {
+     "text": "Detective.",
+     "inFrame": 0,
+     "outFrame": 28,
+     "speaker": "KUROSE",
+     "isNarration": false
+    },
+    {
+     "text": "Not any more.",
+     "inFrame": 36,
+     "outFrame": 65,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "No. I was sorry to hear about the girl.",
+     "inFrame": 72,
+     "outFrame": 166,
+     "speaker": "KUROSE",
+     "isNarration": false
+    },
+    {
+     "text": "You were a sensible policeman.",
+     "inFrame": 170,
+     "outFrame": 218,
+     "speaker": "KUROSE",
+     "isNarration": false
+    },
+    {
+     "text": "You always knew when to stop.",
+     "inFrame": 230,
+     "outFrame": 288,
+     "speaker": "KUROSE",
      "isNarration": false
     }
    ]
