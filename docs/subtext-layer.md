@@ -1,0 +1,152 @@
+# The subconscious layer: what Jack wanted
+
+Notes from the user's screenplay pass, 16 Dec 2026. The user: "I want Nobody's Witness to have a subconscious story
+underlaying. It's sort of weaved in and the watcher may not realise until studying the movie. So it's never said but
+implied."
+
+**Nothing in this layer is ever spoken.** It is carried by order, repetition, objects and eyelines. Most of it is
+already in the film; this page says what it means, so a shot made later doesn't contradict it. Beat ids are the
+screenplay's (`src/data/nobodys-witness-film.json`).
+
+**The rule that keeps it from souring Jack:** every plant must read as kindness first and calculation second. Nothing
+is ever only cold. At the end both were true at once.
+
+---
+
+## 1. What is settled (the user's own words)
+
+- **Twenty years ago Jack was at Shiohama.** He saw Sakai's crew and knew people were still inside. Ishida told him to
+  leave it; he did. Then he signed the report calling it an accident. He didn't light the fire, but he could have
+  stopped it. **Sakai saw him. That is the debt between them.**
+- **Jack was in the lane the night Sakai died** — the shadow in the street in scene 1 is Jack. He was there to get
+  Sakai's papers before the reporter did: to take, buy or beg them off him and make it go away quietly. **The gunmen
+  beat him to it.** He did not go there to kill anyone (see §5, "Ruled out").
+  - Best shade: **he had not decided which he was going to do** — help Sakai or stop him. The sedan decided for him.
+    The film already gives him the line: "What didn't they have?" / "I don't know yet." (b403)
+- **Okada told Jack about the one o'clock.** Kondo left his card at the bar the week before and said he was meeting
+  someone (b713). Okada is Jack's old contact, with Jack's private number handwritten on a soft old card (b218).
+- **Okada took Mara to Kaneko's.** The hand reaching into the gap between the crates and the ice bin is Okada's. He
+  and Kaneko are close — implied at the service, where he bows to her before he bows to the photograph.
+- **Jack's motive for the case was Sakai's evidence.** Mara was the route to the key; Vera was the licence to look.
+  It turns when the evidence stops being his exit and becomes hers.
+
+## 2. Jack was never Kurose's man. He was Ishida's.
+
+The user asked whether Jack worked with Kurose or was paid off by him. The film says: neither, and that is worse.
+
+- **He took nothing.** He sleeps in his office (b227), eats convenience-store rice balls, drives a car with one
+  headlight dimmer than the other (b737), wears "a good coat, badly kept" (b230), never invoices Vera, and overpays at
+  noodle counters twice (b475, b658) — Daniel's habit, not a rich man's.
+- **Ishida is the bought man, and the film already has him:** "I have never killed anyone in my life. I only ever told
+  people where to find them." (b1352) Kurose collects him personally at the end — "It's only tea" (b1565) — and he is
+  dead by morning with a note saying he acted alone (b1572). Duplicating that in Jack flattens both.
+- **The chain of command is Ishida to Jack, never Kurose to Jack:** "Twenty years ago I told you to sign that report.
+  You were young. You did what your senior told you." (b587)
+
+So: **Shiohama was Jack's interview, and he didn't know he was sitting it.** He stood in the street, saw the crew, was
+told to leave it, and left. From that night the people who own things knew what he was. He was never recruited, never
+paid, never met. He was filed. Twenty years later Kurose draws alongside in the rain and remembers him fondly as a
+non-event: "You were a sensible policeman. You always knew when to stop." (b1300) Not a greeting between
+collaborators. The identification of a useful absence.
+
+**"Everyone is allowed one" (b1302) is a mercy, and Jack has to refuse it.** The newsroom is him declining it.
+
+**This also answers something the film currently leaves open: why Jack lives.** Kurose has Sakai, Kondo, Mara and
+Ishida killed. Jack does the most damage of anyone and survives — because he confessed. Once the Toto Shimbun prints
+and Kurose walks in between lawyers with cameras flashing (b1679), a self-named witness is the one man he can't touch.
+"Start with my part" (b1392) is a survival move as well as a moral one. Leave that unsaid too.
+
+## 3. Already planted — don't pay for these twice
+
+| Beat | What it does |
+| --- | --- |
+| b251 then b265 | He prices the job *after* Daniel's photograph falls out of the envelope |
+| b243 | "The lighter stops" when the red bird clip lands on his desk |
+| b244 | His first question is "What did the police tell you?" — not about Mara |
+| b328 | "And whatever they came back for, **she has it**" — the cold motive, passing as detective work |
+| b330 | "What was an American girl doing in a Kanda backstreet at one in the morning?" — the girl is the *second* question |
+| b467 | "I'm looking for **his** daughter" — in Kaneko's room Mara is Daniel's daughter, not Vera's sister |
+| b364 | He searches a missing girl's flat and leaves with the sketchbook; the packed suitcase stays |
+| b515 | First thing he asks a terrified girl in a storeroom: "Why were you in Kanda, Mara?" |
+| b622, b624 | "Safer with you than with me" / "Because nobody knows where you are" — a condition he maintains |
+| b1709–b1718 | He has her father's notebook inches from her and won't open it. It names him. |
+| b1288–b1289 | He holds a pen over the envelope and **writes nothing** |
+| b697 | Okada: "He finds things. And then he carries them by himself. I have never seen him put anything down." |
+| b713 | Okada: "I couldn't call **them**." He never says who he did call. |
+| b1326, b1330 | Daniel: "He believes me" — Jack never needed to believe. He was there. |
+| b300 | Ishida: "You **found** enough twenty years ago" — found, not read |
+| b725 | To the widow: "The same kind of debt your husband owed" — not a likeness. The same debt, the same building. |
+| b31 | Sakai's "After twenty years" — with Jack forty metres away, half of it is spoken to him |
+
+**Sakai pressed the key into a stranger's hand rather than give it to the detective down the lane.** That is the most
+damning fact in the film, and it needs no new frame.
+
+## 4. The lighter
+
+He quit **twenty years ago** (b671) — the year he signed. He carries a fire-starter he never uses, from the year he
+called an arson an accident. Vera, not knowing what she's touching: "That's not a habit. That's a promise you don't
+trust yourself to keep." (b674) And b675 answers it: "She has no idea how true that is."
+
+**One placement lands the whole thing:** scene 23, across Ishida's "Then something would happen. A fire, sometimes."
+(b579) into Jack's "The Shiohama fire." (b580) — his thumb on the lighter's wheel. He doesn't light it.
+
+Then the chain runs itself: it **stops** when the clip hits the desk (b243); he grabs it like a weapon when he thinks
+he is followed, and it is all he has (b368, b375–b377); he gives it away **before** the kiss, not after (b677, "Because
+I quit") — the first thing he gives her instead of taking; her thumb is on that wheel in the Hive stairwell and she
+doesn't light it either (`nw_song_raid_17`); she keeps it (b1654). The resolution is a simile already written: she
+holds her father's notebook **"the way she held the lighter"** (b1337). His guilt and her father's proof, held the
+same way, by her.
+
+## 5. Ruled out, with reasons
+
+- **Jack as the detective who promised Kondo a car.** Breaks b330, b979–b982 and b1467 ("I told you about the
+  detective… You never asked who" / "No"). That detective is Ishida. Jack being *in the lane* needs none of it.
+- **Jack going to the lane to kill Sakai.** He has no weapon anywhere in the film, pointedly: his hand goes into his
+  coat and it is the lighter, "It's what I had" (b375–b377); at the inn he escapes through a window, kills the lights
+  and takes a gunman with his hands. It also kills scene 63 — alone with the only copy in the world and a sleeping
+  caretaker, a suppressor burns it; instead he keeps it, posts it to her door and says "Start with my part". And it
+  curdles Daniel's "I don't blame him" (b1330). The film's proposition is cowardice, not villainy.
+- **Jack paid off by Kurose.** See §2. If the user still wants it, there is one version that costs a single insert and
+  resolves the poverty: **he was offered the money and refused it, but took the order anyway** — an envelope of cash,
+  never opened, twenty years old, in the box under the notebook and the clipping in scene 11. It rhymes with the
+  envelope Kurose slides across the glass to Vera, which she doesn't look at (b1427), and the envelope Jack writes
+  nothing on (b1288). Three envelopes; the film already has two.
+
+## 6. Shots to make (none exist yet)
+
+Cheapest first. All silent; no new dialogue.
+
+1. **Scene 1, the tail (b47/b48).** The lane empty, the purse open in the rain, and a shadow lengthening into frame
+   from the bar end — **forty metres down the lane**. Never a face. Give it the lighter: a small metallic click in the
+   dark, and no flame. (Scene 1 is mid-redo; this belongs with take 7.)
+   - The scene it rhymes with is called **"Forty metres"** (`nw_s14a`). The distance he keeps is the distance he kept
+     while a man was shot, and he ends that scene following Vera at forty metres (b437–b438).
+2. **Okada's hand** reaching into the gap between the crates and the ice bin, and a wet hand taking it. Pairs with
+   **Jack's hand** reaching for Mrs Noda crouched in the pantry at the inn (b816–b819). Two old men, two women hiding
+   in a back room, two hands reaching in.
+3. **Scene 10, b250–b254:** hold on the 20-year-old photograph and let Vera's lines about her sister play over
+   Daniel's face. First watch, tact. Second watch, appetite.
+4. **Scene 12, b314/b326/b329:** put a picture on b328 — his eyeline from where Sakai fell, down the lane, to the bar
+   sign, held a beat too long. A man calculating a location, not mourning one.
+5. **Scene 23, b579–b580:** the thumb on the lighter's wheel (§4).
+6. **Scene 63, after b1042:** his hand on the corner of the page. A fraction of pressure. Then he closes the book.
+   The layer resolving, with no line.
+7. **Scene 14a, b417:** while the man under the umbrella looks up and down the lane, Jack watches **the barbershop
+   doorway** instead of the man.
+8. **Scene 77A:** `nw_b1725` (the falter) and `nw_b1726` (the eyeline to the watch) are written and have no pictures.
+9. **At the service:** Okada bows to Kaneko before he bows to the photograph.
+
+## 7. The test to apply to every shot remade from here
+
+**Does Jack look at the person, or at the object, first?** Before "Pink water" (scene 53), the object. After it, the
+person. Never comment on it.
+
+## 8. The stakeout needs nothing
+
+`nw_s14a` is the layer's best-furnished scene already: he parks "exactly where the sedan stopped" (b370), in the
+killers' position, looking down the lane at the bar with Vera beside him, and never says so. "Whoever comes back…
+Nobody comes back for what they already have." (b401) He doesn't eat — the rice ball ends "on his dashboard, still
+untouched" (b435), in the one street where he can't. "Is that routine? Watching a bar after a shooting?" /
+"Probably." (b425) And the turn itself: the umbrella swings toward the car and "Jack's arm goes out across Vera… Not
+looking. Reflex" (b419), then "Jack looks at his own arm… as if it belonged to someone else" (b422) — in the exact
+spot where, four nights earlier, he protected nobody.
