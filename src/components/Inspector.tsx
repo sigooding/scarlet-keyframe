@@ -80,6 +80,7 @@ import {
 import { mapTransitionKind } from "../sequence/transitions";
 import { MakeLipSyncRow, type MakeLipSyncRowProps } from "./MakeLipSyncRow";
 import { posterFor, proxyFor, useVideoCopies } from "../core/videoProxies";
+import { clampVolume01, isVideoRef, type OverlayClip } from "../core/overlayTrack";
 
 export type InspectorTab = "clip" | "voice" | "sfx" | "music" | "ambience";
 
@@ -259,6 +260,17 @@ interface InspectorProps {
   carriedStartPose?: Partial<EvaluatedPose>;
   presetOffsetFrames?: number;
   onConvertAllToKeyframes?: () => void;
+  /** Currently selected Row 2 (V2 Fill) clip, if any. */
+  selectedOverlayClip?: OverlayClip | null;
+  selectedOverlayClipSrc?: string;
+  onClearOverlaySelection?: () => void;
+  onUpdateOverlayClip?: (clipId: string, patch: Partial<Omit<OverlayClip, "id">>, label?: string) => void;
+  onFitOverlayClipToGap?: (clipId: string) => void;
+  onPromoteOverlayClipToV1?: (clipId: string) => void;
+  onSplitOverlayClip?: (clipId: string) => void;
+  onDuplicateOverlayClip?: (clipId: string) => void;
+  onDeleteOverlayClip?: (clipId: string) => void;
+  onBrowseOverlayMedia?: () => void;
 }
 
 const NO_POINT_EDIT: PointEditState = { target: null, placing: false };
@@ -1026,7 +1038,44 @@ export function Inspector(props: InspectorProps) {
           </div>
         )}
 
-        {currentTab === "clip" && (
+        {currentTab === "clip" && props.selectedOverlayClip && (
+          <OverlayClipInspector
+            clip={props.selectedOverlayClip}
+            src={props.selectedOverlayClipSrc}
+            onBack={() => props.onClearOverlaySelection?.()}
+            onUpdate={(patch, label) =>
+              props.onUpdateOverlayClip?.(props.selectedOverlayClip!.id, patch, label)
+            }
+            onFitToGap={
+              props.onFitOverlayClipToGap
+                ? () => props.onFitOverlayClipToGap!(props.selectedOverlayClip!.id)
+                : undefined
+            }
+            onPromoteToV1={
+              props.onPromoteOverlayClipToV1
+                ? () => props.onPromoteOverlayClipToV1!(props.selectedOverlayClip!.id)
+                : undefined
+            }
+            onSplit={
+              props.onSplitOverlayClip
+                ? () => props.onSplitOverlayClip!(props.selectedOverlayClip!.id)
+                : undefined
+            }
+            onDuplicate={
+              props.onDuplicateOverlayClip
+                ? () => props.onDuplicateOverlayClip!(props.selectedOverlayClip!.id)
+                : undefined
+            }
+            onDelete={
+              props.onDeleteOverlayClip
+                ? () => props.onDeleteOverlayClip!(props.selectedOverlayClip!.id)
+                : undefined
+            }
+            onBrowse={props.onBrowseOverlayMedia}
+          />
+        )}
+
+        {currentTab === "clip" && !props.selectedOverlayClip && (
           <>
             <section className="inspector-section picture-section">
               <SectionTitle
@@ -1115,6 +1164,22 @@ export function Inspector(props: InspectorProps) {
                 A path under <code>public/</code>, or an uploaded file. Begin it with <code>video:</code> and the shot
                 plays that film clip instead of a still — it follows the playhead and the camera move still applies.
               </small>
+
+              {!beat.gap && isVideoPicture && (
+                <VideoAudioControls
+                  enabled={Boolean(beat.videoAudioEnabled)}
+                  volume={clampVolume01(beat.videoAudioVolume, 1)}
+                  onToggle={(nextEnabled) => {
+                    props.onSetBeat("videoAudioEnabled", nextEnabled ? true : undefined);
+                    if (nextEnabled && beat.videoAudioVolume === undefined) {
+                      props.onSetBeat("videoAudioVolume", 1);
+                    }
+                  }}
+                  onVolumeChange={(nextVol) =>
+                    props.onSetBeat("videoAudioVolume", clampVolume01(nextVol, 1))
+                  }
+                />
+              )}
 
               {!beat.gap && frame.picture && props.cameraDrive && (
                 <CameraDrivePanel
@@ -2936,6 +3001,253 @@ function FreeAudioClipTabPanel({
         >
           ↻ Rebuild sound from the film…
         </button>
+      </section>
+    </div>
+  );
+}
+
+function VideoAudioControls({
+  enabled,
+  volume,
+  onToggle,
+  onVolumeChange,
+  scopeLabel,
+}: {
+  enabled: boolean;
+  volume: number;
+  onToggle: (enabled: boolean) => void;
+  onVolumeChange: (volume: number) => void;
+  scopeLabel?: string;
+}) {
+  const pct = Math.round(clampVolume01(volume, 1) * 100);
+  return (
+    <div className="video-audio-card" data-testid="video-audio-controls">
+      <div className="video-audio-head">
+        <label className="video-audio-toggle-label">
+          <input
+            type="checkbox"
+            data-testid="video-audio-toggle"
+            checked={enabled}
+            onChange={(e) => onToggle(e.target.checked)}
+          />
+          <span>Use video&apos;s audio{scopeLabel ? ` (${scopeLabel})` : ""}</span>
+        </label>
+        <span className={`video-audio-status ${enabled ? "is-on" : ""}`}>
+          {enabled ? `ON · ${pct}%` : "MUTED"}
+        </span>
+      </div>
+      <div className={`video-audio-volume-row ${enabled ? "" : "is-disabled"}`}>
+        <label htmlFor="video-audio-volume-slider">Volume</label>
+        <input
+          id="video-audio-volume-slider"
+          type="range"
+          min={0}
+          max={1}
+          step={0.01}
+          value={clampVolume01(volume, 1)}
+          disabled={!enabled}
+          data-testid="video-audio-volume"
+          aria-label="Video audio volume"
+          onChange={(e) => onVolumeChange(Number(e.target.value))}
+        />
+        <span data-testid="video-audio-volume-value">{pct}%</span>
+      </div>
+      <small className="inspector-note">
+        Off by default so lip-sync clips stay muted over the film&apos;s voice track. When on, plays this
+        clip&apos;s own audio scaled by the Video track level.
+      </small>
+    </div>
+  );
+}
+
+function OverlayClipInspector({
+  clip,
+  src,
+  onBack,
+  onUpdate,
+  onFitToGap,
+  onPromoteToV1,
+  onSplit,
+  onDuplicate,
+  onDelete,
+  onBrowse,
+}: {
+  clip: OverlayClip;
+  src?: string;
+  onBack: () => void;
+  onUpdate: (patch: Partial<Omit<OverlayClip, "id">>, label?: string) => void;
+  onFitToGap?: () => void;
+  onPromoteToV1?: () => void;
+  onSplit?: () => void;
+  onDuplicate?: () => void;
+  onDelete?: () => void;
+  onBrowse?: () => void;
+}) {
+  useVideoCopies();
+  const isVideo = isVideoRef(clip.picture);
+  const poster = isVideo ? posterFor(src) : undefined;
+  return (
+    <div className="overlay-inspector" data-testid="overlay-clip-inspector">
+      <section className="inspector-section">
+        <div className="overlay-inspector-head">
+          <SectionTitle title="V2 Fill Clip" status={isVideo ? "VIDEO" : "STILL"} />
+          <button
+            type="button"
+            className="button button-quiet"
+            data-testid="overlay-inspector-back"
+            onClick={onBack}
+          >
+            ← Back to V1 shot
+          </button>
+        </div>
+        <p className="preview-only-note">
+          Plays automatically whenever the main <strong>Video</strong> row has a gap at this timecode.
+        </p>
+
+        <div className="picture-current">
+          {isVideo && src ? (
+            poster ? (
+              <img src={poster} alt="First frame of V2 clip" />
+            ) : (
+              <video src={proxyFor(src)} muted playsInline preload="metadata" />
+            )
+          ) : src && !src.startsWith("gradient:") ? (
+            <img src={src} alt="V2 still preview" />
+          ) : (
+            <div className="picture-empty">
+              <span>{isVideo ? "VIDEO" : "STILL"}</span>
+            </div>
+          )}
+          <div className="picture-current-meta">
+            <strong>{clip.label || pictureLabel(clip.picture, false, isVideo ? "Video clip" : "Still")}</strong>
+            <small>{clip.picture}</small>
+          </div>
+        </div>
+
+        <div className="picture-actions">
+          {onBrowse && (
+            <button type="button" className="button button-primary" onClick={onBrowse}>
+              Choose…
+            </button>
+          )}
+          {onPromoteToV1 && (
+            <button
+              type="button"
+              className="button button-quiet"
+              data-testid="overlay-promote-btn"
+              onClick={onPromoteToV1}
+              title="Move this clip up onto the Video row (V1)"
+            >
+              ↑ Move to V1
+            </button>
+          )}
+          {onFitToGap && (
+            <button
+              type="button"
+              className="button button-quiet"
+              data-testid="overlay-fit-gap-btn"
+              onClick={onFitToGap}
+              title="Snap start and length to the V1 gap underneath"
+            >
+              Fit to gap
+            </button>
+          )}
+        </div>
+
+        <label className="control-label" htmlFor="overlay-clip-label">Label</label>
+        <input
+          id="overlay-clip-label"
+          className="text-control"
+          data-testid="overlay-clip-label"
+          value={clip.label ?? ""}
+          placeholder="Optional note or shot name"
+          onChange={(e) => onUpdate({ label: e.target.value || undefined }, "V2 label updated")}
+        />
+
+        <label className="control-label" htmlFor="overlay-clip-path">Picture or video path</label>
+        <input
+          id="overlay-clip-path"
+          className="text-control"
+          data-testid="overlay-clip-path"
+          value={clip.picture}
+          placeholder="/film/img/… · video:/film/video/….mp4"
+          onChange={(e) => onUpdate({ picture: e.target.value }, "V2 media changed")}
+        />
+
+        <div className="overlay-timing-grid">
+          <FieldNumber
+            label="Start frame"
+            value={clip.startFrame}
+            min={0}
+            max={999999}
+            step={1}
+            suffix="f"
+            onChange={(val) => onUpdate({ startFrame: Math.max(0, Math.round(val)) }, "V2 start updated")}
+          />
+          <FieldNumber
+            label="Duration"
+            value={clip.durationFrames}
+            min={1}
+            max={999999}
+            step={1}
+            suffix="f"
+            onChange={(val) => onUpdate({ durationFrames: Math.max(1, Math.round(val)) }, "V2 length updated")}
+          />
+          {isVideo && (
+            <FieldNumber
+              label="Video in-point"
+              value={clip.inFrame ?? 0}
+              min={0}
+              max={999999}
+              step={1}
+              suffix="f"
+              onChange={(val) => onUpdate({ inFrame: Math.max(0, Math.round(val)) }, "V2 in-point updated")}
+            />
+          )}
+        </div>
+
+        {isVideo && (
+          <VideoAudioControls
+            enabled={Boolean(clip.videoAudioEnabled)}
+            volume={clampVolume01(clip.videoAudioVolume, 1)}
+            scopeLabel="V2"
+            onToggle={(nextEnabled) =>
+              onUpdate(
+                {
+                  videoAudioEnabled: nextEnabled ? true : undefined,
+                  ...(nextEnabled && clip.videoAudioVolume === undefined ? { videoAudioVolume: 1 } : {}),
+                },
+                nextEnabled ? "V2 video audio enabled" : "V2 video audio muted",
+              )
+            }
+            onVolumeChange={(nextVol) =>
+              onUpdate({ videoAudioVolume: clampVolume01(nextVol, 1) }, "V2 video volume adjusted")
+            }
+          />
+        )}
+
+        <div className="picture-actions overlay-clip-actions">
+          {onSplit && (
+            <button type="button" className="button button-quiet" onClick={onSplit}>
+              Split at playhead
+            </button>
+          )}
+          {onDuplicate && (
+            <button type="button" className="button button-quiet" onClick={onDuplicate}>
+              Duplicate
+            </button>
+          )}
+          {onDelete && (
+            <button
+              type="button"
+              className="button button-text danger-quiet"
+              data-testid="overlay-delete-btn"
+              onClick={onDelete}
+            >
+              Delete from V2
+            </button>
+          )}
+        </div>
       </section>
     </div>
   );

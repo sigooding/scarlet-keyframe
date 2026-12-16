@@ -27,6 +27,8 @@ const MAX_FRAMES_PER_OFFLINE_CHUNK = 7200; // 5 minutes per OfflineAudioContext 
 
 export interface OfflineAudioMixOptions {
   resolvedClips: readonly ResolvedAudioClip[];
+  /** Built-in audio tracks enabled on video shots (V1 and gap-filling V2 clips), mixed on the `video` bus. */
+  videoAudioClips?: readonly ResolvedAudioClip[];
   resolveMedia: MediaResolver;
   trackMix?: TrackMixMap;
   duckDepth?: number;
@@ -227,6 +229,7 @@ async function decodeAllNeededAudioBuffers(
 
 async function renderOfflineChunk(
   clips: readonly ResolvedAudioClip[],
+  videoAudioClips: readonly ResolvedAudioClip[],
   resolveMedia: MediaResolver,
   byUrl: ReadonlyMap<string, AudioBuffer>,
   fileDurationsMs: ReadonlyMap<string, number>,
@@ -358,6 +361,43 @@ async function renderOfflineChunk(
     }
   }
 
+  // Mix built-in video audio tracks (V1 & gap-filling V2) on a dedicated video bus, bypassed from voice ducking.
+  const videoLevel = effectiveTrackLevel(trackMix, "video");
+  if (videoLevel > 0 && videoAudioClips.length > 0) {
+    const videoBus = ctx.createGain();
+    videoBus.gain.value = videoLevel;
+    videoBus.connect(preMaster);
+    const videoSlices = computeScheduleWindow(videoAudioClips, chunkStartMs, {
+      includeActiveAtPlayhead: true,
+      windowFromMs: chunkStartMs,
+      lookaheadMs: chunkDurationMs,
+      fileDurationsMs,
+    });
+    for (const slice of videoSlices) {
+      const whenSec = Math.max(0, slice.startWhenOffsetMs / 1000);
+      if (whenSec >= chunkDurationSec) continue;
+      const maxAvailSec = chunkDurationSec - whenSec;
+      const sliceRemSec = Math.min(maxAvailSec, slice.remainingMs / 1000);
+      if (sliceRemSec <= 0) continue;
+      const clipGain = ctx.createGain();
+      clipGain.gain.setValueAtTime(Math.max(0, Math.min(1, slice.clip.gain)), whenSec);
+      clipGain.connect(videoBus);
+      const { urls } = extractPlayableUrlsFromSrc(slice.clip.src, resolveMedia);
+      for (const url of urls) {
+        const buf = byUrl.get(url);
+        if (!buf || buf.duration <= 0) continue;
+        const offsetInFileSec = slice.offsetInFileMs / 1000;
+        if (offsetInFileSec >= buf.duration) continue;
+        const finalDurSec = Math.min(sliceRemSec, buf.duration - offsetInFileSec);
+        if (finalDurSec <= 0) continue;
+        const source = ctx.createBufferSource();
+        source.buffer = buf;
+        source.connect(clipGain);
+        source.start(whenSec, offsetInFileSec, finalDurSec);
+      }
+    }
+  }
+
   const rendered = await ctx.startRendering();
   const left = new Float32Array(rendered.getChannelData(0));
   const right =
@@ -389,8 +429,13 @@ export async function renderTimelineAudioOfflineWav(
   const fullStartMs = (startFrame * 1000) / fps;
   const fullEndMs = ((endFrame + 1) * 1000) / fps;
 
+  const videoAudioClips = options.videoAudioClips ?? [];
+  const allDecodeClips = videoAudioClips.length > 0
+    ? [...options.resolvedClips, ...videoAudioClips]
+    : options.resolvedClips;
+
   const { byUrl, fileDurationsMs } = await decodeAllNeededAudioBuffers(
-    options.resolvedClips,
+    allDecodeClips,
     options.resolveMedia,
     fullStartMs,
     fullEndMs,
@@ -417,6 +462,7 @@ export async function renderTimelineAudioOfflineWav(
 
     const { left, right } = await renderOfflineChunk(
       options.resolvedClips,
+      videoAudioClips,
       options.resolveMedia,
       byUrl,
       fileDurationsMs,

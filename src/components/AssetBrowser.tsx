@@ -9,6 +9,8 @@ export interface BrowserAsset {
   name: string;
   folder: string;
   src?: string;
+  /** Playable media URL for video items (since `src` holds the first-frame still poster). */
+  mediaSrc?: string;
   size?: number;
   missing?: boolean;
   source?: string;

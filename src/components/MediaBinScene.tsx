@@ -35,6 +35,7 @@ export interface MediaBinStillsProps {
   selectedSceneId?: string;
   query: string;
   onApply?: (ref: string) => void;
+  onAddToOverlay?: (ref: string) => void;
   onSelectFrame?: (frameId: string) => void;
   onHover: (item: BrowserAsset, x: number, y: number) => void;
   onHoverEnd: (item: BrowserAsset) => void;
@@ -46,6 +47,7 @@ export function MediaBinStills({
   selectedSceneId,
   query,
   onApply,
+  onAddToOverlay,
   onSelectFrame,
   onHover,
   onHoverEnd,
@@ -281,6 +283,7 @@ export function MediaBinStills({
                     tile={tile}
                     showBadge={mode === "scene"}
                     onApply={onApply}
+                    onAddToOverlay={onAddToOverlay}
                     onSelectFrame={onSelectFrame}
                     onHover={onHover}
                     onHoverEnd={onHoverEnd}
@@ -300,6 +303,7 @@ function Tile({
   tile,
   showBadge,
   onApply,
+  onAddToOverlay,
   onSelectFrame,
   onHover,
   onHoverEnd,
@@ -307,6 +311,7 @@ function Tile({
   tile: SceneTile<BrowserAsset>;
   showBadge: boolean;
   onApply?: (ref: string) => void;
+  onAddToOverlay?: (ref: string) => void;
   onSelectFrame?: (frameId: string) => void;
   onHover: (item: BrowserAsset, x: number, y: number) => void;
   onHoverEnd: (item: BrowserAsset) => void;
@@ -336,6 +341,11 @@ function Tile({
           <button type="button" data-testid="media-bin-use" onClick={() => onApply?.(asset.ref)} title="Use for the selected keyframe">
             Use
           </button>
+          {onAddToOverlay && (
+            <button type="button" data-testid="media-bin-still-add-v2" onClick={() => onAddToOverlay(asset.ref)} title="Add this still to Row 2 (V2 Fill) at the playhead">
+              + V2
+            </button>
+          )}
           {owners.length > 0 && (
             <button type="button" data-testid="media-bin-find" onClick={() => onSelectFrame?.(owners[0].id)} title="Select the keyframe that uses it">
               Find
