@@ -46,7 +46,7 @@ describe("independent browser film saves", () => {
     const store = await import("./storage");
     const old = project("nobodys-witness-film", "my old edit");
     old.assets.push({ id: "upload", name: "photo.jpg", type: "image", size: 3, source: "upload", blob: new Blob(["abc"]) });
-    const fresh = project("miami-vice-film", "my new edit");
+    const fresh = project("yunas-revenge-film", "my new edit");
     await store.saveActiveProject(old);
     await store.saveActiveProject(fresh);
     expect((await store.loadActiveProject())?.id).toBe(fresh.id);

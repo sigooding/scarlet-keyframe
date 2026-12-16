@@ -1,5 +1,4 @@
 import bundledFilm from "../data/nobodys-witness-film.json";
-import miamiViceFilm from "../data/miami-vice-film.json";
 import yunasRevengeFilm from "../data/yunas-revenge-film.json";
 import bundledEdits from "../data/studio-edits.json";
 import { buildAudioClipsFromFilm } from "./audioClips";
@@ -8,7 +7,6 @@ import { applyStudioMusicSync, createProjectState, parseImportPayload, type AnyR
 
 export const BUILT_IN_FILMS = [
   { id: "nobodys-witness-film", title: "Nobody's Witness" },
-  { id: "miami-vice-film", title: "Miami Vice - Salt Water" },
   { id: "yunas-revenge-film", title: "Yuna's Revenge (trailer)" },
 ] as const;
 
@@ -18,10 +16,8 @@ export function createBundledFilm(
   voiceDurations: ReadonlyMap<string, number>,
   musicDurations: ReadonlyMap<string, number>,
 ): ProjectState | undefined {
-  if (id === "miami-vice-film" || id === "yunas-revenge-film") {
-    const imported = id === "miami-vice-film"
-      ? parseImportPayload(miamiViceFilm, "miami-vice-film.json", { voiceDurations })
-      : parseImportPayload(yunasRevengeFilm, "yunas-revenge-film.json", { voiceDurations });
+  if (id === "yunas-revenge-film") {
+    const imported = parseImportPayload(yunasRevengeFilm, "yunas-revenge-film.json", { voiceDurations });
     const project = createProjectState(imported);
     return {
       ...project,

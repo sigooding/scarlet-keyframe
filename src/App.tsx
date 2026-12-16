@@ -1,13 +1,10 @@
 import { imageFrameIds, isImageGradePath, setImageGradeForFrames } from "./core/imageGrading";
 import { upgradeSavedRecreatedUncut } from "./core/recreatedUncut";
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { flushSync } from "react-dom";
 import { AssetBrowser, type BrowserAsset } from "./components/AssetBrowser";
 import type { SelectedCaptionState } from "./components/CaptionLane";
 import { CinematicPreview } from "./components/CinematicPreview";
-// Miami Vice's cast panel carries its portraits inside the code. It loads when opened, not with the app,
-// so the app starts without it.
-const MiamiViceCast = lazy(() => import("./components/MiamiViceCast").then((m) => ({ default: m.MiamiViceCast })));
 import { CurveEditor } from "./components/CurveEditor";
 import { CropModal, type CropState } from "./components/CropModal";
 import { ExportModal, type ExportTab, type Mp4ExportCapture, type Mp4ExportQuality } from "./components/ExportModal";
@@ -260,7 +257,6 @@ import bundledMediaIndex from "./data/media-index.json";
 import { renderTimelineAudioOfflineWav, uint8ArrayToBase64 } from "./core/offlineAudioMix";
 import bundledFilm from "./data/nobodys-witness-film.json";
 import bundledEdits from "./data/studio-edits.json";
-import miamiViceScreenplay from "./data/miami-vice.fountain?raw";
 
 type BrowseTarget = BrowseMediaTarget;
 type BrowserState = { kind: "image" | "audio"; target: BrowseTarget; frameId?: string };
@@ -750,7 +746,6 @@ export default function App() {
   const [soundOn, setSoundOn] = useState(true);
   const [dragOver, setDragOver] = useState(false);
   const [missingOpen, setMissingOpen] = useState(false);
-  const [miamiCastOpen, setMiamiCastOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [exportTab, setExportTab] = useState<ExportTab>("bundle");
   const [exportProgress, setExportProgress] = useState(0);
@@ -5865,14 +5860,6 @@ export default function App() {
         projectChoices={[...filmChoices.values()]}
         onSelectProject={(id) => void switchFilm(id)}
         switchingProject={switchingProject}
-        onDownloadScreenplay={
-          project.story.id === "miami-vice-film"
-            ? () => downloadText(miamiViceScreenplay, "miami-vice-screenplay.fountain")
-            : undefined
-        }
-        onShowCharacterReferences={
-          project.story.id === "miami-vice-film" ? () => setMiamiCastOpen(true) : undefined
-        }
         saveStatus={saveStatus}
         historyVersion={historyVersion}
         canUndo={history.canUndo}
@@ -7173,11 +7160,6 @@ export default function App() {
           onClose={() => setBrowser(null)}
         />
       )}
-      <Suspense fallback={null}>
-        {miamiCastOpen && project.story.id === "miami-vice-film" && (
-          <MiamiViceCast onClose={() => setMiamiCastOpen(false)} />
-        )}
-      </Suspense>
       {missingOpen && (
         <MissingMediaModal
           items={project.missing}

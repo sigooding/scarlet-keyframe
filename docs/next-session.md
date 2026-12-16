@@ -15,6 +15,8 @@ wins over anything older), then this page. Everything below is merged to `main`.
   the 3D view, colour-matched to the film with `scripts/festival/greybox/colour_match.py`).
 - **Mara's hiding place is settled** (the user, 16 Dec): behind the counter, by the crates, where Okada found her clip.
 - **Sweet Jesus is gone** from the repository (the user deleted its pictures; its code, data and tests went too).
+- **Miami Vice is gone** too (the user, 16 Dec: "Remove Miami Vice"): its screenplay, film data, cast and location
+  panels, music notes, build scripts and tests. The film menu now holds Nobody's Witness and Yuna's Revenge.
 - **Editor:** a second picture row (**V2 Fill**) that plays in the Video row's gaps; dragging shots between the rows
   (Alt copies); a **Videos** tab in the Media Bin; dropping a video straight onto a shot or the viewer; a video's own
   sound with a volume slider, set across the whole clip's run and mixed into MP4 export. README: "The second row
@@ -36,8 +38,6 @@ wins over anything older), then this page. Everything below is merged to `main`.
 3. **Scene 1 redo:** the takes after T6 (T1–T5, T7), a lip-sync pass on T6's shots 4–5, and b24's board text.
 4. **Empty sets** for the 12 most-talked places (Route 2 needs them; `public/film/img/sets/README.md` lists what
    exists and what is still to make).
-5. **Miami Vice:** the user deleted `public/miami-vice/` (its pictures) but did not ask for the film to go. It is
-   still in the film menu with its cast panel and screenplay. Ask whether it should be removed like Sweet Jesus.
 
 ## Things to know
 

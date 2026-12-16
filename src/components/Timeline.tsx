@@ -3004,6 +3004,7 @@ export function Timeline({
               playheadFrame={playheadFrame}
               minVisibleFrame={minVisibleFrame}
               maxVisibleFrame={maxVisibleFrame}
+              viewStartPx={scrollLeft}
               resolveMedia={resolveMedia}
               rawFrameFromClientX={rawFrameFromClientX}
               onSetSnapGuide={setSnapGuideFrame}
