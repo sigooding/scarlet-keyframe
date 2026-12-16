@@ -1,6 +1,6 @@
 # Raw takes
 
-Every video take made for the Festival Cut that isn't wholly in the film: 200 files, 1,000 MB. They're kept so none is lost (the user, Dec 2026: "don't lose any clips they still maybe useable - make sure all are saved"). The app never loads them: the film plays only what's in `public/`.
+Every video take made for the Festival Cut that isn't wholly in the film, with the plans and sketches: 233 files, 1,052 MB. They're kept so none is lost (the user, Dec 2026: "don't lose any clips they still maybe useable - make sure all are saved"). The app never loads them: the film plays only what's in `public/`.
 
 - **Kept here:** takes left out, other takes of the same shot, tests, takes still waiting for a verdict, and raw takes longer than the film's copy (the extra frames help when a shot is fitted to its take).
 - **Not kept twice:** a take the film holds whole, in `public/film/video/festival/` or `public/yunas-revenge/video/`. They're listed at the bottom.
@@ -30,7 +30,6 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 | [`minimax-batch-3/`](#minimax-batch-3) | 3 | 25.3 MB | 4 Dec 2026 | MiniMax H3, batch three: as above. |
 | [`minimax-batch-2/`](#minimax-batch-2) | 8 | 96.3 MB | 3 Dec 2026 | MiniMax H3, batch two: as above. |
 | [`minimax-batch-1/`](#minimax-batch-1) | 3 | 50.3 MB | 3 Dec 2026 | MiniMax H3, the first batch: as above. |
-| [`trailer/`](#trailer) | 12 | 70.0 MB | 6 Dec to 7 Dec 2026 | MiniMax takes made for the trailer, as the model returned them. The trailer's cut plays from `public/yunas-revenge/video/`. |
 | [`model-tests/`](#model-tests) | 16 | 64.8 MB | 23 Nov to 25 Nov 2026 | Model tests from November 2026. In the names: k4 Kling 4, k3pro Kling 3 Pro, k26pro Kling 2.6 Pro, ltx LTX 2 Fast, g and gem Gemini Omni, minimax MiniMax H3 Max; `ab-veo` is a Veo take tried against Kling. |
 | [`motion-clips/`](#motion-clips) | 49 | 149.1 MB | 22 Nov to 28 Nov 2026 | Motion clips for shots without dialogue, mostly from November 2026, as the model returned them: alternates, and raw takes longer than the film's copy. |
 | [`lip-sync/`](#lip-sync) | 44 | 49.6 MB | 23 Nov to 12 Dec 2026 | Lip-sync takes from November and December 2026 that aren't wholly in the film: other takes of the same line, tests, and short takes that might be the film's own. |
@@ -198,25 +197,6 @@ MiniMax H3, the first batch: as above.
 | [`s14a-b423.mp4`](minimax-batch-1/s14a-b423.mp4) | 15.1 s | 19.4 MB | 1344×768 | yes | not found in the film |  |
 | [`s26-b668.mp4`](minimax-batch-1/s26-b668.mp4) | 15.1 s | 21.0 MB | 1344×768 | yes | not found in the film |  |
 | [`s4-voicemail-1.mp4`](minimax-batch-1/s4-voicemail-1.mp4) | 13.7 s | 9.9 MB | 1344×768 | yes | longer than the film's copy (13.7 s; the film uses 3.2 s) | `lipsync-vera-voicemail-its-me-again-1`, `lipsync-vera-voicemail-its-me-again-2` |
-
-## trailer
-
-MiniMax takes made for the trailer, as the model returned them. The trailer's cut plays from `public/yunas-revenge/video/`.
-
-| File | Length | Size | Picture | Sound | Why kept | Looks like |
-|---|---:|---:|---|---|---|---|
-| [`A-title.mp4`](trailer/A-title.mp4) | 5.2 s | 5.3 MB | 1344×768 | yes | not found in the film | `10-title` |
-| [`A2-slash.mp4`](trailer/A2-slash.mp4) | 5.2 s | 4.4 MB | 1344×768 | yes | not found in the film |  |
-| [`A3-title-slash.mp4`](trailer/A3-title-slash.mp4) | 5.2 s | 5.8 MB | 1344×768 | yes | not found in the film | `10-title` |
-| [`B-bridge.mp4`](trailer/B-bridge.mp4) | 5.2 s | 4.9 MB | 1344×768 | yes | not found in the film | `09-bridge-step` |
-| [`C-rooftop.mp4`](trailer/C-rooftop.mp4) | 5.2 s | 9.5 MB | 1344×768 | yes | not found in the film | `04-rooftop` |
-| [`D-draw.mp4`](trailer/D-draw.mp4) | 5.2 s | 5.1 MB | 1344×768 | yes | not found in the film | `08-draw` |
-| [`E-clan.mp4`](trailer/E-clan.mp4) | 5.2 s | 9.0 MB | 1344×768 | yes | not found in the film |  |
-| [`G-alley.mp4`](trailer/G-alley.mp4) | 5.2 s | 6.2 MB | 1344×768 | yes | not found in the film | `03-alley` |
-| [`H-trigger.mp4`](trailer/H-trigger.mp4) | 5.2 s | 4.4 MB | 1344×768 | yes | not found in the film |  |
-| [`I-rooftop-dusk.mp4`](trailer/I-rooftop-dusk.mp4) | 5.2 s | 7.2 MB | 1344×768 | yes | longer than the film's copy (5.2 s; the film uses 0.0 s) | `05-doorway`, `07-leap` |
-| [`close.mp4`](trailer/close.mp4) | 10.0 s | 4.3 MB | 1280×720 | yes | not found in the film |  |
-| [`zoom.mp4`](trailer/zoom.mp4) | 10.0 s | 4.0 MB | 1280×720 | yes | not found in the film |  |
 
 ## model-tests
 
@@ -608,7 +588,7 @@ Short test renders.
 - `bar-plan.jpg`: Okada's small bar (scenes 2, 8, 27a, 64, 81) from above, north to the right: every item labelled, the ten set cameras V1–V10, the room's size, and the rules (the mirror law, the far end with the flap, the gate and the gap, the near end, night and day). The same plan is `public/film/img/sets/small-bar-night/plan.jpg`.
 - `bar-views.jpg`: the ten set cameras, by night (scene 2) and by day (scenes 8, 27a, 81), with what each one sees. The references for remaking the bar's pictures.
 - `bar-blocking.jpg`: who moves where in each of the five bar scenes, top-down, with numbered moves.
-- `bar-audit.jpg`: the bar's 33 pictures in the Festival Cut checked against the plan (15 Dec 2026): 15 fit, 2 fit with a slip (the TV by the door), 14 are mirrored (the day scenes 8, 27a and 81: the counter on the left while looking at the door) and 2 scene 2 clips stage Mara's hiding place by the door. It gives the 3D view to remake each one from.
+- `bar-audit.jpg`: the bar's 33 pictures in the Festival Cut checked against the plan (15 Dec 2026): 15 fit, 2 fit with a slip (the TV by the door), 14 are mirrored (the day scenes 8, 27a and 81: the counter on the left while looking at the door) and 2 scene 2 clips stage Mara's hiding place by the door (the user, 16 Dec 2026: she hides behind the bar by the crates, where Okada found her clip; so both clips are to be remade). It gives the 3D view to remake each one from.
 - `bar-V1-in-night.jpg`: camera V1 (in from the street door) at night, the layout reference for the empty night set.
 - `bar-s2-waits-layout.jpg`: the same camera with the journalist on the far stool, his notebook and beer (`node render.cjs shots ... 0 'bar.html?w=1920&h=1080'`), the layout for remaking scene 2's opening.
 

@@ -239,7 +239,7 @@ def blocking_sheet(R, out):
 AUDIT = {
     0: ('ok', 'looks in: counter left, windows right'), 1: ('minor', 'looks out ✓; TV by the door (plan: far end)'),
     2: ('ok', 'looks in'), 3: ('ok', 'looks in'),
-    4: ('stage', 'Mara hides on the customer side by the door; script: behind the counter, far end (V5)'),
+    4: ('stage', 'Mara hides on the customer side by the door; she hides behind the counter, by the crates (V5)'),
     5: ('ok', 'looks out at the door ✓'),
     6: ('stage', 'the man comes from the far end; he comes in by the street door'),
     7: ('ok', 'looks in'), 8: ('ok', 'the gap, the crates, the clip'), 9: ('ok', 'low, at the stools'),
@@ -254,7 +254,7 @@ AUDIT = {
     31: ('ok', 'the cassette'), 32: ('mirror', 'remake from V2 day'),
 }
 KIND = {'ok': ((92, 190, 110), 'FITS THE PLAN'), 'minor': ((230, 200, 80), 'FITS, small slip'),
-        'mirror': ((255, 96, 86), 'MIRRORED: remake'), 'stage': ((255, 150, 60), 'STAGING: remake if the hiding place stays at the far end')}
+        'mirror': ((255, 96, 86), 'MIRRORED: remake'), 'stage': ((255, 150, 60), 'STAGING: remake (Mara hides behind the counter, by the crates)')}
 
 def audit_sheet(R, frames, items_path, out):
     items = json.load(open(items_path))
@@ -281,7 +281,7 @@ def audit_sheet(R, frames, items_path, out):
         for j, line in enumerate(wrap(D, cap_s, font(19), 650)): D.text((x, 300 + j * 25), line, font=font(19), fill=INK)
         x += 700
     D.text((1416, 110), 'Remake list (12 stills, 2 clips made from one of them,', font=font(19, True), fill=INK)
-    D.text((1416, 136), 'and 2 scene 2 clips if the hiding place stays at the far end):', font=font(19, True), fill=INK)
+    D.text((1416, 136), 'and 2 scene 2 clips: Mara hides behind the counter, by the crates):', font=font(19, True), fill=INK)
     lines = ['Scene 8: pictures 12, 13, 14 (+ its clips 15, 16), 18', 'Scene 27a: pictures 19, 20, 21, 22, 23',
              'Scene 81: pictures 30, 31, 33', 'Scene 2: clips 5 (Mara hides) and 7 (the man comes in)',
              'Flipping left to right would fix the geography for nothing,', 'but the menu tags\' writing would read backwards.']

@@ -12,7 +12,7 @@ import {
 const LISTED = [
   "/film/img/s2/10-bar.jpg",
   "/film/img/s1_retakes/download (1).jpg",
-  "/sweet-jesus/characters/jack-monroe.webp",
+  "/film/img/cast/jack.webp",
   "/film/img/s82/new-empty-newsroom.jpg",
   "/film/img/s82/new-empty-newsroom.webp",
 ];
@@ -97,8 +97,8 @@ describe("thumbFor", () => {
 
   it("finds the WebP thumbnail written for a PNG (transparency kept)", async () => {
     await withIndex(LISTED);
-    expect(thumbFor("/sweet-jesus/characters/jack-monroe.png")).toBe(
-      `${THUMB_DIR}/sweet-jesus/characters/jack-monroe.webp`,
+    expect(thumbFor("/film/img/cast/jack.png")).toBe(
+      `${THUMB_DIR}/film/img/cast/jack.webp`,
     );
   });
 

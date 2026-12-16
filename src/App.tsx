@@ -5,11 +5,9 @@ import { flushSync } from "react-dom";
 import { AssetBrowser, type BrowserAsset } from "./components/AssetBrowser";
 import type { SelectedCaptionState } from "./components/CaptionLane";
 import { CinematicPreview } from "./components/CinematicPreview";
-// The other films' reference panels carry their sheets, PDFs and portraits inside the code (tens of MB). They load
-// when opened, not with the app, so the app starts without them.
-const CharacterReferences = lazy(() => import("./components/CharacterReferences").then((m) => ({ default: m.CharacterReferences })));
+// Miami Vice's cast panel carries its portraits inside the code. It loads when opened, not with the app,
+// so the app starts without it.
 const MiamiViceCast = lazy(() => import("./components/MiamiViceCast").then((m) => ({ default: m.MiamiViceCast })));
-const LaunderetteReferences = lazy(() => import("./components/LaunderetteReferences").then((m) => ({ default: m.LaunderetteReferences })));
 import { CurveEditor } from "./components/CurveEditor";
 import { CropModal, type CropState } from "./components/CropModal";
 import { ExportModal, type ExportTab, type Mp4ExportCapture, type Mp4ExportQuality } from "./components/ExportModal";
@@ -194,7 +192,6 @@ import { awaitThumbIndex } from "./core/thumbs";
 import { posterFor, proxyFor, useVideoCopies } from "./core/videoProxies";
 import { VideoPreloader } from "./components/VideoPreloader";
 import { BUILT_IN_FILMS, createBundledFilm } from "./core/bundledFilms";
-import { countEmptySweetJesusOpeningShots, fillEmptySweetJesusOpeningShots, upgradeSweetJesusOpening } from "./core/sweetJesusOpening";
 import { effectiveFilmCutOptions } from "./core/filmFraming";
 import { clipFrames, FPS, formatTimecode } from "./core/timing";
 import {
@@ -241,7 +238,6 @@ import bundledMediaIndex from "./data/media-index.json";
 import { renderTimelineAudioOfflineWav, uint8ArrayToBase64 } from "./core/offlineAudioMix";
 import bundledFilm from "./data/nobodys-witness-film.json";
 import bundledEdits from "./data/studio-edits.json";
-import sweetJesusScreenplay from "./data/sweet-jesus.fountain?raw";
 import miamiViceScreenplay from "./data/miami-vice.fountain?raw";
 
 type BrowseTarget = BrowseMediaTarget;
@@ -727,8 +723,6 @@ export default function App() {
   const [soundOn, setSoundOn] = useState(true);
   const [dragOver, setDragOver] = useState(false);
   const [missingOpen, setMissingOpen] = useState(false);
-  const [charactersOpen, setCharactersOpen] = useState(false);
-  const [launderetteOpen, setLaunderetteOpen] = useState(false);
   const [miamiCastOpen, setMiamiCastOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [exportTab, setExportTab] = useState<ExportTab>("bundle");
@@ -1038,9 +1032,6 @@ export default function App() {
           };
         }
         initialProject = upgradeSavedRecreatedUncut(initialProject);
-        // CLI renders must reproduce their snapshot exactly; only interactive
-        // built-in drafts receive the conservative opening-reference migration.
-        if (!isRenderMode) initialProject = upgradeSweetJesusOpening(initialProject);
         initialProject.missing = evaluateMissingMedia(initialProject, new Map(), paths);
 
         projectRef.current = initialProject;
@@ -2545,8 +2536,6 @@ export default function App() {
       keyframes: [],
     });
     setBrowser(null);
-    setCharactersOpen(false);
-    setLaunderetteOpen(false);
     setExportOpen(false);
     setEditLabel(`Imported ${file.name}`);
     setSaveStatus("IMPORT COMPLETE");
@@ -2788,7 +2777,6 @@ export default function App() {
         next = { ...next, audioClips: buildAudioClipsFromFilm(next.story, voiceDurations, musicDurations) };
       }
       next = upgradeSavedRecreatedUncut(next);
-      next = upgradeSweetJesusOpening(next);
       next.missing = evaluateMissingMedia(next, folderFiles, publicPaths);
       const ordered = buildKeyframes(next.story);
       const built = buildTimelineClips(ordered, voiceDurations);
@@ -2816,8 +2804,6 @@ export default function App() {
       setBrowser(null);
       setUploadIntent(null);
       setCropState(null);
-      setCharactersOpen(false);
-      setLaunderetteOpen(false);
       setExportOpen(false);
       setComparePinned(false);
       setCompareKeyHeld(false);
@@ -2827,7 +2813,7 @@ export default function App() {
       setExportWholeFilm(true);
       setExportFromFrame(0);
       setExportToFrame(Math.max(0, built.totalFrames - 1));
-      setEditLabel(next.story.id === "sweet-jesus-film" ? "Storyboard draft" : "Film opened");
+      setEditLabel("Film opened");
       setSaveStatus(savedStatusText());
       void listSavedProjects().then((items) => setSavedProjects((old) => mergeProjectSummaries(old, items)));
     } catch (error) {
@@ -5431,7 +5417,7 @@ export default function App() {
       ref={shellRef}
       tabIndex={-1}
       style={{ outline: "none" }}
-      className={`frame24-shell ${project.story.id === "sweet-jesus-film" ? "is-sweet-jesus" : ""} ${dragOver ? "is-drag-over" : ""} ${isFullscreen ? "is-fullscreen-cinema" : ""}`}
+      className={`frame24-shell ${dragOver ? "is-drag-over" : ""} ${isFullscreen ? "is-fullscreen-cinema" : ""}`}
       data-fullscreen={isFullscreen ? "true" : "false"}
       onDragOver={(event) => {
         if ([...event.dataTransfer.types].includes("Files")) {
@@ -5474,21 +5460,12 @@ export default function App() {
         onSelectProject={(id) => void switchFilm(id)}
         switchingProject={switchingProject}
         onDownloadScreenplay={
-          project.story.id === "sweet-jesus-film"
-            ? () => downloadText(sweetJesusScreenplay, "sweet-jesus-screenplay.fountain")
-            : project.story.id === "miami-vice-film"
-              ? () => downloadText(miamiViceScreenplay, "miami-vice-screenplay.fountain")
-              : undefined
+          project.story.id === "miami-vice-film"
+            ? () => downloadText(miamiViceScreenplay, "miami-vice-screenplay.fountain")
+            : undefined
         }
         onShowCharacterReferences={
-          project.story.id === "sweet-jesus-film"
-            ? () => setCharactersOpen(true)
-            : project.story.id === "miami-vice-film"
-              ? () => setMiamiCastOpen(true)
-              : undefined
-        }
-        onShowLaunderetteReferences={
-          project.story.id === "sweet-jesus-film" ? () => setLaunderetteOpen(true) : undefined
+          project.story.id === "miami-vice-film" ? () => setMiamiCastOpen(true) : undefined
         }
         saveStatus={saveStatus}
         historyVersion={historyVersion}
@@ -6712,18 +6689,8 @@ export default function App() {
         />
       )}
       <Suspense fallback={null}>
-        {charactersOpen && project.story.id === "sweet-jesus-film" && (
-          <CharacterReferences onClose={() => setCharactersOpen(false)} />
-        )}
         {miamiCastOpen && project.story.id === "miami-vice-film" && (
           <MiamiViceCast onClose={() => setMiamiCastOpen(false)} />
-        )}
-        {launderetteOpen && project.story.id === "sweet-jesus-film" && (
-          <LaunderetteReferences
-            onClose={() => setLaunderetteOpen(false)}
-            emptyOpeningCount={countEmptySweetJesusOpeningShots(project)}
-            onFillOpening={() => editProject(fillEmptySweetJesusOpeningShots, "Opening references added")}
-          />
         )}
       </Suspense>
       {missingOpen && (

@@ -167,9 +167,6 @@ export interface ProjectState {
   snapshots: ProjectSnapshot[];
   directorsCutVersion?: number;
   recreatedUncutCoverageVersion?: number;
-  /** One-time migration marker for the optional Sweet Jesus opening stills. */
-  sweetJesusOpeningVersion?: number;
-  sweetJesusShotsVersion?: number;
   directorsCutId?:
     | "festival"
     | "director-export"

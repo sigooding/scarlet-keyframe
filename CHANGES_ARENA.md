@@ -177,7 +177,7 @@ parallax plates and the preloader, which keep the full-size files by design).
   the single self-contained `dist/index.html`.
 - `vite-plugins/public-preview-assets.ts` serves `public/` in preview with sirv (new devDependency): Range requests
   (206) for audio and video, ETag/304, and 30-day cache for `/film/img`, `/film/audio`, `/film/depth`,
-  `/sweet-jesus`, `/miami-vice`, `/reels`, `/img`, `/audio`, `/fonts`.
+  `/miami-vice`, `/reels`, `/img`, `/audio`, `/fonts`.
 - `vite-plugins/mp4-export-api.ts` is the MP4 export API, moved out of `vite.config.ts` and registered by
   **both** `configureServer` and `configurePreviewServer`, so Export > MP4 and `npm run export` work against
   `npm run serve` (and the frames render from the production build). `vite-plugins/media-library.ts` is the
@@ -192,70 +192,6 @@ parallax plates and the preloader, which keep the full-size files by design).
 - `npm run check:serve` (`scripts/check-serve.mjs`) drives headless Chromium against the running server: editor
   opens, edit survives Save + reload, picture/depth/audio (206) load, and a 24-frame draft MP4 comes out one second
   long.
-
-## Sweet Jesus — location and prop reference sheets (in progress)
-
-The remaining Sweet Jesus pictures are being built **sheets first**: every room, exterior and vehicle in the
-screenplay gets a 16:9 production-design plate with no people in it, and every item the story turns on gets its own
-prop sheet. Scene stills are then generated against those sheets plus the voted cast portraits, so a room looks like
-the same room in every scene that uses it.
-
-- **Rule adopted this session:** create the reference sheets for the rooms, and for any locations and items used,
-  before generating the scene stills that take place in them.
-- **All twenty location plates are in** (`public/sweet-jesus/locations/`, 16:9, ~1376×768 originals), covering
-  every place in the screenplay except the launderette, which already has its own voted references:
-  `ray-flat`, `ray-stoop`, `bug-room`, `morgue`, `jack-office`, `coffee-shop`, `back-office`, `property-office`,
-  `church-kitchen`, `church-basement`, `church-yard`, `auction-office`, `navy-gate`, `pool-hall`, `pike-car`,
-  `diner`, `vera-car`, `payphone`, `warehouse`, `clinic`.
-- **All twenty prop sheets are in** (`public/sweet-jesus/props/`, 16:9, shot alone on a neutral seamless ground):
-  `ledger`, `stamp`, `glassine-note`, `tape-loop`, `transfer-slip`, `laundry-receipt`, `cash-envelope`,
-  `coin-box`, `pinball-machine`, `hearse`, `revolver`, `pike-photo`, `pike-badge`, `nicky-cart`, `seed-twist`,
-  `wheelchair`, `hand-truck`, `two-recorders`, `evidence-bag`, `ledger-copies`.
-- `npm run build:still-plan` writes `reviews/sweet-jesus-sheets-20261031/scene-stills-plan.json`: the shooting
-  order for **89 stills across the 29 scenes after the opening** (2 a scene up to eight beats, 3 above, 12 for
-  the 76-beat warehouse climax). Each entry lists the room sheet, the prop sheets, the cast portraits in frame and
-  every beat it must cover, so a still is prompted from its own room, people and objects.
-- Voices that are heard but never seen — Peanut on tape, the man on the step, the O.S. neighbours — are listed as
-  `heardNotSeen` and kept out of `cast`, so no still puts a dead boy in frame. `src/core/still-plan.test.ts`
-  enforces that, and that the plan's beat list still matches the compiled storyboard.
-- `src/data/sweet-jesus-props.json` records where each item comes from, what it must look like and the scenes
-  it travels through; `src/core/sweetJesusProps.ts` exposes `PROPS_BY_SCENE`, so a still for any scene can be
-  prompted with the room, the people and the objects in it.
-- `src/data/sweet-jesus-locations.json` holds each sheet's kicker, alt text, design/staging direction and a
-  continuity lock naming the props that live there; `src/core/sweetJesusLocations.ts` bundles the previews and
-  maps every sheet to the scenes that use it (`LOCATION_BY_SCENE`).
-- `npm run build:location-previews` (ImageMagick) rebuilds the 1280×720 letterboxed previews from the preserved
-  originals in `public/`; nothing is cropped or stretched.
-- Prompts, plate labels and a numbered gallery are in `reviews/sweet-jesus-sheets-20261031/`
-  (`python3 build-gallery.py` rebuilds `index.html` from `prompts.json`; the gallery links to the single
-  full-size copy of each plate rather than duplicating it).
-- Four scene stills were drafted before this rule (`public/sweet-jesus/scenes/s02-*`, `s03-01-stoop`); they will be
-  regenerated against the new room sheets.
-
-## Sweet Jesus — scene keyframes (in progress)
-
-Every still from here on is a **keyframe of the film**, not a reference plate: the characters are acting the
-beat, in the room from the location sheets, holding the props from the prop sheets, lit and composed as a shot.
-
-- **Thirty keyframes installed, covering 128 beats across S02–S12.** The first ten (S02–S05) are listed below;
-  the second ten add `s05-03-drawer`, `s06-01-hired`, `s06-02-ledger-page`, `s06-03-the-advance`,
-  `s07-01-the-suit`, `s07-02-counting`, `s07-03-biscuit-tin`, `s08-01-under-the-table`,
-  `s08-02-pencilled-thirteen` and `s08-03-the-cassette`; the third ten add `s09-01-stamp`,
-  `s09-02-lot-thirteen`, `s09-03-telephone`, `s10-01-sandwich-line`, `s10-02-dorothy`, `s10-03-the-note`,
-  `s11-01-the-books`, `s11-02-bent-nib`, `s11-03-the-drawer` and `s12-01-auction-window`. Each is prompted from
-  its room plate plus the voted cast portrait and prop sheet for whatever is in frame:
-  `s02-01-coffee`, `s02-02-officers`, `s02-03-bug-doorway`, `s03-01-stoop`, `s03-02-coroner-van`,
-  `s04-01-counter`, `s04-02-receipt`, `s04-03-seed-wrapper`, `s05-01-bag-note`, `s05-02-pike`.
-- `src/data/sweet-jesus-shots.json` is the shot list: label, alt text, a note on what the frame has to carry, the
-  scene, the exact beats it covers, and the location, cast and props it was generated from.
-  `src/core/sweetJesusShots.ts` bundles the previews (1024×576, a third of a 1280×720 plate — 89 of them are
-  inline assets) and fills only blank beats, so dialogue, captions, timing, deliberate gaps and any custom
-  picture a user has set are untouched.
-- `createBundledFilm` now applies the shot upgrade after the opening one. Beat pictures are `asset:sj-shot-v1-*`.
-
-- A selected caption can be split at the playhead with S or Split CC without splitting its picture or audio clip. The cue text is divided at an estimated word boundary and can be edited afterwards; single-word cues cannot be divided this way. With no caption selected, Split continues to split the picture clip.
-- The marker name editor is positioned above the timeline toolbar controls so its buttons remain accessible.
-- Original imported source images remain unchanged.
 
 ## Recovery limitation
 
@@ -323,8 +259,8 @@ The workspace was reset to the base checkout during this session. The previously
 
 ## Miami Vice - Salt Water (new film, first slice)
 
-An original feature in the season-four register, night-heavy Miami, built on the same
-toolchain as Sweet Jesus.
+An original feature in the season-four register, night-heavy Miami, compiled from a
+Fountain screenplay.
 
 - `src/data/miami-vice.fountain` - the screenplay: 95 scenes, 442 beats. A dock foreman
   who counts the crates twice, a relief charity with a laundering route through Nassau

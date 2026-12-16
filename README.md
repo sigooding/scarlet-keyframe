@@ -1,6 +1,6 @@
 # Scarlet Keyframe
 
-The animatic and keyframe editor for **Nobody's Witness** and **Sweet Jesus**: each film is a timeline of keyframes,
+The animatic and keyframe editor for **Nobody's Witness** and the other bundled films: each film is a timeline of keyframes,
 with editable pictures, camera, effects, audio and captions. Use the film selector beside FRAME/24 to switch projects.
 Each film (including imported projects) is saved separately in this browser; the current project is saved before
 switching. Existing single-project autosaves are preserved.
@@ -225,11 +225,11 @@ Ray Coburn, a federal agent twenty-two months under. A dock foreman counts the c
 name on it is called Salt Water; a twelve-year-old keeps her father's watch.
 
 The draft is a full feature: 122 scenes and 1,192 storyboard frames, with editable shot directions and timed dialogue
-and non-dialogue closed captions. As with Sweet Jesus, dialogue recordings, music and sound effects are **not yet
+and non-dialogue closed captions. Dialogue recordings, music and sound effects are **not yet
 produced**, and the **Screenplay** button downloads the Fountain draft (it does not incorporate timeline edits).
 
 Choose **Characters** while the film is open to browse the ten generated casting plates, with wardrobe and continuity
-notes. Locations, props and scene keyframes are built the same way as Sweet Jesus: reference plates first, then
+notes. Locations, props and scene keyframes are built in two steps: reference plates first, then
 keyframes that stage the beat with the cast and props in the room. The nineteen location plates built so far live in
 `src/data/miami-vice-locations.json`: the OCB bullpen, container yard, the St. Vitus, the warehouse and its
 glass office, the Carlyle bar, Marta's office, the causeway, the thrift store, the Miramar pool, Castillo's
@@ -247,64 +247,6 @@ npm run build:miami-vice            # src/data/miami-vice.fountain -> src/data/m
 npm run build:miami-vice-previews   # public/miami-vice/characters/*.png -> src/assets/miami-vice/portraits/*.jpg
 npm run build:miami-vice-locations  # public/miami-vice/locations/*.png   -> src/assets/miami-vice/locations/*.jpg
 ```
-
-## Sweet Jesus
-
-Select **Sweet Jesus** in the film selector to open its separate 30-scene storyboard. It includes the supplied
-opening, warehouse confrontation and ending, plus newly written connecting scenes, including Corn hiring Jack and
-Jack's confrontation with Vera in the car. The timeline contains 429 storyboard frames with editable shot directions
-and timed dialogue and non-dialogue closed captions. The 22 opening beats use seven illustrative stills; later picture
-slots are blank. The captions are an editorial timing draft; they can be retimed in the CC lane and exported as SRT or
-VTT. Use the timeline's scene menu or search for dialogue, a speaker, or a shot description to navigate the draft.
-
-Dialogue recordings, music and sound effects are **not yet produced**. Sound captions describe the planned soundtrack
-rather than existing recordings. Choose or upload media for each shot in the inspector; blank shots stay independent
-unless their picture-hold setting is enabled. The **Screenplay** button downloads the original Fountain draft (it does
-not incorporate later timeline edits).
-
-### Character references
-
-Choose **Characters** in the Sweet Jesus toolbar to browse the 14 voted cast portraits, wardrobe notes and story
-continuity notes (which contain spoilers). **Download sheets** saves a printable 14-page PDF; each character also has an
-original PNG download. These are casting references, not automatically inserted storyboard pictures. The original,
-user-selected PNGs are in `public/sweet-jesus/characters/`; the PDF and optimized gallery images are embedded in the
-single-file editor. Original PNG downloads require the accompanying assets folder, which the normal build copies to `dist/`.
-
-The notes are editable in `src/data/sweet-jesus-characters.json`. After changing notes or gallery portraits, rebuild
-the printable set with `npm run build:character-sheets` (requires a working Chromium, like MP4 export).
-
-### Launderette and opening
-
-Choose **Launderette** to browse the selected interior, exterior, table and transparent recorder-with-microphone
-references, plus continuity notes. **Style sheets** downloads four landscape 16:9 design sheets; **Opening boards**
-downloads a six-page guide to all 22 beats of the original draft (not later timeline edits). The gallery and both PDFs
-are embedded in the single-file editor; the
-full-size originals are under `public/sweet-jesus/launderette/` and `public/sweet-jesus/opening/` and are copied to
-`dist/` by the normal build. Earlier selected, superseded images are preserved without pixel loss in
-`public/sweet-jesus/archive/`; see its README and manifest before using them for continuity.
-
-The seven stills are repeated across beats as editable references, not filmed or animated footage. The opening washer
-two-shot composites the selected recorder into the selected image; the original is preserved. The ultrawide newspaper
-image is letterboxed, not stretched or cropped. The quarters reference shows coins on the table, but the screenplay
-places them on the washer. For existing browser saves, an untouched opening receives the references automatically;
-if the opening has user edits, it is left alone. **Fill empty opening shots** is a separate undoable action that skips
-existing pictures, intentional gaps and holds, and never changes dialogue, captions or timing.
-
-To rebuild the optimized previews (requires ImageMagick), then the two printable PDFs (requires Chromium):
-
-    npm run build:launderette-previews
-    npm run build:launderette-sheets
-    npm run build:opening-storyboard
-
-The editable source is `src/data/sweet-jesus.fountain`; `[[CC: ...]]` notes describe sound captions and
-`[[HOLD: seconds]]` notes set deliberate visual holds. After editing the source, regenerate and check the bundled
-storyboard with:
-
-    npm run build:sweet-jesus
-    npm run build:sweet-jesus -- --check
-
-Rebuilding does not overwrite an existing browser autosave. Back up and import `src/data/sweet-jesus-film.json` to
-start from the newly compiled version.
 
 ## Nobody's Witness
 
@@ -392,7 +334,7 @@ sound. A bundle that embedded them all could not be written, and could not be re
 `DEFAULT_EMBED_BUDGET_BYTES` (64 MB), the rest stay paths, and the export says how many of each. Open such a bundle
 beside the repository and every path resolves as usual.
 
-A small project (Sweet Jesus, Miami Vice) stays fully self-contained: it never reaches the budget.
+A small project (Miami Vice, Yuna's Revenge) stays fully self-contained: it never reaches the budget.
 
 **Opening a Nobody's Witness bundle** puts it in the cut menu as the **Director's Export**, exactly as exported (every
 caption and sound clip), and the bundled film stays the source the other cuts are built from, so it survives a reload
