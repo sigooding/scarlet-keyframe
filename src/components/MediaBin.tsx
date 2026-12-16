@@ -155,7 +155,7 @@ export function MediaBin({
           data-testid="media-bin-tab-image"
           onClick={() => setTab("image")}
         >
-          ▣ Stills ({onlyStillAssets.length})
+          <span className="media-bin-tab-name">▣ Stills</span><small className="media-bin-tab-count">{onlyStillAssets.length}</small>
         </button>
         <button
           type="button"
@@ -165,7 +165,7 @@ export function MediaBin({
           data-testid="media-bin-tab-video"
           onClick={() => setTab("video")}
         >
-          ▶ Videos ({allVideoAssets.length})
+          <span className="media-bin-tab-name">▶ Videos</span><small className="media-bin-tab-count">{allVideoAssets.length}</small>
         </button>
         <button
           type="button"
@@ -175,7 +175,7 @@ export function MediaBin({
           data-testid="media-bin-tab-audio"
           onClick={() => setTab("audio")}
         >
-          ♫ Sounds ({audioAssets.length})
+          <span className="media-bin-tab-name">♫ Sounds</span><small className="media-bin-tab-count">{audioAssets.length}</small>
         </button>
       </div>
 

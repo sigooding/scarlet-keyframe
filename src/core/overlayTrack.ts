@@ -1,8 +1,8 @@
 import type { ResolvedAudioClip } from "./audioClips";
-import { cloneStory, setPicture } from "./edits";
+import { cloneStory, liftKeyframes, setPicture } from "./edits";
 import type { Keyframe, OverlayClip, ProjectState } from "./model";
 import { FPS, MIN_CLIP_FRAMES } from "./timing";
-import type { TimelineClip } from "../sequence/animate";
+import { computePictureRuns, type TimelineClip } from "../sequence/animate";
 
 export type { OverlayClip } from "./model";
 
@@ -358,6 +358,110 @@ export function promoteOverlayClipToV1(
 }
 
 /**
+ * "Use video's audio" and its volume, set on several shots in one edit: the inspector sets them on every shot of the
+ * selected shot's video run, so the sound plays on across the cuts of one clip.
+ */
+export function setVideoAudioOnShots(
+  project: ProjectState,
+  frameIds: readonly string[],
+  patch: { enabled?: boolean; volume?: number },
+): ProjectState {
+  if (!frameIds.length || (patch.enabled === undefined && patch.volume === undefined)) return project;
+  const ids = new Set(frameIds);
+  const story = cloneStory(project.story);
+  let changed = false;
+  for (const scene of story.scenes) {
+    for (const beat of scene.dialogueBeats ?? []) {
+      if (!beat.id || !ids.has(beat.id)) continue;
+      if (patch.enabled !== undefined) {
+        if (patch.enabled) beat.videoAudioEnabled = true;
+        else delete beat.videoAudioEnabled;
+      }
+      if (patch.volume !== undefined) beat.videoAudioVolume = clampVolume01(patch.volume, 1);
+      changed = true;
+    }
+  }
+  return changed ? { ...project, story, updatedAt: Date.now() } : project;
+}
+
+/** One V1 shot as the cross-row drag carries it: where it sits and what it shows. */
+export interface ShotForOverlay {
+  frameId: string;
+  startFrame: number;
+  durationFrames: number;
+  picture: string;
+  /** For a video laid across several shots (a run): how far into the video this shot starts. */
+  inFrame?: number;
+  videoAudioEnabled?: boolean;
+  videoAudioVolume?: number;
+}
+
+/**
+ * Drag from the Video row (V1) down onto V2 Fill: each shot's picture becomes a V2 clip of the same length, the
+ * group starting at `dropFrame` and keeping its spacing. A move (the default, as on V1) lifts the shots to gaps of
+ * the same length, so the timing, lines and captions stay where they were; a copy (Alt) leaves V1 alone.
+ */
+export function moveShotsToOverlay(
+  project: ProjectState,
+  shots: readonly ShotForOverlay[],
+  dropFrame: number,
+  copy: boolean,
+  voiceDurationByRef?: ReadonlyMap<string, number>,
+): { project: ProjectState; createdIds: string[] } {
+  const usable = shots.filter((shot) => shot.picture && !shot.picture.startsWith("gradient:"));
+  if (!usable.length) return { project, createdIds: [] };
+  const firstStart = Math.min(...usable.map((shot) => shot.startFrame));
+  const base = Math.max(0, Math.round(dropFrame));
+  let next = copy ? project : liftKeyframes(project, usable.map((shot) => shot.frameId), voiceDurationByRef);
+  const createdIds: string[] = [];
+  for (const shot of usable) {
+    const isVideo = isVideoRef(shot.picture);
+    const res = addOverlayClip(next, {
+      startFrame: base + (shot.startFrame - firstStart),
+      durationFrames: shot.durationFrames,
+      picture: shot.picture,
+      ...(isVideo && shot.inFrame ? { inFrame: shot.inFrame } : {}),
+      ...(isVideo && shot.videoAudioEnabled ? { videoAudioEnabled: true } : {}),
+      ...(isVideo && shot.videoAudioVolume !== undefined ? { videoAudioVolume: shot.videoAudioVolume } : {}),
+    });
+    next = res.project;
+    createdIds.push(res.clip.id);
+  }
+  return { project: next, createdIds };
+}
+
+/**
+ * Drag from V2 Fill up onto a Video-row shot: the shot takes the V2 clip's picture (and, for a video, its audio
+ * setting). A move removes the V2 clip; a copy (Alt) keeps it.
+ */
+export function placeOverlayClipOnShot(
+  project: ProjectState,
+  clipId: string,
+  frameId: string,
+  copy: boolean,
+): ProjectState {
+  const target = getOverlayClips(project).find((c) => c.id === clipId);
+  if (!target || !target.picture) return project;
+  let next = setPicture(project, frameId, target.picture);
+  if (next === project) return project;
+  const story = cloneStory(next.story);
+  for (const scene of story.scenes) {
+    const beat = (scene.dialogueBeats ?? []).find((b) => b.id === frameId);
+    if (!beat) continue;
+    if (isVideoRef(target.picture) && target.videoAudioEnabled) {
+      beat.videoAudioEnabled = true;
+      beat.videoAudioVolume = clampVolume01(target.videoAudioVolume, 1);
+    } else {
+      delete beat.videoAudioEnabled;
+      delete beat.videoAudioVolume;
+    }
+    break;
+  }
+  next = { ...next, story, updatedAt: Date.now() };
+  return copy ? next : deleteOverlayClip(next, clipId);
+}
+
+/**
  * Builds virtual audio clips for offline MP4 mixing covering every video shot whose
  * built-in audio is enabled (`videoAudioEnabled: true`):
  * - Non-gap V1 shots playing a `video:` clip.
@@ -371,8 +475,11 @@ export function buildActiveVideoAudioClips(
 ): ResolvedAudioClip[] {
   const out: ResolvedAudioClip[] = [];
   const ms = (frames: number) => (frames * 1000) / fps;
+  // A video laid across several shots plays on from shot to shot, so each shot's sound starts where the last one
+  // stopped in the file, not at its beginning.
+  const runs = computePictureRuns(clips);
 
-  for (const clip of clips) {
+  for (const [index, clip] of clips.entries()) {
     if (!isGapKeyframe(clip.keyframe)) {
       const pic = clip.keyframe.picture || "";
       if (isVideoRef(pic) && clip.keyframe.beat.videoAudioEnabled) {
@@ -381,6 +488,7 @@ export function buildActiveVideoAudioClips(
           const src = pic.slice(6);
           const startMs = ms(clip.startFrame);
           const durationMs = ms(clip.durationFrames);
+          const runStart = runs[index]?.runStartFrame ?? clip.startFrame;
           out.push({
             id: `va-v1-${clip.keyframe.id}`,
             lane: "sfx",
@@ -391,7 +499,7 @@ export function buildActiveVideoAudioClips(
             startMs,
             durationMs,
             endMs: startMs + durationMs,
-            inMs: 0,
+            inMs: ms(Math.max(0, clip.startFrame - runStart)),
             gain,
             fadeInMs: 0,
             fadeOutMs: 0,

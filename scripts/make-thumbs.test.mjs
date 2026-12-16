@@ -47,7 +47,7 @@ beforeAll(async () => {
   publicDir = path.join(workDir, "public");
   outDir = path.join(publicDir, "thumbs");
   fs.mkdirSync(path.join(publicDir, "film", "img", "s1 sub"), { recursive: true });
-  fs.mkdirSync(path.join(publicDir, "sweet-jesus", "characters"), { recursive: true });
+  fs.mkdirSync(path.join(publicDir, "film", "props"), { recursive: true });
 
   makePicture(path.join(publicDir, "film", "img", "a-wide.jpg"), [
     "-f", "lavfi", "-i", "testsrc=size=1600x900:duration=1:rate=1", "-frames:v", "1",
@@ -55,7 +55,7 @@ beforeAll(async () => {
   makePicture(path.join(publicDir, "film", "img", "s1 sub", "small.jpg"), [
     "-f", "lavfi", "-i", "testsrc=size=300x200:duration=1:rate=1", "-frames:v", "1",
   ]);
-  makePicture(path.join(publicDir, "sweet-jesus", "characters", "logo.png"), [
+  makePicture(path.join(publicDir, "film", "props", "logo.png"), [
     "-f", "lavfi", "-i", "color=c=red@0.4:size=900x600,format=rgba", "-frames:v", "1",
   ]);
   // A file name with a space, like the real `/film/audio/Dark Hills Blues (1).wav`.
@@ -70,7 +70,7 @@ beforeAll(async () => {
       "/film/img/a-wide.jpg",
       "/film/img/s1 sub/small.jpg",
       "/film/img/with space.jpg",
-      "/sweet-jesus/characters/logo.png",
+      "/film/props/logo.png",
       "/film/img/not-on-disk.jpg",
       "/film/audio/a-song.mp3",
     ]),
@@ -108,16 +108,16 @@ describe("npm run thumbs", () => {
     expect(smallProbe).toBe("300,200");
 
     // A PNG keeps transparency as WebP; the name swaps extension.
-    const logo = path.join(outDir, "sweet-jesus", "characters", "logo.webp");
+    const logo = path.join(outDir, "film", "props", "logo.webp");
     expect(fs.existsSync(logo)).toBe(true);
-    expect(fs.existsSync(path.join(outDir, "sweet-jesus", "characters", "logo.png"))).toBe(false);
+    expect(fs.existsSync(path.join(outDir, "film", "props", "logo.png"))).toBe(false);
 
     const files = readIndex();
     expect(files).toEqual([
       "/film/img/a-wide.jpg",
       "/film/img/s1 sub/small.jpg",
       "/film/img/with space.jpg",
-      "/sweet-jesus/characters/logo.webp",
+      "/film/props/logo.webp",
     ]);
   }, 180000);
 

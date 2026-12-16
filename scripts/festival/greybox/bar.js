@@ -9,7 +9,9 @@
 // windows along the east wall, and the far (north) end holds the back doorway (noren), the CRT on its high
 // shelf, the counter flap, and the gap between the crates and the ice bin where Mara hides (scene 2,
 // "Behind the counter, Mara folds herself into the gap between the crates and the ice bin") and where Vera
-// crouches (scene 27a).
+// crouches (scene 27a). The user settled it on 16 Dec 2026: "mara hides behind bar by the crates. because
+// okada says he found clip there" (scene 27a: Okada was in the back moving crates and gave Vera the clip;
+// scene 64: "Behind the counter. Like the girl's clip."). Scene 2's clips 04 and 06 stage it by the door: remake them.
 //
 // Jobs (GB.setShot):
 //   'stills' — frame i renders STILLS[i]: the empty bar from one camera, night or day (references for

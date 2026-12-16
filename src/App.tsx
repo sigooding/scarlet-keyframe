@@ -5,11 +5,9 @@ import { flushSync } from "react-dom";
 import { AssetBrowser, type BrowserAsset } from "./components/AssetBrowser";
 import type { SelectedCaptionState } from "./components/CaptionLane";
 import { CinematicPreview } from "./components/CinematicPreview";
-// The other films' reference panels carry their sheets, PDFs and portraits inside the code (tens of MB). They load
-// when opened, not with the app, so the app starts without them.
-const CharacterReferences = lazy(() => import("./components/CharacterReferences").then((m) => ({ default: m.CharacterReferences })));
+// Miami Vice's cast panel carries its portraits inside the code. It loads when opened, not with the app,
+// so the app starts without it.
 const MiamiViceCast = lazy(() => import("./components/MiamiViceCast").then((m) => ({ default: m.MiamiViceCast })));
-const LaunderetteReferences = lazy(() => import("./components/LaunderetteReferences").then((m) => ({ default: m.LaunderetteReferences })));
 import { CurveEditor } from "./components/CurveEditor";
 import { CropModal, type CropState } from "./components/CropModal";
 import { ExportModal, type ExportTab, type Mp4ExportCapture, type Mp4ExportQuality } from "./components/ExportModal";
@@ -35,7 +33,10 @@ import {
   fitOverlayClipToGap,
   isVideoRef,
   moveOverlayClip,
+  moveShotsToOverlay,
+  placeOverlayClipOnShot,
   promoteOverlayClipToV1,
+  setVideoAudioOnShots,
   resolveFrameWithOverlay,
   splitOverlayClipAt,
   trimOverlayClipLeft,
@@ -212,7 +213,6 @@ import { awaitThumbIndex } from "./core/thumbs";
 import { posterFor, proxyFor, useVideoCopies } from "./core/videoProxies";
 import { VideoPreloader } from "./components/VideoPreloader";
 import { BUILT_IN_FILMS, createBundledFilm } from "./core/bundledFilms";
-import { countEmptySweetJesusOpeningShots, fillEmptySweetJesusOpeningShots, upgradeSweetJesusOpening } from "./core/sweetJesusOpening";
 import { effectiveFilmCutOptions } from "./core/filmFraming";
 import { clipFrames, FPS, formatTimecode } from "./core/timing";
 import {
@@ -246,6 +246,7 @@ import {
   prevKeyframeFrameOnClip,
   type AnimProp,
   type CopiedKeyframeItem,
+  type TimelineClip,
 } from "./sequence/animate";
 import {
   activeTransitionAtFrame,
@@ -259,7 +260,6 @@ import bundledMediaIndex from "./data/media-index.json";
 import { renderTimelineAudioOfflineWav, uint8ArrayToBase64 } from "./core/offlineAudioMix";
 import bundledFilm from "./data/nobodys-witness-film.json";
 import bundledEdits from "./data/studio-edits.json";
-import sweetJesusScreenplay from "./data/sweet-jesus.fountain?raw";
 import miamiViceScreenplay from "./data/miami-vice.fountain?raw";
 
 type BrowseTarget = BrowseMediaTarget;
@@ -750,8 +750,6 @@ export default function App() {
   const [soundOn, setSoundOn] = useState(true);
   const [dragOver, setDragOver] = useState(false);
   const [missingOpen, setMissingOpen] = useState(false);
-  const [charactersOpen, setCharactersOpen] = useState(false);
-  const [launderetteOpen, setLaunderetteOpen] = useState(false);
   const [miamiCastOpen, setMiamiCastOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [exportTab, setExportTab] = useState<ExportTab>("bundle");
@@ -1061,9 +1059,6 @@ export default function App() {
           };
         }
         initialProject = upgradeSavedRecreatedUncut(initialProject);
-        // CLI renders must reproduce their snapshot exactly; only interactive
-        // built-in drafts receive the conservative opening-reference migration.
-        if (!isRenderMode) initialProject = upgradeSweetJesusOpening(initialProject);
         initialProject.missing = evaluateMissingMedia(initialProject, new Map(), paths);
 
         projectRef.current = initialProject;
@@ -2603,8 +2598,6 @@ export default function App() {
       keyframes: [],
     });
     setBrowser(null);
-    setCharactersOpen(false);
-    setLaunderetteOpen(false);
     setExportOpen(false);
     setEditLabel(`Imported ${file.name}`);
     setSaveStatus("IMPORT COMPLETE");
@@ -2910,7 +2903,6 @@ export default function App() {
         next = { ...next, audioClips: buildAudioClipsFromFilm(next.story, voiceDurations, musicDurations) };
       }
       next = upgradeSavedRecreatedUncut(next);
-      next = upgradeSweetJesusOpening(next);
       next.missing = evaluateMissingMedia(next, folderFiles, publicPaths);
       const ordered = buildKeyframes(next.story);
       const built = buildTimelineClips(ordered, voiceDurations);
@@ -2938,8 +2930,6 @@ export default function App() {
       setBrowser(null);
       setUploadIntent(null);
       setCropState(null);
-      setCharactersOpen(false);
-      setLaunderetteOpen(false);
       setExportOpen(false);
       setComparePinned(false);
       setCompareKeyHeld(false);
@@ -2949,7 +2939,7 @@ export default function App() {
       setExportWholeFilm(true);
       setExportFromFrame(0);
       setExportToFrame(Math.max(0, built.totalFrames - 1));
-      setEditLabel(next.story.id === "sweet-jesus-film" ? "Storyboard draft" : "Film opened");
+      setEditLabel("Film opened");
       setSaveStatus(savedStatusText());
       void listSavedProjects().then((items) => setSavedProjects((old) => mergeProjectSummaries(old, items)));
     } catch (error) {
@@ -3964,11 +3954,28 @@ export default function App() {
     [applyProject, clips],
   );
 
+  // A slider drag (video volume) is one undo step: the drag previews each value and commits on release.
+  const valueDragRef = useRef(false);
+  const beginValueDrag = useCallback(() => {
+    if (valueDragRef.current) return;
+    valueDragRef.current = true;
+    beginDragEdit();
+  }, [beginDragEdit]);
+  const endValueDrag = useCallback(
+    (label: string) => {
+      if (!valueDragRef.current) return;
+      valueDragRef.current = false;
+      endDragEdit(label);
+    },
+    [endDragEdit],
+  );
+
   const handleUpdateOverlayClip = useCallback(
     (clipId: string, patch: Partial<Omit<OverlayClip, "id">>, label = "V2 Fill clip updated") => {
-      editProject((current) => updateOverlayClip(current, clipId, patch), label);
+      if (valueDragRef.current) previewProjectEdit((current) => updateOverlayClip(current, clipId, patch));
+      else editProject((current) => updateOverlayClip(current, clipId, patch), label);
     },
-    [editProject],
+    [editProject, previewProjectEdit],
   );
 
   const handleMoveOverlayClipPreview = useCallback(
@@ -4042,6 +4049,79 @@ export default function App() {
       setSelection([res.targetFrameId], res.targetFrameId);
     },
     [applyProject, clips, setSelection],
+  );
+
+  // Cross-row drags (the user, 16 Dec 2026: "i cant drag image from one timeline to the other").
+  const handleMoveShotsToOverlay = useCallback(
+    (frameIds: string[], dropFrame: number, copy: boolean) => {
+      const current = projectRef.current;
+      if (!current) return;
+      const shots = frameIds
+        .map((id) => clips.find((clip) => clip.keyframe.id === id))
+        .filter((clip): clip is TimelineClip => Boolean(clip && clip.keyframe.picture && !clip.keyframe.beat.gap))
+        .map((clip) => {
+          const run = pictureRuns[clip.index];
+          return {
+            frameId: clip.keyframe.id,
+            startFrame: clip.startFrame,
+            durationFrames: clip.durationFrames,
+            picture: clip.keyframe.picture ?? "",
+            inFrame: run ? Math.max(0, clip.startFrame - run.runStartFrame) : 0,
+            videoAudioEnabled: clip.keyframe.beat.videoAudioEnabled,
+            videoAudioVolume: clip.keyframe.beat.videoAudioVolume,
+          };
+        });
+      if (!shots.length) {
+        setEditLabel("Only shots with a picture can go to V2 Fill");
+        return;
+      }
+      const res = moveShotsToOverlay(current, shots, dropFrame, copy, voiceDurations);
+      if (!res.createdIds.length) return;
+      const count = res.createdIds.length === 1 ? "1 picture" : `${res.createdIds.length} pictures`;
+      applyProject(res.project, copy ? `Copied ${count} to V2 Fill` : `Moved ${count} to V2 Fill (the shots are gaps now)`);
+      setSelectedOverlayClipId(res.createdIds[res.createdIds.length - 1]);
+      setInspectorTab("clip");
+    },
+    [applyProject, clips, pictureRuns, voiceDurations],
+  );
+
+  const handlePlaceOverlayOnShot = useCallback(
+    (clipId: string, frameId: string, copy: boolean) => {
+      const current = projectRef.current;
+      if (!current) return;
+      const next = placeOverlayClipOnShot(current, clipId, frameId, copy);
+      if (next === current) return;
+      applyProject(next, copy ? "Copied the V2 Fill clip onto the shot" : "Moved the V2 Fill clip onto the shot");
+      setSelectedOverlayClipId(null);
+      setSelection([frameId], frameId);
+    },
+    [applyProject, setSelection],
+  );
+
+  // The selected shot's video run: every shot the same clip plays across, so its sound plays on over the cuts.
+  const videoAudioRunIds = useMemo(() => {
+    if (!selectedClip) return [] as string[];
+    const run = pictureRuns[selectedClip.index];
+    if (!run) return [selectedClip.keyframe.id];
+    return clips.filter((_, i) => pictureRuns[i]?.runKeyId === run.runKeyId).map((c) => c.keyframe.id);
+  }, [selectedClip, pictureRuns, clips]);
+
+  const handleSetVideoAudio = useCallback(
+    (patch: { enabled?: boolean; volume?: number }) => {
+      if (!videoAudioRunIds.length) return;
+      const update = (current: ProjectState) => setVideoAudioOnShots(current, videoAudioRunIds, patch);
+      if (valueDragRef.current && patch.enabled === undefined) {
+        previewProjectEdit(update);
+        return;
+      }
+      const label = patch.enabled === undefined
+        ? "Video audio volume"
+        : patch.enabled
+          ? "Video's own audio on"
+          : "Video's own audio off";
+      editProject(update, label);
+    },
+    [editProject, previewProjectEdit, videoAudioRunIds],
   );
 
   const handleToggleOverlayVideoAudio = useCallback(
@@ -5743,7 +5823,7 @@ export default function App() {
       ref={shellRef}
       tabIndex={-1}
       style={{ outline: "none" }}
-      className={`frame24-shell ${project.story.id === "sweet-jesus-film" ? "is-sweet-jesus" : ""} ${dragOver ? "is-drag-over" : ""} ${isFullscreen ? "is-fullscreen-cinema" : ""}`}
+      className={`frame24-shell ${dragOver ? "is-drag-over" : ""} ${isFullscreen ? "is-fullscreen-cinema" : ""}`}
       data-fullscreen={isFullscreen ? "true" : "false"}
       onDragOver={(event) => {
         if ([...event.dataTransfer.types].includes("Files")) {
@@ -5786,21 +5866,12 @@ export default function App() {
         onSelectProject={(id) => void switchFilm(id)}
         switchingProject={switchingProject}
         onDownloadScreenplay={
-          project.story.id === "sweet-jesus-film"
-            ? () => downloadText(sweetJesusScreenplay, "sweet-jesus-screenplay.fountain")
-            : project.story.id === "miami-vice-film"
-              ? () => downloadText(miamiViceScreenplay, "miami-vice-screenplay.fountain")
-              : undefined
+          project.story.id === "miami-vice-film"
+            ? () => downloadText(miamiViceScreenplay, "miami-vice-screenplay.fountain")
+            : undefined
         }
         onShowCharacterReferences={
-          project.story.id === "sweet-jesus-film"
-            ? () => setCharactersOpen(true)
-            : project.story.id === "miami-vice-film"
-              ? () => setMiamiCastOpen(true)
-              : undefined
-        }
-        onShowLaunderetteReferences={
-          project.story.id === "sweet-jesus-film" ? () => setLaunderetteOpen(true) : undefined
+          project.story.id === "miami-vice-film" ? () => setMiamiCastOpen(true) : undefined
         }
         saveStatus={saveStatus}
         historyVersion={historyVersion}
@@ -6600,6 +6671,10 @@ export default function App() {
             onSetBeat={(path, value) =>
               editProject((current) => setBeatField(current, selectedFrame.id, path, value), `${path} changed`)
             }
+            onSetVideoAudio={handleSetVideoAudio}
+            videoAudioScopeLabel={videoAudioRunIds.length > 1 ? `${videoAudioRunIds.length} shots` : undefined}
+            onBeginValueDrag={beginValueDrag}
+            onEndValueDrag={endValueDrag}
             onSetScene={(path, value) =>
               editProject((current) => setSceneField(current, selectedFrame.sceneId, path, value), `${path} changed`)
             }
@@ -6924,6 +6999,8 @@ export default function App() {
             onSelectOverlayClip={handleSelectOverlayClip}
             onDropAssetOnOverlay={handleDropAssetOnOverlay}
             onDropFileOnOverlay={handleDropFileOnOverlay}
+            onMoveShotsToOverlay={handleMoveShotsToOverlay}
+            onPlaceOverlayOnShot={handlePlaceOverlayOnShot}
             onMoveOverlayClipPreview={handleMoveOverlayClipPreview}
             onTrimOverlayClipPreview={handleTrimOverlayClipPreview}
             onSplitOverlayClip={handleSplitOverlayClip}
@@ -7097,18 +7174,8 @@ export default function App() {
         />
       )}
       <Suspense fallback={null}>
-        {charactersOpen && project.story.id === "sweet-jesus-film" && (
-          <CharacterReferences onClose={() => setCharactersOpen(false)} />
-        )}
         {miamiCastOpen && project.story.id === "miami-vice-film" && (
           <MiamiViceCast onClose={() => setMiamiCastOpen(false)} />
-        )}
-        {launderetteOpen && project.story.id === "sweet-jesus-film" && (
-          <LaunderetteReferences
-            onClose={() => setLaunderetteOpen(false)}
-            emptyOpeningCount={countEmptySweetJesusOpeningShots(project)}
-            onFillOpening={() => editProject(fillEmptySweetJesusOpeningShots, "Opening references added")}
-          />
         )}
       </Suspense>
       {missingOpen && (

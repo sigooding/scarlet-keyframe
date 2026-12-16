@@ -5052,8 +5052,13 @@ kbd {
 }
 
 .media-bin-tab {
-  height: 28px;
+  height: 34px;
   padding: 0 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -5072,6 +5077,10 @@ kbd {
   background: var(--bg-850);
   color: var(--accent-amber);
 }
+
+/* Name on top, count under it, so "Videos" is never cut off in a narrow bin. */
+.media-bin-tab-name { font-size: 10px; letter-spacing: 0.02em; }
+.media-bin-tab-count { font-size: 8.5px; font-weight: 500; opacity: 0.75; }
 
 .media-bin-search-wrap {
   padding: 8px 10px 4px;
@@ -8104,7 +8113,7 @@ kbd {
 
 
 
-/* Sweet Jesus — voted casting references */
+/* Cast references panel (Miami Vice) */
 .character-backdrop { z-index: 250; }
 .character-modal {
   width: min(1080px, 100%);
@@ -8229,26 +8238,6 @@ kbd {
   .character-detail { display: block; overflow-y: auto; padding: 12px; }
   .character-portrait { height: min(46vh, 380px); aspect-ratio: auto; }
   .character-copy { overflow: visible; padding-top: 16px; }
-}
-
-/* The extra Sweet Jesus actions need the compact/two-row toolbar sooner. */
-@media (max-width: 1600px) {
-  .is-sweet-jesus .topbar-convert-wide { display: none; }
-  .is-sweet-jesus .topbar-convert-compact { display: inline; }
-}
-@media (max-width: 1700px) and (min-width: 1121px) {
-  .frame24-shell.is-sweet-jesus { grid-template-rows: 86px minmax(0, 1fr) 26px; }
-  .is-sweet-jesus .topbar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: 34px 38px;
-    gap: 0 8px;
-    padding: 4px 10px;
-  }
-  .is-sweet-jesus .topbar-actions { grid-column: 1 / -1; }
-}
-@media (max-width: 720px) {
-  .is-sweet-jesus .topbar-actions { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
 }
 
 /* Media bin: scene view, virtualised tile grid */
@@ -9337,16 +9326,55 @@ kbd {
 }
 
 .overlay-empty-hint {
-  position: sticky;
-  left: 12px;
+  position: absolute;
   top: 0;
   height: 100%;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   font-family: var(--mono);
   font-size: 10px;
   color: rgba(180, 194, 212, 0.55);
   pointer-events: none;
+}
+
+/* Shots dragged down from the Video row: where they will land on V2 Fill. */
+.overlay-drop-ghost {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  z-index: 4;
+  pointer-events: none;
+  border-radius: 4px;
+  border: 2px dashed #f2a541;
+  background: rgba(242, 165, 65, 0.18);
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  overflow: hidden;
+}
+.overlay-drop-ghost.is-copy {
+  border-color: #6fd39a;
+  background: rgba(111, 211, 154, 0.16);
+}
+.overlay-drop-ghost span {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #ffe2b8;
+}
+.overlay-drop-ghost.is-copy span { color: #d6f5e3; }
+
+/* A V2 Fill clip dragged up onto a Video-row shot: the shot that will take it. */
+.timeline-clip.is-v2-drop-target {
+  outline: 3px solid #5ec2eb;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 999px rgba(94, 194, 235, 0.22);
+}
+.timeline-clip.is-v2-drop-target.is-v2-drop-copy {
+  outline-color: #6fd39a;
+  box-shadow: inset 0 0 0 999px rgba(111, 211, 154, 0.2);
 }
 
 .overlay-clip-item {

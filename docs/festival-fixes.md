@@ -68,6 +68,19 @@ The user passed these.
   - Take 13 added a cut of its own at 7.08 s, onto the framing that take 14 opens on.
   - So the join at frame 259 has nearly the same picture on both sides, and the face jumps a little.
 
+## Okada's bar: where Mara hides (decided 16 Dec 2026)
+
+The user: "mara hides behind bar by the crates. because okada says he found clip there." Scene 27a has Okada in the back moving crates ("That is why I gave you the clip"), and scene 64 says "Behind the counter. Like the girl's clip." So Mara hides **behind the counter, in the gap between the beer crates and the ice bin** at the far (north) end, as the bar plan has it (`takes/greybox-guides/bar-plan.jpg`, camera V5).
+
+Two scene 2 clips stage it wrongly and need remaking, from the bar's 3D views (`scripts/festival/greybox/bar.js`) and the empty bar at night (`public/film/img/sets/small-bar-night/`):
+
+| Clip | Shot | What is wrong |
+| --- | --- | --- |
+| `alive-s2-door-opens-behind-her.mp4` | nw_b57 | Mara hides on the customer side, by the street door |
+| `alive-s2-from-the-floor.mp4` | nw_b60 | the man comes from the far end; he comes in by the street door (south) |
+
+The 14 mirrored day pictures (scenes 8, 27a and 81) are listed in `takes/greybox-guides/bar-audit.jpg`.
+
 ## Story
 
 **The Sakai letter now goes from Mara to Jack** (fixed Dec 2026 with option 3, "both"). The user found the hole: Mara never gave Jack the letter, yet he leaves it at Vera's door in scenes 77–79.

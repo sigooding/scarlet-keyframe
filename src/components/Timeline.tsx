@@ -68,7 +68,7 @@ import type { BrowseMediaTarget, InspectorTab, UploadMediaTarget } from "./Inspe
 import { TrackFxPanel } from "./TrackFxPanel";
 import { isTrackFxActive, type TrackFx } from "../core/audioFx";
 import { decodeDraggedAsset } from "./MediaBin";
-import { OverlayTrackHeader, OverlayTrackLane } from "./OverlayTrack";
+import { laneAtPoint, OverlayTrackHeader, OverlayTrackLane, type OverlayDropGhost } from "./OverlayTrack";
 import {
   clampVolume01,
   findOverlappingGapRange,
@@ -191,6 +191,10 @@ export interface TimelineProps {
   onSelectOverlayClip?: (clipId: string | null, jumpToFrame?: number) => void;
   onDropAssetOnOverlay?: (ref: string, dropFrame: number) => void;
   onDropFileOnOverlay?: (file: File, dropFrame: number) => void;
+  /** Drag shots from the Video row down onto V2 Fill: moves their pictures there (Alt copies). */
+  onMoveShotsToOverlay?: (frameIds: string[], dropFrame: number, copy: boolean) => void;
+  /** Drag a V2 Fill clip up onto a Video-row shot: the shot takes its picture (Alt copies). */
+  onPlaceOverlayOnShot?: (clipId: string, frameId: string, copy: boolean) => void;
   onMoveOverlayClipPreview?: (clipId: string, nextStartFrame: number) => void;
   onTrimOverlayClipPreview?: (clipId: string, edge: "left" | "right", nextFrame: number) => void;
   onSplitOverlayClip?: (clipId: string) => void;
@@ -383,6 +387,8 @@ export function Timeline({
   onSelectOverlayClip,
   onDropAssetOnOverlay,
   onDropFileOnOverlay,
+  onMoveShotsToOverlay,
+  onPlaceOverlayOnShot,
   onMoveOverlayClipPreview,
   onTrimOverlayClipPreview,
   onSplitOverlayClip,
@@ -719,6 +725,9 @@ export function Timeline({
     clientY: number;
     isGap: boolean;
   } | null>(null);
+  // Cross-row drags: a ghost on V2 Fill while shots are dragged down to it, and the V1 shot a V2 clip would land on.
+  const [overlayGhost, setOverlayGhost] = useState<OverlayDropGhost | null>(null);
+  const [shotDropTarget, setShotDropTarget] = useState<{ frameId: string; copy: boolean } | null>(null);
   const [overlayMenu, setOverlayMenu] = useState<{
     clipId: string;
     clientX: number;
@@ -2532,6 +2541,10 @@ export function Timeline({
                     onSelectKeyframeDiamond={onSelectKeyframeDiamond}
                     onDropFile={onDropFile}
                     onDropImageAsset={onDropImageAsset}
+                    onOverlayGhost={onMoveShotsToOverlay ? setOverlayGhost : undefined}
+                    onDropOnOverlay={onMoveShotsToOverlay}
+                    isShotDropTarget={shotDropTarget?.frameId === clip.keyframe.id}
+                    shotDropCopy={shotDropTarget?.frameId === clip.keyframe.id && shotDropTarget.copy}
                     onOpenClipMenu={openClipMenu}
                   />
 
@@ -3001,6 +3014,9 @@ export function Timeline({
               onDragEnd={onDragEnd}
               onMoveOverlayClipPreview={onMoveOverlayClipPreview}
               onTrimOverlayClipPreview={onTrimOverlayClipPreview}
+              dropGhost={overlayGhost}
+              onShotDropTarget={onPlaceOverlayOnShot ? setShotDropTarget : undefined}
+              onPlaceOnShot={onPlaceOverlayOnShot}
               onOpenOverlayMenu={(clip, clientX, clientY) =>
                 setOverlayMenu({ clipId: clip.id, clientX, clientY })
               }
@@ -3830,6 +3846,10 @@ function ClipItem({
   onSelectKeyframeDiamond,
   onDropFile,
   onDropImageAsset,
+  onOverlayGhost,
+  onDropOnOverlay,
+  isShotDropTarget = false,
+  shotDropCopy = false,
 }: {
   clip: TimelineClip;
   clips: TimelineClip[];
@@ -3882,6 +3902,10 @@ function ClipItem({
   onSelectKeyframeDiamond?: (diamond: SelectedKeyframeDiamond, additive: boolean) => void;
   onDropFile: (file: File, frameId: string) => void;
   onDropImageAsset?: (ref: string, frameId: string) => void;
+  onOverlayGhost?: (ghost: OverlayDropGhost | null) => void;
+  onDropOnOverlay?: (frameIds: string[], dropFrame: number, copy: boolean) => void;
+  isShotDropTarget?: boolean;
+  shotDropCopy?: boolean;
 }) {
   const kf = clip.keyframe;
   const isGap = Boolean(kf.beat.gap);
@@ -3906,6 +3930,8 @@ function ClipItem({
     multiShiftMode: boolean;
     lastDeltaMs: number;
     lastSlot?: { targetSceneId: string; targetBeatIndex: number; indicatorFrame: number };
+    /** Set while the pointer is over the V2 Fill row: where the dragged shots would land there. */
+    overlayDrop?: { startFrame: number };
   } | null>(null);
 
   const trimSession = useRef<{
@@ -3933,6 +3959,8 @@ function ClipItem({
         "timeline-clip",
         isGap ? "is-gap" : "",
         dropHover ? "is-drop-hover" : "",
+        isShotDropTarget ? "is-v2-drop-target" : "",
+        isShotDropTarget && shotDropCopy ? "is-v2-drop-copy" : "",
         isSelected ? "is-selected" : "",
         isMulti ? "is-multi" : "",
         isVoiceCut ? "is-voice-cut" : "",
@@ -4003,6 +4031,35 @@ function ClipItem({
         }
 
         const effectiveSnap = snapEnabled && !(event.ctrlKey || event.metaKey);
+
+        // Down onto V2 Fill: the shots keep their lengths and spacing, and land where their left edge is dragged.
+        if (onDropOnOverlay && onOverlayGhost) {
+          if (laneAtPoint(event.clientX, event.clientY) === "overlay") {
+            const moving = clips.filter((c) => session.movingIds.includes(c.keyframe.id));
+            const group = moving.length ? moving : [clip];
+            const groupStart = Math.min(...group.map((c) => c.startFrame));
+            const groupEnd = Math.max(...group.map((c) => c.endFrame));
+            const rawStart = Math.max(0, groupStart + dx / Math.max(1e-6, pxPerFrame));
+            const snappedStart = snapFrame(rawStart, getSnapTargetsForWindow(rawStart), pxPerFrame, effectiveSnap);
+            const startFrame = Math.max(0, Math.round(snappedStart.frame));
+            onSetSnapGuide(snappedStart.snapped ? startFrame : null);
+            onSetMoveOverlay(null);
+            session.lastSlot = undefined;
+            session.overlayDrop = { startFrame };
+            onOverlayGhost({
+              startFrame,
+              durationFrames: Math.max(1, groupEnd - groupStart),
+              copy: event.altKey,
+              count: group.filter((c) => !c.keyframe.beat.gap).length,
+            });
+            return;
+          }
+          if (session.overlayDrop) {
+            session.overlayDrop = undefined;
+            onOverlayGhost(null);
+          }
+        }
+
         const rawFrame = rawFrameFromClientX(event.clientX);
         const excludeSet = event.altKey ? undefined : new Set(session.movingIds);
         const targets = getSnapTargetsForWindow(rawFrame, excludeSet);
@@ -4027,7 +4084,12 @@ function ClipItem({
         moveSession.current = null;
         onSetSnapGuide(null);
         onSetMoveOverlay(null);
+        onOverlayGhost?.(null);
         if (!session) return;
+        if (session.moved && session.overlayDrop && onDropOnOverlay) {
+          onDropOnOverlay(session.movingIds, session.overlayDrop.startFrame, event.altKey);
+          return;
+        }
         if (session.moved && session.multiShiftMode) {
           onCommitSelectionShift?.(session.lastDeltaMs, false, "Selection moved");
         } else if (session.moved && session.lastSlot) {
@@ -4045,6 +4107,7 @@ function ClipItem({
         moveSession.current = null;
         onSetSnapGuide(null);
         onSetMoveOverlay(null);
+        onOverlayGhost?.(null);
         if (session?.moved && session.multiShiftMode) onDragEnd("");
       }}
       onDragOver={(event) => {
