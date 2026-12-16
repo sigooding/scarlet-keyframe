@@ -23,7 +23,10 @@ import {
   findGapRanges,
   fitOverlayClipToGap,
   moveOverlayClip,
+  moveShotsToOverlay,
+  placeOverlayClipOnShot,
   promoteOverlayClipToV1,
+  setVideoAudioOnShots,
   resolveFrameWithOverlay,
   splitOverlayClipAt,
   trimOverlayClipLeft,
@@ -311,7 +314,7 @@ describe("MediaBin Videos tab & Timeline V2 row rendering", () => {
     );
     expect(html).toContain('data-testid="media-bin-tab-image"');
     expect(html).toContain('data-testid="media-bin-tab-video"');
-    expect(html).toContain("Videos (1)");
+    expect(html).toMatch(/▶ Videos<\/span><small[^>]*>1<\/small>/);
     expect(html).toContain('data-testid="media-bin-tab-audio"');
   });
 
@@ -421,5 +424,98 @@ describe("MediaBin Videos tab & Timeline V2 row rendering", () => {
     const updatedKfs = buildKeyframes(updated.story);
     expect(updatedKfs[1].picture).toBe("video:/film/video/direct.mp4");
     expect(Boolean(updatedKfs[1].beat.gap)).toBe(false);
+  });
+});
+
+describe("Dragging between the Video row and V2 Fill", () => {
+  it("moves a shot down to V2 Fill as a clip of the same length and leaves a gap of the same length", () => {
+    const project = makeProject();
+    const { clips } = buildTimelineClips(buildKeyframes(project.story));
+    const first = clips[0];
+    const shot = {
+      frameId: first.keyframe.id,
+      startFrame: first.startFrame,
+      durationFrames: first.durationFrames,
+      picture: first.keyframe.picture ?? "",
+    };
+    const moved = moveShotsToOverlay(project, [shot], 60, false);
+    expect(moved.createdIds).toHaveLength(1);
+    const [clip] = moved.project.story.overlayClips ?? [];
+    expect(clip).toMatchObject({ startFrame: 60, durationFrames: first.durationFrames, picture: "/film/img/shot1.png" });
+    const after = buildTimelineClips(buildKeyframes(moved.project.story)).clips;
+    expect(after[0].keyframe.beat.gap).toBe(true);
+    expect(after[0].durationFrames).toBe(first.durationFrames);
+    expect(after.map((c) => c.startFrame)).toEqual(clips.map((c) => c.startFrame));
+
+    const copied = moveShotsToOverlay(project, [shot], 0, true);
+    expect(copied.project.story.overlayClips).toHaveLength(1);
+    expect(buildKeyframes(copied.project.story)[0].beat.gap).toBeFalsy();
+    expect(buildKeyframes(copied.project.story)[0].picture).toBe("/film/img/shot1.png");
+  });
+
+  it("keeps the spacing of several shots and skips shots without a picture", () => {
+    const project = makeProject();
+    const { clips } = buildTimelineClips(buildKeyframes(project.story));
+    const shots = [clips[0], clips[2]].map((c) => ({
+      frameId: c.keyframe.id,
+      startFrame: c.startFrame,
+      durationFrames: c.durationFrames,
+      picture: c.keyframe.picture ?? "",
+    }));
+    const res = moveShotsToOverlay(project, [...shots, { ...shots[0], frameId: "nope", picture: "" }], 10, true);
+    const made = res.project.story.overlayClips ?? [];
+    expect(made).toHaveLength(2);
+    expect(made[1].startFrame - made[0].startFrame).toBe(clips[2].startFrame - clips[0].startFrame);
+    expect(made[0].startFrame).toBe(10);
+  });
+
+  it("drags a V2 clip up onto a shot: the shot takes the picture and the audio setting; Alt keeps the V2 clip", () => {
+    const project = makeProject();
+    const { project: withOv, clip } = addOverlayClip(project, {
+      startFrame: 0,
+      durationFrames: 30,
+      picture: "video:/film/video/alt.mp4",
+      videoAudioEnabled: true,
+      videoAudioVolume: 0.4,
+    });
+    const moved = placeOverlayClipOnShot(withOv, clip.id, "b1", false);
+    const b1 = buildKeyframes(moved.story)[0];
+    expect(b1.picture).toBe("video:/film/video/alt.mp4");
+    expect(b1.beat.videoAudioEnabled).toBe(true);
+    expect(b1.beat.videoAudioVolume).toBeCloseTo(0.4, 4);
+    expect(moved.story.overlayClips ?? []).toHaveLength(0);
+
+    const copied = placeOverlayClipOnShot(withOv, clip.id, "b2", true);
+    const b2 = buildKeyframes(copied.story)[1];
+    expect(b2.beat.gap).toBeFalsy();
+    expect(b2.picture).toBe("video:/film/video/alt.mp4");
+    expect(copied.story.overlayClips ?? []).toHaveLength(1);
+  });
+
+  it("sets video audio on every shot of a run in one edit", () => {
+    const project = makeProject();
+    const quiet = setVideoAudioOnShots(project, ["b1", "b3"], { enabled: false });
+    const frames = buildKeyframes(quiet.story);
+    expect(frames[2].beat.videoAudioEnabled).toBeUndefined();
+    const louder = setVideoAudioOnShots(quiet, ["b1", "b3"], { enabled: true, volume: 0.3 });
+    const loud = buildKeyframes(louder.story);
+    expect(loud[0].beat.videoAudioEnabled).toBe(true);
+    expect(loud[2].beat.videoAudioVolume).toBeCloseTo(0.3, 4);
+    expect(setVideoAudioOnShots(project, [], { enabled: true })).toBe(project);
+  });
+
+  it("plays a video's own sound on from shot to shot across a run in the export mix", () => {
+    const project = makeProject();
+    const story = JSON.parse(JSON.stringify(project.story)) as StoryLike;
+    story.scenes[0].dialogueBeats = [
+      { id: "r1", characterId: "nw_narrator", text: "One", silent: true, background: "video:/film/video/run.mp4", videoAudioEnabled: true, durationSeconds: 2 },
+      { id: "r2", characterId: "nw_narrator", text: "Two", silent: true, videoAudioEnabled: true, durationSeconds: 1 },
+    ];
+    const { clips } = buildTimelineClips(buildKeyframes(story));
+    expect(clips[1].keyframe.picture).toBe("video:/film/video/run.mp4");
+    const audio = buildActiveVideoAudioClips(clips, [], true, FPS);
+    expect(audio).toHaveLength(2);
+    expect(audio[0].inMs).toBe(0);
+    expect(audio[1].inMs).toBeCloseTo((clips[1].startFrame * 1000) / FPS, 1);
   });
 });

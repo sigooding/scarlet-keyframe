@@ -33,7 +33,10 @@ import {
   fitOverlayClipToGap,
   isVideoRef,
   moveOverlayClip,
+  moveShotsToOverlay,
+  placeOverlayClipOnShot,
   promoteOverlayClipToV1,
+  setVideoAudioOnShots,
   resolveFrameWithOverlay,
   splitOverlayClipAt,
   trimOverlayClipLeft,
@@ -243,6 +246,7 @@ import {
   prevKeyframeFrameOnClip,
   type AnimProp,
   type CopiedKeyframeItem,
+  type TimelineClip,
 } from "./sequence/animate";
 import {
   activeTransitionAtFrame,
@@ -3950,11 +3954,28 @@ export default function App() {
     [applyProject, clips],
   );
 
+  // A slider drag (video volume) is one undo step: the drag previews each value and commits on release.
+  const valueDragRef = useRef(false);
+  const beginValueDrag = useCallback(() => {
+    if (valueDragRef.current) return;
+    valueDragRef.current = true;
+    beginDragEdit();
+  }, [beginDragEdit]);
+  const endValueDrag = useCallback(
+    (label: string) => {
+      if (!valueDragRef.current) return;
+      valueDragRef.current = false;
+      endDragEdit(label);
+    },
+    [endDragEdit],
+  );
+
   const handleUpdateOverlayClip = useCallback(
     (clipId: string, patch: Partial<Omit<OverlayClip, "id">>, label = "V2 Fill clip updated") => {
-      editProject((current) => updateOverlayClip(current, clipId, patch), label);
+      if (valueDragRef.current) previewProjectEdit((current) => updateOverlayClip(current, clipId, patch));
+      else editProject((current) => updateOverlayClip(current, clipId, patch), label);
     },
-    [editProject],
+    [editProject, previewProjectEdit],
   );
 
   const handleMoveOverlayClipPreview = useCallback(
@@ -4028,6 +4049,79 @@ export default function App() {
       setSelection([res.targetFrameId], res.targetFrameId);
     },
     [applyProject, clips, setSelection],
+  );
+
+  // Cross-row drags (the user, 16 Dec 2026: "i cant drag image from one timeline to the other").
+  const handleMoveShotsToOverlay = useCallback(
+    (frameIds: string[], dropFrame: number, copy: boolean) => {
+      const current = projectRef.current;
+      if (!current) return;
+      const shots = frameIds
+        .map((id) => clips.find((clip) => clip.keyframe.id === id))
+        .filter((clip): clip is TimelineClip => Boolean(clip && clip.keyframe.picture && !clip.keyframe.beat.gap))
+        .map((clip) => {
+          const run = pictureRuns[clip.index];
+          return {
+            frameId: clip.keyframe.id,
+            startFrame: clip.startFrame,
+            durationFrames: clip.durationFrames,
+            picture: clip.keyframe.picture ?? "",
+            inFrame: run ? Math.max(0, clip.startFrame - run.runStartFrame) : 0,
+            videoAudioEnabled: clip.keyframe.beat.videoAudioEnabled,
+            videoAudioVolume: clip.keyframe.beat.videoAudioVolume,
+          };
+        });
+      if (!shots.length) {
+        setEditLabel("Only shots with a picture can go to V2 Fill");
+        return;
+      }
+      const res = moveShotsToOverlay(current, shots, dropFrame, copy, voiceDurations);
+      if (!res.createdIds.length) return;
+      const count = res.createdIds.length === 1 ? "1 picture" : `${res.createdIds.length} pictures`;
+      applyProject(res.project, copy ? `Copied ${count} to V2 Fill` : `Moved ${count} to V2 Fill (the shots are gaps now)`);
+      setSelectedOverlayClipId(res.createdIds[res.createdIds.length - 1]);
+      setInspectorTab("clip");
+    },
+    [applyProject, clips, pictureRuns, voiceDurations],
+  );
+
+  const handlePlaceOverlayOnShot = useCallback(
+    (clipId: string, frameId: string, copy: boolean) => {
+      const current = projectRef.current;
+      if (!current) return;
+      const next = placeOverlayClipOnShot(current, clipId, frameId, copy);
+      if (next === current) return;
+      applyProject(next, copy ? "Copied the V2 Fill clip onto the shot" : "Moved the V2 Fill clip onto the shot");
+      setSelectedOverlayClipId(null);
+      setSelection([frameId], frameId);
+    },
+    [applyProject, setSelection],
+  );
+
+  // The selected shot's video run: every shot the same clip plays across, so its sound plays on over the cuts.
+  const videoAudioRunIds = useMemo(() => {
+    if (!selectedClip) return [] as string[];
+    const run = pictureRuns[selectedClip.index];
+    if (!run) return [selectedClip.keyframe.id];
+    return clips.filter((_, i) => pictureRuns[i]?.runKeyId === run.runKeyId).map((c) => c.keyframe.id);
+  }, [selectedClip, pictureRuns, clips]);
+
+  const handleSetVideoAudio = useCallback(
+    (patch: { enabled?: boolean; volume?: number }) => {
+      if (!videoAudioRunIds.length) return;
+      const update = (current: ProjectState) => setVideoAudioOnShots(current, videoAudioRunIds, patch);
+      if (valueDragRef.current && patch.enabled === undefined) {
+        previewProjectEdit(update);
+        return;
+      }
+      const label = patch.enabled === undefined
+        ? "Video audio volume"
+        : patch.enabled
+          ? "Video's own audio on"
+          : "Video's own audio off";
+      editProject(update, label);
+    },
+    [editProject, previewProjectEdit, videoAudioRunIds],
   );
 
   const handleToggleOverlayVideoAudio = useCallback(
@@ -6577,6 +6671,10 @@ export default function App() {
             onSetBeat={(path, value) =>
               editProject((current) => setBeatField(current, selectedFrame.id, path, value), `${path} changed`)
             }
+            onSetVideoAudio={handleSetVideoAudio}
+            videoAudioScopeLabel={videoAudioRunIds.length > 1 ? `${videoAudioRunIds.length} shots` : undefined}
+            onBeginValueDrag={beginValueDrag}
+            onEndValueDrag={endValueDrag}
             onSetScene={(path, value) =>
               editProject((current) => setSceneField(current, selectedFrame.sceneId, path, value), `${path} changed`)
             }
@@ -6901,6 +6999,8 @@ export default function App() {
             onSelectOverlayClip={handleSelectOverlayClip}
             onDropAssetOnOverlay={handleDropAssetOnOverlay}
             onDropFileOnOverlay={handleDropFileOnOverlay}
+            onMoveShotsToOverlay={handleMoveShotsToOverlay}
+            onPlaceOverlayOnShot={handlePlaceOverlayOnShot}
             onMoveOverlayClipPreview={handleMoveOverlayClipPreview}
             onTrimOverlayClipPreview={handleTrimOverlayClipPreview}
             onSplitOverlayClip={handleSplitOverlayClip}

@@ -349,7 +349,7 @@ film stock (`DIRECTORS_CUTS.md`, section 10). After a new export is hardwired, o
 ## A shot that plays a video
 
 A shot's picture is a reference, and one that begins with `video:` plays a film clip instead of showing a still: it
-follows the playhead, plays muted, and the shot's camera move (and the drive, and the handheld) still applies over
+follows the playhead, plays muted unless you switch on its own sound (below), and the shot's camera move (and the drive, and the handheld) still applies over
 the top. Three ways to put one on a shot:
 
 - **Upload…** in the Clip tab takes an `.mp4` or `.webm` as well as a still. It is filed like any other upload and
@@ -362,6 +362,26 @@ the top. Three ways to put one on a shot:
 
 What a video shot does not get: the depth camera and cut-outs (there is nothing to displace — the parallax layer is
 for stills).
+
+### The second row (V2 Fill), dragging between rows, and a video's own sound (Dec 2026)
+
+- **V2 Fill** is a second picture row under **Video**. A still or a video on it plays wherever the Video row has a
+  gap (the striped "V1 gap" bands show where), and the viewer marks it **V2 FILL**; over a shot it waits on standby.
+  Its **M** button switches the whole row off. A clip on it can be moved, trimmed at either edge, split at the
+  playhead, duplicated, fitted to the gap under it, or deleted (right-click, or the Clip tab).
+- **Drag between the rows.** Drag a shot (or a selection of shots) from Video down onto V2 Fill: the pictures land
+  where you let go, at the same lengths and spacing, and the shots stay on Video as gaps of the same length, so the
+  timing, lines and captions do not move. Drag a V2 clip up onto a shot (or a gap) on Video and that shot takes it;
+  the target is outlined while you hover. Hold **Alt** in either direction to copy instead of move. Undo takes
+  either back in one step.
+- **Videos in the Media Bin.** Its **Videos** tab lists every clip under `public/` (and your uploads), with a folder
+  filter. Drag one straight onto a shot, onto the viewer (it replaces the shot on screen), or onto V2 Fill;
+  double-click replaces the selected shot; **+ V2** puts it on V2 Fill at the playhead.
+- **A video's own sound.** Select a shot that plays a video: the Clip tab has **Use video's audio** and a volume
+  slider (a V2 video has its own). It is off by default, so lip-sync clips stay silent over the film's voice. It is
+  set on every shot the same clip plays across (the switch says how many), so the sound plays on over the cuts; a
+  drag of the slider is one undo step. The Video track's level (its header slider) scales it, and MP4 export mixes
+  it in. While it is on, the viewer plays the clip itself rather than its light copy, which has no sound.
 
 ### Smooth playback: the light copies (Dec 2026)
 

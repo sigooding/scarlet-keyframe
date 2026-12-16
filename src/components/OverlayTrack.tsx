@@ -16,6 +16,28 @@ import { LaneEyeButton, LaneResizeHandle } from "./DepthCutoutLanes";
 import { decodeDraggedAsset } from "./MediaBin";
 import type { ResizableLaneKey, TimelineLaneId } from "../core/depthLanes";
 
+/** Where shots dragged down from the Video row would land on V2 Fill. */
+export interface OverlayDropGhost {
+  startFrame: number;
+  durationFrames: number;
+  copy: boolean;
+  count: number;
+}
+
+/** The timeline lane under a screen point (`overlay` is V2 Fill), or null. Pointer capture does not change it. */
+export function laneAtPoint(clientX: number, clientY: number): string | null {
+  if (typeof document === "undefined") return null;
+  const el = document.elementFromPoint(clientX, clientY) as HTMLElement | null;
+  return el?.closest<HTMLElement>("[data-lane-id]")?.dataset.laneId ?? null;
+}
+
+/** The Video-row shot (or gap) under a screen point, or null. */
+export function shotAtPoint(clientX: number, clientY: number): string | null {
+  if (typeof document === "undefined") return null;
+  const el = document.elementFromPoint(clientX, clientY) as HTMLElement | null;
+  return el?.closest<HTMLElement>(".timeline-clip[data-frame-id]")?.dataset.frameId ?? null;
+}
+
 export interface OverlayTrackHeaderProps {
   clipCount: number;
   height: number;
@@ -107,6 +129,12 @@ export interface OverlayTrackLaneProps {
   onMoveOverlayClipPreview?: (clipId: string, nextStartFrame: number) => void;
   onTrimOverlayClipPreview?: (clipId: string, edge: "left" | "right", nextFrame: number) => void;
   onOpenOverlayMenu?: (clip: OverlayClip, clientX: number, clientY: number) => void;
+  /** Shots being dragged down from the Video row: where they would land. */
+  dropGhost?: OverlayDropGhost | null;
+  /** Tells the timeline which Video-row shot a dragged V2 clip is over (null when none). */
+  onShotDropTarget?: (target: { frameId: string; copy: boolean } | null) => void;
+  /** Drops a V2 clip onto a Video-row shot. */
+  onPlaceOnShot?: (clipId: string, frameId: string, copy: boolean) => void;
 }
 
 export function OverlayTrackLane({
@@ -131,6 +159,9 @@ export function OverlayTrackLane({
   onMoveOverlayClipPreview,
   onTrimOverlayClipPreview,
   onOpenOverlayMenu,
+  dropGhost = null,
+  onShotDropTarget,
+  onPlaceOnShot,
 }: OverlayTrackLaneProps) {
   useVideoCopies();
   const [dropHover, setDropHover] = useState(false);
@@ -222,9 +253,27 @@ export function OverlayTrackLane({
         );
       })}
 
-      {overlayClips.length === 0 && (
-        <div className="overlay-empty-hint" aria-hidden="true">
-          Drop a video or still here · plays automatically when Video has a gap
+      {overlayClips.length === 0 && !dropGhost && (
+        <div
+          className="overlay-empty-hint"
+          style={{ left: Math.max(0, minVisibleFrame) * pxPerFrame + 12 }}
+          aria-hidden="true"
+        >
+          Drag a shot down here, or drop a video or still from the Bin · it plays wherever the Video row has a gap
+        </div>
+      )}
+
+      {dropGhost && (
+        <div
+          className={`overlay-drop-ghost ${dropGhost.copy ? "is-copy" : ""}`}
+          data-testid="overlay-drop-ghost"
+          style={{ left: dropGhost.startFrame * pxPerFrame, width: Math.max(12, dropGhost.durationFrames * pxPerFrame) }}
+          aria-hidden="true"
+        >
+          <span>
+            {dropGhost.copy ? "Copy" : "Move"}
+            {dropGhost.count > 1 ? ` ${dropGhost.count}` : ""} here
+          </span>
         </div>
       )}
 
@@ -259,6 +308,8 @@ export function OverlayTrackLane({
             onTrimPreview={(edge, nextFrame) => onTrimOverlayClipPreview?.(ov.id, edge, nextFrame)}
             onOpenMenu={(clientX, clientY) => onOpenOverlayMenu?.(ov, clientX, clientY)}
             onDropAsset={(ref) => onDropAssetOnOverlay?.(ref, ov.startFrame)}
+            onShotDropTarget={onShotDropTarget}
+            onPlaceOnShot={onPlaceOnShot ? (frameId, copy) => onPlaceOnShot(ov.id, frameId, copy) : undefined}
           />
         );
       })}
@@ -284,6 +335,8 @@ interface OverlayClipItemProps {
   onTrimPreview: (edge: "left" | "right", nextFrame: number) => void;
   onOpenMenu: (clientX: number, clientY: number) => void;
   onDropAsset: (ref: string) => void;
+  onShotDropTarget?: (target: { frameId: string; copy: boolean } | null) => void;
+  onPlaceOnShot?: (frameId: string, copy: boolean) => void;
 }
 
 function OverlayClipItem({
@@ -304,6 +357,8 @@ function OverlayClipItem({
   onTrimPreview,
   onOpenMenu,
   onDropAsset,
+  onShotDropTarget,
+  onPlaceOnShot,
 }: OverlayClipItemProps) {
   const dragRef = useRef<
     | {
@@ -311,6 +366,8 @@ function OverlayClipItem({
         startX: number;
         initialStart: number;
         moved: boolean;
+        /** The Video-row shot under the pointer when the clip is dragged up onto V1. */
+        overShot?: string;
       }
     | {
         mode: "trim-left" | "trim-right";
@@ -365,16 +422,37 @@ function OverlayClipItem({
           onSelect();
           onDragStart();
         }
+        // Up onto a Video-row shot: the clip goes back to where it was on V2 and the shot is highlighted.
+        if (onPlaceOnShot) {
+          const shotId = shotAtPoint(e.clientX, e.clientY);
+          if (shotId) {
+            if (!s.overShot) onMovePreview(s.initialStart);
+            s.overShot = shotId;
+            onSetSnapGuide(null);
+            onShotDropTarget?.({ frameId: shotId, copy: e.altKey });
+            return;
+          }
+          if (s.overShot) {
+            s.overShot = undefined;
+            onShotDropTarget?.(null);
+          }
+        }
         const rawStart = Math.max(0, s.initialStart + dx / Math.max(1e-6, pxPerFrame));
         const snapped = snapFrame(rawStart, snapTargets, pxPerFrame, snapEnabled && !(e.ctrlKey || e.metaKey));
         onSetSnapGuide(snapped.snapped ? snapped.frame : null);
         onMovePreview(Math.max(0, Math.round(snapped.frame)));
       }}
-      onPointerUp={() => {
+      onPointerUp={(e) => {
         const s = dragRef.current;
         dragRef.current = null;
         onSetSnapGuide(null);
+        onShotDropTarget?.(null);
         if (!s) return;
+        if (s.mode === "move" && s.moved && s.overShot && onPlaceOnShot) {
+          onDragEnd("");
+          onPlaceOnShot(s.overShot, e.altKey);
+          return;
+        }
         if (s.mode === "move" && s.moved) {
           onDragEnd("V2 Fill clip moved");
         } else {
@@ -385,7 +463,11 @@ function OverlayClipItem({
         const s = dragRef.current;
         dragRef.current = null;
         onSetSnapGuide(null);
-        if (s?.mode === "move" && s.moved) onDragEnd("");
+        onShotDropTarget?.(null);
+        if (s?.mode === "move" && s.moved) {
+          if (s.overShot) onMovePreview(s.initialStart);
+          onDragEnd("");
+        }
       }}
       onContextMenu={(e) => {
         e.preventDefault();

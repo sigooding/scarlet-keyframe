@@ -265,6 +265,13 @@ interface InspectorProps {
   selectedOverlayClipSrc?: string;
   onClearOverlaySelection?: () => void;
   onUpdateOverlayClip?: (clipId: string, patch: Partial<Omit<OverlayClip, "id">>, label?: string) => void;
+  /** "Use video's audio" / volume for the selected shot's whole video run (one undo step). */
+  onSetVideoAudio?: (patch: { enabled?: boolean; volume?: number }) => void;
+  /** How many shots the video audio setting covers, e.g. "3 shots" (shown beside the switch). */
+  videoAudioScopeLabel?: string;
+  /** A slider drag is one undo step: begin on press, end on release. */
+  onBeginValueDrag?: () => void;
+  onEndValueDrag?: (label: string) => void;
   onFitOverlayClipToGap?: (clipId: string) => void;
   onPromoteOverlayClipToV1?: (clipId: string) => void;
   onSplitOverlayClip?: (clipId: string) => void;
@@ -1042,6 +1049,8 @@ export function Inspector(props: InspectorProps) {
           <OverlayClipInspector
             clip={props.selectedOverlayClip}
             src={props.selectedOverlayClipSrc}
+            onBeginValueDrag={props.onBeginValueDrag}
+            onEndValueDrag={props.onEndValueDrag}
             onBack={() => props.onClearOverlaySelection?.()}
             onUpdate={(patch, label) =>
               props.onUpdateOverlayClip?.(props.selectedOverlayClip!.id, patch, label)
@@ -1169,15 +1178,20 @@ export function Inspector(props: InspectorProps) {
                 <VideoAudioControls
                   enabled={Boolean(beat.videoAudioEnabled)}
                   volume={clampVolume01(beat.videoAudioVolume, 1)}
+                  scopeLabel={props.videoAudioScopeLabel}
                   onToggle={(nextEnabled) => {
-                    props.onSetBeat("videoAudioEnabled", nextEnabled ? true : undefined);
-                    if (nextEnabled && beat.videoAudioVolume === undefined) {
-                      props.onSetBeat("videoAudioVolume", 1);
+                    if (props.onSetVideoAudio) {
+                      props.onSetVideoAudio({ enabled: nextEnabled });
+                      return;
                     }
+                    props.onSetBeat("videoAudioEnabled", nextEnabled ? true : undefined);
                   }}
-                  onVolumeChange={(nextVol) =>
-                    props.onSetBeat("videoAudioVolume", clampVolume01(nextVol, 1))
-                  }
+                  onVolumeChange={(nextVol) => {
+                    if (props.onSetVideoAudio) props.onSetVideoAudio({ volume: nextVol });
+                    else props.onSetBeat("videoAudioVolume", clampVolume01(nextVol, 1));
+                  }}
+                  onVolumeDragStart={props.onBeginValueDrag}
+                  onVolumeDragEnd={() => props.onEndValueDrag?.("Video audio volume")}
                 />
               )}
 
@@ -3011,12 +3025,16 @@ function VideoAudioControls({
   volume,
   onToggle,
   onVolumeChange,
+  onVolumeDragStart,
+  onVolumeDragEnd,
   scopeLabel,
 }: {
   enabled: boolean;
   volume: number;
   onToggle: (enabled: boolean) => void;
   onVolumeChange: (volume: number) => void;
+  onVolumeDragStart?: () => void;
+  onVolumeDragEnd?: () => void;
   scopeLabel?: string;
 }) {
   const pct = Math.round(clampVolume01(volume, 1) * 100);
@@ -3048,6 +3066,10 @@ function VideoAudioControls({
           disabled={!enabled}
           data-testid="video-audio-volume"
           aria-label="Video audio volume"
+          onPointerDown={() => onVolumeDragStart?.()}
+          onPointerUp={() => onVolumeDragEnd?.()}
+          onPointerCancel={() => onVolumeDragEnd?.()}
+          onBlur={() => onVolumeDragEnd?.()}
           onChange={(e) => onVolumeChange(Number(e.target.value))}
         />
         <span data-testid="video-audio-volume-value">{pct}%</span>
@@ -3071,9 +3093,13 @@ function OverlayClipInspector({
   onDuplicate,
   onDelete,
   onBrowse,
+  onBeginValueDrag,
+  onEndValueDrag,
 }: {
   clip: OverlayClip;
   src?: string;
+  onBeginValueDrag?: () => void;
+  onEndValueDrag?: (label: string) => void;
   onBack: () => void;
   onUpdate: (patch: Partial<Omit<OverlayClip, "id">>, label?: string) => void;
   onFitToGap?: () => void;
@@ -3223,6 +3249,8 @@ function OverlayClipInspector({
             onVolumeChange={(nextVol) =>
               onUpdate({ videoAudioVolume: clampVolume01(nextVol, 1) }, "V2 video volume adjusted")
             }
+            onVolumeDragStart={onBeginValueDrag}
+            onVolumeDragEnd={() => onEndValueDrag?.("V2 video volume adjusted")}
           />
         )}
 

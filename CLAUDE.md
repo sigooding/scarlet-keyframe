@@ -1,5 +1,7 @@
 # Scarlet Keyframe: notes for Claude sessions
 
+**New session? Read `docs/next-session.md` after this file:** what the last session did and the open work, in order (handoff, 16 Dec 2026).
+
 This repo is the Scarlet Keyframe animatic editor and the film "Nobody's Witness". It has two cuts:
 - **The Director's Export** is pictures only. It's the original; leave it as it is.
 - **The Festival Cut** adds video, lip sync and fixes, set in `src/data/festival-cut.json`.
@@ -45,6 +47,7 @@ The user would rather change the timeline to fit each take than bend takes to fi
 ## The editor and its clips (Dec 2026)
 
 - **Smooth playback:** the viewer plays a clip by itself while the transport runs (it used to jump to every frame, and the one-keyframe 1080p clips froze), and plays the editor's **light copies** (`public/proxies/`: 960 px, a keyframe every 12 frames, plus a first-frame still that is the clip's thumbnail and poster). The servers make them in the background (`vite-plugins/video-proxies.ts`, `npm run proxies`); they are never committed, and the export never uses them. README: "Smooth playback: the light copies".
+- **The second row, V2 Fill (Dec 2026):** stills or videos on it play wherever the Video row has a gap. Shots drag between the rows (Alt copies), the Media Bin has a Videos tab, and a video shot can play its own sound with a volume (set across the clip's whole run, mixed into MP4 export). The code is in `src/core/overlayTrack.ts` and `src/components/OverlayTrack.tsx`; the README section is "The second row (V2 Fill)…".
 - **Where the clips are:** `docs/festival-video-clips.md` lists every clip in film order with the editor's timecode. After installing or swapping clips, run `npx vite-node scripts/festival/video-map.ts`.
 - **The user edits the Festival Cut in the editor** (15 Dec 2026: "I'll go through the shots with the editor and adjust problem shots myself"). Those edits live in their browser. When new `festival-cut.json` data reaches main, the editor rebuilds the cut and keeps their old version only as the snapshot "Before the Festival Cut update", and it does not merge them. So when you merge a data change, tell them, and ask them to export their edits (Export > Portable Bundle) so they can be folded into the repository's cut.
 
