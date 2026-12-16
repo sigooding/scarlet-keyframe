@@ -200,7 +200,8 @@ Two trims in two days were both for repetition (§5b), so this is the standing l
   Whose friends vote on what."* Harada, b914: *"Kondo was six months on the redevelopment money. Who owns what. Whose
   friends sit on which committee."* Same beat, same construction, two speakers, thirty scenes apart. Harada's is the
   stronger — it is her reporter, her paper, and it carries *"He never touched a gang in his life,"* which is the point
-  of her scene. Ishida's is the one to shorten if either goes. **Not cut. Ask the user first.**
+  of her scene. Ishida's is the one to shorten if either goes. **Settled 16 Dec 2026: the user looked at it and said
+  "Leave it." Both lines stay as written. Don't raise this again.**
 
 **How to check a candidate:** the test is not "has this been said before" but "has it been *shown* before." Okada's
 "excuse me" went because the film shows it (b58), draws it (b609) and rhymes it (b1129). A line that pays off a picture
