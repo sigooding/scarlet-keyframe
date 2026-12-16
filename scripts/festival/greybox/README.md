@@ -70,19 +70,38 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   33 bar pictures from them (`takes/greybox-guides/bar-*.jpg`). The empty night set
   (`public/film/img/sets/small-bar-night/in.jpg`) was made from V1 with GPT Image 2.5 Sunburst, and
   `colour_match.py` matched its colours to the film's scene 2 frames.
-- `s6.js` + `s6.html`: **scene 6, the interview room** (b118–b186, 205.21 s). Same units and
-  jointed `figure()` as the lane: the room (x -1.8..1.8, z -2.4..2.0, ceiling 2.5), the frosted
-  rain window with the tissue box on its sill, the ceiling tube, the grey table, two chairs,
-  Vera's pale-blue umbrella on her chair, and the props the scene turns on: paper cup of tea (and
-  its crushed self), the MISSING PERSON form with her handwriting, the pen, her wallet, Mara's
-  passport photo, the spill of tea, the tissue, his ISHIDA card. Vera sits at the west end
-  (screen left), Ishida at the east end (screen right). Their blocking runs continuously from
-  frame 0 to 4924: Ishida sets the cup down and sits (b119); the form and pen slide across and
-  she writes while he reads it upside down (b127–b129); the pen stops (b137); her wallet and the
-  photograph (b141); he squares the photo to the form (b145); she crumples the cup and the tea
-  runs across the table (b167); he slides his card over (b179); she stands, takes the umbrella
-  and leaves by the south door (b179); he wipes the spill, then puts the photo in his inside
-  pocket (b184–b185).
+- `s6.js` + `s6.html`: **scene 6, the interview room** (b118–b185, 205.21 s). Rebuilt on 16 Dec 2026 from the
+  film's own pictures (the user: "improve my version of scene 6 - a 3d map has been made but not very good"):
+  - *The room*, measured from the film's wide (b118: its camera 4.8 m from the window wall on the centre line,
+    1.12 m up, a 23.6 mm lens): 3.0 m wide (east-west), 5.0 m deep, 2.4 m high; pale grey-green stained walls, a
+    black skirting, a dark floor, ceiling tiles with one fluorescent fitting and a vent. ONE window, centred in the
+    north wall (1.0 x 1.05 m), frosted, rain running down it, the box of tissues on its sill; a pilaster in the
+    north-west corner. The grey table (1.38 x 0.72 m) lies east-west; Vera sits at its west end (screen LEFT in
+    the wides, which look north), Ishida at its east end (screen RIGHT); her pale-blue umbrella leans on her chair.
+    The door is in the south wall, west of centre, and opens OUT into a lit corridor.
+  - *The line*: the two face each other along z = -0.6 and every camera stays south of it. So the window shows,
+    if at all, at Vera's RIGHT and at Ishida's LEFT. Ten of the film's 35 shots break that (`s6-audit.jpg`).
+  - *Hands on their props*: a two-bone arm solver (`reach()`) puts each hand on what it holds, and every prop
+    has a path on the scene's clock (`cupAt`, `formAt`, `photoAt`, `cardAt`, `tissueAt`): he sets the cup down
+    from the near side and sits (b119); he slides the form and the pen across, she writes with her right hand
+    (b127-b129); the pen stops (b137) and she pushes the form back; her wallet, the photo held up and passed
+    across, squared to the form's corner (b141-b145); her right fist crushes the cup and the tea spreads (b167);
+    his tissue (b168-b173); his card across the wet table, she takes it, stands, takes the umbrella and goes out by
+    the door, which closes behind her (b179); half out of his chair he wipes the tea away, then the photo goes into
+    his inside pocket (b184-b185). `GB.probe(f)` gives the hands' and props' places at frame f and how far each
+    hand falls short (0 everywhere). Figures have no noses or eyes: the face is the skin side of the head.
+  - *Jobs*: `anim` (the animatic, below), `coverage` (frame i = the camera of shot segment i, 36 with b179's two),
+    `stills` (V1-V8, the empty room from eight set cameras), `plan` (frame 0 the room, `?w=1400&h=1620`;
+    frame 1 the table and the cameras round it, `?w=1400&h=860`), `block` (the six moves, top-down, each with
+    its own window), `over` (a doll's house: ceiling, south and west walls and door taken away; frame 1 empty).
+    Each frame writes its labels', cameras' and paths' pixel positions beside it as JSON (`GB.meta()`).
+  - `s6-sheets.py` draws, from those renders, `takes/greybox-guides/s6-plan.jpg` (the plan: labels, the set
+    cameras, the line, the door's swing, sizes, and the table with the film's 18 camera setups and the beats
+    each one films), `s6-views.jpg` (V1-V8 and the overview), `s6-coverage.jpg` (every shot's camera),
+    `s6-blocking.jpg` (the six moves, and where every prop is, beat by beat, for continuity across takes) and
+    `s6-audit.jpg` (each of the film's 35 shots beside the model's camera for it: 24 fit, 1 small slip, and 10
+    break the line: five singles of Ishida have the window on his right, five of Vera have it straight behind
+    her head; each says which camera to remake it from).
 - `s6/nw_s6.json`: the scene's **shot table, lines, captions and sound**, written from the
   Festival Cut by `npx vite-node scripts/festival/animatic-track.ts nw_s6 scripts/festival/greybox/s6 --wav`.
   That script is the single source for the scene-6 animatic's clock: which shot covers which
@@ -99,7 +118,8 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   inserts and the close-ups), each shot labelled with its beat and action in the same black bar
   as the scene 1 animatic. Muxed with the wav it is `takes/greybox-guides/s6-greybox-animatic.mp4`.
   `GB.animCams()` lists the 35 cameras; `GB.frame(f)` returns the PNG (with the label bar) of any
-  frame. The `plan` shot renders the labelled room plan (`s6-room-plan.jpg`).
+  frame. The first version of the room (15 Dec 2026, before the rebuild) is kept as
+  `takes/greybox-guides/s6-v1-*`: its sizes and cameras are wrong, so start from the new one.
 - `render.cjs`: serves this folder, opens it in headless Chromium (SwiftShader WebGL, works
   in a cloud session) and writes PNG frames. 96 frames take about 15 s. `node render.cjs <shot>
   <outDir> <frames> [page]`: the page is `index.html` (scene 1) unless given, e.g. `s6.html`.
@@ -117,15 +137,29 @@ node render.cjs anim frames/anim 0-2611   # the scene 1 animatic, about 15 min
 
 # scene 6 (s6.html): build the shot table + sound track from the Festival Cut, then the animatic
 npx vite-node scripts/festival/animatic-track.ts nw_s6 scripts/festival/greybox/s6 --wav
-node render.cjs anim frames/anim6 0-4924 s6.html     # 4,925 frames, about 20 min
-node render.cjs plan frames/plan6 0 s6.html            # the labelled room plan
-ffmpeg -framerate 24 -i frames/anim6/f%04d.png -i s6/nw_s6-track.wav \
-  -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest s6-greybox-animatic.mp4
+# 4,925 frames, about 13 min; the PNGs would fill 3.4 GB, so render 1,000 frames at a time
+for a in 0 1000 2000 3000 4000; do b=$((a+999)); [ $b -gt 4924 ] && b=4924
+  node render.cjs anim frames/anim6 $a-$b 's6.html?w=1280&h=720'
+  ffmpeg -v error -y -framerate 24 -start_number $a -i frames/anim6/f%04d.png -frames:v $((b-a+1)) \
+    -c:v libx264 -crf 14 -pix_fmt yuv420p frames/part-$a.mp4 && rm -rf frames/anim6
+done
+printf "file 'part-%s.mp4'\n" 0 1000 2000 3000 4000 > frames/parts.txt
+ffmpeg -v error -y -f concat -safe 0 -i frames/parts.txt -c copy frames/video.mp4
+# the track ends 0.24 s before the scene: pad it with silence (apad) so -shortest keeps every frame
+ffmpeg -v error -y -i frames/video.mp4 -i s6/nw_s6-track.wav -c:v libx264 -crf 18 -preset slow \
+  -pix_fmt yuv420p -af apad -c:a aac -b:a 128k -shortest -movflags +faststart s6-greybox-animatic.mp4
+# the labelled sheets (R = any folder for the renders)
+node render.cjs plan R/plan 0 's6.html?w=1400&h=1620' && node render.cjs plan R/plan2 1 's6.html?w=1400&h=860'
+node render.cjs stills R/stills 0-7 's6.html?w=1920&h=1080' && node render.cjs over R/over 0-1 's6.html?w=1920&h=1080'
+node render.cjs block R/block 0-5 's6.html?w=1920&h=1080' && node render.cjs coverage R/cov 0-35 's6.html?w=960&h=540'
+python3 s6-sheets.py R ../../../takes/greybox-guides --audit R/film-frames
 ```
 In a cloud session `render.cjs` uses the pre-installed Chromium at `/opt/pw-browsers/chromium`.
 
 Outputs from Dec 2026: `takes/greybox-guides/` (the b24–b25 guide, `s1-lane-plan.jpg`, the
-b39–b42 guide and its plan). Other plans, stylesheets and take sheets: `takes/plans-and-sketches/`.
+b39–b42 guide and its plan, the scene 1 and scene 6 animatics, and the sheets of the bar and the
+interview room: plan, views, blocking, audit, and scene 6's coverage). Other plans, stylesheets
+and take sheets: `takes/plans-and-sketches/`.
 Billing: HappyWan charges a reference video for its own full length at the take's rate
 (about 606 credits a second at 720p): (take + guide) × 606. A 4 s take with a 4 s guide costs
 about 4,850; an 18 s take with an 18 s guide 21,814. Keep the guide no longer than the take.

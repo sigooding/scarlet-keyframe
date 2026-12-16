@@ -11,6 +11,12 @@ wins over anything older), then this page. Everything below is merged to `main`.
 - **Grey-box 3D models** (`scripts/festival/greybox/`): scene 1's lane, scene 6's interview room (with an animatic),
   and **Okada's small bar**: plan, 20 camera views, the five bar scenes' blocking, and an audit of the film's 33 bar
   pictures (`takes/greybox-guides/bar-*.jpg`). Why and how we use them: `scripts/festival/greybox/README.md`.
+- **Scene 6's interview room, rebuilt** (16 Dec, the user: "improve my version of scene 6 - a 3d map has been made
+  but not very good"): `scripts/festival/greybox/s6.js` now matches the film's wide (3.0 x 5.0 m, the one window
+  centred in the north wall, Vera west/screen left, Ishida east/screen right, the door south, opening out); hands
+  land on every prop through the scene; 35 shot cameras that keep the line. Sheets in `takes/greybox-guides/`:
+  `s6-plan.jpg`, `s6-views.jpg`, `s6-coverage.jpg`, `s6-blocking.jpg` (with where every prop is, for continuity),
+  `s6-audit.jpg` (10 of the film's 35 shots break the line), and a new `s6-greybox-animatic.mp4`.
 - **The empty bar at night** (`public/film/img/sets/small-bar-night/in.jpg`, made with GPT Image 2.5 Sunburst from
   the 3D view, colour-matched to the film with `scripts/festival/greybox/colour_match.py`).
 - **Mara's hiding place is settled** (the user, 16 Dec): behind the counter, by the crates, where Okada found her clip.
@@ -36,7 +42,12 @@ wins over anything older), then this page. Everything below is merged to `main`.
    Cheapest picture model that kept the layout: Nano Banana 3 (407 credits at 1K) lost the way behind the bar, so
    the user chose Sunburst (675 at 1K high) for sets; use Sunburst when the layout matters.
 3. **Scene 1 redo:** the takes after T6 (T1–T5, T7), a lip-sync pass on T6's shots 4–5, and b24's board text.
-4. **Empty sets** for the 12 most-talked places (Route 2 needs them; `public/film/img/sets/README.md` lists what
+4. **Scene 6** (the user's call, nothing spent yet): remake the ten shots that break the line, each from the model's
+   camera named on `takes/greybox-guides/s6-audit.jpg` (five shots of Ishida with the window on his right: b120,
+   b129~fc1, b151, b151~fc1, b168; five of Vera with it straight behind her: b122, b137, b137~fc1, b137~fc2,
+   b141~fc1), and make the interview room's missing empty views (`police-interview-night/reverse.jpg` is a copy of
+   the wide) from the model's set cameras V2 (south), V3 (west) and V4 (east).
+5. **Empty sets** for the 12 most-talked places (Route 2 needs them; `public/film/img/sets/README.md` lists what
    exists and what is still to make).
 
 ## Things to know
