@@ -140,7 +140,9 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
     `72-05-the-umbrella-stays`, song b35). The bartender works the east end of the 0.6 m aisle behind it.
   - Seating: green leather armchairs and spindle-back chairs in groups west and centre, wood tables with
     cream-shade lamps (the big one centre-south), the leather ottoman, the dark console on the south wall,
-    a palm by the window.
+    a palm by the window. Plus the **seating area by the entrance** (492: as Vera comes in facing west, it is
+    to her right — north of the doors): two armchairs around a lamp table, a spindle chair, the **tall
+    brass-stem lamp** at the opening, a palm, and in the foyer a waiting chair by the wall console.
   - The **brass-glass partition at x = 8.42** (opening at its south end — where the 491/492-style views
     stand) separates the lounge from the **marble foyer** with the brass **street doors in its east wall**
     (Vera comes in from the rain there), the dark mat, the palm and the white lilies on the foyer console.
@@ -150,13 +152,15 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
     `plan` (top-down, **north up**, labels drawn on the frame from `GB.meta()`'s anchors, camera sight lines,
     north arrow and a 1 m scale bar), `block` (four sequences: `s66` her entrance through the doors to stool 2,
     `s72` the untouched gin at 11:52 and "Another?", `song` her exit into the rain, `empty` — the b35 empty
-    lounge), `over` (the dollhouse from the south-east, night and day) and `shots` (four staged checks:
-    `s66-in` at the doors with the umbrella in her hand, `s72-waits` the 233 layout, `s72-phone` the close-up
-    with the clock at 11:52 behind her, `empty`).
+    lounge), `over` (the dollhouse from the south-east, night and day) and `shots` (five staged checks:
+    `s66-in` at the doors with the umbrella in her hand, `s66-seats` the 492 layout — Vera at the doors with
+    the seating area, the couple and the lamps to her right, `s72-waits` the 233 layout, `s72-phone` the
+    close-up with the clock at 11:52 behind her, `empty`).
   - Sheets: `takes/greybox-guides/hotel-{plan,views,blocking,shots,over}.jpg`, tiled from those renders with
-    ffmpeg (plan at 1600×900, stills at 960×540 → 4×4, blocks and shots at 1280×720 → 2×2, over → 2×1).
+    ffmpeg (plan at 1600×900, stills at 960×540 → 4×4, blocks at 1280×720 → 2×2, shots → 3×2, over → 2×1).
 - `hotel-view.html`: the interactive viewer (as `kaneko-view.html`): orbit / WASD walk-through, instant cuts
-  to V1–V8, night/day/bright lighting, the four sequences' blocking, roof and camera-arrow toggles, top-down
+  to V1–V8, the five staged shots (cast, clock and props drawn per shot — including the umbrella in Vera's
+  hand), night/day/bright lighting, the four sequences' blocking, roof and camera-arrow toggles, top-down
   and dollhouse presets, Save PNG. Serve it with `node serve.cjs hotel-view.html 4173`.
 - `s6.js` + `s6.html`: **scene 6, the interview room** (b118–b185, 205.21 s). Rebuilt on 16 Dec 2026 from the
   film's own pictures (the user: "improve my version of scene 6 - a 3d map has been made but not very good"):
@@ -258,16 +262,16 @@ node render.cjs block R/block 0-5 'kaneko.html?w=1920&h=1180'
 node render.cjs over R/over 0-2 'kaneko.html?w=1600&h=900'
 python3 kaneko-sheets.py R ../../../takes/greybox-guides
 
-# the hotel lounge (hotel.html): plan, 16 views, 4 blocks, 4 shots, 2 over views, tiled into hotel-*.jpg
+# the hotel lounge (hotel.html): plan, 16 views, 4 blocks, 5 shots, 2 over views, tiled into hotel-*.jpg
 node render.cjs plan   R/h-plan   0    'hotel.html?w=1600&h=900'
 node render.cjs stills R/h-stills 0-15 'hotel.html?w=960&h=540'
 node render.cjs block  R/h-block  0-3  'hotel.html?w=1280&h=720'
-node render.cjs shots  R/h-shots  0-3  'hotel.html?w=1280&h=720'
+node render.cjs shots  R/h-shots  0-4  'hotel.html?w=1280&h=720'
 node render.cjs over   R/h-over   0-1  'hotel.html?w=1280&h=720'
 ffmpeg -i R/h-plan/f0000.png -q:v 3 ../../../takes/greybox-guides/hotel-plan.jpg
 ffmpeg -pattern_type glob -i 'R/h-stills/f*.png' -filter_complex tile=4x4 -q:v 3 ../../../takes/greybox-guides/hotel-views.jpg
 ffmpeg -pattern_type glob -i 'R/h-block/f*.png'  -filter_complex tile=2x2 -q:v 3 ../../../takes/greybox-guides/hotel-blocking.jpg
-ffmpeg -pattern_type glob -i 'R/h-shots/f*.png'  -filter_complex tile=2x2 -q:v 3 ../../../takes/greybox-guides/hotel-shots.jpg
+ffmpeg -pattern_type glob -i 'R/h-shots/f*.png'  -filter_complex 'tile=3x2:padding=4:color=0x101214' -q:v 3 ../../../takes/greybox-guides/hotel-shots.jpg
 ffmpeg -pattern_type glob -i 'R/h-over/f*.png'   -filter_complex tile=2x1 -q:v 3 ../../../takes/greybox-guides/hotel-over.jpg
 ```
 In a cloud session `render.cjs` uses the pre-installed Chromium at `/opt/pw-browsers/chromium`.

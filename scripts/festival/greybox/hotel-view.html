@@ -119,6 +119,11 @@
     </div>
 
     <div>
+      <div class="sec-title">Staged Shots (66 / 72 / empty)</div>
+      <div class="grid g2" id="shot-grid"></div>
+    </div>
+
+    <div>
       <div class="sec-title">Lighting</div>
       <div class="grid g3" id="light-grid">
         <button class="chip active" data-light="night">Night</button>
@@ -161,7 +166,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import './hotel.js';
 
 const V = window.GB._viewer;
-const { scene, renderer, cam, CAMS, BLOCKS } = V;
+const { scene, renderer, cam, CAMS, BLOCKS, SHOTS } = V;
 
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -191,7 +196,7 @@ for (const c of CAMS) {
 }
 
 const DEFAULT_STATE = { clock: [9, 58], props: ['umbrella', 'ashtrays'] };
-const uiState = { light: 'night', roof: false, blockId: '', activeCam: '' };
+const uiState = { light: 'night', roof: false, blockId: '', shotId: '', activeCam: '' };
 
 const $ = (id) => document.getElementById(id);
 const caption = $('cam-caption');
@@ -201,9 +206,20 @@ function syncControls() {
   $('vis-guides').checked = guides.visible;
   document.querySelectorAll('#light-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.light === uiState.light));
   document.querySelectorAll('#block-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.block === uiState.blockId));
+  document.querySelectorAll('#shot-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.shot === uiState.shotId));
 }
 
 function applyAll() {
+  if (uiState.shotId) {                                       // a staged shot owns the room: re-draw it whole
+    const s = SHOTS.find((x) => x.id === uiState.shotId);
+    if (s) {
+      V.drawShot(s);
+      V.roof.visible = uiState.roof;
+      uiState.light = s.light;
+      syncControls();
+      return;
+    }
+  }
   V.setLight(uiState.light);
   V.roof.visible = uiState.roof;
   if (uiState.blockId) {
@@ -233,7 +249,7 @@ function moveTo(pos, target, fov = 50, instant = false) {
 controls.addEventListener('start', () => { tween = null; });
 
 function clearActivePreset() {
-  document.querySelectorAll('[data-preset], [data-cam]').forEach((b) => b.classList.remove('active'));
+  document.querySelectorAll('[data-preset], [data-cam], [data-shot]').forEach((b) => b.classList.remove('active'));
 }
 
 // Camera buttons
@@ -250,6 +266,7 @@ for (const c of CAMS) {
   b.addEventListener('click', () => {
     clearActivePreset(); b.classList.add('active');
     uiState.activeCam = c.id;
+    uiState.shotId = '';
     uiState.roof = true;
     applyAll();
     V.aimCam(c);
@@ -276,6 +293,7 @@ blockGrid.addEventListener('click', (e) => {
   if (!btn) return;
   const id = btn.dataset.block;
   uiState.blockId = id;
+  uiState.shotId = '';
   if (id) {
     const b = BLOCKS.find((x) => x.id === id);
     uiState.roof = false;
@@ -285,6 +303,35 @@ blockGrid.addEventListener('click', (e) => {
   }
   applyAll();
   if (id) { moveTo([5.3, 14.5, 2.2], [4.6, 0, -3.6], 36); }
+});
+
+// Staged shots — a set camera with the cast in place (drawShot: light, clock, props, figures)
+const shotGrid = $('shot-grid');
+const shotShort = { 's66-in': '66 doors', 's66-seats': '66 · 492 seats', 's72-waits': '72 bar', 's72-phone': '72 phone', empty: 'empty' };
+for (const s of SHOTS) {
+  const btn = document.createElement('button');
+  btn.className = 'chip';
+  btn.dataset.shot = s.id;
+  btn.textContent = shotShort[s.id] || s.id;
+  btn.title = s.title;
+  shotGrid.appendChild(btn);
+}
+shotGrid.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-shot]');
+  if (!btn) return;
+  const s = SHOTS.find((x) => x.id === btn.dataset.shot);
+  if (!s) return;
+  clearActivePreset(); btn.classList.add('active');
+  uiState.shotId = s.id;
+  uiState.blockId = '';
+  uiState.roof = true;
+  uiState.light = s.light;
+  applyAll();                                   // drawShot runs here (cast, clock, umbrella-in-hand)
+  const c = typeof s.cam === 'string' ? CAMS.find((v) => v.id === s.cam) : s.cam;
+  tween = null;
+  controls.target.set(...c.target);
+  controls.update();
+  caption.innerHTML = `<b>${s.id}</b> — ${s.title}`;
 });
 
 // Overview presets
@@ -308,6 +355,7 @@ document.querySelectorAll('[data-preset]').forEach((btn) => {
       a.click();
       return;
     }
+    uiState.shotId = '';
     if (p === 'dollhouse') return setDollhouse(true);
     clearActivePreset(); btn.classList.add('active');
     uiState.activeCam = '';
@@ -330,6 +378,7 @@ $('light-grid').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-light]');
   if (!b) return;
   uiState.light = b.dataset.light;
+  uiState.shotId = '';
   applyAll();
 });
 $('vis-roof').addEventListener('change', (e) => { uiState.roof = e.target.checked; applyAll(); });

@@ -15,7 +15,9 @@
 //     west end of the counter, the round clock on the fluted column, the lit bottle shelves, the piano
 //     with its bench at the west window, the green leather chairs and table lamps.
 //   * s66/492-shaking-the-rain.jpg — Vera just inside the brass street doors, the mat, the lamps and
-//     chairs; s72's close-ups fix the clock (9:58 in s66, 10:00, 11:52 in s72) above the bar.
+//     chairs; the seating area is to HER RIGHT as she enters (she faces west, so it is north of the
+//     doors): the couple, the armchairs, the lamps, the palm — that group sits by the entrance opening.
+//     s72's close-ups fix the clock (9:58 in s66, 10:00, 11:52 in s72) above the bar.
 // Inferred, not proven: the street doors are in the EAST wall of the foyer (75-02 puts the marble foyer
 // and its doors frame-right of a north-looking camera), and the partition opening is at its south end
 // (that is where 491/492-style views stand). The film's stills are AI compositions and disagree at the
@@ -406,7 +408,35 @@ function palm(x, z) {
   return g;
 }
 palm(0.62, -3.5);                                                                // by the west window
-palm(9.9, -5.6);                                                                 // in the foyer corner
+palm(9.9, -5.6);                                                                 // in the foyer corner, just right of the doors
+
+// ---------------------------------------------------------------- the seating by the entrance (492)
+// "As she enters through the entrance there's a seating area to her right" (the user, from 492): Vera comes
+// in at the east doors facing west, so her right is north — the strip between the partition opening and the
+// bar's east end: two green armchairs across a lamp table, a spindle chair, a palm, and the tall brass lamp
+// at the opening (the slender-stand lamp in 492); the couple sit here in scene 66 and turn to look at her.
+function tallLamp(x, z) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
+  cyl(0.09, 0.12, 0.03, 0, 0.015, 0, BRASS, { parent: g });
+  cyl(0.018, 0.022, 1.06, 0, 0.55, 0, BRASS, { parent: g });
+  const m = glow(0xffe6b8); lampShades.push(m);
+  const sh = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.18, 18, 1, true), m);
+  sh.material.side = THREE.DoubleSide; sh.position.y = 1.18; g.add(sh);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), glow(0xfff2d0));
+  bulb.position.y = 1.12; g.add(bulb);
+  return g;
+}
+armchair(6.85, -3.2, Math.PI / 2);          // the man's chair, facing east across the table
+armchair(7.95, -3.2, -Math.PI / 2);         // the woman's, back to the partition
+squareTable(7.4, -3.2);                     // + lamp + ashtray (TBL feeds the ashtrays)
+lamp(7.4, -3.2);
+spindleChair(6.55, -4.0, Math.PI / 2);
+tallLamp(8.08, -1.75);                      // by the opening, where she comes through
+palm(7.75, -4.55);
+// the foyer's own waiting seat: a console against the east wall north of the doors, one armchair facing in
+slab(10.15, 10.58, 0, 0.78, -5.85, -4.6, 0x3a2a1e, { cast: true });
+slab(10.1, 10.6, 0.78, 0.82, -5.9, -4.55, 0x54381f);
+armchair(9.55, -5.15, -Math.PI / 2);
 // foyer console with the white lilies (491's right edge)
 slab(9.0, 10.2, 0, 0.8, -0.66, -0.24, 0x3a2a1e, { cast: true });
 cyl(0.09, 0.07, 0.2, 9.6, 0.9, -0.45, 0x8f9aa2, { cast: false });
@@ -537,7 +567,7 @@ const pendLights = pendantPos.map(([x, y, z]) => {
   const L = new THREE.PointLight(0xffb866, 0, 0, 2); L.position.set(x, y - 0.1, z); scene.add(L); return L;
 });
 const shelfLight = new THREE.PointLight(0xffa64d, 0, 0, 2); shelfLight.position.set(6.1, 1.7, -6.4); scene.add(shelfLight);
-const lampLights = [[1.8, 1.05, -4.62], [1.92, 1.05, -2.57], [4.2, 1.2, -1.52]].map(([x, y, z]) => {
+const lampLights = [[1.8, 1.05, -4.62], [1.92, 1.05, -2.57], [4.2, 1.2, -1.52], [7.4, 1.05, -3.2], [8.08, 1.15, -1.75]].map(([x, y, z]) => {
   const L = new THREE.PointLight(0xffc07a, 0, 0, 2); L.position.set(x, y, z); scene.add(L); return L;
 });
 const winLight = new THREE.PointLight(0x7aa5d6, 0, 0, 2); winLight.position.set(-1.4, 2.2, -3.4); scene.add(winLight);
@@ -756,17 +786,17 @@ const BLOCKS = [
       ['vera', 'sit', VERAS_STOOL[0], VERAS_STOOL[1], -0.45, { turnHead: 0.35 }],
       ['bartender', 'stand', 6.3, -6.3, HD.S],
       ['pianist', 'bench', 1.24, -5.25, HD.W],
-      ['patron', 'sit', 2.45, -4.45, HD.E, { seatH: 0.56 }],
-      ['patronF', 'sit', 1.55, -2.15, HD.S, { seatH: 0.52 }],
+      ['patron', 'sit', 6.85, -3.2, HD.E, { seatH: 0.56, turnHead: -0.5 }],
+      ['patronF', 'sit', 7.95, -3.2, HD.W, { seatH: 0.52, turnHead: 0.6 }],
     ],
     paths: [
       { who: 'vera', color: '#ffd166', pts: [[9.7, -3.3], [8.1, -1.15], [6.0, -2.1], [4.3, -3.5], [3.35, -4.5]],
-        label: '1 Vera in through the street doors with the blue umbrella; people turn' },
+        label: '1 Vera in through the street doors with the blue umbrella; the couple by the entrance turn' },
       { who: 'vera', color: '#ffd166', pts: [[3.35, -4.5], [3.35, -4.85]], label: '2 she sits at stool 2, facing the room', dashed: true },
       { who: 'bartender', color: '#e0e0e0', pts: [[6.3, -6.3], [5.4, -6.3]], label: 'he nods at her from the east end', dashed: true },
     ],
     notes: [[9.7, -3.3, 'the street doors'], [7.6, -4.6, 'the umbrella leans here'], [1.24, -5.25, 'the pianist, standards to almost no one'],
-      [3.9, -2.6, 'the clock reads 9:58'], [3.66, -5.45, 'her gin and tonic']],
+      [3.9, -2.6, 'the clock reads 9:58'], [3.66, -5.45, 'her gin and tonic'], [7.4, -2.6, 'the seating to her right as she enters']],
   },
   { id: 's72', title: 'Scene 72 — 11:52: the gin untouched, the phone, the lighter; \u201cAnother?\u201d',
     state: { clock: [11, 52], props: ['umbrella', 'ashtrays', 'gin', 'lighter', 'phone'] },
@@ -812,8 +842,14 @@ const SHOTS = [
   { id: 's66-in', title: 'Scene 66: Vera just inside the street doors, shaking the rain off the blue umbrella',
     cam: { pos: [7.7, 1.48, -4.6], target: [9.9, 1.28, -3.3], mm: 26 }, light: 'night',
     state: { clock: [9, 58], props: ['umbrella', 'ashtrays'] },
-    figures: [['vera', 'stand', 9.7, -3.3, HD.W, { armOut: true }], ['patron', 'sit', 2.45, -4.45, HD.E, { seatH: 0.56 }],
-      ['patronF', 'sit', 1.55, -2.15, HD.S, { seatH: 0.52 }]] },
+    figures: [['vera', 'stand', 9.7, -3.3, HD.W, { armOut: true }], ['patron', 'sit', 6.85, -3.2, HD.E, { seatH: 0.56, turnHead: -0.4 }],
+      ['patronF', 'sit', 7.95, -3.2, HD.W, { seatH: 0.52, turnHead: 0.6 }]] },
+  { id: 's66-seats', title: 'Scene 66 (the 492 layout): Vera at the doors, the seating area to her right with the couple and the lamps',
+    cam: { pos: [7.7, 1.5, -0.75], target: [10.0, 1.3, -4.9], mm: 22 }, light: 'night',
+    state: { clock: [9, 58], props: ['umbrella', 'ashtrays'] },
+    figures: [['vera', 'stand', 9.7, -3.3, HD.W, { armOut: true }],
+      ['patron', 'sit', 6.85, -3.2, HD.E, { seatH: 0.56, turnHead: -0.4 }],
+      ['patronF', 'sit', 7.95, -3.2, HD.W, { seatH: 0.52, turnHead: 0.6 }]] },
   { id: 's72-waits', title: 'Scene 72 (the 233 layout): Vera at the bar with the gin, the bartender behind her, the pianist in the corner',
     cam: 'V2', light: 'night',
     state: { clock: [11, 52], props: ['umbrella', 'ashtrays', 'gin', 'lighter'] },
@@ -833,7 +869,7 @@ function drawShot(s) {
   setLight(s.light);
   setState(s.state);
   for (const [who, kind, x, z, hd, extra] of s.figures) pose(CAST[who], kind, x, z, hd, extra || {});
-  if (s.id === 's66-in') {                                            // the umbrella comes off the counter into her hand
+  if (s.id === 's66-in' || s.id === 's66-seats') {                    // the umbrella comes off the counter into her hand
     P.umbrella.visible = true;
     P.umbrella.position.set(9.15, 0.16, -3.3); P.umbrella.rotation.set(0.1, 0, 0.42);
   }
@@ -857,6 +893,8 @@ const ANCHORS = {
   'partition (brass)': [PART, 1.4, -3.6], 'entrance opening': [PART, 1.4, -0.7],
   'street doors (east)': [FX1, 1.3, -3.3], 'foyer (marble)': [9.5, 0.02, -3.3], 'foyer lilies': [9.6, 1.0, -0.45],
   'palm': [0.62, 1.2, -3.5],
+  'seating by the entrance': [7.4, 0.7, -3.2], 'tall lamp (entry)': [8.08, 1.2, -1.75],
+  'waiting chair (foyer)': [9.55, 0.5, -5.15],
 };
 function project(p, c) {
   const v = new THREE.Vector3(...p).project(c);
@@ -977,7 +1015,7 @@ window.GB = {
   blocks: () => BLOCKS.map((b, i) => ({ i, id: b.id, title: b.title })),
   shots: () => SHOTS.map((s, i) => ({ i, id: s.id, title: s.title })),
   info: () => ({ w: W, h: H, stills: STILLS.length, blocks: BLOCKS.length, shots: SHOTS.length, cams: CAMS.map((c) => c.id + ' ' + c.name) }),
-  _viewer: { scene, renderer, cam, ortho, CAMS, OVER, BLOCKS, SHOTS, STILLS, setLight, setState, placeBlock, aimCam, pose, CAST, lensFov, roof, outside, rain, tall, hemi, fill },
+  _viewer: { scene, renderer, cam, ortho, CAMS, OVER, BLOCKS, SHOTS, STILLS, setLight, setState, placeBlock, drawShot, aimCam, pose, CAST, lensFov, roof, outside, rain, tall, hemi, fill },
 };
 setLight('night'); setState(EMPTY_NIGHT);
 window.GB.ready = true;
