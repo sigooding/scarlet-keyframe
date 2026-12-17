@@ -70,6 +70,24 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   33 bar pictures from them (`takes/greybox-guides/bar-*.jpg`). The empty night set
   (`public/film/img/sets/small-bar-night/in.jpg`) was made from V1 with GPT Image 2.5 Sunburst, and
   `colour_match.py` matched its colours to the film's scene 2 frames.
+- `office.js` + `office.html`: **Jack's office** (INT. JACK'S OFFICE — scenes 10, 11, 18 and 21). One room
+  3.8 x 4.6 m, 2.6 m high, x east / z south in metres, built from the empty set picture
+  (`public/film/img/sets/jack-office-night/wide.jpg`) and the scene-21 day two-shot the user sent as
+  "the main arrangement". North wall: the rain window with venetian blinds and the elevated train passing
+  behind it; the grey steel cupboard under it (its west door swings in, the box he has kept for years behind
+  the files); the four-drawer filing cabinet in the north-east with the muted CRT (the samurai film). Centre:
+  the wooden desk 1.8 x 0.9 m, long axis east-west, with the green banker's lamp and the black rotary phone.
+  **Two chairs, one at each end of the desk, facing each other** (the user: "add 2 chairs"): CHAIR 1, Vera's,
+  at the west end facing east; CHAIR 2, Jack's, at the east end facing west; brown leather, the only chairs in
+  the room — the sofa with its blanket is separate, along the east wall. West wall: the frosted "JACK" door
+  (it swings in), the light switch and the lit sidelight, with the wet landing and the stairs outside.
+  Jobs: `stills` (V1-V8 by night and by day, 16 frames), `plan` (top-down, north up), `block` (the four
+  scenes' moves, paths, notes and figures), `over` (roof off, night and day), and `shots` with the cast in
+  place and each shot's door, prop and figure states: `s10-at-door` (Vera in at the door, Jack at the desk),
+  `s10-twoshot` (both seated, door shut — the main arrangement), `s10-door` (the door view, open),
+  `s21-main` (day, two coffees). Each frame writes its labels', cameras', figures' and paths' pixel positions
+  beside it as JSON (`GB.meta()`); ffmpeg tiles them into `takes/greybox-guides/office-plan.jpg`,
+  `office-views.jpg`, `office-blocking.jpg`, `office-shots.jpg` and `office-over-night|day.jpg`.
 - `s6.js` + `s6.html`: **scene 6, the interview room** (b118–b185, 205.21 s). Rebuilt on 16 Dec 2026 from the
   film's own pictures (the user: "improve my version of scene 6 - a 3d map has been made but not very good"):
   - *The room*, measured from the film's wide (b118: its camera 4.8 m from the window wall on the centre line,
@@ -153,12 +171,20 @@ node render.cjs plan R/plan 0 's6.html?w=1400&h=1620' && node render.cjs plan R/
 node render.cjs stills R/stills 0-7 's6.html?w=1920&h=1080' && node render.cjs over R/over 0-1 's6.html?w=1920&h=1080'
 node render.cjs block R/block 0-5 's6.html?w=1920&h=1080' && node render.cjs coverage R/cov 0-35 's6.html?w=960&h=540'
 python3 s6-sheets.py R ../../../takes/greybox-guides --audit R/film-frames
+
+# Jack's office (office.html): plan, the 16 views, the four blocks, the four shots, the two over views
+node render.cjs plan R/o-plan 0 'office.html?w=1600&h=1000'
+node render.cjs stills R/o-stills 0-15 'office.html?w=1600&h=1000'
+node render.cjs shots R/o-shots 0-3 'office.html?w=1600&h=1000'
+node render.cjs block R/o-block 0-3 'office.html?w=1600&h=1000'
+node render.cjs over R/o-over 0-1 'office.html?w=1600&h=1000'
 ```
 In a cloud session `render.cjs` uses the pre-installed Chromium at `/opt/pw-browsers/chromium`.
 
 Outputs from Dec 2026: `takes/greybox-guides/` (the b24–b25 guide, `s1-lane-plan.jpg`, the
-b39–b42 guide and its plan, the scene 1 and scene 6 animatics, and the sheets of the bar and the
-interview room: plan, views, blocking, audit, and scene 6's coverage). Other plans, stylesheets
+b39–b42 guide and its plan, the scene 1 and scene 6 animatics, and the sheets of the bar, the
+interview room and Jack's office: plan, views, blocking, shots, over views, the bar's audit and
+scene 6's coverage). Other plans, stylesheets
 and take sheets: `takes/plans-and-sketches/`.
 Billing: HappyWan charges a reference video for its own full length at the take's rate
 (about 606 credits a second at 720p): (take + guide) × 606. A 4 s take with a 4 s guide costs
