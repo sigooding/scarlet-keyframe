@@ -16,8 +16,9 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 
 | Folder | Files | Size | Made | What it is |
 |---|---:|---:|---|---|
-| [`greybox-guides/`](#greybox-guides) | 23 | 41 MB | 16 Dec 2026 | Grey-box guides (rough 3D rehearsals given to HappyWan as its blocking and camera reference), the 3D plan of scene 1's lane, two grey-box animatics (scenes 1 and 6), Okada's bar (its plan, set views, blocking and the audit of its pictures), and scene 6's interview room, rebuilt on 16 Dec 2026 (its plan, set views, coverage, blocking and the audit of its pictures; the first version is kept as `s6-v1-*`). Made with `scripts/festival/greybox/`. |
+| [`greybox-guides/`](#greybox-guides) | 41 | 45.1 MB | 17 Dec 2026 | Grey-box guides (rough 3D rehearsals given to HappyWan as its blocking and camera reference), the 3D plan of scene 1's lane, two grey-box animatics (scenes 1 and 6), Okada's bar, Jack's office, scene 6's interview room (rebuilt 16 Dec 2026; first version kept as `s6-v1-*`), and Kaneko's noodle bar & storeroom (17 Dec 2026: plan, 24 views, 6 blocks, 4 staged shots, 3 cutaways, 32-still audit, and 6 clean 1080p AI layout guides). Made with `scripts/festival/greybox/`. |
 | [`bar-sets/`](#bar-sets) | 2 | 0.6 MB | 15 Dec 2026 | The two raw pictures of the empty bar at night made from the 3D plan (GPT Image 2.5 Sunburst, the one chosen, and Nano Banana 3). |
+| [`kaneko-sets/`](#kaneko-sets) | 2 | 0.2 MB | 17 Dec 2026 | First built-in AI image-vote pass of Kaneko's empty noodle counter made from the 3D grey-box renders (`V1` front day and `V4` east day); kept here pending a true photorealistic pass (e.g. GPT Image 2.5 Sunburst + `colour_match.py`). |
 | [`plans-and-sketches/`](#plans-and-sketches) | 22 | 12 MB | 15 Dec 2026 | Stylesheets, plans, continuity and take sheets, kept to speed up later takes. |
 | [`happywan-batch/`](#happywan-batch) | 2 | 37.5 MB | 12 Dec 2026 | HappyWan takes from the 12 Dec 2026 batch that the film doesn't hold whole. The other six are in the film whole, so they aren't kept twice. |
 | [`happywan-scene-1/`](#happywan-scene-1) | 3 | 37.0 MB | 15 Dec 2026 | The scene 1 redo's HappyWan takes (the opening street, made from a map of the lane, its two views and the cast heads) that the film doesn't hold whole. Takes 1, 2 and 7 are in the film whole. |
@@ -47,6 +48,16 @@ The empty bar at night, looking in from the street door, made on 15 Dec 2026 fro
 
 - `bar-night-in-sunburst-raw.jpg`: GPT Image 2.5 Sunburst, 1280x720, 675 credits. Chosen by the user: the counter stops at its far end, so the way behind the bar shows ("1st one has so thats better"). With its colours matched to the film's scene 2 frames (`scripts/festival/greybox/colour_match.py`, global Lab match) and scaled to 1920x1080, it is the set `public/film/img/sets/small-bar-night/in.jpg`.
 - `bar-night-in-nanobanana3-raw.jpg`: Nano Banana 3, 1344x756, 407 credits. Left out: flatter and brighter, its menu tags copy the grey box's pattern, and its counter runs into the far wall with no way behind it ("thats got no entry to back of bar").
+
+## kaneko-sets
+
+First AI empty-set vote pass (17 Dec 2026) made with Arena's built-in multi-model image tool (no ElevenLabs connector was connected, so no ElevenLabs credits were spent) from the 3D grey-box guides (`greybox-guides/kaneko-V*.jpg`), `public/film/img/s56/223-the-third-stool.jpg` (or `s20/191-prove-it.jpg` for the storeroom), and `public/film/img/props/kaneko-sign-board.jpg`. Note: the platform only wrote the user's chosen option to disk (no `Unselected files/` folder was created). Both chosen picks are kept here rather than promoted to `public/film/img/sets/` because the image-edit models hugged the textured 3D render pixels too tightly instead of doing a full live-action restyle like GPT Image 2.5 Sunburst did on `small-bar-night/in.jpg`.
+
+- `counter-day-wide-pick.jpg`: 1344×768, user picked option 1 of 2 (`V1` front day). Keeps the straight counter, 6 stools, and both distinct curtains, but retains flat CGI shading/procedural `金子` textures from the 3D guide and adds six extra menu strips along the right wall.
+- `counter-day-east-pick.jpg`: 1376×768, user picked option 2 of 2 (`V4` east day). Partially overpaints the linen curtain, duct, puddle, and opposite shutters, but keeps flat CGI counter/stools/bowls and **adds a spurious second dark indigo noren doorway on the east wall** beside the linen curtain (breaking Rule 3 — the indigo noren belongs only in the NE back wall behind the rack).
+- Storeroom `V7` north (`storeroom-night-wide`): user skipped both candidates (neither saved).
+
+Clean `1920×1080` single-camera guides for a full photorealistic pass (e.g. GPT Image 2.5 Sunburst, then Lab colour match with `colour_match.py`) are saved in `takes/greybox-guides/kaneko-V{1,4,7,9}-*.jpg`.
 
 ## happywan-batch
 
@@ -596,6 +607,14 @@ Short test renders.
 - `bar-audit.jpg`: the bar's 33 pictures in the Festival Cut checked against the plan (15 Dec 2026): 15 fit, 2 fit with a slip (the TV by the door), 14 are mirrored (the day scenes 8, 27a and 81: the counter on the left while looking at the door) and 2 scene 2 clips stage Mara's hiding place by the door (the user, 16 Dec 2026: she hides behind the bar by the crates, where Okada found her clip; so both clips are to be remade). It gives the 3D view to remake each one from.
 - `bar-V1-in-night.jpg`: camera V1 (in from the street door) at night, the layout reference for the empty night set.
 - `bar-s2-waits-layout.jpg`: the same camera with the journalist on the far stool, his notebook and beer (`node render.cjs shots ... 0 'bar.html?w=1920&h=1080'`), the layout for remaking scene 2's opening.
+
+- `kaneko-plan.jpg`: Kaneko's noodle bar and storeroom, The Hive ground floor (17 Dec 2026, from `scripts/festival/greybox/kaneko.js`), north up: counter stall west (4.30 × 3.10 m) and storeroom east (2.65 × 3.60 m) across a 0.10 m partition wall, every fixture and both curtains labelled (faded linen to storeroom vs dark indigo noren to rear passage & stairs up by the dentist), stools 1–6 (stool 3 highlighted), scene 57 peek sightline (red dashed), cameras V1–V12 (`*` = blind south wall hidden), compass, 3 m scale bar, and the four locked spatial rules. Scaled copies (1920×954) are installed as `public/film/img/sets/kaneko-counter-day/plan.jpg` and `public/film/img/sets/kaneko-storeroom-night/plan.jpg`.
+- `kaneko-views.jpg`: all 24 empty-set stills (V1–V12 in day, and V1–V12 in midnight 36% half-shutter / raid folded-futon states).
+- `kaneko-blocking.jpg`: top-down blocking for 6 key sequences (`s17`, `s19-s20`, `s56-s57`, `s68`, `s84`, `s86` raid) with movement arrows, labels, and numbered steps.
+- `kaneko-shots.jpg`: 4 staged 3D verification frames with faceless scale mannequins (`s56-front`, `s57-peek` proving Mara's real sightline through the parted linen curtain past the regulars to the back of Vera's head on stool 3, `s84-wide`, `s20-wide`).
+- `kaneko-over.jpg`: 3D dollhouse cutaways (day, midnight 36% half-shutter, and raid with shutter hidden so the interior reads clearly).
+- `kaneko-audit.jpg`: 32 existing film stills and sheets audited against the locked 3D plan (16 OK, 3 MINOR, 10 DRIFT, 3 NOTE), flagging the bent L/U-shape counters (`s17/187`, `188`, `s19/190`, `s58/225-r1`, `476`), older horizontal sign plaques (`s16/248`, `s55/221`) and `s99/157`, and the spurious storeroom north-wall indigo noren door (`s68/235`, `494`, `1706`, `1719`).
+- `kaneko-V1-counter-front-day.jpg`, `kaneko-V1-counter-front-midnight.jpg`, `kaneko-V4-counter-east-day.jpg`, `kaneko-V7-store-north-day.jpg`, `kaneko-V7-store-north-raid.jpg`, `kaneko-V9-store-south-day.jpg`: six clean unlabelled 1920×1080 single-camera grey-box renders kept as direct layout guides for AI set generation and future shots.
 
 ## plans-and-sketches
 
