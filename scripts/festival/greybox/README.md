@@ -125,6 +125,60 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
     `kaneko.js` with `OrbitControls`, WASD/arrow walk-through, overview presets (`Dollhouse 3D`, `Rear / Stairs 3D`,
     `Top-Down`), instant cuts to `V1`–`V12`, lighting and cutaway toggles, shutter slider, curtain/futon/sketch
     controls, scene cast blocking (`s17`–`s86`), optional camera arrows and `s57` sightline, and `Save PNG`.
+- `hotel.js` + `hotel.html`: **Old hotel by the station — lounge bar, marble lobby, staff pantry & street entrance**
+  (scenes `nw_s66`, `nw_s72`, `nw_song_bad-guy_01`–`08`, `nw_song_bad-guy_43`). Built on 17 Dec 2026 from the 3-panel
+  triptych `public/film/img/vera_run_new/style-sheets/loc-hotel.jpg` and the film's s66–s75 stills. Reconciles the
+  triptych seams into three connected zones on a NE corner plot (interior `y = 0.00`, 1st step tread `-0.14`, wet
+  sidewalk `-0.28`, wet asphalt `-0.42`):
+  - *Lounge bar (west)*: 10.60 × 7.30 m (`x = -4.20..+6.40`, `z = -3.10..+4.20`), expanded `+3.30 m` east of the bar
+    so the new east seating bay (`GRP E`) sits directly to Vera's right on entry (matching `s66/492` & `72-04`).
+    Soffit H 3.05 m with a 3.42 m primary coffered tray (2-tier cream-amber drum chandelier) and secondary east-bay
+    coffer; taupe patterned carpet, olive-sage matte walls. Main 3-bay rain window on the west wall
+    (`z = -2.30..+2.10`, beige drapes + white sheer strip, SW palm) plus a 2-bay curtained north rain window
+    `N_WIN` (`x = +3.92..+5.56`) behind `GRP E`; solid olive south wall with brass pilasters & sconces. Glossy black
+    upright piano rotated 90° flush against the **west wall** (`x = -3.74, z = -1.90`, keys facing east, pianist
+    facing west in left profile — matching `1176-something-slow.jpg`; animated fallboard & sheet music). North wall
+    W→E: brass-framed frosted staff door `D_STAFF` (`x = -1.72..-0.66`, opening north into the dim tiled
+    back-of-house staff pantry), fluted dark-walnut clock pier with dynamic 0.48 m analog clock (`setClock(h, m)`:
+    `10:00` / `11:52` / `1:15`), backlit recessed bottle shrine (mirror back, glassware deck, 2 bottle shelves,
+    credenza), and `N_WIN`. Strictly **straight** 4.30 m fluted walnut bar (`x = -1.28..+3.02`, brass foot rail,
+    closed fluted-walnut east L-return at `x = +2.86..+3.02` separating the 0.84 m behind-bar aisle from `GRP E`,
+    ~1.52 m W pass-through past the piano bench) with 5 oxblood leather stools on black trumpet bases (**stool 3** =
+    Vera, nudged askew in `closed`; **stool 4** = pale-blue J-handle umbrella). Seating groups `GRP A`–`D` (8 green
+    leather club chairs + 4 square walnut lamp tables), `GRP E` east seating bay (4 green club chairs, round walnut
+    lamp table, small foreground round lamp table, slender brass pedestal side lamp against the walnut pier, potted
+    palm by the shrine cheek), and `GRP F` SE seating (2 chairs + lamp table behind the stanchions, matching
+    `73-01` right edge).
+  - *East threshold (`x = +6.40`)*: solid olive wall with brass-framed mirror (`z = -3.10..-0.22`), dark fluted
+    walnut pier (`z = -0.22..+0.45`) with white-lily pedestal just inside the lounge, animated brass-glass double
+    doors `D_LOUNGE` (`z = +0.45..+2.55`, H 2.72 m, swinging east into the lobby, dark doormat inside), and open
+    4-post brass stanchion rail with cone-cap finials (`z = +2.55..+4.20`).
+  - *Marble lobby (east)*: pulled east to 5.60 × 7.30 m (`x = +6.40..+12.00`, `z = -3.10..+4.20`), H 3.35 m, veined
+    cream-grey marble tiles. Brass elevator double doors (`x = +7.75..+9.25`) & recessed NE side alcove north;
+    fluted walnut reception desk (3 brass dome lamps, register ledger) and wooden pigeonhole key rack east; grand
+    brass-glass double street doors `D_STREET` (`x = +8.35..+10.05`, H 2.65 m, triple push bars, swinging outward
+    south) with sidelights, transom, vestibule lantern, 2 potted palms, sconces & 2 flanking narrow rain windows south.
+  - *Exterior (south/west)*: rusticated grey Showa ashlar stone facade, 2 wet stone steps down to the wet sidewalk,
+    projecting 3-panel glowing amber marquee canopy, granite kerb, wet asphalt road, neighbouring east stone facade,
+    green traffic signal & distant steel elevated railway viaduct (exiting south and turning east keeps the facade
+    on Vera's left; `V12` looking ENE from the SW sidewalk keeps facade/canopy/steps left and elevated tracks right).
+  - *Jobs*: `stills` (12 set cameras `V1`–`V12` across `service` 10:00 and `closed` 1:15 = 24 frames), `plan`
+    (top-down, north up, no baked text), `block` (6 sequences: `s66-arrive`, `s66-wait`, `s72-call`, `s72-leave`,
+    `s73-exit`, `s75-empty`), `over` (3 dollhouse cutaways: south service, south closed, reverse north late), and
+    `shots` (8 staged cast checks with faceless scale mannequins: `s66-master`, `s66-arrive`, `s66-wait`,
+    `s72-piano`, `s72-walk`, `s72-umbrella`, `s73-lobby`, `s73-street` — including `V5` matching `s66/492`, `V8`
+    matching `1176`, `V3` verifying `72-04`, and `V11` proving the continuous diagonal sightline from the umbrella
+    on stool 4 south of `GRP E` through `D_LOUNGE` to `D_STREET`). Wild-wall toggles hide roof,
+    south/north/west/east walls, canopy, exterior context and neighbouring buildings.
+  - `hotel-sheets.py` builds `takes/greybox-guides/hotel-{plan,views,blocking,shots,over,audit}.jpg` (7 OK, 9 MINOR,
+    7 DRIFT, 1 NOTE across 24 audited stills/sheet) plus 8 clean 1920×1080 single-camera guides
+    (`hotel-V{1,2,5,8,9,11,12}-*.jpg`, including `V2-bar-hero-closed` and `V8-piano-to-bar-service`). `hotel-plan.jpg`
+    (scaled to 1920×954) is installed at `public/film/img/sets/hotel-lounge-night/plan.jpg`.
+  - *Interactive 3D viewer*: `hotel-view.html` (served with `node serve.cjs hotel-view.html 4173`) wraps `hotel.js`
+    with `OrbitControls`, WASD/arrow/Q/E walk-through, north compass, overview presets, instant cuts to `V1`–`V12`,
+    `service`/`late`/`closed`/`plan` lighting modes, wild-wall cutaway toggles, `D_LOUNGE`/`D_STREET`/`D_STAFF` door
+    controls, clock presets + custom time slider, piano/stool 3/umbrella/prop toggles, 6 scene cast blocking states,
+    optional camera arrows & `V11` sightline, and `Save PNG`.
 - `s6.js` + `s6.html`: **scene 6, the interview room** (b118–b185, 205.21 s). Rebuilt on 16 Dec 2026 from the
   film's own pictures (the user: "improve my version of scene 6 - a 3d map has been made but not very good"):
   - *The room*, measured from the film's wide (b118: its camera 4.8 m from the window wall on the centre line,
@@ -224,6 +278,14 @@ node render.cjs shots R/shots 0-3 'kaneko.html?w=1280&h=720'
 node render.cjs block R/block 0-5 'kaneko.html?w=1920&h=1180'
 node render.cjs over R/over 0-2 'kaneko.html?w=1600&h=900'
 python3 kaneko-sheets.py R ../../../takes/greybox-guides
+# Old hotel by the station (hotel.html): plan, 24 views, 6 blocks, 8 shots, 3 cutaways + sheets
+node render.cjs plan R/plan 0 'hotel.html?w=1920&h=1180'
+node render.cjs stills R/stills 0-23 'hotel.html?w=1280&h=720'
+node render.cjs stills R/hd 0,1,4,7,8,10,11,13 'hotel.html?w=1920&h=1080'   # clean 1080p AI layout guides
+node render.cjs shots R/shots 0-7 'hotel.html?w=1280&h=720'
+node render.cjs block R/block 0-5 'hotel.html?w=1920&h=1180'
+node render.cjs over R/over 0-2 'hotel.html?w=1600&h=900'
+python3 hotel-sheets.py R ../../../takes/greybox-guides
 ```
 In a cloud session `render.cjs` uses the pre-installed Chromium at `/opt/pw-browsers/chromium`.
 
