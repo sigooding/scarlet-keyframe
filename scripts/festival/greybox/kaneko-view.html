@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaneko's Noodle Bar &amp; Storeroom — 3D Set Viewer</title>
+<style>
+  :root {
+    --bg: rgba(14, 17, 20, 0.88);
+    --panel: rgba(24, 29, 35, 0.92);
+    --border: #3a424a;
+    --ink: #eae8e0;
+    --muted: #9fa7af;
+    --gold: #f2c666;
+    --cyan: #76d6ea;
+    --red: #eb5c52;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0e1114; color: var(--ink); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 12px; }
+  canvas { display: block; width: 100vw; height: 100vh; outline: none; }
+
+  #ui {
+    position: fixed; top: 12px; left: 12px; width: 308px; max-height: calc(100vh - 24px);
+    display: flex; flex-direction: column;
+    background: var(--bg); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.55); overflow: hidden; z-index: 10;
+  }
+  #ui.collapsed #ui-body { display: none; }
+  #ui-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 12px; background: rgba(10,12,15,0.92); border-bottom: 1px solid var(--gold);
+    cursor: pointer; user-select: none;
+  }
+  #ui-head h1 { margin: 0; font-size: 13px; letter-spacing: 0.03em; color: var(--gold); font-weight: 700; }
+  #ui-head span { font-size: 10px; color: var(--muted); display: block; margin-top: 1px; }
+  #toggle-btn {
+    background: transparent; border: 1px solid var(--border); color: var(--ink);
+    border-radius: 5px; width: 24px; height: 24px; cursor: pointer; font-weight: 700; line-height: 1;
+  }
+  #ui-body { padding: 10px 12px 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; }
+  .sec-title {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 5px; border-bottom: 1px solid #2a3138; padding-bottom: 3px;
+  }
+  .sec-title.cyan { color: var(--cyan); }
+  .grid { display: grid; gap: 4px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  button.chip {
+    background: var(--panel); color: var(--ink); border: 1px solid var(--border);
+    border-radius: 5px; padding: 5px 4px; font-size: 11px; font-weight: 600;
+    cursor: pointer; text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  button.chip:hover { border-color: var(--gold); background: #262d36; }
+  button.chip.active { background: var(--gold); color: #101316; border-color: var(--gold); }
+  button.chip.store.active { background: var(--cyan); color: #0e1418; border-color: var(--cyan); }
+  button.chip.store:hover { border-color: var(--cyan); }
+  button.chip small { font-weight: 400; opacity: 0.78; font-size: 9.5px; }
+
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 8px; }
+  label.chk { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 11px; color: var(--ink); user-select: none; }
+  label.chk input { accent-color: var(--gold); margin: 0; cursor: pointer; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+  .row label { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .row input[type=range] { flex: 1; accent-color: var(--gold); }
+  .row .val { width: 34px; text-align: right; font-variant-numeric: tabular-nums; font-size: 11px; color: var(--ink); }
+
+  #hud-bottom {
+    position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%);
+    max-width: min(760px, calc(100vw - 24px));
+    background: var(--bg); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 14px; text-align: center; pointer-events: none; z-index: 9;
+  }
+  #cam-caption { font-size: 12px; color: var(--ink); line-height: 1.35; }
+  #cam-caption b { color: var(--gold); }
+  #help-hint { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+  #compass {
+    position: fixed; top: 12px; right: 12px; width: 52px; height: 52px;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 50%;
+    display: grid; place-items: center; pointer-events: none; z-index: 9;
+  }
+  #compass svg { width: 42px; height: 42px; }
+
+  @media (max-width: 640px) {
+    #ui { width: calc(100vw - 24px); max-height: 55vh; }
+    #hud-bottom { bottom: 8px; padding: 6px 10px; }
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./node_modules/three/build/three.module.js",
+    "three/addons/": "./node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<div id="ui">
+  <div id="ui-head" title="Collapse / expand controls">
+    <div>
+      <h1>KANEKO'S — 3D SET</h1>
+      <span>The Hive · 4.30×3.10 m + 2.65×3.60 m</span>
+    </div>
+    <button id="toggle-btn" type="button" aria-label="Toggle panel">−</button>
+  </div>
+  <div id="ui-body">
+    <div>
+      <div class="sec-title">Overview</div>
+      <div class="grid g2">
+        <button class="chip active" data-preset="dollhouse">Dollhouse 3D</button>
+        <button class="chip" data-preset="dollhouse-back">Rear / Stairs 3D</button>
+        <button class="chip" data-preset="plan">Top-Down (N up)</button>
+        <button class="chip" data-preset="save">Save PNG</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Locked Cameras (V1–V12)</div>
+      <div class="grid g3" id="cam-grid"></div>
+    </div>
+
+    <div>
+      <div class="sec-title">Lighting</div>
+      <div class="grid g4" id="light-grid">
+        <button class="chip active" data-light="day">Day</button>
+        <button class="chip" data-light="midnight">Midnight</button>
+        <button class="chip" data-light="raid">Raid</button>
+        <button class="chip" data-light="plan">Bright</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title cyan">Cutaway &amp; Set State</div>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="vis-roof"> Roof / ceiling</label>
+        <label class="chk"><input type="checkbox" id="vis-beam"> Viaduct I-beam</label>
+        <label class="chk"><input type="checkbox" id="vis-front"> Passage S wall</label>
+        <label class="chk"><input type="checkbox" id="vis-south"> Store blind S</label>
+        <label class="chk"><input type="checkbox" id="vis-guides"> Cam cones &amp; s57</label>
+        <label class="chk"><input type="checkbox" id="st-futon"> Futon folded</label>
+      </div>
+      <div class="row">
+        <label for="st-shutter">Shutter</label>
+        <input type="range" id="st-shutter" min="0" max="100" value="0">
+        <span class="val" id="st-shutter-val">0%</span>
+      </div>
+      <div class="row">
+        <label>Linen curtain</label>
+        <div class="grid g3" style="flex:1" id="curt-grid">
+          <button class="chip active" data-curt="closed">Shut</button>
+          <button class="chip" data-curt="gap">Gap</button>
+          <button class="chip" data-curt="open">Open</button>
+        </div>
+      </div>
+      <div class="row">
+        <label>Back noren</label>
+        <div class="grid g2" style="flex:1" id="back-grid">
+          <button class="chip active" data-back="0">Shut</button>
+          <button class="chip" data-back="1">Open</button>
+        </div>
+      </div>
+      <div class="row">
+        <label>Sketches</label>
+        <div class="grid g3" style="flex:1" id="sk-grid">
+          <button class="chip" data-sk="none">None</button>
+          <button class="chip active" data-sk="early">Early</button>
+          <button class="chip" data-sk="vera">s60+</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Scene Cast &amp; Blocking</div>
+      <div class="grid g4" id="block-grid">
+        <button class="chip active" data-block="">Empty</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="compass" title="North indicator">
+  <svg viewBox="0 0 40 40">
+    <g id="compass-needle" transform="rotate(0 20 20)">
+      <polygon points="20,4 15,20 25,20" fill="#eb5c52"/>
+      <polygon points="20,36 15,20 25,20" fill="#606870"/>
+      <text x="20" y="12.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#fff">N</text>
+    </g>
+  </svg>
+</div>
+
+<div id="hud-bottom">
+  <div id="cam-caption"><b>Dollhouse 3D</b> — Counter stall (west/left), storeroom (east/right), rear stairs (top-left).</div>
+  <div id="help-hint">Drag to orbit · Right-drag or Shift+drag to pan · Scroll to zoom · WASD / Arrows to walk · Q/E down/up</div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import './kaneko.js';
+
+const V = window.GB._viewer;
+const { scene, renderer, cam, CAMS, BLOCKS } = V;
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+cam.aspect = window.innerWidth / window.innerHeight;
+cam.updateProjectionMatrix();
+
+const controls = new OrbitControls(cam, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 0.20;
+controls.maxDistance = 28;
+controls.maxPolarAngle = Math.PI * 0.85;
+controls.screenSpacePanning = true;
+
+// Optional 3D overlay: V1–V12 camera markers + s57 peek sightline
+const guides = new THREE.Group();
+guides.visible = false;
+scene.add(guides);
+const storeIds = new Set(['V7', 'V8', 'V9', 'V10', 'V11']);
+for (const c of CAMS) {
+  const col = storeIds.has(c.id) ? 0x76d6ea : 0xf2c666;
+  const g = new THREE.Group();
+  g.position.set(...c.pos);
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshBasicMaterial({ color: col }));
+  g.add(dot);
+  const dir = new THREE.Vector3(...c.target).sub(g.position).normalize();
+  const arrow = new THREE.ArrowHelper(dir, new THREE.Vector3(), 0.75, col, 0.18, 0.11);
+  g.add(arrow);
+  guides.add(g);
+}
+{
+  const pts = [new THREE.Vector3(2.44, 1.32, -0.78), new THREE.Vector3(-0.77, 1.24, -0.84)];
+  const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
+  const lineMat = new THREE.LineDashedMaterial({ color: 0xeb5c52, dashSize: 0.14, gapSize: 0.08 });
+  const line = new THREE.Line(lineGeo, lineMat);
+  line.computeLineDistances();
+  guides.add(line);
+}
+
+// Local UI state
+const uiState = {
+  light: 'day',
+  vis: { showRoof: false, showBeam: false, showFrontOuter: false, showStoreSouth: false, showPass: true, showShutter: false },
+  room: { shutter: 0, curtain: 'closed', backOpen: false, futonFolded: false, sketches: 'early', flame: true, steam: true, props: [] },
+  blockId: '',
+  activeCam: '',
+  extraFill: true,
+};
+
+const $ = (id) => document.getElementById(id);
+const caption = $('cam-caption');
+
+function syncRoomControls() {
+  $('vis-roof').checked = uiState.vis.showRoof;
+  $('vis-beam').checked = uiState.vis.showBeam;
+  $('vis-front').checked = uiState.vis.showFrontOuter;
+  $('vis-south').checked = uiState.vis.showStoreSouth;
+  $('vis-guides').checked = guides.visible;
+  $('st-futon').checked = !!uiState.room.futonFolded;
+  const pct = Math.round((uiState.room.shutter || 0) * 100);
+  $('st-shutter').value = pct;
+  $('st-shutter-val').textContent = pct + '%';
+  document.querySelectorAll('#curt-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.curt === uiState.room.curtain));
+  document.querySelectorAll('#back-grid .chip').forEach((b) => b.classList.toggle('active', (b.dataset.back === '1') === !!uiState.room.backOpen));
+  document.querySelectorAll('#sk-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.sk === uiState.room.sketches));
+  document.querySelectorAll('#light-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.light === uiState.light));
+  document.querySelectorAll('#block-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.block === uiState.blockId));
+}
+
+function applyAll() {
+  V.setLight(uiState.light);
+  if (uiState.extraFill && (uiState.light === 'midnight' || uiState.light === 'raid')) {
+    V.hemi.intensity = Math.max(V.hemi.intensity, 1.0);
+    V.fill.intensity = Math.max(V.fill.intensity, 0.45);
+  }
+  V.rearLight.intensity = Math.max(V.rearLight.intensity, 3.4);
+  V.setState({ ...uiState.room, steam: uiState.vis.showRoof });
+  if (uiState.blockId) {
+    const b = BLOCKS.find((x) => x.id === uiState.blockId);
+    if (b) {
+      for (const [who, kind, x, z, hd, extra] of b.figures) V.pose(V.CAST[who], kind, x, z, hd || 0, extra || {});
+      // Hide Mara's mannequin on her own POV camera (V10) so the back of her head doesn't clip the lens
+      if (uiState.activeCam === 'V10' && uiState.blockId === 's56-s57') V.CAST.mara.root.visible = false;
+    }
+  }
+  uiState.vis.showShutter = uiState.vis.showRoof || uiState.room.shutter > 0.01;
+  V.applyVis(uiState.vis);
+  syncRoomControls();
+}
+
+// Smooth camera tween
+let tween = null;
+function moveTo(pos, target, fov = 50, instant = false) {
+  if (instant) {
+    tween = null;
+    cam.fov = fov;
+    cam.position.set(...pos);
+    controls.target.set(...target);
+    cam.updateProjectionMatrix();
+    controls.update();
+    return;
+  }
+  tween = {
+    t: 0, dur: 0.45,
+    p0: cam.position.clone(), p1: new THREE.Vector3(...pos),
+    g0: controls.target.clone(), g1: new THREE.Vector3(...target),
+    f0: cam.fov, f1: fov,
+  };
+}
+controls.addEventListener('start', () => { tween = null; });
+
+function clearActivePreset() {
+  document.querySelectorAll('[data-preset], [data-cam]').forEach((b) => b.classList.remove('active'));
+}
+
+// Build V1–V12 camera buttons
+const shortNames = {
+  V1: 'Front', V2: 'Reverse', V3: 'Approach', V4: 'East', V5: 'West', V6: 'Stool 3',
+  V7: 'Store N*', V8: 'High*', V9: 'Store S', V10: 'Peek', V11: 'To Curt.', V12: 'Back Exit',
+};
+const camGrid = $('cam-grid');
+for (const c of CAMS) {
+  const b = document.createElement('button');
+  b.className = 'chip' + (storeIds.has(c.id) ? ' store' : '');
+  b.dataset.cam = c.id;
+  b.title = `${c.id} (${c.mm} mm): ${c.what}`;
+  b.innerHTML = `${c.id} <small>${shortNames[c.id]}</small>`;
+  b.addEventListener('click', () => {
+    clearActivePreset(); b.classList.add('active');
+    uiState.activeCam = c.id;
+    uiState.vis.showRoof = true;
+    uiState.vis.showBeam = true;
+    uiState.vis.showFrontOuter = true;
+    uiState.vis.showStoreSouth = !c.openStoreSouth;
+    uiState.extraFill = false;
+    if (c.id === 'V10' || c.id === 'V9') uiState.room.curtain = 'gap';
+    if (c.id === 'V12') uiState.room.backOpen = true;
+    applyAll();
+    const pos = (c.id === 'V1' && uiState.room.shutter > 0.25 && uiState.room.shutter < 0.75) ? [-0.05, 1.18, 1.88] : c.pos;
+    moveTo(pos, c.target, V.lensFov(c.mm), true);   // clean camera cut (never clips through walls/ceiling)
+    caption.innerHTML = `<b>${c.id} ${c.name}</b> (${c.mm} mm${c.openStoreSouth ? ', blind S wall hidden' : ''}) — ${c.what}`;
+  });
+  camGrid.appendChild(b);
+}
+
+// Build scene blocking buttons
+const blockGrid = $('block-grid');
+for (const b of BLOCKS) {
+  const btn = document.createElement('button');
+  btn.className = 'chip';
+  btn.dataset.block = b.id;
+  btn.textContent = b.id;
+  btn.title = b.title;
+  blockGrid.appendChild(btn);
+}
+blockGrid.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-block]');
+  if (!btn) return;
+  const id = btn.dataset.block;
+  uiState.blockId = id;
+  if (id) {
+    const b = BLOCKS.find((x) => x.id === id);
+    uiState.room = { ...uiState.room, ...b.state };
+    if (id === 's17' || id === 's56-s57') uiState.light = 'day';
+    else if (id === 's19-s20' || id === 's68') uiState.light = 'midnight';
+    else uiState.light = 'raid';
+    caption.innerHTML = `<b>${b.id.toUpperCase()}</b> — ${b.title}`;
+  } else {
+    uiState.room.props = [];
+    caption.innerHTML = `<b>Empty set</b> — Cast cleared.`;
+  }
+  applyAll();
+});
+
+// Overview preset buttons
+function setDollhouse(instant = false) {
+  clearActivePreset();
+  document.querySelector('[data-preset="dollhouse"]').classList.add('active');
+  uiState.activeCam = '';
+  uiState.vis = { showRoof: false, showBeam: false, showFrontOuter: false, showStoreSouth: false, showPass: true, showShutter: false };
+  uiState.extraFill = true;
+  applyAll();
+  moveTo([-0.45, 7.6, 7.0], [0.15, 0.45, -1.65], 44, instant);
+  caption.innerHTML = `<b>Dollhouse 3D</b> — Counter stall (west/left), storeroom (east/right), rear stairs (top-left).`;
+}
+document.querySelectorAll('[data-preset]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const p = btn.dataset.preset;
+    if (p === 'save') {
+      renderer.render(scene, cam);
+      const a = document.createElement('a');
+      a.download = 'kaneko-3d-view.png';
+      a.href = renderer.domElement.toDataURL('image/png');
+      a.click();
+      return;
+    }
+    if (p === 'dollhouse') return setDollhouse(true);
+    clearActivePreset(); btn.classList.add('active');
+    const wasInside = !!uiState.activeCam;
+    uiState.activeCam = '';
+    uiState.vis = { showRoof: false, showBeam: false, showFrontOuter: false, showStoreSouth: false, showPass: true, showShutter: false };
+    uiState.extraFill = true;
+    applyAll();
+    if (p === 'dollhouse-back') {
+      moveTo([-0.2, 6.8, -8.8], [0.4, 0.55, -1.8], 44, wasInside);
+      caption.innerHTML = `<b>Rear / Stairs 3D</b> — Looking south from behind the NE indigo-noren exit and rear stairs (9 steps up to dentist).`;
+    } else if (p === 'plan') {
+      uiState.vis.showFrontOuter = true;
+      uiState.vis.showStoreSouth = true;
+      applyAll();
+      moveTo([0.05, 17.5, -1.10], [0.05, 0, -1.11], 32, wasInside);
+      caption.innerHTML = `<b>Top-Down Plan (north up)</b> — Drag to tilt right back into 3D.`;
+    }
+  });
+});
+
+// Lighting & room state controls
+$('light-grid').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-light]');
+  if (!b) return;
+  uiState.light = b.dataset.light;
+  applyAll();
+});
+$('vis-roof').addEventListener('change', (e) => { uiState.vis.showRoof = e.target.checked; applyAll(); });
+$('vis-beam').addEventListener('change', (e) => { uiState.vis.showBeam = e.target.checked; applyAll(); });
+$('vis-front').addEventListener('change', (e) => { uiState.vis.showFrontOuter = e.target.checked; applyAll(); });
+$('vis-south').addEventListener('change', (e) => { uiState.vis.showStoreSouth = e.target.checked; applyAll(); });
+$('vis-guides').addEventListener('change', (e) => { guides.visible = e.target.checked; });
+$('st-futon').addEventListener('change', (e) => { uiState.room.futonFolded = e.target.checked; applyAll(); });
+$('st-shutter').addEventListener('input', (e) => { uiState.room.shutter = (+e.target.value) / 100; applyAll(); });
+$('curt-grid').addEventListener('click', (e) => { const b = e.target.closest('button[data-curt]'); if (!b) return; uiState.room.curtain = b.dataset.curt; applyAll(); });
+$('back-grid').addEventListener('click', (e) => { const b = e.target.closest('button[data-back]'); if (!b) return; uiState.room.backOpen = b.dataset.back === '1'; applyAll(); });
+$('sk-grid').addEventListener('click', (e) => { const b = e.target.closest('button[data-sk]'); if (!b) return; uiState.room.sketches = b.dataset.sk; applyAll(); });
+
+// Collapse toggle
+$('ui-head').addEventListener('click', () => {
+  const el = $('ui');
+  el.classList.toggle('collapsed');
+  $('toggle-btn').textContent = el.classList.contains('collapsed') ? '+' : '−';
+});
+
+// Keyboard walk / fly (WASD, arrows, Q/E)
+const keys = new Set();
+window.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+  keys.add(e.code);
+});
+window.addEventListener('keyup', (e) => keys.delete(e.code));
+
+window.addEventListener('resize', () => {
+  cam.aspect = window.innerWidth / window.innerHeight;
+  cam.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+const fwd = new THREE.Vector3(), right = new THREE.Vector3(), move = new THREE.Vector3();
+const needle = $('compass-needle');
+let last = performance.now();
+
+setDollhouse(true);
+
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+
+  if (tween) {
+    tween.t = Math.min(1, tween.t + dt / tween.dur);
+    const k = 1 - Math.pow(1 - tween.t, 3);
+    cam.position.lerpVectors(tween.p0, tween.p1, k);
+    controls.target.lerpVectors(tween.g0, tween.g1, k);
+    cam.fov = tween.f0 + (tween.f1 - tween.f0) * k;
+    cam.updateProjectionMatrix();
+    if (tween.t >= 1) tween = null;
+  }
+
+  if (keys.size) {
+    const speed = (keys.has('ShiftLeft') || keys.has('ShiftRight')) ? 5.0 : 2.2;
+    cam.getWorldDirection(fwd); fwd.y = 0; if (fwd.lengthSq() > 1e-6) fwd.normalize();
+    right.crossVectors(fwd, THREE.Object3D.DEFAULT_UP).normalize();
+    move.set(0, 0, 0);
+    if (keys.has('KeyW') || keys.has('ArrowUp')) move.add(fwd);
+    if (keys.has('KeyS') || keys.has('ArrowDown')) move.sub(fwd);
+    if (keys.has('KeyD') || keys.has('ArrowRight')) move.add(right);
+    if (keys.has('KeyA') || keys.has('ArrowLeft')) move.sub(right);
+    if (keys.has('KeyE')) move.y += 1;
+    if (keys.has('KeyQ')) move.y -= 1;
+    if (move.lengthSq() > 0) {
+      tween = null;
+      move.normalize().multiplyScalar(speed * dt);
+      cam.position.add(move);
+      controls.target.add(move);
+    }
+  }
+
+  controls.update();
+
+  // Rotate compass so red N always points toward world north (-z) relative to camera look direction
+  cam.getWorldDirection(fwd);
+  const yawDeg = Math.atan2(fwd.x, -fwd.z) * 180 / Math.PI;
+  needle.setAttribute('transform', `rotate(${(-yawDeg).toFixed(1)} 20 20)`);
+
+  renderer.render(scene, cam);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

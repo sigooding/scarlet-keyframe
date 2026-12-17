@@ -269,5 +269,47 @@
   ],
   "sources": [],
   "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/bar.js, north to the right: every item labelled, the ten set cameras, sizes and the rules (the mirror law, the flap, the gate and the gap at the far end). For planning; not given to video models as a shot."
+ },
+ {
+  "file": "kaneko-counter-day/plan.jpg",
+  "place": "kaneko-counter-day",
+  "slugline": "INT. THE HIVE - KANEKO'S NOODLE COUNTER",
+  "view": "plan",
+  "scenes": [
+   "nw_s16",
+   "nw_s17",
+   "nw_s19",
+   "nw_s55",
+   "nw_s56",
+   "nw_s58",
+   "nw_s69",
+   "nw_song_raid_03",
+   "nw_song_raid_04",
+   "nw_song_raid_05",
+   "nw_song_raid_06",
+   "nw_song_raid_07",
+   "nw_song_raid_08",
+   "nw_song_raid_09"
+  ],
+  "sources": [],
+  "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/kaneko.js, north up: Kaneko's noodle counter stall (west, 4.30 x 3.10 m) and the adjoining storeroom (east, 2.65 x 3.60 m) across a 0.10 m partition wall on the ground floor of The Hive. Labels every fixture, the straight 3.42 m counter and six stools (1-6, highlighting stool 3), both distinct curtained doorways (faded linen to storeroom; dark indigo noren to rear passage and stairs up by the dentist), the 12 set cameras V1-V12, the scene 57 peek sightline and the four locked spatial rules. Shared with the midnight half-shutter and raid states. For planning; not given to video models as a shot."
+ },
+ {
+  "file": "kaneko-storeroom-night/plan.jpg",
+  "place": "kaneko-storeroom-night",
+  "slugline": "INT. THE HIVE - KANEKO'S STOREROOM",
+  "view": "plan",
+  "scenes": [
+   "nw_s20",
+   "nw_s20_b",
+   "nw_s20_c",
+   "nw_s25",
+   "nw_s57",
+   "nw_s60",
+   "nw_s68",
+   "nw_s84"
+  ],
+  "sources": [],
+  "prompt": "Same drawn north-up plan as kaneko-counter-day/plan.jpg (not generated), from scripts/festival/greybox/kaneko.js: windowless 2.65 x 3.60 m storeroom east of the counter stall, solid plywood north wall (no door), blind south wall to the front Hive passage, single west-wall faded-linen curtain entrance, futon (flat s17-s68, folded s84), vegetable crates with negi, taped sketches and stacked flour sacks east/NE. For planning; not given to video models as a shot."
  }
 ]

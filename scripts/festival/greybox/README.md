@@ -88,6 +88,43 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   `s21-main` (day, two coffees). Each frame writes its labels', cameras', figures' and paths' pixel positions
   beside it as JSON (`GB.meta()`); ffmpeg tiles them into `takes/greybox-guides/office-plan.jpg`,
   `office-views.jpg`, `office-blocking.jpg`, `office-shots.jpg` and `office-over-night|day.jpg`.
+- `kaneko.js` + `kaneko.html`: **Kaneko's noodle bar and storeroom, The Hive (ground floor)** (scenes 16, 17, 19,
+  20, 25, 55, 56, 57, 58, 60, 68, 69, 84 and the raid in s86 / `nw_song_raid_03`–`09`; excludes the s100 new
+  brick-arch epilogue). Built on 17 Dec 2026 from `public/film/img/sheets/hive-counter.jpg`, `hive-storeroom.jpg`,
+  `hive-section.jpg`, `props/kaneko-sign-board.jpg` and the film's s16–s86 stills. Two adjoining rooms on the north
+  side of the 2.25 m front Hive passage (`z = 0`), separated by a single 0.10 m thin partition wall (`x = 2.10..2.20`)
+  so Mara hears Vera right through it:
+  - *Counter stall (west)*: 4.30 × 3.10 m (`x = -2.20..2.10`, `z = -3.10..0.00`), H 2.45 m. Full-width roll-down
+    steel shutter south (open / 36% half-down in s19 / shut in raid). Strictly **straight** 3.42 m counter
+    (`x = -2.20..1.22`) with a 0.88 m east pass-through and six round wooden stools (1 west to 6 east; stool 3 is
+    Jack's in s17 and Vera's in s56/s58; regulars hunch on 5 & 6). Looking north: stove, steaming stock pot and
+    rusty vertical iron alarm pipe (struck 3× in s86) left; canonical vertical `金子` + noodle-bowl wooden sign and
+    three ladles centre (procedural vector strokes, no CJK font required); sink, stainless cabinet with three bowl
+    stacks and stock rack right.
+  - *Two distinct curtained doorways*: **faded split linen curtain** in the shared east wall (`z = -1.52..-0.58`)
+    into the storeroom (its parted south gap gives camera V10 a real unobstructed sightline past the regulars to
+    the back of Vera's head on stool 3 in s57); **dark indigo split noren** in the NE corner (`x = 1.32..2.04,
+    z = -3.10`) into the 1.16 m rear service passage and 9 concrete steps ascending west ("the stairs by the
+    dentist").
+  - *Storeroom (east)*: 2.65 × 3.60 m (`x = 2.20..4.85`, `z = -3.60..0.00`), H 2.35 m under a riveted steel viaduct
+    I-beam, blind south wall to the front passage (in the `storeSouth` wild-wall group so V7/V8 can shoot 18 mm),
+    **solid plywood north wall** (no doorway). Looking north (V7): linen curtain left foreground, futon along the
+    west wall (flat s17–s68, folded upright s84), green onion crate + stacked yellow crates with fresh negi and
+    taped sketches ahead (Vera/counter pair from s60+), and pillowed brown `FLOUR` sack stacks right/NE (plus low
+    3-sack seat stack C, 2-sack prop stack for the sketchbook/clip, and SE spare stack balancing the V9 reverse).
+    Single bare warm tungsten bulb (swings in s84); optional corded phone & rice-ball parcel props (s68).
+  - *Jobs*: `stills` (12 set cameras V1–V12 across day and midnight/raid, 24 frames), `plan` (top-down, north up,
+    no text), `block` (6 key sequences: `s17`, `s19-s20`, `s56-s57`, `s68`, `s84`, `s86`), `over` (3 dollhouse
+    cutaways: day, midnight, raid) and `shots` (4 staged cast checks: `s56-front`, `s57-peek`, `s84-wide`,
+    `s20-wide`; faceless scale mannequins).
+  - `kaneko-sheets.py` builds `takes/greybox-guides/kaneko-{plan,views,blocking,shots,over,audit}.jpg` (16 OK,
+    3 MINOR, 10 DRIFT, 3 NOTE across 32 audited stills/sheets). Six clean 1920×1080 single-camera guides
+    (`kaneko-V{1,4,7,9}-*.jpg`) are saved beside them; `kaneko-plan.jpg` (scaled to 1920×954) is installed as
+    `public/film/img/sets/kaneko-counter-day/plan.jpg` and `kaneko-storeroom-night/plan.jpg`.
+  - *Interactive 3D viewer*: `kaneko-view.html` (served with `node serve.cjs kaneko-view.html 4173`) wraps
+    `kaneko.js` with `OrbitControls`, WASD/arrow walk-through, overview presets (`Dollhouse 3D`, `Rear / Stairs 3D`,
+    `Top-Down`), instant cuts to `V1`–`V12`, lighting and cutaway toggles, shutter slider, curtain/futon/sketch
+    controls, scene cast blocking (`s17`–`s86`), optional camera arrows and `s57` sightline, and `Save PNG`.
 - `s6.js` + `s6.html`: **scene 6, the interview room** (b118–b185, 205.21 s). Rebuilt on 16 Dec 2026 from the
   film's own pictures (the user: "improve my version of scene 6 - a 3d map has been made but not very good"):
   - *The room*, measured from the film's wide (b118: its camera 4.8 m from the window wall on the centre line,
@@ -178,6 +215,15 @@ node render.cjs stills R/o-stills 0-15 'office.html?w=1600&h=1000'
 node render.cjs shots R/o-shots 0-3 'office.html?w=1600&h=1000'
 node render.cjs block R/o-block 0-3 'office.html?w=1600&h=1000'
 node render.cjs over R/o-over 0-1 'office.html?w=1600&h=1000'
+
+# Kaneko's noodle bar & storeroom (kaneko.html): plan, 24 views, 6 blocks, 4 shots, 3 cutaways + sheets
+node render.cjs plan R/plan 0 'kaneko.html?w=1920&h=1180'
+node render.cjs stills R/stills 0-23 'kaneko.html?w=1280&h=720'
+node render.cjs stills R/hd 0,3,6,8,12,18 'kaneko.html?w=1920&h=1080'   # clean 1080p AI layout guides
+node render.cjs shots R/shots 0-3 'kaneko.html?w=1280&h=720'
+node render.cjs block R/block 0-5 'kaneko.html?w=1920&h=1180'
+node render.cjs over R/over 0-2 'kaneko.html?w=1600&h=900'
+python3 kaneko-sheets.py R ../../../takes/greybox-guides
 ```
 In a cloud session `render.cjs` uses the pre-installed Chromium at `/opt/pw-browsers/chromium`.
 
