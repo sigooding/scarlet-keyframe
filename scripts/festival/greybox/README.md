@@ -125,6 +125,39 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
     `kaneko.js` with `OrbitControls`, WASD/arrow walk-through, overview presets (`Dollhouse 3D`, `Rear / Stairs 3D`,
     `Top-Down`), instant cuts to `V1`–`V12`, lighting and cutaway toggles, shutter slider, curtain/futon/sketch
     controls, scene cast blocking (`s17`–`s86`), optional camera arrows and `s57` sightline, and `Save PNG`.
+- `hotel.js` + `hotel.html`: **the hotel lounge bar** — INT. HOTEL LOUNGE (scenes 66 and 72, the song
+  sequence `nw_song_bad-guy_01`–`43`, and 75-02 "the empty lounge"). Built 17 Dec 2026 from the film's own
+  pictures as the crude first pass "to make spatial sense For future use". One carpeted lounge 8.4 × 6.6 m,
+  ceiling 2.70, x east / z south (north wall at z = −6.6):
+  - Floor-to-ceiling rain windows along the **west wall** (four bays), beige curtain at their north end; the
+    black **upright piano at the north-west** with its bench east of it — back to the window, keys into the room.
+  - The **bar along the north wall**: brass-framed mirror over its west end (x 1.9–2.9), the fluted wood
+    column with the round **clock** (redrawn by `setClock(h, m)` — 9:58 in s66, 10:00, 11:52 in s72), then
+    the recessed **back-bar niche** (x 4.6–7.6) with three lit shelves of bottles and stemware. The counter
+    (top 1.10, fluted front, brass foot rail, 0.75 deep) carries **five oxblood stools** — stool 2 (x 3.35,
+    between mirror and clock) is Vera's, she sits on it facing the room with her back near the counter, which
+    is how every close-up frames her — and the **pale blue umbrella leaning at its east end** (it stays:
+    `72-05-the-umbrella-stays`, song b35). The bartender works the east end of the 0.6 m aisle behind it.
+  - Seating: green leather armchairs and spindle-back chairs in groups west and centre, wood tables with
+    cream-shade lamps (the big one centre-south), the leather ottoman, the dark console on the south wall,
+    a palm by the window.
+  - The **brass-glass partition at x = 8.42** (opening at its south end — where the 491/492-style views
+    stand) separates the lounge from the **marble foyer** with the brass **street doors in its east wall**
+    (Vera comes in from the rain there), the dark mat, the palm and the white lilies on the foyer console.
+    Inferred, not proven: the east-door/foyer arrangement — the film's stills are AI compositions and
+    disagree at the margins; the plan is the truth, the stills are approximate.
+  - *Jobs*: `stills` (V1–V8 by night and day, 16 frames: in, bar, piano, doors, lobby, serving, wide, seats),
+    `plan` (top-down, **north up**, labels drawn on the frame from `GB.meta()`'s anchors, camera sight lines,
+    north arrow and a 1 m scale bar), `block` (four sequences: `s66` her entrance through the doors to stool 2,
+    `s72` the untouched gin at 11:52 and "Another?", `song` her exit into the rain, `empty` — the b35 empty
+    lounge), `over` (the dollhouse from the south-east, night and day) and `shots` (four staged checks:
+    `s66-in` at the doors with the umbrella in her hand, `s72-waits` the 233 layout, `s72-phone` the close-up
+    with the clock at 11:52 behind her, `empty`).
+  - Sheets: `takes/greybox-guides/hotel-{plan,views,blocking,shots,over}.jpg`, tiled from those renders with
+    ffmpeg (plan at 1600×900, stills at 960×540 → 4×4, blocks and shots at 1280×720 → 2×2, over → 2×1).
+- `hotel-view.html`: the interactive viewer (as `kaneko-view.html`): orbit / WASD walk-through, instant cuts
+  to V1–V8, night/day/bright lighting, the four sequences' blocking, roof and camera-arrow toggles, top-down
+  and dollhouse presets, Save PNG. Serve it with `node serve.cjs hotel-view.html 4173`.
 - `s6.js` + `s6.html`: **scene 6, the interview room** (b118–b185, 205.21 s). Rebuilt on 16 Dec 2026 from the
   film's own pictures (the user: "improve my version of scene 6 - a 3d map has been made but not very good"):
   - *The room*, measured from the film's wide (b118: its camera 4.8 m from the window wall on the centre line,
@@ -224,6 +257,18 @@ node render.cjs shots R/shots 0-3 'kaneko.html?w=1280&h=720'
 node render.cjs block R/block 0-5 'kaneko.html?w=1920&h=1180'
 node render.cjs over R/over 0-2 'kaneko.html?w=1600&h=900'
 python3 kaneko-sheets.py R ../../../takes/greybox-guides
+
+# the hotel lounge (hotel.html): plan, 16 views, 4 blocks, 4 shots, 2 over views, tiled into hotel-*.jpg
+node render.cjs plan   R/h-plan   0    'hotel.html?w=1600&h=900'
+node render.cjs stills R/h-stills 0-15 'hotel.html?w=960&h=540'
+node render.cjs block  R/h-block  0-3  'hotel.html?w=1280&h=720'
+node render.cjs shots  R/h-shots  0-3  'hotel.html?w=1280&h=720'
+node render.cjs over   R/h-over   0-1  'hotel.html?w=1280&h=720'
+ffmpeg -i R/h-plan/f0000.png -q:v 3 ../../../takes/greybox-guides/hotel-plan.jpg
+ffmpeg -pattern_type glob -i 'R/h-stills/f*.png' -filter_complex tile=4x4 -q:v 3 ../../../takes/greybox-guides/hotel-views.jpg
+ffmpeg -pattern_type glob -i 'R/h-block/f*.png'  -filter_complex tile=2x2 -q:v 3 ../../../takes/greybox-guides/hotel-blocking.jpg
+ffmpeg -pattern_type glob -i 'R/h-shots/f*.png'  -filter_complex tile=2x2 -q:v 3 ../../../takes/greybox-guides/hotel-shots.jpg
+ffmpeg -pattern_type glob -i 'R/h-over/f*.png'   -filter_complex tile=2x1 -q:v 3 ../../../takes/greybox-guides/hotel-over.jpg
 ```
 In a cloud session `render.cjs` uses the pre-installed Chromium at `/opt/pw-browsers/chromium`.
 
