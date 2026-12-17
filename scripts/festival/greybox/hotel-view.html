@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Old Hotel by the Station — 3D Set Viewer</title>
+<style>
+  :root {
+    --bg: rgba(12, 16, 20, 0.88);
+    --panel: rgba(22, 28, 34, 0.92);
+    --border: #38424b;
+    --ink: #eae8e0;
+    --muted: #9fa7af;
+    --gold: #f2c666;
+    --cyan: #76d6ea;
+    --red: #eb5c52;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #090d11; color: var(--ink); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 12px; }
+  canvas { display: block; width: 100vw; height: 100vh; outline: none; }
+
+  #ui {
+    position: fixed; top: 12px; left: 12px; width: 316px; max-height: calc(100vh - 24px);
+    display: flex; flex-direction: column;
+    background: var(--bg); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.58); overflow: hidden; z-index: 10;
+  }
+  #ui.collapsed #ui-body { display: none; }
+  #ui-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 11px; background: rgba(8,11,14,0.94); border-bottom: 1px solid var(--gold);
+    cursor: pointer; user-select: none;
+  }
+  #ui-head h1 { margin: 0; font-size: 13px; letter-spacing: 0.03em; color: var(--gold); font-weight: 700; }
+  #ui-head span { font-size: 10px; color: var(--muted); display: block; margin-top: 1px; }
+  #toggle-btn {
+    background: transparent; border: 1px solid var(--border); color: var(--ink);
+    border-radius: 5px; width: 24px; height: 24px; cursor: pointer; font-weight: 700; line-height: 1;
+  }
+  #ui-body { padding: 8px 11px 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .sec-title {
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 4px; border-bottom: 1px solid #2a3138; padding-bottom: 2px;
+  }
+  .sec-title.cyan { color: var(--cyan); }
+  .grid { display: grid; gap: 3px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  button.chip {
+    background: var(--panel); color: var(--ink); border: 1px solid var(--border);
+    border-radius: 5px; padding: 4px 3px; font-size: 10.5px; font-weight: 600;
+    cursor: pointer; text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  button.chip:hover { border-color: var(--gold); background: #262e38; }
+  button.chip.active { background: var(--gold); color: #101316; border-color: var(--gold); }
+  button.chip.lobby.active { background: var(--cyan); color: #0e1418; border-color: var(--cyan); }
+  button.chip.lobby:hover { border-color: var(--cyan); }
+  button.chip small { font-weight: 400; opacity: 0.78; font-size: 9px; }
+
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; }
+  label.chk { display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 10.5px; color: var(--ink); user-select: none; }
+  label.chk input { accent-color: var(--gold); margin: 0; cursor: pointer; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 4px; }
+  .row label { font-size: 11px; color: var(--muted); white-space: nowrap; min-width: 72px; }
+  .row input[type=range] { flex: 1; accent-color: var(--gold); }
+  .row .val { width: 42px; text-align: right; font-variant-numeric: tabular-nums; font-size: 11px; color: var(--ink); }
+
+  #hud-bottom {
+    position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%);
+    max-width: min(820px, calc(100vw - 24px));
+    background: var(--bg); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 14px; text-align: center; pointer-events: none; z-index: 9;
+  }
+  #cam-caption { font-size: 12px; color: var(--ink); line-height: 1.35; }
+  #cam-caption b { color: var(--gold); }
+  #help-hint { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+  #compass {
+    position: fixed; top: 12px; right: 12px; width: 52px; height: 52px;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 50%;
+    display: grid; place-items: center; pointer-events: none; z-index: 9;
+  }
+  #compass svg { width: 42px; height: 42px; }
+
+  @media (max-width: 640px) {
+    #ui { width: calc(100vw - 24px); max-height: 55vh; }
+    #hud-bottom { bottom: 8px; padding: 6px 10px; }
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./node_modules/three/build/three.module.js",
+    "three/addons/": "./node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<div id="ui">
+  <div id="ui-head" title="Collapse / expand controls">
+    <div>
+      <h1>OLD HOTEL LOUNGE — 3D SET</h1>
+      <span>Lounge 10.60×7.30 m · Lobby 5.60×7.30 m · Street</span>
+    </div>
+    <button id="toggle-btn" type="button" aria-label="Toggle panel">−</button>
+  </div>
+  <div id="ui-body">
+    <div>
+      <div class="sec-title">Overview</div>
+      <div class="grid g2">
+        <button class="chip active" data-preset="dollhouse">Dollhouse 3D (S)</button>
+        <button class="chip" data-preset="dollhouse-rev">Reverse 3D (N)</button>
+        <button class="chip" data-preset="plan">Top-Down (N up)</button>
+        <button class="chip" data-preset="save">Save PNG</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Locked Cameras (V1–V12)</div>
+      <div class="grid g3" id="cam-grid"></div>
+    </div>
+
+    <div>
+      <div class="sec-title">Lighting &amp; Mode</div>
+      <div class="grid g4" id="light-grid">
+        <button class="chip active" data-light="service">Service</button>
+        <button class="chip" data-light="late">Late</button>
+        <button class="chip" data-light="closed">Closed</button>
+        <button class="chip" data-light="plan">Bright</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title cyan">Cutaway &amp; Set State</div>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="vis-roof"> Roof / ceiling</label>
+        <label class="chk"><input type="checkbox" id="vis-south"> South wall</label>
+        <label class="chk"><input type="checkbox" id="vis-north" checked> North wall</label>
+        <label class="chk"><input type="checkbox" id="vis-west" checked> West wall</label>
+        <label class="chk"><input type="checkbox" id="vis-east" checked> East wall</label>
+        <label class="chk"><input type="checkbox" id="vis-canopy"> Amber canopy</label>
+        <label class="chk"><input type="checkbox" id="vis-ext" checked> Street / tracks</label>
+        <label class="chk"><input type="checkbox" id="vis-guides"> Cams &amp; V11 line</label>
+      </div>
+      <div class="row">
+        <label>Lounge door</label>
+        <div class="grid g3" style="flex:1" id="dl-grid">
+          <button class="chip active" data-dl="open">Open</button>
+          <button class="chip" data-dl="ajar">Ajar</button>
+          <button class="chip" data-dl="closed">Shut</button>
+        </div>
+      </div>
+      <div class="row">
+        <label>Street door</label>
+        <div class="grid g3" style="flex:1" id="ds-grid">
+          <button class="chip active" data-ds="closed">Shut</button>
+          <button class="chip" data-ds="ajar">Ajar</button>
+          <button class="chip" data-ds="open">Open</button>
+        </div>
+      </div>
+      <div class="row">
+        <label>Staff door</label>
+        <div class="grid g3" style="flex:1" id="df-grid">
+          <button class="chip active" data-df="closed">Shut</button>
+          <button class="chip" data-df="ajar">Ajar</button>
+          <button class="chip" data-df="open">Open</button>
+        </div>
+      </div>
+      <div class="row">
+        <label>Clock</label>
+        <div class="grid g3" style="flex:1" id="clk-grid">
+          <button class="chip active" data-clk="10:00">10:00</button>
+          <button class="chip" data-clk="11:52">11:52</button>
+          <button class="chip" data-clk="1:15">1:15</button>
+        </div>
+      </div>
+      <div class="row">
+        <label for="clk-min">Custom time</label>
+        <input type="range" id="clk-min" min="0" max="719" value="600">
+        <span class="val" id="clk-val">10:00</span>
+      </div>
+      <div class="checks" style="margin-top:6px">
+        <label class="chk"><input type="checkbox" id="st-piano" checked> Piano open</label>
+        <label class="chk"><input type="checkbox" id="st-stool3"> Stool 3 nudged</label>
+        <label class="chk"><input type="checkbox" id="st-umb" checked> Umbrella (4)</label>
+        <label class="chk"><input type="checkbox" id="st-props" checked> Bar props</label>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Scene Cast &amp; Blocking</div>
+      <div class="grid g3" id="block-grid">
+        <button class="chip active" data-block="">Empty</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="compass" title="North indicator">
+  <svg viewBox="0 0 40 40">
+    <g id="compass-needle" transform="rotate(0 20 20)">
+      <polygon points="20,4 15,20 25,20" fill="#eb5c52"/>
+      <polygon points="20,36 15,20 25,20" fill="#606870"/>
+      <text x="20" y="12.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#fff">N</text>
+    </g>
+  </svg>
+</div>
+
+<div id="hud-bottom">
+  <div id="cam-caption"><b>Dollhouse 3D (S)</b> — Lounge bar (west/left), marble lobby (east/right), staff pantry (top-left), street entrance (bottom).</div>
+  <div id="help-hint">Drag to orbit · Right-drag or Shift+drag to pan · Scroll to zoom · WASD / Arrows to walk · Q/E down/up</div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import './hotel.js';
+
+const V = window.GB._viewer;
+const { scene, renderer, cam, CAMS, BLOCKS } = V;
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+cam.aspect = window.innerWidth / window.innerHeight;
+cam.updateProjectionMatrix();
+
+const controls = new OrbitControls(cam, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 0.25;
+controls.maxDistance = 42;
+controls.maxPolarAngle = Math.PI * 0.85;
+controls.screenSpacePanning = true;
+
+// Optional 3D overlay: V1-V12 camera markers + V11 umbrella-to-exit continuous sightline
+const guides = new THREE.Group();
+guides.visible = false;
+scene.add(guides);
+const lobbyIds = new Set(['V9', 'V10', 'V11', 'V12']);
+for (const c of CAMS) {
+  const col = lobbyIds.has(c.id) ? 0x76d6ea : 0xf2c666;
+  const g = new THREE.Group();
+  g.position.set(...c.pos);
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), new THREE.MeshBasicMaterial({ color: col })));
+  const dir = new THREE.Vector3(...c.target).sub(g.position).normalize();
+  g.add(new THREE.ArrowHelper(dir, new THREE.Vector3(), 1.05, col, 0.24, 0.14));
+  guides.add(g);
+}
+{
+  const pts = [new THREE.Vector3(0.52, 1.38, -1.24), new THREE.Vector3(1.46, 0.78, -0.68), new THREE.Vector3(6.40, 1.25, 2.18), new THREE.Vector3(9.05, 1.15, 4.20)];
+  const line = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(pts),
+    new THREE.LineDashedMaterial({ color: 0xeb5c52, dashSize: 0.22, gapSize: 0.12 }),
+  );
+  line.computeLineDistances();
+  guides.add(line);
+}
+
+const uiState = {
+  light: 'service',
+  vis: { showRoof: false, showSouth: false, showNorth: true, showWest: true, showEast: true, showCanopy: false, showExt: true },
+  room: { loungeDoor: 'open', streetDoor: 'closed', staffDoor: 'closed', pianoOpen: true, stool3Nudged: false, clock: [10, 0], umbrella: true, barProps: true },
+  blockId: '',
+  activeCam: '',
+  extraFill: true,
+};
+
+const $ = (id) => document.getElementById(id);
+const caption = $('cam-caption');
+
+function fmtClock(h, m) {
+  const hh = h === 0 ? 12 : h;
+  return `${hh}:${String(m).padStart(2, '0')}`;
+}
+
+function syncControls() {
+  $('vis-roof').checked = uiState.vis.showRoof;
+  $('vis-south').checked = uiState.vis.showSouth;
+  $('vis-north').checked = uiState.vis.showNorth;
+  $('vis-west').checked = uiState.vis.showWest;
+  $('vis-east').checked = uiState.vis.showEast;
+  $('vis-canopy').checked = uiState.vis.showCanopy;
+  $('vis-ext').checked = uiState.vis.showExt;
+  $('vis-guides').checked = guides.visible;
+  $('st-piano').checked = uiState.room.pianoOpen;
+  $('st-stool3').checked = uiState.room.stool3Nudged;
+  $('st-umb').checked = uiState.room.umbrella;
+  $('st-props').checked = uiState.room.barProps;
+
+  const [ch, cm] = uiState.room.clock;
+  const mins = (ch % 12) * 60 + cm;
+  $('clk-min').value = mins;
+  const txt = fmtClock(ch % 12, cm);
+  $('clk-val').textContent = txt;
+
+  document.querySelectorAll('#dl-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.dl === uiState.room.loungeDoor));
+  document.querySelectorAll('#ds-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.ds === uiState.room.streetDoor));
+  document.querySelectorAll('#df-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.df === uiState.room.staffDoor));
+  document.querySelectorAll('#clk-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.clk === txt));
+  document.querySelectorAll('#light-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.light === uiState.light));
+  document.querySelectorAll('#block-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.block === uiState.blockId));
+}
+
+function applyAll() {
+  V.setLight(uiState.light);
+  if (uiState.extraFill && uiState.light !== 'plan') {
+    V.hemi.intensity = Math.max(V.hemi.intensity, uiState.light === 'closed' ? 1.05 : 1.45);
+    V.fill.intensity = Math.max(V.fill.intensity, uiState.light === 'closed' ? 0.34 : 0.55);
+  }
+  const props = [];
+  if (uiState.room.barProps) props.push('glass', 'lighter', 'phone');
+  if (uiState.room.umbrella) props.push('umbrella');
+  V.setState({
+    loungeDoor: uiState.room.loungeDoor,
+    streetDoor: uiState.room.streetDoor,
+    staffDoor: uiState.room.staffDoor,
+    pianoOpen: uiState.room.pianoOpen,
+    stool3Nudged: uiState.room.stool3Nudged,
+    clock: uiState.room.clock,
+    umbrella: uiState.room.umbrella,
+    props,
+  });
+  if (uiState.blockId) {
+    const b = BLOCKS.find((x) => x.id === uiState.blockId);
+    if (b) {
+      for (const [who, kind, x, z, hd, extra] of b.figures) V.pose(V.CAST[who], kind, x, z, hd || 0, extra || {});
+    }
+  }
+  V.applyVis({ ...uiState.vis, showNeighbors: uiState.vis.showRoof });
+  syncControls();
+}
+
+let tween = null;
+function moveTo(pos, target, fov = 46, instant = false) {
+  if (instant) {
+    tween = null;
+    cam.fov = fov;
+    cam.position.set(...pos);
+    controls.target.set(...target);
+    cam.updateProjectionMatrix();
+    controls.update();
+    return;
+  }
+  tween = {
+    t: 0, dur: 0.45,
+    p0: cam.position.clone(), p1: new THREE.Vector3(...pos),
+    g0: controls.target.clone(), g1: new THREE.Vector3(...target),
+    f0: cam.fov, f1: fov,
+  };
+}
+controls.addEventListener('start', () => { tween = null; });
+
+function clearActivePreset() {
+  document.querySelectorAll('[data-preset], [data-cam]').forEach((b) => b.classList.remove('active'));
+}
+
+const shortNames = {
+  V1: 'Master', V2: 'Bar Hero', V3: 'North', V4: 'Bar Rev', V5: 'Entry Rev', V6: 'Clock CU',
+  V7: 'Stool 3', V8: 'Piano→Bar', V9: 'Lobby S', V10: 'Lobby N', V11: 'Umb→Exit', V12: 'Street',
+};
+const camGrid = $('cam-grid');
+for (const c of CAMS) {
+  const b = document.createElement('button');
+  b.className = 'chip' + (lobbyIds.has(c.id) ? ' lobby' : '');
+  b.dataset.cam = c.id;
+  b.title = `${c.id} (${c.mm} mm): ${c.what}`;
+  b.innerHTML = `${c.id} <small>${shortNames[c.id]}</small>`;
+  b.addEventListener('click', () => {
+    clearActivePreset(); b.classList.add('active');
+    uiState.activeCam = c.id;
+    uiState.vis = { showRoof: true, showSouth: true, showNorth: true, showWest: true, showEast: true, showCanopy: true, showExt: true };
+    uiState.extraFill = false;
+    applyAll();
+    moveTo(c.pos, c.target, V.lensFov(c.mm), true);
+    caption.innerHTML = `<b>${c.id} ${c.name}</b> (${c.mm} mm) — ${c.what}`;
+  });
+  camGrid.appendChild(b);
+}
+
+const blockGrid = $('block-grid');
+for (const b of BLOCKS) {
+  const btn = document.createElement('button');
+  btn.className = 'chip';
+  btn.dataset.block = b.id;
+  btn.textContent = b.id;
+  btn.title = b.title;
+  blockGrid.appendChild(btn);
+}
+blockGrid.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-block]');
+  if (!btn) return;
+  const id = btn.dataset.block;
+  uiState.blockId = id;
+  if (id) {
+    const b = BLOCKS.find((x) => x.id === id);
+    uiState.light = b.light;
+    uiState.room = {
+      loungeDoor: b.state.loungeDoor || 'open',
+      streetDoor: b.state.streetDoor || 'closed',
+      staffDoor: b.state.staffDoor || 'closed',
+      pianoOpen: b.state.pianoOpen !== false,
+      stool3Nudged: !!b.state.stool3Nudged,
+      clock: [...(b.state.clock || [10, 0])],
+      umbrella: b.state.umbrella !== false && (b.state.props || []).includes('umbrella'),
+      barProps: (b.state.props || []).some((p) => p === 'glass' || p === 'lighter' || p === 'phone'),
+    };
+    caption.innerHTML = `<b>${b.id.toUpperCase()}</b> — ${b.title}`;
+  } else {
+    caption.innerHTML = `<b>Empty set</b> — Cast cleared.`;
+  }
+  applyAll();
+});
+
+function setDollhouse(instant = false) {
+  clearActivePreset();
+  document.querySelector('[data-preset="dollhouse"]').classList.add('active');
+  uiState.activeCam = '';
+  uiState.vis = { showRoof: false, showSouth: false, showNorth: true, showWest: true, showEast: true, showCanopy: false, showExt: true };
+  uiState.extraFill = true;
+  applyAll();
+  moveTo([2.40, 14.8, 16.4], [2.40, 0.45, 0.55], 45, instant);
+  caption.innerHTML = `<b>Dollhouse 3D (S)</b> — Lounge bar &amp; east seating bay (left/center), marble lobby (right), staff pantry (top-left), street entrance (bottom).`;
+}
+document.querySelectorAll('[data-preset]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const p = btn.dataset.preset;
+    if (p === 'save') {
+      renderer.render(scene, cam);
+      const a = document.createElement('a');
+      a.download = 'hotel-lounge-3d-view.png';
+      a.href = renderer.domElement.toDataURL('image/png');
+      a.click();
+      return;
+    }
+    if (p === 'dollhouse') return setDollhouse(true);
+    clearActivePreset(); btn.classList.add('active');
+    const wasInside = !!uiState.activeCam;
+    uiState.activeCam = '';
+    uiState.extraFill = true;
+    if (p === 'dollhouse-rev') {
+      uiState.vis = { showRoof: false, showSouth: true, showNorth: false, showWest: true, showEast: true, showCanopy: true, showExt: true };
+      applyAll();
+      moveTo([3.40, 14.0, -14.8], [4.10, 0.45, 2.05], 44, wasInside);
+      caption.innerHTML = `<b>Reverse 3D (N)</b> — Looking south with north wall cut away: solid lounge S wall, D_STREET, 2 steps &amp; 3-panel amber marquee canopy.`;
+    } else if (p === 'plan') {
+      uiState.vis = { showRoof: false, showSouth: true, showNorth: true, showWest: true, showEast: true, showCanopy: false, showExt: true };
+      applyAll();
+      moveTo([2.80, 31.5, 1.40], [2.80, 0, 1.39], 36, wasInside);
+      caption.innerHTML = `<b>Top-Down Plan (north up)</b> — Drag to tilt right back into 3D.`;
+    }
+  });
+});
+
+$('light-grid').addEventListener('click', (e) => { const b = e.target.closest('button[data-light]'); if (!b) return; uiState.light = b.dataset.light; if (b.dataset.light === 'closed') { uiState.room.clock = [1, 15]; uiState.room.pianoOpen = false; uiState.room.stool3Nudged = true; } else if (b.dataset.light === 'late') { uiState.room.clock = [11, 52]; } else if (b.dataset.light === 'service') { uiState.room.clock = [10, 0]; uiState.room.pianoOpen = true; uiState.room.stool3Nudged = false; } applyAll(); });
+$('vis-roof').addEventListener('change', (e) => { uiState.vis.showRoof = e.target.checked; applyAll(); });
+$('vis-south').addEventListener('change', (e) => { uiState.vis.showSouth = e.target.checked; applyAll(); });
+$('vis-north').addEventListener('change', (e) => { uiState.vis.showNorth = e.target.checked; applyAll(); });
+$('vis-west').addEventListener('change', (e) => { uiState.vis.showWest = e.target.checked; applyAll(); });
+$('vis-east').addEventListener('change', (e) => { uiState.vis.showEast = e.target.checked; applyAll(); });
+$('vis-canopy').addEventListener('change', (e) => { uiState.vis.showCanopy = e.target.checked; applyAll(); });
+$('vis-ext').addEventListener('change', (e) => { uiState.vis.showExt = e.target.checked; applyAll(); });
+$('vis-guides').addEventListener('change', (e) => { guides.visible = e.target.checked; });
+$('dl-grid').addEventListener('click', (e) => { const b = e.target.closest('button[data-dl]'); if (!b) return; uiState.room.loungeDoor = b.dataset.dl; applyAll(); });
+$('ds-grid').addEventListener('click', (e) => { const b = e.target.closest('button[data-ds]'); if (!b) return; uiState.room.streetDoor = b.dataset.ds; applyAll(); });
+$('df-grid').addEventListener('click', (e) => { const b = e.target.closest('button[data-df]'); if (!b) return; uiState.room.staffDoor = b.dataset.df; applyAll(); });
+$('clk-grid').addEventListener('click', (e) => { const b = e.target.closest('button[data-clk]'); if (!b) return; const [h, m] = b.dataset.clk.split(':').map(Number); uiState.room.clock = [h % 12, m]; applyAll(); });
+$('clk-min').addEventListener('input', (e) => { const v = +e.target.value; uiState.room.clock = [Math.floor(v / 60), v % 60]; applyAll(); });
+$('st-piano').addEventListener('change', (e) => { uiState.room.pianoOpen = e.target.checked; applyAll(); });
+$('st-stool3').addEventListener('change', (e) => { uiState.room.stool3Nudged = e.target.checked; applyAll(); });
+$('st-umb').addEventListener('change', (e) => { uiState.room.umbrella = e.target.checked; applyAll(); });
+$('st-props').addEventListener('change', (e) => { uiState.room.barProps = e.target.checked; applyAll(); });
+
+$('ui-head').addEventListener('click', () => {
+  const el = $('ui');
+  el.classList.toggle('collapsed');
+  $('toggle-btn').textContent = el.classList.contains('collapsed') ? '+' : '−';
+});
+
+const keys = new Set();
+window.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+  keys.add(e.code);
+});
+window.addEventListener('keyup', (e) => keys.delete(e.code));
+
+window.addEventListener('resize', () => {
+  cam.aspect = window.innerWidth / window.innerHeight;
+  cam.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+const fwd = new THREE.Vector3(), right = new THREE.Vector3(), move = new THREE.Vector3();
+const needle = $('compass-needle');
+let last = performance.now();
+
+setDollhouse(true);
+
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+
+  if (tween) {
+    tween.t = Math.min(1, tween.t + dt / tween.dur);
+    const k = 1 - Math.pow(1 - tween.t, 3);
+    cam.position.lerpVectors(tween.p0, tween.p1, k);
+    controls.target.lerpVectors(tween.g0, tween.g1, k);
+    cam.fov = tween.f0 + (tween.f1 - tween.f0) * k;
+    cam.updateProjectionMatrix();
+    if (tween.t >= 1) tween = null;
+  }
+
+  if (keys.size) {
+    const speed = (keys.has('ShiftLeft') || keys.has('ShiftRight')) ? 7.0 : 3.2;
+    cam.getWorldDirection(fwd); fwd.y = 0; if (fwd.lengthSq() > 1e-6) fwd.normalize();
+    right.crossVectors(fwd, THREE.Object3D.DEFAULT_UP).normalize();
+    move.set(0, 0, 0);
+    if (keys.has('KeyW') || keys.has('ArrowUp')) move.add(fwd);
+    if (keys.has('KeyS') || keys.has('ArrowDown')) move.sub(fwd);
+    if (keys.has('KeyD') || keys.has('ArrowRight')) move.add(right);
+    if (keys.has('KeyA') || keys.has('ArrowLeft')) move.sub(right);
+    if (keys.has('KeyE')) move.y += 1;
+    if (keys.has('KeyQ')) move.y -= 1;
+    if (move.lengthSq() > 0) {
+      tween = null;
+      move.normalize().multiplyScalar(speed * dt);
+      cam.position.add(move);
+      controls.target.add(move);
+    }
+  }
+
+  controls.update();
+
+  cam.getWorldDirection(fwd);
+  const yawDeg = Math.atan2(fwd.x, -fwd.z) * 180 / Math.PI;
+  needle.setAttribute('transform', `rotate(${(-yawDeg).toFixed(1)} 20 20)`);
+
+  renderer.render(scene, cam);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

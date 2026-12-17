@@ -311,5 +311,26 @@
   ],
   "sources": [],
   "prompt": "Same drawn north-up plan as kaneko-counter-day/plan.jpg (not generated), from scripts/festival/greybox/kaneko.js: windowless 2.65 x 3.60 m storeroom east of the counter stall, solid plywood north wall (no door), blind south wall to the front Hive passage, single west-wall faded-linen curtain entrance, futon (flat s17-s68, folded s84), vegetable crates with negi, taped sketches and stacked flour sacks east/NE. For planning; not given to video models as a shot."
+ },
+ {
+  "file": "hotel-lounge-night/plan.jpg",
+  "place": "hotel-lounge-night",
+  "slugline": "INT. / EXT. OLD HOTEL BY THE STATION - LOUNGE, LOBBY & STREET (NIGHT, RAIN)",
+  "view": "plan",
+  "scenes": [
+   "nw_s66",
+   "nw_s72",
+   "nw_song_bad-guy_01",
+   "nw_song_bad-guy_02",
+   "nw_song_bad-guy_03",
+   "nw_song_bad-guy_04",
+   "nw_song_bad-guy_05",
+   "nw_song_bad-guy_06",
+   "nw_song_bad-guy_07",
+   "nw_song_bad-guy_08",
+   "nw_song_bad-guy_43"
+  ],
+  "sources": [],
+    "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/hotel.js, north up: three connected zones on a north-east corner plot reconciled from loc-hotel.jpg (3-panel triptych), s66-s75 stills, and director notes (s66/492 east seating bay & 1176 west-wall piano). Hotel lounge bar west (10.60 x 7.30 m, expanded +3.30 m east of bar for GRP E seating bay, H 3.05 m with 3.42 m coffered tray, taupe patterned carpet, olive-sage walls, 3-bay west rain window + 2-bay north rain window behind GRP E, solid south wall, straight 4.30 m fluted walnut bar with closed east L-return and 5 oxblood stools — stool 3 Vera, stool 4 pale-blue umbrella — upright piano rotated 90 deg flush against the west wall, frosted D_STAFF to dim back-of-house staff pantry, fluted walnut clock pier, backlit bottle shrine, seating groups A-F), east threshold at x = +6.40 (olive wall w/ mirror, dark fluted walnut pier, white-lily pedestal, open brass-glass double doors D_LOUNGE swinging east w/ doormat inside, open 4-post brass cone-cap stanchion rail), marble lobby pulled east (5.60 x 7.30 m, H 3.35 m, elevator doors & NE alcove north, fluted walnut reception desk with 3 dome lamps & pigeonhole key rack east, grand brass-glass D_STREET south with sidelights, transom & flanking palms), and rusticated grey stone street entrance south (2 wet stone steps down to sidewalk y = -0.28 m, 3-panel amber marquee canopy, asphalt road y = -0.42 m). Includes cameras V1-V12, the continuous V11 umbrella-to-exit sightline and the four locked spatial rules. For planning; not given to video models as a shot."
  }
 ]
