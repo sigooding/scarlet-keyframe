@@ -170,8 +170,8 @@ export function createKit({ bg = 0x0e1820, fog = 0.012, exposure = 1.18, near = 
     body.rotation.x = slump ? 0.85 : bow ? 0.52 : crouch ? 0.44 : 0;
     g.add(body);
     box(0.36 * s, 0.50 * s, 0.20 * s, 0, 0.25 * s, 0, coat || top, { parent: body });
-    if (shirt || (coat && top)) box(0.13 * s, 0.24 * s, 0.21 * s, 0, 0.36 * s, 0.005, shirt || top, { parent: body });
-    if (tie) box(0.036 * s, 0.22 * s, 0.22 * s, 0, 0.34 * s, 0.008, tie, { parent: body });
+    if (shirt || (coat && top)) box(0.13 * s, 0.24 * s, 0.04 * s, 0, 0.36 * s, 0.095 * s, shirt || top, { parent: body });
+    if (tie) box(0.036 * s, 0.22 * s, 0.03 * s, 0, 0.34 * s, 0.105 * s, tie, { parent: body });
     if (coat && !sit && !kneel && !slump) box(0.38 * s, 0.44 * s, 0.22 * s, 0, -0.18 * s, -0.01, coat, { parent: body });
     if (apron) box(0.30 * s, 0.46 * s, 0.02 * s, 0, 0.08 * s, 0.11 * s, 0xd4ccbc, { parent: body });
     const lRx = slump ? -1.1 : armLRx || (sit ? -0.52 : 0.04);

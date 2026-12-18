@@ -2,7 +2,7 @@
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 export const SUITE_LINKS = [
-  ['world-view.html', 'Tokyo World Map (22 Sets)'],
+  ['world-view.html', 'Tokyo World Map (25 Sets)'],
   ['boso-view.html', 'Boso Coast Map (s28-s50)'],
   ['inn-view.html', 'Roadside Inn (s30-s49)'],
   ['ishida-view.html', "Ishida's Detectives' Room (s7, s80, s96)"],
@@ -12,6 +12,9 @@ export const SUITE_LINKS = [
   ['vera-view.html', "Vera's Apartment 3F (s3-s79)"],
   ['mara-view.html', "Mara's Apartment (s14)"],
   ['ueno-view.html', 'Kato Rental Lockers, Ueno (s63)'],
+  ['pachinko-view.html', 'Pachinko Parlour & AC Alley (s63a)'],
+  ['hive-walk-view.html', "Jack's Walk to Kaneko's (m18)"],
+  ['kurose-street-view.html', 'Black Glass Avenue — Kurose (s77a)'],
   ['rooftop-view.html', "Jack's Building Rooftop (s98)"],
   ['service-view.html', "Mara's Service Room & Lane (s97a)"],
   ['noodle-arch-view.html', 'All-Night Noodle Counter (s22)'],

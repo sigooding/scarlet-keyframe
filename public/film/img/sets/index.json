@@ -331,7 +331,7 @@
       "nw_song_bad-guy_43"
     ],
     "sources": [],
-    "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/hotel.js, north up: three connected zones on a north-east corner plot reconciled from loc-hotel.jpg (3-panel triptych), s66-s75 stills, and director notes (s66/492 east seating bay & 1176 west-wall piano). Hotel lounge bar west (10.60 x 7.30 m, expanded +3.30 m east of bar for GRP E seating bay, H 3.05 m with 3.42 m coffered tray, taupe patterned carpet, olive-sage walls, 3-bay west rain window + 2-bay north rain window behind GRP E, solid south wall, straight 4.30 m fluted walnut bar with closed east L-return and 5 oxblood stools \u2014 stool 3 Vera, stool 4 pale-blue umbrella \u2014 upright piano rotated 90 deg flush against the west wall, frosted D_STAFF to dim back-of-house staff pantry, fluted walnut clock pier, backlit bottle shrine, seating groups A-F), east threshold at x = +6.40 (olive wall w/ mirror, dark fluted walnut pier, white-lily pedestal, open brass-glass double doors D_LOUNGE swinging east w/ doormat inside, open 4-post brass cone-cap stanchion rail), marble lobby pulled east (5.60 x 7.30 m, H 3.35 m, elevator doors & NE alcove north, fluted walnut reception desk with 3 dome lamps & pigeonhole key rack east, grand brass-glass D_STREET south with sidelights, transom & flanking palms), and rusticated grey stone street entrance south (2 wet stone steps down to sidewalk y = -0.28 m, 3-panel amber marquee canopy, asphalt road y = -0.42 m). Includes cameras V1-V12, the continuous V11 umbrella-to-exit sightline and the four locked spatial rules. For planning; not given to video models as a shot."
+    "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/hotel.js, north up: three connected zones on a north-east corner plot reconciled from loc-hotel.jpg (3-panel triptych), s66-s75 stills, and director notes (s66/492 east seating bay & 1176 west-wall piano). Hotel lounge bar west (10.60 x 7.30 m, expanded +3.30 m east of bar for GRP E seating bay, H 3.05 m with 3.42 m coffered tray, taupe patterned carpet, olive-sage walls, 3-bay west rain window + 2-bay north rain window behind GRP E, solid south wall, straight 4.30 m fluted walnut bar with closed east L-return and 5 oxblood stools — stool 3 Vera, stool 4 pale-blue umbrella — upright piano rotated 90 deg flush against the west wall, frosted D_STAFF to dim back-of-house staff pantry, fluted walnut clock pier, backlit bottle shrine, seating groups A-F), east threshold at x = +6.40 (olive wall w/ mirror, dark fluted walnut pier, white-lily pedestal, open brass-glass double doors D_LOUNGE swinging east w/ doormat inside, open 4-post brass cone-cap stanchion rail), marble lobby pulled east (5.60 x 7.30 m, H 3.35 m, elevator doors & NE alcove north, fluted walnut reception desk with 3 dome lamps & pigeonhole key rack east, grand brass-glass D_STREET south with sidelights, transom & flanking palms), and rusticated grey stone street entrance south (2 wet stone steps down to sidewalk y = -0.28 m, 3-panel amber marquee canopy, asphalt road y = -0.42 m). Includes cameras V1-V12, the continuous V11 umbrella-to-exit sightline and the four locked spatial rules. For planning; not given to video models as a shot."
   },
   {
     "file": "toto-shimbun-day/plan.jpg",
@@ -344,7 +344,7 @@
       "nw_s82a"
     ],
     "sources": [],
-    "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/toto.js, north up: four connected upper-floor NW-corner zones (5th/6th floor, rain, H 2.90 m) anchored on public/film/img/s82/new-empty-newsroom.jpg and reconciled from s53a, s82 and s82a stills. Newsroom bullpen centre (8.80 x 9.60 m, 14 steel shima desks across POD NW 4, POD NE 4 including Kondo's cleared empty desk, POD SW 4 and POD SE 2 flanking a 1.56 m central aisle, west rain-streaked windows, 3 evenly spaced south-facing ceiling TVs \u2014 News W, Weather C, Baseball E \u2014 with dark rear housings in reverses, wall clock, map, D_EAST and glazed east corridor partition), SE copy station (2-desk POD SE opening a 1.55 m walkway to the photocopier and corkboard on the east wall, giving a direct V10 sightline NNW through the glass partition to Jack inside during s82a while cropped out of V1), Harada's full-width glass office north (8.80 x 3.60 m, 5-bay aluminium-and-glass partition with adjustable blinds and inward E-hinged D_OFFICE, 4-bay backlit north rain-blinds window, 2-bay west rain window, bookcase and archival side table, executive desk at (0, -5.60) facing N-S with procedural kanji nameplate facing south, Kondo photo, cassette player/notebook and card, plus x = 0 180-degree line keeping V7/V8/V9 east so visitor is always screen left and Harada always screen right), east corridor (2.40 m wide, stairwell door to downstairs safe north), and interior south elevator lobby (2.40 m deep, elevator doors south, D_ENTRY double glass doors with Toto Shimbun kanji on the west leaf and no street raindrops). Includes cameras V1-V12, the V10 sightline, compass, scale bar and the four locked spatial rules. For planning; not given to video models as a shot."
+    "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/toto.js, north up: four connected upper-floor NW-corner zones (5th/6th floor, rain, H 2.90 m) anchored on public/film/img/s82/new-empty-newsroom.jpg and reconciled from s53a, s82 and s82a stills. Newsroom bullpen centre (8.80 x 9.60 m, 14 steel shima desks across POD NW 4, POD NE 4 including Kondo's cleared empty desk, POD SW 4 and POD SE 2 flanking a 1.56 m central aisle, west rain-streaked windows, 3 evenly spaced south-facing ceiling TVs — News W, Weather C, Baseball E — with dark rear housings in reverses, wall clock, map, D_EAST and glazed east corridor partition), SE copy station (2-desk POD SE opening a 1.55 m walkway to the photocopier and corkboard on the east wall, giving a direct V10 sightline NNW through the glass partition to Jack inside during s82a while cropped out of V1), Harada's full-width glass office north (8.80 x 3.60 m, 5-bay aluminium-and-glass partition with adjustable blinds and inward E-hinged D_OFFICE, 4-bay backlit north rain-blinds window, 2-bay west rain window, bookcase and archival side table, executive desk at (0, -5.60) facing N-S with procedural kanji nameplate facing south, Kondo photo, cassette player/notebook and card, plus x = 0 180-degree line keeping V7/V8/V9 east so visitor is always screen left and Harada always screen right), east corridor (2.40 m wide, stairwell door to downstairs safe north), and interior south elevator lobby (2.40 m deep, elevator doors south, D_ENTRY double glass doors with Toto Shimbun kanji on the west leaf and no street raindrops). Includes cameras V1-V12, the V10 sightline, compass, scale bar and the four locked spatial rules. For planning; not given to video models as a shot."
   },
   {
     "file": "vera-run-night/plan.jpg",
@@ -766,5 +766,56 @@
       "public/film/img/s25a/287-breakfast.jpg"
     ],
     "prompt": "Drawn north-up floor plan (2200x1240) from scripts/festival/greybox/breakfast.js: 3.20 x 5.20 m narrow retro Showa kissaten counter beside Kanda Station (mounted in Tokyo world v5 at (47.20, 0.14, -36.00)). Locks vertical wood wainscoting left, frosted rain-streaked sliding street door north, polished wood counter right with 5 round stools, glowing glass siphon coffee maker, high-shelf CRT TV, toast & egg plate, Vera seated, and Jack serving. Shows cameras BF1-BF4, compass, and 2 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "pachinko-parlour-night/plan.jpg",
+    "place": "pachinko-parlour-night",
+    "slugline": "INT. PACHINKO PARLOUR / EXT. UENO ARCHES & AC ALLEY - NIGHT (RAIN)",
+    "view": "plan",
+    "scenes": [
+      "nw_s63a"
+    ],
+    "sources": [
+      "public/film/img/s63a/63a-00-he-comes-out.jpg",
+      "public/film/img/s63a/293-the-sedan-waits.jpg",
+      "public/film/img/s63a/294-through-the-parlour.jpg",
+      "public/film/img/s63a/295-they-give-up.jpg",
+      "public/film/img/s63a/296-not-another-day.jpg"
+    ],
+    "prompt": "Drawn north-up floor plan (2200x1240) from scripts/festival/greybox/pachinko.js: three continuous E-W zones mounted in Tokyo world v5 Yamanote bay z=-114 at (67.00, 0.14, -109.00), immediately north of Kato Lockers (ueno.js). Covers the 8.40 x 4.80 m brick barrel-vault pachinko parlour (22 glowing cabinets in twin banks, illuminated topper banners, red-backed stools, silver ball buckets, seated salarymen, west grey steel fire door with green EXIT sign), the 8.40 m dripping AC-unit back alley opening to the cross-street with two shrugging trenchcoat men and stopped black sedan, and exterior callouts to the east wet Ueno arch street (waiting black sedan and glowing vending machine where Jack checks the SHIOHAMA cassette). Shows cameras P1-P6, compass, and 5 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "hive-walk-cutscene-night/plan.jpg",
+    "place": "hive-walk-cutscene-night",
+    "slugline": "INT./EXT. STAIRWELL / CHUO OVERPASS / UNDERPASS / ARCADE - NIGHT (RAIN)",
+    "view": "plan",
+    "scenes": [
+      "nw_m18"
+    ],
+    "sources": [
+      "public/film/img/montage18/02.jpg",
+      "public/film/img/montage18/03.jpg",
+      "public/film/img/montage18/04.jpg",
+      "public/film/img/montage18/05.jpg",
+      "public/film/img/montage18/06.jpg"
+    ],
+    "prompt": "Drawn north-up floor plan (2200x1240) from scripts/festival/greybox/hive-walk.js: 6.00 x 26.00 m continuous N-to-S linear cutscene corridor for Montage 18 (mounted in Tokyo world v5 at (15.50, 0.14, 95.00), linking office.js m18/01 into kaneko.js m18/06). Contains Zone A enclosed wet concrete stairwell (m18/02), Zone B Chuo elevated steel-girder overpass with orange-striped train and convenience store (m18/03), Zone C white-tiled pedestrian subway underpass with twin fluorescents, poster frames, roll shutters, two vending machines, and far stairs (m18/04), Zone D shuttered covered arcade with corrugated skylight and overhead HVAC duct (m18/05), and Zone E Kaneko's half-raised shutter with faded 4-panel indigo noren (m18/06). Shows cameras W1-W6, compass, and 8 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "kurose-street-predawn/plan.jpg",
+    "place": "kurose-street-predawn",
+    "slugline": "EXT. FINANCIAL DISTRICT AVENUE - PRE-DAWN (RAIN)",
+    "view": "plan",
+    "scenes": [
+      "nw_s77a"
+    ],
+    "sources": [
+      "public/film/img/s77a/1290-predawn-avenue.jpg",
+      "public/film/img/s77a/1293-sedan-keeps-pace.jpg",
+      "public/film/img/s77a/1294-hand-and-watch-on-sill.jpg",
+      "public/film/img/s77a/1296-everyone-is-allowed-one.jpg",
+      "public/film/img/s77a/1304-sedan-turns-off.jpg"
+    ],
+    "prompt": "Drawn north-up plan (2200x1240) from scripts/festival/greybox/kurose-street.js: 9.90 x 23.00 m pre-dawn steel-blue financial avenue core mounted flush inside Kanda Ave's northern glass-tower canyon at (-29.00, 0.00, -89.00) west of Kurose 40F HQ. Includes double-white kerb lines, dashed centre line, vertical LED column streetlamp poles, wet-asphalt headlight and crimson taillight reflections, and Kurose's long black chauffeur-driven sedan (4.95 m, tan-leather cabin matching s94, openable rear passenger window with hand and gold wristwatch on the lowered sill) pacing Jack. Shows cameras KS1-KS6, compass, and 5 m scale bar. For planning; not given to video models as a shot."
   }
 ]

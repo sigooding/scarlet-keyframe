@@ -286,6 +286,40 @@ SPECS = {
             ('stills', 0, 's25a/287-breakfast.jpg', 'BF1 Breakfast Served vs s25a/287'),
         ],
     },
+    'pachinko': {
+        'flagship': False, 'title': 'PACHINKO PARLOUR & AC-UNIT BACK ALLEY (SCENE 63A)',
+        'sub': 'nw_s63a "Not another day"  |  8.4 m Vault + 8.4 m Alley  |  Ueno Arch -> Fire Door -> Cross-Street',
+        'notes': ['Passes E-W straight through Yamanote arch north of ueno.js.', 'Twin banks of 11 glowing machines, toppers, stools & buckets.', 'West grey steel fire door w/ green EXIT sign -> AC alley.', 'Dripping AC condensers frame 2 shrugging men + black sedan.'],
+        'audit': [
+            ('stills', 4, 's63a/293-the-sedan-waits.jpg', 'P5 Waiting Sedan vs s63a/293'),
+            ('stills', 0, 's63a/294-through-the-parlour.jpg', 'P1 Through Parlour vs s63a/294'),
+            ('stills', 1, 's63a/295-they-give-up.jpg', 'P2 AC Alley Shrug vs s63a/295'),
+            ('stills', 5, 's63a/296-not-another-day.jpg', 'P6 Vending Cassette vs s63a/296'),
+        ],
+    },
+    'hive-walk': {
+        'flagship': False, 'title': "JACK'S CUTSCENE WALK TO KANEKO'S (MONTAGE 18)",
+        'sub': 'nw_m18 "after the last train"  |  6.0 x 26.0 m Linear Cutscene Strip  |  Office -> The Hive',
+        'notes': ['Links office.js (m18/01) into kaneko.js shutter (m18/06).', 'A: Enclosed concrete stairwell (m18/02, wet landing).', 'B: Chuo girder overpass w/ lit orange-striped train (m18/03).', 'C: White-tiled underpass (m18/04); D: Shuttered arcade (05).'],
+        'audit': [
+            ('stills', 0, 'montage18/02.jpg', 'W1 Stairwell vs montage18/02'),
+            ('stills', 1, 'montage18/03.jpg', 'W2 Chuo Overpass vs montage18/03'),
+            ('stills', 2, 'montage18/04.jpg', 'W3 Tiled Underpass vs montage18/04'),
+            ('stills', 3, 'montage18/05.jpg', 'W4 Shuttered Arcade vs montage18/05'),
+            ('stills', 4, 'montage18/06.jpg', "W5 Kaneko's Shutter vs montage18/06"),
+        ],
+    },
+    'kurose-street': {
+        'flagship': False, 'title': 'BLACK GLASS AVENUE — JACK & KUROSE (SCENE 77A)',
+        'sub': 'nw_s77a "The black glass"  |  9.9 x 23.0 m Core Avenue  |  Pre-Dawn Financial District',
+        'notes': ['Pre-dawn steel-blue avenue w/ vertical LED column poles.', 'Long black chauffeur sedan (tan-leather cabin, also s94).', 'Openable rear window w/ Kurose hand & gold watch on sill.', 'Mounts flush inside Kanda Ave canyon W of Kurose 40F HQ.'],
+        'audit': [
+            ('stills', 0, 's77a/1290-predawn-avenue.jpg', 'KS1 Predawn Avenue vs s77a/1290'),
+            ('stills', 1, 's77a/1293-sedan-keeps-pace.jpg', 'KS2 Sedan Keeps Pace vs s77a/1293'),
+            ('stills', 2, 's77a/1296-everyone-is-allowed-one.jpg', 'KS3 Rear-Window POV vs s77a/1296'),
+            ('stills', 4, 's77a/1304-sedan-turns-off.jpg', 'KS5 Taillights Away vs s77a/1304'),
+        ],
+    },
 }
 
 META_CARD = {
@@ -297,7 +331,10 @@ META_CARD = {
     'rooftop':     ('s98', '7.2 x 5.7 m', 'Atop 2F (18, 6.65, -57.5)', 'CONTINUITY: Exact mount atop office.js (2F). North railing faces E-W Chuo tracks; penthouse ladder, X-braced tank & red bird clip.'),
     'service':     ('s97a (new)', '4.6 x 4.4 m', 'W of Hive (29, 0.1, 96)', 'CANON LOCK: service_new/ 7 seated (Vera/Mom/Jack in black tie L, 3 neighbours R, Kaneko foot). Lone pale-blue umbrella in stand.'),
     'noodle-arch': ('s22', '4.8 x 6.8 m', 'Yamanote (67, 0.1, -89)', 'CONTINUITY: Dark soot-stained brick barrel vault, twin right-of-crown fluorescents, pale-green tile dado, L-counter & ticket machine.'),
-    'breakfast':   ('s25a', '3.2 x 5.2 m', 'Kanda (47, 0, -36)', 'CONTINUITY: Retro Showa kissaten, frosted N sliding door, wood counter R, siphon coffee, CRT TV angled SW toward BF1.'),
+    'breakfast':     ('s25a', '3.2 x 5.2 m', 'Kanda (47, 0, -36)', 'CONTINUITY: Retro Showa kissaten, frosted N sliding door, wood counter R, siphon coffee, CRT TV angled SW toward BF1.'),
+    'pachinko':      ('s63a', '16.8 x 4.8 m', 'Ueno (67, 0.1, -109)', 'CONTINUITY: Adjacent N of ueno.js. E-W barrel vault (22 machines) -> fire door -> AC-unit alley -> 2 men & sedan -> dashed route to s64 Okada Bar.'),
+    'hive-walk':     ('m18', '6.0 x 26.0 m', 'W of Hive (15.5, 0.1, 95)', 'DRIFT NOTE: Linear cutscene strip linking office.js (01) -> stairwell (02, enclosed concrete vs world iron stair) -> Chuo (03) -> underpass (04) -> arcade (05) -> kaneko.js (06).'),
+    'kurose-street': ('s77a', '9.9 x 23.0 m', 'Kanda Ave (-29, 0, -89)', 'CONTINUITY: Flush on Kanda Ave north financial canyon. Kurose sedan includes tan-leather cabin (matches s94) & lowered rear sill w/ hand & gold watch.'),
 }
 
 def build(sid, src, out):
