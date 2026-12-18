@@ -367,7 +367,7 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   `public/film/img/sets/vera-apartment-day/plan.jpg`). Viewer: `node serve.cjs vera-view.html 4178` (linked
   with `world-view.html`, `boso-view.html`, `inn-view.html`, and `kaneko-new-view.html`).
 - `kaneko-new.js` + `kaneko-new.html` + `kaneko-new-view.html` + `kaneko-new-sheets.py`: **Kaneko's New Noodle
-  Bar (Brick Railway Arch)** (`nw_s100` & alternate `final_scene_new`, built 18 Dec 2026; `566` meshes, `5`
+  Bar (Brick Railway Arch)** (`nw_s100` & alternate `final_scene_new`, built 18 Dec 2026; `566` meshes, `7`
   `PointLight`s). `5.60 × 5.20 m` clear (`29.1 m²`, `H = 3.15 m`), north-up (`-z`), east-facing (`+x`).
   Mounted in Tokyo `world.js` under the N–S Yamanote viaduct (*gado-shita* bay `z = -54`) at `(67.00, 0.14,
   -49.00)` with `extGrp` hidden (`446` kept / `121` pruned). Features the 25-voussoir segmental red-brick arch,
@@ -411,12 +411,23 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   `public/film/img/sets/kurose-office-day/plan.jpg`). Updated 18 Dec 2026 w/ denser misty Tokyo skyline +
   aviation beacons, north-wall cove wash, desk pen tray/wastebasket, brighter bounce, and unified nav links.
   Viewer: `node serve.cjs kurose-view.html 4181`.
-- `world.js` + `world-three-shim.js` + `world.html`: **Unified 3D Tokyo World Map — all 13 grey-box sets in
+- `_gb.js` + `set-view.js` + `suite-sheets.py`: shared per-set Three.js 0.187.0 helper kit (instantiates fresh state per module for `world-three-shim.js` compatibility), unified interactive OrbitControls viewer with a 21-viewer quick-switcher dropdown, and universal production-sheet assembler (6 sheets for flagship sets, 4 sheets for companion sets).
+- **9 remaining film sets (added 18 Dec 2026, all mounted live in Tokyo `world.js` v5):**
+  - `ishida.{js,html}` + `ishida-view.html`: **Kanda Police 3F Detectives' Room** (`s7`, `s80`, `s96`, `11.40 × 10.60 m`, `303` meshes, `D1`–`D10`, 6 blocks) mounted atop `s6` (2F) at `(-48.00, 5.80, 82.00)`. 6 sheets `ishida-{plan,views,shots,blocking,over,audit}.jpg`.
+  - `bridge-car.{js,html}` + `bridge-car-view.html`: **Ishida's Car — Under the Expressway** (`nw_s61` / `jack_ishida_new/`, `209` meshes, `C1`–`C10`, 5 blocks) at `(74.20, 0.14, -68.00)`. RHD bottle-green saloon, red 180° windscreen lock (zero back-seat shots), rainwater roof run-off. 6 sheets `bridge-car-*.jpg`.
+  - `yakitori.{js,html}` + `yakitori-view.html`: **Yakitori Stall Under the Tracks** (`nw_s23` meal w/ Jack & Ishida, `251` meshes, `Y1`–`Y8`, 4 blocks) in Yamanote bay `z = -84` at `(67.00, 0.14, -79.00)`. 8 red *chochin* lanterns, red X-leg table, charcoal *shichirin* grill, passing Chuo train. 6 sheets `yakitori-*.jpg`.
+  - `mara.{js,html}` + `mara-view.html`: **Mara's Apartment** (`nw_s14`, `79` meshes, `M1`–`M6`, 4 blocks) on 2F podium `(-19.20, 3.00, -37.50)`. 4 sheets `mara-{plan,views,over,audit}.jpg`.
+  - `ueno.{js,html}` + `ueno-view.html`: **Kato Rental Lockers #114 & Ueno Arches** (`nw_s63`/`s63a`, `108` meshes, `U1`–`U6`, 4 blocks) in Yamanote bay `z = -104` at `(67.00, 0.14, -99.00)`. 4 sheets `ueno-*.jpg`.
+  - `rooftop.{js,html}` + `rooftop-view.html`: **Jack's Building Rooftop** (`nw_s98`, `151` meshes, `RT1`–`RT6`, 4 blocks) directly atop `office.js` at `(18.00, 6.65, -57.50)`. 4 sheets `rooftop-*.jpg`.
+  - `service.{js,html}` + `service-view.html`: **Mara's Memorial Service Room & Rain Lane** (`s97a` / `service_new/`, `130` meshes, `SV1`–`SV6`, 5 blocks) at `(29.00, 0.14, 96.00)`. 4 sheets `service-*.jpg`.
+  - `noodle-arch.{js,html}` + `noodle-arch-view.html`: **All-Night Noodle Counter** (`nw_s22`, `72` meshes, `A1`–`A6`, 2 blocks) in Yamanote bay `z = -94` at `(67.00, 0.14, -89.00)`. 4 sheets `noodle-arch-*.jpg`.
+  - `breakfast.{js,html}` + `breakfast-view.html`: **Tiny Breakfast Counter** (`nw_s25a`, `61` meshes, `BF1`–`BF4`, 2 blocks) at `(47.20, 0.14, -36.00)`. 4 sheets `breakfast-*.jpg`.
+- `world.js` + `world-three-shim.js` + `world.html`: **Unified 3D Tokyo World Map — all 22 grey-box sets in
   one scene** (built 17 Dec 2026, v4 updated 18 Dec 2026). Uses an import-map proxy (`world-three-shim.js`)
   to load `run.js`, `hotel.js`, `hive.js`, `kaneko.js`, `kaneko-new.js`, `lane.js`, `bar.js`, `vera.js`,
   `office.js`, `kurose.js`, `s5.js`, `s6.js`, and `toto.js` directly into **one** Three.js `Scene` and a single
-  WebGL context (`127` native `PointLight`s pooled into `28` fixed zero-recompile slots with emissive
-  night windows and `+17%` boosted night fill). All 13 sets preserve true compass **north (`-z`, zero rotation)**:
+  WebGL context (`152` native `PointLight`s pooled into `36` fixed zero-recompile slots with emissive
+  night windows and `+17%` boosted night fill). All 22 sets preserve true compass **north (`-z`, zero rotation)**:
   - *Exact 1:1 stitched seams (solid boxes on plan)*: `lane ↔ bar` (Okada's bar door at `x = -48.9, z = -50.1`
     at the **north** end of scene 1's backstreet; `s1` black sedan at the **south** mouth `[-48, 0, -2]`
     facing north); `hotel ↔ run` (`D_STREET` at exact `(-5.20, +0.42, -13.00)`); `kaneko ⊂ hive` (full
@@ -444,11 +455,11 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
     filler blocks, and 3D story route ribbons (Vera's ~91 m run, The Hive ~102 m escape, Mara's ambush walk,
     Sakai's lane walk).
   - *Jobs & sheets*: `plan` (`0`), `over` (`0–3`), `places` (`0–12`), `links` (`0–7`). `world-sheets.py`
-    builds `takes/greybox-guides/world-{plan,over,places,links}.jpg` (v4, 13 sets, incl. `kaneko-new` at
+    builds `takes/greybox-guides/world-{plan,over,places,links}.jpg` (v5, 22 sets, 152 native PointLights pooled into 36 live slots, incl. `ishida` 3F above `s6`, `rooftop` above `office`, 4 Yamanote *gado-shita* bays `z = -54/-84/-94/-104`, `bridge-car`, `mara`, `service`, `breakfast`, and `kaneko-new` at
     `(67.00, 0.14, -49.00)` under Yamanote bay `z = -54` w/ amber dashed link from old Kaneko's, plus Vera v2).
   - *Interactive 3D viewer*: `world-view.html` (served with `node serve.cjs world-view.html 4176`) adds a
     progress-bar loader, `OrbitControls` + WASD/arrow/Q/E fly-through, north compass, overview presets, smooth
-    fly-to buttons & clickable projected 3D pin labels for all 13 places, dynamic world-transformed inside-set
+    fly-to buttons & clickable projected 3D pin labels for all 22 places, dynamic world-transformed inside-set
     cameras, 8 seam & sightline close-ups (including `s1 View S` and `Kurose 40F`), `Night Rain`/`Overcast Day`/
     `Plan Bright` lighting, cutaway/shell/city/route/rain/pin/train toggles, Hive floor-slice (`1F`/`2F`/`3F`/
     `Roof`/`All`) & scene (`s70`/`s71`/`escape`) controls, Police floor toggle (`Split`/`1F s5 Only`/

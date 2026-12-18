@@ -331,7 +331,7 @@
       "nw_song_bad-guy_43"
     ],
     "sources": [],
-    "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/hotel.js, north up: three connected zones on a north-east corner plot reconciled from loc-hotel.jpg (3-panel triptych), s66-s75 stills, and director notes (s66/492 east seating bay & 1176 west-wall piano). Hotel lounge bar west (10.60 x 7.30 m, expanded +3.30 m east of bar for GRP E seating bay, H 3.05 m with 3.42 m coffered tray, taupe patterned carpet, olive-sage walls, 3-bay west rain window + 2-bay north rain window behind GRP E, solid south wall, straight 4.30 m fluted walnut bar with closed east L-return and 5 oxblood stools — stool 3 Vera, stool 4 pale-blue umbrella — upright piano rotated 90 deg flush against the west wall, frosted D_STAFF to dim back-of-house staff pantry, fluted walnut clock pier, backlit bottle shrine, seating groups A-F), east threshold at x = +6.40 (olive wall w/ mirror, dark fluted walnut pier, white-lily pedestal, open brass-glass double doors D_LOUNGE swinging east w/ doormat inside, open 4-post brass cone-cap stanchion rail), marble lobby pulled east (5.60 x 7.30 m, H 3.35 m, elevator doors & NE alcove north, fluted walnut reception desk with 3 dome lamps & pigeonhole key rack east, grand brass-glass D_STREET south with sidelights, transom & flanking palms), and rusticated grey stone street entrance south (2 wet stone steps down to sidewalk y = -0.28 m, 3-panel amber marquee canopy, asphalt road y = -0.42 m). Includes cameras V1-V12, the continuous V11 umbrella-to-exit sightline and the four locked spatial rules. For planning; not given to video models as a shot."
+    "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/hotel.js, north up: three connected zones on a north-east corner plot reconciled from loc-hotel.jpg (3-panel triptych), s66-s75 stills, and director notes (s66/492 east seating bay & 1176 west-wall piano). Hotel lounge bar west (10.60 x 7.30 m, expanded +3.30 m east of bar for GRP E seating bay, H 3.05 m with 3.42 m coffered tray, taupe patterned carpet, olive-sage walls, 3-bay west rain window + 2-bay north rain window behind GRP E, solid south wall, straight 4.30 m fluted walnut bar with closed east L-return and 5 oxblood stools \u2014 stool 3 Vera, stool 4 pale-blue umbrella \u2014 upright piano rotated 90 deg flush against the west wall, frosted D_STAFF to dim back-of-house staff pantry, fluted walnut clock pier, backlit bottle shrine, seating groups A-F), east threshold at x = +6.40 (olive wall w/ mirror, dark fluted walnut pier, white-lily pedestal, open brass-glass double doors D_LOUNGE swinging east w/ doormat inside, open 4-post brass cone-cap stanchion rail), marble lobby pulled east (5.60 x 7.30 m, H 3.35 m, elevator doors & NE alcove north, fluted walnut reception desk with 3 dome lamps & pigeonhole key rack east, grand brass-glass D_STREET south with sidelights, transom & flanking palms), and rusticated grey stone street entrance south (2 wet stone steps down to sidewalk y = -0.28 m, 3-panel amber marquee canopy, asphalt road y = -0.42 m). Includes cameras V1-V12, the continuous V11 umbrella-to-exit sightline and the four locked spatial rules. For planning; not given to video models as a shot."
   },
   {
     "file": "toto-shimbun-day/plan.jpg",
@@ -344,7 +344,7 @@
       "nw_s82a"
     ],
     "sources": [],
-    "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/toto.js, north up: four connected upper-floor NW-corner zones (5th/6th floor, rain, H 2.90 m) anchored on public/film/img/s82/new-empty-newsroom.jpg and reconciled from s53a, s82 and s82a stills. Newsroom bullpen centre (8.80 x 9.60 m, 14 steel shima desks across POD NW 4, POD NE 4 including Kondo's cleared empty desk, POD SW 4 and POD SE 2 flanking a 1.56 m central aisle, west rain-streaked windows, 3 evenly spaced south-facing ceiling TVs — News W, Weather C, Baseball E — with dark rear housings in reverses, wall clock, map, D_EAST and glazed east corridor partition), SE copy station (2-desk POD SE opening a 1.55 m walkway to the photocopier and corkboard on the east wall, giving a direct V10 sightline NNW through the glass partition to Jack inside during s82a while cropped out of V1), Harada's full-width glass office north (8.80 x 3.60 m, 5-bay aluminium-and-glass partition with adjustable blinds and inward E-hinged D_OFFICE, 4-bay backlit north rain-blinds window, 2-bay west rain window, bookcase and archival side table, executive desk at (0, -5.60) facing N-S with procedural kanji nameplate facing south, Kondo photo, cassette player/notebook and card, plus x = 0 180-degree line keeping V7/V8/V9 east so visitor is always screen left and Harada always screen right), east corridor (2.40 m wide, stairwell door to downstairs safe north), and interior south elevator lobby (2.40 m deep, elevator doors south, D_ENTRY double glass doors with Toto Shimbun kanji on the west leaf and no street raindrops). Includes cameras V1-V12, the V10 sightline, compass, scale bar and the four locked spatial rules. For planning; not given to video models as a shot."
+    "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/toto.js, north up: four connected upper-floor NW-corner zones (5th/6th floor, rain, H 2.90 m) anchored on public/film/img/s82/new-empty-newsroom.jpg and reconciled from s53a, s82 and s82a stills. Newsroom bullpen centre (8.80 x 9.60 m, 14 steel shima desks across POD NW 4, POD NE 4 including Kondo's cleared empty desk, POD SW 4 and POD SE 2 flanking a 1.56 m central aisle, west rain-streaked windows, 3 evenly spaced south-facing ceiling TVs \u2014 News W, Weather C, Baseball E \u2014 with dark rear housings in reverses, wall clock, map, D_EAST and glazed east corridor partition), SE copy station (2-desk POD SE opening a 1.55 m walkway to the photocopier and corkboard on the east wall, giving a direct V10 sightline NNW through the glass partition to Jack inside during s82a while cropped out of V1), Harada's full-width glass office north (8.80 x 3.60 m, 5-bay aluminium-and-glass partition with adjustable blinds and inward E-hinged D_OFFICE, 4-bay backlit north rain-blinds window, 2-bay west rain window, bookcase and archival side table, executive desk at (0, -5.60) facing N-S with procedural kanji nameplate facing south, Kondo photo, cassette player/notebook and card, plus x = 0 180-degree line keeping V7/V8/V9 east so visitor is always screen left and Harada always screen right), east corridor (2.40 m wide, stairwell door to downstairs safe north), and interior south elevator lobby (2.40 m deep, elevator doors south, D_ENTRY double glass doors with Toto Shimbun kanji on the west leaf and no street raindrops). Includes cameras V1-V12, the V10 sightline, compass, scale bar and the four locked spatial rules. For planning; not given to video models as a shot."
   },
   {
     "file": "vera-run-night/plan.jpg",
@@ -627,5 +627,144 @@
       "public/film/img/final_scene_new/100-05-the-empty-doorway.jpg"
     ],
     "prompt": "Drawn north-up floor plan (not generated, 1608x1062) from scripts/festival/greybox/kaneko-new.js: Kaneko's new brick railway-arch noodle bar (5.60 x 5.20 m clear, 29.1 m2, H 3.15 m), mounted in the N-S Yamanote viaduct gado-shita bay z=-54 at Tokyo world (67.00, 0.14, -49.00) just north of Kanda Station (east-facing onto wet viaduct street). Supports both the shipped nw_s100 ending (Jack S4, Vera enters S3, yen left on counter) and the alternate final_scene_new ending (Vera alone S4, Jack silhouette at doorway 100-02, walks north into rain 100-03). Locks the 25-voussoir segmental red-brick arch with faded wooden KANEKO sign and noodle bowl, corrugated-metal kitchen galley with rear shutter, steaming stockpot, range hood and silver Showa boombox, walnut counter with stools S1-S5 plus spare S6, east sliding doorway (open north panel with 3-panel navy split noren; closed south frosted glass with taped menu), high doorway shelf with CRT TV (Kurose/Ishida news) and exhaust fan, and twin outer chochin lanterns. Documents continuity drift vs final_scene_new/100-01 & 100-05 (TV moved left / duplicated and noren omitted; toggleable in viewer). Shows cameras N1-N10, dimension bars, compass, and 2 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "police-detectives-room/plan.jpg",
+    "place": "police-detectives-room",
+    "slugline": "INT. POLICE STATION, DETECTIVES' ROOM (3F) - NIGHT / DAY",
+    "view": "plan",
+    "scenes": [
+      "nw_s7",
+      "nw_s80",
+      "nw_s96"
+    ],
+    "sources": [
+      "public/film/img/s7/63-the-detectives-room.jpg",
+      "public/film/img/s80/94-the-long-room.jpg",
+      "public/film/img/s80/95-ishida-doesnt-look-up.jpg",
+      "public/film/img/s96/143-the-box.jpg"
+    ],
+    "prompt": "Drawn north-up floor plan (2200x1240) from scripts/festival/greybox/ishida.js: Kanda Police Station 3F Detectives' Room (11.40 x 10.60 m, H = 2.95 m), mounted directly atop s6 (2F) and s5 (1F) in Tokyo world v5 at (-48.00, 5.80, 82.00). Locks warm wood-top Ishida desk aisle-right with glowing green-dial vintage radio, toggleable open bottom drawer with bagged brown leather handbag (s7/64), toggleable s96 cardboard packing box, symmetrical steel-grey shima desks, twin rear square concrete columns, half-wall, frosted inner office window, single door, round white wall clock (1 min fast), west double cream corridor doors, and east rain-streaked steel windows. Shows cameras D1-D10, compass, and 4 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "ishida-car-expressway-night/plan.jpg",
+    "place": "ishida-car-expressway-night",
+    "slugline": "INT. / EXT. ISHIDA'S CAR, UNDER THE EXPRESSWAY - NIGHT (RAIN)",
+    "view": "plan",
+    "scenes": [
+      "nw_s61"
+    ],
+    "sources": [
+      "public/film/img/jack_ishida_new/style-sheets/continuity.md",
+      "public/film/img/jack_ishida_new/style-sheets/car-seating-plan.jpg",
+      "public/film/img/jack_ishida_new/style-sheets/car-ishidas-saloon.jpg",
+      "public/film/img/jack_ishida_new/61-01-under-the-expressway.jpg",
+      "public/film/img/jack_ishida_new/61-02-neither-looks.jpg"
+    ],
+    "prompt": "Drawn north-up plan (2200x1240) from scripts/festival/greybox/bridge-car.js: dark bottle-green metallic 1990s Japanese RHD 4-door saloon parked at the left kerb (-x) of a wet service road beneath the elevated concrete expressway (mounted in Tokyo world v5 at (74.20, 0.14, -68.00)). Locked to jack_ishida_new/style-sheets/continuity.md: Ishida drives RIGHT (+x) behind wheel & green-backlit gauges; Jack sits LEFT (-x) with bare dash; seen from windscreen Ishida is screen-LEFT and Jack screen-RIGHT; rear velour seats always empty; plain rear-view mirror with nothing hanging; headlights off; wipers parked; rainwater run-off pouring from deck spout onto roof. Red dashed 180-deg line across front seats; all cameras C1-C10 remain on windscreen side (no back-seat angle). For planning; not given to video models as a shot."
+  },
+  {
+    "file": "yakitori-stall-night/plan.jpg",
+    "place": "yakitori-stall-night",
+    "slugline": "EXT. YAKITORI STALL, UNDER THE TRACKS - NIGHT (RAIN)",
+    "view": "plan",
+    "scenes": [
+      "nw_s23"
+    ],
+    "sources": [
+      "public/film/img/s23/197-you-never-call.jpg",
+      "public/film/img/s23/198-the-lanterns-sway.jpg",
+      "public/film/img/s23/350-the-skewer-turns.jpg",
+      "public/film/img/s23/442-he-puts-down-his-chopsticks.jpg"
+    ],
+    "prompt": "Drawn north-up plan (2200x1240) from scripts/festival/greybox/yakitori.js: open-front timber yakitori stall tucked under the tracks (mounted in Tokyo world v5 in N-S Yamanote bay z=-84 at (67.00, 0.14, -79.00)). Locks left (-x) stall kitchen with tanzaku menu strips, vinyl wind-curtain, 8 glowing red round paper chochin lanterns, foreground bright red X-leg folding table with stainless charcoal shichirin grill & rising smoke, Ishida LEFT (-x) with beer mug turning skewer, Jack RIGHT (+x), tall brown sake bottle, two white skewer plates, and overhead Chuo Line viaduct with toggleable passing orange-striped train. Shows cameras Y1-Y8, compass, and 4 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "mara-apartment-day/plan.jpg",
+    "place": "mara-apartment-day",
+    "slugline": "INT. MARA'S APARTMENT - DAY",
+    "view": "plan",
+    "scenes": [
+      "nw_s14"
+    ],
+    "sources": [
+      "public/film/img/s14/182-someone-who-meant-to-come-back.jpg",
+      "public/film/img/s14/361-the-wall-of-drawings.jpg",
+      "public/film/img/s14/423-the-fridge.jpg"
+    ],
+    "prompt": "Drawn north-up floor plan (2200x1240) from scripts/festival/greybox/mara.js: Mara's 3.40 x 3.80 m tatami studio (H = 2.45 m), mounted on a 2F residential podium in Tokyo world v5 at (-19.20, 3.00, -37.50). Locks NE/E walls plastered with Mara's drawings (Yamanote train, rooftops, laundry, portrait), NW open shelving, microwave and white mini-fridge (toggleable open door with milk and chocolate cake slice), low white futon, open dark suitcase, east art desk, and west entry door. Shows cameras M1-M6, compass, and 2 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "kato-lockers-ueno-night/plan.jpg",
+    "place": "kato-lockers-ueno-night",
+    "slugline": "INT. KATO RENTAL LOCKERS, UENO / EXT. RAILWAY ARCHES - NIGHT (RAIN)",
+    "view": "plan",
+    "scenes": [
+      "nw_s63",
+      "nw_s63a"
+    ],
+    "sources": [
+      "public/film/img/s63/63-00-the-locker-room.jpg",
+      "public/film/img/s63/230-no-questions.jpg",
+      "public/film/img/s63a/63a-00-he-comes-out.jpg",
+      "public/film/img/s63a/293-the-sedan-waits.jpg"
+    ],
+    "prompt": "Drawn north-up floor plan (2200x1240) from scripts/festival/greybox/ueno.js: two-zone set covering Kato Rental Lockers (barrel-vaulted red-brick tunnel, twin banks of green-grey steel lockers with toggleable open locker #114, rear 'MONTHLY. YEARLY. NO QUESTIONS.' stencil sign, sleeping elderly attendant) plus exterior wet brick railway-arch street with waiting black sedan (mounted in Tokyo world v5 bay z=-104 at (67.00, 0.14, -99.00)). Shows cameras U1-U6, compass, and 3 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "jack-rooftop-day/plan.jpg",
+    "place": "jack-rooftop-day",
+    "slugline": "EXT. ROOFTOP OF JACK'S BUILDING - DAY (POST-RAIN)",
+    "view": "plan",
+    "scenes": [
+      "nw_s98"
+    ],
+    "sources": [
+      "public/film/img/s98/153-the-rain-has-stopped.jpg",
+      "public/film/img/s98/154-this-is-yours.jpg",
+      "public/film/img/s98/527-they-watch-it-pass.jpg"
+    ],
+    "prompt": "Drawn north-up plan (2200x1240) from scripts/festival/greybox/rooftop.js: flat damp concrete rooftop (7.20 x 5.70 m) mounted directly atop Jack's 2F office (office.js) in Tokyo world v5 at (18.00, 6.65, -57.50) facing north across the E-W Chuo viaduct. Locks perimeter galvanised tubular railing, east concrete stair penthouse with open steel door, elevated cylindrical stainless water tank on X-braced legs, twin pipe drying racks, potted plant, passing train, and toggleable red bird clip. Shows cameras RT1-RT6, compass, and 4 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "mara-service-room-dusk/plan.jpg",
+    "place": "mara-service-room-dusk",
+    "slugline": "INT. KANEKO'S BACK ROOM / EXT. RAIN LANE - DUSK (MARA'S SERVICE)",
+    "view": "plan",
+    "scenes": [
+      "nw_song_service_01"
+    ],
+    "sources": [
+      "public/film/img/service_new/style-sheets/continuity.md",
+      "public/film/img/service_new/style-sheets/loc-service-room.jpg",
+      "public/film/img/service_new/style-sheets/loc-lane-and-door.jpg"
+    ],
+    "prompt": "Drawn north-up plan (2200x1240) from scripts/festival/greybox/service.js: Kaneko's 4.60 x 4.40 m tatami back room and narrow exterior rain lane with railway viaduct at far end (mounted in Tokyo world v5 W of The Hive at (29.00, 0.14, 96.00)). Locked to service_new/style-sheets/continuity.md: central low wooden altar table (white chrysanthemums, incense bowl, Mara framed portrait, teacup, dried drawings, toggleable newspaper parcel), 6 grey cushions + Kaneko host cushion at foot (Vera, mother, Jack in black tie LEFT; 3 Hive neighbours RIGHT; Kaneko foot), dark stepped tansu + warm lamp, arched shoji screen, and genkan umbrella stand holding folded black umbrellas and Vera's lone pale-blue umbrella. Shows cameras SV1-SV6, compass, and 2 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "noodle-arch-night/plan.jpg",
+    "place": "noodle-arch-night",
+    "slugline": "INT. ALL-NIGHT NOODLE COUNTER, UNDER THE TRACKS - NIGHT",
+    "view": "plan",
+    "scenes": [
+      "nw_s22"
+    ],
+    "sources": [
+      "public/film/img/s22/195-somewhere-like-this.jpg"
+    ],
+    "prompt": "Drawn north-up floor plan (2200x1240) from scripts/festival/greybox/noodle-arch.js: 4.80 x 6.80 m barrel-vaulted dark-brick railway arch counter with pale-green subway tile dado, warm amber bulkhead lamps, L-shaped pale-laminate stainless counter, vintage radio, ticket vending machine, rear dark-wood door with round clock, and Vera/Jack across the corner (mounted in Tokyo world v5 bay z=-94 at (67.00, 0.14, -89.00)). Shows cameras A1-A6, compass, and 3 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "breakfast-counter-morning/plan.jpg",
+    "place": "breakfast-counter-morning",
+    "slugline": "INT. TINY BREAKFAST COUNTER, NEAR THE STATION - MORNING (RAIN)",
+    "view": "plan",
+    "scenes": [
+      "nw_s25a"
+    ],
+    "sources": [
+      "public/film/img/s25a/287-breakfast.jpg"
+    ],
+    "prompt": "Drawn north-up floor plan (2200x1240) from scripts/festival/greybox/breakfast.js: 3.20 x 5.20 m narrow retro Showa kissaten counter beside Kanda Station (mounted in Tokyo world v5 at (47.20, 0.14, -36.00)). Locks vertical wood wainscoting left, frosted rain-streaked sliding street door north, polished wood counter right with 5 round stools, glowing glass siphon coffee maker, high-shelf CRT TV, toast & egg plate, Vera seated, and Jack serving. Shows cameras BF1-BF4, compass, and 2 m scale bar. For planning; not given to video models as a shot."
   }
 ]
