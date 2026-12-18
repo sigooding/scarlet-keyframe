@@ -391,10 +391,22 @@ for (let i = 0; i < 3; i++) {
   box(1.7, 0.75, 1.7, 0, 15.2, 0, glow(0xe4dcda, { transparent: true, opacity: 0.66, fog: false }), { parent: tt });
   cyl(0.06, 0.14, 4.5, 0, 21.8, 0, glow(0xc86e60, { transparent: true, opacity: 0.62, fog: false }), { seg: 6, parent: tt });
   extGrp.add(tt);
-  // Nearby modern highrise silhouettes in misty distance (matching s83/317)
-  for (const [bx, bz, bw, bh] of [[-28, 32, 11, 40], [34, 28, 12, 34], [-18, 48, 14, 32], [22, 52, 10, 28], [-38, -6, 12, 36]]) {
-    box(bw, bh, bw, bx, -12 + bh / 2, bz, glow(0x7c909a, { transparent: true, opacity: 0.45 }), { parent: extGrp });
+  // Nearby modern highrise silhouettes in misty distance + faint red aviation beacons (matching s83/317)
+  const beaconMat = glow(0xff4238, { transparent: true, opacity: 0.78, fog: false });
+  cyl(0.18, 0.18, 0.28, 0, 24.1, 0, beaconMat, { seg: 8, parent: tt });
+  for (const [bx, bz, bw, bh, bcn] of [
+    [-28, 32, 11, 40, true], [34, 28, 12, 34, true], [-18, 48, 14, 32, false], [22, 52, 10, 28, false],
+    [-38, -6, 12, 36, true], [44, 14, 14, 42, true], [-46, 22, 10, 30, false], [10, 62, 16, 38, true],
+    [-8, 66, 12, 34, false], [40, -18, 11, 32, false], [-32, -32, 14, 38, true],
+  ]) {
+    const col = bh > 36 ? 0x6f8590 : 0x7e929c;
+    box(bw, bh, bw, bx, -12 + bh / 2, bz, glow(col, { transparent: true, opacity: bh > 36 ? 0.52 : 0.40 }), { parent: extGrp });
+    if (bcn) box(0.48, 0.48, 0.48, bx, -12 + bh + 0.35, bz, beaconMat, { parent: extGrp });
   }
+  // Subtle recessed architectural north-wall cove wash & brushed-steel desk accents (austere canon intact)
+  box(0.28, 0.015, 0.10, DX - 0.14, 0.782, DZ - 0.62, 0x3a322a, { parent: coreGrp }); // brass-lined pen tray
+  cyl(0.13, 0.10, 0.30, DX - 0.28, 0.15, DZ - 1.32, 0x1c2024, { seg: 12, parent: coreGrp }); // brushed-metal wastebasket
+  box(9.6, 0.04, 0.12, 0, RH - 0.06, Z0 + 0.18, glow(0xffe8c6, { transparent: true, opacity: 0.72 }), { parent: roofGrp });
 }
 
 // ---------------------------------------------------------------- 5. Faceless scale mannequins (with neck joints!)
@@ -439,12 +451,12 @@ const notebookHand = box(0.20, 0.28, 0.025, 0.0, 1.32, 0.30, 0x8d8876, { rx: -0.
 const allFigs = [kuroseSit, kuroseStand, veraSit, veraStand];
 
 // ---------------------------------------------------------------- 6. Lighting (captured by world.js 28-slot pool)
-const hemi = new THREE.HemisphereLight(0xd8e6ee, 0x8a867c, 0.95); scene.add(hemi);
-const dir = new THREE.DirectionalLight(0xeef6fa, 0.85); dir.position.set(-4, 9, 10); scene.add(dir);
-const ptDesk = new THREE.PointLight(0xdceaf2, 2.2, 11, 1.5); ptDesk.position.set(DX + 0.2, 2.85, DZ); scene.add(ptDesk);
-const ptModel = new THREE.PointLight(0xe8f2f6, 2.4, 10, 1.5); ptModel.position.set(MX, 2.85, MZ); scene.add(ptModel);
-const ptWarm = new THREE.PointLight(0xffe0b8, 1.4, 10, 1.6); ptWarm.position.set(-1.6, 2.6, Z0 + 1.4); scene.add(ptWarm);
-const ptNorth = new THREE.PointLight(0xd4e4ec, 1.5, 11, 1.6); ptNorth.position.set(2.2, 2.8, Z0 + 1.6); scene.add(ptNorth);
+const hemi = new THREE.HemisphereLight(0xdceaf2, 0x928e84, 1.12); scene.add(hemi);
+const dir = new THREE.DirectionalLight(0xf2f8fc, 0.96); dir.position.set(-4, 9, 10); scene.add(dir);
+const ptDesk = new THREE.PointLight(0xdceaf2, 2.8, 12, 1.5); ptDesk.position.set(DX + 0.2, 2.85, DZ); scene.add(ptDesk);
+const ptModel = new THREE.PointLight(0xe8f2f6, 3.0, 11, 1.5); ptModel.position.set(MX, 2.85, MZ); scene.add(ptModel);
+const ptWarm = new THREE.PointLight(0xffe0b8, 1.9, 11, 1.6); ptWarm.position.set(-1.6, 2.6, Z0 + 1.4); scene.add(ptWarm);
+const ptNorth = new THREE.PointLight(0xd4e4ec, 2.0, 12, 1.6); ptNorth.position.set(2.2, 2.8, Z0 + 1.6); scene.add(ptNorth);
 
 // ---------------------------------------------------------------- 7. Cameras, blocking & state
 const CAMS = [

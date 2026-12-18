@@ -99,6 +99,14 @@ const PLACES = [
     note: 'Inside The Hive 1F SE corner — full kaneko.js (+3.60, 0, 0)',
   },
   {
+    id: 'kaneko-new', name: "Kaneko's New Bar", short: "Kaneko's New", scenes: 's100',
+    pos: [67.00, 0.14, -49.00], color: '#ff7840', link: 'district', viewPage: 'kaneko-new-view.html',
+    bounds: [63.8, -52.2, 70.4, -46.2], labelPos: [67.0, 5.4, -49.0],
+    focus: { pos: [77.8, 4.4, -40.8], target: [68.2, 1.6, -49.2] },
+    placeCam: { pos: [76.8, 3.6, -42.2], target: [68.0, 1.5, -49.2], fov: 44 },
+    note: 's100 brick railway arch under N-S Yamanote (bay z=-54, E-facing)',
+  },
+  {
     id: 'lane', name: 'Kanda Backstreet', short: 's1 Lane', scenes: 's1, s12, s14a',
     pos: [-48.00, 0.00, -4.00], color: '#ffd866', link: 'exact', viewPage: 'index.html',
     bounds: [-58.3, -50.2, -37.7, 1.0], labelPos: [-48, 12.5, -24],
@@ -781,7 +789,7 @@ function buildTrain(matSide, cars = 4, axis = 'z', reverse = false) {
     box(0.9, 4.65, 0.9, 69.6, 2.32, z, 0x384248, { parent: viaductGrp });
     slab(62.4, 70.6, 4.2, 4.65, z - 0.5, z + 0.5, 0x30393e, { parent: viaductGrp });
     // Classic Kanda brick arch gado-shita shop bays tucked under N-S viaduct north of Kanda Station
-    if (z <= -76 || (z >= -58 && z <= -48)) {
+    if ((z <= -76 || (z >= -58 && z <= -48)) && z !== -54) {
       const bm = [brickArchMat, brickArchMat, mat(0x28201c), mat(0x28201c), mat(0x342620), mat(0x342620)];
       slab(62.8, 70.2, 0.14, 4.2, z + 0.6, z + 9.4, bm, { parent: viaductGrp });
       cyl(0.16, 0.16, 0.36, 62.55, 2.4, z + 5.0, glow(0xe84830), { seg: 8, parent: viaductGrp }); // glowing red izakaya lantern!
@@ -1173,6 +1181,7 @@ function buildRoutes() {
   addDashedArc([-2, 16, 52], [28, 28, -84], 0xe6c68a, 18);      // Toto Shimbun -> Kurose 40F (s82->s83!)
   addDashedArc([32, 28, -84], [47, 6, 98], 0xe6c68a, 22);       // Kurose 40F -> The Hive (s51 model / s83 follow!)
   addDashedArc([0, 15, 62], [46, 4, 98], 0x6ee2f0, 12);         // Toto Shimbun -> The Hive
+  addDashedArc([52.5, 3, 108.2], [68.5, 3, -49.0], 0xff9240, 26); // Old Kaneko's -> New Kaneko's (s98/s100!)
 }
 
 // 6. Unified rain streaks
@@ -1238,10 +1247,10 @@ function syncLightPool(focusId = 'run') {
     src.src.getWorldPosition(tmp);
     slot.position.copy(tmp);
     slot.color.copy(src.src.color);
-    const boost = (src.setId === 'kaneko' && (focusId === 'kaneko' || state.hiveFloor === 1)) ? 1.85
+    const boost = ((src.setId === 'kaneko' && (focusId === 'kaneko' || state.hiveFloor === 1)) || src.setId === 'kaneko-new') ? 1.85
       : (src.setId === 'hotel' || src.setId === 'bar' || src.setId === 'office' || src.setId === 's5' || src.setId === 'vera' || src.setId === 'kurose') ? 1.40 : 1.0;
     slot.intensity = src.src.intensity * mult * boost;
-    slot.distance = Math.max(src.src.distance || 14, src.setId === 'kaneko' ? 12 : 8);
+    slot.distance = Math.max(src.src.distance || 14, (src.setId === 'kaneko' || src.setId === 'kaneko-new') ? 13 : 8);
     slot.decay = src.src.decay ?? 2;
   }
 }
@@ -1338,6 +1347,9 @@ function shouldPrune(id, bb, sz, c, obj, srcScene) {
     if (c.z < -3.65 || c.z > 0.25 || c.x < -2.35 || c.x > 5.0) return 'kaneko-outside';
     if (sz.x > 12 || sz.z > 12) return 'kaneko-ground';
   }
+  if (id === 'kaneko-new') {
+    if (c.x > 3.65 || c.z < -3.4 || c.z > 3.0 || sz.x > 10 || sz.z > 10) return 'kaneko-new-ext';
+  }
   return null;
 }
 
@@ -1396,6 +1408,11 @@ async function mountPlace(place) {
       v.applyVis({ showRoof: false, showBeam: false, showFrontOuter: false, showStoreSouth: true, showPass: false, showShutter: false });
       v.setState({ shutter: 0, curtain: 'gap', backOpen: false, futonFolded: false, sketches: 'vera', steam: true, props: [] });
       if (v.BLOCKS?.[2]) v.placeBlock(v.BLOCKS[2]); // s56-s57 Vera on stool 3, Mara peeking!
+    } else if (id === 'kaneko-new') {
+      const v = gb._viewer;
+      v.setLight('night');
+      v.applyVis({ showRoof: true, showNorth: true, showSouth: true, showWest: true, showEast: true, showExt: false });
+      if (v.BLOCKS?.[3]) v.placeBlock(v.BLOCKS[3]); // s100/161 Three in Steam!
     } else if (id === 'hotel') {
       const v = gb._viewer;
       v.setLight('service');
@@ -1544,6 +1561,11 @@ function applyCutaway() {
     const openStore = cut && (state.focusId === 'kaneko' || state.hiveFloor === 1);
     loaded.kaneko.gb._viewer.applyVis({ showRoof: false, showBeam: false, showFrontOuter: false, showStoreSouth: !openStore, showPass: false, showShutter: false });
   }
+  if (loaded['kaneko-new']) {
+    loaded['kaneko-new'].gb._viewer.applyVis({
+      showRoof: !cut, showNorth: true, showSouth: true, showWest: true, showEast: true, showExt: false,
+    });
+  }
   if (loaded.run) {
     // In cutaway mode, hide run.js's south office blocks so Station Ave & Hotel glow cleanly from the south!
     loaded.run.gb._viewer.applyVis({ showWest: true, showSouth: !cut || state.shells, showNorth: true, showFar: false, showCat: true, showRain: false });
@@ -1572,11 +1594,11 @@ function setLight(mode) {
   scene.fog.color.setHex(isPlan ? 0x16202a : isDay ? 0x647682 : 0x081018);
   scene.fog.density = isPlan ? 0.0 : isDay ? 0.0018 : 0.0020;
   hemi.color.setHex(isPlan ? 0xeaf4fc : isDay ? 0xd8e6ee : 0x84acc8);
-  hemi.groundColor.setHex(isPlan ? 0x5c6a74 : isDay ? 0x505a60 : 0x24303a);
-  hemi.intensity = isPlan ? 2.25 : isDay ? 1.65 : 1.62;
-  key.color.setHex(isPlan ? 0xffffff : isDay ? 0xf2f7fa : 0xc0dff4);
-  key.intensity = isPlan ? 1.35 : isDay ? 1.20 : 1.02;
-  fill.intensity = isPlan ? 0.85 : isDay ? 0.58 : 0.60;
+  hemi.groundColor.setHex(isPlan ? 0x5c6a74 : isDay ? 0x505a60 : 0x2a3844);
+  hemi.intensity = isPlan ? 2.25 : isDay ? 1.68 : 1.90;
+  key.color.setHex(isPlan ? 0xffffff : isDay ? 0xf2f7fa : 0xc8e4f6);
+  key.intensity = isPlan ? 1.35 : isDay ? 1.22 : 1.20;
+  fill.intensity = isPlan ? 0.85 : isDay ? 0.60 : 0.74;
   for (const fm of facadeMats) fm.emissiveIntensity = isPlan ? 0.15 : isDay ? 0.18 : fm.userData.baseEmissive;
   rainGrp.visible = state.rain && !isPlan;
 
@@ -1586,6 +1608,7 @@ function setLight(mode) {
     if (loaded.run) loaded.run.gb._viewer.setLight(isPlan ? 'plan' : 'run');
     if (loaded.hive) loaded.hive.gb._viewer.setLight(isPlan ? 'plan' : 'alarm');
     if (loaded.kaneko) loaded.kaneko.gb._viewer.setLight(isDay ? 'day' : isPlan ? 'plan' : 'midnight');
+    if (loaded['kaneko-new']) loaded['kaneko-new'].gb._viewer.setLight(isPlan ? 'plan' : isDay ? 'dawn' : 'night');
     if (loaded.s5) loaded.s5.gb._viewer.setLight(isPlan ? 'plan' : 'night');
     if (loaded.vera) loaded.vera.gb._viewer.setLight(isPlan ? 'plan' : isDay ? 'dawn' : 'dusk');
     if (loaded.kurose) loaded.kurose.gb._viewer.setLight(isPlan ? 'plan' : isDay ? 'day' : 'night');

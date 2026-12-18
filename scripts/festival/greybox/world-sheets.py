@@ -98,8 +98,8 @@ def make_plan(src, out):
     canvas = Image.new('RGB', (W, H), BG)
     draw = ImageDraw.Draw(canvas)
     header(draw, W,
-           "NOBODY'S WITNESS - UNIFIED 3D TOKYO WORLD MAP (ALL 12 SETS)",
-           'North UP | True 1:1 metre scale inside each district | Kurose 40F HQ N of Chuo | Police 1F/2F relocated far SW | Vera 3F by Chuo')
+           "NOBODY'S WITNESS - UNIFIED 3D TOKYO WORLD MAP (ALL 13 SETS)",
+           'North UP | True 1:1 metre scale | Kurose 40F N of Chuo | Kaneko New (s100) under Yamanote | Police 1F/2F SW | Vera 3F')
 
     ox, oy = pad, 74 + pad
     canvas.paste(im, (ox, oy))
@@ -130,6 +130,7 @@ def make_plan(src, out):
         'toto': (-10, 68, 'mm'),
         'hive': (-118, -32, 'rm'),
         'kaneko': (-16, 42, 'mm'),
+        'kaneko-new': (-16, -42, 'rm'),
     }
     for p in meta['places']:
         col = hex_rgb(p['color'])
@@ -179,7 +180,7 @@ def make_plan(src, out):
     ry = oy
     draw.rectangle([rx, ry, rx + side_w, ry + ph], fill=PANEL, outline=BORDER, width=2)
     y = ry + 12
-    draw.text((rx + 16, y), 'ALL 12 INTEGRATED 3D SETS', font=F_H2, fill=GOLD); y += 22
+    draw.text((rx + 16, y), 'ALL 13 INTEGRATED 3D SETS', font=F_H2, fill=GOLD); y += 22
     draw.text((rx + 16, y), 'Loaded live from standalone .js modules (true N).', font=F_SM, fill=MUTED); y += 18
     draw.line([rx + 14, y, rx + side_w - 14, y], fill=BORDER, width=1); y += 8
 
@@ -189,11 +190,11 @@ def make_plan(src, out):
 
     for idx, p in enumerate(meta['places'], 1):
         col = hex_rgb(p['color'])
-        draw.rectangle([rx + 14, y, rx + side_w - 14, y + 52], fill=(13, 19, 26), outline=BORDER, width=1)
-        draw.rectangle([rx + 14, y, rx + 20, y + 52], fill=col)
+        draw.rectangle([rx + 14, y, rx + side_w - 14, y + 48], fill=(13, 19, 26), outline=BORDER, width=1)
+        draw.rectangle([rx + 14, y, rx + 20, y + 48], fill=col)
         badge = '1:1 STITCH' if p['link'] in ('exact', 'anchor') else 'DISTRICT'
-        draw.text((rx + 28, y + 4), f"{idx}. {p['name']}", font=F_CAP, fill=col)
-        pill(draw, rx + side_w - 20, y + 12, badge,
+        draw.text((rx + 28, y + 3), f"{idx}. {p['name']}", font=F_CAP, fill=col)
+        pill(draw, rx + side_w - 20, y + 11, badge,
              (15, 22, 26) if badge == '1:1 STITCH' else (210, 232, 245),
              bg=col if badge == '1:1 STITCH' else (30, 48, 62),
              border=col, font=F_XS, anchor='rm', pad_x=5, pad_y=2)
@@ -202,9 +203,9 @@ def make_plan(src, out):
         sc = p['scenes'].replace('–', '-')
         if len(sc) > 22:
             sc = sc[:21] + '..'
-        draw.text((rx + 28, y + 21), f"{p['id']}.js | {sc} | y={p['y']:.2f} m{mtxt}", font=F_XS, fill=INK)
-        draw.text((rx + 28, y + 36), p['note'][:78].replace('–', '-'), font=F_XS, fill=MUTED)
-        y += 57
+        draw.text((rx + 28, y + 19), f"{p['id']}.js | {sc} | y={p['y']:.2f} m{mtxt}", font=F_XS, fill=INK)
+        draw.text((rx + 28, y + 33), p['note'][:78].replace('–', '-'), font=F_XS, fill=MUTED)
+        y += 52
 
     y += 5
     draw.line([rx + 14, y, rx + side_w - 14, y], fill=BORDER, width=1); y += 10
@@ -230,7 +231,7 @@ def make_plan(src, out):
     draw.text((rx + 16, y), 'CONTINUITY & SEAM NOTES', font=F_H2, fill=GOLD); y += 24
     tot_l = info_data.get('totalLightsCaptured', '115+')
     notes = [
-        '- Compass: ALL 12 sets face true North (-z, zero rotation).',
+        '- Compass: ALL 13 sets face true North (-z, zero rotation).',
         '- Exact 1:1 seams (solid boxes):',
         '  * lane <-> bar: Okada Bar at N end (-48.9, -50.1);',
         '    s1 sedan at S mouth (-48, -2); shops screen S view.',
@@ -282,19 +283,26 @@ def make_grid(src_dir, count, cols, rows, title, sub, out_path, cap_fn, cell_w=9
             x = pad + c * (cell_w + pad)
             y = 74 + pad + r * (cell_h + cap_h + pad)
             draw.rectangle([x - 1, y - 1, x + cell_w + 1, y + cell_h + cap_h + 1], fill=(13, 19, 26), outline=BORDER, width=2)
-            draw.text((x + 28, y + 60), "NOBODY'S WITNESS", font=F_TITLE, fill=GOLD)
-            draw.text((x + 28, y + 98), '11 INTEGRATED 3D SETS', font=F_H2, fill=INK)
-            for k, ln in enumerate([
-                '- True North (-z) across all 11 sets',
-                '- Kaneko sits inside Hive 1F SE corner',
-                '- Police s5 (1F) sits under s6 (2F)',
-                '- Vera 3F sits south of Chuo viaduct',
-                '- Okada Bar at N end of s1 lane;',
-                '  black sedan at S mouth facing N',
-                '- Smooth 36 m ramp (z=42..78)',
-                '- Open world-view.html for live orbit',
-            ]):
-                draw.text((x + 28, y + 140 + k * 24), ln, font=F_SM, fill=MUTED)
+            draw.text((x + 24, y + 44), "NOBODY'S WITNESS", font=F_H2, fill=GOLD)
+            draw.text((x + 24, y + 72), '13 INTEGRATED TOKYO SETS' if i == count else 'BOSO COAST COMPANION', font=F_CAP, fill=INK)
+            lines = ([
+                '- True North (-z) across all 13 sets',
+                "- Kaneko's old inside Hive 1F SE",
+                "- Kaneko's new (s100) Yamanote z=-54",
+                '- Police s5 (1F) under s6 (2F), SW',
+                '- Vera 3F/4F block south of Chuo',
+                '- Kurose 40F glass penthouse (N)',
+                '- Open world-view.html for orbit',
+            ] if i == count else [
+                '- Unified s28-s50 + s59 map (boso.js)',
+                '- Sakai house & fishing town (E)',
+                '- Roadside Inn standalone flagship',
+                '  (inn.js / inn-view.html, s30-s49)',
+                '- 1F/2F cutaway & escape ribbon',
+                '- Open boso-view.html or inn-view.html',
+            ])
+            for k, ln in enumerate(lines):
+                draw.text((x + 24, y + 106 + k * 21), ln, font=F_SM, fill=MUTED)
     canvas.save(out_path, quality=91, optimize=True)
     print(f'wrote {out_path} ({canvas.size[0]}x{canvas.size[1]})')
 
@@ -310,15 +318,15 @@ def main():
         cell_w=960, cell_h=540,
     )
     make_grid(
-        os.path.join(src, 'places'), 12, 4, 3,
-        "NOBODY'S WITNESS - ALL 12 MOUNTED 3D PLACES (IN-WORLD CHECK)",
+        os.path.join(src, 'places'), 13, 5, 3,
+        "NOBODY'S WITNESS - ALL 13 MOUNTED 3D PLACES (IN-WORLD CHECK)",
         'Every standalone grey-box set rendered inside the single unified Tokyo world scene with pooled local lighting',
         os.path.join(out, 'world-places.jpg'),
         lambda i, m: (f"{i+1}. {m['name']} [{'s3-79' if m['id']=='vera' else m['scenes']}]", hex_rgb(
-            {'run':'#ff5ea8','hotel':'#f5be58','hive':'#ff524c','kaneko':'#ff9842','lane':'#ffd866',
+            {'run':'#ff5ea8','hotel':'#f5be58','hive':'#ff524c','kaneko':'#ff9842','kaneko-new':'#ff7840','lane':'#ffd866',
              'bar':'#ffae52','vera':'#f0b86e','office':'#58d6b8','kurose':'#e6c68a','s5':'#52d8b4',
              's6':'#6cb8ff','toto':'#6ee2f0'}[m['id']])),
-        cell_w=540, cell_h=304,
+        cell_w=460, cell_h=259,
     )
     make_grid(
         os.path.join(src, 'links'), 8, 4, 2,

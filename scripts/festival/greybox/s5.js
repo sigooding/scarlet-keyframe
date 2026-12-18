@@ -372,7 +372,20 @@ box(0.48, 0.08, 2.15, X_LOB + 0.34, 0.44, 0.55, 0x543c2a, { parent: westGrp });
 box(0.08, 0.44, 2.15, X_LOB + 0.14, 0.72, 0.55, 0x543c2a, { parent: westGrp });
 for (const z of [-0.35, 0.55, 1.45]) box(0.42, 0.44, 0.05, X_LOB + 0.34, 0.22, z, 0x3a4042, { parent: westGrp });
 box(0.32, 0.52, 0.58, X_LOB + 0.30, 0.26, -2.55, 0x4b5456, { parent: westGrp }); // umbrella rack
+for (const [uz, uc, rx] of [[-2.70, 0x1a2024, 0.08], [-2.52, 0xc8dce2, -0.06], [-2.38, 0x223446, 0.05]]) {
+  cyl(0.028, 0.012, 0.72, X_LOB + 0.30, 0.42, uz, uc, { rx, seg: 8, parent: westGrp }); // closed umbrellas in rack
+}
 cyl(0.09, 0.09, 0.48, X_LOB + 0.22, 0.24, 2.45, 0xb82c24, { parent: westGrp }); // fire extinguisher
+// Municipal public-lobby dressing (outside s5/43 sightline): trash bin, potted plant, safety poster & wet-floor sign
+box(0.30, 0.54, 0.36, X_LOB + 0.28, 0.27, -1.65, 0x626c6e, { parent: westGrp }); // waste bin
+box(0.28, 0.06, 0.32, X_LOB + 0.28, 0.56, -1.65, 0x2e3638, { parent: westGrp });
+cyl(0.16, 0.12, 0.32, X_LOB + 0.34, 0.16, 2.88, 0x6b4832, { seg: 10, parent: westGrp }); // ceramic pot
+for (let i = 0; i < 5; i++) box(0.05, 0.52 + (i % 2) * 0.12, 0.015, X_LOB + 0.34 + (i - 2) * 0.03, 0.52, 2.88 + ((i % 3) - 1) * 0.03, 0x2f5a3c, { ry: i * 0.7, rz: (i - 2) * 0.08, parent: westGrp });
+box(0.58, 0.80, 0.025, -1.15, 1.56, Z_S - 0.04, 0x2c3438, { parent: southGrp }); // framed public-safety notice
+box(0.50, 0.72, 0.01, -1.15, 1.56, Z_S - 0.055, 0xd8dfd6, { parent: southGrp });
+box(0.42, 0.14, 0.01, -1.15, 1.76, Z_S - 0.062, 0xc8382e, { parent: southGrp });
+box(0.26, 0.54, 0.03, -3.55, 0.26, -2.65, 0xe8c434, { rx: 0.22, parent: coreGrp }); // yellow wet-floor A-frame
+box(0.26, 0.54, 0.03, -3.55, 0.26, -2.42, 0xe8c434, { rx: -0.22, parent: coreGrp });
 
 // East wall (x = +4.20) + inner glazed partition (x = +3.35) with venetian blinds
 slab(X_OFF, X_OFF + WT, 0, RH, Z_N, Z_S, 0x2a3434, { parent: eastGrp });
@@ -533,11 +546,11 @@ handsetEar.visible = false;
 const ishida = makeFig({ h: 1.74, coat: 0x484e52, hair: 0x2a2d30, top: 0xd0d4d0 });
 
 // ---------------------------------------------------------------- LIGHTING
-const hemi = new THREE.HemisphereLight(0xd4f0e4, 0x223632, 0.95); scene.add(hemi);
-const dir = new THREE.DirectionalLight(0xe4f6ee, 0.45); dir.position.set(-4, 10, -2); scene.add(dir);
-const ptLobby = new THREE.PointLight(0xd8f6e8, 2.2, 9.0, 1.6); ptLobby.position.set(-2.0, 2.55, -0.3); scene.add(ptLobby);
-const ptOffice = new THREE.PointLight(0xe2fff0, 2.8, 10.0, 1.5); ptOffice.position.set(1.3, 2.55, -0.2); scene.add(ptOffice);
-const ptBack = new THREE.PointLight(0xc2eadc, 1.6, 8.0, 1.6); ptBack.position.set(2.4, 2.55, 1.4); scene.add(ptBack);
+const hemi = new THREE.HemisphereLight(0xdcf6ea, 0x2e4640, 1.18); scene.add(hemi);
+const dir = new THREE.DirectionalLight(0xeafaf2, 0.58); dir.position.set(-4, 10, -2); scene.add(dir);
+const ptLobby = new THREE.PointLight(0xdcf8ec, 2.9, 10.0, 1.5); ptLobby.position.set(-2.0, 2.55, -0.3); scene.add(ptLobby);
+const ptOffice = new THREE.PointLight(0xe6fff2, 3.4, 11.0, 1.5); ptOffice.position.set(1.3, 2.55, -0.2); scene.add(ptOffice);
+const ptBack = new THREE.PointLight(0xc8f0e2, 2.2, 9.0, 1.5); ptBack.position.set(2.4, 2.55, 1.4); scene.add(ptBack);
 const ptRed = new THREE.PointLight(0xff382c, 3.0, 8.0, 1.6); ptRed.position.set(-2.2, 2.65, -4.4); scene.add(ptRed);
 
 // ---------------------------------------------------------------- CAMERAS & BLOCKING

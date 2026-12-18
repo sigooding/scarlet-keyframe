@@ -907,8 +907,11 @@ function makePickup() {
   box(1.56, 0.50, 0.06, 0, 1.22, 1.12, 0x1a2630, { parent: g }); // windscreen
   box(1.76, 0.48, 2.18, 0, 0.58, -1.28, 0xbcb8ac, { parent: g }); // bed outer
   box(1.54, 0.14, 2.02, 0, 0.72, -1.28, 0x4e3c28, { parent: g }); // wood bed floor
-  box(0.08, 0.42, 2.10, -0.82, 0.98, -1.28, 0x6c5438, { parent: g }); // wooden slat L
-  box(0.08, 0.42, 2.10, 0.82, 0.98, -1.28, 0x6c5438, { parent: g });  // wooden slat R
+  box(1.80, 0.18, 4.55, 0, 0.40, 0.08, 0x423628, { parent: g });  // mud-spattered lower sills
+  for (const sx of [-0.82, 0.82]) {
+    for (const pz of [-2.22, -1.60, -0.98, -0.36]) box(0.06, 0.62, 0.07, sx, 1.06, pz, 0x5c442c, { parent: g });
+    for (const ry of [0.96, 1.14, 1.32]) box(0.05, 0.08, 2.08, sx, ry, -1.28, 0x725638, { parent: g });
+  }
   for (const [wx, wz] of [[-0.86, 1.45], [0.86, 1.45], [-0.86, -1.35], [0.86, -1.35]]) {
     cyl(0.36, 0.36, 0.26, wx, 0.36, wz, 0x1a1816, { rz: Math.PI / 2, seg: 10, parent: g });
   }
@@ -1026,17 +1029,17 @@ function setLight(mode = 'night') {
   scene.background.setHex(isPlan ? 0x1a2a36 : isDay ? 0x94a8b4 : isBlack ? 0x060b12 : 0x10202e);
   scene.fog.color.copy(scene.background);
   scene.fog.density = isPlan ? 0.0 : isDay ? 0.0020 : 0.0026;
-  hemi.intensity = isPlan ? 2.15 : isDay ? 1.55 : isBlack ? 0.34 : 1.18;
-  hemi.color.setHex(isDay ? 0xd8e4ea : isPlan ? 0xc2d8e4 : 0x90b2cc);
-  hemi.groundColor.setHex(isPlan ? 0x526068 : 0x38464e);
-  dir.intensity = isPlan ? 1.35 : isDay ? 0.95 : isBlack ? 0.22 : 0.85;
-  ptLobby.intensity = isBlack ? 0.0 : isDay ? 0.8 : 6.0;
-  ptKitchen.intensity = isBlack ? 1.4 : isDay ? 0.6 : 4.2;
-  ptJackRoom.intensity = isBlack ? 1.2 : isDay ? 0.4 : 4.2;
-  ptBath.intensity = isBlack ? 1.8 : isDay ? 0.4 : 3.4;
-  ptVend.intensity = isDay ? 0.8 : 4.4;
-  ptYard.intensity = isDay ? 0.2 : 6.4;
-  ptSign.intensity = isDay ? 0.2 : 5.2;
+  hemi.intensity = isPlan ? 2.25 : isDay ? 1.60 : isBlack ? 0.42 : 1.38;
+  hemi.color.setHex(isDay ? 0xd8e4ea : isPlan ? 0xc2d8e4 : 0x9ec0d8);
+  hemi.groundColor.setHex(isPlan ? 0x526068 : 0x3f4e56);
+  dir.intensity = isPlan ? 1.40 : isDay ? 0.98 : isBlack ? 0.28 : 1.02;
+  ptLobby.intensity = isBlack ? 0.0 : isDay ? 0.8 : 7.5;
+  ptKitchen.intensity = isBlack ? 1.4 : isDay ? 0.6 : 5.4;
+  ptJackRoom.intensity = isBlack ? 1.2 : isDay ? 0.4 : 5.4;
+  ptBath.intensity = isBlack ? 1.8 : isDay ? 0.4 : 4.2;
+  ptVend.intensity = isDay ? 0.8 : 5.8;
+  ptYard.intensity = isDay ? 0.2 : 8.2;
+  ptSign.intensity = isDay ? 0.2 : 6.8;
   ptSakai.intensity = isDay || isPlan ? 2.6 : 0.4;
   ptTv.intensity = isBlack ? 4.2 : 1.5;
   lobbyGlass.material.color.setHex(isBlack ? 0x3b6e8a : 0xf2c67c);
