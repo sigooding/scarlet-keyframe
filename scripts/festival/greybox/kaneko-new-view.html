@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kaneko's New Noodle Bar (s100) — Interactive 3D Grey-Box</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#091118;font:12px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#e6dfd3}
+  canvas{display:block;width:100vw;height:100vh}
+  #ui{position:fixed;top:12px;left:12px;width:276px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;background:rgba(12,18,24,.90);border:1px solid rgba(242,190,104,.28);border-radius:10px;backdrop-filter:blur(8px);overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.55)}
+  #head{padding:10px 12px;background:rgba(242,190,104,.09);border-bottom:1px solid rgba(242,190,104,.2);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+  #head h1{font-size:13px;letter-spacing:.4px;color:#f5c76e;text-transform:uppercase}
+  #head small{display:block;font-size:10px;color:#9eb0bd;margin-top:1px}
+  #tbtn{background:none;border:1px solid rgba(242,190,104,.35);color:#f5c76e;border-radius:4px;width:20px;height:20px;font-size:13px;line-height:1;cursor:pointer}
+  #body{padding:10px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+  #ui.collapsed #body{display:none}
+  .sec{font-size:10px;font-weight:700;letter-spacing:.7px;color:#90a6b5;text-transform:uppercase;margin-bottom:5px}
+  .grid{display:grid;gap:4px}
+  .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+  .chip{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#e2dcd0;padding:5px 4px;border-radius:5px;font-size:10.5px;cursor:pointer;text-align:center;transition:.12s}
+  .chip:hover{background:rgba(242,190,104,.16);border-color:rgba(242,190,104,.45)}
+  .chip.active{background:#f2be68;color:#14120e;border-color:#f2be68;font-weight:700}
+  .chip.alt{border-color:rgba(120,192,240,.35);color:#bce2fa}.chip.alt.active{background:#6ec0f0;color:#09141d;border-color:#6ec0f0}
+  .chip.ext{border-color:rgba(120,214,158,.35);color:#b9f0ce}.chip.ext.active{background:#6ad496;color:#091810;border-color:#6ad496}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+  label.chk{display:flex;align-items:center;gap:5px;font-size:11px;color:#d6d0c4;cursor:pointer}
+  label.chk input{accent-color:#f2be68}
+  .note{font-size:10px;color:#9eb0bd;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:6px 8px;line-height:1.4}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  a.lnk{display:block;text-align:center;padding:5px 6px;border-radius:5px;font-size:10.5px;text-decoration:none;color:#9ad8f4;border:1px solid rgba(120,196,232,.32);background:rgba(80,150,190,.09)}
+  a.lnk:hover{background:rgba(120,196,232,.22)}
+  #hud{position:fixed;right:14px;bottom:12px;background:rgba(10,16,22,.84);border:1px solid rgba(242,190,104,.24);border-radius:6px;padding:6px 10px;font-size:11px;color:#d9d2c5;pointer-events:none}
+  #hud b{color:#f5c76e}
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="ui">
+  <div id="head">
+    <div><h1>Kaneko's New Bar (s100)</h1><small>Brick Railway Arch · Kanda · True N</small></div>
+    <button id="tbtn" title="Collapse">-</button>
+  </div>
+  <div id="body">
+    <div><div class="sec">Quick Overviews</div><div class="grid g4">
+      <button class="chip active" data-ov="sw">SW Cut</button>
+      <button class="chip" data-ov="se">SE Rev</button>
+      <button class="chip" data-ov="nw">Kitchen</button>
+      <button class="chip ext" data-ov="ext">Viaduct</button>
+    </div></div>
+    <div><div class="sec">Cameras (N1–N10)</div><div class="grid g5" id="cams"></div></div>
+    <div><div class="sec">Endings &amp; Blocking (8 Stages)</div><div class="grid g2" id="blocks"></div></div>
+    <div><div class="sec">CRT TV, Noren &amp; Lighting</div>
+      <div class="grid g3" style="margin-bottom:4px">
+        <button class="chip active" data-tv="news">TV News</button>
+        <button class="chip" data-tv="weather">Weather</button>
+        <button class="chip" data-tv="off">TV Off</button>
+      </div>
+      <div class="grid g3" style="margin-bottom:4px">
+        <button class="chip active" data-nr="hang">Noren Hang</button>
+        <button class="chip" data-nr="part">Parted</button>
+        <button class="chip" data-nr="off">Removed</button>
+      </div>
+      <div class="grid g4">
+        <button class="chip active" data-lt="night">Night</button>
+        <button class="chip" data-lt="ext">Street</button>
+        <button class="chip" data-lt="dawn">Dawn</button>
+        <button class="chip" data-lt="plan">Plan</button>
+      </div>
+    </div>
+    <div><div class="sec">Props &amp; Structure</div><div class="checks">
+      <label class="chk"><input type="checkbox" id="v-roof"> Ceiling</label>
+      <label class="chk"><input type="checkbox" id="v-west"> West Wall</label>
+      <label class="chk"><input type="checkbox" id="v-south"> South Wall</label>
+      <label class="chk"><input type="checkbox" id="v-east" checked> East Door</label>
+      <label class="chk"><input type="checkbox" id="v-north" checked> North Wall</label>
+      <label class="chk"><input type="checkbox" id="v-ext"> Viaduct Ext</label>
+      <label class="chk"><input type="checkbox" id="v-s3" checked> Bowl S3</label>
+      <label class="chk"><input type="checkbox" id="v-s4" checked> Bowl S4</label>
+      <label class="chk"><input type="checkbox" id="v-cash"> Yen Cash</label>
+      <label class="chk"><input type="checkbox" id="v-steam" checked> Pot Steam</label>
+      <label class="chk"><input type="checkbox" id="v-train" checked> Train</label>
+      <label class="chk"><input type="checkbox" id="v-rain" checked> Rain</label>
+    </div></div>
+    <div class="note"><b>Canon note:</b> Mounted under the N–S Yamanote brick arches north of Kanda Station at world (67.0, 0.14, -49.0). Covers both shipped <b>s100</b> &amp; alternate <b>final_scene_new</b> endings.</div>
+    <div class="links">
+      <a class="lnk" href="world-view.html">Tokyo World</a>
+      <a class="lnk" href="boso-view.html">Boso Coast</a>
+      <a class="lnk" href="inn-view.html">Roadside Inn</a>
+      <a class="lnk" href="kaneko-view.html">Old Kaneko's</a>
+    </div>
+  </div>
+</div>
+<div id="hud"><b>SW Cutaway</b> (Drag orbit · Scroll zoom · Right-drag pan)</div>
+<script type="module">
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+await import('./kaneko-new.js');
+const V = window.GB._viewer;
+const { renderer, scene, cam, CAMS, BLOCKS } = V;
+const resize = () => {
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  cam.aspect = window.innerWidth / window.innerHeight;
+  cam.updateProjectionMatrix();
+};
+window.addEventListener('resize', resize); resize();
+
+const ctl = new OrbitControls(cam, renderer.domElement);
+ctl.enableDamping = true; ctl.dampingFactor = 0.08;
+const el = (id) => document.getElementById(id);
+
+const syncVis = () => V.applyVis({
+  showRoof: el('v-roof').checked, showWest: el('v-west').checked, showSouth: el('v-south').checked,
+  showEast: el('v-east').checked, showNorth: el('v-north').checked, showExt: el('v-ext').checked,
+});
+['v-roof','v-west','v-south','v-east','v-north','v-ext'].forEach((id) => el(id).onchange = syncVis);
+el('v-s3').onchange = (e) => V.setState({ s3: e.target.checked });
+el('v-s4').onchange = (e) => V.setState({ s4: e.target.checked });
+el('v-cash').onchange = (e) => V.setState({ cash: e.target.checked });
+el('v-steam').onchange = (e) => V.setState({ steam: e.target.checked });
+el('v-train').onchange = (e) => V.setState({ train: e.target.checked });
+el('v-rain').onchange = (e) => V.setState({ rain: e.target.checked });
+
+const clearAct = () => document.querySelectorAll('#cams .chip, [data-ov]').forEach((b) => b.classList.remove('active'));
+const syncUI = (bl) => {
+  el('v-s3').checked = !!bl.s3; el('v-s4').checked = !!bl.s4; el('v-cash').checked = !!bl.cash;
+  document.querySelectorAll('[data-tv]').forEach((x) => x.classList.toggle('active', x.dataset.tv === bl.tv));
+  document.querySelectorAll('[data-nr]').forEach((x) => x.classList.toggle('active', x.dataset.nr === bl.noren));
+  document.querySelectorAll('[data-lt]').forEach((x) => x.classList.toggle('active', x.dataset.lt === bl.light));
+};
+
+const OVS = {
+  sw: { pos: [-5.6, 4.6, 4.6], target: [-0.85, 0.90, -0.15], mm: 28, vis: [0,0,0,1,1,0], lt: 'night', label: 'SW Cutaway — Brick Arch & Counter' },
+  se: { pos: [5.8, 4.4, 4.5], target: [0.45, 0.90, -0.25], mm: 28, vis: [0,1,0,0,1,0], lt: 'night', label: 'SE Reverse Cutaway — Stools & Arch' },
+  nw: { pos: [-5.2, 4.2, -4.6], target: [-0.35, 0.90, 0.05], mm: 28, vis: [0,0,1,1,0,0], lt: 'dawn', label: 'NW Kitchen Galley Cutaway' },
+  ext: { pos: [7.6, 1.85, 9.6], target: [5.2, 1.75, -18.0], mm: 24, vis: [1,1,1,1,1,1], lt: 'ext', label: 'Brick Railway Arch & Wet Viaduct Street' },
+};
+const goOv = (k) => {
+  const o = OVS[k]; if (!o) return;
+  const [r,w,s,e,n,x] = o.vis;
+  el('v-roof').checked=!!r; el('v-west').checked=!!w; el('v-south').checked=!!s;
+  el('v-east').checked=!!e; el('v-north').checked=!!n; el('v-ext').checked=!!x;
+  V.setLight(o.lt); syncVis();
+  cam.fov = V.lensFov(o.mm, cam.aspect); cam.updateProjectionMatrix();
+  cam.position.set(...o.pos); ctl.target.set(...o.target); ctl.update();
+  clearAct(); document.querySelector(`[data-ov="${k}"]`)?.classList.add('active');
+  el('hud').innerHTML = `<b>${o.label}</b> (Drag orbit · Scroll zoom · Right-drag pan)`;
+};
+const goCam = (c) => {
+  ['v-roof','v-west','v-south','v-east','v-north','v-ext'].forEach((id) => el(id).checked = true);
+  if (BLOCKS[c.blk]) {
+    V.placeBlock(BLOCKS[c.blk]); syncUI(BLOCKS[c.blk]);
+    document.querySelectorAll('#blocks .chip').forEach((x, j) => x.classList.toggle('active', j === c.blk));
+  }
+  V.setLight(c.ext ? 'ext' : 'night'); syncVis();
+  cam.fov = V.lensFov(c.mm, cam.aspect); cam.updateProjectionMatrix();
+  cam.position.set(...c.pos); ctl.target.set(...c.target); ctl.update();
+  clearAct(); document.querySelector(`#cams .chip[data-id="${c.id}"]`)?.classList.add('active');
+  el('hud').innerHTML = `<b>${c.id}</b> — ${c.name} (${c.mm} mm)`;
+};
+
+document.querySelectorAll('[data-ov]').forEach((b) => b.onclick = () => goOv(b.dataset.ov));
+CAMS.forEach((c) => {
+  const b = document.createElement('button');
+  b.className = 'chip' + (c.id === 'N9' ? ' ext' : ['N6','N7','N8'].includes(c.id) ? ' alt' : '');
+  b.dataset.id = c.id; b.textContent = c.id; b.title = `${c.name} (${c.mm} mm)`;
+  b.onclick = () => goCam(c); el('cams').appendChild(b);
+});
+BLOCKS.forEach((bl, i) => {
+  const b = document.createElement('button');
+  b.className = 'chip' + (bl.id.startsWith('alt-') ? ' alt' : '') + (i === 3 ? ' active' : '');
+  b.textContent = bl.name;
+  b.onclick = () => {
+    V.placeBlock(bl); syncUI(bl);
+    document.querySelectorAll('#blocks .chip').forEach((x, j) => x.classList.toggle('active', i === j));
+  };
+  el('blocks').appendChild(b);
+});
+document.querySelectorAll('[data-tv]').forEach((b) => b.onclick = () => { V.setState({ tv: b.dataset.tv }); document.querySelectorAll('[data-tv]').forEach((x) => x.classList.toggle('active', x === b)); });
+document.querySelectorAll('[data-nr]').forEach((b) => b.onclick = () => { V.setState({ noren: b.dataset.nr }); document.querySelectorAll('[data-nr]').forEach((x) => x.classList.toggle('active', x === b)); });
+document.querySelectorAll('[data-lt]').forEach((b) => b.onclick = () => { V.setLight(b.dataset.lt); document.querySelectorAll('[data-lt]').forEach((x) => x.classList.toggle('active', x === b)); });
+el('head').onclick = () => { const u = el('ui'); u.classList.toggle('collapsed'); el('tbtn').textContent = u.classList.contains('collapsed') ? '+' : '-'; };
+
+syncUI(BLOCKS[3]); goOv('sw');
+(function loop() { requestAnimationFrame(loop); ctl.update(); renderer.render(scene, cam); })();
+</script>
+</body>
+</html>

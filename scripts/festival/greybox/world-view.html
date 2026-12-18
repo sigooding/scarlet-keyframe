@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nobody's Witness — Unified 3D World Map (All 12 Sets)</title>
+<title>Nobody's Witness — Unified 3D World Map (All 22 Sets)</title>
 <style>
   :root {
     --bg: rgba(9, 14, 20, 0.90);
@@ -138,7 +138,7 @@
   <div id="ui-head">
     <div>
       <h1>FULL 3D WORLD MAP</h1>
-      <span>All 12 grey-box sets · True N · 1:1 stitched</span>
+      <span>All 22 grey-box sets · True N · 1:1 stitched</span>
     </div>
     <button id="toggle-btn" title="Collapse">–</button>
   </div>
@@ -154,7 +154,7 @@
     </div>
 
     <div>
-      <div class="sec-title cyan">Jump To Place (12) <span id="active-scenes" style="font-weight:500;color:var(--muted)">s73–s75</span></div>
+      <div class="sec-title cyan">Jump To Place (13) <span id="active-scenes" style="font-weight:500;color:var(--muted)">s73–s75</span></div>
       <div class="grid g3" id="places-grid"></div>
     </div>
 
@@ -216,11 +216,12 @@
     </div>
 
     <div>
-      <div class="sec-title cyan">Kanda Police Floor</div>
-      <div class="grid g3">
-        <button class="chip active" data-pf="0">Split (1F+2F)</button>
-        <button class="chip" data-pf="1">1F s5 Only</button>
-        <button class="chip" data-pf="2">2F s6 Capped</button>
+      <div class="sec-title cyan">Kanda Police Floor (1F–3F)</div>
+      <div class="grid g4">
+        <button class="chip active" data-pf="0">Split</button>
+        <button class="chip" data-pf="1">1F s5</button>
+        <button class="chip" data-pf="2">2F s6</button>
+        <button class="chip" data-pf="3">3F Ishida</button>
       </div>
     </div>
 
@@ -230,14 +231,20 @@
     </div>
 
     <div class="grid g2">
-      <a class="chip-link" id="open-standalone" href="run-view.html" target="_blank">Open Run Viewer ↗</a>
+      <a class="chip-link" id="open-standalone" href="run-view.html" target="_blank">Run Viewer ↗</a>
+      <a class="chip-link" href="ishida-view.html" target="_blank">Ishida 3F ↗</a>
+      <a class="chip-link" href="bridge-car-view.html" target="_blank">Bridge Car ↗</a>
+      <a class="chip-link" href="yakitori-view.html" target="_blank">Yakitori ↗</a>
+      <a class="chip-link" href="boso-view.html" target="_blank">Boso Coast ↗</a>
+      <a class="chip-link" href="inn-view.html" target="_blank">Roadside Inn ↗</a>
+      <a class="chip-link" href="service-view.html" target="_blank">Service Room ↗</a>
       <button class="chip" id="btn-save">Save PNG</button>
     </div>
   </div>
 </div>
 
 <div id="hud">
-  <div id="hud-title"><b>SW Hero Cutaway</b> — All 12 sets integrated</div>
+  <div id="hud-title"><b>SW Hero Cutaway</b> — All 22 sets integrated</div>
   <div class="sub">Drag orbit · Right-drag pan · Scroll zoom · WASD/Arrows move · Q/E up/down · Shift fast</div>
 </div>
 
@@ -308,7 +315,7 @@ function populateSetCams(id) {
   document.getElementById('active-scenes').textContent = p.scenes;
   const link = document.getElementById('open-standalone');
   link.href = p.viewPage;
-  link.textContent = `Open ${p.short} ↗`;
+  link.textContent = `${p.short} ↗`;
 
   const grid = document.getElementById('cams-grid');
   grid.innerHTML = '';
@@ -335,7 +342,8 @@ function selectPlace(id) {
   if (id === 'kaneko') { V.setHiveFloor(1); markActive('[data-hf]', '1', 'hf'); }
   else if (id === 'hive' && state.hiveFloor === 0) { V.setHiveFloor(1); markActive('[data-hf]', '1', 'hf'); }
   if (id === 's5') { V.setPoliceFloor(1); markActive('[data-pf]', '1', 'pf'); }
-  else if (id === 's6' && state.policeFloor === 1) { V.setPoliceFloor(0); markActive('[data-pf]', '0', 'pf'); }
+  else if (id === 'ishida') { V.setPoliceFloor(3); markActive('[data-pf]', '3', 'pf'); }
+  else if (id === 's6' && state.policeFloor !== 0) { V.setPoliceFloor(0); markActive('[data-pf]', '0', 'pf'); }
   V.applyCutaway();
   placesGrid.querySelectorAll('.chip').forEach((b) => b.classList.toggle('active', b.dataset.place === id));
   document.querySelectorAll('[data-ov],[data-lk]').forEach((b) => b.classList.remove('active'));

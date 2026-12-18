@@ -99,6 +99,14 @@ const PLACES = [
     note: 'Inside The Hive 1F SE corner — full kaneko.js (+3.60, 0, 0)',
   },
   {
+    id: 'kaneko-new', name: "Kaneko's New Bar", short: "Kaneko's New", scenes: 's100',
+    pos: [67.00, 0.14, -49.00], color: '#ff7840', link: 'district', viewPage: 'kaneko-new-view.html',
+    bounds: [63.8, -52.2, 70.4, -46.2], labelPos: [67.0, 5.4, -49.0],
+    focus: { pos: [77.8, 4.4, -40.8], target: [68.2, 1.6, -49.2] },
+    placeCam: { pos: [76.8, 3.6, -42.2], target: [68.0, 1.5, -49.2], fov: 44 },
+    note: 's100 brick railway arch under N-S Yamanote (bay z=-54, E-facing)',
+  },
+  {
     id: 'lane', name: 'Kanda Backstreet', short: 's1 Lane', scenes: 's1, s12, s14a',
     pos: [-48.00, 0.00, -4.00], color: '#ffd866', link: 'exact', viewPage: 'index.html',
     bounds: [-58.3, -50.2, -37.7, 1.0], labelPos: [-48, 12.5, -24],
@@ -161,6 +169,78 @@ const PLACES = [
     focus: { pos: [-22, 29, 76], target: [-5, 15.2, 57.5] },
     placeCam: { pos: [-20, 27.5, 74.5], target: [-5, 15.2, 57.5], fov: 40 },
     note: '5F NW corner (y=14.0 m) newsroom tower overlooking Kanda Ave',
+  },
+  {
+    id: 'ishida', name: "Ishida's Office (3F)", short: 'Ishida 3F', scenes: 's7, s80, s96',
+    pos: [-48.00, 5.80, 82.00], color: '#74e8a8', link: 'exact', viewPage: 'ishida-view.html',
+    bounds: [-53.9, 76.5, -42.1, 87.5], labelPos: [-48.0, 12.2, 82.0],
+    focus: { pos: [-59.0, 14.8, 93.0], target: [-48.0, 6.9, 82.0] },
+    placeCam: { pos: [-58.0, 14.0, 92.2], target: [-48.0, 6.8, 82.0], fov: 40 },
+    note: '3F Detectives Room (y=5.80 m) directly atop s6 (2F) & s5 (1F)',
+  },
+  {
+    id: 'bridge-car', name: "Ishida's Car (s61)", short: 'Bridge Car', scenes: 's61',
+    pos: [74.20, 0.14, -68.00], color: '#46c89a', link: 'district', viewPage: 'bridge-car-view.html',
+    bounds: [72.8, -70.6, 75.6, -65.4], labelPos: [74.2, 4.2, -68.0],
+    focus: { pos: [79.5, 3.6, -74.5], target: [74.2, 1.0, -68.0] },
+    placeCam: { pos: [79.2, 3.2, -74.0], target: [74.2, 1.0, -68.0], fov: 38 },
+    note: 'RHD bottle-green saloon parked at E viaduct service-road kerb',
+  },
+  {
+    id: 'yakitori', name: 'Yakitori Stall (s23)', short: 'Yakitori', scenes: 's23',
+    pos: [67.00, 0.14, -79.00], color: '#ff5c3c', link: 'district', viewPage: 'yakitori-view.html',
+    bounds: [63.4, -83.6, 70.8, -74.4], labelPos: [67.0, 8.8, -79.0],
+    focus: { pos: [75.8, 3.8, -73.0], target: [67.2, 1.6, -79.0] },
+    placeCam: { pos: [75.2, 3.4, -73.6], target: [67.2, 1.5, -79.0], fov: 40 },
+    note: 'Jack & Ishida meal under N-S Yamanote (bay z=-84, E-facing)',
+  },
+  {
+    id: 'mara', name: "Mara's Apartment (2F)", short: "Mara's Home", scenes: 's14',
+    pos: [-19.20, 3.00, -37.50], color: '#f2c879', link: 'district', viewPage: 'mara-view.html',
+    bounds: [-21.1, -39.6, -17.3, -35.4], labelPos: [-19.2, 7.6, -37.5],
+    focus: { pos: [-24.0, 7.4, -32.2], target: [-19.2, 4.0, -37.5] },
+    placeCam: { pos: [-23.8, 7.2, -32.5], target: [-19.2, 4.0, -37.5], fov: 40 },
+    note: '2F tatami studio (y=3.0 m) w/ wall of drawings & mini-fridge',
+  },
+  {
+    id: 'ueno', name: 'Kato Lockers #114', short: 'Ueno Lockers', scenes: 's63, s63a',
+    pos: [67.00, 0.14, -99.00], color: '#78b89a', link: 'district', viewPage: 'ueno-view.html',
+    bounds: [64.8, -102.8, 69.2, -95.2], labelPos: [67.0, 8.8, -99.0],
+    focus: { pos: [74.5, 5.2, -92.5], target: [67.0, 1.4, -99.0] },
+    placeCam: { pos: [73.8, 4.8, -93.0], target: [67.0, 1.3, -99.0], fov: 40 },
+    note: 'Brick barrel-vault locker tunnel (bay z=-104, Ueno anchor)',
+  },
+  {
+    id: 'rooftop', name: "Jack's Rooftop (s98)", short: 'Jack Roof', scenes: 's98',
+    pos: [18.00, 6.65, -57.50], color: '#a8e4d4', link: 'exact', viewPage: 'rooftop-view.html',
+    bounds: [14.4, -60.4, 21.6, -54.6], labelPos: [18.0, 10.6, -57.5],
+    focus: { pos: [10.8, 11.4, -50.8], target: [18.0, 7.6, -57.5] },
+    placeCam: { pos: [11.2, 11.0, -51.4], target: [18.0, 7.6, -57.5], fov: 40 },
+    note: 'Directly atop office.js (y=6.65 m) overlooking E-W Chuo tracks',
+  },
+  {
+    id: 'service', name: "Mara's Service Room", short: 'Service Room', scenes: 's97a',
+    pos: [29.00, 0.14, 96.00], color: '#e8a87c', link: 'district', viewPage: 'service-view.html',
+    bounds: [26.5, 93.6, 31.5, 98.4], labelPos: [29.0, 5.4, 96.0],
+    focus: { pos: [22.8, 5.4, 102.0], target: [29.0, 1.0, 96.0] },
+    placeCam: { pos: [23.2, 5.0, 101.6], target: [29.0, 1.0, 96.0], fov: 40 },
+    note: "Kaneko's tatami back room & rain lane W of The Hive",
+  },
+  {
+    id: 'noodle-arch', name: 'All-Night Noodle Arch', short: 'Noodle Arch', scenes: 's22',
+    pos: [67.00, 0.14, -89.00], color: '#86d4be', link: 'district', viewPage: 'noodle-arch-view.html',
+    bounds: [64.4, -92.6, 69.6, -85.4], labelPos: [67.0, 8.8, -89.0],
+    focus: { pos: [74.5, 5.2, -82.8], target: [67.0, 1.4, -89.0] },
+    placeCam: { pos: [73.8, 4.8, -83.4], target: [67.0, 1.3, -89.0], fov: 40 },
+    note: 'Green-tile brick arch counter (bay z=-94, under tracks)',
+  },
+  {
+    id: 'breakfast', name: 'Breakfast Counter', short: 'Breakfast', scenes: 's25a',
+    pos: [47.20, 0.14, -36.00], color: '#e8c484', link: 'district', viewPage: 'breakfast-view.html',
+    bounds: [45.4, -38.8, 49.0, -33.2], labelPos: [47.2, 5.2, -36.0],
+    focus: { pos: [41.5, 5.2, -30.5], target: [47.2, 1.2, -36.0] },
+    placeCam: { pos: [42.0, 4.8, -31.0], target: [47.2, 1.2, -36.0], fov: 40 },
+    note: 'Tiny retro Showa kissaten counter beside Kanda Station',
   },
 ];
 const PLACE_BY_ID = Object.fromEntries(PLACES.map((p) => [p.id, p]));
@@ -781,7 +861,7 @@ function buildTrain(matSide, cars = 4, axis = 'z', reverse = false) {
     box(0.9, 4.65, 0.9, 69.6, 2.32, z, 0x384248, { parent: viaductGrp });
     slab(62.4, 70.6, 4.2, 4.65, z - 0.5, z + 0.5, 0x30393e, { parent: viaductGrp });
     // Classic Kanda brick arch gado-shita shop bays tucked under N-S viaduct north of Kanda Station
-    if (z <= -76 || (z >= -58 && z <= -48)) {
+    if ((z <= -76 || (z >= -58 && z <= -48)) && ![-54, -84, -94, -104].includes(z)) {
       const bm = [brickArchMat, brickArchMat, mat(0x28201c), mat(0x28201c), mat(0x342620), mat(0x342620)];
       slab(62.8, 70.2, 0.14, 4.2, z + 0.6, z + 9.4, bm, { parent: viaductGrp });
       cyl(0.16, 0.16, 0.36, 62.55, 2.4, z + 5.0, glow(0xe84830), { seg: 8, parent: viaductGrp }); // glowing red izakaya lantern!
@@ -927,7 +1007,8 @@ const policeFloor2Rear = new THREE.Group(); scene.add(policeFloor2Rear);
   for (let i = 0; i < 10; i++) box(0.95, 0.10, 0.42, 21.15, 0.35 + i * 0.35, -55.4 - i * 0.36, 0x363e44, { parent: podiumGrp });
   slab(20.6, 21.65, 3.55, 3.70, -59.6, -58.4, 0x3a4248, { parent: podiumGrp });
   box(0.45, 0.55, 0.72, 16.0, 0.55, -54.75, 0x5c6468, { parent: podiumGrp }); // AC unit
-  slab(15.2, 20.6, 6.40, 9.6, -60.2, -55.1, sm, { parent: shellsGrp });
+  // Mara's Apartment 1F residential podium (y=0.14..2.94, supports mara.js 2F at y=3.00)
+  slab(-21.05, -17.35, 0.14, 2.94, -39.55, -35.45, sm, { cast: true, parent: podiumGrp });
 
   // Kanda Police Station 1F podium (relocated far SW z = 74..91, hollowed x=-50.58..-41.42 for s5.js Reception!)
   const PDZ = 52.0;
@@ -1173,6 +1254,7 @@ function buildRoutes() {
   addDashedArc([-2, 16, 52], [28, 28, -84], 0xe6c68a, 18);      // Toto Shimbun -> Kurose 40F (s82->s83!)
   addDashedArc([32, 28, -84], [47, 6, 98], 0xe6c68a, 22);       // Kurose 40F -> The Hive (s51 model / s83 follow!)
   addDashedArc([0, 15, 62], [46, 4, 98], 0x6ee2f0, 12);         // Toto Shimbun -> The Hive
+  addDashedArc([52.5, 3, 108.2], [68.5, 3, -49.0], 0xff9240, 26); // Old Kaneko's -> New Kaneko's (s98/s100!)
 }
 
 // 6. Unified rain streaks
@@ -1202,7 +1284,7 @@ const fill = new THREE.DirectionalLight(0x7ba4bc, 0.44);
 fill.position.set(80, 60, -70);
 scene.add(fill);
 
-const POOL_SIZE = 28;
+const POOL_SIZE = 36;
 const lightPool = Array.from({ length: POOL_SIZE }, () => {
   const l = new THREE.PointLight(0xffffff, 0, 12, 2);
   l.position.set(0, -100, 0);
@@ -1238,10 +1320,10 @@ function syncLightPool(focusId = 'run') {
     src.src.getWorldPosition(tmp);
     slot.position.copy(tmp);
     slot.color.copy(src.src.color);
-    const boost = (src.setId === 'kaneko' && (focusId === 'kaneko' || state.hiveFloor === 1)) ? 1.85
+    const boost = ((src.setId === 'kaneko' && (focusId === 'kaneko' || state.hiveFloor === 1)) || src.setId === 'kaneko-new') ? 1.85
       : (src.setId === 'hotel' || src.setId === 'bar' || src.setId === 'office' || src.setId === 's5' || src.setId === 'vera' || src.setId === 'kurose') ? 1.40 : 1.0;
     slot.intensity = src.src.intensity * mult * boost;
-    slot.distance = Math.max(src.src.distance || 14, src.setId === 'kaneko' ? 12 : 8);
+    slot.distance = Math.max(src.src.distance || 14, (src.setId === 'kaneko' || src.setId === 'kaneko-new') ? 13 : 8);
     slot.decay = src.src.decay ?? 2;
   }
 }
@@ -1338,6 +1420,9 @@ function shouldPrune(id, bb, sz, c, obj, srcScene) {
     if (c.z < -3.65 || c.z > 0.25 || c.x < -2.35 || c.x > 5.0) return 'kaneko-outside';
     if (sz.x > 12 || sz.z > 12) return 'kaneko-ground';
   }
+  if (id === 'kaneko-new') {
+    if (c.x > 3.65 || c.z < -3.4 || c.z > 3.0 || sz.x > 10 || sz.z > 10) return 'kaneko-new-ext';
+  }
   return null;
 }
 
@@ -1396,6 +1481,16 @@ async function mountPlace(place) {
       v.applyVis({ showRoof: false, showBeam: false, showFrontOuter: false, showStoreSouth: true, showPass: false, showShutter: false });
       v.setState({ shutter: 0, curtain: 'gap', backOpen: false, futonFolded: false, sketches: 'vera', steam: true, props: [] });
       if (v.BLOCKS?.[2]) v.placeBlock(v.BLOCKS[2]); // s56-s57 Vera on stool 3, Mara peeking!
+    } else if (id === 'kaneko-new') {
+      const v = gb._viewer;
+      v.setLight('night');
+      v.applyVis({ showRoof: true, showNorth: true, showSouth: true, showWest: true, showEast: true, showExt: false });
+      if (v.BLOCKS?.[3]) v.placeBlock(v.BLOCKS[3]); // s100/161 Three in Steam!
+    } else if (['ishida', 'bridge-car', 'yakitori', 'mara', 'ueno', 'rooftop', 'service', 'noodle-arch', 'breakfast'].includes(id)) {
+      const v = gb._viewer;
+      v.applyVis({ showRoof: id === 'bridge-car', showNorth: true, showSouth: true, showWest: true, showEast: true, showExt: false, showDeck: false });
+      const bi = id === 'ishida' ? 3 : id === 'rooftop' ? 3 : id === 'yakitori' ? 2 : 1;
+      if (v.BLOCKS?.[bi]) v.placeBlock(v.BLOCKS[bi]);
     } else if (id === 'hotel') {
       const v = gb._viewer;
       v.setLight('service');
@@ -1517,16 +1612,32 @@ function applyCutaway() {
     const it = loaded[id]; if (!it) continue;
     for (const o of it.visDiff.roofOnly) o.visible = !cut;
   }
-  // Kanda Police Station 1F (s5) / 2F (s6) split-floor cutaway
-  const pf = !cut ? 2 : state.policeFloor;
-  policeFloor2Front.visible = (pf === 2) || !cut;
+  // Kanda Police Station 1F (s5) / 2F (s6) / 3F (ishida) floor cutaway
+  const pf = !cut ? 3 : state.policeFloor;
+  policeFloor2Front.visible = (pf >= 2) || !cut;
   policeFloor2Rear.visible = (pf !== 1) || !cut;
   if (loaded.s5) {
-    loaded.s5.gb._viewer.applyVis({ showRoof: !cut || pf === 2, showNorth: true, showSouth: true, showWest: !cut, showEast: true, showExt: false });
+    loaded.s5.gb._viewer.applyVis({ showRoof: !cut || pf >= 2, showNorth: true, showSouth: true, showWest: !cut, showEast: true, showExt: false });
     loaded.s5.mount.visible = loaded.s5.userVisible !== false;
   }
   if (loaded.s6) {
     loaded.s6.mount.visible = (pf !== 1 || !cut) && loaded.s6.userVisible !== false;
+  }
+  if (loaded.ishida) {
+    loaded.ishida.gb._viewer.applyVis({ showRoof: !cut, showNorth: true, showSouth: !cut, showWest: !cut || state.focusId !== 'ishida', showEast: true, showExt: false });
+    loaded.ishida.mount.visible = (pf === 3 || !cut) && loaded.ishida.userVisible !== false;
+  }
+  if (loaded.rooftop) {
+    loaded.rooftop.mount.visible = (!cut || state.focusId !== 'office') && loaded.rooftop.userVisible !== false;
+  }
+  for (const nid of ['bridge-car', 'yakitori', 'mara', 'ueno', 'service', 'noodle-arch', 'breakfast']) {
+    if (!loaded[nid]) continue;
+    loaded[nid].gb._viewer.applyVis({
+      showRoof: nid === 'bridge-car' ? (!cut || state.focusId !== 'bridge-car') : !cut,
+      showNorth: true, showSouth: !cut || (nid !== 'mara' && nid !== 'service' && nid !== 'breakfast'),
+      showWest: !cut || (nid !== 'mara' && nid !== 'service' && nid !== 'breakfast'),
+      showEast: true, showExt: false, showDeck: false,
+    });
   }
   if (loaded.vera) {
     loaded.vera.gb._viewer.applyVis({ showRoof: !cut, showNorth: true, showSouth: !cut || state.shells || state.focusId !== 'vera', showWest: !cut || state.focusId !== 'vera', showEast: true, showExt: false });
@@ -1543,6 +1654,11 @@ function applyCutaway() {
   if (loaded.kaneko) {
     const openStore = cut && (state.focusId === 'kaneko' || state.hiveFloor === 1);
     loaded.kaneko.gb._viewer.applyVis({ showRoof: false, showBeam: false, showFrontOuter: false, showStoreSouth: !openStore, showPass: false, showShutter: false });
+  }
+  if (loaded['kaneko-new']) {
+    loaded['kaneko-new'].gb._viewer.applyVis({
+      showRoof: !cut, showNorth: true, showSouth: true, showWest: true, showEast: true, showExt: false,
+    });
   }
   if (loaded.run) {
     // In cutaway mode, hide run.js's south office blocks so Station Ave & Hotel glow cleanly from the south!
@@ -1572,11 +1688,11 @@ function setLight(mode) {
   scene.fog.color.setHex(isPlan ? 0x16202a : isDay ? 0x647682 : 0x081018);
   scene.fog.density = isPlan ? 0.0 : isDay ? 0.0018 : 0.0020;
   hemi.color.setHex(isPlan ? 0xeaf4fc : isDay ? 0xd8e6ee : 0x84acc8);
-  hemi.groundColor.setHex(isPlan ? 0x5c6a74 : isDay ? 0x505a60 : 0x24303a);
-  hemi.intensity = isPlan ? 2.25 : isDay ? 1.65 : 1.62;
-  key.color.setHex(isPlan ? 0xffffff : isDay ? 0xf2f7fa : 0xc0dff4);
-  key.intensity = isPlan ? 1.35 : isDay ? 1.20 : 1.02;
-  fill.intensity = isPlan ? 0.85 : isDay ? 0.58 : 0.60;
+  hemi.groundColor.setHex(isPlan ? 0x5c6a74 : isDay ? 0x505a60 : 0x2a3844);
+  hemi.intensity = isPlan ? 2.25 : isDay ? 1.68 : 1.90;
+  key.color.setHex(isPlan ? 0xffffff : isDay ? 0xf2f7fa : 0xc8e4f6);
+  key.intensity = isPlan ? 1.35 : isDay ? 1.22 : 1.20;
+  fill.intensity = isPlan ? 0.85 : isDay ? 0.60 : 0.74;
   for (const fm of facadeMats) fm.emissiveIntensity = isPlan ? 0.15 : isDay ? 0.18 : fm.userData.baseEmissive;
   rainGrp.visible = state.rain && !isPlan;
 
@@ -1586,9 +1702,19 @@ function setLight(mode) {
     if (loaded.run) loaded.run.gb._viewer.setLight(isPlan ? 'plan' : 'run');
     if (loaded.hive) loaded.hive.gb._viewer.setLight(isPlan ? 'plan' : 'alarm');
     if (loaded.kaneko) loaded.kaneko.gb._viewer.setLight(isDay ? 'day' : isPlan ? 'plan' : 'midnight');
+    if (loaded['kaneko-new']) loaded['kaneko-new'].gb._viewer.setLight(isPlan ? 'plan' : isDay ? 'dawn' : 'night');
     if (loaded.s5) loaded.s5.gb._viewer.setLight(isPlan ? 'plan' : 'night');
     if (loaded.vera) loaded.vera.gb._viewer.setLight(isPlan ? 'plan' : isDay ? 'dawn' : 'dusk');
     if (loaded.kurose) loaded.kurose.gb._viewer.setLight(isPlan ? 'plan' : isDay ? 'day' : 'night');
+    if (loaded.ishida) loaded.ishida.gb._viewer.setLight(isPlan ? 'plan' : isDay ? 'day' : 'night');
+    if (loaded['bridge-car']) loaded['bridge-car'].gb._viewer.setLight(isPlan ? 'plan' : 'night');
+    if (loaded.yakitori) loaded.yakitori.gb._viewer.setLight(isPlan ? 'plan' : 'night');
+    if (loaded.mara) loaded.mara.gb._viewer.setLight(isPlan ? 'plan' : 'day');
+    if (loaded.ueno) loaded.ueno.gb._viewer.setLight(isPlan ? 'plan' : 'night');
+    if (loaded.rooftop) loaded.rooftop.gb._viewer.setLight(isPlan ? 'plan' : 'day');
+    if (loaded.service) loaded.service.gb._viewer.setLight(isPlan ? 'plan' : 'dusk');
+    if (loaded['noodle-arch']) loaded['noodle-arch'].gb._viewer.setLight(isPlan ? 'plan' : 'night');
+    if (loaded.breakfast) loaded.breakfast.gb._viewer.setLight(isPlan ? 'plan' : 'morning');
     // Re-disable native hemi/dir/point lights that setLight may have turned back on
     for (const it of Object.values(loaded)) {
       it.mount.traverse((o) => { if (o.isLight) o.visible = false; });
@@ -1716,10 +1842,11 @@ function renderFrame(f = 0) {
     const p = PLACES[f % PLACES.length];
     state.cutaway = true; state.shells = false; state.routes = (p.id === 'run' || p.id === 'hive'); state.rain = true; state.city = true;
     state.hiveFloor = (p.id === 'kaneko' || p.id === 'hive') ? 1 : 0;
-    state.policeFloor = p.id === 's5' ? 1 : 0;
+    state.policeFloor = p.id === 's5' ? 1 : p.id === 'ishida' ? 3 : 0;
     routesGrp.visible = state.routes; cityGrp.visible = true;
     state.focusId = p.id;
-    setLight(p.id === 'kurose' ? 'overcast' : 'night');
+    applyCutaway();
+    setLight(['kurose', 'rooftop', 'mara', 'breakfast'].includes(p.id) ? 'overcast' : 'night');
     aimPersp(p.placeCam.pos, p.placeCam.target, p.placeCam.fov);
     renderer.render(scene, cam);
     lastMeta = { w: W, h: H, kind: 'place', id: p.id, name: p.name, scenes: p.scenes, y: p.pos[1], link: p.link, note: p.note };

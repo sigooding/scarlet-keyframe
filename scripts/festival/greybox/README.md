@@ -339,16 +339,64 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   fax), behind-counter officer desk & filing east (blinds toward unbuilt detectives' room), and south doorway
   up to 2F `s6`. Cameras `R1`–`R8`, 5 blocking presets, `s5-{plan,views,over}.jpg` (`s5-plan.jpg` copied to
   `public/film/img/sets/police-reception-night/plan.jpg`). Viewer: `node serve.cjs s5-view.html 4177`.
-- `vera.js` + `vera.html` + `vera-view.html` + `vera-sheets.py`: **Vera's Apartment (3F)** (`nw_s3`–`s4`,
-  `nw_s36`, `nw_s52`–`s53`, `nw_s65`, `nw_song_bad-guy_48`–`53`, `nw_s76_maras_message`, `nw_s78`–`s79`,
-  built 18 Dec 2026). `4.40 × 6.40 m` interior + north laundry balcony + east open-air exterior walkway,
-  `H = 2.48 m`, north-up (`-z`). Modeled on 3F (`y = 5.80 m`) of a narrow 4-storey Showa concrete block
-  directly south of the Chuo viaduct per `s3` script (door plaque `302`; note `s52/541` still shows `502`).
-  North sliding rain window, sideboard/lamp/photo/blue umbrella, CRT TV (`weather`/`news`/`static`/`off`) +
-  green armchair, low table (2 mugs), sofa-bed, inward-swinging east steel entry door, SE white-tile bathroom
-  with pink-water basin (`s53`), and SW wardrobe (wine-red dress, `s65`) + kitchenette. Cameras `V1`–`V8`,
-  7 blocking presets, `dusk`/`night`/`dawn`/`plan` lighting, `vera-{plan,views,over}.jpg` (`vera-plan.jpg`
-  copied to `public/film/img/sets/vera-apartment-day/plan.jpg`). Viewer: `node serve.cjs vera-view.html 4178`.
+- `vera.js` + `vera.html` + `vera-view.html` + `vera-sheets.py`: **Vera's Full Apartment (3F, Unit 302) &
+  4-Storey Showa Block** (`nw_s3`–`s4`, `nw_s36`, `nw_s52`–`s53`, `nw_s65`, `nw_s65_b`,
+  `nw_song_bad-guy_48`–`55`, `nw_s76_maras_message`, `nw_s78`–`s79`, rebuilt to v2 on 18 Dec 2026; `968`
+  meshes). Preserves the exact `world.js` 3F footprint (`4.40 × 6.40 m` clear, `28.2 m²`, `H = 2.48 m`,
+  north-up `-z`, mounted at `(-10.80, 5.80, -52.80)` with `extGrp` hidden in `world.js`). Six zones: north
+  laundry balcony (`0.85 m` deep, wet shirt/towel, AC condenser, `s3/32`), main living/sleeping room (north
+  sliding frosted/clear rain glass, NW louvered sideboard + tripod lamp + `MC-60` answering machine + blinking
+  red LED + `金子` noodle-shop family photo + pale-blue umbrella stand dry `s4`–`s65` / empty `s76`–`s79`, west
+  quilted sofa-bed & tall pale-oak 2-door wardrobe w/ dusty `TOKYO` box & chair `s65/487`, slatted chabudai
+  table w/ 2 mugs / `s79` notebook & letter, NE CRT TV `weather`/`news`/`static`/`off` + olive teak armchair +
+  freestanding cheval dressing mirror `s65/232`, `s65/489` tabletop window mirror), sunken slate-tile genkan
+  entry vestibule (shoes, `s76` single red kitten heel, inward-swinging east steel door `302`, toggleable
+  `502` per `s52/541` drift), SE white-tile bathroom (L/R fixed per `s53/219`: looking south, Vera kneels
+  left/east, Jack sits on toilet right/west, tub + frosted window/transom south, gooseneck bare bulb sconce
+  west, foreground tiled washbasin ledge east holding Vera's wet phone `s53/466`/`539`, pink-water enamel
+  basin center, hinged north wood door), SW compact kitchenette (top-load washer, cream 2-door mini-fridge,
+  stainless sink/2-burner hob, rice cooker, kettle, microwave, lit amber 3F south window w/ drapes), and east
+  open-air 3F walkway (`1.25 m` wide, coir mat + `s78` squared envelope, PS doors, electric meter, high
+  frosted window, fluorescent bulkheads, rusty railing & south half-parapet). Standalone `extGrp` builds the
+  full 4-storey Showa concrete block (1F/2F/4F + roof tank/antenna), west black steel dog-leg switchback
+  stairs, stacked east walkways & corrugated tin rain canopies, offset silver downspout, 3 parked bicycles,
+  wet street, utility poles & draped wires, taller flanking 5F beige blocks, low NE houses, elevated E–W Chuo
+  viaduct + catenary trusses + lit 4-car train, opposite banded apartment block + green streetlamp, and rain.
+  Cameras `V1`–`V12`, 11 blocking presets (`Empty` + 10 story beats), `dusk`/`night`/`dawn`/`plan`/`ext`
+  lighting, 6 sheets `vera-{plan,views,shots,blocking,over,audit}.jpg` (`vera-plan.jpg` copied to
+  `public/film/img/sets/vera-apartment-day/plan.jpg`). Viewer: `node serve.cjs vera-view.html 4178` (linked
+  with `world-view.html`, `boso-view.html`, `inn-view.html`, and `kaneko-new-view.html`).
+- `kaneko-new.js` + `kaneko-new.html` + `kaneko-new-view.html` + `kaneko-new-sheets.py`: **Kaneko's New Noodle
+  Bar (Brick Railway Arch)** (`nw_s100` & alternate `final_scene_new`, built 18 Dec 2026; `566` meshes, `7`
+  `PointLight`s). `5.60 × 5.20 m` clear (`29.1 m²`, `H = 3.15 m`), north-up (`-z`), east-facing (`+x`).
+  Mounted in Tokyo `world.js` under the N–S Yamanote viaduct (*gado-shita* bay `z = -54`) at `(67.00, 0.14,
+  -49.00)` with `extGrp` hidden (`446` kept / `121` pruned). Features the 25-voussoir segmental red-brick arch,
+  procedural vector-stroke `金子` + noodle-bowl wooden sign, corrugated-metal kitchen galley w/ rear shutter,
+  steaming stockpots & silver Showa boombox, walnut counter w/ stools `S1`–`S5` + spare `S6`, east sliding
+  doorway (open north panel w/ 3-panel navy split noren; closed south frosted glass w/ taped menu), high
+  doorway shelf w/ CRT TV (Kurose/Ishida news) & exhaust fan, twin outer chochin lanterns, and standalone
+  3-bay rainy viaduct arcade (`extGrp`). Supports both shipped `s100` and alternate `final_scene_new` endings;
+  documents continuity drifts (`100-01`/`100-05` TV & noren). Cameras `N1`–`N10`, 8 blocking presets,
+  6 sheets `kaneko-new-{plan,views,shots,blocking,over,audit}.jpg` (`kaneko-new-plan.jpg` copied to
+  `public/film/img/sets/kaneko-new-night/plan.jpg`). Viewer: `node serve.cjs kaneko-new-view.html 4177`.
+- `inn.js` + `inn.html` + `inn-view.html` + `inn-sheets.py`: **The Roadside Inn — Standalone Flagship Set**
+  (`s30`–`s49` incl. `nw_cut_inn-raid_01`–`37`, built 18 Dec 2026; `686` meshes, `8` `PointLight`s). Dedicated
+  high-detail companion to the embedded inn in `boso.js`, locked to `public/film/img/roadside/style-sheets/
+  continuity.md` and `loc-*.jpg` (main 2-storey block `10.8 × 9.6 m`, `H1 = 2.75 m`, `H2 = 2.55 m`; rear 1F
+  kitchen ext `6.8 × 3.2 m` to `z = +8.0 m` w/ shallow sloping tin roof & gutter; true north `-z`). Includes
+  pitched gabled front porch, west lean-to shed, individual-bulb half-dead pole sign (NE/left, left column
+  dead, right lit), cold-cyan vending machine + bin (W/right), wet gravel lot w/ 4 black raid sedans + Jack's
+  sedan (dim right headlight), 1F lobby (counter, toggleable intact/shattered keyring cabinet, drink cooler,
+  pink rotary payphone w/ ring glow, baseball CRT that stays ON in blackout, steep stairs, genkan + slippers),
+  1F corridor (pantry door E/left, open stainless kitchen w/ 6 hanging pans & spilled-pan toggle W/right,
+  bolted-open back door), 2F Jack's room (corkboard w/ 12 pinned receipts `34-01`, chabudai lamp, futon, north
+  window), 2F corridor w/ toggleable intact/bullet-riddled shoji wall (W), 2F bath (hinoki tub, wood stool,
+  pale-blue bucket, high swollen frosted window toggle), muddy fenced back yard (cold-blue yard lamp, crooked
+  pale pickup w/ open wooden-slat stake sides & cracked windscreen toggle, intact/smashed X-braced farm gate),
+  3D escape & raid ribbons, and 8 masked SMG gunmen (Mrs. Noda in teal shirt + beige apron per 23 Oct lock).
+  Cameras `I1`–`I12`, 10 blocking presets, 4 lighting modes (`night`/`storm`/`blackout`/`dawn`), 6 sheets
+  `inn-{plan,views,shots,blocking,over,audit}.jpg` (`inn-plan.jpg` replaces the canonical
+  `public/film/img/sets/inn-lobby-night/plan.jpg`). Viewer: `node serve.cjs inn-view.html 4179`.
 - `kurose.js` + `kurose.html` + `kurose-view.html` + `kurose-sheets.py`: **Kurose Development — 40F
   Chairman's Office Penthouse** (`nw_s51` dawn & `nw_s83` day, built 18 Dec 2026). `11.00 × 8.80 m`,
   `H = 3.40 m`, north-up (`-z`). Full-height dark-mullion glass curtain walls on east, south (misty Tokyo
@@ -360,16 +408,26 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   holding the redevelopment model (3 white towers, blue fountain, lawns, tiny figures, removable miniature
   Hive); `s51` brushed-silver tray side table; and SE white orchid. Cameras `K1`–`K8`, 8 blocking presets,
   `day`/`dawn`/`night`/`plan` lighting, `kurose-{plan,views,over}.jpg` (`kurose-plan.jpg` copied to
-  `public/film/img/sets/kurose-office-day/plan.jpg`). Viewer: `node serve.cjs kurose-view.html 4179`.
-- `world.js` + `world-three-shim.js` + `world.html`: **Unified 3D Tokyo World Map — all 12 grey-box sets in
-  one scene** (built 17 Dec 2026, v3 updated 18 Dec 2026). Uses an import-map proxy (`world-three-shim.js`)
-  to load `run.js`, `hotel.js`, `hive.js`, `kaneko.js`, `lane.js`, `bar.js`, `vera.js`, `office.js`,
-  `kurose.js`, `s5.js`, `s6.js`, and `toto.js` directly into **one** Three.js `Scene` with **zero geometry
-  edits** to the prior standalone set files (only a 1-line coordinate comment update in `s5.js`) and a single
-  WebGL context (`6,354` meshes kept / `870` pruned across ground planes, proxy hotel/Hive/Kaneko shells,
-  viaduct ramp overlap, flat `run.js` sheen, lane side-street flanks, and duplicate set rain/skyline boxes;
-  `121` native `PointLight`s + 5 landmark lights pooled into `28` fixed zero-recompile slots with emissive
-  night windows). All 12 sets preserve true compass **north (`-z`, zero rotation)**:
+  `public/film/img/sets/kurose-office-day/plan.jpg`). Updated 18 Dec 2026 w/ denser misty Tokyo skyline +
+  aviation beacons, north-wall cove wash, desk pen tray/wastebasket, brighter bounce, and unified nav links.
+  Viewer: `node serve.cjs kurose-view.html 4181`.
+- `_gb.js` + `set-view.js` + `suite-sheets.py`: shared per-set Three.js 0.187.0 helper kit (instantiates fresh state per module for `world-three-shim.js` compatibility), unified interactive OrbitControls viewer with a 21-viewer quick-switcher dropdown, and universal production-sheet assembler (6 sheets for flagship sets, 4 sheets for companion sets).
+- **9 remaining film sets (added 18 Dec 2026, all mounted live in Tokyo `world.js` v5):**
+  - `ishida.{js,html}` + `ishida-view.html`: **Kanda Police 3F Detectives' Room** (`s7`, `s80`, `s96`, `11.40 × 10.60 m`, `303` meshes, `D1`–`D10`, 6 blocks) mounted atop `s6` (2F) at `(-48.00, 5.80, 82.00)`. 6 sheets `ishida-{plan,views,shots,blocking,over,audit}.jpg`.
+  - `bridge-car.{js,html}` + `bridge-car-view.html`: **Ishida's Car — Under the Expressway** (`nw_s61` / `jack_ishida_new/`, `209` meshes, `C1`–`C10`, 5 blocks) at `(74.20, 0.14, -68.00)`. RHD bottle-green saloon, red 180° windscreen lock (zero back-seat shots), rainwater roof run-off. 6 sheets `bridge-car-*.jpg`.
+  - `yakitori.{js,html}` + `yakitori-view.html`: **Yakitori Stall Under the Tracks** (`nw_s23` meal w/ Jack & Ishida, `251` meshes, `Y1`–`Y8`, 4 blocks) in Yamanote bay `z = -84` at `(67.00, 0.14, -79.00)`. 8 red *chochin* lanterns, red X-leg table, charcoal *shichirin* grill, passing Chuo train. 6 sheets `yakitori-*.jpg`.
+  - `mara.{js,html}` + `mara-view.html`: **Mara's Apartment** (`nw_s14`, `79` meshes, `M1`–`M6`, 4 blocks) on 2F podium `(-19.20, 3.00, -37.50)`. 4 sheets `mara-{plan,views,over,audit}.jpg`.
+  - `ueno.{js,html}` + `ueno-view.html`: **Kato Rental Lockers #114 & Ueno Arches** (`nw_s63`/`s63a`, `108` meshes, `U1`–`U6`, 4 blocks) in Yamanote bay `z = -104` at `(67.00, 0.14, -99.00)`. 4 sheets `ueno-*.jpg`.
+  - `rooftop.{js,html}` + `rooftop-view.html`: **Jack's Building Rooftop** (`nw_s98`, `151` meshes, `RT1`–`RT6`, 4 blocks) directly atop `office.js` at `(18.00, 6.65, -57.50)`. 4 sheets `rooftop-*.jpg`.
+  - `service.{js,html}` + `service-view.html`: **Mara's Memorial Service Room & Rain Lane** (`s97a` / `service_new/`, `130` meshes, `SV1`–`SV6`, 5 blocks) at `(29.00, 0.14, 96.00)`. 4 sheets `service-*.jpg`.
+  - `noodle-arch.{js,html}` + `noodle-arch-view.html`: **All-Night Noodle Counter** (`nw_s22`, `72` meshes, `A1`–`A6`, 2 blocks) in Yamanote bay `z = -94` at `(67.00, 0.14, -89.00)`. 4 sheets `noodle-arch-*.jpg`.
+  - `breakfast.{js,html}` + `breakfast-view.html`: **Tiny Breakfast Counter** (`nw_s25a`, `61` meshes, `BF1`–`BF4`, 2 blocks) at `(47.20, 0.14, -36.00)`. 4 sheets `breakfast-*.jpg`.
+- `world.js` + `world-three-shim.js` + `world.html`: **Unified 3D Tokyo World Map — all 22 grey-box sets in
+  one scene** (built 17 Dec 2026, v4 updated 18 Dec 2026). Uses an import-map proxy (`world-three-shim.js`)
+  to load `run.js`, `hotel.js`, `hive.js`, `kaneko.js`, `kaneko-new.js`, `lane.js`, `bar.js`, `vera.js`,
+  `office.js`, `kurose.js`, `s5.js`, `s6.js`, and `toto.js` directly into **one** Three.js `Scene` and a single
+  WebGL context (`152` native `PointLight`s pooled into `36` fixed zero-recompile slots with emissive
+  night windows and `+17%` boosted night fill). All 22 sets preserve true compass **north (`-z`, zero rotation)**:
   - *Exact 1:1 stitched seams (solid boxes on plan)*: `lane ↔ bar` (Okada's bar door at `x = -48.9, z = -50.1`
     at the **north** end of scene 1's backstreet; `s1` black sedan at the **south** mouth `[-48, 0, -2]`
     facing north); `hotel ↔ run` (`D_STREET` at exact `(-5.20, +0.42, -13.00)`); `kaneko ⊂ hive` (full
@@ -396,15 +454,69 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
     viaduct with 3 animated commuter trains, toggleable upper building crowns/shells & low-profile Tokyo
     filler blocks, and 3D story route ribbons (Vera's ~91 m run, The Hive ~102 m escape, Mara's ambush walk,
     Sakai's lane walk).
-  - *Jobs & sheets*: `plan` (`0–2`), `over` (`0–3`), `places` (`0–11`), `links` (`0–7`). `world-sheets.py`
-    builds `takes/greybox-guides/world-{plan,over,places,links}.jpg` (1.72 MiB total).
+  - *Jobs & sheets*: `plan` (`0`), `over` (`0–3`), `places` (`0–12`), `links` (`0–7`). `world-sheets.py`
+    builds `takes/greybox-guides/world-{plan,over,places,links}.jpg` (v5, 22 sets, 152 native PointLights pooled into 36 live slots, incl. `ishida` 3F above `s6`, `rooftop` above `office`, 4 Yamanote *gado-shita* bays `z = -54/-84/-94/-104`, `bridge-car`, `mara`, `service`, `breakfast`, and `kaneko-new` at
+    `(67.00, 0.14, -49.00)` under Yamanote bay `z = -54` w/ amber dashed link from old Kaneko's, plus Vera v2).
   - *Interactive 3D viewer*: `world-view.html` (served with `node serve.cjs world-view.html 4176`) adds a
     progress-bar loader, `OrbitControls` + WASD/arrow/Q/E fly-through, north compass, overview presets, smooth
-    fly-to buttons & clickable projected 3D pin labels for all 12 places, dynamic world-transformed inside-set
+    fly-to buttons & clickable projected 3D pin labels for all 22 places, dynamic world-transformed inside-set
     cameras, 8 seam & sightline close-ups (including `s1 View S` and `Kurose 40F`), `Night Rain`/`Overcast Day`/
     `Plan Bright` lighting, cutaway/shell/city/route/rain/pin/train toggles, Hive floor-slice (`1F`/`2F`/`3F`/
     `Roof`/`All`) & scene (`s70`/`s71`/`escape`) controls, Police floor toggle (`Split`/`1F s5 Only`/
-    `2F s6 Capped`), per-set visibility checkboxes, standalone viewer shortcuts, and `Save PNG`.
+    `2F s6 Capped`), per-set visibility checkboxes, standalone viewer shortcuts, `Boso Coast ↗` and
+    `Roadside Inn ↗` links, and `Save PNG`.
+- `boso.js` + `boso.html`: **Unified 3D Boso Coast Map — ALL Boso Peninsula locations in one scene**
+  (`nw_s28`–`s35`, `nw_s37`–`s50` incl. `nw_cut_inn-raid_01`–`37`, excl. `nw_s36` Tokyo crosscut, plus `nw_s59`
+  empty-house cutaway). Companion map to Tokyo's `world.js` (added 18 Dec 2026; standalone Three.js scene,
+  `707` meshes, 1 hemisphere + 1 directional + 9 point lights, no shim). True compass north (`-z`), Pacific
+  Ocean east (`+x`), arranged east-to-west along Jack's journey back inland toward Tokyo:
+  - *Fishing Town & Sea Wall (`s28`, `x = +38..+72`)*: Pacific Ocean with animated waves, coastal road & parapet,
+    L-shaped concrete quay terrace (Jack's silver-grey saloon broadside facing east at crest), 11 wide weathered
+    concrete steps descending south to the lower slipway flanked by 4 hauled-up white-and-blue fishing boats with
+    tarps and nets, wet coastal rocks, 5 salt-scoured 1-storey timber houses west, and 1 low fisherman shed east
+    (matching `s28/203` & `s28/uncut-716`).
+  - *Mrs. Sakai's House (`s29`, `s59`, `x = +42.0..+50.0, z = -4.2..+3.4`, H 2.65 m)*: NE genkan, west kitchenette,
+    and 6-tatami main room (looking south per `s29/204`: wide lace-curtain window east/left across lane from shed,
+    central patchwork kotatsu + teapot/cup, muted grey CRT TV against south wall, black-and-gold lacquer *butsudan*
+    altar with gilded inner niche, portrait & Ueno locker No. 114 receipts drawer in SW/right corner; `s59` stage
+    swaps in the tipped teacup and ringing beige landline phone with blinking red LED).
+  - *Country Highway & Black Fields (`s30`, `s50`, `z = -22..-15`)*: rain-slicked 2-lane road (Japan LHT: westbound
+    south lane `z = -16.8`) through bundled dark rice paddies with wooden utility poles, sagging wires, perimeter
+    trees, and a dashed grey divider marking the compressed multi-kilometre inland drive; `s30` stage shows Jack's
+    saloon with one dim headlight approaching the half-dead pole sign on his left.
+  - *Roadside Inn, Lot & Back Yard (`s31`–`s49`, `x = -39.4..-28.6, z = -2.0..+7.6`)*: locked to
+    `public/film/img/roadside/style-sheets/continuity.md` and `loc-*.jpg`. Main 2-storey weathered wood block
+    (`10.8 × 9.6 m`, `H1 = 2.75 m`, `H2 = 2.55 m`, stairwell cutout `x = -32.8..-31.4, z = 1.6..4.6`) plus rear
+    1F kitchen extension (`6.8 × 3.2 m` to `z = +10.8 m`) with shallow sloping corrugated-tin roof & gutter
+    (`z = 11.44 m`). Wet gravel front lot (`x = -48..-20`) with single-pole half-dead vertical box sign at the
+    NE/east lot edge (`x = -22.2, z = -14.2`, screen-left looking south; procedural strokes, no legible signage),
+    unbranded cool white/blue vending machine immediately W/right of the centered sliding-glass entrance, 4 black
+    sedans + Jack's silver sedan (west), and 8 faceless masked SMG gunmen. 1F lobby puts reception counter, keyring
+    case & drink cooler E/left, pink rotary payphone & baseball CRT W/right (stays lit in `blackout`), steep stairs
+    center-back, and west parlour; 1F dark-plank corridor has pantry door E/left (Nodas hide inside), open stainless
+    kitchen W/right, and bolted back door onto the wooden porch step (`s37`). 2F has Jack's NW front room (north
+    window over lot), spare rooms, corridor with dark doors E/left and shoji wall W/right (toggleable gunshot-riddled
+    texture), and cream-tiled 2F bathroom at the south end with deep square wooden tub and high swollen frosted
+    window directly above the 1F sloping tin roof (`s42`–`s43`). Fenced muddy back yard holds the cold-blue yard
+    lamp, crooked pale mud-spattered pickup with wooden-slat bed, toggleable intact/smashed double slatted farm
+    gate (`x = -40.8..-36.2, z = 23.8`), and rutted farm track looping south and west (`x = -59`) back to the
+    highway. Story ribbons trace Jack's drive (amber), `s39`–`s49` raid escape (red), raid entry (cyan), and dashed
+    pink Tokyo phone links north. Continuity drifts vs older shipped stills (`s33/206` 1F bath, `s32/32-00` flipped
+    lobby L/R, `s31/31-00` left vending machine, `s37`/`s49` dark pickup, `nw_s39` 5 vs 8 masked men, tiled vs tin
+    2F roof in `loc-back-yard.jpg`) are noted directly on `boso-plan.jpg`.
+  - *Jobs & sheets*: `plan` (`0` master, `1` inn 1F, `2` inn 2F, `3` sakai/town), `over` (`0–3`), `places`
+    (`0–7`), `links` (`0–7`, film-matched `B1`–`B8`), plus 7 story stages (`s28-29`, `s30`, `s32-37`, `s38-42`,
+    `s43-46`, `s47-49`, `s59`) and 4 lighting modes (`night`, `day`, `blackout`, `plan`). `boso-sheets.py` builds
+    `takes/greybox-guides/boso-{plan,inn-plan,sakai-plan,over,places,links}.jpg`; `boso-sakai-plan.jpg` is
+    copied to `public/film/img/sets/sakai-house-day/plan.jpg` (while `public/film/img/sets/inn-lobby-night/plan.jpg`
+    is now supplied by the standalone flagship `inn-plan.jpg`). Updated 18 Dec 2026 w/ open stake-side pickup
+    rails + mud sills, brighter night lighting, and `Roadside Inn ↗` / `Kaneko's New ↗` links.
+  - *Interactive 3D viewer*: `boso-view.html` (served with `node serve.cjs boso-view.html 4180`) provides
+    `OrbitControls` + WASD/arrow/Q/E fly-through, north compass, overview presets, smooth fly-to buttons &
+    clickable 3D pin labels for all 8 places, 7 story-stage blocking presets, film-matched cameras `B1`–`B8`,
+    inn floor selector (`1F`/`2F`/`Both`, hiding 2F figures in 1F-only cutaway while keeping 1F grounded under 2F),
+    `Night`/`Day`/`Blackout`/`Plan` lighting, roof/route/rain/pin toggles, a `Tokyo Map ↗` link to
+    `world-view.html`, and `Save PNG`.
 - `s6.js` + `s6.html`: **scene 6, the interview room** (b118–b185, 205.21 s). Rebuilt on 16 Dec 2026 from the
   film's own pictures (the user: "improve my version of scene 6 - a 3d map has been made but not very good"):
   - *The room*, measured from the film's wide (b118: its camera 4.8 m from the window wall on the centre line,
@@ -559,6 +671,15 @@ node render.cjs over R/over 0-3 'world.html?w=1280&h=720'
 node render.cjs places R/places 0-11 'world.html?w=540&h=304'
 node render.cjs links R/links 0-7 'world.html?w=540&h=304'
 python3 world-sheets.py R ../../../takes/greybox-guides
+# Unified 3D Boso Coast map (boso.html — s28–s50 + s59): 4 plans, 4 overviews, 8 place checks, 8 film cameras (B1–B8)
+node render.cjs plan R/plan 0 'boso.html?w=1560&h=860' | tee R/plan.log && head -n 1 R/plan.log > R/info.json
+node render.cjs plan R/plan 1 'boso.html?w=740&h=1160'
+node render.cjs plan R/plan 2 'boso.html?w=990&h=1160'
+node render.cjs plan R/plan 3 'boso.html?w=880&h=980'
+node render.cjs over R/over 0-3 'boso.html?w=960&h=540'
+node render.cjs places R/places 0-7 'boso.html?w=720&h=405'
+node render.cjs links R/links 0-7 'boso.html?w=720&h=405'
+python3 boso-sheets.py R ../../../takes/greybox-guides
 ```
 In a cloud session `render.cjs` uses the pre-installed Chromium at `/opt/pw-browsers/chromium`.
 

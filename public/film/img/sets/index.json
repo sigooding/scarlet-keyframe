@@ -1,402 +1,402 @@
 [
- {
-  "file": "vera-apartment-day/wide.jpg",
-  "place": "vera-apartment-day",
-  "slugline": "INT. VERA'S APARTMENT - CONTINUOUS",
-  "view": "wide",
-  "scenes": [
-   "nw_s4",
-   "nw_s52",
-   "nw_s79"
-  ],
-  "sources": [
-   "public/film/img/s4/33-the-apartment.jpg",
-   "public/film/img/s4/386-at-the-window.jpg"
-  ],
-  "prompt": "Reference 1 provides Vera's apartment exactly: same camera, framing, grey daylight through rain-streaked window. Take out every person. Keep table, old boxy television, smartphone, curtains, frosted window. Add nothing new. Note: this wide came out the same as the reverse; flagged for redo."
- },
- {
-  "file": "vera-apartment-day/reverse.jpg",
-  "place": "vera-apartment-day",
-  "slugline": "INT. VERA'S APARTMENT - CONTINUOUS",
-  "view": "reverse",
-  "scenes": [
-   "nw_s4",
-   "nw_s52",
-   "nw_s79"
-  ],
-  "sources": [
-   "public/film/img/s4/386-at-the-window.jpg",
-   "public/film/img/s4/33-the-apartment.jpg"
-  ],
-  "prompt": "Reference 1 provides the reverse view of Vera's apartment exactly. Take out every person. Keep window, curtains, television, low table. Add nothing new."
- },
- {
-  "file": "jack-office-night/wide.jpg",
-  "place": "jack-office-night",
-  "slugline": "INT. JACK'S OFFICE - NIGHT",
-  "view": "wide",
-  "scenes": [
-   "nw_s10",
-   "nw_s11",
-   "nw_s18"
-  ],
-  "sources": [
-   "public/film/img/s10/164-depends-whos-calling.jpg",
-   "public/film/img/s11/249-the-line.jpg"
-  ],
-  "prompt": "Reference 1 provides Jack's office at night exactly. Take out every person. Keep green banker's lamp, rotary phone, wooden desk, filing cabinet, small television. Add nothing new."
- },
- {
-  "file": "jack-office-night/reverse.jpg",
-  "place": "jack-office-night",
-  "slugline": "INT. JACK'S OFFICE - NIGHT",
-  "view": "reverse",
-  "scenes": [
-   "nw_s10",
-   "nw_s11",
-   "nw_s18"
-  ],
-  "sources": [
-   "public/film/img/s11/249-the-line.jpg",
-   "public/film/img/s10/164-depends-whos-calling.jpg"
-  ],
-  "prompt": "Reference 1 provides the reverse view of Jack's office at night exactly. Take out every person. Keep green banker's lamp, rotary phone, wooden desk. Note: this reverse came out the same framing as the wide; flagged for redo."
- },
- {
-  "file": "police-interview-night/wide.jpg",
-  "place": "police-interview-night",
-  "slugline": "INT. POLICE STATION, INTERVIEW ROOM - MOMENTS LATER",
-  "view": "wide",
-  "scenes": [
-   "nw_s6"
-  ],
-  "sources": [
-   "public/film/img/s6/51-the-interview-room.jpg",
-   "public/film/img/s6_picks/55-i-speak-japanese-v1.jpg"
-  ],
-  "prompt": "Reference 1 provides the police interview room exactly. Take out every person. Keep table, two chairs, frosted window with rain. Add nothing new."
- },
- {
-  "file": "police-interview-night/reverse.jpg",
-  "place": "police-interview-night",
-  "slugline": "INT. POLICE STATION, INTERVIEW ROOM - MOMENTS LATER",
-  "view": "reverse",
-  "scenes": [
-   "nw_s6"
-  ],
-  "sources": [
-   "public/film/img/s6_picks/55-i-speak-japanese-v1.jpg",
-   "public/film/img/s6/51-the-interview-room.jpg"
-  ],
-  "prompt": "Reference 1 provides the reverse view of the police interview room exactly. Take out every person. Keep table, chairs, frosted window with rain. Note: this reverse came out the same as the wide; flagged for redo."
- },
- {
-  "file": "inn-lobby-night/wide.jpg",
-  "place": "inn-lobby-night",
-  "slugline": "INT. ROADSIDE INN, LOBBY - NIGHT",
-  "view": "wide",
-  "scenes": [
-   "nw_s32",
-   "nw_s35",
-   "nw_s36"
-  ],
-  "sources": [
-   "public/film/img/s32/32-00-the-faded-lobby.jpg"
-  ],
-  "prompt": "Edit the provided image. Change: take every person out of the room: the grey-haired woman in the apron behind the reception counter, and the man in the chair with his back to us watching the small television (the empty chair stays). Fill where they were with the counter, wall, doorway and floor. Keep the pink payphone, the key board with its hanging room keys, both old televisions, the steep wooden staircase at the back, the counter, the beige armchairs. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."
- },
- {
-  "file": "inn-stairs-night/up.jpg",
-  "place": "inn-stairs-night",
-  "slugline": "INT. ROADSIDE INN, STAIRS - NIGHT",
-  "view": "up",
-  "scenes": [
-   "nw_s32"
-  ],
-  "sources": [
-   "public/film/img/s32/171-upstairs-at-the-end.jpg"
-  ],
-  "prompt": "Edit the provided image. Change: take both people off the staircase (the grey-haired woman in the green jacket and apron, and the man in the dark coat). Fill where they stood with the empty wooden steps, the handrail and the pale walls up to the landing. Keep the narrow steep wooden staircase, the handrail, the small round lamp at the top. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."
- },
- {
-  "file": "inn-corridor-night/wide.jpg",
-  "place": "inn-corridor-night",
-  "slugline": "INT. ROADSIDE INN, GROUND-FLOOR CORRIDOR - NIGHT",
-  "view": "wide",
-  "scenes": [
-   "nw_s33",
-   "nw_s37"
-  ],
-  "sources": [
-   "public/film/img/s33/458-the-back-door-sticks.jpg"
-  ],
-  "prompt": "Edit the provided image. Change: take both people out of the corridor (the grey-haired woman in the green jacket and apron, and the man in the dark coat holding a bag). Fill where they stood with the empty corridor. Keep the frosted-glass sliding doors on the left, the open kitchen on the right with its hanging pots, steel counters and steel back door, the rain on the window at the far end, the small lamp, the ceiling lamp. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."
- },
- {
-  "file": "inn-bath-night/wide.jpg",
-  "place": "inn-bath-night",
-  "slugline": "INT. ROADSIDE INN, BATHROOM - NIGHT",
-  "view": "wide",
-  "scenes": [
-   "nw_s33"
-  ],
-  "sources": [
-   "public/film/img/s33/206-the-window-swollen-shut.jpg"
-  ],
-  "prompt": "Edit the provided image. Change: take both people out (the grey-haired woman holding the door handle, and the man in the dark coat in the doorway). Fill where they stood with the open wooden door, the doorway and the corridor beyond, with the kitchen's pots and steel back door visible through it. Keep the old cream tiles stained with age, the square wooden bathtub with steam rising, the small frosted window swollen shut, the tap and pipe. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."
- },
- {
-  "file": "inn-room-night/wide.jpg",
-  "place": "inn-room-night",
-  "slugline": "INT. ROADSIDE INN, JACK'S ROOM - NIGHT",
-  "view": "wide",
-  "scenes": [
-   "nw_s34"
-  ],
-  "sources": [
-   "public/film/img/s34/172-twenty-years-of-januaries.jpg"
-  ],
-  "prompt": "Edit the provided image. Change: take the man in the white shirt sitting cross-legged at the low table out of the room. Fill where he sat with the tatami floor, the low table's edge and the futon behind. Keep the tatami room, the low table with the old paper receipts, the table lamp, the folded white futon, the sliding paper and wardrobe doors, the window with rain running down the glass, the dark coat on the floor. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."
- },
- {
-  "file": "inn-back-porch-night/wide.jpg",
-  "place": "inn-back-porch-night",
-  "slugline": "EXT. ROADSIDE INN, BACK PORCH - NIGHT (RAIN)",
-  "view": "wide",
-  "scenes": [
-   "nw_s37"
-  ],
-  "sources": [
-   "public/film/img/s37/460-parked-crooked.jpg"
-  ],
-  "prompt": "Edit the provided image. Change: take both people out (the man in the long dark coat in the kitchen doorway, and the old woman in the green jacket and apron sitting on the step smoking). Fill where they were with the empty doorway, the kitchen behind it, the wooden porch boards and the step. Keep the kitchen doorway with its shelves and pots in warm light, the roof edge with rain pouring off it, the heavy rain falling, the muddy yard with puddles shining, the old dark pickup truck parked crooked, the wooden fence and gate, the street lamp, the cold blue night. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."
- },
- {
-  "file": "vera-apartment-night/wide.jpg",
-  "place": "vera-apartment-night",
-  "slugline": "INT. VERA'S APARTMENT - NIGHT",
-  "view": "wide",
-  "scenes": [
-   "nw_s36"
-  ],
-  "sources": [
-   "public/film/img/s36/208-come-back-safe-anyway.jpg"
-  ],
-  "prompt": "Nano Banana 3 edit of the board of nw_b762 (Vera on the floor against the bed, on the phone): take Vera out and keep the dark flat at night, the bed, the big window with the cold blue night and rain on the glass. Came out a little wider than the board. Made 12 Dec 2026 for the inn's phone call; not used there (the user: use Vera's own board as the reference)."
- },
- {
-  "file": "backstreet-kanda-night/north.jpg",
-  "place": "backstreet-kanda-night",
-  "slugline": "EXT. BACKSTREET, KANDA - NIGHT",
-  "view": "north",
-  "scenes": [
-   "nw_s1",
-   "nw_s12"
-  ],
-  "sources": [
-   "public/film/img/s1/01-backstreet.jpg"
-  ],
-  "prompt": "The board itself, already empty: looking north up the lane from the road. Barbershop left (west), vending machine on the right-hand corner, the bar's glow at the far end."
- },
- {
-  "file": "backstreet-kanda-night/south.jpg",
-  "place": "backstreet-kanda-night",
-  "slugline": "EXT. BACKSTREET, KANDA - NIGHT",
-  "view": "south",
-  "scenes": [
-   "nw_s1",
-   "nw_s12"
-  ],
-  "sources": [
-   "public/film/img/s1/383-the-empty-lane.jpg"
-  ],
-  "prompt": "The board itself, already empty: looking south down the lane to the road and the pedestrian crossing. Barbershop right, vending machine left."
- },
- {
-  "file": "backstreet-kanda-night/aerial.jpg",
-  "place": "backstreet-kanda-night",
-  "slugline": "EXT. BACKSTREET, KANDA - NIGHT",
-  "view": "aerial",
-  "scenes": [
-   "nw_s1",
-   "nw_s12"
-  ],
-  "sources": [
-   "backstreet-kanda-night/north.jpg",
-   "backstreet-kanda-night/south.jpg",
-   "backstreet-kanda-night/plan.jpg"
-  ],
-  "prompt": "Nano Banana 3, made 13 Dec 2026 as the picture map of the lane for HappyWan: a high angle from a third-floor window on the east side down the whole empty lane. The road and crossing along the bottom, the barbershop (blue awning, pole, scooter, yellow crates) on the left near the road, the vending machine on the right-hand corner, the bar's amber glow at the far end. Rain, wet street."
- },
- {
-  "file": "backstreet-kanda-night/plan.jpg",
-  "place": "backstreet-kanda-night",
-  "slugline": "EXT. BACKSTREET, KANDA - NIGHT",
-  "view": "plan",
-  "scenes": [
-   "nw_s1"
-  ],
-  "sources": [],
-  "prompt": "Drawn plan (not generated), north up: where everything is, where each person moves in scene 1, and the four camera positions. For planning; not given to video models as a shot."
- },
- {
-  "file": "small-bar-night/in.jpg",
-  "place": "small-bar-night",
-  "slugline": "INT. SMALL BAR, KANDA - NIGHT",
-  "view": "in",
-  "scenes": [
-   "nw_s2",
-   "nw_s64"
-  ],
-  "sources": [
-   "takes/greybox-guides/bar-V1-in-night.jpg",
-   "public/film/img/s2_new2/style-sheets/location-current-bar.jpg"
-  ],
-  "prompt": "GPT Image 2.5 Sunburst, 1K, high, 675 credits (15 Dec 2026). Reference 1, the 3D model of this bar from this camera, gives the camera, perspective and where everything is; Reference 2, the bar as it looks in the film, gives the materials, colours, light and film grain. The empty bar at 12:45 at night in the rain, from just inside the street door looking in: the counter of dark polished wood on the left with a brass foot rail, the back bar's three lit shelves of whisky, shochu and sake bottles, the handwritten menu tags along the top, a small radio; six oxblood-red stools; the window wall on the right with rain running down, two small tables with chairs, a coat on a hook; at the far end a small CRT television high in the left corner, switched on, the end of the counter with its lifting flap, beer crates behind it, and the noren doorway to the back room right of centre; beams, a duct and three pendant lamps; damp dark boards. Only the room's own lamps and the blue rain light; nobody in the bar. Colours then matched to the film's scene 2 frames (scripts/festival/greybox/colour_match.py)."
- },
- {
-  "file": "small-bar-night/plan.jpg",
-  "place": "small-bar-night",
-  "slugline": "INT. SMALL BAR, KANDA",
-  "view": "plan",
-  "scenes": [
-   "nw_s2",
-   "nw_s8",
-   "nw_s27a",
-   "nw_s64",
-   "nw_s81"
-  ],
-  "sources": [],
-  "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/bar.js, north to the right: every item labelled, the ten set cameras, sizes and the rules (the mirror law, the flap, the gate and the gap at the far end). For planning; not given to video models as a shot."
- },
- {
-  "file": "kaneko-counter-day/plan.jpg",
-  "place": "kaneko-counter-day",
-  "slugline": "INT. THE HIVE - KANEKO'S NOODLE COUNTER",
-  "view": "plan",
-  "scenes": [
-   "nw_s16",
-   "nw_s17",
-   "nw_s19",
-   "nw_s55",
-   "nw_s56",
-   "nw_s58",
-   "nw_s69",
-   "nw_song_raid_03",
-   "nw_song_raid_04",
-   "nw_song_raid_05",
-   "nw_song_raid_06",
-   "nw_song_raid_07",
-   "nw_song_raid_08",
-   "nw_song_raid_09"
-  ],
-  "sources": [],
-  "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/kaneko.js, north up: Kaneko's noodle counter stall (west, 4.30 x 3.10 m) and the adjoining storeroom (east, 2.65 x 3.60 m) across a 0.10 m partition wall on the ground floor of The Hive. Labels every fixture, the straight 3.42 m counter and six stools (1-6, highlighting stool 3), both distinct curtained doorways (faded linen to storeroom; dark indigo noren to rear passage and stairs up by the dentist), the 12 set cameras V1-V12, the scene 57 peek sightline and the four locked spatial rules. Shared with the midnight half-shutter and raid states. For planning; not given to video models as a shot."
- },
- {
-  "file": "kaneko-storeroom-night/plan.jpg",
-  "place": "kaneko-storeroom-night",
-  "slugline": "INT. THE HIVE - KANEKO'S STOREROOM",
-  "view": "plan",
-  "scenes": [
-   "nw_s20",
-   "nw_s20_b",
-   "nw_s20_c",
-   "nw_s25",
-   "nw_s57",
-   "nw_s60",
-   "nw_s68",
-   "nw_s84"
-  ],
-  "sources": [],
-  "prompt": "Same drawn north-up plan as kaneko-counter-day/plan.jpg (not generated), from scripts/festival/greybox/kaneko.js: windowless 2.65 x 3.60 m storeroom east of the counter stall, solid plywood north wall (no door), blind south wall to the front Hive passage, single west-wall faded-linen curtain entrance, futon (flat s17-s68, folded s84), vegetable crates with negi, taped sketches and stacked flour sacks east/NE. For planning; not given to video models as a shot."
- },
- {
-  "file": "hotel-lounge-night/plan.jpg",
-  "place": "hotel-lounge-night",
-  "slugline": "INT. / EXT. OLD HOTEL BY THE STATION - LOUNGE, LOBBY & STREET (NIGHT, RAIN)",
-  "view": "plan",
-  "scenes": [
-   "nw_s66",
-   "nw_s72",
-   "nw_song_bad-guy_01",
-   "nw_song_bad-guy_02",
-   "nw_song_bad-guy_03",
-   "nw_song_bad-guy_04",
-   "nw_song_bad-guy_05",
-   "nw_song_bad-guy_06",
-   "nw_song_bad-guy_07",
-   "nw_song_bad-guy_08",
-   "nw_song_bad-guy_43"
-  ],
-  "sources": [],
-    "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/hotel.js, north up: three connected zones on a north-east corner plot reconciled from loc-hotel.jpg (3-panel triptych), s66-s75 stills, and director notes (s66/492 east seating bay & 1176 west-wall piano). Hotel lounge bar west (10.60 x 7.30 m, expanded +3.30 m east of bar for GRP E seating bay, H 3.05 m with 3.42 m coffered tray, taupe patterned carpet, olive-sage walls, 3-bay west rain window + 2-bay north rain window behind GRP E, solid south wall, straight 4.30 m fluted walnut bar with closed east L-return and 5 oxblood stools — stool 3 Vera, stool 4 pale-blue umbrella — upright piano rotated 90 deg flush against the west wall, frosted D_STAFF to dim back-of-house staff pantry, fluted walnut clock pier, backlit bottle shrine, seating groups A-F), east threshold at x = +6.40 (olive wall w/ mirror, dark fluted walnut pier, white-lily pedestal, open brass-glass double doors D_LOUNGE swinging east w/ doormat inside, open 4-post brass cone-cap stanchion rail), marble lobby pulled east (5.60 x 7.30 m, H 3.35 m, elevator doors & NE alcove north, fluted walnut reception desk with 3 dome lamps & pigeonhole key rack east, grand brass-glass D_STREET south with sidelights, transom & flanking palms), and rusticated grey stone street entrance south (2 wet stone steps down to sidewalk y = -0.28 m, 3-panel amber marquee canopy, asphalt road y = -0.42 m). Includes cameras V1-V12, the continuous V11 umbrella-to-exit sightline and the four locked spatial rules. For planning; not given to video models as a shot."
- },
- {
-  "file": "toto-shimbun-day/plan.jpg",
-  "place": "toto-shimbun-day",
-  "slugline": "INT. TOTO SHIMBUN NEWSROOM - DAY (RAIN)",
-  "view": "plan",
-  "scenes": [
-   "nw_s53a",
-   "nw_s82",
-   "nw_s82a"
-  ],
-  "sources": [],
-  "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/toto.js, north up: four connected upper-floor NW-corner zones (5th/6th floor, rain, H 2.90 m) anchored on public/film/img/s82/new-empty-newsroom.jpg and reconciled from s53a, s82 and s82a stills. Newsroom bullpen centre (8.80 x 9.60 m, 14 steel shima desks across POD NW 4, POD NE 4 including Kondo's cleared empty desk, POD SW 4 and POD SE 2 flanking a 1.56 m central aisle, west rain-streaked windows, 3 evenly spaced south-facing ceiling TVs — News W, Weather C, Baseball E — with dark rear housings in reverses, wall clock, map, D_EAST and glazed east corridor partition), SE copy station (2-desk POD SE opening a 1.55 m walkway to the photocopier and corkboard on the east wall, giving a direct V10 sightline NNW through the glass partition to Jack inside during s82a while cropped out of V1), Harada's full-width glass office north (8.80 x 3.60 m, 5-bay aluminium-and-glass partition with adjustable blinds and inward E-hinged D_OFFICE, 4-bay backlit north rain-blinds window, 2-bay west rain window, bookcase and archival side table, executive desk at (0, -5.60) facing N-S with procedural kanji nameplate facing south, Kondo photo, cassette player/notebook and card, plus x = 0 180-degree line keeping V7/V8/V9 east so visitor is always screen left and Harada always screen right), east corridor (2.40 m wide, stairwell door to downstairs safe north), and interior south elevator lobby (2.40 m deep, elevator doors south, D_ENTRY double glass doors with Toto Shimbun kanji on the west leaf and no street raindrops). Includes cameras V1-V12, the V10 sightline, compass, scale bar and the four locked spatial rules. For planning; not given to video models as a shot."
- },
- {
-  "file": "vera-run-night/plan.jpg",
-  "place": "vera-run-night",
-  "slugline": "EXT. STATION AVENUE, CROSSING, VIADUCT ROAD & THE HIVE LINK - NIGHT (RAIN)",
-  "view": "plan",
-  "scenes": [
-   "nw_song_bad-guy_07",
-   "nw_song_bad-guy_08",
-   "nw_song_bad-guy_09",
-   "nw_song_bad-guy_10",
-   "nw_song_bad-guy_11",
-   "nw_song_bad-guy_12",
-   "nw_song_bad-guy_13",
-   "nw_song_bad-guy_14",
-   "nw_song_bad-guy_15",
-   "nw_song_bad-guy_16",
-   "nw_song_bad-guy_17",
-   "nw_song_bad-guy_18",
-   "nw_song_bad-guy_19",
-   "nw_song_bad-guy_20",
-   "nw_song_bad-guy_21",
-   "nw_song_bad-guy_22",
-   "nw_song_bad-guy_23",
-   "nw_song_bad-guy_24",
-   "nw_song_bad-guy_25",
-   "nw_song_bad-guy_26",
-   "nw_song_bad-guy_27",
-   "nw_song_bad-guy_28",
-   "nw_song_bad-guy_29",
-   "nw_song_bad-guy_30",
-   "nw_song_bad-guy_31",
-   "nw_song_bad-guy_32",
-   "nw_song_bad-guy_33",
-   "nw_song_bad-guy_34",
-   "nw_song_bad-guy_35",
-   "nw_song_bad-guy_36",
-   "nw_song_bad-guy_37",
-   "nw_song_bad-guy_38",
-   "nw_song_bad-guy_39",
-   "nw_song_bad-guy_40",
-   "nw_song_bad-guy_41",
-   "nw_song_bad-guy_42",
-   "nw_song_bad-guy_44",
-   "nw_song_bad-guy_45",
-   "nw_song_bad-guy_46",
-   "nw_song_bad-guy_47"
-  ],
-  "sources": [],
-  "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/run.js, north up: continuous ~91 m L-shaped night-rain exterior district route linking hotel.js (D_STREET translated by (-5.20, +0.42, -13.00) to x = 4.0, z = -8.8) via Station Avenue, the 4-way signalised crossing and Viaduct Road to The Hive service road (hive-service-road-plan.jpg). Reconciles loc-the-route.jpg, loc-hotel.jpg, hive-exterior-night.jpg, hive-service-road-plan.jpg and s73-s75/vera_run_new stills while clearly marking invented connecting blocks (south-side cool-cyan office blocks, exact block lengths, recessed vacant lot x = 34..47.5 z = 28.5..48 giving V9/V10 camera setback, connecting closed garages z = 48..64, east konbini, and 3 pale shutter bays matching s74/73 & 20 m separation vs 2 in s74/74). Shows Vera's red run path, lost right red heel at (59.95, 0.02, 5.95), Jack's dashed cyan path north from The Hive, dashed gold 180-degree axis at x = 58.6 (V8-V11 stay west: Vera screen left, Jack screen right), cameras V1-V12, compass, 20 m scale bar and the four locked spatial rules. For planning; not given to video models as a shot."
- },
- {
+  {
+    "file": "vera-apartment-day/wide.jpg",
+    "place": "vera-apartment-day",
+    "slugline": "INT. VERA'S APARTMENT - CONTINUOUS",
+    "view": "wide",
+    "scenes": [
+      "nw_s4",
+      "nw_s52",
+      "nw_s79"
+    ],
+    "sources": [
+      "public/film/img/s4/33-the-apartment.jpg",
+      "public/film/img/s4/386-at-the-window.jpg"
+    ],
+    "prompt": "Reference 1 provides Vera's apartment exactly: same camera, framing, grey daylight through rain-streaked window. Take out every person. Keep table, old boxy television, smartphone, curtains, frosted window. Add nothing new. Note: this wide came out the same as the reverse; flagged for redo."
+  },
+  {
+    "file": "vera-apartment-day/reverse.jpg",
+    "place": "vera-apartment-day",
+    "slugline": "INT. VERA'S APARTMENT - CONTINUOUS",
+    "view": "reverse",
+    "scenes": [
+      "nw_s4",
+      "nw_s52",
+      "nw_s79"
+    ],
+    "sources": [
+      "public/film/img/s4/386-at-the-window.jpg",
+      "public/film/img/s4/33-the-apartment.jpg"
+    ],
+    "prompt": "Reference 1 provides the reverse view of Vera's apartment exactly. Take out every person. Keep window, curtains, television, low table. Add nothing new."
+  },
+  {
+    "file": "jack-office-night/wide.jpg",
+    "place": "jack-office-night",
+    "slugline": "INT. JACK'S OFFICE - NIGHT",
+    "view": "wide",
+    "scenes": [
+      "nw_s10",
+      "nw_s11",
+      "nw_s18"
+    ],
+    "sources": [
+      "public/film/img/s10/164-depends-whos-calling.jpg",
+      "public/film/img/s11/249-the-line.jpg"
+    ],
+    "prompt": "Reference 1 provides Jack's office at night exactly. Take out every person. Keep green banker's lamp, rotary phone, wooden desk, filing cabinet, small television. Add nothing new."
+  },
+  {
+    "file": "jack-office-night/reverse.jpg",
+    "place": "jack-office-night",
+    "slugline": "INT. JACK'S OFFICE - NIGHT",
+    "view": "reverse",
+    "scenes": [
+      "nw_s10",
+      "nw_s11",
+      "nw_s18"
+    ],
+    "sources": [
+      "public/film/img/s11/249-the-line.jpg",
+      "public/film/img/s10/164-depends-whos-calling.jpg"
+    ],
+    "prompt": "Reference 1 provides the reverse view of Jack's office at night exactly. Take out every person. Keep green banker's lamp, rotary phone, wooden desk. Note: this reverse came out the same framing as the wide; flagged for redo."
+  },
+  {
+    "file": "police-interview-night/wide.jpg",
+    "place": "police-interview-night",
+    "slugline": "INT. POLICE STATION, INTERVIEW ROOM - MOMENTS LATER",
+    "view": "wide",
+    "scenes": [
+      "nw_s6"
+    ],
+    "sources": [
+      "public/film/img/s6/51-the-interview-room.jpg",
+      "public/film/img/s6_picks/55-i-speak-japanese-v1.jpg"
+    ],
+    "prompt": "Reference 1 provides the police interview room exactly. Take out every person. Keep table, two chairs, frosted window with rain. Add nothing new."
+  },
+  {
+    "file": "police-interview-night/reverse.jpg",
+    "place": "police-interview-night",
+    "slugline": "INT. POLICE STATION, INTERVIEW ROOM - MOMENTS LATER",
+    "view": "reverse",
+    "scenes": [
+      "nw_s6"
+    ],
+    "sources": [
+      "public/film/img/s6_picks/55-i-speak-japanese-v1.jpg",
+      "public/film/img/s6/51-the-interview-room.jpg"
+    ],
+    "prompt": "Reference 1 provides the reverse view of the police interview room exactly. Take out every person. Keep table, chairs, frosted window with rain. Note: this reverse came out the same as the wide; flagged for redo."
+  },
+  {
+    "file": "inn-lobby-night/wide.jpg",
+    "place": "inn-lobby-night",
+    "slugline": "INT. ROADSIDE INN, LOBBY - NIGHT",
+    "view": "wide",
+    "scenes": [
+      "nw_s32",
+      "nw_s35",
+      "nw_s36"
+    ],
+    "sources": [
+      "public/film/img/s32/32-00-the-faded-lobby.jpg"
+    ],
+    "prompt": "Edit the provided image. Change: take every person out of the room: the grey-haired woman in the apron behind the reception counter, and the man in the chair with his back to us watching the small television (the empty chair stays). Fill where they were with the counter, wall, doorway and floor. Keep the pink payphone, the key board with its hanging room keys, both old televisions, the steep wooden staircase at the back, the counter, the beige armchairs. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."
+  },
+  {
+    "file": "inn-stairs-night/up.jpg",
+    "place": "inn-stairs-night",
+    "slugline": "INT. ROADSIDE INN, STAIRS - NIGHT",
+    "view": "up",
+    "scenes": [
+      "nw_s32"
+    ],
+    "sources": [
+      "public/film/img/s32/171-upstairs-at-the-end.jpg"
+    ],
+    "prompt": "Edit the provided image. Change: take both people off the staircase (the grey-haired woman in the green jacket and apron, and the man in the dark coat). Fill where they stood with the empty wooden steps, the handrail and the pale walls up to the landing. Keep the narrow steep wooden staircase, the handrail, the small round lamp at the top. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."
+  },
+  {
+    "file": "inn-corridor-night/wide.jpg",
+    "place": "inn-corridor-night",
+    "slugline": "INT. ROADSIDE INN, GROUND-FLOOR CORRIDOR - NIGHT",
+    "view": "wide",
+    "scenes": [
+      "nw_s33",
+      "nw_s37"
+    ],
+    "sources": [
+      "public/film/img/s33/458-the-back-door-sticks.jpg"
+    ],
+    "prompt": "Edit the provided image. Change: take both people out of the corridor (the grey-haired woman in the green jacket and apron, and the man in the dark coat holding a bag). Fill where they stood with the empty corridor. Keep the frosted-glass sliding doors on the left, the open kitchen on the right with its hanging pots, steel counters and steel back door, the rain on the window at the far end, the small lamp, the ceiling lamp. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."
+  },
+  {
+    "file": "inn-bath-night/wide.jpg",
+    "place": "inn-bath-night",
+    "slugline": "INT. ROADSIDE INN, BATHROOM - NIGHT",
+    "view": "wide",
+    "scenes": [
+      "nw_s33"
+    ],
+    "sources": [
+      "public/film/img/s33/206-the-window-swollen-shut.jpg"
+    ],
+    "prompt": "Edit the provided image. Change: take both people out (the grey-haired woman holding the door handle, and the man in the dark coat in the doorway). Fill where they stood with the open wooden door, the doorway and the corridor beyond, with the kitchen's pots and steel back door visible through it. Keep the old cream tiles stained with age, the square wooden bathtub with steam rising, the small frosted window swollen shut, the tap and pipe. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."
+  },
+  {
+    "file": "inn-room-night/wide.jpg",
+    "place": "inn-room-night",
+    "slugline": "INT. ROADSIDE INN, JACK'S ROOM - NIGHT",
+    "view": "wide",
+    "scenes": [
+      "nw_s34"
+    ],
+    "sources": [
+      "public/film/img/s34/172-twenty-years-of-januaries.jpg"
+    ],
+    "prompt": "Edit the provided image. Change: take the man in the white shirt sitting cross-legged at the low table out of the room. Fill where he sat with the tatami floor, the low table's edge and the futon behind. Keep the tatami room, the low table with the old paper receipts, the table lamp, the folded white futon, the sliding paper and wardrobe doors, the window with rain running down the glass, the dark coat on the floor. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."
+  },
+  {
+    "file": "inn-back-porch-night/wide.jpg",
+    "place": "inn-back-porch-night",
+    "slugline": "EXT. ROADSIDE INN, BACK PORCH - NIGHT (RAIN)",
+    "view": "wide",
+    "scenes": [
+      "nw_s37"
+    ],
+    "sources": [
+      "public/film/img/s37/460-parked-crooked.jpg"
+    ],
+    "prompt": "Edit the provided image. Change: take both people out (the man in the long dark coat in the kitchen doorway, and the old woman in the green jacket and apron sitting on the step smoking). Fill where they were with the empty doorway, the kitchen behind it, the wooden porch boards and the step. Keep the kitchen doorway with its shelves and pots in warm light, the roof edge with rain pouring off it, the heavy rain falling, the muddy yard with puddles shining, the old dark pickup truck parked crooked, the wooden fence and gate, the street lamp, the cold blue night. Keep exactly the same: the camera position, framing and perspective, every object, the light, the colours and the shadows. Add nothing new. Do not change the input aspect ratio. Match the original image seamlessly."
+  },
+  {
+    "file": "vera-apartment-night/wide.jpg",
+    "place": "vera-apartment-night",
+    "slugline": "INT. VERA'S APARTMENT - NIGHT",
+    "view": "wide",
+    "scenes": [
+      "nw_s36"
+    ],
+    "sources": [
+      "public/film/img/s36/208-come-back-safe-anyway.jpg"
+    ],
+    "prompt": "Nano Banana 3 edit of the board of nw_b762 (Vera on the floor against the bed, on the phone): take Vera out and keep the dark flat at night, the bed, the big window with the cold blue night and rain on the glass. Came out a little wider than the board. Made 12 Dec 2026 for the inn's phone call; not used there (the user: use Vera's own board as the reference)."
+  },
+  {
+    "file": "backstreet-kanda-night/north.jpg",
+    "place": "backstreet-kanda-night",
+    "slugline": "EXT. BACKSTREET, KANDA - NIGHT",
+    "view": "north",
+    "scenes": [
+      "nw_s1",
+      "nw_s12"
+    ],
+    "sources": [
+      "public/film/img/s1/01-backstreet.jpg"
+    ],
+    "prompt": "The board itself, already empty: looking north up the lane from the road. Barbershop left (west), vending machine on the right-hand corner, the bar's glow at the far end."
+  },
+  {
+    "file": "backstreet-kanda-night/south.jpg",
+    "place": "backstreet-kanda-night",
+    "slugline": "EXT. BACKSTREET, KANDA - NIGHT",
+    "view": "south",
+    "scenes": [
+      "nw_s1",
+      "nw_s12"
+    ],
+    "sources": [
+      "public/film/img/s1/383-the-empty-lane.jpg"
+    ],
+    "prompt": "The board itself, already empty: looking south down the lane to the road and the pedestrian crossing. Barbershop right, vending machine left."
+  },
+  {
+    "file": "backstreet-kanda-night/aerial.jpg",
+    "place": "backstreet-kanda-night",
+    "slugline": "EXT. BACKSTREET, KANDA - NIGHT",
+    "view": "aerial",
+    "scenes": [
+      "nw_s1",
+      "nw_s12"
+    ],
+    "sources": [
+      "public/film/img/sets/backstreet-kanda-night/north.jpg",
+      "public/film/img/sets/backstreet-kanda-night/south.jpg",
+      "public/film/img/sets/backstreet-kanda-night/plan.jpg"
+    ],
+    "prompt": "Nano Banana 3, made 13 Dec 2026 as the picture map of the lane for HappyWan: a high angle from a third-floor window on the east side down the whole empty lane. The road and crossing along the bottom, the barbershop (blue awning, pole, scooter, yellow crates) on the left near the road, the vending machine on the right-hand corner, the bar's amber glow at the far end. Rain, wet street."
+  },
+  {
+    "file": "backstreet-kanda-night/plan.jpg",
+    "place": "backstreet-kanda-night",
+    "slugline": "EXT. BACKSTREET, KANDA - NIGHT",
+    "view": "plan",
+    "scenes": [
+      "nw_s1"
+    ],
+    "sources": [],
+    "prompt": "Drawn plan (not generated), north up: where everything is, where each person moves in scene 1, and the four camera positions. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "small-bar-night/in.jpg",
+    "place": "small-bar-night",
+    "slugline": "INT. SMALL BAR, KANDA - NIGHT",
+    "view": "in",
+    "scenes": [
+      "nw_s2",
+      "nw_s64"
+    ],
+    "sources": [
+      "takes/greybox-guides/bar-V1-in-night.jpg",
+      "public/film/img/s2_new2/style-sheets/location-current-bar.jpg"
+    ],
+    "prompt": "GPT Image 2.5 Sunburst, 1K, high, 675 credits (15 Dec 2026). Reference 1, the 3D model of this bar from this camera, gives the camera, perspective and where everything is; Reference 2, the bar as it looks in the film, gives the materials, colours, light and film grain. The empty bar at 12:45 at night in the rain, from just inside the street door looking in: the counter of dark polished wood on the left with a brass foot rail, the back bar's three lit shelves of whisky, shochu and sake bottles, the handwritten menu tags along the top, a small radio; six oxblood-red stools; the window wall on the right with rain running down, two small tables with chairs, a coat on a hook; at the far end a small CRT television high in the left corner, switched on, the end of the counter with its lifting flap, beer crates behind it, and the noren doorway to the back room right of centre; beams, a duct and three pendant lamps; damp dark boards. Only the room's own lamps and the blue rain light; nobody in the bar. Colours then matched to the film's scene 2 frames (scripts/festival/greybox/colour_match.py)."
+  },
+  {
+    "file": "small-bar-night/plan.jpg",
+    "place": "small-bar-night",
+    "slugline": "INT. SMALL BAR, KANDA",
+    "view": "plan",
+    "scenes": [
+      "nw_s2",
+      "nw_s8",
+      "nw_s27a",
+      "nw_s64",
+      "nw_s81"
+    ],
+    "sources": [],
+    "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/bar.js, north to the right: every item labelled, the ten set cameras, sizes and the rules (the mirror law, the flap, the gate and the gap at the far end). For planning; not given to video models as a shot."
+  },
+  {
+    "file": "kaneko-counter-day/plan.jpg",
+    "place": "kaneko-counter-day",
+    "slugline": "INT. THE HIVE - KANEKO'S NOODLE COUNTER",
+    "view": "plan",
+    "scenes": [
+      "nw_s16",
+      "nw_s17",
+      "nw_s19",
+      "nw_s55",
+      "nw_s56",
+      "nw_s58",
+      "nw_s69",
+      "nw_song_raid_03",
+      "nw_song_raid_04",
+      "nw_song_raid_05",
+      "nw_song_raid_06",
+      "nw_song_raid_07",
+      "nw_song_raid_08",
+      "nw_song_raid_09"
+    ],
+    "sources": [],
+    "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/kaneko.js, north up: Kaneko's noodle counter stall (west, 4.30 x 3.10 m) and the adjoining storeroom (east, 2.65 x 3.60 m) across a 0.10 m partition wall on the ground floor of The Hive. Labels every fixture, the straight 3.42 m counter and six stools (1-6, highlighting stool 3), both distinct curtained doorways (faded linen to storeroom; dark indigo noren to rear passage and stairs up by the dentist), the 12 set cameras V1-V12, the scene 57 peek sightline and the four locked spatial rules. Shared with the midnight half-shutter and raid states. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "kaneko-storeroom-night/plan.jpg",
+    "place": "kaneko-storeroom-night",
+    "slugline": "INT. THE HIVE - KANEKO'S STOREROOM",
+    "view": "plan",
+    "scenes": [
+      "nw_s20",
+      "nw_s20_b",
+      "nw_s20_c",
+      "nw_s25",
+      "nw_s57",
+      "nw_s60",
+      "nw_s68",
+      "nw_s84"
+    ],
+    "sources": [],
+    "prompt": "Same drawn north-up plan as kaneko-counter-day/plan.jpg (not generated), from scripts/festival/greybox/kaneko.js: windowless 2.65 x 3.60 m storeroom east of the counter stall, solid plywood north wall (no door), blind south wall to the front Hive passage, single west-wall faded-linen curtain entrance, futon (flat s17-s68, folded s84), vegetable crates with negi, taped sketches and stacked flour sacks east/NE. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "hotel-lounge-night/plan.jpg",
+    "place": "hotel-lounge-night",
+    "slugline": "INT. / EXT. OLD HOTEL BY THE STATION - LOUNGE, LOBBY & STREET (NIGHT, RAIN)",
+    "view": "plan",
+    "scenes": [
+      "nw_s66",
+      "nw_s72",
+      "nw_song_bad-guy_01",
+      "nw_song_bad-guy_02",
+      "nw_song_bad-guy_03",
+      "nw_song_bad-guy_04",
+      "nw_song_bad-guy_05",
+      "nw_song_bad-guy_06",
+      "nw_song_bad-guy_07",
+      "nw_song_bad-guy_08",
+      "nw_song_bad-guy_43"
+    ],
+    "sources": [],
+    "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/hotel.js, north up: three connected zones on a north-east corner plot reconciled from loc-hotel.jpg (3-panel triptych), s66-s75 stills, and director notes (s66/492 east seating bay & 1176 west-wall piano). Hotel lounge bar west (10.60 x 7.30 m, expanded +3.30 m east of bar for GRP E seating bay, H 3.05 m with 3.42 m coffered tray, taupe patterned carpet, olive-sage walls, 3-bay west rain window + 2-bay north rain window behind GRP E, solid south wall, straight 4.30 m fluted walnut bar with closed east L-return and 5 oxblood stools \u2014 stool 3 Vera, stool 4 pale-blue umbrella \u2014 upright piano rotated 90 deg flush against the west wall, frosted D_STAFF to dim back-of-house staff pantry, fluted walnut clock pier, backlit bottle shrine, seating groups A-F), east threshold at x = +6.40 (olive wall w/ mirror, dark fluted walnut pier, white-lily pedestal, open brass-glass double doors D_LOUNGE swinging east w/ doormat inside, open 4-post brass cone-cap stanchion rail), marble lobby pulled east (5.60 x 7.30 m, H 3.35 m, elevator doors & NE alcove north, fluted walnut reception desk with 3 dome lamps & pigeonhole key rack east, grand brass-glass D_STREET south with sidelights, transom & flanking palms), and rusticated grey stone street entrance south (2 wet stone steps down to sidewalk y = -0.28 m, 3-panel amber marquee canopy, asphalt road y = -0.42 m). Includes cameras V1-V12, the continuous V11 umbrella-to-exit sightline and the four locked spatial rules. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "toto-shimbun-day/plan.jpg",
+    "place": "toto-shimbun-day",
+    "slugline": "INT. TOTO SHIMBUN NEWSROOM - DAY (RAIN)",
+    "view": "plan",
+    "scenes": [
+      "nw_s53a",
+      "nw_s82",
+      "nw_s82a"
+    ],
+    "sources": [],
+    "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/toto.js, north up: four connected upper-floor NW-corner zones (5th/6th floor, rain, H 2.90 m) anchored on public/film/img/s82/new-empty-newsroom.jpg and reconciled from s53a, s82 and s82a stills. Newsroom bullpen centre (8.80 x 9.60 m, 14 steel shima desks across POD NW 4, POD NE 4 including Kondo's cleared empty desk, POD SW 4 and POD SE 2 flanking a 1.56 m central aisle, west rain-streaked windows, 3 evenly spaced south-facing ceiling TVs \u2014 News W, Weather C, Baseball E \u2014 with dark rear housings in reverses, wall clock, map, D_EAST and glazed east corridor partition), SE copy station (2-desk POD SE opening a 1.55 m walkway to the photocopier and corkboard on the east wall, giving a direct V10 sightline NNW through the glass partition to Jack inside during s82a while cropped out of V1), Harada's full-width glass office north (8.80 x 3.60 m, 5-bay aluminium-and-glass partition with adjustable blinds and inward E-hinged D_OFFICE, 4-bay backlit north rain-blinds window, 2-bay west rain window, bookcase and archival side table, executive desk at (0, -5.60) facing N-S with procedural kanji nameplate facing south, Kondo photo, cassette player/notebook and card, plus x = 0 180-degree line keeping V7/V8/V9 east so visitor is always screen left and Harada always screen right), east corridor (2.40 m wide, stairwell door to downstairs safe north), and interior south elevator lobby (2.40 m deep, elevator doors south, D_ENTRY double glass doors with Toto Shimbun kanji on the west leaf and no street raindrops). Includes cameras V1-V12, the V10 sightline, compass, scale bar and the four locked spatial rules. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "vera-run-night/plan.jpg",
+    "place": "vera-run-night",
+    "slugline": "EXT. STATION AVENUE, CROSSING, VIADUCT ROAD & THE HIVE LINK - NIGHT (RAIN)",
+    "view": "plan",
+    "scenes": [
+      "nw_song_bad-guy_07",
+      "nw_song_bad-guy_08",
+      "nw_song_bad-guy_09",
+      "nw_song_bad-guy_10",
+      "nw_song_bad-guy_11",
+      "nw_song_bad-guy_12",
+      "nw_song_bad-guy_13",
+      "nw_song_bad-guy_14",
+      "nw_song_bad-guy_15",
+      "nw_song_bad-guy_16",
+      "nw_song_bad-guy_17",
+      "nw_song_bad-guy_18",
+      "nw_song_bad-guy_19",
+      "nw_song_bad-guy_20",
+      "nw_song_bad-guy_21",
+      "nw_song_bad-guy_22",
+      "nw_song_bad-guy_23",
+      "nw_song_bad-guy_24",
+      "nw_song_bad-guy_25",
+      "nw_song_bad-guy_26",
+      "nw_song_bad-guy_27",
+      "nw_song_bad-guy_28",
+      "nw_song_bad-guy_29",
+      "nw_song_bad-guy_30",
+      "nw_song_bad-guy_31",
+      "nw_song_bad-guy_32",
+      "nw_song_bad-guy_33",
+      "nw_song_bad-guy_34",
+      "nw_song_bad-guy_35",
+      "nw_song_bad-guy_36",
+      "nw_song_bad-guy_37",
+      "nw_song_bad-guy_38",
+      "nw_song_bad-guy_39",
+      "nw_song_bad-guy_40",
+      "nw_song_bad-guy_41",
+      "nw_song_bad-guy_42",
+      "nw_song_bad-guy_44",
+      "nw_song_bad-guy_45",
+      "nw_song_bad-guy_46",
+      "nw_song_bad-guy_47"
+    ],
+    "sources": [],
+    "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/run.js, north up: continuous ~91 m L-shaped night-rain exterior district route linking hotel.js (D_STREET translated by (-5.20, +0.42, -13.00) to x = 4.0, z = -8.8) via Station Avenue, the 4-way signalised crossing and Viaduct Road to The Hive service road (hive-service-road-plan.jpg). Reconciles loc-the-route.jpg, loc-hotel.jpg, hive-exterior-night.jpg, hive-service-road-plan.jpg and s73-s75/vera_run_new stills while clearly marking invented connecting blocks (south-side cool-cyan office blocks, exact block lengths, recessed vacant lot x = 34..47.5 z = 28.5..48 giving V9/V10 camera setback, connecting closed garages z = 48..64, east konbini, and 3 pale shutter bays matching s74/73 & 20 m separation vs 2 in s74/74). Shows Vera's red run path, lost right red heel at (59.95, 0.02, 5.95), Jack's dashed cyan path north from The Hive, dashed gold 180-degree axis at x = 58.6 (V8-V11 stay west: Vera screen left, Jack screen right), cameras V1-V12, compass, 20 m scale bar and the four locked spatial rules. For planning; not given to video models as a shot."
+  },
+  {
     "file": "hive-escape-night/plan.jpg",
     "place": "hive-escape-night",
     "slugline": "INT. / EXT. THE HIVE - 1F PASSAGES, CARPARK, MARA'S DEATH & ESCAPE - NIGHT (RAIN)",
@@ -410,113 +410,361 @@
       "nw_s70",
       "nw_s71",
       "nw_song_raid_01",
-   "nw_song_raid_02",
-   "nw_song_raid_03",
-   "nw_song_raid_04",
-   "nw_song_raid_05",
-   "nw_song_raid_06",
-   "nw_song_raid_07",
-   "nw_song_raid_08",
-   "nw_song_raid_09",
-   "nw_song_raid_10",
-   "nw_song_raid_11",
-   "nw_song_raid_12",
-   "nw_song_raid_13",
-   "nw_song_raid_14",
-   "nw_song_raid_15",
-   "nw_song_raid_16",
-   "nw_song_raid_17",
-   "nw_song_raid_18",
-   "nw_song_raid_19",
-   "nw_song_raid_20",
-   "nw_song_raid_21",
-   "nw_song_raid_22",
-   "nw_song_raid_23",
-   "nw_song_raid_24",
-   "nw_song_raid_25",
-   "nw_song_raid_26",
-   "nw_song_raid_27",
-   "nw_song_raid_28",
-   "nw_song_raid_29",
-   "nw_song_raid_30",
-   "nw_song_raid_31",
-   "nw_song_raid_32",
-   "nw_song_raid_33",
-   "nw_song_raid_34",
-   "nw_song_raid_35"
-  ],
-  "sources": [],
-  "prompt": "Drawn 2-panel blueprint (not generated, 1958x1638), from the unified grey-box model scripts/festival/greybox/hive.js, pairing a north-up 1F + full under-viaduct carpark master plan (left) with a north-facing vertical cross-section clipped at z <= -9.6 m (right): reconciles hive-service-road-plan.jpg, hive-passages-roof.jpg, hive-section.jpg, hive-exterior-night.jpg, kaneko.js, run.js, thehiveescape/style-sheets/continuity.md, and s15-s16, s67-s71, and s85-s92 stills (FH = 2.80 m). Kaneko's straight 3.42 m counter + 6 stools + alarm pipe + NE indigo noren + storeroom (x = 1.4..8.45, z = -3.6..0.0, matching kaneko.js), the 1F radio repairman's shop + rusty main breaker switch (x = 1.4..6.75, z = -10.4..-5.0, door opening west onto the 1F central passage under the red radio sign, matching s16/186, s69/236, s71/238, s87/124 and hive-passages-roof.jpg), an invented narrow 1F rear bypass corridor (x = 6.75..8.45), the bolted back door (x = 8.45, z = -11.6), the 1F open-lightwell T-junction where Mara dies (s71), and the opposite 1F West Tower rooms (old woman, family flat / father w/ bat, and curtained dentist's chair by the main stairwell) all share 1F. Upper storeys hold the ~102 m s85-s92 escape route (2F N->S sweep + invented west interior wooden stair x = -13.6..-12.0; 3F S->N sweep + wet plank at z = -10.8 directly above Mara's 1F death spot + pipe gallery + exit room; hero iron fire ladder at z = -6.0; 3 interior East Annex floors + 4F roof deck vs hive-section.jpg's 4 storeys; 7-storey West Tower crown to 19.6 m). East service road (x = 8.45..14.8) and under-viaduct carpark (x = 14.8..24.8) show dumpster north of door, 10 m halfway stop, 20 m angled grey sedan with open rear-left door facing south under sodium lamp, shooter between pillars (x = 17.3, z = -21.0), closed garages, red 8:52 clock sign, lit booth far north, and viaduct deck at y = 8.6..10.2 m (raised vs run.js's 4.65..6.25 m). Shows cyan s69-s71 Mara path, red s85-s92 escape path, dashed amber 4-man pursuit path, cameras H1-H12, 10 m scale bar, compass, reconciliation notes, and the four locked spatial rules. For planning; not given to video models as a shot."
- },
- {
-  "file": "police-reception-night/plan.jpg",
-  "place": "police-reception-night",
-  "slugline": "INT. POLICE STATION, FRONT COUNTER - NIGHT",
-  "view": "plan",
-  "scenes": [
-   "nw_s5",
-   "nw_s93",
-   "nw_s94"
-  ],
-  "sources": [
-   "public/film/img/s5/43-the-front-counter.jpg",
-   "public/film/img/s5/50-she-waits.jpg",
-   "public/film/img/s93/93-00-down-the-steps.jpg"
-  ],
-  "prompt": "Drawn north-up 1F floor plan (not generated, 1868x1160) from scripts/festival/greybox/s5.js: Kanda Police Station 1F front counter reception (8.80 x 6.40 m, H 2.86 m), seated 1:1 directly beneath the 2F s6 interview room at world (-45.80, 0.14, 77.20) on Precinct Ave (relocated far SW, two blocks from s1 lane). Locks green-teal linoleum lobby west with wooden bench, north double sliding frosted-glass doors (x = -48.0 world, exterior steps and glowing red police globe lamp), 5-bay glazed partition along x = 0.0 (wanted/crime-watch posters, open intake hatch under 10:39 clock running 1 min fast, MARA VOSS intake monitor + beige fax), behind-counter officer desk & filing east (blinds toward unbuilt detectives' room), and south doorway up to 2F s6 stairs. Shows cameras R1-R8 and 2 m scale bar. For planning; not given to video models as a shot."
- },
- {
-  "file": "vera-apartment-day/plan.jpg",
-  "place": "vera-apartment-day",
-  "slugline": "INT. VERA'S APARTMENT - CONTINUOUS",
-  "view": "plan",
-  "scenes": [
-   "nw_s3",
-   "nw_s4",
-   "nw_s36",
-   "nw_s52",
-   "nw_s53",
-   "nw_s65",
-   "nw_song_bad-guy_48",
-   "nw_song_bad-guy_49",
-   "nw_song_bad-guy_50",
-   "nw_song_bad-guy_51",
-   "nw_song_bad-guy_52",
-   "nw_song_bad-guy_53",
-   "nw_s76_maras_message",
-   "nw_s78",
-   "nw_s79"
-  ],
-  "sources": [
-   "public/film/img/s3/29-veras-building.jpg",
-   "public/film/img/s4/33-the-apartment.jpg",
-   "public/film/img/s36/208-the-call.jpg",
-   "public/film/img/s52/218-the-door.jpg",
-   "public/film/img/s53/219-pink-water.jpg",
-   "public/film/img/s65/232-the-red-dress.jpg"
-  ],
-  "prompt": "Drawn north-up 3F floor plan (not generated, 1868x1160) from scripts/festival/greybox/vera.js: Vera's Apartment (4.40 x 6.40 m interior + north laundry balcony + east open-air exterior walkway, H 2.48 m), mounted on 3F (y = 5.80 m) of a narrow 4-storey Showa concrete block directly south of the E-W Chuo elevated viaduct at world (-10.80, 5.80, -52.80). Locks north sliding frosted/clear rain window, NW sideboard/lamp/photo/blue umbrella, NE CRT TV + green armchair, central low table (2 cold mugs) on rug, west sofa-bed, inward-swinging east steel entry door (labelled unit 302 per s3 script; s52/541 door plaque reads 502), SE white-tile bathroom with tub/toilet/pink-water basin (s53), and SW wardrobe (wine-red dress, s65) + kitchenette. Shows cameras V1-V8 and 2 m scale bar. For planning; not given to video models as a shot."
- },
- {
-  "file": "kurose-office-day/plan.jpg",
-  "place": "kurose-office-day",
-  "slugline": "INT. CHAIRMAN'S OFFICE, KUROSE DEVELOPMENT - DAY",
-  "view": "plan",
-  "scenes": [
-   "nw_s51",
-   "nw_s83"
-  ],
-  "sources": [
-   "public/film/img/retakes_2026_10_20/310-the-model-at-dawn-r1.jpg",
-   "public/film/img/retakes_2026_10_20/311-the-hand-on-the-model-r1.jpg",
-   "public/film/img/retakes_2026_10_20/style-sheets/kurose-plaza-model.jpg",
-   "public/film/img/s83/109-the-fortieth-floor.jpg",
-   "public/film/img/s83/110-very-expensive.jpg",
-   "public/film/img/s83/112-every-page.jpg",
-   "public/film/img/s83/113-very-clean.jpg",
-   "public/film/img/s83/114-follow-her.jpg",
-   "public/film/img/s83/515-he-pours-her-tea-himself.jpg"
-  ],
-  "prompt": "Drawn north-up 40F penthouse floor plan (not generated, 1868x1160) from scripts/festival/greybox/kurose.js: Kurose Development Chairman's Office (11.00 x 8.80 m, H 3.40 m), mounted atop the newer glass curtain-wall Kurose HQ highrise north of the E-W Chuo viaduct at compressed world (30.00, 26.00, -88.00) overlooking Kanda and The Hive due south. Locks full-height dark-mullion glass curtain walls on east, south (Tokyo Tower due south, s83/113) and west; solid dark-walnut north wall with double entry doors at x = +2.20 m (so Vera passes the scale model exiting) and credenza + ink-wash art west; SW-centre dark-walnut executive desk with subtle glass overlay, cast-iron tetsubin teapot, teacup, intercom phone and toggleable cash envelope (Kurose west facing east, Vera east facing west; note s83/317 has continuity drift to a glass desk with reversed sides); SE cantilevered taupe stone plinth with clear glass vitrine holding the redevelopment model (3 white towers, blue fountain, lawns, tiny figures, removable miniature Hive); s51 brushed-silver tray side table; and SE white orchid. Shows cameras K1-K8 and 2 m scale bar. For planning; not given to video models as a shot."
- }
+      "nw_song_raid_02",
+      "nw_song_raid_03",
+      "nw_song_raid_04",
+      "nw_song_raid_05",
+      "nw_song_raid_06",
+      "nw_song_raid_07",
+      "nw_song_raid_08",
+      "nw_song_raid_09",
+      "nw_song_raid_10",
+      "nw_song_raid_11",
+      "nw_song_raid_12",
+      "nw_song_raid_13",
+      "nw_song_raid_14",
+      "nw_song_raid_15",
+      "nw_song_raid_16",
+      "nw_song_raid_17",
+      "nw_song_raid_18",
+      "nw_song_raid_19",
+      "nw_song_raid_20",
+      "nw_song_raid_21",
+      "nw_song_raid_22",
+      "nw_song_raid_23",
+      "nw_song_raid_24",
+      "nw_song_raid_25",
+      "nw_song_raid_26",
+      "nw_song_raid_27",
+      "nw_song_raid_28",
+      "nw_song_raid_29",
+      "nw_song_raid_30",
+      "nw_song_raid_31",
+      "nw_song_raid_32",
+      "nw_song_raid_33",
+      "nw_song_raid_34",
+      "nw_song_raid_35"
+    ],
+    "sources": [],
+    "prompt": "Drawn 2-panel blueprint (not generated, 1958x1638), from the unified grey-box model scripts/festival/greybox/hive.js, pairing a north-up 1F + full under-viaduct carpark master plan (left) with a north-facing vertical cross-section clipped at z <= -9.6 m (right): reconciles hive-service-road-plan.jpg, hive-passages-roof.jpg, hive-section.jpg, hive-exterior-night.jpg, kaneko.js, run.js, thehiveescape/style-sheets/continuity.md, and s15-s16, s67-s71, and s85-s92 stills (FH = 2.80 m). Kaneko's straight 3.42 m counter + 6 stools + alarm pipe + NE indigo noren + storeroom (x = 1.4..8.45, z = -3.6..0.0, matching kaneko.js), the 1F radio repairman's shop + rusty main breaker switch (x = 1.4..6.75, z = -10.4..-5.0, door opening west onto the 1F central passage under the red radio sign, matching s16/186, s69/236, s71/238, s87/124 and hive-passages-roof.jpg), an invented narrow 1F rear bypass corridor (x = 6.75..8.45), the bolted back door (x = 8.45, z = -11.6), the 1F open-lightwell T-junction where Mara dies (s71), and the opposite 1F West Tower rooms (old woman, family flat / father w/ bat, and curtained dentist's chair by the main stairwell) all share 1F. Upper storeys hold the ~102 m s85-s92 escape route (2F N->S sweep + invented west interior wooden stair x = -13.6..-12.0; 3F S->N sweep + wet plank at z = -10.8 directly above Mara's 1F death spot + pipe gallery + exit room; hero iron fire ladder at z = -6.0; 3 interior East Annex floors + 4F roof deck vs hive-section.jpg's 4 storeys; 7-storey West Tower crown to 19.6 m). East service road (x = 8.45..14.8) and under-viaduct carpark (x = 14.8..24.8) show dumpster north of door, 10 m halfway stop, 20 m angled grey sedan with open rear-left door facing south under sodium lamp, shooter between pillars (x = 17.3, z = -21.0), closed garages, red 8:52 clock sign, lit booth far north, and viaduct deck at y = 8.6..10.2 m (raised vs run.js's 4.65..6.25 m). Shows cyan s69-s71 Mara path, red s85-s92 escape path, dashed amber 4-man pursuit path, cameras H1-H12, 10 m scale bar, compass, reconciliation notes, and the four locked spatial rules. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "police-reception-night/plan.jpg",
+    "place": "police-reception-night",
+    "slugline": "INT. POLICE STATION, FRONT COUNTER - NIGHT",
+    "view": "plan",
+    "scenes": [
+      "nw_s5",
+      "nw_s93",
+      "nw_s94"
+    ],
+    "sources": [
+      "public/film/img/s5/43-the-front-counter.jpg",
+      "public/film/img/s5/50-someone-will-be-right-with-you.jpg",
+      "public/film/img/s93/93-00-down-the-steps.jpg"
+    ],
+    "prompt": "Drawn north-up 1F floor plan (not generated, 1868x1160) from scripts/festival/greybox/s5.js: Kanda Police Station 1F front counter reception (8.80 x 6.40 m, H 2.86 m), seated 1:1 directly beneath the 2F s6 interview room at world (-45.80, 0.14, 77.20) on Precinct Ave (relocated far SW, two blocks from s1 lane). Locks green-teal linoleum lobby west with wooden bench, north double sliding frosted-glass doors (x = -48.0 world, exterior steps and glowing red police globe lamp), 5-bay glazed partition along x = 0.0 (wanted/crime-watch posters, open intake hatch under 10:39 clock running 1 min fast, MARA VOSS intake monitor + beige fax), behind-counter officer desk & filing east (blinds toward unbuilt detectives' room), and south doorway up to 2F s6 stairs. Shows cameras R1-R8 and 2 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "vera-apartment-day/plan.jpg",
+    "place": "vera-apartment-day",
+    "slugline": "INT. VERA'S APARTMENT - CONTINUOUS",
+    "view": "plan",
+    "scenes": [
+      "nw_s3",
+      "nw_s4",
+      "nw_s36",
+      "nw_s52",
+      "nw_s53",
+      "nw_s65",
+      "nw_s65_b",
+      "nw_song_bad-guy_48",
+      "nw_song_bad-guy_49",
+      "nw_song_bad-guy_50",
+      "nw_song_bad-guy_51",
+      "nw_song_bad-guy_52",
+      "nw_song_bad-guy_53",
+      "nw_song_bad-guy_54",
+      "nw_song_bad-guy_55",
+      "nw_s76_maras_message",
+      "nw_s78",
+      "nw_s79"
+    ],
+    "sources": [
+      "public/film/img/s3/29-apartment-block.jpg",
+      "public/film/img/s4/33-the-apartment.jpg",
+      "public/film/img/s36/208-come-back-safe-anyway.jpg",
+      "public/film/img/s52/218-she-pulls-him-in.jpg",
+      "public/film/img/s53/219-pink-water.jpg",
+      "public/film/img/s65/232-the-wine-red-dress.jpg",
+      "public/film/img/s65/487-the-top-of-the-wardrobe.jpg",
+      "public/film/img/s78/1307-jack-knocks-once.jpg",
+      "public/film/img/s79/91-grey-light.jpg"
+    ],
+    "prompt": "Drawn north-up 3F floor plan (not generated, 1638x1122) from scripts/festival/greybox/vera.js v2: Vera's Full Apartment (4.40 x 6.40 m clear, 28.2 m2, + 0.85 m north laundry balcony + 1.25 m east open-air exterior walkway, H 2.48 m), mounted on 3F (y = 5.80 m) of a narrow 4-storey Showa concrete block directly south of the E-W Chuo elevated viaduct at world (-10.80, 5.80, -52.80). Locks 6 zones: north balcony, main room (north sliding frosted/clear rain glass, NW sideboard/tripod lamp/MC-60 answerphone/family photo/pale-blue umbrella stand dry s4-s65 & empty s76-s79, west quilted sofa-bed & tall pale-oak wardrobe w/ TOKYO box, slatted low table w/ 2 mugs & s79 notebook, NE CRT TV + olive teak armchair + cheval dressing mirror), sunken genkan entry vestibule (inward-swinging east steel door unit 302 per s3 script; s52/541 reads 502), SE white-tile bathroom (fixed s53/219 L/R: Vera kneels left/east, Jack sits toilet right/west, tub + frosted window south, foreground phone ledge east, pink-water basin center, hinged north wood door), SW kitchenette (washer, mini-fridge, stainless sink/hob, rice cooker, kettle, microwave, lit amber 3F south window), and east 3F walkway. Shows cameras V1-V12, dimension bars, continuity notes, compass, and 2 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "kurose-office-day/plan.jpg",
+    "place": "kurose-office-day",
+    "slugline": "INT. CHAIRMAN'S OFFICE, KUROSE DEVELOPMENT - DAY",
+    "view": "plan",
+    "scenes": [
+      "nw_s51",
+      "nw_s83"
+    ],
+    "sources": [
+      "public/film/img/retakes_2026_10_20/310-the-model-at-dawn-r1.jpg",
+      "public/film/img/retakes_2026_10_20/311-the-hand-on-the-model-r1.jpg",
+      "public/film/img/retakes_2026_10_20/style-sheets/kurose-plaza-model.jpg",
+      "public/film/img/s83/109-the-fortieth-floor.jpg",
+      "public/film/img/s83/110-very-expensive.jpg",
+      "public/film/img/s83/112-every-page.jpg",
+      "public/film/img/s83/113-very-clean.jpg",
+      "public/film/img/s83/114-follow-her.jpg",
+      "public/film/img/s83/515-he-pours-her-tea-himself.jpg"
+    ],
+    "prompt": "Drawn north-up 40F penthouse floor plan (not generated, 1868x1160) from scripts/festival/greybox/kurose.js: Kurose Development Chairman's Office (11.00 x 8.80 m, H 3.40 m), mounted atop the newer glass curtain-wall Kurose HQ highrise north of the E-W Chuo viaduct at compressed world (30.00, 26.00, -88.00) overlooking Kanda and The Hive due south. Locks full-height dark-mullion glass curtain walls on east, south (Tokyo Tower due south, s83/113) and west; solid dark-walnut north wall with double entry doors at x = +2.20 m (so Vera passes the scale model exiting) and credenza + ink-wash art west; SW-centre dark-walnut executive desk with subtle glass overlay, cast-iron tetsubin teapot, teacup, intercom phone and toggleable cash envelope (Kurose west facing east, Vera east facing west; note s83/317 has continuity drift to a glass desk with reversed sides); SE cantilevered taupe stone plinth with clear glass vitrine holding the redevelopment model (3 white towers, blue fountain, lawns, tiny figures, removable miniature Hive); s51 brushed-silver tray side table; and SE white orchid. Shows cameras K1-K8 and 2 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "inn-lobby-night/plan.jpg",
+    "place": "inn-lobby-night",
+    "slugline": "INT. / EXT. ROADSIDE INN - 1F, 2F, GRAVEL LOT & BACK YARD - NIGHT (RAIN)",
+    "view": "plan",
+    "scenes": [
+      "nw_s31",
+      "nw_s32",
+      "nw_s33",
+      "nw_s34",
+      "nw_s35",
+      "nw_s37",
+      "nw_s38",
+      "nw_cut_inn-raid_01",
+      "nw_cut_inn-raid_02",
+      "nw_cut_inn-raid_03",
+      "nw_cut_inn-raid_04",
+      "nw_cut_inn-raid_05",
+      "nw_cut_inn-raid_06",
+      "nw_cut_inn-raid_07",
+      "nw_cut_inn-raid_08",
+      "nw_cut_inn-raid_09",
+      "nw_cut_inn-raid_10",
+      "nw_cut_inn-raid_11",
+      "nw_cut_inn-raid_12",
+      "nw_cut_inn-raid_13",
+      "nw_cut_inn-raid_14",
+      "nw_cut_inn-raid_15",
+      "nw_cut_inn-raid_16",
+      "nw_cut_inn-raid_17",
+      "nw_cut_inn-raid_18",
+      "nw_cut_inn-raid_19",
+      "nw_cut_inn-raid_20",
+      "nw_cut_inn-raid_21",
+      "nw_cut_inn-raid_22",
+      "nw_cut_inn-raid_23",
+      "nw_cut_inn-raid_24",
+      "nw_cut_inn-raid_25",
+      "nw_cut_inn-raid_26",
+      "nw_cut_inn-raid_27",
+      "nw_cut_inn-raid_28",
+      "nw_cut_inn-raid_29",
+      "nw_cut_inn-raid_30",
+      "nw_cut_inn-raid_31",
+      "nw_cut_inn-raid_32",
+      "nw_cut_inn-raid_33",
+      "nw_cut_inn-raid_34",
+      "nw_cut_inn-raid_35",
+      "nw_cut_inn-raid_36",
+      "nw_cut_inn-raid_37"
+    ],
+    "sources": [
+      "public/film/img/roadside/style-sheets/continuity.md",
+      "public/film/img/roadside/style-sheets/loc-inn-front.jpg",
+      "public/film/img/roadside/style-sheets/loc-lobby.jpg",
+      "public/film/img/roadside/style-sheets/loc-corridor-kitchen.jpg",
+      "public/film/img/roadside/style-sheets/loc-upstairs-bath.jpg",
+      "public/film/img/roadside/style-sheets/loc-back-yard.jpg"
+    ],
+    "prompt": "Drawn 2-panel 1:1 architectural floor plan (not generated, 1968x1381) from standalone flagship scripts/festival/greybox/inn.js, pairing north-up 1F + wet gravel front lot + muddy back yard (left, y = 0.00 m) with 2F + sloping 1F tin kitchen roof (right, y = 2.75 m). Locked to public/film/img/roadside/style-sheets/continuity.md and loc-*.jpg (main block 10.8 x 9.6 m, H1 = 2.75 m, H2 = 2.55 m; rear 1F kitchen extension 6.8 x 3.2 m to z = +10.8 m). 1F: front gravel lot (single-pole half-dead vertical sign at NE/east lot edge, screen-left looking south; unbranded cool white/blue vending machine immediately W/right of centered sliding-glass entrance; 4 black sedans + Jack silver-grey sedan west), lobby (reception counter + keyring case + drink cooler E/left; pink rotary payphone + baseball CRT W/right; steep stairs center-back rising south; west front parlour), dark-plank 1F corridor (pantry door E/left where the Nodas hide; wide-open stainless kitchen W/right; bolted back door south onto wooden porch step), and muddy fenced back yard (cold-blue yard lamp, crooked pale mud-spattered pickup w/ wooden-slat bed, toggleable intact/smashed double slatted farm gate onto looping track). 2F: Jack front room (NW, north window over gravel lot), spare NE/SW rooms, stair landing, corridor (dark wood doors E/left, shoji screens W/right), and cream-tiled 2F bathroom at south end (deep square wooden tub & high swollen frosted window directly above the sloping 1F tin kitchen roof and gutter for the s42-s43 escape). Documents continuity drifts vs older shipped stills (s33/206 placed bath 1F; s32/32-00 flipped lobby L/R; s31/31-00 put vending left; s37/49 pickup darker; nw_s39 text says 5 men vs 8 locked). Shows red s39-s49 escape ribbon, cyan raid path, cameras I1-I12, scale bars, compass, and 6-step escape legend. Covers all six inn-* empty-set folders (lobby, stairs, corridor, bath, room, back porch). For planning; not given to video models as a shot."
+  },
+  {
+    "file": "sakai-house-day/plan.jpg",
+    "place": "sakai-house-day",
+    "slugline": "EXT. BOSO FISHING TOWN & INT. MRS. SAKAI HOUSE - DAY (RAIN)",
+    "view": "plan",
+    "scenes": [
+      "nw_s28",
+      "nw_s29",
+      "nw_s59"
+    ],
+    "sources": [
+      "public/film/img/s28/203-the-sea-wall-steps.jpg",
+      "public/film/img/s28/uncut-716-sea-wall-road.png",
+      "public/film/img/s29/204-the-tea-she-does-not-want-to-pour.jpg",
+      "public/film/img/s59/367-the-phone-rings.jpg"
+    ],
+    "prompt": "Drawn north-up 1:1 floor plan (not generated, 1364x1090) from scripts/festival/greybox/boso.js covering the Boso Peninsula fishing town sea wall steps (s28) and Mrs. Sakai house (s29, s59 cutaway). Pacific Ocean lies east (+x); salt-scoured 1-storey timber houses line the coastal road west (-x). 11 wide weathered concrete steps descend south from the L-shaped quay terrace (Jack silver saloon parked broadside facing east atop crest) to the slipway flanked by 4 hauled-up white-and-blue fishing boats with tarps and nets (matching s28/203 when looking north). Mrs. Sakai house (8.0 x 7.6 m, H = 2.65 m) holds a NE genkan, west kitchenette, and 6-tatami main room (looking south per s29/204: wide lace-curtain window E/left across lane from low shed, central patchwork kotatsu + teapot, muted CRT TV against south wall, black-and-gold lacquer butsudan altar w/ portrait & Ueno locker No. 114 receipts drawer in SW/right corner; s59 state adds tipped teacup and ringing beige landline phone w/ red LED). Shows cameras B1/B2, 10 m scale bar, compass, and set notes. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "kaneko-new-night/plan.jpg",
+    "place": "kaneko-new-night",
+    "slugline": "INT. / EXT. KANEKO'S NEW NOODLE BAR (RAILWAY ARCH) - NIGHT (RAIN)",
+    "view": "plan",
+    "scenes": [
+      "nw_s100"
+    ],
+    "sources": [
+      "public/film/img/s100/158-the-third-stool.jpg",
+      "public/film/img/s100/161-stool-three.jpg",
+      "public/film/img/s100/320-the-news-nobody-watches.jpg",
+      "public/film/img/s100/1676-the-kaneko-sign.jpg",
+      "public/film/img/s100/1682-the-curtain-moves.jpg",
+      "public/film/img/s100/1685-money-on-the-counter.jpg",
+      "public/film/img/s100/gap-1686-beyond-the-curtain.png",
+      "public/film/img/final_scene_new/style-sheets/continuity.md",
+      "public/film/img/final_scene_new/100-01-the-empty-stool.jpg",
+      "public/film/img/final_scene_new/100-02-his-silhouette-in-the-doorway.jpg",
+      "public/film/img/final_scene_new/100-03-into-the-rain.jpg",
+      "public/film/img/final_scene_new/100-05-the-empty-doorway.jpg"
+    ],
+    "prompt": "Drawn north-up floor plan (not generated, 1608x1062) from scripts/festival/greybox/kaneko-new.js: Kaneko's new brick railway-arch noodle bar (5.60 x 5.20 m clear, 29.1 m2, H 3.15 m), mounted in the N-S Yamanote viaduct gado-shita bay z=-54 at Tokyo world (67.00, 0.14, -49.00) just north of Kanda Station (east-facing onto wet viaduct street). Supports both the shipped nw_s100 ending (Jack S4, Vera enters S3, yen left on counter) and the alternate final_scene_new ending (Vera alone S4, Jack silhouette at doorway 100-02, walks north into rain 100-03). Locks the 25-voussoir segmental red-brick arch with faded wooden KANEKO sign and noodle bowl, corrugated-metal kitchen galley with rear shutter, steaming stockpot, range hood and silver Showa boombox, walnut counter with stools S1-S5 plus spare S6, east sliding doorway (open north panel with 3-panel navy split noren; closed south frosted glass with taped menu), high doorway shelf with CRT TV (Kurose/Ishida news) and exhaust fan, and twin outer chochin lanterns. Documents continuity drift vs final_scene_new/100-01 & 100-05 (TV moved left / duplicated and noren omitted; toggleable in viewer). Shows cameras N1-N10, dimension bars, compass, and 2 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "police-detectives-room/plan.jpg",
+    "place": "police-detectives-room",
+    "slugline": "INT. POLICE STATION, DETECTIVES' ROOM (3F) - NIGHT / DAY",
+    "view": "plan",
+    "scenes": [
+      "nw_s7",
+      "nw_s80",
+      "nw_s96"
+    ],
+    "sources": [
+      "public/film/img/s7/63-the-detectives-room.jpg",
+      "public/film/img/s80/94-the-long-room.jpg",
+      "public/film/img/s80/95-ishida-doesnt-look-up.jpg",
+      "public/film/img/s96/143-the-box.jpg"
+    ],
+    "prompt": "Drawn north-up floor plan (2200x1240) from scripts/festival/greybox/ishida.js: Kanda Police Station 3F Detectives' Room (11.40 x 10.60 m, H = 2.95 m), mounted directly atop s6 (2F) and s5 (1F) in Tokyo world v5 at (-48.00, 5.80, 82.00). Locks warm wood-top Ishida desk aisle-right with glowing green-dial vintage radio, toggleable open bottom drawer with bagged brown leather handbag (s7/64), toggleable s96 cardboard packing box, symmetrical steel-grey shima desks, twin rear square concrete columns, half-wall, frosted inner office window, single door, round white wall clock (1 min fast), west double cream corridor doors, and east rain-streaked steel windows. Shows cameras D1-D10, compass, and 4 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "ishida-car-expressway-night/plan.jpg",
+    "place": "ishida-car-expressway-night",
+    "slugline": "INT. / EXT. ISHIDA'S CAR, UNDER THE EXPRESSWAY - NIGHT (RAIN)",
+    "view": "plan",
+    "scenes": [
+      "nw_s61"
+    ],
+    "sources": [
+      "public/film/img/jack_ishida_new/style-sheets/continuity.md",
+      "public/film/img/jack_ishida_new/style-sheets/car-seating-plan.jpg",
+      "public/film/img/jack_ishida_new/style-sheets/car-ishidas-saloon.jpg",
+      "public/film/img/jack_ishida_new/61-01-under-the-expressway.jpg",
+      "public/film/img/jack_ishida_new/61-02-neither-looks.jpg"
+    ],
+    "prompt": "Drawn north-up plan (2200x1240) from scripts/festival/greybox/bridge-car.js: dark bottle-green metallic 1990s Japanese RHD 4-door saloon parked at the left kerb (-x) of a wet service road beneath the elevated concrete expressway (mounted in Tokyo world v5 at (74.20, 0.14, -68.00)). Locked to jack_ishida_new/style-sheets/continuity.md: Ishida drives RIGHT (+x) behind wheel & green-backlit gauges; Jack sits LEFT (-x) with bare dash; seen from windscreen Ishida is screen-LEFT and Jack screen-RIGHT; rear velour seats always empty; plain rear-view mirror with nothing hanging; headlights off; wipers parked; rainwater run-off pouring from deck spout onto roof. Red dashed 180-deg line across front seats; all cameras C1-C10 remain on windscreen side (no back-seat angle). For planning; not given to video models as a shot."
+  },
+  {
+    "file": "yakitori-stall-night/plan.jpg",
+    "place": "yakitori-stall-night",
+    "slugline": "EXT. YAKITORI STALL, UNDER THE TRACKS - NIGHT (RAIN)",
+    "view": "plan",
+    "scenes": [
+      "nw_s23"
+    ],
+    "sources": [
+      "public/film/img/s23/197-you-never-call.jpg",
+      "public/film/img/s23/198-the-lanterns-sway.jpg",
+      "public/film/img/s23/350-the-skewer-turns.jpg",
+      "public/film/img/s23/442-he-puts-down-his-chopsticks.jpg"
+    ],
+    "prompt": "Drawn north-up plan (2200x1240) from scripts/festival/greybox/yakitori.js: open-front timber yakitori stall tucked under the tracks (mounted in Tokyo world v5 in N-S Yamanote bay z=-84 at (67.00, 0.14, -79.00)). Locks left (-x) stall kitchen with tanzaku menu strips, vinyl wind-curtain, 8 glowing red round paper chochin lanterns, foreground bright red X-leg folding table with stainless charcoal shichirin grill & rising smoke, Ishida LEFT (-x) with beer mug turning skewer, Jack RIGHT (+x), tall brown sake bottle, two white skewer plates, and overhead Chuo Line viaduct with toggleable passing orange-striped train. Shows cameras Y1-Y8, compass, and 4 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "mara-apartment-day/plan.jpg",
+    "place": "mara-apartment-day",
+    "slugline": "INT. MARA'S APARTMENT - DAY",
+    "view": "plan",
+    "scenes": [
+      "nw_s14"
+    ],
+    "sources": [
+      "public/film/img/s14/182-someone-who-meant-to-come-back.jpg",
+      "public/film/img/s14/361-the-wall-of-drawings.jpg",
+      "public/film/img/s14/423-the-fridge.jpg"
+    ],
+    "prompt": "Drawn north-up floor plan (2200x1240) from scripts/festival/greybox/mara.js: Mara's 3.40 x 3.80 m tatami studio (H = 2.45 m), mounted on a 2F residential podium in Tokyo world v5 at (-19.20, 3.00, -37.50). Locks NE/E walls plastered with Mara's drawings (Yamanote train, rooftops, laundry, portrait), NW open shelving, microwave and white mini-fridge (toggleable open door with milk and chocolate cake slice), low white futon, open dark suitcase, east art desk, and west entry door. Shows cameras M1-M6, compass, and 2 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "kato-lockers-ueno-night/plan.jpg",
+    "place": "kato-lockers-ueno-night",
+    "slugline": "INT. KATO RENTAL LOCKERS, UENO / EXT. RAILWAY ARCHES - NIGHT (RAIN)",
+    "view": "plan",
+    "scenes": [
+      "nw_s63",
+      "nw_s63a"
+    ],
+    "sources": [
+      "public/film/img/s63/63-00-the-locker-room.jpg",
+      "public/film/img/s63/230-no-questions.jpg",
+      "public/film/img/s63a/63a-00-he-comes-out.jpg",
+      "public/film/img/s63a/293-the-sedan-waits.jpg"
+    ],
+    "prompt": "Drawn north-up floor plan (2200x1240) from scripts/festival/greybox/ueno.js: two-zone set covering Kato Rental Lockers (barrel-vaulted red-brick tunnel, twin banks of green-grey steel lockers with toggleable open locker #114, rear 'MONTHLY. YEARLY. NO QUESTIONS.' stencil sign, sleeping elderly attendant) plus exterior wet brick railway-arch street with waiting black sedan (mounted in Tokyo world v5 bay z=-104 at (67.00, 0.14, -99.00)). Shows cameras U1-U6, compass, and 3 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "jack-rooftop-day/plan.jpg",
+    "place": "jack-rooftop-day",
+    "slugline": "EXT. ROOFTOP OF JACK'S BUILDING - DAY (POST-RAIN)",
+    "view": "plan",
+    "scenes": [
+      "nw_s98"
+    ],
+    "sources": [
+      "public/film/img/s98/153-the-rain-has-stopped.jpg",
+      "public/film/img/s98/154-this-is-yours.jpg",
+      "public/film/img/s98/527-they-watch-it-pass.jpg"
+    ],
+    "prompt": "Drawn north-up plan (2200x1240) from scripts/festival/greybox/rooftop.js: flat damp concrete rooftop (7.20 x 5.70 m) mounted directly atop Jack's 2F office (office.js) in Tokyo world v5 at (18.00, 6.65, -57.50) facing north across the E-W Chuo viaduct. Locks perimeter galvanised tubular railing, east concrete stair penthouse with open steel door, elevated cylindrical stainless water tank on X-braced legs, twin pipe drying racks, potted plant, passing train, and toggleable red bird clip. Shows cameras RT1-RT6, compass, and 4 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "mara-service-room-dusk/plan.jpg",
+    "place": "mara-service-room-dusk",
+    "slugline": "INT. KANEKO'S BACK ROOM / EXT. RAIN LANE - DUSK (MARA'S SERVICE)",
+    "view": "plan",
+    "scenes": [
+      "nw_song_service_01"
+    ],
+    "sources": [
+      "public/film/img/service_new/style-sheets/continuity.md",
+      "public/film/img/service_new/style-sheets/loc-service-room.jpg",
+      "public/film/img/service_new/style-sheets/loc-lane-and-door.jpg"
+    ],
+    "prompt": "Drawn north-up plan (2200x1240) from scripts/festival/greybox/service.js: Kaneko's 4.60 x 4.40 m tatami back room and narrow exterior rain lane with railway viaduct at far end (mounted in Tokyo world v5 W of The Hive at (29.00, 0.14, 96.00)). Locked to service_new/style-sheets/continuity.md: central low wooden altar table (white chrysanthemums, incense bowl, Mara framed portrait, teacup, dried drawings, toggleable newspaper parcel), 6 grey cushions + Kaneko host cushion at foot (Vera, mother, Jack in black tie LEFT; 3 Hive neighbours RIGHT; Kaneko foot), dark stepped tansu + warm lamp, arched shoji screen, and genkan umbrella stand holding folded black umbrellas and Vera's lone pale-blue umbrella. Shows cameras SV1-SV6, compass, and 2 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "noodle-arch-night/plan.jpg",
+    "place": "noodle-arch-night",
+    "slugline": "INT. ALL-NIGHT NOODLE COUNTER, UNDER THE TRACKS - NIGHT",
+    "view": "plan",
+    "scenes": [
+      "nw_s22"
+    ],
+    "sources": [
+      "public/film/img/s22/195-somewhere-like-this.jpg"
+    ],
+    "prompt": "Drawn north-up floor plan (2200x1240) from scripts/festival/greybox/noodle-arch.js: 4.80 x 6.80 m barrel-vaulted dark-brick railway arch counter with pale-green subway tile dado, warm amber bulkhead lamps, L-shaped pale-laminate stainless counter, vintage radio, ticket vending machine, rear dark-wood door with round clock, and Vera/Jack across the corner (mounted in Tokyo world v5 bay z=-94 at (67.00, 0.14, -89.00)). Shows cameras A1-A6, compass, and 3 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "breakfast-counter-morning/plan.jpg",
+    "place": "breakfast-counter-morning",
+    "slugline": "INT. TINY BREAKFAST COUNTER, NEAR THE STATION - MORNING (RAIN)",
+    "view": "plan",
+    "scenes": [
+      "nw_s25a"
+    ],
+    "sources": [
+      "public/film/img/s25a/287-breakfast.jpg"
+    ],
+    "prompt": "Drawn north-up floor plan (2200x1240) from scripts/festival/greybox/breakfast.js: 3.20 x 5.20 m narrow retro Showa kissaten counter beside Kanda Station (mounted in Tokyo world v5 at (47.20, 0.14, -36.00)). Locks vertical wood wainscoting left, frosted rain-streaked sliding street door north, polished wood counter right with 5 round stools, glowing glass siphon coffee maker, high-shelf CRT TV, toast & egg plate, Vera seated, and Jack serving. Shows cameras BF1-BF4, compass, and 2 m scale bar. For planning; not given to video models as a shot."
+  }
 ]
