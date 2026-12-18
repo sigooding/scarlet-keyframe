@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vera's Run — 3D District &amp; Route Viewer</title>
+<style>
+  :root {
+    --bg: rgba(9, 14, 19, 0.89);
+    --panel: rgba(18, 25, 32, 0.92);
+    --border: #33424a;
+    --ink: #e8ecee;
+    --muted: #96a4aa;
+    --gold: #f0c464;
+    --cyan: #72d4e8;
+    --red: #ff525c;
+    --green: #38e08c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #05090e; color: var(--ink); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 12px; }
+  canvas { display: block; width: 100vw; height: 100vh; outline: none; }
+
+  #ui {
+    position: fixed; top: 12px; left: 12px; width: 322px; max-height: calc(100vh - 24px);
+    display: flex; flex-direction: column;
+    background: var(--bg); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.62); overflow: hidden; z-index: 10;
+  }
+  #ui.collapsed #ui-body { display: none; }
+  #ui-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 11px; background: rgba(6,10,14,0.95); border-bottom: 1px solid var(--red);
+    cursor: pointer; user-select: none;
+  }
+  #ui-head h1 { margin: 0; font-size: 13px; letter-spacing: 0.03em; color: var(--gold); font-weight: 700; }
+  #ui-head span { font-size: 10px; color: var(--muted); display: block; margin-top: 1px; }
+  #toggle-btn {
+    background: transparent; border: 1px solid var(--border); color: var(--ink);
+    border-radius: 5px; width: 24px; height: 24px; cursor: pointer; font-weight: 700; line-height: 1;
+  }
+  #ui-body { padding: 8px 11px 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+  .sec-title {
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 3px; border-bottom: 1px solid #263138; padding-bottom: 2px;
+  }
+  .sec-title.red { color: var(--red); }
+  .sec-title.cyan { color: var(--cyan); }
+  .grid { display: grid; gap: 3px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  button.chip {
+    background: var(--panel); color: var(--ink); border: 1px solid var(--border);
+    border-radius: 5px; padding: 4px 3px; font-size: 10.5px; font-weight: 600;
+    cursor: pointer; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  button.chip:hover { border-color: var(--gold); background: #202c35; }
+  button.chip.active { background: var(--gold); color: #101316; border-color: var(--gold); }
+  button.chip.cross.active { background: var(--red); color: #fff; border-color: var(--red); }
+  button.chip.cross:hover { border-color: var(--red); }
+  button.chip.via.active { background: var(--cyan); color: #0e1418; border-color: var(--cyan); }
+  button.chip.via:hover { border-color: var(--cyan); }
+  button.chip.play-on { background: var(--red); color: #fff; border-color: var(--red); }
+  button.chip small { font-weight: 400; opacity: 0.78; font-size: 9px; }
+
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+  label.chk { display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 10.5px; color: var(--ink); user-select: none; }
+  label.chk input { accent-color: var(--gold); margin: 0; cursor: pointer; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 2px; }
+  .row label { font-size: 10.5px; color: var(--muted); white-space: nowrap; min-width: 60px; }
+  .row input[type=range] { flex: 1; accent-color: var(--red); }
+  .row input[type=range].gold { accent-color: var(--gold); }
+  .row .val { width: 42px; text-align: right; font-variant-numeric: tabular-nums; font-size: 10.5px; color: var(--ink); }
+
+  #hud-bottom {
+    position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%);
+    max-width: min(820px, calc(100vw - 24px));
+    background: var(--bg); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 14px; text-align: center; pointer-events: none; z-index: 9;
+  }
+  #cam-caption { font-size: 12px; color: var(--ink); line-height: 1.35; }
+  #cam-caption b { color: var(--gold); }
+  #help-hint { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+  #compass {
+    position: fixed; top: 12px; right: 12px; width: 52px; height: 52px;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 50%;
+    display: grid; place-items: center; pointer-events: none; z-index: 9;
+  }
+  #compass svg { width: 42px; height: 42px; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./node_modules/three/build/three.module.js",
+    "three/addons/": "./node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<div id="ui">
+  <div id="ui-head" title="Collapse / expand controls">
+    <div>
+      <h1>VERA'S RUN — 3D ROUTE</h1>
+      <span>Hotel → Station Ave → Crossing → Viaduct → The Hive (~91 m)</span>
+    </div>
+    <button id="toggle-btn" type="button" aria-label="Toggle panel">−</button>
+  </div>
+  <div id="ui-body">
+    <div>
+      <div class="sec-title">Aerial Overview</div>
+      <div class="grid g2">
+        <button class="chip active" data-preset="full">Full Route (SW)</button>
+        <button class="chip" data-preset="nw">Viaduct Focus (NW)</button>
+        <button class="chip" data-preset="plan">Top-Down (N up)</button>
+        <button class="chip" data-preset="save">Save PNG</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title red">Walk / Play Vera's Route</div>
+      <div class="grid g3">
+        <button class="chip" id="btn-play">▶ Play Run</button>
+        <button class="chip" id="btn-follow">Follow: Off</button>
+        <button class="chip" id="btn-reset">Reset 0 m</button>
+      </div>
+      <div class="row">
+        <label for="route-t">Progress</label>
+        <input type="range" id="route-t" min="0" max="100" value="0">
+        <span class="val" id="route-val">0 m</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Locked Cameras (V1–V12)</div>
+      <div class="grid g3" id="cam-grid"></div>
+    </div>
+
+    <div>
+      <div class="sec-title cyan">Atmosphere &amp; Cutaway</div>
+      <div class="grid g3" id="light-grid">
+        <button class="chip active" data-light="run">Rain Run</button>
+        <button class="chip" data-light="coda">Coda 1:30</button>
+        <button class="chip" data-light="plan">Bright Map</button>
+      </div>
+      <div class="row">
+        <label for="train-z">Train pos</label>
+        <input type="range" class="gold" id="train-z" min="-28" max="68" value="0">
+        <span class="val" id="train-val">z = 0</span>
+      </div>
+      <div class="checks" style="margin-top:3px">
+        <label class="chk"><input type="checkbox" id="vis-south"> South offices</label>
+        <label class="chk"><input type="checkbox" id="vis-north" checked> Hotel &amp; N blocks</label>
+        <label class="chk"><input type="checkbox" id="vis-west" checked> W shops &amp; Hive</label>
+        <label class="chk"><input type="checkbox" id="vis-far"> Far skyline</label>
+        <label class="chk"><input type="checkbox" id="vis-guides" checked> Route &amp; 180° line</label>
+        <label class="chk"><input type="checkbox" id="vis-cams"> Camera arrows</label>
+        <label class="chk"><input type="checkbox" id="st-green"> Signal GREEN</label>
+        <label class="chk"><input type="checkbox" id="st-car"> Passing sedan</label>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Key Blocking Beats</div>
+      <div class="grid g3" id="block-grid"></div>
+    </div>
+  </div>
+</div>
+
+<div id="compass" title="North indicator">
+  <svg viewBox="0 0 40 40">
+    <g id="compass-needle" transform="rotate(0 20 20)">
+      <polygon points="20,4 15,20 25,20" fill="#ff525c"/>
+      <polygon points="20,36 15,20 25,20" fill="#606870"/>
+      <text x="20" y="12.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#fff">N</text>
+    </g>
+  </svg>
+</div>
+
+<div id="hud-bottom">
+  <div id="cam-caption"><b>Full Route (SW)</b> — Red line: Vera's run (Hotel → Station Ave → red crossing → lost right shoe → twin vending machines). Cyan: Jack from The Hive.</div>
+  <div id="help-hint">Drag to orbit · Right-drag or Shift+drag to pan · Scroll to zoom · WASD / Arrows to walk · Q/E down/up</div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import './run.js';
+
+const V = window.GB._viewer;
+const { scene, renderer, cam, CAMS, BLOCKS, ROUTE_PTS, CAST, HD } = V;
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+cam.aspect = window.innerWidth / window.innerHeight;
+cam.updateProjectionMatrix();
+
+const controls = new OrbitControls(cam, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 0.5;
+controls.maxDistance = 190;
+controls.maxPolarAngle = Math.PI * 0.85;
+controls.screenSpacePanning = true;
+
+// 3D route ribbon + Jack's link + 180-degree confrontation line
+const routeGrp = new THREE.Group();
+scene.add(routeGrp);
+const addRibbon = (pts, col, y = 0.28, r = 0.22) => {
+  const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(p[0], y, p[1])), false, 'catmullrom', 0.08);
+  routeGrp.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 96, r, 6, false), new THREE.MeshBasicMaterial({ color: col })));
+};
+addRibbon(ROUTE_PTS, 0xff4452, 0.30, 0.24);
+addRibbon([[48.0, 76.0], [52.5, 68.0], [58.6, 52.0], [58.6, 42.8], [58.6, 29.0]], 0x52d6ee, 0.30, 0.18);
+const axGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(V.LINE_X, 0.18, 19.0), new THREE.Vector3(V.LINE_X, 0.18, 46.5)]);
+const axLine = new THREE.Line(axGeo, new THREE.LineDashedMaterial({ color: 0xffd066, dashSize: 0.9, gapSize: 0.5 }));
+axLine.computeLineDistances();
+routeGrp.add(axLine);
+// Lost shoe beacon ring
+const shoeRing = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.72, 24), new THREE.MeshBasicMaterial({ color: 0xff4452, side: THREE.DoubleSide }));
+shoeRing.rotation.x = -Math.PI / 2; shoeRing.position.set(59.95, 0.12, 5.95);
+routeGrp.add(shoeRing);
+
+// Optional 3D camera markers
+const camGrp = new THREE.Group();
+camGrp.visible = false;
+scene.add(camGrp);
+const crossIds = new Set(['V5', 'V6', 'V7']);
+const viaIds = new Set(['V8', 'V9', 'V10', 'V11', 'V12']);
+for (const c of CAMS) {
+  const col = crossIds.has(c.id) ? 0xff525c : viaIds.has(c.id) ? 0x72d4e8 : 0xf0c464;
+  const g = new THREE.Group(); g.position.set(...c.pos);
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 8), new THREE.MeshBasicMaterial({ color: col })));
+  const dir = new THREE.Vector3(...c.target).sub(g.position).normalize();
+  g.add(new THREE.ArrowHelper(dir, new THREE.Vector3(), 4.2, col, 0.9, 0.5));
+  camGrp.add(g);
+}
+
+const $ = (id) => document.getElementById(id);
+const caption = $('cam-caption');
+
+const state = {
+  light: 'run', trainZ: 0, green: false, car: false,
+  vis: { showWest: true, showSouth: false, showNorth: true, showFar: false, showCat: true, showRain: false },
+  extraFill: true, activeCam: '', playing: false, follow: false, routeT: 0,
+};
+
+function sync() {
+  $('vis-south').checked = state.vis.showSouth;
+  $('vis-north').checked = state.vis.showNorth;
+  $('vis-west').checked = state.vis.showWest;
+  $('vis-far').checked = state.vis.showFar;
+  $('vis-guides').checked = routeGrp.visible;
+  $('vis-cams').checked = camGrp.visible;
+  $('st-green').checked = state.green;
+  $('st-car').checked = state.car;
+  $('train-z').value = Math.round(state.trainZ);
+  $('train-val').textContent = `z = ${Math.round(state.trainZ)}`;
+  document.querySelectorAll('#light-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.light === state.light));
+  $('btn-play').classList.toggle('play-on', state.playing);
+  $('btn-play').textContent = state.playing ? '❚❚ Pause' : '▶ Play Run';
+  $('btn-follow').classList.toggle('active', state.follow);
+  $('btn-follow').textContent = `Follow: ${state.follow ? 'On' : 'Off'}`;
+}
+
+function applyAll() {
+  V.setLight(state.light);
+  if (state.extraFill && state.light !== 'plan') {
+    scene.background.setHex(0x0f1a26);
+    scene.fog.color.setHex(0x0f1a26);
+    scene.fog.density = 0.0020;
+    V.hemi.color.setHex(0x9ec0d8);
+    V.hemi.groundColor.setHex(0x28343e);
+    V.hemi.intensity = Math.max(V.hemi.intensity, 2.15);
+    V.key.intensity = Math.max(V.key.intensity, 1.35);
+    V.fill.intensity = Math.max(V.fill.intensity, 1.05);
+  }
+  V.setSignal(state.green ? 'green' : 'red');
+  V.setTrain(state.trainZ, true);
+  V.carGrp.visible = state.car;
+  V.applyVis(state.vis);
+  sync();
+}
+
+const totalDist = Math.round(V.sampleRoute(1).total);
+function applyRoute(t, moveFollow = true) {
+  state.routeT = Math.max(0, Math.min(1, t));
+  const s = V.sampleRoute(state.routeT);
+  const lost = s.dist >= 68.5; // right red heel stays at SE kerb (59.95, 5.95)
+  V.lostShoe.visible = lost;
+  const kind = s.dist >= 88.5 ? 'kneel' : (s.dist >= 24.0 && s.dist <= 26.2) ? 'breath' : (s.dist >= 83.5 ? 'walk' : 'run');
+  V.pose(CAST.vera, kind, s.x, s.z, s.hd, { y: s.y, bareRight: lost, phase: s.dist * 2.1, bag: s.dist < 82, phone: s.dist < 66 });
+  // Jack walks north from The Hive to meet her at z = 42.8 -> 29.0
+  const jt = Math.max(0, Math.min(1, (state.routeT - 0.15) / 0.72));
+  const jz = 74.0 - jt * (s.dist >= 88 ? 45.0 : 31.2);
+  const jx = jz > 64 ? 48.0 + (74 - jz) * 0.65 : jz > 50 ? 54.5 + (64 - jz) * 0.29 : 58.6;
+  V.pose(CAST.jack, s.dist >= 88.5 ? 'crouch' : (jt >= 0.99 ? 'stand' : 'walk'), jx, jz, HD.N, { phase: jt * 40 });
+  $('route-t').value = Math.round(state.routeT * 100);
+  $('route-val').textContent = `${Math.round(s.dist)} m`;
+
+  if (moveFollow && state.follow) {
+    tween = null;
+    const bx = s.x - Math.sin(s.hd) * 7.5, bz = s.z - Math.cos(s.hd) * 7.5;
+    cam.fov = 46;
+    cam.position.lerp(new THREE.Vector3(bx, s.y + 3.4, bz), 0.18);
+    controls.target.lerp(new THREE.Vector3(s.x, s.y + 1.2, s.z), 0.25);
+    cam.updateProjectionMatrix();
+  }
+}
+
+let tween = null;
+function moveTo(pos, target, fov = 44, instant = false) {
+  if (instant) {
+    tween = null; cam.fov = fov; cam.position.set(...pos); controls.target.set(...target);
+    cam.updateProjectionMatrix(); controls.update(); return;
+  }
+  tween = { t: 0, dur: 0.45, p0: cam.position.clone(), p1: new THREE.Vector3(...pos), g0: controls.target.clone(), g1: new THREE.Vector3(...target), f0: cam.fov, f1: fov };
+}
+controls.addEventListener('start', () => { tween = null; });
+const clearActive = () => document.querySelectorAll('[data-preset], [data-cam]').forEach((b) => b.classList.remove('active'));
+
+const shortNames = {
+  V1: 'Hotel Exit', V2: 'Ave East', V3: 'VM-1 Alley', V4: 'Pass Car',
+  V5: 'Crossing', V6: 'Red Shoe', V7: 'TV Static', V8: 'Viaduct S',
+  V9: '20m Wide', V10: 'Train Low', V11: '2-Shot E', V12: 'Hive Link',
+};
+const camGrid = $('cam-grid');
+for (const c of CAMS) {
+  const b = document.createElement('button');
+  b.className = 'chip' + (crossIds.has(c.id) ? ' cross' : viaIds.has(c.id) ? ' via' : '');
+  b.dataset.cam = c.id;
+  b.title = `${c.id} (${c.mm} mm): ${c.what}`;
+  b.innerHTML = `${c.id} <small>${shortNames[c.id]}</small>`;
+  b.addEventListener('click', () => {
+    clearActive(); b.classList.add('active');
+    if (state.light === 'plan') state.light = 'run';
+    state.follow = false; state.activeCam = c.id; state.extraFill = false;
+    state.vis = { showWest: true, showSouth: true, showNorth: true, showFar: true, showCat: true, showRain: true };
+    routeGrp.visible = false;
+    applyAll();
+    moveTo(c.pos, c.target, V.lensFov(c.mm), true);
+    caption.innerHTML = `<b>${c.id} ${c.name}</b> (${c.mm} mm) — ${c.what}`;
+  });
+  camGrid.appendChild(b);
+}
+
+const blockGrid = $('block-grid');
+const blockShort = ['1 Exit', '2 Car/VM1', '3 Red/Shoe', '4 20m Apart', '5 Train', '6 The Hive'];
+const blockCams = ['V2', 'V4', 'V5', 'V9', 'V10', 'V12'];
+BLOCKS.forEach((b, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'chip';
+  btn.textContent = blockShort[i];
+  btn.title = b.title;
+  btn.addEventListener('click', () => {
+    state.playing = false; state.follow = false;
+    state.light = b.state.light; state.green = b.state.signal === 'green';
+    state.trainZ = b.state.trainZ; state.car = !!b.state.car;
+    V.placeBlock(b);
+    state.vis = { showWest: true, showSouth: true, showNorth: true, showFar: true, showCat: true, showRain: true };
+    state.extraFill = false; routeGrp.visible = false;
+    applyAll();
+    const c = CAMS.find((x) => x.id === blockCams[i]);
+    if (c) {
+      clearActive();
+      const cb = camGrid.querySelector(`[data-cam="${c.id}"]`);
+      if (cb) cb.classList.add('active');
+      state.activeCam = c.id;
+      moveTo(c.pos, c.target, V.lensFov(c.mm), true);
+    }
+    caption.innerHTML = `<b>${b.title}</b>`;
+  });
+  blockGrid.appendChild(btn);
+});
+
+function setFull(instant = false) {
+  clearActive(); document.querySelector('[data-preset="full"]').classList.add('active');
+  if (state.light === 'plan') state.light = 'run';
+  state.follow = false; state.extraFill = true; routeGrp.visible = true;
+  state.vis = { showWest: true, showSouth: false, showNorth: true, showFar: false, showCat: true, showRain: false };
+  applyAll();
+  moveTo([-34, 58, 86], [28, 2, 22], 44, instant);
+  caption.innerHTML = `<b>Full Route (SW, ~${totalDist} m)</b> — Red line: Vera's run (Hotel → Station Ave → red crossing → lost right shoe → twin VM). Cyan: Jack from The Hive.`;
+}
+
+document.querySelectorAll('[data-preset]').forEach((b) => {
+  b.addEventListener('click', () => {
+    const p = b.dataset.preset;
+    if (p === 'save') {
+      renderer.render(scene, cam);
+      const a = document.createElement('a'); a.download = `veras-run-${state.activeCam || 'view'}.png`;
+      a.href = renderer.domElement.toDataURL('image/png'); a.click(); return;
+    }
+    if (p === 'full') { setFull(false); return; }
+    clearActive(); b.classList.add('active'); state.follow = false; state.extraFill = true; routeGrp.visible = true;
+    if (p === 'nw') {
+      if (state.light === 'plan') state.light = 'run';
+      state.vis = { showWest: true, showSouth: true, showNorth: false, showFar: false, showCat: true, showRain: false };
+      applyAll(); moveTo([12, 38, -38], [52, 2, 28], 44, false);
+      caption.innerHTML = '<b>Viaduct Focus (NW)</b> — Looking SE across the 4-way crossing, lost shoe, twin vending machines, vacant lot &amp; The Hive.';
+    } else if (p === 'plan') {
+      state.light = 'plan';
+      state.vis = { showWest: true, showSouth: true, showNorth: true, showFar: true, showCat: false, showRain: false };
+      applyAll(); moveTo([36, 138, 36.2], [36, 0, 36.0], 46, false);
+      caption.innerHTML = '<b>Top-Down (N up)</b> — Station Ave runs E–W (top); elevated viaduct &amp; Viaduct Road run N–S (right) to The Hive (bottom-right).';
+    }
+  });
+});
+
+$('btn-play').addEventListener('click', () => {
+  if (state.routeT >= 0.995) state.routeT = 0;
+  state.playing = !state.playing;
+  sync();
+});
+$('btn-follow').addEventListener('click', () => {
+  state.follow = !state.follow;
+  if (state.follow) {
+    state.vis = { showWest: true, showSouth: true, showNorth: true, showFar: true, showCat: true, showRain: true };
+    state.extraFill = false; applyAll();
+  }
+  sync();
+});
+$('btn-reset').addEventListener('click', () => { state.playing = false; applyRoute(0, true); sync(); });
+$('route-t').addEventListener('input', (e) => { state.playing = false; applyRoute(Number(e.target.value) / 100, true); sync(); });
+$('train-z').addEventListener('input', (e) => { state.trainZ = Number(e.target.value); applyAll(); });
+$('light-grid').addEventListener('click', (e) => { const b = e.target.closest('[data-light]'); if (!b) return; state.light = b.dataset.light; applyAll(); });
+for (const [id, k] of [['vis-south', 'showSouth'], ['vis-north', 'showNorth'], ['vis-west', 'showWest'], ['vis-far', 'showFar']]) {
+  $(id).addEventListener('change', (e) => { state.vis[k] = e.target.checked; applyAll(); });
+}
+$('vis-guides').addEventListener('change', (e) => { routeGrp.visible = e.target.checked; });
+$('vis-cams').addEventListener('change', (e) => { camGrp.visible = e.target.checked; });
+$('st-green').addEventListener('change', (e) => { state.green = e.target.checked; applyAll(); });
+$('st-car').addEventListener('change', (e) => { state.car = e.target.checked; applyAll(); });
+$('ui-head').addEventListener('click', () => { const u = $('ui'); u.classList.toggle('collapsed'); $('toggle-btn').textContent = u.classList.contains('collapsed') ? '+' : '−'; });
+
+const keys = new Set();
+window.addEventListener('keydown', (e) => { if (e.target.tagName !== 'INPUT') keys.add(e.code); });
+window.addEventListener('keyup', (e) => keys.delete(e.code));
+window.addEventListener('resize', () => { renderer.setSize(window.innerWidth, window.innerHeight); cam.aspect = window.innerWidth / window.innerHeight; cam.updateProjectionMatrix(); });
+
+const needle = $('compass-needle');
+const fwd = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+let prev = performance.now();
+setFull(true);
+applyRoute(0, false);
+
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(0.05, (now - prev) / 1000);
+  prev = now;
+  if (state.playing) {
+    state.routeT += dt * 0.045; // ~22 s full run playback
+    if (state.routeT >= 1) { state.routeT = 1; state.playing = false; sync(); }
+    state.trainZ = -18 + state.routeT * 52;
+    V.setTrain(state.trainZ, true);
+    $('train-z').value = Math.round(state.trainZ); $('train-val').textContent = `z = ${Math.round(state.trainZ)}`;
+    applyRoute(state.routeT, true);
+  }
+  if (tween) {
+    tween.t = Math.min(1, tween.t + dt / tween.dur);
+    const e = 1 - Math.pow(1 - tween.t, 3);
+    cam.position.lerpVectors(tween.p0, tween.p1, e);
+    controls.target.lerpVectors(tween.g0, tween.g1, e);
+    cam.fov = tween.f0 + (tween.f1 - tween.f0) * e;
+    cam.updateProjectionMatrix();
+    if (tween.t >= 1) tween = null;
+  }
+  const spd = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 28 : 12) * dt;
+  cam.getWorldDirection(fwd); fwd.y = 0; if (fwd.lengthSq() > 0) fwd.normalize();
+  right.crossVectors(fwd, up).normalize();
+  const move = new THREE.Vector3();
+  if (keys.has('KeyW') || keys.has('ArrowUp')) move.addScaledVector(fwd, spd);
+  if (keys.has('KeyS') || keys.has('ArrowDown')) move.addScaledVector(fwd, -spd);
+  if (keys.has('KeyD') || keys.has('ArrowRight')) move.addScaledVector(right, spd);
+  if (keys.has('KeyA') || keys.has('ArrowLeft')) move.addScaledVector(right, -spd);
+  if (keys.has('KeyE')) move.y += spd;
+  if (keys.has('KeyQ')) move.y -= spd;
+  if (move.lengthSq() > 0) { tween = null; state.follow = false; cam.position.add(move); controls.target.add(move); }
+  controls.update();
+  cam.getWorldDirection(fwd);
+  needle.setAttribute('transform', `rotate(${(Math.atan2(fwd.x, -fwd.z) * 180 / Math.PI).toFixed(1)} 20 20)`);
+  renderer.render(scene, cam);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

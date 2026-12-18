@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Hive — Unified 3D Set (Escape, Mara's Death &amp; Carpark)</title>
+<style>
+  :root {
+    --bg: rgba(9, 14, 19, 0.90);
+    --panel: rgba(18, 25, 32, 0.92);
+    --border: #33424a;
+    --ink: #e8ecee;
+    --muted: #96a4aa;
+    --gold: #f0c464;
+    --cyan: #72d4e8;
+    --red: #ff525c;
+    --amber: #ff9c44;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #05080c; color: var(--ink); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 12px; }
+  canvas { display: block; width: 100vw; height: 100vh; outline: none; }
+
+  #ui {
+    position: fixed; top: 10px; left: 10px; width: 326px; max-height: calc(100vh - 20px);
+    display: flex; flex-direction: column;
+    background: var(--bg); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.62); overflow: hidden; z-index: 10;
+  }
+  #ui.collapsed #ui-body { display: none; }
+  #ui-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 11px; background: rgba(6,10,14,0.95); border-bottom: 1px solid var(--amber);
+    cursor: pointer; user-select: none;
+  }
+  #ui-head h1 { margin: 0; font-size: 12.8px; letter-spacing: 0.03em; color: var(--gold); font-weight: 700; }
+  #ui-head span { font-size: 9.8px; color: var(--muted); display: block; margin-top: 1px; }
+  #toggle-btn {
+    background: transparent; border: 1px solid var(--border); color: var(--ink);
+    border-radius: 5px; width: 22px; height: 22px; cursor: pointer; font-weight: 700; line-height: 1;
+  }
+  #ui-body { padding: 7px 10px 9px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+  .sec-title {
+    font-size: 9.2px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2px; border-bottom: 1px solid #263138; padding-bottom: 2px;
+  }
+  .sec-title.red { color: var(--red); }
+  .sec-title.cyan { color: var(--cyan); }
+  .grid { display: grid; gap: 3px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .g5 { grid-template-columns: repeat(5, 1fr); }
+  button.chip {
+    background: var(--panel); color: var(--ink); border: 1px solid var(--border);
+    border-radius: 5px; padding: 3.5px 2px; font-size: 10.2px; font-weight: 600;
+    cursor: pointer; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  button.chip:hover { border-color: var(--gold); background: #202c35; }
+  button.chip.active { background: var(--gold); color: #101316; border-color: var(--gold); }
+  button.chip.play-on { background: var(--red); color: #fff; border-color: var(--red); }
+  button.chip.cyan.active { background: var(--cyan); color: #0e1418; border-color: var(--cyan); }
+  button.chip.red.active { background: var(--red); color: #fff; border-color: var(--red); }
+  button.chip small { font-weight: 400; opacity: 0.78; font-size: 8.6px; }
+
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+  label.chk { display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 10.2px; color: var(--ink); user-select: none; }
+  label.chk input { accent-color: var(--gold); margin: 0; cursor: pointer; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 2px; }
+  .row label { font-size: 10px; color: var(--muted); white-space: nowrap; min-width: 48px; }
+  .row input[type=range] { flex: 1; accent-color: var(--red); }
+  .row .val { width: 58px; text-align: right; font-variant-numeric: tabular-nums; font-size: 9.8px; color: var(--ink); }
+
+  #hud-bottom {
+    position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
+    max-width: min(840px, calc(100vw - 24px));
+    background: var(--bg); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 14px; text-align: center; pointer-events: none; z-index: 9;
+  }
+  #cam-caption { font-size: 11.8px; color: var(--ink); line-height: 1.35; }
+  #cam-caption b { color: var(--gold); }
+  #help-hint { font-size: 10px; color: var(--muted); margin-top: 1px; }
+
+  #compass {
+    position: fixed; top: 10px; right: 10px; width: 50px; height: 50px;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 50%;
+    display: grid; place-items: center; pointer-events: none; z-index: 9;
+  }
+  #compass svg { width: 40px; height: 40px; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./node_modules/three/build/three.module.js",
+    "three/addons/": "./node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<div id="ui">
+  <div id="ui-head" title="Collapse / expand controls">
+    <div>
+      <h1>THE HIVE — UNIFIED 3D SET</h1>
+      <span>1F Kaneko · Radio Shop · Mara (s70/71) · Escape (s85–92)</span>
+    </div>
+    <button id="toggle-btn" type="button" aria-label="Toggle panel">−</button>
+  </div>
+  <div id="ui-body">
+    <div>
+      <div class="sec-title">Scene Mode (Same Building!)</div>
+      <div class="grid g4" id="scene-grid">
+        <button class="chip red active" data-kind="escape">s85–92 Esc</button>
+        <button class="chip cyan" data-kind="s70">s70 Carpark</button>
+        <button class="chip cyan" data-kind="s71">s71 Mara</button>
+        <button class="chip" data-kind="s69">s69 Walk</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Overview Presets</div>
+      <div class="grid g2">
+        <button class="chip active" data-preset="1f">1F + Carpark Plan</button>
+        <button class="chip" data-preset="ladder">Ladder + Train (SE)</button>
+        <button class="chip" data-preset="relit">Re-lit Exterior</button>
+        <button class="chip" data-preset="save">Save PNG</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title red">Play / Scrub Escape (s85–s92)</div>
+      <div class="grid g3">
+        <button class="chip" id="btn-play">▶ Play</button>
+        <button class="chip" id="btn-follow">Follow: Off</button>
+        <button class="chip" id="btn-reset">Reset s86</button>
+      </div>
+      <div class="row">
+        <label for="esc-t">Progress</label>
+        <input type="range" id="esc-t" min="0" max="100" value="4">
+        <span class="val" id="esc-val">4% · 1F</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title cyan">Slice by Floor</div>
+      <div class="grid g5" id="floor-grid">
+        <button class="chip" data-floor="0">All</button>
+        <button class="chip active" data-floor="1">1F</button>
+        <button class="chip" data-floor="2">2F</button>
+        <button class="chip" data-floor="3">3F</button>
+        <button class="chip" data-floor="4">Roof</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Locked Cameras (H1–H12)</div>
+      <div class="grid g3" id="cam-grid"></div>
+    </div>
+
+    <div>
+      <div class="sec-title cyan">Lighting &amp; Layers</div>
+      <div class="grid g2" id="light-grid">
+        <button class="chip active" data-light="alarm">Alarm / Lit</button>
+        <button class="chip" data-light="blackout">Blackout (s87)</button>
+        <button class="chip" data-light="relit">Re-lit (s71/92)</button>
+        <button class="chip" data-light="plan">Bright Map</button>
+      </div>
+      <div class="checks" style="margin-top:3px">
+        <label class="chk"><input type="checkbox" id="vis-south"> South facade</label>
+        <label class="chk"><input type="checkbox" id="vis-crown" checked> 4F–7F crown</label>
+        <label class="chk"><input type="checkbox" id="vis-via"> Viaduct &amp; train</label>
+        <label class="chk"><input type="checkbox" id="vis-guides" checked> 3D paths</label>
+        <label class="chk"><input type="checkbox" id="vis-cams"> Camera arrows</label>
+        <label class="chk"><input type="checkbox" id="st-shutter"> Kaneko shutter</label>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Key Staged Beats</div>
+      <div class="grid g3" id="beat-grid"></div>
+    </div>
+  </div>
+</div>
+
+<div id="compass" title="North indicator">
+  <svg viewBox="0 0 40 40">
+    <g id="compass-needle" transform="rotate(0 20 20)">
+      <polygon points="20,4 15,20 25,20" fill="#ff525c"/>
+      <polygon points="20,36 15,20 25,20" fill="#606870"/>
+      <text x="20" y="12.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#fff">N</text>
+    </g>
+  </svg>
+</div>
+
+<div id="hud-bottom">
+  <div id="cam-caption"><b>1F + Carpark Plan</b> — Kaneko's, the 1F radio repair shop, where Mara dies (cyan), and the s70 carpark ambush all share one ground floor.</div>
+  <div id="help-hint">Drag to orbit · Right-drag or Shift+drag to pan · Scroll to zoom · WASD / Arrows to fly · Q/E down/up</div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import './hive.js';
+
+const V = window.GB._viewer;
+const { scene, renderer, cam, CAMS, ESCAPE_PTS, MARA_PTS, MASK_PTS, SHOTS, SOUTH_WALL_CAMS } = V;
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+cam.aspect = window.innerWidth / window.innerHeight;
+cam.updateProjectionMatrix();
+
+const controls = new OrbitControls(cam, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.minDistance = 0.5; controls.maxDistance = 160;
+controls.screenSpacePanning = true;
+
+// 3D ribbons: Red = s85-92 Escape, Cyan = s69-71 Mara's walk/ambush, Amber = 4 masked men pursuit
+const routeGrp = new THREE.Group();
+scene.add(routeGrp);
+const addTube = (pts, col, r, yOff) => {
+  const c = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(p[0], p[1] + yOff, p[2])), false, 'catmullrom', 0.05);
+  routeGrp.add(new THREE.Mesh(new THREE.TubeGeometry(c, 220, r, 6, false), new THREE.MeshBasicMaterial({ color: col })));
+};
+addTube(ESCAPE_PTS, 0xff4652, 0.14, 0.34);
+addTube(MARA_PTS, 0x52d8f0, 0.12, 0.20);
+addTube(MASK_PTS.slice(0, 7), 0xffa838, 0.10, 0.44);
+
+const camGrp = new THREE.Group(); camGrp.visible = false; scene.add(camGrp);
+for (const c of CAMS) {
+  const g = new THREE.Group(); g.position.set(...c.pos);
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 6), new THREE.MeshBasicMaterial({ color: 0x72d4e8 })));
+  const d = new THREE.Vector3(...c.target).sub(g.position).normalize();
+  g.add(new THREE.ArrowHelper(d, new THREE.Vector3(), 2.2, 0x72d4e8, 0.5, 0.28));
+  camGrp.add(g);
+}
+
+const $ = (id) => document.getElementById(id);
+const caption = $('cam-caption');
+const state = {
+  kind: 'escape', floor: 1, light: 'alarm', showSouth: false, showCrown: true, showVia: false,
+  extraFill: true, shutter: false, playing: false, follow: false, t: 0.04, activeCam: '',
+};
+
+function sync() {
+  $('vis-south').checked = state.showSouth;
+  $('vis-crown').checked = state.showCrown;
+  $('vis-via').checked = state.showVia;
+  $('vis-guides').checked = routeGrp.visible;
+  $('vis-cams').checked = camGrp.visible;
+  $('st-shutter').checked = state.shutter;
+  document.querySelectorAll('#scene-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.kind === state.kind));
+  document.querySelectorAll('#floor-grid .chip').forEach((b) => b.classList.toggle('active', Number(b.dataset.floor) === state.floor));
+  document.querySelectorAll('#light-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.light === state.light));
+  $('btn-play').classList.toggle('play-on', state.playing);
+  $('btn-play').textContent = state.playing ? '❚❚ Pause' : '▶ Play';
+  $('btn-follow').classList.toggle('active', state.follow);
+  $('btn-follow').textContent = `Follow: ${state.follow ? 'On' : 'Off'}`;
+}
+
+function applyAll() {
+  V.applyVis({ floor: state.floor, showSouth: state.showSouth, showCrown: state.showCrown, showViaduct: state.showVia, showFar: state.floor === 0 });
+  V.setLight(state.light);
+  scene.userData.kanekoShutter.visible = state.shutter;
+  if (state.extraFill && state.light !== 'plan') {
+    const isB = state.light === 'blackout';
+    scene.background.setHex(isB ? 0x09121a : 0x0f1a24);
+    scene.fog.color.copy(scene.background); scene.fog.density = 0.0024;
+    V.hemi.intensity = Math.max(V.hemi.intensity, isB ? 1.55 : 2.15);
+    V.key.intensity = Math.max(V.key.intensity, 1.05); V.fill.intensity = Math.max(V.fill.intensity, 0.85);
+  }
+  sync();
+}
+
+function applyScene(kind = state.kind, t = state.t, autoLight = true) {
+  state.kind = kind; state.t = Math.max(0, Math.min(1, t));
+  const res = V.setSceneMode(kind, state.t);
+  if (autoLight) {
+    state.light = res.mode;
+    if (typeof res.shutterClosed === 'boolean') state.shutter = res.shutterClosed;
+    else state.shutter = kind === 's70' || kind === 's71';
+  }
+  if (kind === 'escape' && res.vp) {
+    const fl = res.vp.y < 2.2 ? '1F' : res.vp.y < 5.0 ? '2F' : res.vp.y < 8.0 ? '3F' : 'Roof';
+    $('esc-t').value = Math.round(state.t * 100);
+    $('esc-val').textContent = `${Math.round(state.t * 100)}% · ${fl}`;
+    if (state.follow) {
+      tween = null; cam.fov = 50;
+      cam.position.lerp(new THREE.Vector3(res.vp.x + 1.5, res.vp.y + 4.8, res.vp.z + 7.2), 0.14);
+      controls.target.lerp(new THREE.Vector3(res.vp.x, res.vp.y + 1.0, res.vp.z), 0.22);
+      cam.updateProjectionMatrix();
+    }
+  } else {
+    $('esc-val').textContent = kind.toUpperCase();
+  }
+  applyAll();
+}
+
+let tween = null;
+function moveTo(pos, target, fov = 42, instant = false) {
+  if (instant) { tween = null; cam.fov = fov; cam.position.set(...pos); controls.target.set(...target); cam.updateProjectionMatrix(); controls.update(); return; }
+  tween = { t: 0, dur: 0.45, p0: cam.position.clone(), p1: new THREE.Vector3(...pos), g0: controls.target.clone(), g1: new THREE.Vector3(...target), f0: cam.fov, f1: fov };
+}
+controls.addEventListener('start', () => { tween = null; });
+const clearActive = () => document.querySelectorAll('[data-preset], [data-cam]').forEach((b) => b.classList.remove('active'));
+
+const shortNames = {
+  H1: '1F Raid', H2: 'Kaneko', H3: '1F Radio', H4: 'Carpark A',
+  H5: 'Ambush B', H6: 'Mara 1F', H7: 'Stairwell', H8: '2F Candle',
+  H9: '3F Barber', H10: 'Plank', H11: 'Pipes', H12: 'Ladder',
+};
+const maraCams = new Set(['H4', 'H5', 'H6']);
+const camGrid = $('cam-grid');
+for (const c of CAMS) {
+  const b = document.createElement('button');
+  b.className = 'chip' + (maraCams.has(c.id) ? ' cyan' : '');
+  b.dataset.cam = c.id; b.title = `${c.id} (${c.mm} mm): ${c.what}`;
+  b.innerHTML = `${c.id} <small>${shortNames[c.id]}</small>`;
+  b.addEventListener('click', () => {
+    clearActive(); b.classList.add('active');
+    state.playing = false; state.follow = false; state.floor = 0; state.activeCam = c.id;
+    state.showSouth = SOUTH_WALL_CAMS.has(c.id); state.showVia = true; state.showCrown = true;
+    state.extraFill = false; routeGrp.visible = false;
+    if (c.id === 'H4' || c.id === 'H5') applyScene('s70', 0, true);
+    else if (c.id === 'H6') applyScene('s71', 0, true);
+    else if (c.id === 'H2') { applyScene('escape', 0.025, true); state.shutter = false; applyAll(); }
+    else if (c.id === 'H3') applyScene('escape', 0.075, true);
+    else applyAll();
+    moveTo(c.pos, c.target, V.lensFov(c.mm), true);
+    caption.innerHTML = `<b>${c.id} ${c.name}</b> (${c.mm} mm) — ${c.what}`;
+  });
+  camGrid.appendChild(b);
+}
+
+const beats = [
+  { label: '1 Carpark', s: 0 }, { label: '2 Ambush', s: 1 }, { label: '3 Mara 1F', s: 2 },
+  { label: '4 1F Radio', s: 5 }, { label: '5 Plank', s: 6 }, { label: '6 Ladder', s: 7 },
+];
+const beatGrid = $('beat-grid');
+for (const bt of beats) {
+  const s = SHOTS[bt.s];
+  const b = document.createElement('button'); b.className = 'chip'; b.textContent = bt.label; b.title = s.title;
+  b.addEventListener('click', () => {
+    state.playing = false; state.follow = false; state.floor = 0; state.showVia = true; state.showCrown = true;
+    state.showSouth = SOUTH_WALL_CAMS.has(s.cam); state.extraFill = false; routeGrp.visible = false;
+    applyScene(s.kind, s.t, true);
+    if (s.cam === 'H2') { state.shutter = false; applyAll(); }
+    const c = CAMS.find((x) => x.id === s.cam);
+    clearActive(); const cb = camGrid.querySelector(`[data-cam="${c.id}"]`); if (cb) cb.classList.add('active');
+    moveTo(c.pos, c.target, V.lensFov(c.mm), true);
+    caption.innerHTML = `<b>${s.title}</b>`;
+  });
+  beatGrid.appendChild(b);
+}
+
+function set1FView(instant = false) {
+  clearActive(); document.querySelector('[data-preset="1f"]').classList.add('active');
+  state.playing = false; state.follow = false; state.floor = 1; state.showSouth = false; state.showVia = false;
+  state.extraFill = true; routeGrp.visible = true;
+  applyScene('s70', 0, false); state.light = 'alarm'; state.shutter = false; applyAll();
+  moveTo([-5, 25, 21], [10.5, 0.5, -20], 46, instant);
+  caption.innerHTML = '<b>1F + Carpark Roof-Off</b> — Red: s85–92 escape (via 1F bypass). Cyan: s69–71 Mara walk &amp; ambush. Amber: 4 masked men.';
+}
+
+document.querySelectorAll('[data-preset]').forEach((b) => {
+  b.addEventListener('click', () => {
+    const p = b.dataset.preset;
+    if (p === 'save') {
+      renderer.render(scene, cam);
+      const a = document.createElement('a'); a.download = `hive-${state.activeCam || state.kind}.png`;
+      a.href = renderer.domElement.toDataURL('image/png'); a.click(); return;
+    }
+    if (p === '1f') { set1FView(false); return; }
+    clearActive(); b.classList.add('active'); state.follow = false; state.floor = 0; state.showVia = true; state.showCrown = true; state.extraFill = true;
+    if (p === 'ladder') {
+      state.showSouth = false; routeGrp.visible = true; applyScene('escape', 0.92, true);
+      moveTo([12.4, 11.6, 18.0], [3.5, 5.2, -9.0], 46, false);
+      caption.innerHTML = '<b>Rear Ladder &amp; Train (SE)</b> — 3F plank (above Mara\'s spot) → pipe gallery → iron ladder down into the s70 carpark under train.';
+    } else if (p === 'relit') {
+      state.showSouth = true; routeGrp.visible = false; applyScene('escape', 0.99, true);
+      moveTo([12.0, 4.2, 18.0], [1.0, 7.6, -10.0], 42, false);
+      caption.innerHTML = '<b>Re-lit Exterior (s92)</b> — South facade on; every Hive window amber again above the empty carpark &amp; service road.';
+    }
+  });
+});
+
+$('scene-grid').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-kind]'); if (!b) return;
+  state.playing = false;
+  const k = b.dataset.kind;
+  applyScene(k, k === 'escape' ? 0.04 : 0, true);
+  if (k === 's70') caption.innerHTML = '<b>s70 Mara Ambush (Carpark)</b> — Grey sedan 20 m north of back door, bowing driver, shooter between pillars, Jack &amp; Mara behind dumpster.';
+  else if (k === 's71') caption.innerHTML = '<b>s71 Where Mara Dies (1F)</b> — Same floor as Kaneko &amp; 1F radio repair shop; bolted back door, waking open lightwell above.';
+  else if (k === 's69') caption.innerHTML = '<b>s69 Walk to Car (1F)</b> — Jack &amp; Mara walk north from Kaneko\'s past the 1F family, 1F radio shop &amp; dentist toward the back door.';
+  else caption.innerHTML = '<b>s85–s92 Escape</b> — Scrub progress 0–100% or press Play (auto shutter, auto 1F blackout, passing train &amp; s92 re-lit).';
+});
+
+$('floor-grid').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-floor]'); if (!b) return;
+  state.floor = Number(b.dataset.floor); state.follow = false;
+  if (state.floor > 0) {
+    state.light = 'plan'; state.extraFill = false; state.showSouth = false; state.showVia = state.floor === 4; routeGrp.visible = true;
+    const y = (state.floor - 1) * 2.8;
+    moveTo([2, y + 34, -8.5], [2, y, -10.0], 46, false);
+  } else {
+    state.showVia = true; state.extraFill = true; if (state.light === 'plan') state.light = 'alarm';
+  }
+  applyAll();
+});
+
+$('btn-play').addEventListener('click', () => { state.kind = 'escape'; if (state.t >= 0.995) state.t = 0; state.playing = !state.playing; sync(); });
+$('btn-follow').addEventListener('click', () => {
+  state.follow = !state.follow;
+  if (state.follow) { state.kind = 'escape'; state.floor = 0; state.showSouth = false; state.extraFill = true; applyAll(); }
+  sync();
+});
+$('btn-reset').addEventListener('click', () => { state.playing = false; applyScene('escape', 0.04, true); });
+$('esc-t').addEventListener('input', (e) => { state.playing = false; applyScene('escape', Number(e.target.value) / 100, true); });
+$('light-grid').addEventListener('click', (e) => { const b = e.target.closest('[data-light]'); if (!b) return; state.light = b.dataset.light; applyAll(); });
+$('vis-south').addEventListener('change', (e) => { state.showSouth = e.target.checked; applyAll(); });
+$('vis-crown').addEventListener('change', (e) => { state.showCrown = e.target.checked; applyAll(); });
+$('vis-via').addEventListener('change', (e) => { state.showVia = e.target.checked; applyAll(); });
+$('vis-guides').addEventListener('change', (e) => { routeGrp.visible = e.target.checked; });
+$('vis-cams').addEventListener('change', (e) => { camGrp.visible = e.target.checked; });
+$('st-shutter').addEventListener('change', (e) => { state.shutter = e.target.checked; applyAll(); });
+$('ui-head').addEventListener('click', () => { const u = $('ui'); u.classList.toggle('collapsed'); $('toggle-btn').textContent = u.classList.contains('collapsed') ? '+' : '−'; });
+
+const keys = new Set();
+window.addEventListener('keydown', (e) => { if (e.target.tagName !== 'INPUT') keys.add(e.code); });
+window.addEventListener('keyup', (e) => keys.delete(e.code));
+window.addEventListener('resize', () => { renderer.setSize(window.innerWidth, window.innerHeight); cam.aspect = window.innerWidth / window.innerHeight; cam.updateProjectionMatrix(); });
+
+const needle = $('compass-needle');
+const fwd = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+let prev = performance.now();
+set1FView(true);
+
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
+  if (state.playing) {
+    state.t += dt * 0.038;
+    if (state.t >= 1) { state.t = 1; state.playing = false; }
+    applyScene('escape', state.t, true);
+  }
+  if (tween) {
+    tween.t = Math.min(1, tween.t + dt / tween.dur);
+    const e = 1 - Math.pow(1 - tween.t, 3);
+    cam.position.lerpVectors(tween.p0, tween.p1, e);
+    controls.target.lerpVectors(tween.g0, tween.g1, e);
+    cam.fov = tween.f0 + (tween.f1 - tween.f0) * e;
+    cam.updateProjectionMatrix();
+    if (tween.t >= 1) tween = null;
+  }
+  const spd = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 24 : 11) * dt;
+  cam.getWorldDirection(fwd); fwd.y = 0; if (fwd.lengthSq() > 0) fwd.normalize();
+  right.crossVectors(fwd, up).normalize();
+  const move = new THREE.Vector3();
+  if (keys.has('KeyW') || keys.has('ArrowUp')) move.addScaledVector(fwd, spd);
+  if (keys.has('KeyS') || keys.has('ArrowDown')) move.addScaledVector(fwd, -spd);
+  if (keys.has('KeyD') || keys.has('ArrowRight')) move.addScaledVector(right, spd);
+  if (keys.has('KeyA') || keys.has('ArrowLeft')) move.addScaledVector(right, -spd);
+  if (keys.has('KeyE')) move.y += spd;
+  if (keys.has('KeyQ')) move.y -= spd;
+  if (move.lengthSq() > 0) { tween = null; state.follow = false; cam.position.add(move); controls.target.add(move); }
+  controls.update();
+  cam.getWorldDirection(fwd);
+  needle.setAttribute('transform', `rotate(${(Math.atan2(fwd.x, -fwd.z) * 180 / Math.PI).toFixed(1)} 20 20)`);
+  renderer.render(scene, cam);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

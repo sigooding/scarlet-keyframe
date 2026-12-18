@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nobody's Witness — Unified 3D World Map (All 11 Sets)</title>
+<style>
+  :root {
+    --bg: rgba(9, 14, 20, 0.90);
+    --panel: rgba(18, 26, 34, 0.92);
+    --border: #33444f;
+    --ink: #e8eef2;
+    --muted: #96a8b2;
+    --gold: #f2c666;
+    --cyan: #6ee2f0;
+    --pink: #ff5ea8;
+    --red: #ff525c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #060b10; color: var(--ink); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 12px; }
+  canvas { display: block; width: 100vw; height: 100vh; outline: none; }
+
+  #loader {
+    position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px;
+    background: radial-gradient(circle at 50% 42%, #111c26, #060b10 70%);
+  }
+  #loader h2 { margin: 0; color: var(--gold); letter-spacing: 0.06em; font-size: 16px; }
+  #loader-msg { color: var(--muted); font-size: 12px; }
+  #loader-bar { width: 280px; height: 6px; border-radius: 99px; background: #1a2630; overflow: hidden; border: 1px solid var(--border); }
+  #loader-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--gold)); transition: width 0.12s ease; }
+
+  #ui {
+    position: fixed; top: 10px; left: 10px; width: 320px; max-height: calc(100vh - 20px);
+    display: flex; flex-direction: column;
+    background: var(--bg); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.65); overflow: hidden; z-index: 20;
+  }
+  #ui.collapsed #ui-body { display: none; }
+  #ui-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 11px; background: rgba(6,10,15,0.96); border-bottom: 1px solid var(--gold);
+    cursor: pointer; user-select: none;
+  }
+  #ui-head h1 { margin: 0; font-size: 12.6px; letter-spacing: 0.03em; color: var(--gold); font-weight: 700; }
+  #ui-head span { font-size: 9.6px; color: var(--muted); display: block; margin-top: 1px; }
+  #toggle-btn {
+    background: transparent; border: 1px solid var(--border); color: var(--ink);
+    border-radius: 5px; width: 22px; height: 22px; cursor: pointer; font-weight: 700; line-height: 1;
+  }
+  #ui-body { padding: 7px 10px 9px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; }
+  .sec-title {
+    font-size: 9.2px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 3px; border-bottom: 1px solid #26333c; padding-bottom: 2px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .sec-title.cyan { color: var(--cyan); }
+  .sec-title.red { color: var(--red); }
+  .grid { display: grid; gap: 3px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .g5 { grid-template-columns: repeat(5, 1fr); }
+  button.chip {
+    background: var(--panel); color: var(--ink); border: 1px solid var(--border);
+    border-radius: 5px; padding: 4px 3px; font-size: 10px; font-weight: 600;
+    cursor: pointer; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  button.chip:hover { border-color: var(--gold); background: #21303b; }
+  button.chip.active { background: var(--gold); color: #101418; border-color: var(--gold); }
+  button.chip.place { border-left: 3px solid var(--pc, var(--gold)); text-align: left; padding-left: 6px; }
+  button.chip.place.active { background: var(--pc, var(--gold)); color: #0b1015; }
+  a.chip-link {
+    display: block; text-decoration: none; background: #14222c; color: var(--cyan);
+    border: 1px solid #2d4c5c; border-radius: 5px; padding: 4px 6px; font-size: 10px; font-weight: 600; text-align: center;
+  }
+  a.chip-link:hover { border-color: var(--cyan); background: #1b303e; }
+
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+  .checks3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 4px; }
+  label.chk { display: flex; align-items: center; gap: 4px; cursor: pointer; font-size: 9.9px; color: var(--ink); user-select: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  label.chk input { accent-color: var(--gold); margin: 0; cursor: pointer; }
+
+  #cams-grid { max-height: 76px; overflow-y: auto; }
+
+  #compass {
+    position: fixed; top: 12px; right: 12px; width: 48px; height: 48px; z-index: 15;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; pointer-events: none;
+  }
+  #compass-needle { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 18px solid var(--red); transform-origin: 50% 75%; }
+  #compass span { position: absolute; top: 2px; font-size: 9px; font-weight: 800; color: var(--gold); }
+
+  #hud {
+    position: fixed; bottom: 10px; right: 10px; z-index: 15;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 10px; font-size: 10.2px; color: var(--muted); max-width: 440px;
+  }
+  #hud b { color: var(--gold); }
+  #hud .sub { font-size: 9.4px; margin-top: 2px; opacity: 0.85; }
+
+  #pins { position: fixed; inset: 0; pointer-events: none; z-index: 10; overflow: hidden; }
+  .pin {
+    position: absolute; transform: translate(-50%, -100%); pointer-events: auto;
+    background: rgba(9, 14, 20, 0.86); border: 1px solid var(--pc, #f2c666); color: #eef4f7;
+    border-radius: 99px; padding: 2px 8px 2px 6px; font-size: 10.2px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 5px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.55); transition: transform 0.1s ease, background 0.1s ease;
+  }
+  .pin:hover { background: var(--pc, #f2c666); color: #0b1015; transform: translate(-50%, -106%) scale(1.05); }
+  .pin .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pc, #f2c666); flex-shrink: 0; }
+  .pin:hover .dot { background: #0b1015; }
+  .pin .tag { font-size: 8.6px; opacity: 0.78; font-weight: 600; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three-real": "./node_modules/three/build/three.module.js",
+    "three": "./world-three-shim.js",
+    "three/addons/": "./node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="loader">
+  <h2>NOBODY'S WITNESS — UNIFIED 3D WORLD MAP</h2>
+  <div id="loader-bar"><div id="loader-fill"></div></div>
+  <div id="loader-msg">Initializing Three.js scene...</div>
+</div>
+
+<div id="pins"></div>
+
+<div id="compass"><div id="compass-needle"></div><span>N</span></div>
+
+<div id="ui">
+  <div id="ui-head">
+    <div>
+      <h1>FULL 3D WORLD MAP</h1>
+      <span>All 11 grey-box sets · True N · 1:1 stitched</span>
+    </div>
+    <button id="toggle-btn" title="Collapse">–</button>
+  </div>
+  <div id="ui-body">
+    <div>
+      <div class="sec-title">Overview</div>
+      <div class="grid g4">
+        <button class="chip active" data-ov="0">SW Hero</button>
+        <button class="chip" data-ov="1">SE Viaduct</button>
+        <button class="chip" data-ov="2">NE Jct</button>
+        <button class="chip" data-ov="top">Top-Down</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title cyan">Jump To Place (11) <span id="active-scenes" style="font-weight:500;color:var(--muted)">s73–s75</span></div>
+      <div class="grid g3" id="places-grid"></div>
+    </div>
+
+    <div>
+      <div class="sec-title">Inside-Set Cameras <span id="cams-label" style="font-weight:500;color:var(--muted)">Run Route</span></div>
+      <div class="grid g4" id="cams-grid"></div>
+    </div>
+
+    <div>
+      <div class="sec-title">1:1 Stitched Seams</div>
+      <div class="grid g3">
+        <button class="chip" data-lk="0">Lane↔Bar</button>
+        <button class="chip" data-lk="1">Hotel↔Run</button>
+        <button class="chip" data-lk="2">Run↔Hive</button>
+        <button class="chip" data-lk="3">Kaneko⊂H</button>
+        <button class="chip" data-lk="4">Police 1↔2F</button>
+        <button class="chip" data-lk="5">Vera↔Chuo</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Lighting</div>
+      <div class="grid g3">
+        <button class="chip active" data-light="night">Night Rain</button>
+        <button class="chip" data-light="overcast">Overcast Day</button>
+        <button class="chip" data-light="plan">Plan Bright</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Display &amp; Cutaway</div>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="chk-cut" checked> Roofs Off (Cutaway)</label>
+        <label class="chk"><input type="checkbox" id="chk-shells"> Full City Shells</label>
+        <label class="chk"><input type="checkbox" id="chk-city" checked> Tokyo Context</label>
+        <label class="chk"><input type="checkbox" id="chk-routes" checked> Story Routes</label>
+        <label class="chk"><input type="checkbox" id="chk-rain" checked> Rain</label>
+        <label class="chk"><input type="checkbox" id="chk-pins" checked> Pin Labels</label>
+        <label class="chk"><input type="checkbox" id="chk-trains" checked> Animate Trains</label>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title red">The Hive Controls</div>
+      <div class="grid g5" style="margin-bottom:3px">
+        <button class="chip active" data-hf="1">1F</button>
+        <button class="chip" data-hf="2">2F</button>
+        <button class="chip" data-hf="3">3F</button>
+        <button class="chip" data-hf="4">Roof</button>
+        <button class="chip" data-hf="0">All</button>
+      </div>
+      <div class="grid g3">
+        <button class="chip active" data-hm="s70">s70 Carpark</button>
+        <button class="chip" data-hm="s71">s71 Mara</button>
+        <button class="chip" data-hm="escape">s90 Escape</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title cyan">Kanda Police Floor</div>
+      <div class="grid g3">
+        <button class="chip active" data-pf="0">Split (1F+2F)</button>
+        <button class="chip" data-pf="1">1F s5 Only</button>
+        <button class="chip" data-pf="2">2F s6 Capped</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Set Visibility</div>
+      <div class="checks3" id="vis-grid"></div>
+    </div>
+
+    <div class="grid g2">
+      <a class="chip-link" id="open-standalone" href="run-view.html" target="_blank">Open Run Viewer ↗</a>
+      <button class="chip" id="btn-save">Save PNG</button>
+    </div>
+  </div>
+</div>
+
+<div id="hud">
+  <div id="hud-title"><b>SW Hero Cutaway</b> — All 11 sets integrated</div>
+  <div class="sub">Drag orbit · Right-drag pan · Scroll zoom · WASD/Arrows move · Q/E up/down · Shift fast</div>
+</div>
+
+<script>
+window.__WORLD_ON_PROGRESS = (i, total, name) => {
+  const fill = document.getElementById('loader-fill');
+  const msg = document.getElementById('loader-msg');
+  if (fill) fill.style.width = Math.round((i / total) * 100) + '%';
+  if (msg) msg.textContent = i < total ? `Mounting ${i + 1}/${total}: ${name}...` : 'Ready!';
+};
+</script>
+<script type="module">
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// Load unified world scene (triggers mount of all 9 real grey-box modules)
+await import('./world.js');
+while (!window.GB || !window.GB.ready) await new Promise((r) => setTimeout(r, 20));
+document.getElementById('loader').style.display = 'none';
+
+const V = window.GB._viewer;
+const { THREE, scene, renderer, cam, PLACES, PLACE_BY_ID, OVERS, LINKS, state, groups } = V;
+
+function onResize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h);
+  cam.aspect = w / h;
+  cam.updateProjectionMatrix();
+}
+window.addEventListener('resize', onResize);
+onResize();
+
+const controls = new OrbitControls(cam, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.maxDistance = 380;
+controls.minDistance = 0.8;
+controls.maxPolarAngle = Math.PI * 0.495;
+
+// Start in SW Hero cutaway with Hive on 1F so all 9 places & pins frame cleanly clear of the sidebar
+V.setHiveFloor(1);
+V.setLight('night');
+cam.position.set(-114, 126, 174);
+controls.target.set(-12, 2, 18);
+controls.update();
+
+// Smooth camera flight
+let fly = null;
+function flyTo(pos, target, fov = 42, dur = 650, label = '') {
+  fly = {
+    t0: performance.now(), dur,
+    p0: cam.position.clone(), p1: new THREE.Vector3(...pos),
+    g0: controls.target.clone(), g1: new THREE.Vector3(...target),
+    f0: cam.fov, f1: fov,
+  };
+  if (label) document.getElementById('hud-title').innerHTML = label;
+}
+controls.addEventListener('start', () => { fly = null; });
+
+// Build Place buttons, Visibility checkboxes, and Floating Pin Labels
+const placesGrid = document.getElementById('places-grid');
+const visGrid = document.getElementById('vis-grid');
+const pinsEl = document.getElementById('pins');
+const pins = [];
+
+function populateSetCams(id) {
+  const p = PLACE_BY_ID[id];
+  document.getElementById('cams-label').textContent = p.short;
+  document.getElementById('active-scenes').textContent = p.scenes;
+  const link = document.getElementById('open-standalone');
+  link.href = p.viewPage;
+  link.textContent = `Open ${p.short} ↗`;
+
+  const grid = document.getElementById('cams-grid');
+  grid.innerHTML = '';
+  const cams = V.getSetCameras(id);
+  cams.forEach((c) => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.textContent = c.id;
+    b.title = `${c.id} — ${c.name}`;
+    b.onclick = () => {
+      V.setFocus(id);
+      if (id === 'kaneko') { V.setHiveFloor(1); markActive('[data-hf]', '1', 'hf'); }
+      flyTo(c.pos, c.target, c.fov || 42, 550, `<b>${p.name} · ${c.id}</b> — ${c.name}`);
+      grid.querySelectorAll('.chip').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active');
+    };
+    grid.appendChild(b);
+  });
+}
+
+function selectPlace(id) {
+  const p = PLACE_BY_ID[id]; if (!p) return;
+  V.setFocus(id);
+  if (id === 'kaneko') { V.setHiveFloor(1); markActive('[data-hf]', '1', 'hf'); }
+  else if (id === 'hive' && state.hiveFloor === 0) { V.setHiveFloor(1); markActive('[data-hf]', '1', 'hf'); }
+  if (id === 's5') { V.setPoliceFloor(1); markActive('[data-pf]', '1', 'pf'); }
+  else if (id === 's6' && state.policeFloor === 1) { V.setPoliceFloor(0); markActive('[data-pf]', '0', 'pf'); }
+  V.applyCutaway();
+  placesGrid.querySelectorAll('.chip').forEach((b) => b.classList.toggle('active', b.dataset.place === id));
+  document.querySelectorAll('[data-ov],[data-lk]').forEach((b) => b.classList.remove('active'));
+  populateSetCams(id);
+  flyTo(p.focus.pos, p.focus.target, p.placeCam.fov || 42, 700,
+    `<b>${p.name}</b> (${p.scenes}) — ${p.note}`);
+}
+
+PLACES.forEach((p) => {
+  const b = document.createElement('button');
+  b.className = 'chip place';
+  b.style.setProperty('--pc', p.color);
+  b.dataset.place = p.id;
+  b.textContent = p.short;
+  b.title = `${p.name} (${p.scenes})`;
+  b.onclick = () => selectPlace(p.id);
+  placesGrid.appendChild(b);
+
+  const lbl = document.createElement('label');
+  lbl.className = 'chk';
+  lbl.innerHTML = `<input type="checkbox" checked data-vis="${p.id}"> ${p.short}`;
+  lbl.querySelector('input').onchange = (e) => V.setPlaceVisible(p.id, e.target.checked);
+  visGrid.appendChild(lbl);
+
+  const pin = document.createElement('button');
+  pin.className = 'pin';
+  pin.style.setProperty('--pc', p.color);
+  const elev = p.id === 'kaneko' ? 'HIVE 1F' : p.id === 's5' ? '1F' : p.id === 'vera' ? '3F' : p.pos[1] >= 10 ? '5F' : p.pos[1] >= 2 ? '2F' : '';
+  pin.innerHTML = `<span class="dot"></span>${p.short}${elev ? ` <span class="tag">${elev}</span>` : ''}`;
+  pin.onclick = () => selectPlace(p.id);
+  pinsEl.appendChild(pin);
+  pins.push({ p, el: pin, v: new THREE.Vector3(...p.labelPos) });
+});
+populateSetCams('run');
+
+function markActive(sel, val, key) {
+  document.querySelectorAll(sel).forEach((b) => b.classList.toggle('active', b.dataset[key] === String(val)));
+}
+
+// Overviews
+document.querySelectorAll('[data-ov]').forEach((b) => {
+  b.onclick = () => {
+    const k = b.dataset.ov;
+    markActive('[data-ov]', k, 'ov');
+    document.querySelectorAll('[data-lk]').forEach((x) => x.classList.remove('active'));
+    if (k === 'top') {
+      flyTo([8, 210, 24], [8, 0, 22], 46, 650, '<b>Top-Down Overview</b> — North is UP');
+    } else if (k === '0') {
+      V.setHiveFloor(1);
+      markActive('[data-hf]', 1, 'hf');
+      flyTo([-114, 126, 174], [-12, 2, 18], 42, 700, '<b>SW Hero Cutaway</b> — All 11 sets integrated');
+    } else {
+      const ov = OVERS[+k];
+      V.setHiveFloor(ov.hiveFloor || 0);
+      markActive('[data-hf]', ov.hiveFloor || 0, 'hf');
+      flyTo(ov.pos, ov.target, 42, 700, `<b>${ov.title}</b> — All 11 sets integrated`);
+    }
+  };
+});
+
+// Seam close-ups
+document.querySelectorAll('[data-lk]').forEach((b) => {
+  b.onclick = () => {
+    const lk = LINKS[+b.dataset.lk];
+    markActive('[data-lk]', b.dataset.lk, 'lk');
+    document.querySelectorAll('[data-ov]').forEach((x) => x.classList.remove('active'));
+    V.setFocus(lk.focus);
+    V.setHiveFloor(lk.hiveFloor);
+    markActive('[data-hf]', lk.hiveFloor, 'hf');
+    V.setPoliceFloor(lk.pf || 0);
+    markActive('[data-pf]', lk.pf || 0, 'pf');
+    state.cutaway = lk.cut;
+    state.shells = !lk.cut;
+    document.getElementById('chk-cut').checked = lk.cut;
+    document.getElementById('chk-shells').checked = !lk.cut;
+    V.applyCutaway();
+    populateSetCams(lk.focus);
+    flyTo(lk.pos, lk.target, 42, 650, `<b>${lk.title}</b>`);
+  };
+});
+
+// Lighting
+document.querySelectorAll('[data-light]').forEach((b) => {
+  b.onclick = () => {
+    const m = b.dataset.light;
+    markActive('[data-light]', m, 'light');
+    V.setLight(m);
+  };
+});
+
+// Display toggles
+const chkCut = document.getElementById('chk-cut');
+const chkShells = document.getElementById('chk-shells');
+chkCut.onchange = () => {
+  state.cutaway = chkCut.checked;
+  if (state.cutaway && chkShells.checked) { chkShells.checked = false; state.shells = false; }
+  V.applyCutaway();
+};
+chkShells.onchange = () => {
+  state.shells = chkShells.checked;
+  if (state.shells) { state.cutaway = false; chkCut.checked = false; V.setHiveFloor(0); markActive('[data-hf]', 0, 'hf'); }
+  V.applyCutaway();
+};
+document.getElementById('chk-city').onchange = (e) => { state.city = e.target.checked; groups.cityGrp.visible = state.city; };
+document.getElementById('chk-routes').onchange = (e) => { state.routes = e.target.checked; groups.routesGrp.visible = state.routes; };
+document.getElementById('chk-rain').onchange = (e) => { state.rain = e.target.checked; groups.rainGrp.visible = state.rain && state.light !== 'plan'; };
+let showPins = true;
+document.getElementById('chk-pins').onchange = (e) => { showPins = e.target.checked; pinsEl.style.display = showPins ? '' : 'none'; };
+let animTrains = true;
+document.getElementById('chk-trains').onchange = (e) => { animTrains = e.target.checked; };
+
+// Hive floor & scene
+document.querySelectorAll('[data-hf]').forEach((b) => {
+  b.onclick = () => {
+    markActive('[data-hf]', b.dataset.hf, 'hf');
+    V.setHiveFloor(+b.dataset.hf);
+  };
+});
+document.querySelectorAll('[data-hm]').forEach((b) => {
+  b.onclick = () => {
+    markActive('[data-hm]', b.dataset.hm, 'hm');
+    V.setHiveMode(b.dataset.hm);
+  };
+});
+document.querySelectorAll('[data-pf]').forEach((b) => {
+  b.onclick = () => {
+    markActive('[data-pf]', b.dataset.pf, 'pf');
+    V.setPoliceFloor(+b.dataset.pf);
+  };
+});
+
+// Collapse & Save PNG
+document.getElementById('ui-head').onclick = () => {
+  const ui = document.getElementById('ui');
+  ui.classList.toggle('collapsed');
+  document.getElementById('toggle-btn').textContent = ui.classList.contains('collapsed') ? '+' : '–';
+};
+document.getElementById('btn-save').onclick = () => {
+  renderer.render(scene, cam);
+  const a = document.createElement('a');
+  a.download = `world-map-${state.focusId}.png`;
+  a.href = renderer.domElement.toDataURL('image/png');
+  a.click();
+};
+
+// WASD / Arrow / Q / E keyboard flight
+const keys = new Set();
+window.addEventListener('keydown', (e) => { if (e.target.tagName !== 'INPUT') keys.add(e.code); });
+window.addEventListener('keyup', (e) => keys.delete(e.code));
+
+const needle = document.getElementById('compass-needle');
+const tmpFwd = new THREE.Vector3(), tmpRight = new THREE.Vector3(), tmpProj = new THREE.Vector3();
+let lastT = performance.now(), trainClock = 0;
+
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+
+  if (fly) {
+    const u = Math.min(1, (now - fly.t0) / fly.dur);
+    const e = 1 - Math.pow(1 - u, 3);
+    cam.position.lerpVectors(fly.p0, fly.p1, e);
+    controls.target.lerpVectors(fly.g0, fly.g1, e);
+    cam.fov = fly.f0 + (fly.f1 - fly.f0) * e;
+    cam.updateProjectionMatrix();
+    if (u >= 1) fly = null;
+  }
+
+  if (keys.size) {
+    const sp = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 48 : 18) * dt;
+    cam.getWorldDirection(tmpFwd); tmpFwd.y = 0; if (tmpFwd.lengthSq() > 1e-6) tmpFwd.normalize();
+    tmpRight.crossVectors(tmpFwd, cam.up).normalize();
+    const move = new THREE.Vector3();
+    if (keys.has('KeyW') || keys.has('ArrowUp')) move.addScaledVector(tmpFwd, sp);
+    if (keys.has('KeyS') || keys.has('ArrowDown')) move.addScaledVector(tmpFwd, -sp);
+    if (keys.has('KeyD') || keys.has('ArrowRight')) move.addScaledVector(tmpRight, sp);
+    if (keys.has('KeyA') || keys.has('ArrowLeft')) move.addScaledVector(tmpRight, -sp);
+    if (keys.has('KeyE') || keys.has('Space')) move.y += sp;
+    if (keys.has('KeyQ')) move.y -= sp;
+    if (move.lengthSq() > 0) { fly = null; cam.position.add(move); controls.target.add(move); }
+  }
+
+  if (animTrains) { trainClock += dt; V.setTrainTime(trainClock); }
+
+  controls.update();
+  renderer.render(scene, cam);
+
+  // Compass rotation (North = -z)
+  cam.getWorldDirection(tmpFwd);
+  const yaw = Math.atan2(tmpFwd.x, -tmpFwd.z);
+  needle.style.transform = `rotate(${(-yaw * 180 / Math.PI).toFixed(1)}deg)`;
+
+  // Project clickable 3D pin labels
+  if (showPins) {
+    const w = window.innerWidth, h = window.innerHeight;
+    for (const item of pins) {
+      const vis = V.loaded[item.p.id]?.mount.visible;
+      if (!vis) { item.el.style.display = 'none'; continue; }
+      tmpProj.copy(item.v).project(cam);
+      if (tmpProj.z < -1 || tmpProj.z > 1) { item.el.style.display = 'none'; continue; }
+      const x = (tmpProj.x + 1) * w * 0.5, y = (1 - tmpProj.y) * h * 0.5;
+      if (x < -80 || x > w + 80 || y < -40 || y > h + 40) { item.el.style.display = 'none'; continue; }
+      item.el.style.display = 'flex';
+      item.el.style.left = `${x.toFixed(1)}px`;
+      item.el.style.top = `${y.toFixed(1)}px`;
+    }
+  }
+}
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

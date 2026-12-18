@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vera's Apartment (3F) — 3D Set Viewer</title>
+<style>
+  :root { --bg: rgba(12,14,18,0.90); --panel: rgba(24,26,32,0.92); --border: #444038; --ink: #f0ece4; --muted: #a69e8e; --gold: #f0c068; --cyan: #6ee2f0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #0c1016; color: var(--ink); font-family: system-ui, -apple-system, sans-serif; font-size: 12px; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #ui { position: fixed; top: 10px; left: 10px; width: 292px; max-height: calc(100vh - 20px); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; z-index: 10; backdrop-filter: blur(8px); }
+  #ui.collapsed #body { display: none; }
+  #head { display: flex; justify-content: space-between; align-items: center; padding: 8px 11px; border-bottom: 1px solid var(--gold); cursor: pointer; }
+  #head h1 { margin: 0; font-size: 12.6px; color: var(--gold); }
+  #head span { display: block; font-size: 9.8px; color: var(--muted); }
+  #body { padding: 8px 10px 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; }
+  .sec { font-size: 9.2px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); border-bottom: 1px solid #343028; padding-bottom: 2px; margin-bottom: 3px; }
+  .grid { display: grid; gap: 3px; } .g2 { grid-template-columns: 1fr 1fr; } .g4 { grid-template-columns: repeat(4,1fr); }
+  button.chip { background: var(--panel); color: var(--ink); border: 1px solid var(--border); border-radius: 5px; padding: 4px; font-size: 10px; font-weight: 600; cursor: pointer; }
+  button.chip:hover { border-color: var(--gold); } button.chip.active { background: var(--gold); color: #12100c; border-color: var(--gold); }
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; }
+  label.chk { display: flex; align-items: center; gap: 5px; font-size: 10.4px; cursor: pointer; }
+  label.chk input { accent-color: var(--gold); margin: 0; }
+  a.lnk { display: block; text-align: center; text-decoration: none; color: var(--cyan); border: 1px solid #2d4c5c; border-radius: 5px; padding: 4px; font-size: 10.2px; font-weight: 600; }
+  #hud { position: fixed; bottom: 10px; right: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 10.5px; color: var(--muted); }
+  #hud b { color: var(--gold); }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="ui">
+  <div id="head"><div><h1>VERA'S APARTMENT (3F)</h1><span>s3–4, s36, s52–53, s65, s76, s78–79 · True N</span></div><button id="tbtn" class="chip">–</button></div>
+  <div id="body">
+    <div><div class="sec">Cameras</div><div class="grid g4" id="cams"></div></div>
+    <div><div class="sec">Scene Blocking</div><div class="grid g2" id="blocks"></div></div>
+    <div><div class="sec">CRT TV &amp; Lighting</div>
+      <div class="grid g4" style="margin-bottom:3px"><button class="chip active" data-tv="weather">Weather</button><button class="chip" data-tv="news">News</button><button class="chip" data-tv="static">Static</button><button class="chip" data-tv="off">Off</button></div>
+      <div class="grid g4"><button class="chip active" data-lt="dusk">Dusk</button><button class="chip" data-lt="night">Night</button><button class="chip" data-lt="dawn">Dawn</button><button class="chip" data-lt="plan">Plan</button></div>
+    </div>
+    <div><div class="sec">Visibility &amp; Props</div><div class="checks">
+      <label class="chk"><input type="checkbox" id="v-roof"> Ceiling</label>
+      <label class="chk"><input type="checkbox" id="v-west"> West Wall</label>
+      <label class="chk"><input type="checkbox" id="v-south"> South Wall</label>
+      <label class="chk"><input type="checkbox" id="v-north" checked> North Window</label>
+      <label class="chk"><input type="checkbox" id="v-east" checked> East Walkway</label>
+      <label class="chk"><input type="checkbox" id="v-ext"> 4F Exterior</label>
+      <label class="chk"><input type="checkbox" id="v-umb" checked> Blue Umbrella</label>
+      <label class="chk"><input type="checkbox" id="v-open"> Open Door</label>
+    </div></div>
+    <a class="lnk" href="world-view.html">Open Full Tokyo World Map ↗</a>
+  </div>
+</div>
+<div id="hud"><b>V8</b> — SW Cutaway Overview (Drag orbit · Scroll zoom · Right-drag pan)</div>
+<script type="module">
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+await import('./vera.js');
+const V = window.GB._viewer;
+const { renderer, scene, cam, CAMS, BLOCKS } = V;
+const resize = () => { renderer.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); };
+addEventListener('resize', resize); resize();
+const ctl = new OrbitControls(cam, renderer.domElement); ctl.enableDamping = true;
+const syncVis = () => V.applyVis({
+  showRoof: document.getElementById('v-roof').checked, showWest: document.getElementById('v-west').checked,
+  showSouth: document.getElementById('v-south').checked, showNorth: document.getElementById('v-north').checked,
+  showEast: document.getElementById('v-east').checked, showExt: document.getElementById('v-ext').checked,
+});
+['v-roof','v-west','v-south','v-north','v-east','v-ext'].forEach((id) => document.getElementById(id).onchange = syncVis);
+document.getElementById('v-umb').onchange = (e) => V.setState({ umb: e.target.checked });
+document.getElementById('v-open').onchange = (e) => V.setState({ door: e.target.checked ? -1.45 : 0 });
+const goCam = (c) => {
+  const cut = c.id === 'V8';
+  document.getElementById('v-roof').checked = !cut; document.getElementById('v-west').checked = !cut;
+  document.getElementById('v-south').checked = !cut; document.getElementById('v-ext').checked = c.id === 'V7';
+  syncVis();
+  cam.fov = V.lensFov(c.mm); cam.updateProjectionMatrix();
+  cam.position.set(...c.pos); ctl.target.set(...c.target); ctl.update();
+  document.getElementById('hud').innerHTML = `<b>${c.id}</b> — ${c.name} (${c.mm} mm)`;
+  document.querySelectorAll('#cams .chip').forEach((b) => b.classList.toggle('active', b.dataset.id === c.id));
+};
+CAMS.forEach((c) => { const b = document.createElement('button'); b.className = 'chip'; b.dataset.id = c.id; b.textContent = c.id; b.title = c.name; b.onclick = () => goCam(c); document.getElementById('cams').appendChild(b); });
+BLOCKS.forEach((bl, i) => { const b = document.createElement('button'); b.className = 'chip' + (i === 1 ? ' active' : ''); b.textContent = bl.name; b.onclick = () => { V.placeBlock(bl); document.getElementById('v-umb').checked = bl.umb; document.getElementById('v-open').checked = bl.door > 0.1; document.querySelectorAll('#blocks .chip').forEach((x, j) => x.classList.toggle('active', i === j)); }; document.getElementById('blocks').appendChild(b); });
+document.querySelectorAll('[data-tv]').forEach((b) => b.onclick = () => { V.setState({ tv: b.dataset.tv }); document.querySelectorAll('[data-tv]').forEach((x) => x.classList.toggle('active', x === b)); });
+document.querySelectorAll('[data-lt]').forEach((b) => b.onclick = () => { V.setLight(b.dataset.lt); document.querySelectorAll('[data-lt]').forEach((x) => x.classList.toggle('active', x === b)); });
+document.getElementById('head').onclick = () => { const u = document.getElementById('ui'); u.classList.toggle('collapsed'); document.getElementById('tbtn').textContent = u.classList.contains('collapsed') ? '+' : '–'; };
+goCam(CAMS[7]);
+(function loop() { requestAnimationFrame(loop); ctl.update(); renderer.render(scene, cam); })();
+</script>
+</body>
+</html>
