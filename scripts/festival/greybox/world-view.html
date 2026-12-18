@@ -229,8 +229,9 @@
       <div class="checks3" id="vis-grid"></div>
     </div>
 
-    <div class="grid g2">
-      <a class="chip-link" id="open-standalone" href="run-view.html" target="_blank">Open Run Viewer ↗</a>
+    <div class="grid g3">
+      <a class="chip-link" id="open-standalone" href="run-view.html" target="_blank">Run Viewer ↗</a>
+      <a class="chip-link" href="boso-view.html" target="_blank">Boso Coast ↗</a>
       <button class="chip" id="btn-save">Save PNG</button>
     </div>
   </div>
@@ -308,7 +309,7 @@ function populateSetCams(id) {
   document.getElementById('active-scenes').textContent = p.scenes;
   const link = document.getElementById('open-standalone');
   link.href = p.viewPage;
-  link.textContent = `Open ${p.short} ↗`;
+  link.textContent = `${p.short} ↗`;
 
   const grid = document.getElementById('cams-grid');
   grid.innerHTML = '';

@@ -404,7 +404,59 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
     cameras, 8 seam & sightline close-ups (including `s1 View S` and `Kurose 40F`), `Night Rain`/`Overcast Day`/
     `Plan Bright` lighting, cutaway/shell/city/route/rain/pin/train toggles, Hive floor-slice (`1F`/`2F`/`3F`/
     `Roof`/`All`) & scene (`s70`/`s71`/`escape`) controls, Police floor toggle (`Split`/`1F s5 Only`/
-    `2F s6 Capped`), per-set visibility checkboxes, standalone viewer shortcuts, and `Save PNG`.
+    `2F s6 Capped`), per-set visibility checkboxes, standalone viewer shortcuts, a `Boso Coast ↗` link to
+    `boso-view.html`, and `Save PNG`.
+- `boso.js` + `boso.html`: **Unified 3D Boso Coast Map — ALL Boso Peninsula locations in one scene**
+  (`nw_s28`–`s35`, `nw_s37`–`s50` incl. `nw_cut_inn-raid_01`–`37`, excl. `nw_s36` Tokyo crosscut, plus `nw_s59`
+  empty-house cutaway). Companion map to Tokyo's `world.js` (added 18 Dec 2026; standalone Three.js scene,
+  `707` meshes, 1 hemisphere + 1 directional + 9 point lights, no shim). True compass north (`-z`), Pacific
+  Ocean east (`+x`), arranged east-to-west along Jack's journey back inland toward Tokyo:
+  - *Fishing Town & Sea Wall (`s28`, `x = +38..+72`)*: Pacific Ocean with animated waves, coastal road & parapet,
+    L-shaped concrete quay terrace (Jack's silver-grey saloon broadside facing east at crest), 11 wide weathered
+    concrete steps descending south to the lower slipway flanked by 4 hauled-up white-and-blue fishing boats with
+    tarps and nets, wet coastal rocks, 5 salt-scoured 1-storey timber houses west, and 1 low fisherman shed east
+    (matching `s28/203` & `s28/uncut-716`).
+  - *Mrs. Sakai's House (`s29`, `s59`, `x = +42.0..+50.0, z = -4.2..+3.4`, H 2.65 m)*: NE genkan, west kitchenette,
+    and 6-tatami main room (looking south per `s29/204`: wide lace-curtain window east/left across lane from shed,
+    central patchwork kotatsu + teapot/cup, muted grey CRT TV against south wall, black-and-gold lacquer *butsudan*
+    altar with gilded inner niche, portrait & Ueno locker No. 114 receipts drawer in SW/right corner; `s59` stage
+    swaps in the tipped teacup and ringing beige landline phone with blinking red LED).
+  - *Country Highway & Black Fields (`s30`, `s50`, `z = -22..-15`)*: rain-slicked 2-lane road (Japan LHT: westbound
+    south lane `z = -16.8`) through bundled dark rice paddies with wooden utility poles, sagging wires, perimeter
+    trees, and a dashed grey divider marking the compressed multi-kilometre inland drive; `s30` stage shows Jack's
+    saloon with one dim headlight approaching the half-dead pole sign on his left.
+  - *Roadside Inn, Lot & Back Yard (`s31`–`s49`, `x = -39.4..-28.6, z = -2.0..+7.6`)*: locked to
+    `public/film/img/roadside/style-sheets/continuity.md` and `loc-*.jpg`. Main 2-storey weathered wood block
+    (`10.8 × 9.6 m`, `H1 = 2.75 m`, `H2 = 2.55 m`, stairwell cutout `x = -32.8..-31.4, z = 1.6..4.6`) plus rear
+    1F kitchen extension (`6.8 × 3.2 m` to `z = +10.8 m`) with shallow sloping corrugated-tin roof & gutter
+    (`z = 11.44 m`). Wet gravel front lot (`x = -48..-20`) with single-pole half-dead vertical box sign at the
+    NE/east lot edge (`x = -22.2, z = -14.2`, screen-left looking south; procedural strokes, no legible signage),
+    unbranded cool white/blue vending machine immediately W/right of the centered sliding-glass entrance, 4 black
+    sedans + Jack's silver sedan (west), and 8 faceless masked SMG gunmen. 1F lobby puts reception counter, keyring
+    case & drink cooler E/left, pink rotary payphone & baseball CRT W/right (stays lit in `blackout`), steep stairs
+    center-back, and west parlour; 1F dark-plank corridor has pantry door E/left (Nodas hide inside), open stainless
+    kitchen W/right, and bolted back door onto the wooden porch step (`s37`). 2F has Jack's NW front room (north
+    window over lot), spare rooms, corridor with dark doors E/left and shoji wall W/right (toggleable gunshot-riddled
+    texture), and cream-tiled 2F bathroom at the south end with deep square wooden tub and high swollen frosted
+    window directly above the 1F sloping tin roof (`s42`–`s43`). Fenced muddy back yard holds the cold-blue yard
+    lamp, crooked pale mud-spattered pickup with wooden-slat bed, toggleable intact/smashed double slatted farm
+    gate (`x = -40.8..-36.2, z = 23.8`), and rutted farm track looping south and west (`x = -59`) back to the
+    highway. Story ribbons trace Jack's drive (amber), `s39`–`s49` raid escape (red), raid entry (cyan), and dashed
+    pink Tokyo phone links north. Continuity drifts vs older shipped stills (`s33/206` 1F bath, `s32/32-00` flipped
+    lobby L/R, `s31/31-00` left vending machine, `s37`/`s49` dark pickup, `nw_s39` 5 vs 8 masked men, tiled vs tin
+    2F roof in `loc-back-yard.jpg`) are noted directly on `boso-plan.jpg`.
+  - *Jobs & sheets*: `plan` (`0` master, `1` inn 1F, `2` inn 2F, `3` sakai/town), `over` (`0–3`), `places`
+    (`0–7`), `links` (`0–7`, film-matched `B1`–`B8`), plus 7 story stages (`s28-29`, `s30`, `s32-37`, `s38-42`,
+    `s43-46`, `s47-49`, `s59`) and 4 lighting modes (`night`, `day`, `blackout`, `plan`). `boso-sheets.py` builds
+    `takes/greybox-guides/boso-{plan,inn-plan,sakai-plan,over,places,links}.jpg` (2.05 MiB total); `boso-inn-plan.jpg`
+    and `boso-sakai-plan.jpg` are copied to `public/film/img/sets/inn-lobby-night/plan.jpg` and
+    `public/film/img/sets/sakai-house-day/plan.jpg`.
+  - *Interactive 3D viewer*: `boso-view.html` (served with `node serve.cjs boso-view.html 4180`) provides
+    `OrbitControls` + WASD/arrow/Q/E fly-through, north compass, overview presets, smooth fly-to buttons &
+    clickable 3D pin labels for all 8 places, 7 story-stage blocking presets, film-matched cameras `B1`–`B8`,
+    inn floor selector (`1F`/`2F`/`Both`, hiding 2F figures in 1F-only cutaway while keeping 1F grounded under 2F),
+    `Night`/`Day`/`Blackout`/`Plan` lighting, roof/route/rain/pin toggles, a `Tokyo Map ↗` link to
+    `world-view.html`, and `Save PNG`.
 - `s6.js` + `s6.html`: **scene 6, the interview room** (b118–b185, 205.21 s). Rebuilt on 16 Dec 2026 from the
   film's own pictures (the user: "improve my version of scene 6 - a 3d map has been made but not very good"):
   - *The room*, measured from the film's wide (b118: its camera 4.8 m from the window wall on the centre line,
@@ -559,6 +611,15 @@ node render.cjs over R/over 0-3 'world.html?w=1280&h=720'
 node render.cjs places R/places 0-11 'world.html?w=540&h=304'
 node render.cjs links R/links 0-7 'world.html?w=540&h=304'
 python3 world-sheets.py R ../../../takes/greybox-guides
+# Unified 3D Boso Coast map (boso.html — s28–s50 + s59): 4 plans, 4 overviews, 8 place checks, 8 film cameras (B1–B8)
+node render.cjs plan R/plan 0 'boso.html?w=1560&h=860' | tee R/plan.log && head -n 1 R/plan.log > R/info.json
+node render.cjs plan R/plan 1 'boso.html?w=740&h=1160'
+node render.cjs plan R/plan 2 'boso.html?w=990&h=1160'
+node render.cjs plan R/plan 3 'boso.html?w=880&h=980'
+node render.cjs over R/over 0-3 'boso.html?w=960&h=540'
+node render.cjs places R/places 0-7 'boso.html?w=720&h=405'
+node render.cjs links R/links 0-7 'boso.html?w=720&h=405'
+python3 boso-sheets.py R ../../../takes/greybox-guides
 ```
 In a cloud session `render.cjs` uses the pre-installed Chromium at `/opt/pw-browsers/chromium`.
 
