@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nobody's Witness — Unified 3D World Map (All 11 Sets)</title>
+<title>Nobody's Witness — Unified 3D World Map (All 12 Sets)</title>
 <style>
   :root {
     --bg: rgba(9, 14, 20, 0.90);
@@ -138,7 +138,7 @@
   <div id="ui-head">
     <div>
       <h1>FULL 3D WORLD MAP</h1>
-      <span>All 11 grey-box sets · True N · 1:1 stitched</span>
+      <span>All 12 grey-box sets · True N · 1:1 stitched</span>
     </div>
     <button id="toggle-btn" title="Collapse">–</button>
   </div>
@@ -154,7 +154,7 @@
     </div>
 
     <div>
-      <div class="sec-title cyan">Jump To Place (11) <span id="active-scenes" style="font-weight:500;color:var(--muted)">s73–s75</span></div>
+      <div class="sec-title cyan">Jump To Place (12) <span id="active-scenes" style="font-weight:500;color:var(--muted)">s73–s75</span></div>
       <div class="grid g3" id="places-grid"></div>
     </div>
 
@@ -164,14 +164,16 @@
     </div>
 
     <div>
-      <div class="sec-title">1:1 Stitched Seams</div>
-      <div class="grid g3">
+      <div class="sec-title">Seams &amp; Sightlines</div>
+      <div class="grid g4">
         <button class="chip" data-lk="0">Lane↔Bar</button>
         <button class="chip" data-lk="1">Hotel↔Run</button>
         <button class="chip" data-lk="2">Run↔Hive</button>
         <button class="chip" data-lk="3">Kaneko⊂H</button>
         <button class="chip" data-lk="4">Police 1↔2F</button>
-        <button class="chip" data-lk="5">Vera↔Chuo</button>
+        <button class="chip" data-lk="5">s1 View S</button>
+        <button class="chip" data-lk="6">Vera↔Chuo</button>
+        <button class="chip" data-lk="7">Kurose 40F</button>
       </div>
     </div>
 
@@ -235,7 +237,7 @@
 </div>
 
 <div id="hud">
-  <div id="hud-title"><b>SW Hero Cutaway</b> — All 11 sets integrated</div>
+  <div id="hud-title"><b>SW Hero Cutaway</b> — All 12 sets integrated</div>
   <div class="sub">Drag orbit · Right-drag pan · Scroll zoom · WASD/Arrows move · Q/E up/down · Shift fast</div>
 </div>
 
@@ -274,11 +276,11 @@ controls.maxDistance = 380;
 controls.minDistance = 0.8;
 controls.maxPolarAngle = Math.PI * 0.495;
 
-// Start in SW Hero cutaway with Hive on 1F so all 9 places & pins frame cleanly clear of the sidebar
+// Start in SW Hero cutaway with Hive on 1F so all 12 places & pins frame cleanly clear of the sidebar
 V.setHiveFloor(1);
 V.setLight('night');
-cam.position.set(-114, 126, 174);
-controls.target.set(-12, 2, 18);
+cam.position.set(-124, 134, 186);
+controls.target.set(-8, 4, 14);
 controls.update();
 
 // Smooth camera flight
@@ -361,7 +363,7 @@ PLACES.forEach((p) => {
   const pin = document.createElement('button');
   pin.className = 'pin';
   pin.style.setProperty('--pc', p.color);
-  const elev = p.id === 'kaneko' ? 'HIVE 1F' : p.id === 's5' ? '1F' : p.id === 'vera' ? '3F' : p.pos[1] >= 10 ? '5F' : p.pos[1] >= 2 ? '2F' : '';
+  const elev = p.id === 'kaneko' ? 'HIVE 1F' : p.id === 'kurose' ? '40F' : p.id === 's5' ? '1F' : p.id === 'vera' ? '3F' : p.pos[1] >= 10 ? '5F' : p.pos[1] >= 2 ? '2F' : '';
   pin.innerHTML = `<span class="dot"></span>${p.short}${elev ? ` <span class="tag">${elev}</span>` : ''}`;
   pin.onclick = () => selectPlace(p.id);
   pinsEl.appendChild(pin);
@@ -380,16 +382,16 @@ document.querySelectorAll('[data-ov]').forEach((b) => {
     markActive('[data-ov]', k, 'ov');
     document.querySelectorAll('[data-lk]').forEach((x) => x.classList.remove('active'));
     if (k === 'top') {
-      flyTo([8, 210, 24], [8, 0, 22], 46, 650, '<b>Top-Down Overview</b> — North is UP');
+      flyTo([8, 232, 12], [8, 0, 10], 46, 650, '<b>Top-Down Overview</b> — North is UP');
     } else if (k === '0') {
       V.setHiveFloor(1);
       markActive('[data-hf]', 1, 'hf');
-      flyTo([-114, 126, 174], [-12, 2, 18], 42, 700, '<b>SW Hero Cutaway</b> — All 11 sets integrated');
+      flyTo([-124, 134, 186], [-8, 4, 14], 42, 700, '<b>SW Hero Cutaway</b> — All 12 sets integrated');
     } else {
       const ov = OVERS[+k];
       V.setHiveFloor(ov.hiveFloor || 0);
       markActive('[data-hf]', ov.hiveFloor || 0, 'hf');
-      flyTo(ov.pos, ov.target, 42, 700, `<b>${ov.title}</b> — All 11 sets integrated`);
+      flyTo(ov.pos, ov.target, 42, 700, `<b>${ov.title}</b> — All 12 sets integrated`);
     }
   };
 });

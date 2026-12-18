@@ -463,7 +463,7 @@
    "public/film/img/s5/50-she-waits.jpg",
    "public/film/img/s93/93-00-down-the-steps.jpg"
   ],
-  "prompt": "Drawn north-up 1F floor plan (not generated, 1868x1160) from scripts/festival/greybox/s5.js: Kanda Police Station 1F front counter reception (8.80 x 6.40 m, H 2.86 m), seated 1:1 directly beneath the 2F s6 interview room at world (-45.80, 0.14, 25.20). Locks green-teal linoleum lobby west with wooden bench, north double sliding frosted-glass doors (x = -48.0 world, exterior steps and glowing red police globe lamp), 5-bay glazed partition along x = 0.0 (wanted/crime-watch posters, open intake hatch under 10:39 clock running 1 min fast, MARA VOSS intake monitor + beige fax), behind-counter officer desk & filing east (blinds toward unbuilt detectives' room), and south doorway up to 2F s6 stairs. Shows cameras R1-R8 and 2 m scale bar. For planning; not given to video models as a shot."
+  "prompt": "Drawn north-up 1F floor plan (not generated, 1868x1160) from scripts/festival/greybox/s5.js: Kanda Police Station 1F front counter reception (8.80 x 6.40 m, H 2.86 m), seated 1:1 directly beneath the 2F s6 interview room at world (-45.80, 0.14, 77.20) on Precinct Ave (relocated far SW, two blocks from s1 lane). Locks green-teal linoleum lobby west with wooden bench, north double sliding frosted-glass doors (x = -48.0 world, exterior steps and glowing red police globe lamp), 5-bay glazed partition along x = 0.0 (wanted/crime-watch posters, open intake hatch under 10:39 clock running 1 min fast, MARA VOSS intake monitor + beige fax), behind-counter officer desk & filing east (blinds toward unbuilt detectives' room), and south doorway up to 2F s6 stairs. Shows cameras R1-R8 and 2 m scale bar. For planning; not given to video models as a shot."
  },
  {
   "file": "vera-apartment-day/plan.jpg",
@@ -496,5 +496,27 @@
    "public/film/img/s65/232-the-red-dress.jpg"
   ],
   "prompt": "Drawn north-up 3F floor plan (not generated, 1868x1160) from scripts/festival/greybox/vera.js: Vera's Apartment (4.40 x 6.40 m interior + north laundry balcony + east open-air exterior walkway, H 2.48 m), mounted on 3F (y = 5.80 m) of a narrow 4-storey Showa concrete block directly south of the E-W Chuo elevated viaduct at world (-10.80, 5.80, -52.80). Locks north sliding frosted/clear rain window, NW sideboard/lamp/photo/blue umbrella, NE CRT TV + green armchair, central low table (2 cold mugs) on rug, west sofa-bed, inward-swinging east steel entry door (labelled unit 302 per s3 script; s52/541 door plaque reads 502), SE white-tile bathroom with tub/toilet/pink-water basin (s53), and SW wardrobe (wine-red dress, s65) + kitchenette. Shows cameras V1-V8 and 2 m scale bar. For planning; not given to video models as a shot."
+ },
+ {
+  "file": "kurose-office-day/plan.jpg",
+  "place": "kurose-office-day",
+  "slugline": "INT. CHAIRMAN'S OFFICE, KUROSE DEVELOPMENT - DAY",
+  "view": "plan",
+  "scenes": [
+   "nw_s51",
+   "nw_s83"
+  ],
+  "sources": [
+   "public/film/img/retakes_2026_10_20/310-the-model-at-dawn-r1.jpg",
+   "public/film/img/retakes_2026_10_20/311-the-hand-on-the-model-r1.jpg",
+   "public/film/img/retakes_2026_10_20/style-sheets/kurose-plaza-model.jpg",
+   "public/film/img/s83/109-the-fortieth-floor.jpg",
+   "public/film/img/s83/110-very-expensive.jpg",
+   "public/film/img/s83/112-every-page.jpg",
+   "public/film/img/s83/113-very-clean.jpg",
+   "public/film/img/s83/114-follow-her.jpg",
+   "public/film/img/s83/515-he-pours-her-tea-himself.jpg"
+  ],
+  "prompt": "Drawn north-up 40F penthouse floor plan (not generated, 1868x1160) from scripts/festival/greybox/kurose.js: Kurose Development Chairman's Office (11.00 x 8.80 m, H 3.40 m), mounted atop the newer glass curtain-wall Kurose HQ highrise north of the E-W Chuo viaduct at compressed world (30.00, 26.00, -88.00) overlooking Kanda and The Hive due south. Locks full-height dark-mullion glass curtain walls on east, south (Tokyo Tower due south, s83/113) and west; solid dark-walnut north wall with double entry doors at x = +2.20 m (so Vera passes the scale model exiting) and credenza + ink-wash art west; SW-centre dark-walnut executive desk with subtle glass overlay, cast-iron tetsubin teapot, teacup, intercom phone and toggleable cash envelope (Kurose west facing east, Vera east facing west; note s83/317 has continuity drift to a glass desk with reversed sides); SE cantilevered taupe stone plinth with clear glass vitrine holding the redevelopment model (3 white towers, blue fountain, lawns, tiny figures, removable miniature Hive); s51 brushed-silver tray side table; and SE white orchid. Shows cameras K1-K8 and 2 m scale bar. For planning; not given to video models as a shot."
  }
 ]

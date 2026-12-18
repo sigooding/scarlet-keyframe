@@ -1,8 +1,8 @@
-// Unified 3D Tokyo World Map — mounts ALL 11 standalone grey-box 3D sets directly into
+// Unified 3D Tokyo World Map — mounts ALL 12 standalone grey-box 3D sets directly into
 // ONE Three.js scene (via world-three-shim.js).
 //
 // Coordinates: metres, x = east, y = up, z = south (north = -z).
-// ALL 11 sets preserve their true compass north (zero rotation).
+// ALL 12 sets preserve their true compass north (zero rotation).
 //
 // EXACT 1:1 STITCHED LINKS (solid):
 //   - lane <-> bar    : Okada's bar sits flush at the north end of Scene 1's Kanda backstreet
@@ -16,24 +16,29 @@
 //                       (+3.60, 0, 0) local to hive.js (world +50.80, 0, +110.00).
 //   - s5 <-> s6       : Kanda Police Station 1F front counter (s5.js, y = 0.14 m) sits directly
 //                       beneath 2F interview room (s6.js, y = 3.20 m); north entrance doors align
-//                       at x = -48.0, z = 22.0 under the red precinct globe lamp (s93).
+//                       at x = -48.0, z = 74.0 under the red precinct globe lamp (s93).
 //
 // COMPRESSED DISTRICT ANCHORS (dashed links — true compass north preserved):
 //   - vera            : 3F (y = 5.80 m) inside her 4-storey Showa concrete block squeezed between
 //                       two taller newer blocks directly south of the E-W Chuo viaduct (s3/29-30).
 //   - office          : 2F (y = 3.70 m) pressed against the E-W Chuo elevated branch (z = -62..-71),
 //                       so office's rail height (3.70 + 0.95 = 4.65 m) matches the unified viaduct!
-//   - s5 / s6         : Kanda Police Station (1F reception + 2F interview), SW of Station Ave x Kanda Ave.
+//   - kurose          : 40F penthouse (compressed y = 26.0 m) atop the newer glass Kurose Development
+//                       HQ highrise north of the Chuo viaduct (30.0, 26.0, -88.0), overlooking Kanda
+//                       and The Hive due south (s51, s83).
+//   - s5 / s6         : Kanda Police Station (1F reception + 2F interview), relocated far SW on
+//                       Kanda South Ave (z = 74..91), two full blocks & a commercial screen away
+//                       from s1 lane so Mara runs north into Okada's Bar instead of seeing a precinct.
 //   - toto            : 5F NW corner (y = 14.00 m) atop Toto Shimbun Tower on Kanda Ave.
 //
 // Jobs (window.GB.setShot):
-//   'plan'   — 0 = full world master plan (north up); 1 = Kanda/Hotel/Office/Vera north zoom;
-//              2 = Hotel/Run/Hive south zoom.
-//   'over'   — 0 = SW hero night cutaway; 1 = SE Hive->Hotel->Kanda night cutaway;
+//   'plan'   — 0 = full world master plan (north up); 1 = Kanda/Hotel/Office/Vera/Kurose north zoom;
+//              2 = Hotel/Run/Toto/Police/Hive south zoom.
+//   'over'   — 0 = SW hero night cutaway; 1 = SE Hive->Hotel->Kurose night cutaway;
 //              2 = NE elevated night cutaway; 3 = SW overcast day full-shells city view.
-//   'places' — 0..10 = one tight 3D showcase shot for each of the 11 mounted places.
-//   'links'  — 0..5 = seam close-ups (lane<->bar, hotel<->run, run<->hive ramp, kaneko c hive,
-//              police 1F s5<->2F s6, vera 3F <-> Chuo viaduct).
+//   'places' — 0..11 = one tight 3D showcase shot for each of the 12 mounted places.
+//   'links'  — 0..7 = seam & sightline close-ups (lane<->bar, hotel<->run, run<->hive ramp,
+//              kaneko c hive, police 1F s5<->2F s6, s1 lane sightline, vera 3F, kurose 40F).
 
 import * as THREE from 'three-real';
 
@@ -126,20 +131,28 @@ const PLACES = [
     note: '2F (y=3.70 m) pressed against E-W Chuo viaduct (4.65 m deck)',
   },
   {
+    id: 'kurose', name: 'Kurose Penthouse (40F)', short: 'Kurose HQ', scenes: 's51, s83',
+    pos: [30.00, 26.00, -88.00], color: '#e6c68a', link: 'district', viewPage: 'kurose-view.html',
+    bounds: [24.0, -93.0, 36.0, -83.0], labelPos: [30.0, 33.5, -88.0],
+    focus: { pos: [18.5, 36.5, -74.5], target: [30.0, 27.2, -88.0] },
+    placeCam: { pos: [19.8, 35.2, -76.2], target: [30.0, 27.2, -88.0], fov: 40 },
+    note: '40F penthouse (compressed y=26 m) atop newer glass tower N of Chuo',
+  },
+  {
     id: 's5', name: 'Police Reception (1F)', short: 's5 Reception', scenes: 's5, s93–94',
-    pos: [-45.80, 0.14, 25.20], color: '#52d8b4', link: 'exact', viewPage: 's5-view.html',
-    bounds: [-50.5, 22.0, -41.5, 28.5], labelPos: [-46.0, 5.4, 24.5],
-    focus: { pos: [-54.5, 7.6, 18.0], target: [-46.0, 1.4, 25.2] },
-    placeCam: { pos: [-53.2, 6.2, 19.2], target: [-45.8, 1.4, 25.2], fov: 42 },
-    note: '1F front counter directly under s6 (2F); N doors + red lamp',
+    pos: [-45.80, 0.14, 77.20], color: '#52d8b4', link: 'exact', viewPage: 's5-view.html',
+    bounds: [-50.5, 74.0, -41.5, 80.5], labelPos: [-46.0, 5.4, 76.5],
+    focus: { pos: [-54.5, 7.6, 70.0], target: [-46.0, 1.4, 77.2] },
+    placeCam: { pos: [-53.2, 6.2, 71.2], target: [-45.8, 1.4, 77.2], fov: 42 },
+    note: '1F front counter directly under s6 (2F); N doors + red lamp (far SW)',
   },
   {
     id: 's6', name: 'Police Interview (2F)', short: 's6 Police', scenes: 's6',
-    pos: [-48.00, 3.20, 30.00], color: '#6cb8ff', link: 'district', viewPage: 's6.html',
-    bounds: [-56, 22, -40, 39], labelPos: [-48.0, 11.5, 31.8],
-    focus: { pos: [-56.5, 12.0, 41.5], target: [-48.0, 4.3, 30.0] },
-    placeCam: { pos: [-54.8, 10.2, 39.2], target: [-48.0, 4.3, 29.8], fov: 38 },
-    note: '2F (y=3.20 m) Kanda Police Station, above s5 reception',
+    pos: [-48.00, 3.20, 82.00], color: '#6cb8ff', link: 'district', viewPage: 's6.html',
+    bounds: [-56, 74, -40, 91], labelPos: [-48.0, 11.5, 83.8],
+    focus: { pos: [-56.5, 12.0, 93.5], target: [-48.0, 4.3, 82.0] },
+    placeCam: { pos: [-54.8, 10.2, 91.2], target: [-48.0, 4.3, 81.8], fov: 38 },
+    note: '2F (y=3.20 m) Kanda Police Station on Precinct Ave, above s5',
   },
   {
     id: 'toto', name: 'Toto Shimbun (5F)', short: 'Toto Shimbun', scenes: 's53a, s82, s82a',
@@ -383,7 +396,7 @@ function makeBillboardMat(bg, accent, title, sub) {
 }
 const billboardMats = [
   makeBillboardMat('#0e1c28', '#52d6f4', 'KANDA', 'ELECTRONICS'),
-  makeBillboardMat('#241010', '#ff6454', 'KUROSE', 'REALTY · TOKYO'),
+  makeBillboardMat('#141c2c', '#9ec2f0', 'MARUNOUCHI', 'TRUST · 1958'),
   makeBillboardMat('#1c1808', '#ffbe4a', 'SHOWA', 'OPTICS · 1964'),
   makeBillboardMat('#0c2018', '#5ae090', 'ASAHI', 'COFFEE ROAST'),
 ];
@@ -445,6 +458,49 @@ const totoSignMat = new THREE.MeshBasicMaterial({
     g.fillText('EDITORIAL DEPT. 5F', 140, 72);
   }),
 });
+const kuroseGlassMat = new THREE.MeshLambertMaterial({
+  map: makeTex(256, 512, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h);
+    gr.addColorStop(0, '#304456'); gr.addColorStop(1, '#1a2834');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    // Sleek modern curtain-wall glass bands + crisp anodized mullions
+    let s = 91;
+    const r = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+    for (let y = 0; y < h; y += 24) {
+      g.fillStyle = '#141e26'; g.fillRect(0, y, w, 5); // spandrel band
+      const litBand = r() > 0.62;
+      for (let x = 0; x < w; x += 32) {
+        if (litBand && r() > 0.25) {
+          g.fillStyle = r() > 0.7 ? 'rgba(232,206,158,0.52)' : 'rgba(168,208,228,0.46)';
+          g.fillRect(x + 2, y + 6, 28, 16);
+        } else {
+          g.fillStyle = 'rgba(110,146,172,0.16)';
+          g.fillRect(x + 2, y + 6, 28, 16);
+        }
+        g.fillStyle = '#4c6070'; g.fillRect(x, y, 2, 24);
+      }
+    }
+  }, 1, 2),
+});
+const kuroseSignMat = new THREE.MeshBasicMaterial({
+  map: makeTex(384, 72, (g, w, h) => {
+    g.fillStyle = '#0e141a'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#e6c68a'; g.lineWidth = 3; g.strokeRect(3, 3, w - 6, h - 6);
+    g.fillStyle = '#f4efe4'; g.font = 'bold 28px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('KUROSE', w / 2, 27);
+    g.fillStyle = '#e6c68a'; g.font = 'bold 12px sans-serif';
+    g.fillText('DEVELOPMENT HQ  ·  40F', w / 2, 53);
+  }),
+});
+const helipadMat = new THREE.MeshLambertMaterial({
+  map: makeTex(128, 128, (g, w, h) => {
+    g.fillStyle = '#242e36'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#d4b46c'; g.lineWidth = 5;
+    g.beginPath(); g.arc(w / 2, h / 2, 42, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = '#d4b46c'; g.font = 'bold 52px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('H', w / 2, h / 2 + 2);
+  }),
+});
 const hotelSignMat = new THREE.MeshBasicMaterial({
   map: makeTex(256, 56, (g, w, h) => {
     g.fillStyle = '#1c1814'; g.fillRect(0, 0, w, h);
@@ -478,8 +534,8 @@ const mountsGrp = new THREE.Group(); scene.add(mountsGrp);   // the 9 mounted re
   // West of Kanda Ave (x = -110..-34)
   addWalk(-110, -50.6, -61.5, -5.5);  // west of lane/bar (leaves lane x=-50.25..-45.75 flush!)
   addWalk(-45.4, -34.0, -61.5, -5.5); // east of lane/bar
-  addWalk(-110, -34.0, 5.5, 58.0);    // SW block (Kanda Police Station at -56..-40, 22..39)
-  addWalk(-110, -34.0, 68.0, 128.0);  // far SW block
+  addWalk(-110, -34.0, 5.5, 58.0);    // SW commercial block (screens s1 lane from Police!)
+  addWalk(-110, -34.0, 68.0, 128.0);  // far SW block (Kanda Police Station at -56..-40, 74..91)
   addWalk(-110, -34.0, -110.0, -72.0);// NW north of Chuo viaduct
 
   // Centre blocks (x = -24..50, avoiding overlap with run.js's existing -11.8..50 x -34..48 sidewalks)
@@ -503,6 +559,7 @@ const mountsGrp = new THREE.Group(); scene.add(mountsGrp);   // the 9 mounted re
     slab(-29.09, -28.91, -0.01, 0.008, z, z + 2.1, lm, { parent: infraGrp }); // Kanda Ave
   }
   for (let x = -22; x < 58; x += 4.2) slab(x, x + 2.1, -0.01, 0.008, 117.4, 117.6, lm, { parent: infraGrp }); // Hive south st
+  for (let x = -110; x < -34; x += 4.2) slab(x, x + 2.1, -0.01, 0.008, 62.9, 63.1, lm, { parent: infraGrp }); // Precinct Ave (z=63)
   // Zebra crossings at Station Ave x Kanda Ave (-29, 0)
   const zm = mat(0x88969e);
   for (let i = -3; i <= 3; i++) {
@@ -522,7 +579,8 @@ const mountsGrp = new THREE.Group(); scene.add(mountsGrp);   // the 9 mounted re
   addPuddle(14.0, 3.0, 16, 4.4, 62, 182, 198, 0.16);    // Station Ave south cyan
   addPuddle(34.0, 3.0, 18, 4.4, 62, 182, 198, 0.16);
   addPuddle(-29.0, 0.0, 12, 12, 110, 160, 186, 0.16);   // Kanda Ave x Station Ave wet intersection
-  addPuddle(-29.0, 26.5, 9, 14, 82, 152, 224, 0.18);    // Police Station blue sheen
+  addPuddle(-29.0, 78.5, 9, 14, 82, 152, 224, 0.18);    // Police Station blue sheen (Kanda Ave)
+  addPuddle(-48.0, 64.5, 16, 5.5, 82, 152, 224, 0.18);  // Police Station north steps / Precinct Ave sheen
   addPuddle(-29.0, 58.0, 10, 18, 104, 204, 220, 0.18);  // Toto Shimbun cyan sheen
   addPuddle(-48.0, -9.5, 4.2, 13.0, 255, 238, 192, 0.26); // s1 black sedan headlight splash shining NORTH up lane!
   addPuddle(-48.0, -47.5, 4.6, 5.8, 255, 178, 86, 0.24);  // Okada's Bar warm amber mouth glow
@@ -570,7 +628,8 @@ const mountsGrp = new THREE.Group(); scene.add(mountsGrp);   // the 9 mounted re
     addPuddle(lx, lz, 7.5, 7.5, rgb[0], rgb[1], rgb[2], 0.14);
   };
   for (const z of [-46, -24, 16, 38, 60, 82, 104]) {
-    addLamp(-34.6, z, Math.PI / 2, z === 38 || z === 16 ? 0xc8e4ff : 0xffcf82, z === 38 || z === 16 ? [150, 206, 255] : [255, 198, 114]);
+    const isPol = z === 60 || z === 82;
+    addLamp(-34.6, z, Math.PI / 2, isPol ? 0xc8e4ff : 0xffcf82, isPol ? [150, 206, 255] : [255, 198, 114]);
     addLamp(-23.4, z, -Math.PI / 2, 0xffd288, [255, 204, 120]);
   }
   for (const x of [-96, -74, -56, -40, -16]) {
@@ -672,8 +731,9 @@ const mountsGrp = new THREE.Group(); scene.add(mountsGrp);   // the 9 mounted re
     const cone = new THREE.Mesh(new THREE.ConeGeometry(1.05, 8.5, 10, 1, true), beamMat);
     cone.rotation.x = Math.PI / 2; cone.position.set(sx, 0.62, -8.55); infraGrp.add(cone);
   }
-  // Kanda Police black-and-white panda patrol car + city taxis & vans
-  addCar(-32.2, 26.5, 0, 'police', true);
+  // Relocated Kanda Police panda patrol car (Kanda Ave) + Kurose's s93/s94 waiting black sedan at precinct kerb!
+  addCar(-32.2, 78.5, 0, 'police', true);
+  addCar(-48.0, 66.2, Math.PI / 2, 'sedan', true);
   addCar(-26.4, -22.0, Math.PI, 'taxi', true);
   addCar(-31.8, 62.0, 0, 'taxi', true);
   addCar(-18.0, 2.8, Math.PI / 2, 'taxi', true);
@@ -869,36 +929,60 @@ const policeFloor2Rear = new THREE.Group(); scene.add(policeFloor2Rear);
   box(0.45, 0.55, 0.72, 16.0, 0.55, -54.75, 0x5c6468, { parent: podiumGrp }); // AC unit
   slab(15.2, 20.6, 6.40, 9.6, -60.2, -55.1, sm, { parent: shellsGrp });
 
-  // Kanda Police Station 1F podium (hollowed out x=-50.58..-41.42, z=22..28.58 for s5.js Reception!)
+  // Kanda Police Station 1F podium (relocated far SW z = 74..91, hollowed x=-50.58..-41.42 for s5.js Reception!)
+  const PDZ = 52.0;
   const pmSolid = [policeFacMat, policeFacMat, roofTarMat, mat(0x2d353b), policeFacMat, policeFacMat];
-  slab(-56.0, -50.58, 0.14, 3.00, 22.0, 28.58, pmSolid, { cast: true, parent: podiumGrp }); // 1F west wing
-  slab(-41.42, -40.0, 0.14, 3.00, 22.0, 28.58, pmSolid, { cast: true, parent: podiumGrp }); // 1F east wing
-  slab(-56.0, -40.0, 0.14, 2.98, 28.58, 39.0, pmSolid, { cast: true, parent: podiumGrp });  // 1F rear base
-  // 2F floor deck split: rear half holds s6 (z=27.3..39.0), front half caps over s5 (z=22.0..27.3)
+  slab(-56.0, -50.58, 0.14, 3.00, 22.0 + PDZ, 28.58 + PDZ, pmSolid, { cast: true, parent: podiumGrp }); // 1F west wing
+  slab(-41.42, -40.0, 0.14, 3.00, 22.0 + PDZ, 28.58 + PDZ, pmSolid, { cast: true, parent: podiumGrp }); // 1F east wing
+  slab(-56.0, -40.0, 0.14, 2.98, 28.58 + PDZ, 39.0 + PDZ, pmSolid, { cast: true, parent: podiumGrp });  // 1F rear base
+  // 2F floor deck split: rear half holds s6 (z=79.3..91.0), front half caps over s5 (z=74.0..79.3)
   const pmFloor = [policeFacMat, policeFacMat, policeFloorMat, mat(0x2d353b), policeFacMat, policeFacMat];
-  slab(-56.0, -40.0, 2.98, 3.16, 27.3, 39.0, pmFloor, { parent: policeFloor2Rear });
-  slab(-56.0, -40.0, 3.16, 3.72, 38.72, 39.0, 0x38444e, { parent: policeFloor2Rear });
-  slab(-56.0, -55.72, 3.16, 3.72, 27.3, 39.0, 0x38444e, { parent: policeFloor2Rear });
-  slab(-40.28, -40.0, 3.16, 3.72, 27.3, 39.0, 0x38444e, { parent: policeFloor2Rear });
-  slab(-56.0, -40.0, 3.02, 3.16, 22.0, 27.3, pmFloor, { parent: policeFloor2Front });
-  slab(-56.0, -40.0, 3.16, 3.72, 22.0, 22.28, 0x38444e, { parent: policeFloor2Front });
-  slab(-56.0, -55.72, 3.16, 3.72, 22.0, 27.3, 0x38444e, { parent: policeFloor2Front });
-  slab(-40.28, -40.0, 3.16, 3.72, 22.0, 27.3, 0x38444e, { parent: policeFloor2Front });
-  plane(5.2, 1.3, policeSignMat, -48.0, 3.85, 21.94, 0, Math.PI, policeFloor2Front);
-  // Open north entrance foyer steps, canopy, vertical precinct plaque & AUTHENTIC RED police globe lamp (s93)!
-  for (let i = 0; i < 4; i++) slab(-50.4, -45.6, 0.14, 0.34 - i * 0.045, 20.5 - i * 0.32, 22.0 - i * 0.32, 0x4c5862, { parent: podiumGrp });
-  for (const px of [-54.2, -51.4, -44.6, -41.8]) box(0.55, 2.86, 0.35, px, 1.57, 21.9, 0x46525c, { parent: podiumGrp });
-  box(5.6, 0.34, 1.75, -48.0, 2.98, 21.1, 0x323e46, { parent: podiumGrp }); // recessed entrance canopy
-  cyl(0.18, 0.18, 0.30, -48.0, 3.16, 20.22, glow(0xff2a24), { seg: 10, parent: podiumGrp }); // RED globe lamp (s93)!
-  box(2.4, 0.08, 0.32, -48.0, 2.78, 21.35, glow(0xdcf6ee), { parent: podiumGrp }); // foyer fluorescent
-  box(0.22, 0.96, 0.08, -46.3, 1.72, 21.90, 0x2c1e14, { parent: podiumGrp }); // vertical wooden precinct plaque
-  plane(5.2, 1.3, policeSignMat, -48.0, 2.15, 39.06, 0, 0, podiumGrp);       // faces south
-  box(0.28, 2.6, 0.62, -39.75, 2.8, 23.2, policeBladeMat, { parent: podiumGrp }); // vertical POLICE blade facing Kanda Ave!
-  // 2F wings hugging around s6's interior (-49.7..-46.3, 27.5..33.0) with 0.04 m inset (zero z-fighting!)
-  slab(-55.96, -50.2, 3.20, 5.72, 22.04, 38.96, pmSolid, { parent: shellsGrp });
-  slab(-45.8, -40.04, 3.20, 5.72, 22.04, 38.96, pmSolid, { parent: shellsGrp });
-  slab(-50.2, -45.8, 3.20, 5.72, 35.0, 38.96, pmSolid, { parent: shellsGrp });
-  slab(-56.0, -40.0, 5.75, 9.2, 22.0, 39.0, pmSolid, { parent: shellsGrp }); // 3F roof cap
+  slab(-56.0, -40.0, 2.98, 3.16, 27.3 + PDZ, 39.0 + PDZ, pmFloor, { parent: policeFloor2Rear });
+  slab(-56.0, -40.0, 3.16, 3.72, 38.72 + PDZ, 39.0 + PDZ, 0x38444e, { parent: policeFloor2Rear });
+  slab(-56.0, -55.72, 3.16, 3.72, 27.3 + PDZ, 39.0 + PDZ, 0x38444e, { parent: policeFloor2Rear });
+  slab(-40.28, -40.0, 3.16, 3.72, 27.3 + PDZ, 39.0 + PDZ, 0x38444e, { parent: policeFloor2Rear });
+  slab(-56.0, -40.0, 3.02, 3.16, 22.0 + PDZ, 27.3 + PDZ, pmFloor, { parent: policeFloor2Front });
+  slab(-56.0, -40.0, 3.16, 3.72, 22.0 + PDZ, 22.28 + PDZ, 0x38444e, { parent: policeFloor2Front });
+  slab(-56.0, -55.72, 3.16, 3.72, 22.0 + PDZ, 27.3 + PDZ, 0x38444e, { parent: policeFloor2Front });
+  slab(-40.28, -40.0, 3.16, 3.72, 22.0 + PDZ, 27.3 + PDZ, 0x38444e, { parent: policeFloor2Front });
+  plane(5.2, 1.3, policeSignMat, -48.0, 3.85, 21.94 + PDZ, 0, Math.PI, policeFloor2Front);
+  // Open north entrance foyer steps facing Precinct Ave (z=58..68), canopy, plaque & RED police globe lamp (s93)!
+  for (let i = 0; i < 4; i++) slab(-50.4, -45.6, 0.14, 0.34 - i * 0.045, 20.5 + PDZ - i * 0.32, 22.0 + PDZ - i * 0.32, 0x4c5862, { parent: podiumGrp });
+  for (const px of [-54.2, -51.4, -44.6, -41.8]) box(0.55, 2.86, 0.35, px, 1.57, 21.9 + PDZ, 0x46525c, { parent: podiumGrp });
+  box(5.6, 0.34, 1.75, -48.0, 2.98, 21.1 + PDZ, 0x323e46, { parent: podiumGrp }); // recessed entrance canopy
+  cyl(0.18, 0.18, 0.30, -48.0, 3.16, 20.22 + PDZ, glow(0xff2a24), { seg: 10, parent: podiumGrp }); // RED globe lamp (s93)!
+  box(2.4, 0.08, 0.32, -48.0, 2.78, 21.35 + PDZ, glow(0xdcf6ee), { parent: podiumGrp }); // foyer fluorescent
+  box(0.22, 0.96, 0.08, -46.3, 1.72, 21.90 + PDZ, 0x2c1e14, { parent: podiumGrp }); // vertical wooden precinct plaque
+  plane(5.2, 1.3, policeSignMat, -48.0, 2.15, 39.06 + PDZ, 0, 0, podiumGrp);       // faces south
+  box(0.28, 2.6, 0.62, -39.75, 2.8, 23.2 + PDZ, policeBladeMat, { parent: podiumGrp }); // vertical POLICE blade facing Kanda Ave!
+  // 2F wings hugging around s6's interior (-49.7..-46.3, 79.5..85.0) with 0.04 m inset (zero z-fighting!)
+  slab(-55.96, -50.2, 3.20, 5.72, 22.04 + PDZ, 38.96 + PDZ, pmSolid, { parent: shellsGrp });
+  slab(-45.8, -40.04, 3.20, 5.72, 22.04 + PDZ, 38.96 + PDZ, pmSolid, { parent: shellsGrp });
+  slab(-50.2, -45.8, 3.20, 5.72, 35.0 + PDZ, 38.96 + PDZ, pmSolid, { parent: shellsGrp });
+  slab(-56.0, -40.0, 5.75, 9.2, 22.0 + PDZ, 39.0 + PDZ, pmSolid, { parent: shellsGrp }); // 3F roof cap
+
+  // Kurose Development HQ — sleek newer glass curtain-wall highrise (x=24..36, z=-93..-83, y=0.14..25.84, compressed 40F!)
+  const km = [kuroseGlassMat, kuroseGlassMat, mat(0x202a32), mat(0x161e24), kuroseGlassMat, kuroseGlassMat];
+  slab(22.6, 37.4, 0.14, 0.36, -94.4, -81.6, 0x3a444c, { parent: podiumGrp });   // polished granite plaza apron
+  slab(23.8, 36.2, 0.36, 4.80, -93.2, -82.8, 0x18222a, { cast: true, parent: podiumGrp }); // 2-storey recessed dark-stone lobby
+  box(9.6, 3.8, 0.14, 30.0, 2.35, -82.72, glow(0xd8e8f0), { parent: podiumGrp }); // illuminated south lobby atrium
+  box(10.8, 0.28, 2.4, 30.0, 4.45, -81.55, 0x26323c, { parent: podiumGrp });      // cantilevered glass-steel entry canopy
+  slab(24.0, 36.0, 4.80, 25.84, -93.0, -83.0, km, { cast: true, parent: podiumGrp }); // main glass curtain-wall shaft
+  // Crisp anodized vertical silver architectural corner & lower centre fins (stop below KUROSE sign!)
+  for (const [fx, fz] of [[23.95, -93.05], [36.05, -93.05], [23.95, -82.95], [36.05, -82.95]]) {
+    box(0.32, 25.6, 0.32, fx, 13.0, fz, 0x6c8090, { parent: podiumGrp });
+  }
+  for (const [fx, fz] of [[30.0, -82.95], [30.0, -93.05]]) {
+    box(0.28, 18.0, 0.28, fx, 13.8, fz, 0x6c8090, { parent: podiumGrp });
+  }
+  slab(23.7, 36.3, 25.58, 25.86, -93.3, -82.7, 0x2a343c, { parent: podiumGrp }); // 40F penthouse floor ledge
+  plane(9.4, 1.75, kuroseSignMat, 30.0, 24.15, -82.76, 0, 0, podiumGrp);         // faces south toward Kanda & The Hive!
+  plane(7.8, 1.45, kuroseSignMat, 23.82, 24.15, -88.0, 0, -Math.PI / 2, podiumGrp); // faces west
+  // Toggleable 40F penthouse crown parapet, helipad & twin red aviation beacons
+  slab(23.8, 36.2, 29.52, 30.25, -93.2, -82.8, [mat(0x28343e), mat(0x28343e), helipadMat, mat(0x1e262e), mat(0x28343e), mat(0x28343e)], { parent: shellsGrp });
+  for (const [bx, bz] of [[24.3, -92.7], [35.7, -92.7], [24.3, -83.3], [35.7, -83.3]]) {
+    box(0.28, 0.42, 0.28, bx, 30.46, bz, glow(0xff3028), { parent: shellsGrp });
+  }
 
   // Vera's 4-storey Showa concrete apartment block (1F-2F podium y=0.14..5.74, vera.js 3F at y=5.80, 4F cap in shellsGrp)
   const vm = [fillerDarkMat, fillerDarkMat, roofTarMat, mat(0x283034), fillerDarkMat, fillerDarkMat];
@@ -1028,13 +1112,17 @@ const policeFloor2Rear = new THREE.Group(); scene.add(policeFloor2Rear);
   addB(-104, -78, 12, 34, 15, 'tile');
   addB(-104, -78, 40, 56, 12, 'dark');
   addB(-100, -76, 74, 108, 13, 'warm');
-  addB(-58, -36, 76, 104, 8.5, 'tile', { shopE: true });
-  // North of Chuo viaduct (framed horizon towers)
+  // Ordinary Showa commercial/office blocks directly across Station Ave from s1 lane (blocks sightline to Police!)
+  addB(-60.0, -36.5, 10.0, 31.0, 11.5, 'dark', { shopE: true });
+  addB(-60.0, -36.5, 36.0, 54.0, 10.0, 'warm', { shopE: true, shopS: true });
+  // Lower infill behind the relocated Kanda Police Station (z = 74..91 is Police)
+  addB(-58.0, -36.5, 95.5, 114.0, 8.5, 'tile', { shopE: true });
+  // North of Chuo viaduct (modern glass business district; Kurose HQ occupies x=24..36, z=-93..-83)
   addB(-92, -62, -102, -76, 20, 'glass');
   addB(-54, -34, -102, -76, 16, 'warm', { billS: true });
-  addB(-18, 10, -102, -76, 24, 'glass', { billS: true });
-  addB(18, 46, -102, -76, 19, 'tile', { billS: true });
-  addB(78, 106, -102, -76, 26, 'glass');
+  addB(-18, 10, -102, -76, 20, 'glass', { billS: true });
+  addB(40, 49, -102, -80, 17, 'glass');
+  addB(78, 106, -102, -76, 22, 'glass');
   // Mid-north flanking newer apartment blocks squeezing Vera's 4F block (s3/29!) + Jack's office infill
   addB(-22.5, -15.8, -56.5, -48.5, 13.5, 'tile', { shopW: true });
   addB(-5.2, 4.5, -56.5, -48.5, 13.0, 'tile', { shopS: true });
@@ -1076,13 +1164,14 @@ function buildRoutes() {
   if (hiveV?.MARA_PTS) addRibbon(hiveV.MARA_PTS.map(([x, y, z]) => [x + 47.2, y + 0.28, z + 110.0]), 0x38e2ff, 0.18);
   // Sakai / Mara Kanda lane walk
   addRibbon([[-48.0, 0.5, 2.0], [-48.0, 0.5, -14.5], [-48.2, 0.5, -30.0], [-48.9, 0.5, -50.2]], 0xffd866, 0.26);
-  // Honest compressed-distance dashed district arcs
-  addDashedArc([-48, 2, -6], [-48, 3, 22], 0x7cb8ff, 8);        // lane -> s5/s6 Police
+  // Honest compressed-distance dashed district arcs (note: NO lane->Police arc — Mara flees N to Okada's Bar!)
   addDashedArc([-48, 4, -50], [16, 5, -57], 0x62d6ba, 12);      // bar -> Jack's office
-  addDashedArc([-10.8, 8, -49], [-46, 4, 24], 0xf0b86e, 14);    // Vera's Home -> Police (s4->s5!)
+  addDashedArc([-10.8, 8, -49], [-46, 4, 74], 0xf0b86e, 18);    // Vera's Home -> Police (s4->s5, far SW!)
   addDashedArc([-10.8, 8, -49], [-1, 4, -13], 0xf0b86e, 9);     // Vera's Home -> Hotel (s76!)
   addDashedArc([18, 5, -55], [0, 4, -15], 0x62d6ba, 10);        // Jack's office -> Hotel
   addDashedArc([4, 2, -8], [-6, 15, 52], 0x6ee2f0, 12);         // Hotel -> Toto Shimbun
+  addDashedArc([-2, 16, 52], [28, 28, -84], 0xe6c68a, 18);      // Toto Shimbun -> Kurose 40F (s82->s83!)
+  addDashedArc([32, 28, -84], [47, 6, 98], 0xe6c68a, 22);       // Kurose 40F -> The Hive (s51 model / s83 follow!)
   addDashedArc([0, 15, 62], [46, 4, 98], 0x6ee2f0, 12);         // Toto Shimbun -> The Hive
 }
 
@@ -1090,7 +1179,7 @@ function buildRoutes() {
 {
   const pts = [];
   for (let i = 0; i < 950; i++) {
-    const rx = -80 + rnd() * 170, ry = 1 + rnd() * 34, rz = -85 + rnd() * 215;
+    const rx = -80 + rnd() * 170, ry = 1 + rnd() * 42, rz = -98 + rnd() * 228;
     pts.push(rx, ry, rz, rx - 0.14, ry - 1.4, rz + 0.08);
   }
   const geo = new THREE.BufferGeometry();
@@ -1150,7 +1239,7 @@ function syncLightPool(focusId = 'run') {
     slot.position.copy(tmp);
     slot.color.copy(src.src.color);
     const boost = (src.setId === 'kaneko' && (focusId === 'kaneko' || state.hiveFloor === 1)) ? 1.85
-      : (src.setId === 'hotel' || src.setId === 'bar' || src.setId === 'office' || src.setId === 's5' || src.setId === 'vera') ? 1.35 : 1.0;
+      : (src.setId === 'hotel' || src.setId === 'bar' || src.setId === 'office' || src.setId === 's5' || src.setId === 'vera' || src.setId === 'kurose') ? 1.40 : 1.0;
     slot.intensity = src.src.intensity * mult * boost;
     slot.distance = Math.max(src.src.distance || 14, src.setId === 'kaneko' ? 12 : 8);
     slot.decay = src.src.decay ?? 2;
@@ -1289,6 +1378,11 @@ async function mountPlace(place) {
       v.setLight('dusk');
       v.applyVis({ showRoof: false, showNorth: true, showSouth: true, showWest: false, showEast: true, showExt: false });
       if (v.BLOCKS?.[1]) v.placeBlock(v.BLOCKS[1]); // s4 cold tea & phone + TV weather
+    } else if (id === 'kurose') {
+      const v = gb._viewer;
+      v.setLight('night');
+      v.applyVis({ showRoof: false, showNorth: true, showSouth: true, showWest: true, showEast: true, showExt: false });
+      if (v.BLOCKS?.[3]) v.placeBlock(v.BLOCKS[3]); // s83 pours tea
     } else if (id === 's6') {
       gb.setShot('stills'); gb.frame(0);
       const visFull = new Map(); srcScene.traverse((o) => visFull.set(o, o.visible));
@@ -1437,6 +1531,9 @@ function applyCutaway() {
   if (loaded.vera) {
     loaded.vera.gb._viewer.applyVis({ showRoof: !cut, showNorth: true, showSouth: !cut || state.shells || state.focusId !== 'vera', showWest: !cut || state.focusId !== 'vera', showEast: true, showExt: false });
   }
+  if (loaded.kurose) {
+    loaded.kurose.gb._viewer.applyVis({ showRoof: !cut, showNorth: true, showSouth: true, showWest: true, showEast: true, showExt: false });
+  }
   if (loaded.hotel) {
     loaded.hotel.gb._viewer.applyVis({ showRoof: !cut, showSouth: true, showNorth: true, showWest: true, showEast: true, showCanopy: true, showExt: false, showNeighbors: false });
   }
@@ -1491,6 +1588,7 @@ function setLight(mode) {
     if (loaded.kaneko) loaded.kaneko.gb._viewer.setLight(isDay ? 'day' : isPlan ? 'plan' : 'midnight');
     if (loaded.s5) loaded.s5.gb._viewer.setLight(isPlan ? 'plan' : 'night');
     if (loaded.vera) loaded.vera.gb._viewer.setLight(isPlan ? 'plan' : isDay ? 'dawn' : 'dusk');
+    if (loaded.kurose) loaded.kurose.gb._viewer.setLight(isPlan ? 'plan' : isDay ? 'day' : 'night');
     // Re-disable native hemi/dir/point lights that setLight may have turned back on
     for (const it of Object.values(loaded)) {
       it.mount.traverse((o) => { if (o.isLight) o.visible = false; });
@@ -1532,23 +1630,25 @@ function setTrainTime(tSec) {
 
 // ---------------------------------------------------------------- cameras for render.cjs sheets
 const PLANS = [
-  { id: 'master', title: 'FULL TOKYO WORLD MAP — ALL 11 INTEGRATED 3D SETS', crop: [-66, 80, -76, 120] },
-  { id: 'north', title: 'NORTH DISTRICT — KANDA LANE, BAR, POLICE (1F/2F), VERA, HOTEL & OFFICE', crop: [-64, 76, -74, 44] },
-  { id: 'south', title: 'SOUTH CORRIDOR — HOTEL, RUN ROUTE, TOTO, CARPARK & THE HIVE', crop: [-20, 78, -22, 118] },
+  { id: 'master', title: 'FULL TOKYO WORLD MAP — ALL 12 INTEGRATED 3D SETS', crop: [-66, 82, -102, 120] },
+  { id: 'north', title: 'NORTH DISTRICT — KANDA LANE, BAR, VERA, OFFICE, KUROSE 40F & HOTEL', crop: [-64, 76, -100, 12] },
+  { id: 'south', title: 'SOUTH CORRIDOR — RUN ROUTE, TOTO, POLICE (1F/2F), CARPARK & THE HIVE', crop: [-64, 78, 10, 118] },
 ];
 const OVERS = [
-  { id: 'sw-night', title: 'SW Hero Cutaway (Night)', pos: [-84, 104, 138], target: [8, 3, 20], light: 'night', cut: true, shells: false, routes: true, hiveFloor: 1 },
-  { id: 'se-night', title: 'SE Viaduct Spine: Hive -> Run -> Hotel (Night)', pos: [112, 82, 148], target: [22, 4, 30], light: 'night', cut: true, shells: false, routes: true, hiveFloor: 0 },
-  { id: 'ne-night', title: 'NE Elevated Cutaway: Chuo/Yamanote Junction (Night)', pos: [104, 92, -108], target: [-4, 4, 14], light: 'night', cut: true, shells: false, routes: true, hiveFloor: 0 },
-  { id: 'sw-day', title: 'SW Full City Shells (Overcast Day)', pos: [-88, 98, 142], target: [8, 4, 20], light: 'overcast', cut: false, shells: true, routes: false, hiveFloor: 0 },
+  { id: 'sw-night', title: 'SW Hero Cutaway (Night)', pos: [-102, 118, 162], target: [4, 6, 12], light: 'night', cut: true, shells: false, routes: true, hiveFloor: 1 },
+  { id: 'se-night', title: 'SE Viaduct Spine: Hive -> Run -> Kurose 40F (Night)', pos: [118, 88, 152], target: [16, 6, 18], light: 'night', cut: true, shells: false, routes: true, hiveFloor: 0 },
+  { id: 'ne-night', title: 'NE Elevated Cutaway: Kurose 40F & Chuo/Yamanote (Night)', pos: [108, 96, -118], target: [-2, 6, 6], light: 'night', cut: true, shells: false, routes: true, hiveFloor: 0 },
+  { id: 'sw-day', title: 'SW Full City Shells (Overcast Day)', pos: [-104, 114, 166], target: [4, 7, 12], light: 'overcast', cut: false, shells: true, routes: false, hiveFloor: 0 },
 ];
 const LINKS = [
-  { id: 'lane-bar', title: "SEAM 1 (1:1): Kanda Backstreet (lane.js) -> Okada's Bar (bar.js, N end)", pos: [-43.5, 11.5, -36.5], target: [-49.2, 1.5, -52.5], focus: 'bar', cut: true, hiveFloor: 0, pf: 0 },
-  { id: 'hotel-run', title: "SEAM 2 (1:1): Old Hotel (hotel.js) -> Station Ave (run.js)", pos: [-11.5, 13.5, 7.5], target: [0.5, 1.4, -10.5], focus: 'hotel', cut: true, hiveFloor: 0, pf: 0 },
-  { id: 'run-hive', title: "SEAM 3 (1:1 + 36 m RAMP): Viaduct Rd -> Smooth Ramp (4.65->8.6 m, z=42..78)", pos: [28.0, 22.0, 32.0], target: [62.0, 5.2, 64.0], focus: 'hive', cut: true, hiveFloor: 0, pf: 0 },
-  { id: 'kaneko-hive', title: "SEAM 4 (1:1): Full kaneko.js Seated Inside Hive 1F SE Corner", pos: [46.5, 7.2, 116.8], target: [52.0, 1.1, 108.4], focus: 'kaneko', cut: true, hiveFloor: 1, pf: 0 },
-  { id: 'police-1f-2f', title: "SEAM 5 (1:1): Kanda Police 1F Reception (s5) Beneath 2F Interview (s6)", pos: [-56.0, 10.5, 15.5], target: [-46.8, 2.2, 26.8], focus: 's5', cut: true, hiveFloor: 0, pf: 0 },
-  { id: 'vera-chuo', title: "SEAM 6 (DISTRICT): Vera's 4F Block (3F vera.js) + E-W Chuo Viaduct Behind", pos: [-12.0, 10.5, -36.0], target: [-10.8, 6.2, -55.0], focus: 'vera', cut: false, hiveFloor: 0, pf: 0 },
+  { id: 'lane-bar', title: "SEAM 1 (1:1): Kanda Lane -> Okada's Bar (N end)", pos: [-43.5, 11.5, -36.5], target: [-49.2, 1.5, -52.5], focus: 'bar', cut: true, hiveFloor: 0, pf: 0 },
+  { id: 'hotel-run', title: "SEAM 2 (1:1): Old Hotel -> Station Ave (run.js)", pos: [-11.5, 13.5, 7.5], target: [0.5, 1.4, -10.5], focus: 'hotel', cut: true, hiveFloor: 0, pf: 0 },
+  { id: 'run-hive', title: "SEAM 3 (36 m RAMP): Viaduct Rd -> Hive (4.65->8.6 m)", pos: [28.0, 22.0, 32.0], target: [62.0, 5.2, 64.0], focus: 'hive', cut: true, hiveFloor: 0, pf: 0 },
+  { id: 'kaneko-hive', title: "SEAM 4 (1:1): Kaneko's Inside Hive 1F SE Corner", pos: [46.5, 7.2, 116.8], target: [52.0, 1.1, 108.4], focus: 'kaneko', cut: true, hiveFloor: 1, pf: 0 },
+  { id: 'police-1f-2f', title: "SEAM 5 (1:1): Relocated Police 1F (s5) Under 2F (s6)", pos: [-56.0, 10.5, 65.5], target: [-46.8, 2.2, 78.8], focus: 's5', cut: true, hiveFloor: 0, pf: 0 },
+  { id: 'lane-sightline', title: "SEAM 6 (SIGHTLINE): s1 Lane -> S (Shops, No Police!)", pos: [-48.0, 2.4, -14.0], target: [-48.0, 3.2, 22.0], focus: 'lane', cut: false, hiveFloor: 0, pf: 0 },
+  { id: 'vera-chuo', title: "SEAM 7 (DISTRICT): Vera's 4F Block (3F) + Chuo Viaduct", pos: [-12.0, 10.5, -36.0], target: [-10.8, 6.2, -55.0], focus: 'vera', cut: false, hiveFloor: 0, pf: 0 },
+  { id: 'kurose-tower', title: "SEAM 8 (HIGHRISE): Kurose HQ 40F & Chuo Viaduct", pos: [12.0, 23.0, -54.0], target: [30.0, 18.0, -88.0], focus: 'kurose', cut: true, hiveFloor: 0, pf: 0 },
 ];
 
 function aimPersp(p, t, fov = 42) {
@@ -1599,6 +1699,7 @@ function renderFrame(f = 0) {
         yamanote: proj([66.5, 0, -10], ortho),
         stationAve: proj([-2, 0, 0], ortho),
         kandaAve: proj([-29, 0, 12], ortho),
+        precinctAve: proj([-50, 0, 63], ortho),
         crossing: proj([55, 0, 0], ortho),
       },
     };
@@ -1618,7 +1719,7 @@ function renderFrame(f = 0) {
     state.policeFloor = p.id === 's5' ? 1 : 0;
     routesGrp.visible = state.routes; cityGrp.visible = true;
     state.focusId = p.id;
-    setLight('night');
+    setLight(p.id === 'kurose' ? 'overcast' : 'night');
     aimPersp(p.placeCam.pos, p.placeCam.target, p.placeCam.fov);
     renderer.render(scene, cam);
     lastMeta = { w: W, h: H, kind: 'place', id: p.id, name: p.name, scenes: p.scenes, y: p.pos[1], link: p.link, note: p.note };
@@ -1628,7 +1729,7 @@ function renderFrame(f = 0) {
     state.hiveFloor = lk.hiveFloor; state.policeFloor = lk.pf || 0;
     routesGrp.visible = state.routes; cityGrp.visible = true;
     state.focusId = lk.focus;
-    setLight(lk.id === 'vera-chuo' ? 'overcast' : 'night');
+    setLight(lk.id === 'vera-chuo' || lk.id === 'kurose-tower' ? 'overcast' : 'night');
     aimPersp(lk.pos, lk.target, 42);
     renderer.render(scene, cam);
     lastMeta = { w: W, h: H, kind: 'link', id: lk.id, title: lk.title };
@@ -1686,7 +1787,8 @@ async function boot() {
   addLandmarkLight('lane', 0xffeec0, 3.2, 16, [-48.0, 1.6, -5.5]);
   addLandmarkLight('lane', 0xd8f4ff, 1.8, 10, [-36.2, 1.6, -20.5]);
   addLandmarkLight('bar', 0xffaa4c, 2.8, 12, [-48.9, 2.2, -48.6]);
-  addLandmarkLight('s5', 0xff362a, 2.4, 9, [-48.0, 3.0, 20.0]);
+  addLandmarkLight('s5', 0xff362a, 2.8, 10, [-48.0, 3.0, 72.0]);
+  addLandmarkLight('kurose', 0xe8d8b4, 4.0, 18, [30.0, 29.0, -87.0]);
 
   buildRoutes();
   setLight('night');

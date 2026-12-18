@@ -3,7 +3,7 @@
 // Anchored on public/film/img/s5/{43,44,45,48,50}-*.jpg and s93/93-00-down-the-steps.jpg.
 //
 // Units: metres, x = east, y = up, z = south (north = -z). Zero rotation in world.js,
-// mounted inside Kanda Police Station 1F at (-45.80, 0.14, 25.20), directly beneath s6 (2F).
+// mounted inside Kanda Police Station 1F at (-45.80, 0.14, 77.20), directly beneath s6 (2F).
 //
 // LAYOUT (true compass matching s5/50 & s93 north street entrance):
 //   - Public lobby (west): x = -4.60..0.00, z = -3.20..+3.20, H = 2.86 m (green-teal linoleum).

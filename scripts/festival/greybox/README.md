@@ -349,42 +349,62 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   with pink-water basin (`s53`), and SW wardrobe (wine-red dress, `s65`) + kitchenette. Cameras `V1`–`V8`,
   7 blocking presets, `dusk`/`night`/`dawn`/`plan` lighting, `vera-{plan,views,over}.jpg` (`vera-plan.jpg`
   copied to `public/film/img/sets/vera-apartment-day/plan.jpg`). Viewer: `node serve.cjs vera-view.html 4178`.
-- `world.js` + `world-three-shim.js` + `world.html`: **Unified 3D Tokyo World Map — all 11 grey-box sets in
-  one scene** (built 17 Dec 2026, v2 updated 18 Dec 2026). Uses an import-map proxy (`world-three-shim.js`)
-  to load `run.js`, `hotel.js`, `hive.js`, `kaneko.js`, `lane.js`, `bar.js`, `vera.js`, `office.js`, `s5.js`,
-  `s6.js`, and `toto.js` directly into **one** Three.js `Scene` with **zero edits** to any of the 8 prior
-  standalone set files and a single WebGL context (`6,116` meshes kept / `870` pruned across ground planes,
-  proxy hotel/Hive/Kaneko shells, viaduct ramp overlap, flat `run.js` sheen, lane side-street flanks, and
-  duplicate set rain/skyline boxes; `116` native `PointLight`s + 4 landmark lights pooled into `28` fixed
-  zero-recompile slots with emissive night windows). All 11 sets preserve true compass **north (`-z`, zero
-  rotation)**:
+- `kurose.js` + `kurose.html` + `kurose-view.html` + `kurose-sheets.py`: **Kurose Development — 40F
+  Chairman's Office Penthouse** (`nw_s51` dawn & `nw_s83` day, built 18 Dec 2026). `11.00 × 8.80 m`,
+  `H = 3.40 m`, north-up (`-z`). Full-height dark-mullion glass curtain walls on east, south (misty Tokyo
+  Tower silhouette due south, `s83/113`) and west; solid dark-walnut north wall with double entry doors at
+  `x = +2.20 m` (so Vera passes the scale model exiting) and credenza + ink-wash art west; SW-centre
+  dark-walnut executive desk with subtle glass overlay, cast-iron tetsubin teapot, teacup, intercom phone,
+  and toggleable cash envelope (Kurose west facing east, Vera east facing west; note `s83/317` has continuity
+  drift to a glass desk with reversed sides); SE cantilevered taupe stone plinth + clear glass vitrine
+  holding the redevelopment model (3 white towers, blue fountain, lawns, tiny figures, removable miniature
+  Hive); `s51` brushed-silver tray side table; and SE white orchid. Cameras `K1`–`K8`, 8 blocking presets,
+  `day`/`dawn`/`night`/`plan` lighting, `kurose-{plan,views,over}.jpg` (`kurose-plan.jpg` copied to
+  `public/film/img/sets/kurose-office-day/plan.jpg`). Viewer: `node serve.cjs kurose-view.html 4179`.
+- `world.js` + `world-three-shim.js` + `world.html`: **Unified 3D Tokyo World Map — all 12 grey-box sets in
+  one scene** (built 17 Dec 2026, v3 updated 18 Dec 2026). Uses an import-map proxy (`world-three-shim.js`)
+  to load `run.js`, `hotel.js`, `hive.js`, `kaneko.js`, `lane.js`, `bar.js`, `vera.js`, `office.js`,
+  `kurose.js`, `s5.js`, `s6.js`, and `toto.js` directly into **one** Three.js `Scene` with **zero geometry
+  edits** to the prior standalone set files (only a 1-line coordinate comment update in `s5.js`) and a single
+  WebGL context (`6,354` meshes kept / `870` pruned across ground planes, proxy hotel/Hive/Kaneko shells,
+  viaduct ramp overlap, flat `run.js` sheen, lane side-street flanks, and duplicate set rain/skyline boxes;
+  `121` native `PointLight`s + 5 landmark lights pooled into `28` fixed zero-recompile slots with emissive
+  night windows). All 12 sets preserve true compass **north (`-z`, zero rotation)**:
   - *Exact 1:1 stitched seams (solid boxes on plan)*: `lane ↔ bar` (Okada's bar door at `x = -48.9, z = -50.1`
     at the **north** end of scene 1's backstreet; `s1` black sedan at the **south** mouth `[-48, 0, -2]`
     facing north); `hotel ↔ run` (`D_STREET` at exact `(-5.20, +0.42, -13.00)`); `kaneko ⊂ hive` (full
     `kaneko.js` seated inside The Hive's 1F SE corner at exact `(+3.60, 0, 0)` local to `hive.js`, replacing
     `hive.js`'s simplified Kaneko interior & closed shutter); `s5 ↔ s6` (Kanda Police 1F reception directly
-    beneath 2F interview room, north foyer doors aligned at `x = -48.0` under the glowing red globe lamp);
-    and `run ↔ hive` (continuous N–S viaduct west edge flush at `x = 62.0`, with a smooth `36 m` 9-segment
-    cosine-eased grade ramp at `z = 42..78` bridging `run.js`'s `y = 4.65..6.25 m` deck up to `hive.js`'s
-    `y = 8.60..10.20 m` deck).
+    beneath 2F interview room, north foyer doors aligned at `x = -48.0, z = 74.0` under the glowing red globe
+    lamp, with Kurose's waiting `s93`/`s94` black sedan at the Precinct Ave kerb); and `run ↔ hive`
+    (continuous N–S viaduct west edge flush at `x = 62.0`, with a smooth `36 m` 9-segment cosine-eased grade
+    ramp at `z = 42..78` bridging `run.js`'s `y = 4.65..6.25 m` deck up to `hive.js`'s `y = 8.60..10.20 m`
+    deck).
   - *Compressed Kanda/Tokyo district anchors (dashed boxes & arcs)*: `vera` (3F, `y = 5.80 m`, narrow 4-storey
     Showa block flanked by infill directly south of the E–W Chuo viaduct); `office` (2F, `y = 3.70 m`, pressed
-    against the E–W Chuo viaduct at `z = -71..-62` so its rail sits at `3.70 + 0.95 = 4.65 m`); `s6` (2F,
-    `y = 3.20 m`, Kanda Police Station podium SW of Station Ave × Kanda Ave, directly over `s5`); and `toto`
-    (5F NW corner, `y = 14.00 m`, atop a 4-storey `東都新聞` Toto Shimbun podium overlooking Kanda Ave).
-  - *Unified infrastructure*: continuous wet asphalt, sidewalks, Kanda Ave + Station Ave crossings, Kanda
-    Station elevated platform canopy, E–W Chuo + N–S Yamanote elevated viaduct with 3 animated commuter trains,
-    toggleable upper building crowns/shells & low-profile Tokyo filler blocks, and 3D story route ribbons
-    (Vera's ~91 m run, The Hive ~102 m escape, Mara's ambush walk, Sakai's lane walk).
-  - *Jobs & sheets*: `plan` (`0–2`), `over` (`0–3`), `places` (`0–10`), `links` (`0–5`). `world-sheets.py`
-    builds `takes/greybox-guides/world-{plan,over,places,links}.jpg` (1.70 MiB total).
+    against the E–W Chuo viaduct at `z = -71..-62` so its rail sits at `3.70 + 0.95 = 4.65 m`); `kurose`
+    (40F penthouse, compressed `y = 26.00 m`, mounted at `(30.00, 26.00, -88.00)` atop the sleek `12 × 10 m`
+    glass curtain-wall `KUROSE DEVELOPMENT HQ` highrise north of the Chuo viaduct with toggleable helipad
+    crown and aviation beacons, overlooking Kanda & The Hive due south); `s5`/`s6` (Kanda Police Station,
+    relocated `dz = +52.0 m` far SW to `x = -56..-40, z = 74..91` facing north onto Precinct Ave — `s5` at
+    `(-45.80, 0.14, 77.20)`, `s6` at `(-48.00, 3.20, 82.00)` — while the vacated block across from `s1` lane
+    is now filled with ordinary dark/warm Showa commercial buildings blocking sightlines so Mara runs north
+    to Okada's Bar instead of seeing a precinct); and `toto` (5F NW corner, `y = 14.00 m`, atop a 4-storey
+    `東都新聞` Toto Shimbun podium overlooking Kanda Ave).
+  - *Unified infrastructure*: continuous wet asphalt, sidewalks, Kanda Ave + Station Ave + Precinct Ave
+    (`z = 58..68`) crossings, Kanda Station elevated platform canopy, E–W Chuo + N–S Yamanote elevated
+    viaduct with 3 animated commuter trains, toggleable upper building crowns/shells & low-profile Tokyo
+    filler blocks, and 3D story route ribbons (Vera's ~91 m run, The Hive ~102 m escape, Mara's ambush walk,
+    Sakai's lane walk).
+  - *Jobs & sheets*: `plan` (`0–2`), `over` (`0–3`), `places` (`0–11`), `links` (`0–7`). `world-sheets.py`
+    builds `takes/greybox-guides/world-{plan,over,places,links}.jpg` (1.72 MiB total).
   - *Interactive 3D viewer*: `world-view.html` (served with `node serve.cjs world-view.html 4176`) adds a
     progress-bar loader, `OrbitControls` + WASD/arrow/Q/E fly-through, north compass, overview presets, smooth
-    fly-to buttons & clickable projected 3D pin labels for all 11 places, dynamic world-transformed inside-set
-    cameras, 6 seam close-ups, `Night Rain`/`Overcast Day`/`Plan Bright` lighting, cutaway/shell/city/route/rain/
-    pin/train toggles, Hive floor-slice (`1F`/`2F`/`3F`/`Roof`/`All`) & scene (`s70`/`s71`/`escape`) controls,
-    Police floor toggle (`Split`/`1F s5 Only`/`2F s6 Capped`), per-set visibility checkboxes, standalone viewer
-    shortcuts, and `Save PNG`.
+    fly-to buttons & clickable projected 3D pin labels for all 12 places, dynamic world-transformed inside-set
+    cameras, 8 seam & sightline close-ups (including `s1 View S` and `Kurose 40F`), `Night Rain`/`Overcast Day`/
+    `Plan Bright` lighting, cutaway/shell/city/route/rain/pin/train toggles, Hive floor-slice (`1F`/`2F`/`3F`/
+    `Roof`/`All`) & scene (`s70`/`s71`/`escape`) controls, Police floor toggle (`Split`/`1F s5 Only`/
+    `2F s6 Capped`), per-set visibility checkboxes, standalone viewer shortcuts, and `Save PNG`.
 - `s6.js` + `s6.html`: **scene 6, the interview room** (b118–b185, 205.21 s). Rebuilt on 16 Dec 2026 from the
   film's own pictures (the user: "improve my version of scene 6 - a 3d map has been made but not very good"):
   - *The room*, measured from the film's wide (b118: its camera 4.8 m from the window wall on the centre line,
@@ -528,11 +548,16 @@ node render.cjs plan R/plan 0 'vera.html?w=1400&h=1060'
 node render.cjs views R/views 0-7 'vera.html?w=1280&h=720'
 node render.cjs over R/over 0-1 'vera.html?w=1280&h=720'
 python3 vera-sheets.py R ../../../takes/greybox-guides
-# Unified 3D Tokyo world map (world.html — mounts all 11 sets live): master plan, 4 overviews, 11 place checks, 6 seam checks
+# Kurose Development 40F penthouse (kurose.html): plan, 8 views, 2 cutaways + sheets
+node render.cjs plan R/plan 0 'kurose.html?w=1400&h=1060'
+node render.cjs views R/views 0-7 'kurose.html?w=1280&h=720'
+node render.cjs over R/over 0-1 'kurose.html?w=1280&h=720'
+python3 kurose-sheets.py R ../../../takes/greybox-guides
+# Unified 3D Tokyo world map (world.html — mounts all 12 sets live): master plan, 4 overviews, 12 place checks, 8 seam/sightline checks
 node render.cjs plan R/plan 0 'world.html?w=1200&h=1500' | tee R/plan.log && grep '^{"w":' R/plan.log > R/info.json
 node render.cjs over R/over 0-3 'world.html?w=1280&h=720'
-node render.cjs places R/places 0-10 'world.html?w=540&h=304'
-node render.cjs links R/links 0-5 'world.html?w=680&h=382'
+node render.cjs places R/places 0-11 'world.html?w=540&h=304'
+node render.cjs links R/links 0-7 'world.html?w=540&h=304'
 python3 world-sheets.py R ../../../takes/greybox-guides
 ```
 In a cloud session `render.cjs` uses the pre-installed Chromium at `/opt/pw-browsers/chromium`.

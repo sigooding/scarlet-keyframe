@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build crisp labelled sheets for the unified 3D Tokyo world map (all 11 sets).
+"""Build crisp labelled sheets for the unified 3D Tokyo world map (all 12 sets).
 
 Usage:
   python3 world-sheets.py /tmp/world-render takes/greybox-guides
@@ -98,8 +98,8 @@ def make_plan(src, out):
     canvas = Image.new('RGB', (W, H), BG)
     draw = ImageDraw.Draw(canvas)
     header(draw, W,
-           "NOBODY'S WITNESS - UNIFIED 3D TOKYO WORLD MAP (ALL 11 SETS)",
-           'North UP | True 1:1 metre scale inside each district | 1F Hive + kaneko.js | Police 1F s5 + 2F s6 | Vera 3F by Chuo line')
+           "NOBODY'S WITNESS - UNIFIED 3D TOKYO WORLD MAP (ALL 12 SETS)",
+           'North UP | True 1:1 metre scale inside each district | Kurose 40F HQ N of Chuo | Police 1F/2F relocated far SW | Vera 3F by Chuo')
 
     ox, oy = pad, 74 + pad
     canvas.paste(im, (ox, oy))
@@ -124,6 +124,7 @@ def make_plan(src, out):
         's6': (0, 68, 'mm'),
         'vera': (0, 42, 'mm'),
         'office': (0, 42, 'mm'),
+        'kurose': (-28, -56, 'mm'),
         'hotel': (-14, -46, 'mm'),
         'run': (-120, 40, 'mm'),
         'toto': (-10, 68, 'mm'),
@@ -138,7 +139,7 @@ def make_plan(src, out):
         if abs(dx) > 25 or abs(dy) > 25:
             draw.line([cx, cy, lx, ly], fill=col, width=2)
             draw.ellipse([cx - 3, cy - 3, cx + 3, cy + 3], fill=col)
-        elev = ' (1F)' if p['id'] == 's5' else ' (inside Hive 1F SE)' if p['id'] == 'kaneko' else (f" ({p['y']:.1f}m)" if p['y'] >= 2.0 else '')
+        elev = ' (1F)' if p['id'] == 's5' else ' (40F)' if p['id'] == 'kurose' else ' (inside Hive 1F SE)' if p['id'] == 'kaneko' else (f" ({p['y']:.1f}m)" if p['y'] >= 2.0 else '')
         sc_short = 's3-79' if p['id'] == 'vera' else p['scenes'].replace('–', '-')
         tag = f"{p['short']}{elev} [{sc_short}]"
         pill(draw, lx, ly, tag, col, bg=(10, 15, 22), border=col, font=F_SMB, anchor=anc)
@@ -158,6 +159,7 @@ def make_plan(src, out):
     infra_tag('sedan', 'S1 SEDAN (S mouth -> N)', (255, 236, 168), dx=-24, dy=26)
     infra_tag('stationAve', 'STATION AVE (z = 0)', (190, 210, 222), dx=110, dy=20)
     infra_tag('kandaAve', 'KANDA AVE', (190, 210, 222), dx=0, dy=0)
+    infra_tag('precinctAve', 'PRECINCT AVE', (150, 198, 232), dx=0, dy=0)
 
     # Scale bar + compass
     ppm = meta['pxPerM']
@@ -172,14 +174,14 @@ def make_plan(src, out):
         draw.text((sx + i * sb_px / 4 - 8, sy - 18), f'{m}m', font=F_XS, fill=INK)
     draw_compass(draw, ox + pw - 48, oy + 58, 26)
 
-    # Right sidebar: all 11 places directory + seam honesty legend + route legend
+    # Right sidebar: all 12 places directory + seam honesty legend + route legend
     rx = ox + pw + pad
     ry = oy
     draw.rectangle([rx, ry, rx + side_w, ry + ph], fill=PANEL, outline=BORDER, width=2)
-    y = ry + 14
-    draw.text((rx + 16, y), 'ALL 11 INTEGRATED 3D SETS', font=F_H2, fill=GOLD); y += 24
-    draw.text((rx + 16, y), 'Loaded live from standalone .js modules (true N).', font=F_SM, fill=MUTED); y += 20
-    draw.line([rx + 14, y, rx + side_w - 14, y], fill=BORDER, width=1); y += 10
+    y = ry + 12
+    draw.text((rx + 16, y), 'ALL 12 INTEGRATED 3D SETS', font=F_H2, fill=GOLD); y += 22
+    draw.text((rx + 16, y), 'Loaded live from standalone .js modules (true N).', font=F_SM, fill=MUTED); y += 18
+    draw.line([rx + 14, y, rx + side_w - 14, y], fill=BORDER, width=1); y += 8
 
     info_path = os.path.join(src, 'info.json')
     info_data = json.load(open(info_path)) if os.path.exists(info_path) else {}
@@ -187,11 +189,11 @@ def make_plan(src, out):
 
     for idx, p in enumerate(meta['places'], 1):
         col = hex_rgb(p['color'])
-        draw.rectangle([rx + 14, y, rx + side_w - 14, y + 60], fill=(13, 19, 26), outline=BORDER, width=1)
-        draw.rectangle([rx + 14, y, rx + 20, y + 60], fill=col)
+        draw.rectangle([rx + 14, y, rx + side_w - 14, y + 52], fill=(13, 19, 26), outline=BORDER, width=1)
+        draw.rectangle([rx + 14, y, rx + 20, y + 52], fill=col)
         badge = '1:1 STITCH' if p['link'] in ('exact', 'anchor') else 'DISTRICT'
-        draw.text((rx + 28, y + 6), f"{idx}. {p['name']}", font=F_CAP, fill=col)
-        pill(draw, rx + side_w - 20, y + 14, badge,
+        draw.text((rx + 28, y + 4), f"{idx}. {p['name']}", font=F_CAP, fill=col)
+        pill(draw, rx + side_w - 20, y + 12, badge,
              (15, 22, 26) if badge == '1:1 STITCH' else (210, 232, 245),
              bg=col if badge == '1:1 STITCH' else (30, 48, 62),
              border=col, font=F_XS, anchor='rm', pad_x=5, pad_y=2)
@@ -200,13 +202,13 @@ def make_plan(src, out):
         sc = p['scenes'].replace('–', '-')
         if len(sc) > 22:
             sc = sc[:21] + '..'
-        draw.text((rx + 28, y + 25), f"{p['id']}.js | {sc} | y={p['y']:.2f} m{mtxt}", font=F_XS, fill=INK)
-        draw.text((rx + 28, y + 41), p['note'][:80].replace('–', '-'), font=F_XS, fill=MUTED)
-        y += 66
+        draw.text((rx + 28, y + 21), f"{p['id']}.js | {sc} | y={p['y']:.2f} m{mtxt}", font=F_XS, fill=INK)
+        draw.text((rx + 28, y + 36), p['note'][:78].replace('–', '-'), font=F_XS, fill=MUTED)
+        y += 57
 
-    y += 6
-    draw.line([rx + 14, y, rx + side_w - 14, y], fill=BORDER, width=1); y += 12
-    draw.text((rx + 16, y), 'STORY ROUTES & LINKS', font=F_H2, fill=GOLD); y += 24
+    y += 5
+    draw.line([rx + 14, y, rx + side_w - 14, y], fill=BORDER, width=1); y += 10
+    draw.text((rx + 16, y), 'STORY ROUTES & LINKS', font=F_H2, fill=GOLD); y += 22
     legend = [
         ((255, 94, 168), False, "Vera's Run (s73-s75, ~91 m, solid 1:1)"),
         ((255, 64, 72), False, 'The Hive Escape (s85-s92, ~102 m, solid 1:1)'),
@@ -228,20 +230,19 @@ def make_plan(src, out):
     draw.text((rx + 16, y), 'CONTINUITY & SEAM NOTES', font=F_H2, fill=GOLD); y += 24
     tot_l = info_data.get('totalLightsCaptured', '115+')
     notes = [
-        '- Compass: ALL 11 sets face true North (-z, zero rotation).',
+        '- Compass: ALL 12 sets face true North (-z, zero rotation).',
         '- Exact 1:1 seams (solid boxes):',
         '  * lane <-> bar: Okada Bar at N end (-48.9, -50.1);',
-        '    s1 black sedan stops at S mouth (-48, -2) facing N.',
+        '    s1 sedan at S mouth (-48, -2); shops screen S view.',
         '  * hotel <-> run: exact (-5.20, +0.42, -13.00) shift.',
-        '  * kaneko c hive: exact (+3.60, 0, 0) 1F SE embed;',
-        '    hive.js proxy Kaneko interior & shutter pruned.',
-        '  * s5 <-> s6: Police 1F reception directly beneath 2F',
-        '    interview room; N doors align at x=-48 (red lamp).',
+        '  * kaneko c hive: exact (+3.60, 0, 0) 1F SE embed.',
+        '  * s5 <-> s6: Police 1F reception under 2F interview,',
+        '    relocated far SW on Precinct Ave (z=74..91, +52 m).',
         '  * run <-> hive: viaduct west edge flush at x=62.0.',
-        '- Viaduct ramp: smooth 36 m cosine-eased grade ramp',
-        '  (z=42..78) bridges 4.65 m -> 8.60 m deck cleanly.',
-        '- Vera Home (3F, y=5.80 m): 4-storey Showa block south',
-        '  of E-W Chuo viaduct (s52/541 door reads 502; 3F canon).',
+        '- Kurose HQ (40F, compressed y=26 m): glass highrise',
+        '  north of Chuo (30, 26, -88), facing Kanda & The Hive.',
+        '- Viaduct ramp: 36 m grade ramp (z=42..78, 4.65->8.6 m).',
+        '- Vera Home (3F, y=5.80 m): S of Chuo (s52/541 door 502).',
         '- Jack office (2F, y=3.70 m): rail at 4.65 m matches Chuo.',
         f'- {tot_l} native PointLights pooled into 28 live slots.',
     ]
@@ -309,22 +310,23 @@ def main():
         cell_w=960, cell_h=540,
     )
     make_grid(
-        os.path.join(src, 'places'), 11, 4, 3,
-        "NOBODY'S WITNESS - ALL 11 MOUNTED 3D PLACES (IN-WORLD CHECK)",
+        os.path.join(src, 'places'), 12, 4, 3,
+        "NOBODY'S WITNESS - ALL 12 MOUNTED 3D PLACES (IN-WORLD CHECK)",
         'Every standalone grey-box set rendered inside the single unified Tokyo world scene with pooled local lighting',
         os.path.join(out, 'world-places.jpg'),
         lambda i, m: (f"{i+1}. {m['name']} [{'s3-79' if m['id']=='vera' else m['scenes']}]", hex_rgb(
             {'run':'#ff5ea8','hotel':'#f5be58','hive':'#ff524c','kaneko':'#ff9842','lane':'#ffd866',
-             'bar':'#ffae52','vera':'#f0b86e','office':'#58d6b8','s5':'#52d8b4','s6':'#6cb8ff','toto':'#6ee2f0'}[m['id']])),
+             'bar':'#ffae52','vera':'#f0b86e','office':'#58d6b8','kurose':'#e6c68a','s5':'#52d8b4',
+             's6':'#6cb8ff','toto':'#6ee2f0'}[m['id']])),
         cell_w=540, cell_h=304,
     )
     make_grid(
-        os.path.join(src, 'links'), 6, 3, 2,
-        "NOBODY'S WITNESS - STITCHED SEAM & CONTINUITY VERIFICATION",
-        'Close-up checks of the six physical junctions & elevation anchors inside the unified Tokyo world map',
+        os.path.join(src, 'links'), 8, 4, 2,
+        "NOBODY'S WITNESS - STITCHED SEAM & SIGHTLINE VERIFICATION",
+        'Close-up checks of physical junctions, s1 lane blocked sightline (no Police), Vera 3F, & Kurose 40F highrise',
         os.path.join(out, 'world-links.jpg'),
         lambda i, m: (m['title'], GOLD),
-        cell_w=680, cell_h=382,
+        cell_w=540, cell_h=304,
     )
 
 if __name__ == '__main__':
