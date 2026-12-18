@@ -63,39 +63,70 @@ for (let i = 0; i < 5; i++) {
 makeRain({ count: 540, x0: -4, x1: 12, y0: 0.2, y1: 8.5, z0: -26, z1: 18, parent: rainGrp });
 
 // 2. Dark bottle-green metallic 1990s Japanese RHD 4-door saloon (facing -z NORTH!)
-const bodyMat = new THREE.MeshStandardMaterial({ color: 0x0f2a22, roughness: 0.26, metalness: 0.58 });
-const chromeMat = new THREE.MeshStandardMaterial({ color: 0xb8c4c8, roughness: 0.22, metalness: 0.86 });
-const dashMat = mat(0x282d30, { roughness: 0.72 });
-const velourMat = mat(0x525658, { roughness: 0.92 });
-const glassMat = new THREE.MeshStandardMaterial({ color: 0x1c3038, roughness: 0.08, metalness: 0.12, transparent: true, opacity: 0.26, side: THREE.DoubleSide });
+const bodyMat = new THREE.MeshStandardMaterial({ color: 0x163c30, roughness: 0.36, metalness: 0.44 });
+const bodyTrimMat = new THREE.MeshStandardMaterial({ color: 0x12181a, roughness: 0.68, metalness: 0.12 });
+const chromeMat = new THREE.MeshStandardMaterial({ color: 0xc2ced2, roughness: 0.20, metalness: 0.88 });
+const dashMat = mat(0x282d30, { roughness: 0.78 });
+const velourMat = mat(0x5a6062, { roughness: 0.92 });
+const glassMat = new THREE.MeshStandardMaterial({ color: 0x1c3038, roughness: 0.10, metalness: 0.12, transparent: true, opacity: 0.22, side: THREE.DoubleSide });
+const grilleMat = new THREE.MeshStandardMaterial({
+  map: makeTex(256, 64, (c, w, h) => {
+    c.fillStyle = '#0e1214'; c.fillRect(0, 0, w, h);
+    c.strokeStyle = '#c8d2d6'; c.lineWidth = 4; c.strokeRect(2, 2, w - 4, h - 4);
+    for (let y = 14; y < h - 8; y += 10) { c.fillStyle = '#8e9aa0'; c.fillRect(8, y, w - 16, 3); }
+    for (let x = 28; x < w - 16; x += 28) { c.fillStyle = '#20262a'; c.fillRect(x, 6, 3, h - 12); }
+  }), roughness: 0.28, metalness: 0.78,
+});
 const gaugeMat = glow(0xffffff, {
   map: makeTex(256, 96, (c, w, h) => {
-    c.fillStyle = '#0e1612'; c.fillRect(0, 0, w, h);
-    for (const cx of [78, 176]) {
-      c.strokeStyle = '#62ffaa'; c.lineWidth = 3; c.beginPath(); c.arc(cx, 54, 34, Math.PI * 0.8, Math.PI * 2.2); c.stroke();
-      c.strokeStyle = '#ff6c48'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(cx, 54); c.lineTo(cx + 12, 34); c.stroke();
+    c.fillStyle = '#0b130f'; c.fillRect(0, 0, w, h);
+    for (const [cx, nr] of [[76, 52], [178, 30]]) {
+      c.strokeStyle = '#56f29a'; c.lineWidth = 3; c.beginPath(); c.arc(cx, 54, 33, Math.PI * 0.78, Math.PI * 2.22); c.stroke();
+      for (let t = 0; t <= 8; t++) {
+        const a = Math.PI * (0.78 + (1.44 * t) / 8);
+        c.strokeStyle = t >= 7 ? '#ff6444' : '#96ffc2'; c.lineWidth = t % 2 === 0 ? 2 : 1;
+        c.beginPath(); c.moveTo(cx + Math.cos(a) * 24, 54 + Math.sin(a) * 24);
+        c.lineTo(cx + Math.cos(a) * 32, 54 + Math.sin(a) * 32); c.stroke();
+      }
+      c.strokeStyle = '#ff6c48'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(cx, 54); c.lineTo(cx + (nr - 40) * 0.6, 34); c.stroke();
+      c.fillStyle = '#222a26'; c.beginPath(); c.arc(cx, 54, 4, 0, Math.PI * 2); c.fill();
     }
+    c.fillStyle = '#42d882'; c.fillRect(114, 70, 28, 10); // odometer strip
   }),
 });
 const stackMat = glow(0xffffff, {
   map: makeTex(128, 128, (c, w, h) => {
-    c.fillStyle = '#1c2022'; c.fillRect(0, 0, w, h);
-    c.fillStyle = '#2c3236'; c.fillRect(14, 14, 42, 22); c.fillRect(72, 14, 42, 22); // 2 vents
-    c.fillStyle = '#0e1c14'; c.fillRect(40, 48, 48, 22);
-    c.strokeStyle = '#68ffaa'; c.lineWidth = 2; c.strokeRect(42, 50, 44, 18); // green clock
-    c.fillStyle = '#242a2e'; c.fillRect(18, 82, 92, 32); // radio-cassette
-    c.fillStyle = '#4ae08c'; c.fillRect(28, 92, 36, 8);
+    c.fillStyle = '#181c1e'; c.fillRect(0, 0, w, h);
+    for (const vx of [14, 72]) {
+      c.fillStyle = '#262c30'; c.fillRect(vx, 14, 42, 22);
+      c.fillStyle = '#101416'; for (let y = 18; y < 34; y += 4) c.fillRect(vx + 3, y, 36, 1.5);
+    }
+    c.fillStyle = '#0a1810'; c.fillRect(38, 48, 52, 22);
+    c.strokeStyle = '#58f098'; c.lineWidth = 2; c.strokeRect(40, 50, 48, 18); // green clock
+    c.fillStyle = '#68ffaa'; c.font = 'bold 12px monospace'; c.textAlign = 'center'; c.fillText('21:00', 64, 63);
+    c.fillStyle = '#20262a'; c.fillRect(16, 82, 96, 32); // radio-cassette
+    c.fillStyle = '#42d882'; c.fillRect(26, 90, 40, 9);
+    c.fillStyle = '#0e1214'; c.fillRect(72, 92, 32, 6);
   }),
 });
 
-// Lower body: bonnet (-z front), boot (+z rear), floor pan, sills, doors
+// Lower body: bonnet (-z front), boot (+z rear), floor pan, sills, doors, bumpers & chrome beltline
 box(1.78, 0.56, 1.56, 0, 0.56, -1.58, bodyMat, { parent: carGrp }); // bonnet (NORTH -z!)
 box(1.78, 0.58, 1.24, 0, 0.58, 1.72, bodyMat, { parent: carGrp });  // boot (SOUTH +z)
+box(1.86, 0.22, 0.14, 0, 0.36, -2.40, bodyTrimMat, { parent: carGrp }); // front bumper
+box(1.86, 0.22, 0.14, 0, 0.38, 2.38, bodyTrimMat, { parent: carGrp });  // rear bumper
 box(1.66, 0.14, 2.24, 0, 0.30, 0.18, 0x1c2022, { parent: carGrp }); // floor pan
-for (const sx of [-0.84, 0.84]) box(0.10, 0.58, 2.26, sx, 0.58, 0.18, bodyMat, { parent: carGrp }); // side doors
-box(0.84, 0.22, 0.05, 0, 0.62, -2.37, chromeMat, { parent: carGrp }); // chrome front grille
+for (const sx of [-0.84, 0.84]) {
+  box(0.10, 0.58, 2.26, sx, 0.58, 0.18, bodyMat, { parent: carGrp }); // side doors
+  box(0.02, 0.03, 4.56, sx + Math.sign(sx) * 0.055, 0.86, 0.0, chromeMat, { parent: carGrp }); // chrome beltline trim
+  box(0.02, 0.04, 4.50, sx + Math.sign(sx) * 0.052, 0.50, 0.0, bodyTrimMat, { parent: carGrp }); // rub strip
+  box(0.06, 0.10, 0.62, sx - Math.sign(sx) * 0.06, 0.66, -0.02, dashMat, { parent: carGrp }); // door armrest
+  box(0.18, 0.10, 0.12, sx + Math.sign(sx) * 0.13, 0.94, -0.66, bodyMat, { parent: carGrp }); // wing mirror
+}
+box(0.84, 0.22, 0.05, 0, 0.62, -2.37, grilleMat, { parent: carGrp }); // slatted chrome front grille
 for (const hx of [-0.64, 0.64]) {
-  box(0.36, 0.16, 0.04, hx, 0.62, -2.37, 0x62706c, { parent: carGrp }); // headlights OFF!
+  box(0.36, 0.16, 0.04, hx, 0.62, -2.37, mat(0x5a6864, { roughness: 0.22, metalness: 0.38 }), { parent: carGrp }); // headlights OFF!
+  box(0.10, 0.14, 0.045, hx + Math.sign(hx) * 0.19, 0.62, -2.365, 0x7c481c, { parent: carGrp }); // amber corner lens
   box(0.42, 0.18, 0.04, hx, 0.64, 2.35, 0x521818, { parent: carGrp });  // tail lights
 }
 // Parked wipers on lower windscreen
@@ -114,19 +145,27 @@ for (const sx of [-0.74, 0.74]) {
 }
 plane(1.48, 0.62, glassMat, 0, 1.12, -0.78, -0.55, Math.PI, carRoofGrp); // windscreen
 plane(1.46, 0.56, glassMat, 0, 1.12, 1.18, 0.52, 0, carRoofGrp);         // rear glass
-// Plain rear-view mirror (NOTHING hanging from it!)
+// Plain rear-view mirror + roof mounting stalk (NOTHING hanging from it!)
 box(0.26, 0.065, 0.03, 0, 1.28, -0.62, 0x181c1e, { parent: carRoofGrp });
+cyl(0.008, 0.008, 0.11, 0, 1.34, -0.63, 0x141618, { rx: 0.28, seg: 6, parent: carRoofGrp });
 
-// Interior: dashboard, RIGHT-HAND DRIVE steering wheel (+x = +0.42!), green gauges, centre stack, velour seats!
+// Interior: dashboard, binnacle hood, RIGHT-HAND DRIVE steering wheel (+x = +0.42!), green gauges, centre stack, velour seats!
 box(1.56, 0.28, 0.42, 0, 0.80, -0.68, dashMat, { parent: carGrp });
+box(0.42, 0.06, 0.30, 0.42, 0.945, -0.58, dashMat, { parent: carGrp }); // instrument binnacle hood
 box(0.28, 0.42, 1.25, 0, 0.50, -0.18, dashMat, { parent: carGrp }); // centre console tunnel
 plane(0.32, 0.13, gaugeMat, 0.42, 0.84, -0.465, -0.18, 0, carGrp);  // GREEN GAUGES (RIGHT / Ishida!)
 plane(0.24, 0.24, stackMat, 0, 0.78, -0.465, -0.14, 0, carGrp);     // centre stack
 cyl(0.018, 0.022, 0.22, 0, 0.72, -0.22, 0x181a1c, { rx: -0.2, seg: 6, parent: carGrp }); // auto selector
-// Steering wheel (RIGHT side, x = +0.42, facing +z toward Ishida!)
-const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.185, 0.020, 8, 22), mat(0x141618, { roughness: 0.42 }));
-wheel.position.set(0.42, 0.86, -0.32); wheel.rotation.x = 0.34; carGrp.add(wheel);
-cyl(0.05, 0.06, 0.18, 0.42, 0.82, -0.42, 0x181c1e, { rx: 1.22, seg: 8, parent: carGrp }); // hub/column
+box(0.07, 0.035, 0.05, 0, 0.83, -0.20, 0x101214, { parent: carGrp }); // T-handle shifter
+cyl(0.014, 0.016, 0.26, -0.06, 0.66, 0.06, 0x16181a, { rx: -1.15, seg: 6, parent: carGrp }); // handbrake
+// Steering wheel (RIGHT side, x = +0.42, facing +z toward Ishida!) with 3-spoke hub
+const wheelGrp = new THREE.Group(); wheelGrp.position.set(0.42, 0.86, -0.32); wheelGrp.rotation.x = 0.34; carGrp.add(wheelGrp);
+const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.185, 0.020, 8, 24), mat(0x141618, { roughness: 0.46 }));
+wheelGrp.add(wheel);
+box(0.11, 0.075, 0.04, 0, 0, 0.01, 0x1c2022, { parent: wheelGrp }); // horn pad
+box(0.34, 0.028, 0.02, 0, -0.005, 0, 0x161a1c, { parent: wheelGrp }); // horizontal spokes
+box(0.032, 0.17, 0.02, 0, -0.09, 0, 0x161a1c, { parent: wheelGrp });  // lower spoke
+cyl(0.048, 0.058, 0.18, 0.42, 0.82, -0.42, 0x181c1e, { rx: 1.22, seg: 8, parent: carGrp }); // column
 // Front mouse-grey velour seats + headrests (Jack LEFT -0.42, Ishida RIGHT +0.42)
 for (const sx of [-0.42, 0.42]) {
   box(0.48, 0.14, 0.50, sx, 0.44, 0.02, velourMat, { parent: carGrp });
@@ -147,24 +186,25 @@ ishida.position.set(0.42, 0.08, 0.04); ishida.rotation.y = Math.PI; // faces NOR
 jack.position.set(-0.42, 0.06, 0.04); jack.rotation.y = Math.PI;   // faces NORTH (-z)!
 castGrp.add(ishida, jack);
 
-// 4. Lighting
+// 4. Lighting (kept tight inside cabin so green gauges never bleed onto exterior bonnet!)
 const hemi = new THREE.HemisphereLight(0x527a92, 0x241a10, 0.92); scene.add(hemi);
 const dir = new THREE.DirectionalLight(0xffb45c, 0.85); dir.position.set(-4, 12, -8); scene.add(dir);
 const ptSodium1 = new THREE.PointLight(0xff9e38, 22, 16, 1.5); ptSodium1.position.set(-1.8, 4.4, -2.0); extGrp.add(ptSodium1);
 const ptSodium2 = new THREE.PointLight(0xff9e38, 18, 16, 1.5); ptSodium2.position.set(-1.8, 4.4, -10.0); extGrp.add(ptSodium2);
-const ptGauge = new THREE.PointLight(0x58ff9c, 2.2, 1.9, 1.8); ptGauge.position.set(0.42, 0.96, -0.34); carGrp.add(ptGauge);
-const ptCabin = new THREE.PointLight(0xffcf88, 1.8, 2.8, 1.7); ptCabin.position.set(0.0, 1.24, -0.82); carGrp.add(ptCabin);
+const ptGauge = new THREE.PointLight(0x54e892, 0.44, 0.90, 2.2); ptGauge.position.set(0.42, 0.88, -0.24); carGrp.add(ptGauge);
+const ptCabin = new THREE.PointLight(0xffd292, 1.35, 1.65, 2.0); ptCabin.position.set(0.0, 1.18, -0.06); carGrp.add(ptCabin);
 
 // 5. Cameras (C1-C10 matching jack_ishida_new 61-01..61-11 — ALL windscreen side!)
+// C3/C4 hide the POV speaker so the camera never clips into their own shoulder box.
 const CAMS = [
   { id: 'C1', name: 'EXT Wide Front 3/4 (61-01)', mm: 28, pos: [4.85, 1.38, -6.45], target: [-0.45, 0.95, 1.0], ext: true, blk: 1 },
   { id: 'C2', name: 'Front Two-Shot (61-02)', mm: 38, pos: [0.0, 1.12, -1.78], target: [0.0, 1.06, 0.12], blk: 1 },
-  { id: 'C3', name: 'Jack POV -> Ishida (61-03)', mm: 34, pos: [-0.46, 1.10, -0.02], target: [0.46, 1.06, 0.02], blk: 2 },
-  { id: 'C4', name: 'Ishida POV -> Jack (61-04)', mm: 34, pos: [0.46, 1.10, 0.02], target: [-0.46, 1.06, 0.0], blk: 1 },
-  { id: 'C5', name: 'Dash Over Wheel -> Ishida (61-05)', mm: 38, pos: [0.42, 1.08, -0.58], target: [0.42, 1.08, 0.12], blk: 1 },
-  { id: 'C6', name: 'Dash -> Jack Earnest (61-06)', mm: 36, pos: [-0.42, 1.08, -0.58], target: [-0.42, 1.08, 0.12], blk: 2 },
+  { id: 'C3', name: 'Jack POV -> Ishida (61-03)', mm: 34, pos: [-0.30, 1.14, -0.18], target: [0.42, 1.10, 0.02], hide: 'jack', blk: 2 },
+  { id: 'C4', name: 'Ishida POV -> Jack (61-04)', mm: 34, pos: [0.30, 1.14, -0.18], target: [-0.42, 1.10, 0.02], hide: 'ishida', blk: 1 },
+  { id: 'C5', name: 'Dash Over Wheel -> Ishida (61-05)', mm: 36, pos: [0.42, 1.12, -0.68], target: [0.42, 1.08, 0.14], blk: 1 },
+  { id: 'C6', name: 'Dash -> Jack Earnest (61-06)', mm: 36, pos: [-0.42, 1.12, -0.68], target: [-0.42, 1.08, 0.14], blk: 2 },
   { id: 'C7', name: 'Two-Shot: Jack Looks L (61-08)', mm: 38, pos: [0.0, 1.12, -1.78], target: [0.0, 1.06, 0.12], blk: 2 },
-  { id: 'C8', name: 'Hands on Wheel (61-09)', mm: 42, pos: [-0.36, 1.06, -0.04], target: [0.42, 0.84, -0.32], blk: 1 },
+  { id: 'C8', name: 'Hands on Wheel (61-09)', mm: 42, pos: [-0.26, 1.08, -0.14], target: [0.42, 0.85, -0.32], hide: 'jack', blk: 1 },
   { id: 'C9', name: 'Two-Shot: Ishida Turns (61-10)', mm: 38, pos: [0.0, 1.12, -1.78], target: [0.0, 1.06, 0.12], blk: 3 },
   { id: 'C10', name: 'Thru Jack Side Window (61-11)', mm: 34, pos: [-1.45, 1.12, -0.45], target: [0.05, 1.06, 0.08], ext: true, blk: 4 },
 ];
@@ -172,20 +212,21 @@ const CAMS = [
 const BLOCKS = [
   { id: 'empty', name: 'Empty RHD Saloon', showCast: false, iRy: 0, iRx: 0, jRy: 0, badges: ['EMPTY', 'RHD'] },
   { id: '61-02', name: '61-02: Neither Looks', showCast: true, iRy: 0, iRx: 0, jRy: 0, badges: ['02', 'STRAIGHT'] },
-  { id: '61-08', name: '61-08: Jack Looks at Ishida', showCast: true, iRy: 0, iRx: 0, jRy: -0.78, badges: ['08', 'JACK->L'] },
-  { id: '61-10', name: '61-10: Ishida Turns Smile', showCast: true, iRy: 0.72, iRx: 0.05, jRy: 0, badges: ['10', 'ISHIDA->R'] },
+  { id: '61-08', name: '61-08: Jack Looks at Ishida', showCast: true, iRy: 0, iRx: 0, jRy: -0.78, badges: ['08', 'JACK->I'] },
+  { id: '61-10', name: '61-10: Ishida Turns Smile', showCast: true, iRy: 0.72, iRx: 0.05, jRy: 0, badges: ['10', 'ISHIDA->J'] },
   { id: '61-11', name: '61-11: Jack Looks Out Rain', showCast: true, iRy: 0, iRx: 0.08, jRy: 0.55, badges: ['11', 'RELIEF'] },
 ];
 
 const state = { light: 'night', runoff: true, rain: true, line180: true, roof: true };
+let curShowCast = true;
 function setLight(m = 'night') {
   state.light = m;
   if (m === 'plan') {
-    scene.background.setHex(0x18242c); scene.fog.density = 0; asphaltMat.color.setHex(0x364652);
-    hemi.intensity = 2.15; dir.intensity = 1.05; ptSodium1.intensity = 6; ptSodium2.intensity = 4; ptCabin.intensity = 3.6;
+    scene.background.setHex(0x18242c); scene.fog.density = 0; asphaltMat.color.setHex(0x3a4c58);
+    hemi.intensity = 2.45; dir.intensity = 1.25; ptSodium1.intensity = 6; ptSodium2.intensity = 4; ptCabin.intensity = 2.6; ptGauge.intensity = 0.85;
   } else {
     scene.background.setHex(0x0e1c26); scene.fog.density = 0.013; asphaltMat.color.setHex(0x1c2832);
-    hemi.intensity = 1.36; dir.intensity = 1.05; ptSodium1.intensity = 26; ptSodium2.intensity = 22; ptCabin.intensity = 3.8;
+    hemi.intensity = 1.38; dir.intensity = 1.05; ptSodium1.intensity = 26; ptSodium2.intensity = 22; ptCabin.intensity = 1.35; ptGauge.intensity = 0.44;
   }
 }
 function setState(p = {}) {
@@ -200,10 +241,16 @@ function applyVis({ showRoof = true, showExt = true, showDeck = true } = {}) {
   extGrp.visible = showExt; deckGrp.visible = showExt && showDeck;
 }
 function placeBlock(b) {
-  ishida.visible = jack.visible = !!b.showCast;
+  curShowCast = !!b.showCast;
+  ishida.visible = jack.visible = curShowCast;
   ishida.userData.head.rotation.set(b.iRx || 0, b.iRy || 0, 0);
   jack.userData.head.rotation.set(0, b.jRy || 0, 0);
   setLight('night');
+}
+function onCam(c) {
+  if (!curShowCast) return;
+  jack.visible = c?.hide !== 'jack';
+  ishida.visible = c?.hide !== 'ishida';
 }
 
 setLight('night'); placeBlock(BLOCKS[1]); applyVis({ showRoof: true, showExt: false });
@@ -212,21 +259,28 @@ let shot = 'plan', lastMeta = {};
 function renderFrame(f = 0) {
   let active = cam; lastMeta = { shot, f };
   if (shot === 'plan') {
-    aimOrtho(-0.2, 0.0, 5.2); active = ortho;
+    aimOrtho(-0.15, 0.05, 4.9); active = ortho;
     placeBlock(BLOCKS[1]); setLight('plan'); setState({ rain: false, runoff: false, line180: true });
     applyVis({ showRoof: false, showExt: true, showDeck: false });
+    const camOff = { C2: [0, -18], C3: [-24, 14], C4: [24, 14], C5: [24, -18], C6: [-24, -18], C8: [-24, -6], C10: [-20, -16] };
     lastMeta = {
       s0: proj(ortho, -3.5, 0, 4.4), s4: proj(ortho, 0.5, 0, 4.4), scaleM: 4,
-      labels: [
-        ['PILLARS + SODIUM (W)', ...proj(ortho, -3.55, 0, -2.5)],
-        ['GUARDRAIL / KERB', ...proj(ortho, -1.9, 0, 2.2)],
-        ['JACK (LEFT / PASS)', ...proj(ortho, -1.85, 1.0, 0.45)],
-        ['ISHIDA (RIGHT / WHEEL)', ...proj(ortho, 1.95, 1.0, -0.45)],
-        ['REAR SEATS (EMPTY)', ...proj(ortho, 0.0, 0.8, 0.92)],
-        ['180-DEG LINE (NO BACK CAM)', ...proj(ortho, 2.35, 0, 0.25)],
-        ['OPEN SERVICE ROAD (E)', ...proj(ortho, 3.3, 0, -2.2)],
+      dims: [
+        { a: proj(ortho, -0.89, 0, -2.4), b: proj(ortho, -0.89, 0, 2.38), txt: '4.78 m SALOON', side: 'L', off: 54 },
+        { a: proj(ortho, -0.89, 0, 2.55), b: proj(ortho, 0.89, 0, 2.55), txt: '1.78 m', side: 'B', off: 20 },
       ],
-      cams: CAMS.filter((c) => ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C10'].includes(c.id)).map((c) => ({ id: c.id, p: proj(ortho, ...c.pos), t: proj(ortho, ...c.target) })),
+      edgeCams: ['C1 -> 6.5m NE (EXT FRONT 3/4, 61-01)', 'C7 / C9 -> SAME FRONT MOUNT AS C2'],
+      labels: [
+        ['PILLARS + SODIUM (W)', ...proj(ortho, -3.45, 0, -2.4)],
+        ['GUARDRAIL / KERB', ...proj(ortho, -2.15, 0, 2.25)],
+        ['JACK (LEFT / PASS)', ...proj(ortho, -2.15, 1.0, 0.55)],
+        ['ISHIDA (RIGHT / WHEEL)', ...proj(ortho, 2.25, 1.0, -0.65)],
+        ['REAR SEATS (EMPTY)', ...proj(ortho, 0.0, 0.8, 1.15)],
+        ['180-DEG LINE (NO BACK CAM)', ...proj(ortho, 2.75, 0, 0.35)],
+        ['OPEN SERVICE ROAD (E)', ...proj(ortho, 3.65, 0, -2.2)],
+      ],
+      cams: CAMS.filter((c) => ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C8', 'C10'].includes(c.id))
+        .map((c) => ({ id: c.id, p: proj(ortho, ...c.pos), t: proj(ortho, ...c.target), kind: c.ext ? 'ext' : 'main', off: camOff[c.id] })),
     };
   } else if (shot === 'over') {
     const OVS = [
@@ -241,15 +295,23 @@ function renderFrame(f = 0) {
     setCam(o); lastMeta = { cap: o.cap };
   } else if (shot === 'views' || shot === 'stills') {
     const c = CAMS[f % CAMS.length]; const bi = shot === 'views' ? 0 : c.blk;
-    placeBlock(BLOCKS[bi]); setState({ rain: true, runoff: !!c.ext, line180: false });
+    placeBlock(BLOCKS[bi]); onCam(c); setState({ rain: true, runoff: !!c.ext, line180: false });
     applyVis({ showRoof: true, showExt: true, showDeck: true });
-    setCam(c); lastMeta = { id: c.id, name: c.name, mm: c.mm, block: BLOCKS[bi].name };
+    setCam(c); lastMeta = { id: c.id, name: c.name, mm: c.mm, block: BLOCKS[bi].name, kind: c.ext ? 'ext' : 'main' };
   } else if (shot === 'block') {
     const b = BLOCKS[f % BLOCKS.length];
-    aimOrtho(0.0, 0.0, 2.8); active = ortho;
+    aimOrtho(0.0, -0.05, 2.7); active = ortho;
     placeBlock(b); setLight('plan'); setState({ rain: false, runoff: false, line180: true });
     applyVis({ showRoof: false, showExt: true, showDeck: false });
-    lastMeta = { id: b.id, name: b.name, badges: b.badges, chars: b.showCast ? [{ tag: 'J', p: proj(ortho, -0.42, 1, 0.04) }, { tag: 'I', p: proj(ortho, 0.42, 1, 0.04) }] : [] };
+    const arrows = [];
+    if (b.showCast) {
+      // Forward is -z (rotY = PI); local headRy rotates around +Y so world dir = (-sin(ry), -cos(ry))
+      const jx = -0.42, jz = 0.04, ix = 0.42, iz = 0.04, L = 1.05;
+      const ja = b.jRy || 0, ia = b.iRy || 0;
+      arrows.push({ a: proj(ortho, jx, 1.1, jz), b: proj(ortho, jx - Math.sin(ja) * L, 1.1, jz - Math.cos(ja) * L), col: 'cyan', label: 'J' });
+      arrows.push({ a: proj(ortho, ix, 1.1, iz), b: proj(ortho, ix - Math.sin(ia) * L, 1.1, iz - Math.cos(ia) * L), col: 'gold', label: 'I' });
+    }
+    lastMeta = { id: b.id, name: b.name, badges: b.badges, arrows, chars: b.showCast ? [{ tag: 'J', p: proj(ortho, -0.42, 1, 0.04), col: 'cyan' }, { tag: 'I', p: proj(ortho, 0.42, 1, 0.04), col: 'gold' }] : [] };
   }
   renderer.render(scene, active);
   return renderer.domElement.toDataURL('image/png');
@@ -259,7 +321,7 @@ window.GB = {
   ready: true, setShot: (s) => { shot = s; }, frame: renderFrame, meta: () => lastMeta,
   info: () => ({ w: W, h: H, cams: CAMS.length, blocks: BLOCKS.length, meshes: K.getMeshCount() }),
   _viewer: {
-    THREE, scene, renderer, cam, ortho, CAMS, BLOCKS, state, applyVis, setState, placeBlock, setLight, lensFov, groups,
+    THREE, scene, renderer, cam, ortho, CAMS, BLOCKS, state, applyVis, setState, placeBlock, setLight, onCam, lensFov, groups,
     title: "Ishida's Car — Under Expressway", sub: 's61 · RHD Bottle-Green Saloon · True N',
     lights: [['night', 'Night Rain'], ['plan', 'Plan']],
     toggles: [['runoff', 'Roof Run-Off'], ['rain', 'Rain'], ['line180', '180° Line'], ['roof', 'Car Roof']],

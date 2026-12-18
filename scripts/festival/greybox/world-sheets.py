@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build crisp labelled sheets for the unified 3D Tokyo world map (all 12 sets).
+"""Build crisp labelled sheets for the unified 3D Tokyo world map (all 22 sets).
 
 Usage:
   python3 world-sheets.py /tmp/world-render takes/greybox-guides
@@ -99,13 +99,13 @@ def make_plan(src, out):
     draw = ImageDraw.Draw(canvas)
     header(draw, W,
            "NOBODY'S WITNESS - UNIFIED 3D TOKYO WORLD MAP (ALL 22 SETS)",
-           'North UP | True 1:1 metre scale | Kurose 40F N of Chuo | Kaneko New (s100) under Yamanote | Police 1F/2F SW | Vera 3F')
+           'North UP | True 1:1 metre scale | Kurose 40F N | Police 1F/2F/3F SW | Jack Roof | 4 Yamanote Arches')
 
     ox, oy = pad, 74 + pad
     canvas.paste(im, (ox, oy))
     draw.rectangle([ox - 1, oy - 1, ox + pw + 1, oy + ph + 1], outline=BORDER, width=2)
 
-    # Footprint boxes for all 9 mounted sets
+    # Footprint boxes for all 22 mounted sets
     for p in meta['places']:
         col = hex_rgb(p['color'])
         (ax, ay), (bx, by) = p['rect']
@@ -184,7 +184,7 @@ def make_plan(src, out):
         draw.text((sx + i * sb_px / 4 - 8, sy - 18), f'{m}m', font=F_XS, fill=INK)
     draw_compass(draw, ox + pw - 48, oy + 58, 26)
 
-    # Right sidebar: all 12 places directory + seam honesty legend + route legend
+    # Right sidebar: all 22 places directory + seam honesty legend + route legend
     rx = ox + pw + pad
     ry = oy
     draw.rectangle([rx, ry, rx + side_w, ry + ph], fill=PANEL, outline=BORDER, width=2)
@@ -197,6 +197,13 @@ def make_plan(src, out):
     info_data = json.load(open(info_path)) if os.path.exists(info_path) else {}
     stats = info_data.get('stats', {})
 
+    def fit_text(txt, fnt, max_w):
+        if draw.textlength(txt, font=fnt) <= max_w:
+            return txt
+        while len(txt) > 4 and draw.textlength(txt + '...', font=fnt) > max_w:
+            txt = txt[:-1]
+        return txt.rstrip() + '...'
+
     for idx, p in enumerate(meta['places'], 1):
         col = hex_rgb(p['color'])
         draw.rectangle([rx + 14, y, rx + side_w - 14, y + 29], fill=(13, 19, 26), outline=BORDER, width=1)
@@ -205,8 +212,8 @@ def make_plan(src, out):
         st = stats.get(p['id'], {})
         mtxt = f" | {st['kept']}m" if 'kept' in st else ''
         sc = 's3-79' if p['id'] == 'vera' else p['scenes'].replace('–', '-')
-        draw.text((rx + 26, y + 2), f"{idx}. {p['name']} [{sc}]", font=F_SM, fill=col)
-        draw.text((rx + 26, y + 15), f"{p['id']}.js | y={p['y']:.1f}m{mtxt} - {p['note'][:44]}", font=F_XS, fill=MUTED)
+        draw.text((rx + 26, y + 2), fit_text(f"{idx}. {p['name']} [{sc}]", F_SM, side_w - 92), font=F_SM, fill=col)
+        draw.text((rx + 26, y + 15), fit_text(f"{p['id']}.js | y={p['y']:.1f}m{mtxt} - {p['note']}", F_XS, side_w - 92), font=F_XS, fill=MUTED)
         pill(draw, rx + side_w - 18, y + 14, badge,
              (15, 22, 26) if badge == '1:1' else (210, 232, 245),
              bg=col if badge == '1:1' else (30, 48, 62),
@@ -243,14 +250,15 @@ def make_plan(src, out):
         '    s1 sedan at S mouth (-48, -2); shops screen S view.',
         '  * hotel <-> run: exact (-5.20, +0.42, -13.00) shift.',
         '  * kaneko c hive: exact (+3.60, 0, 0) 1F SE embed.',
-        '  * s5 <-> s6: Police 1F reception under 2F interview,',
+        '  * s5 <-> s6 <-> ishida: Police 1F/2F/3F vertical stack,',
         '    relocated far SW on Precinct Ave (z=74..91, +52 m).',
+        '  * office <-> rooftop: s98 roof (y=6.65 m) atop 2F office.',
         '  * run <-> hive: viaduct west edge flush at x=62.0.',
+        '- 4 Yamanote arches (N-S, E-facing): s100, s23, s22, s63.',
         '- Kurose HQ (40F, compressed y=26 m): glass highrise',
         '  north of Chuo (30, 26, -88), facing Kanda & The Hive.',
         '- Viaduct ramp: 36 m grade ramp (z=42..78, 4.65->8.6 m).',
-        '- Vera Home (3F, y=5.80 m): S of Chuo (s52/541 door 502).',
-        '- Jack office (2F, y=3.70 m): rail at 4.65 m matches Chuo.',
+        '- Vera Home (3F, y=5.80 m) & Mara (2F, y=3.0 m): S of Chuo.',
         f'- {tot_l} native PointLights pooled into 36 live slots.',
     ]
     for line in notes:
@@ -284,7 +292,9 @@ def make_grid(src_dir, count, cols, rows, title, sub, out_path, cap_fn, cell_w=9
         draw.rectangle([x - 1, y - 1, x + cell_w + 1, y + cell_h + cap_h + 1], fill=PANEL, outline=BORDER, width=2)
         canvas.paste(im, (x, y))
         txt, col = cap_fn(i, meta)
-        draw.text((x + 12, y + cell_h + 9), txt.replace('–', '-'), font=F_CAP, fill=col)
+        cap_str = txt.replace('–', '-')
+        cf = F_CAP if draw.textlength(cap_str, font=F_CAP) <= cell_w - 22 else F_SMB
+        draw.text((x + 12, y + cell_h + 9), cap_str, font=cf, fill=col)
     if count < cols * rows:
         for i in range(count, cols * rows):
             r, c = divmod(i, cols)
@@ -341,7 +351,7 @@ def main():
     make_grid(
         os.path.join(src, 'links'), 8, 4, 2,
         "NOBODY'S WITNESS - STITCHED SEAM & SIGHTLINE VERIFICATION",
-        'Close-up checks of physical junctions, s1 lane blocked sightline (no Police), Vera 3F, & Kurose 40F highrise',
+        'Close-up checks of physical junctions, Police 1F-3F stack, s1 lane sightline, Vera 3F, & Kurose 40F',
         os.path.join(out, 'world-links.jpg'),
         lambda i, m: (m['title'], GOLD),
         cell_w=540, cell_h=304,

@@ -83,17 +83,31 @@ slab(-6, 16, -0.06, 0, -28, 12, mat(0x162026, { roughness: 0.22, metalness: 0.26
 slab(-6, -2.0, 0, 4.6, -28, 12, brickMat, { parent: extGrp }); // arch facade wall
 box(1.02, 2.08, 0.08, -1.96, 1.04, -3.8, 0x3a281c, { parent: extGrp }); // exit wood door onto street
 box(0.18, 2.0, 0.04, -1.90, 1.04, -3.3, glow(0x283430), { parent: extGrp });
-// Shuttered arch bays + glowing warm adjacent shop/pachinko parlour!
+// Shuttered arch bays w/ corrugated ribs + glowing warm adjacent shop/pachinko parlour!
+const shutterMat = new THREE.MeshStandardMaterial({
+  map: makeTex(128, 128, (c, w, h) => {
+    c.fillStyle = '#4e585c'; c.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 8) { c.fillStyle = '#626c70'; c.fillRect(0, y, w, 3); c.fillStyle = '#363e42'; c.fillRect(0, y + 4, w, 2); }
+  }, { repX: 1, repY: 2 }), roughness: 0.62, metalness: 0.36,
+});
 for (let i = 0; i < 4; i++) {
   const bz = -7.8 - i * 4.8;
-  box(0.12, 2.8, 3.6, -1.96, 1.4, bz, i === 1 ? glow(0xffe09c) : 0x566064, { parent: extGrp });
+  box(0.12, 2.8, 3.6, -1.96, 1.4, bz, i === 1 ? glow(0xffe09c) : shutterMat, { parent: extGrp });
 }
+box(0.95, 0.08, 1.8, -1.55, 2.28, -3.8, 0x262c30, { rz: -0.18, parent: extGrp }); // exit door awning
 slab(-7, 2.2, 4.6, 5.8, -28, 12, 0x242c32, { parent: extGrp }); // viaduct deck overhead
 slab(8.5, 16, 0, 12, -28, 12, 0x1a2228, { parent: extGrp });    // opposite dark buildings
 addPuddle(2.6, -12, 5.5, 16, 255, 162, 68, 0.30, 0.014, extGrp);
-// Waiting black sedan (s63a/293!)
-box(1.78, 0.56, 4.5, 4.2, 0.58, -13.5, mat(0x12161a, { roughness: 0.22, metalness: 0.55 }), { parent: sedanGrp });
-box(1.48, 0.48, 1.9, 4.2, 1.08, -13.8, mat(0x12161a, { roughness: 0.22, metalness: 0.55 }), { parent: sedanGrp });
+// Waiting black sedan (s63a/293!) w/ wheels, glass & grille
+const sedMat = mat(0x161c22, { roughness: 0.24, metalness: 0.56 });
+box(1.78, 0.56, 4.5, 4.2, 0.58, -13.5, sedMat, { parent: sedanGrp });
+box(1.48, 0.48, 1.9, 4.2, 1.08, -13.8, sedMat, { parent: sedanGrp });
+plane(1.36, 0.44, mat(0x1c2e38), 4.2, 1.06, -12.82, -0.45, 0, sedanGrp); // windscreen
+box(0.76, 0.16, 0.04, 4.2, 0.60, -11.24, 0x8a9498, { parent: sedanGrp }); // chrome grille
+for (const [wx, wz] of [[3.34, -12.1], [5.06, -12.1], [3.34, -14.8], [5.06, -14.8]]) {
+  cyl(0.30, 0.30, 0.20, wx, 0.30, wz, 0x101214, { rz: Math.PI / 2, seg: 10, parent: sedanGrp });
+  cyl(0.16, 0.16, 0.22, wx, 0.30, wz, 0x8a9296, { rz: Math.PI / 2, seg: 8, parent: sedanGrp });
+}
 for (const hx of [3.55, 4.85]) box(0.32, 0.14, 0.06, hx, 0.62, -11.22, glow(0xffe8b4), { parent: sedanGrp });
 makeRain({ count: 480, x0: -1.8, x1: 8.5, y0: 0.2, y1: 8, z0: -26, z1: 4, parent: extGrp });
 
@@ -125,9 +139,9 @@ const BLOCKS = [
   { id: '293', name: '63a/293: Sedan Waits', open114: false, sedan: true, ji: false, je: true },
 ];
 const state = { light: 'night', open114: true, sedan: true };
-function setLight(m = 'night') { state.light = m; hemi.intensity = m === 'plan' ? 2.1 : 1.05; scene.background.setHex(m === 'plan' ? 0x162024 : 0x0a1418); }
+function setLight(m = 'night') { state.light = m; hemi.intensity = m === 'plan' ? 3.1 : 1.05; ptInt.intensity = m === 'plan' ? 12 : 7.5; ptInt2.intensity = m === 'plan' ? 10 : 5.2; scene.background.setHex(m === 'plan' ? 0x162024 : 0x0a1418); }
 function setState(p = {}) { Object.assign(state, p); if (locker114Door) locker114Door.rotation.y = state.open114 ? -1.95 : 0; sedanGrp.visible = !!state.sedan; }
-function applyVis({ showRoof = true, showExt = false } = {}) { coreGrp.visible = !showExt; vaultGrp.visible = showRoof && !showExt; extGrp.visible = showExt; }
+function applyVis({ showRoof = true, showExt = false } = {}) { coreGrp.visible = !showExt; vaultGrp.visible = showRoof && !showExt; extGrp.visible = showExt; attendant.visible = !showExt; }
 function placeBlock(b) {
   jackInt.visible = !!b.ji; jackInt.position.set(-0.62, 0, 1.15); jackInt.rotation.y = -0.35;
   jackExt.visible = !!b.je; jackExt.position.set(-0.95, 0, -4.6); jackExt.rotation.y = 0.25;
@@ -139,10 +153,16 @@ let shot = 'plan', lastMeta = {};
 function renderFrame(f = 0) {
   let active = cam;
   if (shot === 'plan') {
-    aimOrtho(0.0, 0.0, 4.2); active = ortho; placeBlock(BLOCKS[1]); setLight('plan'); applyVis({ showRoof: false, showExt: false });
+    aimOrtho(0.0, 0.0, 4.35); active = ortho; placeBlock(BLOCKS[1]); setLight('plan'); applyVis({ showRoof: false, showExt: false });
+    const camOff = { U1: [-22, 10], U2: [22, -10], U3: [0, -16], U4: [0, -16] };
     lastMeta = { s0: proj(ortho, -1.6, 0, 3.6), s4: proj(ortho, 1.4, 0, 3.6), scaleM: 3,
-      labels: [['DOOR + SIGN', ...proj(ortho, -0.15, 0, -3.2)], ['ATTENDANT DESK', ...proj(ortho, 0.95, 0, -2.8)], ['LOCKER #114 (OPEN)', ...proj(ortho, -1.1, 0, 1.2)], ['W LOCKERS', ...proj(ortho, -1.45, 0, -1.0)], ['E LOCKERS', ...proj(ortho, 1.45, 0, 0.0)]],
-      cams: CAMS.slice(0, 4).map((c) => ({ id: c.id, p: proj(ortho, ...c.pos), t: proj(ortho, ...c.target) })) };
+      dims: [
+        { a: proj(ortho, -1.85, 0, -3.5), b: proj(ortho, -1.85, 0, 3.5), txt: '7.00 m', side: 'L', off: 26 },
+        { a: proj(ortho, -1.85, 0, 3.5), b: proj(ortho, 1.85, 0, 3.5), txt: '3.70 m', side: 'B', off: 22 },
+      ],
+      edgeCams: ['U5 / U6 -> EXT ARCHES STREET (s63a/293)'],
+      labels: [['DOOR + SIGN', ...proj(ortho, -0.15, 0, -3.2)], ['ATTENDANT DESK', ...proj(ortho, 0.95, 0, -2.55)], ['LOCKER #114 (OPEN)', ...proj(ortho, -1.1, 0, 1.25)], ['W LOCKERS', ...proj(ortho, -1.45, 0, -1.0)], ['E LOCKERS', ...proj(ortho, 1.45, 0, 0.0)]],
+      cams: CAMS.slice(0, 4).map((c) => ({ id: c.id, p: proj(ortho, ...c.pos), t: proj(ortho, ...c.target), kind: 'main', off: camOff[c.id] })) };
   } else if (shot === 'over') {
     const OVS = [
       { pos: [4.2, 4.8, 5.2], target: [0, 0.9, -0.4], mm: 26, blk: 1, roof: false, ext: false, cap: '1. SE Vault-Off Cutaway — Lockers & #114' },

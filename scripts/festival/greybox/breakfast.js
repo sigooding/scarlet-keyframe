@@ -7,7 +7,7 @@
 import { createKit } from './_gb.js';
 
 const K = createKit({ bg: 0x485458, fog: 0.015, exposure: 1.22 });
-const { THREE, W, H, renderer, scene, cam, ortho, lensFov, mat, glow, box, slab, cyl, sph, plane, makeChar, proj, setCam, aimOrtho } = K;
+const { THREE, W, H, renderer, scene, cam, ortho, lensFov, makeTex, mat, glow, box, slab, cyl, sph, plane, makeChar, proj, setCam, aimOrtho } = K;
 
 const X0 = -1.60, X1 = 1.60, Z0 = -2.60, Z1 = 2.60, RH = 2.55, WT = 0.14;
 const coreGrp = new THREE.Group(); scene.add(coreGrp);
@@ -30,9 +30,13 @@ slab(X1, X1 + WT, 0, RH, Z0, Z1, woodWain, { parent: eastGrp });
 slab(X0 - WT, X1 + WT, 0, RH, Z1, Z1 + WT, plaster, { parent: southGrp });
 slab(X0 - WT, X1 + WT, 2.15, RH, Z0 - WT, Z0, plaster, { parent: northGrp });
 slab(X0, X1, RH - 0.04, RH, Z0, Z1, plaster, { parent: roofGrp });
-// Frosted rain-streaked sliding street door (north)
+// Frosted rain-streaked sliding street door (north) w/ mullions
 plane(2.4, 2.12, glow(0xcad4d8), -0.25, 1.06, Z0 + 0.02, 0, 0, northGrp);
 box(0.06, 2.14, 0.06, -0.25, 1.07, Z0 + 0.04, 0x3b2c1e, { parent: northGrp });
+box(2.44, 0.05, 0.05, -0.25, 1.18, Z0 + 0.04, 0x3b2c1e, { parent: northGrp });
+box(2.44, 0.05, 0.05, -0.25, 0.42, Z0 + 0.04, 0x3b2c1e, { parent: northGrp });
+// Vertical wood wainscoting plank ribs along west wall
+for (let wz = -2.4; wz <= 2.4; wz += 0.22) box(0.014, 1.04, 0.014, X0 + 0.008, 0.52, wz, 0x523820, { parent: westGrp });
 // Polished wood counter right (x = 0.25..0.82)
 box(0.56, 0.86, 4.4, 0.54, 0.43, 0.1, 0x46321e, { parent: coreGrp });
 box(0.64, 0.05, 4.48, 0.52, 0.88, 0.1, woodWarm, { parent: coreGrp });
@@ -48,10 +52,25 @@ sph(0.055, 0.50, 1.02, 0.85, glow(0xffaa44, { transparent: true, opacity: 0.72 }
 cyl(0.048, 0.048, 0.14, 0.50, 1.18, 0.85, mat(0x2c1c12, { transparent: true, opacity: 0.82 }), { seg: 10, parent: coreGrp });
 cyl(0.14, 0.11, 0.02, 0.40, 0.92, 0.18, 0xf2f2ec, { seg: 14, parent: coreGrp }); // plate
 box(0.11, 0.05, 0.10, 0.38, 0.955, 0.16, 0xc89242, { parent: coreGrp });         // thick-cut toast!
-// High-shelf CRT TV on right back shelf
+cyl(0.048, 0.048, 0.012, 0.46, 0.935, 0.23, 0x72a854, { seg: 8, parent: coreGrp }); // shredded cabbage
+sph(0.024, 0.34, 0.945, 0.24, 0xf8f6ee, { sx: 0.85, sy: 1.15, sz: 0.85, parent: coreGrp }); // boiled egg
+// Back-counter wooden shelf + ceramic cups & jars on east wall
+box(0.36, 0.04, 1.38, 1.38, 0.89, -0.52, woodWain, { parent: coreGrp });
+for (let i = 0; i < 4; i++) cyl(0.038, 0.030, 0.09, 1.32, 0.955, -0.9 + i * 0.26, i % 2 ? 0xeae4d6 : 0x5c7268, { seg: 8, parent: coreGrp });
+// High-shelf CRT TV on right back shelf (screen angled SW toward BF1 at ry = -Math.PI/2 + 0.78!)
+const tvMat = glow(0xffffff, {
+  map: makeTex(192, 144, (c, w, h) => {
+    c.fillStyle = '#5c829a'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#2c4454'; c.fillRect(0, 96, w, 48);
+    c.fillStyle = '#dab89c'; c.beginPath(); c.arc(w / 2, 54, 18, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#1e2c3c'; c.fillRect(w / 2 - 22, 72, 44, 28);
+    c.fillStyle = '#c83428'; c.fillRect(10, 114, w - 20, 18);
+    c.fillStyle = '#f8f6ee'; c.font = 'bold 12px monospace'; c.fillText('07:42 NEWS', 18, 127);
+  }),
+});
 box(0.42, 0.04, 1.1, 1.25, 1.72, -1.65, woodWain, { parent: coreGrp });
-box(0.38, 0.38, 0.46, 1.22, 1.93, -1.65, 0x1c2022, { ry: -0.78, parent: coreGrp });
-plane(0.36, 0.28, glow(0xd4f0f8), 1.06, 1.94, -1.49, 0, -Math.PI / 2 - 0.78, coreGrp);
+box(0.38, 0.38, 0.46, 1.22, 1.93, -1.65, 0x1c2022, { ry: 0.78, parent: coreGrp });
+plane(0.36, 0.28, tvMat, 1.07, 1.94, -1.50, 0, -Math.PI / 2 + 0.78, coreGrp);
 
 // Cast: Vera seated, Jack standing handing her the toast plate, cook behind counter
 const vera = makeChar({ coat: 0x22282e, top: 0xd8d0be, hair: 0xc2aa7c, bob: true, h: 1.68, pose: 'sit' });
@@ -89,10 +108,15 @@ let shot = 'plan', lastMeta = {};
 function renderFrame(f = 0) {
   let active = cam;
   if (shot === 'plan') {
-    aimOrtho(0, 0, 3.0); active = ortho; placeBlock(BLOCKS[1]); setLight('plan'); applyVis({ showRoof: false });
+    aimOrtho(0, 0, 3.15); active = ortho; placeBlock(BLOCKS[1]); setLight('plan'); applyVis({ showRoof: false });
+    const camOff = { BF1: [0, -16], BF2: [18, -12], BF3: [-16, 14], BF4: [0, 16] };
     lastMeta = { s0: proj(ortho, -1.4, 0, 2.4), s4: proj(ortho, 0.6, 0, 2.4), scaleM: 2,
-      labels: [['SLIDING DOOR (N)', ...proj(ortho, -0.25, 0, -2.4)], ['WOOD COUNTER', ...proj(ortho, 0.52, 0, -0.8)], ['SIPHON COFFEE', ...proj(ortho, 0.50, 0, 0.85)], ['VERA', ...proj(ortho, -0.02, 0, 0.04)], ['JACK', ...proj(ortho, -0.68, 0, 0.38)], ['CRT TV', ...proj(ortho, 1.22, 0, -1.65)]],
-      cams: CAMS.map((c) => ({ id: c.id, p: proj(ortho, ...c.pos), t: proj(ortho, ...c.target) })) };
+      dims: [
+        { a: proj(ortho, X0, 0, Z0), b: proj(ortho, X0, 0, Z1), txt: '5.20 m', side: 'L', off: 26 },
+        { a: proj(ortho, X0, 0, Z1), b: proj(ortho, X1, 0, Z1), txt: '3.20 m', side: 'B', off: 22 },
+      ],
+      labels: [['SLIDING DOOR (N)', ...proj(ortho, -0.25, 0, -2.42)], ['WOOD COUNTER', ...proj(ortho, 0.52, 0, -0.85)], ['SIPHON COFFEE', ...proj(ortho, 0.58, 0, 0.85)], ['VERA', ...proj(ortho, 0.28, 0, -0.18)], ['JACK', ...proj(ortho, -0.92, 0, 0.55)], ['CRT TV', ...proj(ortho, 1.22, 0, -1.65)]],
+      cams: CAMS.map((c) => ({ id: c.id, p: proj(ortho, ...c.pos), t: proj(ortho, ...c.target), kind: 'main', off: camOff[c.id] })) };
   } else if (shot === 'over') {
     const OVS = [
       { pos: [-4.2, 4.2, 4.2], target: [0.2, 0.8, 0], mm: 26, blk: 1, roof: false, w: false, s: false, cap: '1. SW Cutaway — Narrow Counter & Siphon' },

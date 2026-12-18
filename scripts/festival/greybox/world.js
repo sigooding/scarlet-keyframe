@@ -1,8 +1,8 @@
-// Unified 3D Tokyo World Map — mounts ALL 12 standalone grey-box 3D sets directly into
+// Unified 3D Tokyo World Map — mounts ALL 22 standalone grey-box 3D sets directly into
 // ONE Three.js scene (via world-three-shim.js).
 //
 // Coordinates: metres, x = east, y = up, z = south (north = -z).
-// ALL 12 sets preserve their true compass north (zero rotation).
+// ALL 22 sets preserve their true compass north (zero rotation).
 //
 // EXACT 1:1 STITCHED LINKS (solid):
 //   - lane <-> bar    : Okada's bar sits flush at the north end of Scene 1's Kanda backstreet
@@ -36,9 +36,9 @@
 //              2 = Hotel/Run/Toto/Police/Hive south zoom.
 //   'over'   — 0 = SW hero night cutaway; 1 = SE Hive->Hotel->Kurose night cutaway;
 //              2 = NE elevated night cutaway; 3 = SW overcast day full-shells city view.
-//   'places' — 0..11 = one tight 3D showcase shot for each of the 12 mounted places.
+//   'places' — 0..21 = one tight 3D showcase shot for each of the 22 mounted places.
 //   'links'  — 0..7 = seam & sightline close-ups (lane<->bar, hotel<->run, run<->hive ramp,
-//              kaneko c hive, police 1F s5<->2F s6, s1 lane sightline, vera 3F, kurose 40F).
+//              kaneko c hive, police 1F-3F stack, s1 lane sightline, vera 3F, kurose 40F).
 
 import * as THREE from 'three-real';
 
@@ -179,7 +179,7 @@ const PLACES = [
     note: '3F Detectives Room (y=5.80 m) directly atop s6 (2F) & s5 (1F)',
   },
   {
-    id: 'bridge-car', name: "Ishida's Car (s61)", short: 'Bridge Car', scenes: 's61',
+    id: 'bridge-car', name: "Ishida's Car", short: 'Bridge Car', scenes: 's61',
     pos: [74.20, 0.14, -68.00], color: '#46c89a', link: 'district', viewPage: 'bridge-car-view.html',
     bounds: [72.8, -70.6, 75.6, -65.4], labelPos: [74.2, 4.2, -68.0],
     focus: { pos: [79.5, 3.6, -74.5], target: [74.2, 1.0, -68.0] },
@@ -187,7 +187,7 @@ const PLACES = [
     note: 'RHD bottle-green saloon parked at E viaduct service-road kerb',
   },
   {
-    id: 'yakitori', name: 'Yakitori Stall (s23)', short: 'Yakitori', scenes: 's23',
+    id: 'yakitori', name: 'Yakitori Stall', short: 'Yakitori', scenes: 's23',
     pos: [67.00, 0.14, -79.00], color: '#ff5c3c', link: 'district', viewPage: 'yakitori-view.html',
     bounds: [63.4, -83.6, 70.8, -74.4], labelPos: [67.0, 8.8, -79.0],
     focus: { pos: [75.8, 3.8, -73.0], target: [67.2, 1.6, -79.0] },
@@ -211,7 +211,7 @@ const PLACES = [
     note: 'Brick barrel-vault locker tunnel (bay z=-104, Ueno anchor)',
   },
   {
-    id: 'rooftop', name: "Jack's Rooftop (s98)", short: 'Jack Roof', scenes: 's98',
+    id: 'rooftop', name: "Jack's Rooftop", short: 'Jack Roof', scenes: 's98',
     pos: [18.00, 6.65, -57.50], color: '#a8e4d4', link: 'exact', viewPage: 'rooftop-view.html',
     bounds: [14.4, -60.4, 21.6, -54.6], labelPos: [18.0, 10.6, -57.5],
     focus: { pos: [10.8, 11.4, -50.8], target: [18.0, 7.6, -57.5] },
@@ -1009,6 +1009,15 @@ const policeFloor2Rear = new THREE.Group(); scene.add(policeFloor2Rear);
   box(0.45, 0.55, 0.72, 16.0, 0.55, -54.75, 0x5c6468, { parent: podiumGrp }); // AC unit
   // Mara's Apartment 1F residential podium (y=0.14..2.94, supports mara.js 2F at y=3.00)
   slab(-21.05, -17.35, 0.14, 2.94, -39.55, -35.45, sm, { cast: true, parent: podiumGrp });
+  // East viaduct service-road kerb, guardrail, wet lane markings & 2 sodium lamps beside bridge-car (74.2, -68)
+  slab(71.15, 72.35, 0.14, 0.30, -73.8, -61.8, 0x48545c, { parent: podiumGrp }); // concrete kerb apron
+  box(0.08, 0.22, 11.4, 72.25, 0.68, -67.8, 0x9aa4a8, { parent: podiumGrp }); // W-beam steel guardrail
+  for (let gz = -72.8; gz <= -62.8; gz += 2.0) box(0.08, 0.56, 0.08, 72.25, 0.56, gz, 0x626c72, { parent: podiumGrp });
+  box(0.14, 0.015, 11.8, 73.05, 0.155, -67.8, 0xc8c2a8, { parent: podiumGrp }); // white kerb edge line
+  for (const lz of [-72.2, -63.4]) {
+    box(0.28, 0.16, 0.56, 72.10, 4.35, lz, 0x2c3438, { parent: podiumGrp });
+    box(0.22, 0.06, 0.44, 72.12, 4.24, lz, glow(0xff9c2e), { parent: podiumGrp }); // amber sodium under-deck fixture
+  }
 
   // Kanda Police Station 1F podium (relocated far SW z = 74..91, hollowed x=-50.58..-41.42 for s5.js Reception!)
   const PDZ = 52.0;
@@ -1624,7 +1633,7 @@ function applyCutaway() {
     loaded.s6.mount.visible = (pf !== 1 || !cut) && loaded.s6.userVisible !== false;
   }
   if (loaded.ishida) {
-    loaded.ishida.gb._viewer.applyVis({ showRoof: !cut, showNorth: true, showSouth: !cut, showWest: !cut || state.focusId !== 'ishida', showEast: true, showExt: false });
+    loaded.ishida.gb._viewer.applyVis({ showRoof: !cut, showNorth: !cut || !state.cutPoliceNorth, showSouth: !cut, showWest: !cut || state.focusId !== 'ishida', showEast: true, showExt: false });
     loaded.ishida.mount.visible = (pf === 3 || !cut) && loaded.ishida.userVisible !== false;
   }
   if (loaded.rooftop) {
@@ -1638,6 +1647,7 @@ function applyCutaway() {
       showWest: !cut || (nid !== 'mara' && nid !== 'service' && nid !== 'breakfast'),
       showEast: true, showExt: false, showDeck: false,
     });
+    if (nid === 'bridge-car') loaded[nid].gb._viewer.setState({ line180: false });
   }
   if (loaded.vera) {
     loaded.vera.gb._viewer.applyVis({ showRoof: !cut, showNorth: true, showSouth: !cut || state.shells || state.focusId !== 'vera', showWest: !cut || state.focusId !== 'vera', showEast: true, showExt: false });
@@ -1742,6 +1752,7 @@ function setPlaceVisible(id, vis) {
 }
 function setFocus(id) {
   state.focusId = id;
+  if (id !== 'ishida') state.cutPoliceNorth = false;
   syncLightPool(id);
 }
 function setTrainTime(tSec) {
@@ -1756,9 +1767,9 @@ function setTrainTime(tSec) {
 
 // ---------------------------------------------------------------- cameras for render.cjs sheets
 const PLANS = [
-  { id: 'master', title: 'FULL TOKYO WORLD MAP — ALL 12 INTEGRATED 3D SETS', crop: [-66, 82, -102, 120] },
-  { id: 'north', title: 'NORTH DISTRICT — KANDA LANE, BAR, VERA, OFFICE, KUROSE 40F & HOTEL', crop: [-64, 76, -100, 12] },
-  { id: 'south', title: 'SOUTH CORRIDOR — RUN ROUTE, TOTO, POLICE (1F/2F), CARPARK & THE HIVE', crop: [-64, 78, 10, 118] },
+  { id: 'master', title: 'FULL TOKYO WORLD MAP — ALL 22 INTEGRATED 3D SETS', crop: [-66, 82, -102, 120] },
+  { id: 'north', title: 'NORTH DISTRICT — KANDA LANE, BAR, VERA, MARA, OFFICE, ROOFTOP & KUROSE 40F', crop: [-64, 76, -100, 12] },
+  { id: 'south', title: 'SOUTH CORRIDOR — RUN ROUTE, TOTO, POLICE (1F/2F/3F), SERVICE & THE HIVE', crop: [-64, 78, 10, 118] },
 ];
 const OVERS = [
   { id: 'sw-night', title: 'SW Hero Cutaway (Night)', pos: [-102, 118, 162], target: [4, 6, 12], light: 'night', cut: true, shells: false, routes: true, hiveFloor: 1 },
@@ -1771,7 +1782,7 @@ const LINKS = [
   { id: 'hotel-run', title: "SEAM 2 (1:1): Old Hotel -> Station Ave (run.js)", pos: [-11.5, 13.5, 7.5], target: [0.5, 1.4, -10.5], focus: 'hotel', cut: true, hiveFloor: 0, pf: 0 },
   { id: 'run-hive', title: "SEAM 3 (36 m RAMP): Viaduct Rd -> Hive (4.65->8.6 m)", pos: [28.0, 22.0, 32.0], target: [62.0, 5.2, 64.0], focus: 'hive', cut: true, hiveFloor: 0, pf: 0 },
   { id: 'kaneko-hive', title: "SEAM 4 (1:1): Kaneko's Inside Hive 1F SE Corner", pos: [46.5, 7.2, 116.8], target: [52.0, 1.1, 108.4], focus: 'kaneko', cut: true, hiveFloor: 1, pf: 0 },
-  { id: 'police-1f-2f', title: "SEAM 5 (1:1): Relocated Police 1F (s5) Under 2F (s6)", pos: [-56.0, 10.5, 65.5], target: [-46.8, 2.2, 78.8], focus: 's5', cut: true, hiveFloor: 0, pf: 0 },
+  { id: 'police-1f-2f', title: "SEAM 5 (1:1): Police Stack 1F (s5) / 2F (s6) / 3F (Ishida)", pos: [-63.5, 11.4, 65.0], target: [-47.5, 4.4, 80.5], focus: 'ishida', cut: true, hiveFloor: 0, pf: 3 },
   { id: 'lane-sightline', title: "SEAM 6 (SIGHTLINE): s1 Lane -> S (Shops, No Police!)", pos: [-48.0, 2.4, -14.0], target: [-48.0, 3.2, 22.0], focus: 'lane', cut: false, hiveFloor: 0, pf: 0 },
   { id: 'vera-chuo', title: "SEAM 7 (DISTRICT): Vera's 4F Block (3F) + Chuo Viaduct", pos: [-12.0, 10.5, -36.0], target: [-10.8, 6.2, -55.0], focus: 'vera', cut: false, hiveFloor: 0, pf: 0 },
   { id: 'kurose-tower', title: "SEAM 8 (HIGHRISE): Kurose HQ 40F & Chuo Viaduct", pos: [12.0, 23.0, -54.0], target: [30.0, 18.0, -88.0], focus: 'kurose', cut: true, hiveFloor: 0, pf: 0 },
@@ -1833,6 +1844,7 @@ function renderFrame(f = 0) {
     const ov = OVERS[f % OVERS.length];
     state.cutaway = ov.cut; state.shells = ov.shells; state.routes = ov.routes; state.rain = ov.light === 'night'; state.hiveFloor = ov.hiveFloor || 0; state.policeFloor = 0; state.city = true;
     routesGrp.visible = ov.routes; cityGrp.visible = true;
+    state.cutPoliceNorth = false;
     setFocus('hotel');
     setLight(ov.light);
     aimPersp(ov.pos, ov.target, 42);
@@ -1843,6 +1855,7 @@ function renderFrame(f = 0) {
     state.cutaway = true; state.shells = false; state.routes = (p.id === 'run' || p.id === 'hive'); state.rain = true; state.city = true;
     state.hiveFloor = (p.id === 'kaneko' || p.id === 'hive') ? 1 : 0;
     state.policeFloor = p.id === 's5' ? 1 : p.id === 'ishida' ? 3 : 0;
+    state.cutPoliceNorth = false;
     routesGrp.visible = state.routes; cityGrp.visible = true;
     state.focusId = p.id;
     applyCutaway();
@@ -1854,6 +1867,7 @@ function renderFrame(f = 0) {
     const lk = LINKS[f % LINKS.length];
     state.cutaway = lk.cut; state.shells = !lk.cut; state.routes = (lk.id === 'run-hive'); state.rain = true; state.city = true;
     state.hiveFloor = lk.hiveFloor; state.policeFloor = lk.pf || 0;
+    state.cutPoliceNorth = (lk.id === 'police-1f-2f');
     routesGrp.visible = state.routes; cityGrp.visible = true;
     state.focusId = lk.focus;
     setLight(lk.id === 'vera-chuo' || lk.id === 'kurose-tower' ? 'overcast' : 'night');

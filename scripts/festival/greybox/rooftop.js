@@ -55,13 +55,22 @@ box(1.55, 2.38, 1.72, 0, 1.19, 0, concMat, { parent: ph });
 box(1.70, 0.10, 1.88, 0.05, 2.42, 0, 0x909490, { parent: ph }); // parapet cap
 box(0.08, 1.98, 0.92, 0.78, 0.99, 0, 0x1c2022, { parent: ph }); // dark stairwell opening
 box(0.05, 1.96, 0.88, 1.18, 0.98, -0.44, 0x727a7e, { ry: -1.42, parent: ph }); // open steel door!
-// Steel access ladder on side of penthouse
+// Steel access ladder w/ rungs on side of penthouse
 for (const lx of [-0.25, 0.25]) cyl(0.018, 0.018, 2.85, lx, 1.42, 0.94, railMat, { seg: 6, parent: ph });
+for (let ry = 0.28; ry <= 2.65; ry += 0.34) cyl(0.012, 0.012, 0.50, 0, ry, 0.94, railMat, { rz: Math.PI / 2, seg: 5, parent: ph });
 
-// Elevated cylindrical stainless water tank on X-braced steel legs (south-west corner)
+// Elevated cylindrical stainless water tank on X-braced steel legs (south-east corner)
 const wt = new THREE.Group(); wt.position.set(1.65, 0, 1.75); coreGrp.add(wt);
 for (const [lx, lz] of [[-0.42, -0.42], [0.42, -0.42], [-0.42, 0.42], [0.42, 0.42]]) cyl(0.03, 0.03, 1.38, lx, 0.69, lz, railMat, { seg: 6, parent: wt });
+// X-brace diagonal struts on north & west faces
+for (const sgn of [-1, 1]) {
+  cyl(0.012, 0.012, 1.56, 0, 0.69, -0.42, railMat, { rz: sgn * 0.54, seg: 5, parent: wt });
+  cyl(0.012, 0.012, 1.56, -0.42, 0.69, 0, railMat, { rx: sgn * 0.54, seg: 5, parent: wt });
+}
 cyl(0.56, 0.56, 1.05, 0, 1.88, 0, mat(0x9ca4a8, { roughness: 0.36, metalness: 0.72 }), { seg: 18, parent: wt });
+// Rooftop AC condenser unit beside penthouse
+box(0.76, 0.58, 0.32, 2.55, 0.29, -1.25, 0xb6bab6, { parent: coreGrp });
+cyl(0.18, 0.18, 0.02, 2.38, 0.30, -1.42, 0x2c3234, { rx: Math.PI / 2, seg: 12, parent: coreGrp });
 
 // Twin pipe clothes-drying racks (south-east side) + rusted potted plant
 for (const rx of [-2.55, -0.85]) {
@@ -125,14 +134,20 @@ let shot = 'plan', lastMeta = {};
 function renderFrame(f = 0) {
   let active = cam;
   if (shot === 'plan') {
-    aimOrtho(0, 0, 3.6); active = ortho; placeBlock(BLOCKS[3]); setLight('plan'); applyVis({ showExt: false });
+    aimOrtho(0, 0, 3.65); active = ortho; placeBlock(BLOCKS[3]); setLight('plan'); applyVis({ showExt: false });
+    const camOff = { RT1: [0, -16], RT2: [0, 16], RT3: [0, 16], RT4: [0, -16], RT5: [24, 14] };
     lastMeta = { s0: proj(ortho, -3.2, 0, 2.5), s4: proj(ortho, 0.8, 0, 2.5), scaleM: 4,
-      labels: [['N RAILING (TO CHUO TRACKS)', ...proj(ortho, 0.0, 0, -2.65)], ['STAIR PENTHOUSE', ...proj(ortho, 2.35, 0, 0.05)], ['WATER TANK', ...proj(ortho, 1.65, 0, 1.75)], ['DRYING RACKS', ...proj(ortho, -1.7, 0, 1.95)]],
-      cams: CAMS.map((c) => ({ id: c.id, p: proj(ortho, ...c.pos), t: proj(ortho, ...c.target) })) };
+      dims: [
+        { a: proj(ortho, X0, 0, Z0), b: proj(ortho, X0, 0, Z1), txt: '5.70 m', side: 'L', off: 26 },
+        { a: proj(ortho, X0, 0, Z1), b: proj(ortho, X1, 0, Z1), txt: '7.20 m CLEAR', side: 'B', off: 22 },
+      ],
+      edgeCams: ['RT6 -> HIGH SW OVERVIEW'],
+      labels: [['N RAILING (TO CHUO TRACKS)', ...proj(ortho, 0.55, 0, -2.65)], ['STAIR PENTHOUSE', ...proj(ortho, 2.35, 0, 0.05)], ['WATER TANK', ...proj(ortho, 1.65, 0, 1.75)], ['DRYING RACKS', ...proj(ortho, -1.7, 0, 1.95)]],
+      cams: CAMS.map((c) => ({ id: c.id, p: proj(ortho, ...c.pos), t: proj(ortho, ...c.target), kind: 'main', off: camOff[c.id] })) };
   } else if (shot === 'over') {
     const OVS = [
-      { pos: [6.2, 4.6, 5.2], target: [-0.4, 0.9, -0.5], mm: 26, blk: 3, ext: true, cap: '1. SE Hero — Rooftop & Passing Chuo Train' },
-      { pos: [-5.8, 4.2, -5.2], target: [0.2, 0.9, 0.2], mm: 26, blk: 1, ext: false, cap: '2. NW View — Penthouse Door & Water Tank' },
+      { pos: [-6.4, 4.8, 5.4], target: [0.3, 1.0, -1.0], mm: 26, blk: 3, ext: true, cap: '1. SW Hero — Rooftop, Cast & Passing Chuo Train' },
+      { pos: [-5.8, 4.5, -5.0], target: [0.4, 0.9, 0.2], mm: 26, blk: 1, ext: false, cap: '2. NW View — Penthouse Door & Water Tank' },
     ];
     const o = OVS[f % OVS.length]; placeBlock(BLOCKS[o.blk]); setLight('day'); applyVis({ showExt: o.ext });
     setCam(o); lastMeta = { cap: o.cap };
@@ -152,8 +167,8 @@ window.GB = {
     title: "Jack's Building Rooftop", sub: 's98 · 7.2 × 5.7 m · Above office.js · True N',
     lights: [['day', 'Post-Rain Day'], ['plan', 'Plan']], toggles: [['train', 'Passing Train'], ['bird', 'Red Bird Clip']],
     ovs: [
-      { label: 'SE Hero', pos: [6.2, 4.6, 5.2], target: [-0.8, 0.9, -0.5], mm: 26, vis: { showExt: true }, lt: 'day', blk: 3 },
-      { label: 'NW View', pos: [-5.8, 4.2, -5.2], target: [0.2, 0.9, 0.2], mm: 26, vis: { showExt: false }, lt: 'day', blk: 1 },
+      { label: 'SW Hero', pos: [-6.4, 4.8, 5.4], target: [0.3, 1.0, -1.0], mm: 26, vis: { showExt: true }, lt: 'day', blk: 3 },
+      { label: 'NW View', pos: [-5.8, 4.5, -5.0], target: [0.4, 0.9, 0.2], mm: 26, vis: { showExt: false }, lt: 'day', blk: 1 },
     ],
   },
 };

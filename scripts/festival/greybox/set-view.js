@@ -57,6 +57,8 @@ export async function mountViewer(modulePath, currentFile) {
     .links{display:grid;grid-template-columns:1fr 1fr;gap:4px}
     a.lnk{display:block;text-align:center;padding:4px 5px;border-radius:5px;font-size:10px;text-decoration:none;color:#9ad8f4;border:1px solid rgba(120,196,232,.32);background:rgba(80,150,190,.09)}
     a.lnk:hover{background:rgba(120,196,232,.22)}
+    #compass{position:fixed;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:rgba(10,16,22,.84);border:1.5px solid rgba(242,190,104,.55);display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:20}
+    #compass svg{width:34px;height:34px}
   `;
   document.head.appendChild(style);
 
@@ -74,10 +76,14 @@ export async function mountViewer(modulePath, currentFile) {
       <div><div class="sec">Blocking (${BLOCKS.length})</div><div class="grid g2" id="blocks"></div></div>
       ${tgHtml ? `<div><div class="sec">Props & Overlays</div><div class="checks">${tgHtml}</div></div>` : ''}
       <div><div class="sec">Switch Set (${SUITE_LINKS.length})</div><select id="jump">${optHtml}</select></div>
-      <div class="links"><a class="lnk" href="world-view.html">Tokyo World ↗</a><a class="lnk" href="boso-view.html">Boso Coast ↗</a></div>
+      <div class="links"><a class="lnk" href="world-view.html">Tokyo World ↗</a><button class="chip" id="btn-save">Save PNG</button></div>
     </div>`;
   document.body.appendChild(ui);
   const hud = document.createElement('div'); hud.id = 'hud'; document.body.appendChild(hud);
+  const comp = document.createElement('div'); comp.id = 'compass'; comp.title = 'True North (-z)';
+  comp.innerHTML = '<svg id="comp-svg" viewBox="-18 -18 36 36"><polygon points="0,-14 -4,2 0,-1 4,2" fill="#eb4e4e"/><polygon points="0,14 -3,2 0,4 3,2" fill="#7c909c"/><text x="0" y="-14" text-anchor="middle" dy="10" fill="#f5c76e" font-size="8" font-weight="700" font-family="sans-serif">N</text></svg>';
+  document.body.appendChild(comp);
+  const compSvg = comp.querySelector('#comp-svg');
 
   const resize = () => {
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -92,9 +98,13 @@ export async function mountViewer(modulePath, currentFile) {
   const syncToggles = () => ui.querySelectorAll('[data-tg]').forEach((x) => { x.checked = !!V.state[x.dataset.tg]; });
   const clearAct = () => ui.querySelectorAll('#cams .chip, [data-ov]').forEach((b) => b.classList.remove('active'));
 
+  let curBlkIdx = 0;
+  let activeCam = null;
   const goOv = (i) => {
     const o = V.ovs[i]; if (!o) return;
-    if (o.blk != null && BLOCKS[o.blk]) { V.placeBlock(BLOCKS[o.blk]); ui.querySelectorAll('#blocks .chip').forEach((x, j) => x.classList.toggle('active', j === o.blk)); }
+    activeCam = null;
+    if (o.blk != null && BLOCKS[o.blk]) { curBlkIdx = o.blk; V.placeBlock(BLOCKS[o.blk]); ui.querySelectorAll('#blocks .chip').forEach((x, j) => x.classList.toggle('active', j === o.blk)); }
+    V.onCam?.(null);
     if (o.lt) V.setLight(o.lt);
     if (o.vis) V.applyVis(o.vis);
     syncToggles();
@@ -102,7 +112,25 @@ export async function mountViewer(modulePath, currentFile) {
     cam.fov = V.lensFov(o.mm || 28, cam.aspect); cam.updateProjectionMatrix();
     cam.position.set(...o.pos); ctl.target.set(...o.target); ctl.update();
     clearAct(); ui.querySelector(`[data-ov="${i}"]`)?.classList.add('active');
-    hud.innerHTML = `<b>${o.label}</b> (Drag orbit · Scroll zoom · Right-drag pan)`;
+    hud.innerHTML = `<b>${o.label}</b> (Drag orbit · Scroll zoom · 1-9 cams · [/] block · R reset)`;
+  };
+  const goCam = (i) => {
+    const c = CAMS[i]; if (!c) return;
+    activeCam = c;
+    if (BLOCKS[c.blk]) { curBlkIdx = c.blk; V.placeBlock(BLOCKS[c.blk]); ui.querySelectorAll('#blocks .chip').forEach((x, j) => x.classList.toggle('active', j === c.blk)); }
+    V.onCam?.(c);
+    V.applyVis({ showRoof: true, showNorth: true, showSouth: true, showWest: true, showEast: true, showExt: c.ext !== undefined ? !!c.ext : true, showDeck: true });
+    syncToggles();
+    cam.fov = V.lensFov(c.mm || 28, cam.aspect); cam.updateProjectionMatrix();
+    cam.position.set(...c.pos); ctl.target.set(...c.target); ctl.update();
+    clearAct(); ui.querySelectorAll('#cams .chip')[i]?.classList.add('active');
+    hud.innerHTML = `<b>${c.id}</b> — ${c.name} (${c.mm} mm)`;
+  };
+  const goBlk = (i) => {
+    const bl = BLOCKS[(i + BLOCKS.length) % BLOCKS.length]; if (!bl) return;
+    curBlkIdx = (i + BLOCKS.length) % BLOCKS.length;
+    V.placeBlock(bl); V.onCam?.(activeCam); syncToggles();
+    ui.querySelectorAll('#blocks .chip').forEach((x, j) => x.classList.toggle('active', j === curBlkIdx));
   };
   ui.querySelectorAll('[data-ov]').forEach((b) => b.onclick = () => goOv(+b.dataset.ov));
   ui.querySelectorAll('[data-lt]').forEach((b) => b.onclick = () => {
@@ -111,28 +139,41 @@ export async function mountViewer(modulePath, currentFile) {
   ui.querySelectorAll('[data-tg]').forEach((x) => x.onchange = () => { V.setState({ [x.dataset.tg]: x.checked }); });
   ui.querySelector('#jump').onchange = (e) => { if (e.target.value && e.target.value !== currentFile) location.href = e.target.value; };
   ui.querySelector('#head').onclick = () => { ui.classList.toggle('collapsed'); ui.querySelector('#tbtn').textContent = ui.classList.contains('collapsed') ? '+' : '-'; };
+  ui.querySelector('#btn-save').onclick = () => {
+    renderer.render(scene, cam);
+    const a = document.createElement('a');
+    a.href = renderer.domElement.toDataURL('image/png');
+    a.download = `${(currentFile || 'greybox').replace('-view.html', '')}-${activeCam ? activeCam.id : 'view'}.png`;
+    a.click();
+  };
 
   const camsEl = ui.querySelector('#cams');
-  CAMS.forEach((c) => {
+  CAMS.forEach((c, i) => {
     const b = document.createElement('button'); b.className = 'chip'; b.textContent = c.id; b.title = `${c.name} (${c.mm}mm)`;
-    b.onclick = () => {
-      if (BLOCKS[c.blk]) { V.placeBlock(BLOCKS[c.blk]); ui.querySelectorAll('#blocks .chip').forEach((x, j) => x.classList.toggle('active', j === c.blk)); }
-      V.applyVis({ showRoof: true, showNorth: true, showSouth: true, showWest: true, showEast: true, showExt: c.ext !== undefined ? !!c.ext : true, showDeck: true });
-      syncToggles();
-      cam.fov = V.lensFov(c.mm || 28, cam.aspect); cam.updateProjectionMatrix();
-      cam.position.set(...c.pos); ctl.target.set(...c.target); ctl.update();
-      clearAct(); b.classList.add('active');
-      hud.innerHTML = `<b>${c.id}</b> — ${c.name} (${c.mm} mm)`;
-    };
+    b.onclick = () => goCam(i);
     camsEl.appendChild(b);
   });
   const blkEl = ui.querySelector('#blocks');
   BLOCKS.forEach((bl, i) => {
     const b = document.createElement('button'); b.className = 'chip'; b.textContent = bl.name;
-    b.onclick = () => { V.placeBlock(bl); syncToggles(); ui.querySelectorAll('#blocks .chip').forEach((x, j) => x.classList.toggle('active', j === i)); };
+    b.onclick = () => goBlk(i);
     blkEl.appendChild(b);
   });
+  window.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key >= '1' && e.key <= '9') { const idx = +e.key - 1; if (idx < CAMS.length) goCam(idx); }
+    else if (e.key === '0' && CAMS.length >= 10) goCam(9);
+    else if (e.key === '[') goBlk(curBlkIdx - 1);
+    else if (e.key === ']') goBlk(curBlkIdx + 1);
+    else if (e.key === 'r' || e.key === 'R') goOv(0);
+  });
 
+  const dirVec = new V.THREE.Vector3();
   if (V.ovs?.length) goOv(0);
-  (function loop() { requestAnimationFrame(loop); ctl.update(); renderer.render(scene, cam); })();
+  (function loop() {
+    requestAnimationFrame(loop); ctl.update(); renderer.render(scene, cam);
+    cam.getWorldDirection(dirVec);
+    const yawDeg = Math.atan2(dirVec.x, -dirVec.z) * 180 / Math.PI;
+    compSvg.style.transform = `rotate(${(-yawDeg).toFixed(1)}deg)`;
+  })();
 }
