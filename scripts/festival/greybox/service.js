@@ -67,9 +67,14 @@ box(0.56, 0.48, 0.42, -1.96, 0.24, -1.16, 0x16181a, { parent: coreGrp });
 cyl(0.03, 0.05, 0.28, -1.96, 1.06, -1.65, woodWarm, { seg: 8, parent: coreGrp });
 cyl(0.11, 0.20, 0.22, -1.96, 1.28, -1.65, glow(0xffa43c), { seg: 12, parent: coreGrp }); // warm lamp!
 box(0.03, 0.44, 0.34, X0 + 0.02, 1.82, -1.15, woodWarm, { parent: westGrp });
+box(0.035, 0.34, 0.24, X0 + 0.025, 1.82, -1.15, 0xd8d2c2, { parent: westGrp }); // framed print art
+// Rainy dusk apartment building silhouette visible outside north window
+slab(-2.4, 2.4, -0.5, 4.8, Z0 - 3.6, Z0 - 2.4, 0x16242a, { parent: northGrp });
+for (const wx of [-0.95, 0.0, 0.95]) for (const wy of [0.85, 2.15]) box(0.42, 0.56, 0.04, wx, wy, Z0 - 2.38, glow(wx === 0 && wy > 1 ? 0x6c8878 : 0x20343c), { parent: northGrp });
 plane(0.95, 2.12, winMat, X0 + 0.02, 1.06, 0.35, 0, Math.PI / 2, westGrp);
-// Right corner: arched shoji screen + dark cupboard + genkan step + umbrella stand w/ LONE PALE-BLUE UMBRELLA!
-box(0.92, 1.88, 0.05, 1.56, 0.94, -1.95, shojiMat, { parent: coreGrp });
+// Right corner: curved arched-top shoji screen + dark cupboard + genkan step + umbrella stand w/ LONE PALE-BLUE UMBRELLA!
+box(0.92, 1.62, 0.05, 1.56, 0.81, -1.95, shojiMat, { parent: coreGrp });
+cyl(0.46, 0.46, 0.05, 1.56, 1.62, -1.95, shojiMat, { rx: Math.PI / 2, seg: 14, sz: 0.62, parent: coreGrp });
 box(0.56, 1.02, 0.48, 1.72, 0.51, -1.55, woodDark, { parent: coreGrp });
 slab(1.55, 2.28, -0.02, 0.02, 0.05, 0.98, 0x5c6264, { parent: coreGrp }); // genkan stone step
 cyl(0.14, 0.14, 0.52, 1.98, 0.26, -0.15, 0x26282a, { seg: 10, open: true, parent: coreGrp });
@@ -93,7 +98,10 @@ plane(0.19, 0.24, maraPhotoMat, 0.24, 0.53, -0.242, -0.18, 0, coreGrp);         
 cyl(0.04, 0.032, 0.08, 0.42, 0.42, -0.12, 0x8c7c66, { seg: 8, parent: coreGrp });   // teacup
 box(0.32, 0.01, 0.24, -0.22, 0.385, 0.28, 0xe8e4d8, { parent: coreGrp });           // dried drawings
 box(0.34, 0.01, 0.24, 0.20, 0.385, 0.34, 0xe8e4d8, { parent: coreGrp });
-const parcel = box(0.26, 0.08, 0.20, 0.02, 0.42, 0.54, 0xc8c0a8, { parent: coreGrp }); // newspaper parcel (562!)
+const parcel = new THREE.Group(); parcel.position.set(0.02, 0.42, 0.54); coreGrp.add(parcel); // newspaper parcel w/ twine (562!)
+box(0.26, 0.08, 0.20, 0, 0, 0, 0xc8c0a8, { parent: parcel });
+box(0.27, 0.086, 0.012, 0, 0, 0, 0xede8dc, { parent: parcel });
+box(0.012, 0.086, 0.21, 0, 0, 0, 0xede8dc, { parent: parcel });
 parcel.visible = false;
 
 // 6 grey cushions (3 left, 3 right) + Kaneko host cushion at foot (+z)
@@ -135,7 +143,7 @@ const ptLaneTeal = new THREE.PointLight(0x52b8c8, 18, 26, 1.2); ptLaneTeal.posit
 
 const CAMS = [
   { id: 'SV1', name: 'Room Master (561)', mm: 24, pos: [0.0, 1.05, 1.98], target: [0.0, 0.85, -2.1], blk: 1 },
-  { id: 'SV2', name: 'Kaneko Parcel CU (562)', mm: 38, pos: [0.0, 0.95, 1.25], target: [0.0, 0.42, 0.12], blk: 2 },
+  { id: 'SV2', name: 'Kaneko Parcel CU (562)', mm: 38, pos: [0.24, 1.12, 0.88], target: [0.0, 0.42, 0.25], blk: 2 },
   { id: 'SV3', name: 'Overhead 7 Seated (564)', mm: 24, pos: [0.0, 2.42, 0.25], target: [0.0, 0.32, 0.05], blk: 1 },
   { id: 'SV4', name: 'All Seven Bow (565)', mm: 24, pos: [-0.25, 1.02, 1.95], target: [0.0, 0.72, -1.8], blk: 3 },
   { id: 'SV5', name: 'Okada at Doorway (567)', mm: 28, pos: [4.2, 1.42, 3.4], target: [3.0, 1.32, -8.5], ext: true, blk: 4 },
@@ -169,10 +177,16 @@ let shot = 'plan', lastMeta = {};
 function renderFrame(f = 0) {
   let active = cam;
   if (shot === 'plan') {
-    aimOrtho(0.0, 0.0, 2.75); active = ortho; placeBlock(BLOCKS[1]); setLight('plan'); applyVis({ showRoof: false, showExt: false });
+    aimOrtho(0.0, 0.0, 2.95); active = ortho; placeBlock(BLOCKS[1]); setLight('plan'); applyVis({ showRoof: false, showExt: false });
+    const camOff = { SV1: [18, -14], SV2: [0, 16], SV3: [0, 16], SV4: [-18, -14] };
     lastMeta = { s0: proj(ortho, -2.0, 0, 2.0), s4: proj(ortho, 0.0, 0, 2.0), scaleM: 2,
-      labels: [['TANSU + LAMP', ...proj(ortho, -1.9, 0, -1.6)], ['MARA ALTAR TABLE', ...proj(ortho, 0.0, 0, -0.05)], ['VERA / MOM / JACK', ...proj(ortho, -1.05, 0, 0.08)], ['3 NEIGHBOURS', ...proj(ortho, 1.05, 0, 0.08)], ['KANEKO (HOST)', ...proj(ortho, 0.0, 0, 1.35)], ['BLUE UMBRELLA', ...proj(ortho, 1.95, 0, -0.15)]],
-      cams: CAMS.slice(0, 4).map((c) => ({ id: c.id, p: proj(ortho, ...c.pos), t: proj(ortho, ...c.target) })) };
+      dims: [
+        { a: proj(ortho, X0, 0, Z0), b: proj(ortho, X0, 0, Z1), txt: '4.40 m', side: 'L', off: 26 },
+        { a: proj(ortho, X0, 0, Z1), b: proj(ortho, X1, 0, Z1), txt: '4.60 m CLEAR', side: 'B', off: 22 },
+      ],
+      edgeCams: ['SV5 -> OKADA AT DOORWAY (EXT)', 'SV6 -> RAIN LANE & VIADUCT (EXT)'],
+      labels: [['TANSU + LAMP', ...proj(ortho, -1.78, 0, -1.68)], ['MARA ALTAR TABLE', ...proj(ortho, 0.0, 0, -0.58)], ['VERA / MOM / JACK', ...proj(ortho, -1.68, 0, 0.08)], ['3 NEIGHBOURS', ...proj(ortho, 1.68, 0, 0.08)], ['KANEKO (HOST)', ...proj(ortho, 0.0, 0, 1.56)], ['BLUE UMBRELLA', ...proj(ortho, 1.98, 0, -0.15)]],
+      cams: CAMS.slice(0, 4).map((c) => ({ id: c.id, p: proj(ortho, ...c.pos), t: proj(ortho, ...c.target), kind: 'main', off: camOff[c.id] })) };
   } else if (shot === 'over') {
     const OVS = [
       { pos: [-4.6, 4.4, 4.8], target: [0, 0.6, 0], mm: 26, blk: 1, s: false, w: false, ext: false, cap: '1. SW Cutaway — 7 Seated Around Altar' },
@@ -183,7 +197,7 @@ function renderFrame(f = 0) {
     setCam(o); lastMeta = { cap: o.cap };
   } else if (shot === 'views' || shot === 'stills') {
     const c = CAMS[f % CAMS.length]; placeBlock(BLOCKS[shot === 'views' ? 0 : c.blk]); setLight('dusk');
-    applyVis({ showRoof: true, showExt: !!c.ext }); setCam(c); lastMeta = { id: c.id, name: c.name, mm: c.mm };
+    applyVis({ showRoof: true, showExt: !!c.ext }); setCam(c); lastMeta = { id: c.id, name: c.name, mm: c.mm, kind: c.ext ? 'ext' : 'main' };
   }
   renderer.render(scene, active);
   return renderer.domElement.toDataURL('image/png');

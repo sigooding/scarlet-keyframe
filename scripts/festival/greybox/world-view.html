@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nobody's Witness — Unified 3D World Map (All 22 Sets)</title>
+<title>Nobody's Witness — Unified 3D World Map (All 25 Sets)</title>
 <style>
   :root {
     --bg: rgba(9, 14, 20, 0.90);
@@ -138,7 +138,7 @@
   <div id="ui-head">
     <div>
       <h1>FULL 3D WORLD MAP</h1>
-      <span>All 22 grey-box sets · True N · 1:1 stitched</span>
+      <span>All 25 grey-box sets · True N · 1:1 stitched</span>
     </div>
     <button id="toggle-btn" title="Collapse">–</button>
   </div>
@@ -170,7 +170,7 @@
         <button class="chip" data-lk="1">Hotel↔Run</button>
         <button class="chip" data-lk="2">Run↔Hive</button>
         <button class="chip" data-lk="3">Kaneko⊂H</button>
-        <button class="chip" data-lk="4">Police 1↔2F</button>
+        <button class="chip" data-lk="4">Police 1–3F</button>
         <button class="chip" data-lk="5">s1 View S</button>
         <button class="chip" data-lk="6">Vera↔Chuo</button>
         <button class="chip" data-lk="7">Kurose 40F</button>
@@ -244,7 +244,7 @@
 </div>
 
 <div id="hud">
-  <div id="hud-title"><b>SW Hero Cutaway</b> — All 22 sets integrated</div>
+  <div id="hud-title"><b>SW Hero Cutaway</b> — All 25 sets integrated</div>
   <div class="sub">Drag orbit · Right-drag pan · Scroll zoom · WASD/Arrows move · Q/E up/down · Shift fast</div>
 </div>
 
@@ -283,7 +283,7 @@ controls.maxDistance = 380;
 controls.minDistance = 0.8;
 controls.maxPolarAngle = Math.PI * 0.495;
 
-// Start in SW Hero cutaway with Hive on 1F so all 12 places & pins frame cleanly clear of the sidebar
+// Start in SW Hero cutaway with Hive on 1F so all 22 places & pins frame cleanly clear of the sidebar
 V.setHiveFloor(1);
 V.setLight('night');
 cam.position.set(-124, 134, 186);
@@ -394,12 +394,12 @@ document.querySelectorAll('[data-ov]').forEach((b) => {
     } else if (k === '0') {
       V.setHiveFloor(1);
       markActive('[data-hf]', 1, 'hf');
-      flyTo([-124, 134, 186], [-8, 4, 14], 42, 700, '<b>SW Hero Cutaway</b> — All 12 sets integrated');
+      flyTo([-124, 134, 186], [-8, 4, 14], 42, 700, '<b>SW Hero Cutaway</b> — All 25 sets integrated');
     } else {
       const ov = OVERS[+k];
       V.setHiveFloor(ov.hiveFloor || 0);
       markActive('[data-hf]', ov.hiveFloor || 0, 'hf');
-      flyTo(ov.pos, ov.target, 42, 700, `<b>${ov.title}</b> — All 12 sets integrated`);
+      flyTo(ov.pos, ov.target, 42, 700, `<b>${ov.title}</b> — All 25 sets integrated`);
     }
   };
 });
@@ -415,6 +415,7 @@ document.querySelectorAll('[data-lk]').forEach((b) => {
     markActive('[data-hf]', lk.hiveFloor, 'hf');
     V.setPoliceFloor(lk.pf || 0);
     markActive('[data-pf]', lk.pf || 0, 'pf');
+    state.cutPoliceNorth = (lk.id === 'police-1f-2f');
     state.cutaway = lk.cut;
     state.shells = !lk.cut;
     document.getElementById('chk-cut').checked = lk.cut;

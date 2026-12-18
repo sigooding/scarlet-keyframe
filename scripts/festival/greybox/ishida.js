@@ -48,8 +48,33 @@ const floorMat = new THREE.MeshStandardMaterial({
 });
 const wallMat = mat(0x9ca494, { roughness: 0.88 });
 const colMat = mat(0xa6ad9e, { roughness: 0.86 });
-const steelDesk = mat(0x4f5e5b, { roughness: 0.56, metalness: 0.24 });
-const woodTop = mat(0x6c4728, { roughness: 0.44 });
+const steelDesk = mat(0x364348, { roughness: 0.56, metalness: 0.26 });
+const steelTopMat = new THREE.MeshStandardMaterial({
+  map: makeTex(256, 128, (c, w, h) => {
+    c.fillStyle = '#38464c'; c.fillRect(0, 0, w, h);
+    c.strokeStyle = '#6f8288'; c.lineWidth = 6; c.strokeRect(3, 3, w - 6, h - 6);
+    c.strokeStyle = '#253035'; c.lineWidth = 2; c.strokeRect(8, 8, w - 16, h - 16);
+  }), roughness: 0.48, metalness: 0.22,
+});
+const woodTop = mat(0x7c4f28, { roughness: 0.42 });
+const boardMat = new THREE.MeshStandardMaterial({
+  map: makeTex(384, 160, (c, w, h) => {
+    c.fillStyle = '#d4d8d2'; c.fillRect(0, 0, w, h);
+    c.strokeStyle = '#4c5658'; c.lineWidth = 6; c.strokeRect(3, 3, w - 6, h - 6);
+    c.strokeStyle = '#9aa6a4'; c.lineWidth = 1.5;
+    for (let x = 48; x < w - 16; x += 48) { c.beginPath(); c.moveTo(x, 10); c.lineTo(x, h - 10); c.stroke(); }
+    for (let y = 36; y < h - 10; y += 28) { c.beginPath(); c.moveTo(10, y); c.lineTo(w - 10, y); c.stroke(); }
+    c.fillStyle = '#b83228'; c.fillRect(18, 16, 86, 10);
+    c.fillStyle = '#284c7c'; c.fillRect(60, 44, 34, 8); c.fillRect(156, 72, 36, 8); c.fillRect(252, 44, 32, 8);
+    c.fillStyle = '#e6c864'; c.fillRect(306, 98, 28, 24);
+  }), roughness: 0.45,
+});
+const blindMat = new THREE.MeshStandardMaterial({
+  map: makeTex(128, 256, (c, w, h) => {
+    c.fillStyle = '#5e6a68'; c.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 8) { c.fillStyle = '#828e88'; c.fillRect(0, y, w, 4); c.fillStyle = '#3c4644'; c.fillRect(0, y + 4, w, 2); }
+  }, { repX: 4, repY: 1 }), roughness: 0.65,
+});
 const ceilMat = new THREE.MeshStandardMaterial({
   map: makeTex(256, 256, (c, w, h) => {
     c.fillStyle = '#9aa296'; c.fillRect(0, 0, w, h);
@@ -80,40 +105,49 @@ slab(X1, X1 + WT, 0, 1.02, Z0, Z1, wallMat, { parent: eastGrp });
 slab(X1, X1 + WT, 2.48, RH, Z0, Z1, wallMat, { parent: eastGrp });
 for (const ez of [-5.2, -2.1, 0.8, 3.6, 5.2]) box(WT, 1.48, 0.34, X1 + WT / 2, 1.75, ez, wallMat, { parent: eastGrp });
 plane(Z1 - Z0 - 0.6, 1.46, winGlassMat, X1 + 0.04, 1.75, 0, 0, -Math.PI / 2, eastGrp);
+plane(Z1 - Z0 - 0.6, 0.52, blindMat, X1 - 0.01, 2.22, 0, 0, -Math.PI / 2, eastGrp); // upper venetian blinds
 for (const ez of [-4.6, -1.6, 1.3, 4.1]) box(0.08, 1.65, 0.32, X1 - 0.06, 1.75, ez, 0x626c64, { parent: eastGrp }); // curtains
 
-// North back wall: twin structural columns, low half-wall, inner office frosted window, door & clock!
+// North back wall: twin structural columns, low half-wall, inner office frosted window, whiteboard, door & clock!
 for (const cx of [-2.45, 2.45]) box(0.66, RH, 0.62, cx, RH / 2, -2.75, colMat, { parent: coreGrp });
 slab(-2.45, 2.45, 0, 1.08, -2.92, -2.68, wallMat, { parent: coreGrp });
+slab(-2.45, 2.45, 1.08, 1.13, -2.96, -2.64, mat(0x6a6e66), { parent: coreGrp }); // half-wall ledge cap
 box(2.15, 1.18, 0.06, -1.25, 1.65, Z0 + 0.05, 0x202a2a, { parent: northGrp }); // frosted inner office window
+box(1.68, 0.92, 0.04, -3.95, 1.78, Z0 + 0.04, boardMat, { parent: northGrp }); // duty-roster whiteboard
 box(1.05, 2.08, 0.08, 1.05, 1.04, Z0 + 0.05, 0xb8beb0, { parent: northGrp });  // back single door
 box(0.54, 0.86, 0.09, 1.05, 1.38, Z0 + 0.06, 0x243030, { parent: northGrp });  // door glass inset
 cyl(0.24, 0.24, 0.06, 1.98, 2.38, Z0 + 0.06, clockNightMat, { rx: Math.PI / 2, seg: 20, parent: northGrp }); // CLOCK (1 min fast!)
 
-// West wall: double cream corridor doors + notices
+// West wall: double cream corridor doors, bulletin board + coat rack
 box(0.08, 2.12, 1.68, X0 + 0.04, 1.06, -1.55, 0xbec4b4, { parent: westGrp });
 for (const dz of [-1.96, -1.14]) box(0.10, 0.96, 0.42, X0 + 0.05, 1.44, dz, 0x202a2c, { parent: westGrp });
-for (let i = 0; i < 6; i++) box(0.015, 0.30, 0.22, X0 + 0.02, 1.45 + (i % 2) * 0.36, 0.2 + Math.floor(i / 2) * 0.32, 0xd8dcd2, { parent: westGrp });
-// East filing cabinets
+box(0.04, 1.05, 1.65, X0 + 0.03, 1.68, 0.72, 0x846848, { parent: westGrp }); // cork bulletin frame
+for (let i = 0; i < 6; i++) box(0.015, 0.30, 0.22, X0 + 0.055, 1.48 + (i % 2) * 0.38, 0.22 + Math.floor(i / 2) * 0.38, i === 2 ? 0xf2d888 : 0xd8dcd2, { parent: westGrp });
+cyl(0.025, 0.03, 1.72, X0 + 0.42, 0.86, -2.75, 0x383e3e, { seg: 8, parent: coreGrp }); // coat rack pole
+cyl(0.22, 0.26, 0.05, X0 + 0.42, 0.03, -2.75, 0x2c3232, { seg: 8, parent: coreGrp });
+// East filing cabinets w/ drawer pulls & cardboard archive boxes
 for (let i = 0; i < 4; i++) {
-  box(0.54, 0.96, 1.25, X1 - 0.30, 0.48, -3.4 + i * 2.1, 0x465452, { parent: coreGrp });
-  box(0.38, 0.26, 0.72, X1 - 0.30, 1.10, -3.4 + i * 2.1, 0xcab892, { parent: coreGrp });
+  const fz = -3.4 + i * 2.1;
+  box(0.54, 0.96, 1.25, X1 - 0.30, 0.48, fz, 0x3c4848, { parent: coreGrp });
+  for (const dy of [0.22, 0.50, 0.78]) for (const dz of [-0.30, 0.30]) box(0.02, 0.04, 0.14, X1 - 0.58, dy, fz + dz, 0xa8b2ae, { parent: coreGrp });
+  box(0.38, 0.26, 0.72, X1 - 0.30, 1.10, fz, 0xcab892, { parent: coreGrp });
 }
 
-// Ceiling & suspended twin-tube fluorescents
+// Ceiling & suspended twin-tube fluorescents w/ metal troffer housings
 slab(X0, X1, RH - 0.05, RH, Z0, Z1, ceilMat, { parent: roofGrp });
 const tubeMats = [];
 for (const [fx, fz] of [[-1.65, 1.4], [1.65, 1.4], [-1.35, -1.8], [1.35, -1.8]]) {
   const tm = glow(0xe8fff2); tubeMats.push(tm);
-  box(1.55, 0.06, 0.22, fx, RH - 0.32, fz, tm, { parent: roofGrp });
-  cyl(0.012, 0.012, 0.28, fx - 0.62, RH - 0.16, fz, 0x5c6460, { seg: 6, parent: roofGrp });
-  cyl(0.012, 0.012, 0.28, fx + 0.62, RH - 0.16, fz, 0x5c6460, { seg: 6, parent: roofGrp });
+  box(1.62, 0.05, 0.28, fx, RH - 0.29, fz, 0x6c7470, { parent: roofGrp }); // metal housing
+  box(1.52, 0.04, 0.18, fx, RH - 0.33, fz, tm, { parent: roofGrp });
+  cyl(0.012, 0.012, 0.26, fx - 0.62, RH - 0.14, fz, 0x5c6460, { seg: 6, parent: roofGrp });
+  cyl(0.012, 0.012, 0.26, fx + 0.62, RH - 0.14, fz, 0x5c6460, { seg: 6, parent: roofGrp });
 }
 
 // Steel detective desk helper
 function addDesk(x, z, ry = 0, { wood = false, files = true, phone = true, parent = coreGrp } = {}) {
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; parent.add(g);
-  box(1.38, 0.05, 0.78, 0, 0.74, 0, wood ? woodTop : mat(0x5c6b66, { roughness: 0.48 }), { parent: g });
+  box(1.38, 0.05, 0.78, 0, 0.74, 0, wood ? woodTop : steelTopMat, { parent: g });
   box(0.42, 0.70, 0.72, 0.44, 0.35, 0, steelDesk, { parent: g }); // right drawer pedestal
   box(0.05, 0.70, 0.70, -0.64, 0.35, 0, steelDesk, { parent: g });
   box(1.32, 0.44, 0.03, 0, 0.48, 0.34, 0x3b4845, { parent: g }); // modesty panel
@@ -146,18 +180,27 @@ for (const [cx, cz, r] of [[-2.15, 1.55, 0], [-3.65, 1.55, 0], [1.72, 1.48, 0], 
 
 // ISHIDA'S HERO DESK (warm wood top, aisle-right foreground, facing south +z toward Jack's walk!)
 const ishDesk = addDesk(1.72, 2.22, 0, { wood: true, files: false, phone: true });
+box(0.62, 0.01, 0.42, -0.02, 0.77, 0.02, 0x243e34, { parent: ishDesk }); // dark-green desk blotter
 box(0.32, 0.08, 0.24, 0.46, 0.80, -0.05, 0xd8c69e, { ry: -0.1, parent: ishDesk });
 box(0.18, 0.05, 0.07, -0.42, 0.79, 0.16, 0x5c3c22, { parent: ishDesk }); // small wooden pen box
 cyl(0.04, 0.04, 0.10, -0.18, 0.81, 0.10, 0x4c321c, { seg: 8, parent: ishDesk });
+// Banker's desk lamp (left corner)
+cyl(0.07, 0.085, 0.03, -0.50, 0.78, -0.16, 0x8c7238, { seg: 10, parent: ishDesk });
+cyl(0.012, 0.012, 0.28, -0.50, 0.92, -0.16, 0x8c7238, { seg: 6, parent: ishDesk });
+box(0.18, 0.07, 0.10, -0.48, 1.06, -0.14, 0x266242, { rz: -0.22, parent: ishDesk });
 // Iconic vintage wood-cabinet radio w/ glowing green tuning dial (s7, s80, s96!)
 const radio = new THREE.Group(); radio.position.set(0.32, 0.87, 0.18); ishDesk.add(radio);
 box(0.40, 0.21, 0.18, 0, 0, 0, 0x54341c, { parent: radio });
 plane(0.34, 0.15, radioDialMat, 0, 0, 0.094, 0, 0, radio);
-// Toggleable open bottom-right drawer w/ plastic-bagged brown leather handbag (s7/64!)
+// Toggleable open bottom-right drawer w/ recessed dark cavity, handle & plastic-bagged brown leather handbag (s7/64!)
 const openDrawer = new THREE.Group(); openDrawer.position.set(-0.44, 0.18, 0.52); ishDesk.add(openDrawer);
-box(0.38, 0.24, 0.52, 0, 0, 0, 0x586662, { parent: openDrawer });
-box(0.30, 0.20, 0.34, 0, 0.08, 0.04, glow(0xc8d4d2, { transparent: true, opacity: 0.48 }), { parent: openDrawer }); // evidence bag
-box(0.24, 0.14, 0.24, 0, 0.06, 0.04, 0x4c2e1c, { parent: openDrawer }); // brown leather handbag
+box(0.38, 0.24, 0.04, 0, 0, 0.25, 0x3b484c, { parent: openDrawer }); // front face
+box(0.14, 0.025, 0.03, 0, 0.02, 0.28, 0xb8c2be, { parent: openDrawer }); // metal pull handle
+box(0.38, 0.22, 0.48, 0, -0.01, -0.01, 0x1a2020, { parent: openDrawer }); // recessed cavity
+for (const dx of [-0.18, 0.18]) box(0.025, 0.23, 0.50, dx, 0, 0, 0x465456, { parent: openDrawer }); // side rails
+box(0.24, 0.14, 0.22, 0, 0.05, 0.02, 0x5e3418, { parent: openDrawer }); // rich brown leather handbag
+box(0.20, 0.06, 0.03, 0, 0.13, 0.02, 0x4a2610, { parent: openDrawer }); // bag handle strap
+box(0.31, 0.21, 0.34, 0, 0.08, 0.03, glow(0xd2e2e0, { transparent: true, opacity: 0.30 }), { parent: openDrawer }); // evidence bag
 openDrawer.visible = false;
 // Toggleable s96 cardboard packing box
 const packBox = new THREE.Group(); packBox.position.set(0.05, 0.94, 0.04); ishDesk.add(packBox);
@@ -189,22 +232,22 @@ const CAMS = [
   { id: 'D1', name: 'Long Room Master (s7/63)', mm: 24, pos: [-0.36, 1.46, 4.95], target: [0.0, 1.32, -4.5], blk: 0 },
   { id: 'D2', name: 'Ishida Bottom Drawer (s7/64)', mm: 30, pos: [0.15, 1.15, 3.25], target: [1.55, 0.62, 1.95], blk: 1 },
   { id: 'D3', name: 'Jack Walks Aisle (s80/94)', mm: 26, pos: [0.32, 1.46, 4.85], target: [0.15, 1.32, -3.5], blk: 2 },
-  { id: 'D4', name: 'Ishida Doesnt Look Up (s80/95)', mm: 26, pos: [0.55, 1.44, 4.35], target: [0.85, 1.26, -1.5], blk: 3 },
+  { id: 'D4', name: "Ishida Doesn't Look Up (s80/95)", mm: 26, pos: [0.55, 1.44, 4.35], target: [0.85, 1.26, -1.5], blk: 3 },
   { id: 'D5', name: 'Jack Confronts Desk (s80)', mm: 28, pos: [-0.85, 1.42, 3.45], target: [1.72, 1.22, 2.05], blk: 3 },
   { id: 'D6', name: 'Jack Hits Ishida (s80)', mm: 28, pos: [-0.65, 1.40, 3.65], target: [1.65, 1.25, 2.00], blk: 4 },
   { id: 'D7', name: 'Past the Clock Reverse (s80/98)', mm: 28, pos: [0.25, 1.38, -2.15], target: [0.85, 1.35, 4.5], blk: 3 },
   { id: 'D8', name: 'Packing the Radio (s96/143)', mm: 26, pos: [0.15, 1.46, 4.85], target: [0.35, 1.30, -2.5], blk: 5 },
-  { id: 'D9', name: 'Wall Clock 1 Min Fast (s96/145)', mm: 45, pos: [1.15, 1.72, -1.25], target: [1.98, 2.34, -5.2], blk: 5 },
+  { id: 'D9', name: 'Wall Clock 1 Min Fast (s96/145)', mm: 50, pos: [1.82, 1.92, -1.55], target: [1.98, 2.34, -5.2], blk: 5 },
   { id: 'D10', name: 'High Corner Wide (East)', mm: 22, pos: [4.85, 2.35, 4.65], target: [-1.2, 1.0, -2.2], blk: 2 },
 ];
 
 const BLOCKS = [
   { id: 'empty', name: 'Empty Squad Room (s7)', lt: 'night', drawer: false, box: false, radioIn: false, show: [], badges: ['EMPTY', 'NIGHT'] },
   { id: 's7-drawer', name: 's7: Bottom Drawer', lt: 'night', drawer: true, box: false, radioIn: false, show: [[ishidaSit, 1.72, 0.24, 1.55, 0.35, 'I']], badges: ['s7', 'DRAWER'] },
-  { id: 's80-walk', name: 's80: Jack Enters Aisle', lt: 'day', drawer: false, box: false, radioIn: false, show: [[ishidaSit, 1.72, 0.24, 1.55, 0, 'I'], [jackWalk, 0.0, 0, 0.25, 0, 'J'], [det1, 1.25, 0.16, -2.1, 0, 'D'], [det2, 0.55, 0.16, -2.1, 0, 'D']], badges: ['s80', 'DAY'] },
-  { id: 's80-stand', name: 's80: At Ishidas Desk', lt: 'day', drawer: false, box: false, radioIn: false, show: [[ishidaSit, 1.72, 0.24, 1.55, 0, 'I'], [jackStand, 0.15, 0, 2.15, 0.55, 'J'], [det1, 0.1, 0.16, -3.9, 0, 'D'], [det2, 0.9, 0.16, -3.9, 0, 'D']], badges: ['s80', 'CONFRONT'] },
-  { id: 's80-hit', name: 's80: Jack Hits Ishida', lt: 'day', drawer: false, box: false, radioIn: false, show: [[ishidaSit, 1.82, 0.24, 1.50, -0.35, 'I'], [jackPunch, 0.92, 0, 2.10, 1.25, 'J'], [det1, 0.1, 0.16, -3.9, 0, 'D'], [det2, 0.9, 0.16, -3.9, 0, 'D']], badges: ['s80', 'STRIKE'] },
-  { id: 's96-box', name: 's96: Packing the Box', lt: 'morning', drawer: false, box: true, radioIn: true, show: [[detPack, 1.72, 0.08, 1.55, 0, 'D']], badges: ['s96', 'BOXED'] },
+  { id: 's80-walk', name: 's80: Jack Enters Aisle', lt: 'day', drawer: false, box: false, radioIn: false, show: [[ishidaSit, 1.72, 0.24, 1.55, 0, 'I'], [jackWalk, 0.0, 0, 0.25, 0, 'J'], [det1, 1.25, 0.16, -2.1, 0, 'D1'], [det2, 0.55, 0.16, -2.1, 0, 'D2']], badges: ['s80', 'DAY'] },
+  { id: 's80-stand', name: "s80: At Ishida's Desk", lt: 'day', drawer: false, box: false, radioIn: false, show: [[ishidaSit, 1.72, 0.24, 1.55, 0, 'I'], [jackStand, 0.15, 0, 2.15, 0.55, 'J'], [det1, 0.1, 0.16, -3.9, 0, 'D1'], [det2, 0.9, 0.16, -3.9, 0, 'D2']], badges: ['s80', 'CONFRONT'] },
+  { id: 's80-hit', name: 's80: Jack Hits Ishida', lt: 'day', drawer: false, box: false, radioIn: false, show: [[ishidaSit, 1.82, 0.24, 1.50, -0.35, 'I'], [jackPunch, 0.92, 0, 2.10, 1.25, 'J'], [det1, 0.1, 0.16, -3.9, 0, 'D1'], [det2, 0.9, 0.16, -3.9, 0, 'D2']], badges: ['s80', 'STRIKE'] },
+  { id: 's96-box', name: 's96: Packing the Box', lt: 'morning', drawer: false, box: true, radioIn: true, show: [[detPack, 1.72, 0.08, 1.55, 0, 'DP']], badges: ['s96', 'BOXED'] },
 ];
 
 const state = { light: 'day', drawer: false, box: false, radioIn: false };
@@ -216,17 +259,17 @@ function setLight(m = 'day') {
   } else if (m === 'night') {
     scene.background.setHex(0x0b1618); scene.fog.density = 0.014;
     hemi.color.setHex(0x9ec8b8); hemi.intensity = 0.92; dir.intensity = 0.32;
-    ptFront.intensity = 3.8; ptBack.intensity = 2.8; ptIsh.intensity = 3.2; ptRadio.intensity = 0.85;
+    ptFront.intensity = 3.8; ptBack.intensity = 2.8; ptIsh.intensity = 3.2; ptRadio.intensity = state.radioIn ? 0.12 : 0.78;
     winGlassMat.color.setHex(0x14242c);
   } else if (m === 'morning') {
     scene.background.setHex(0x52646c); scene.fog.density = 0.008;
     hemi.color.setHex(0xdcf0ec); hemi.intensity = 1.38; dir.intensity = 0.82;
-    ptFront.intensity = 3.0; ptBack.intensity = 2.6; ptIsh.intensity = 2.6; ptRadio.intensity = 0.35;
+    ptFront.intensity = 3.0; ptBack.intensity = 2.6; ptIsh.intensity = 2.6; ptRadio.intensity = state.radioIn ? 0.0 : 0.32;
     winGlassMat.color.setHex(0x9cb4bc);
   } else {
     scene.background.setHex(0x3e4e54); scene.fog.density = 0.009;
     hemi.color.setHex(0xd4ece4); hemi.intensity = 1.25; dir.intensity = 0.72;
-    ptFront.intensity = 3.4; ptBack.intensity = 2.8; ptIsh.intensity = 3.0; ptRadio.intensity = 1.2;
+    ptFront.intensity = 3.4; ptBack.intensity = 2.8; ptIsh.intensity = 3.0; ptRadio.intensity = state.radioIn ? 0.0 : 0.95;
     winGlassMat.color.setHex(0x7e969e);
   }
 }
@@ -236,6 +279,8 @@ function setState(p = {}) {
   packBox.visible = !!state.box;
   radio.position.set(state.radioIn ? 0.05 : 0.32, state.radioIn ? 1.12 : 0.87, state.radioIn ? 0.04 : 0.18);
   radio.rotation.z = state.radioIn ? 0.22 : 0;
+  ptRadio.position.set(state.radioIn ? 1.77 : 2.05, state.radioIn ? 1.18 : 0.92, state.radioIn ? 2.26 : 2.52);
+  ptRadio.intensity = state.radioIn ? 0.0 : (state.light === 'morning' ? 0.32 : state.light === 'night' ? 0.78 : 0.95);
 }
 function applyVis({ showRoof = false, showNorth = true, showSouth = true, showWest = true, showEast = true, showExt = false } = {}) {
   roofGrp.visible = showRoof; northGrp.visible = showNorth; southGrp.visible = showSouth;
@@ -258,19 +303,25 @@ function renderFrame(f = 0) {
     aimOrtho(0, 0, 6.2); active = ortho;
     placeBlock(BLOCKS[3]); setLight('plan');
     applyVis({ showRoof: false, showNorth: true, showSouth: true, showWest: true, showEast: true });
+    const camOff = { D1: [-18, 16], D2: [20, 12], D3: [24, 16], D4: [24, -14], D5: [-22, -14], D6: [-22, 14], D7: [0, -18], D8: [0, -18], D9: [0, -18], D10: [0, -18] };
     lastMeta = {
       s0: proj(ortho, -4, 0, 4.9), s4: proj(ortho, 0, 0, 4.9), scaleM: 4,
+      dims: [
+        { a: proj(ortho, X0, 0, Z0), b: proj(ortho, X0, 0, Z1), txt: '10.60 m', side: 'L', off: 28 },
+        { a: proj(ortho, X0, 0, Z1), b: proj(ortho, X1, 0, Z1), txt: '11.40 m CLEAR', side: 'B', off: 24 },
+      ],
       labels: [
         ['CLOCK (1 MIN FAST)', ...proj(ortho, 2.0, 0, -5.0)],
-        ['INNER OFFICE WIN', ...proj(ortho, -1.6, 0, -5.0)],
+        ['INNER OFFICE WIN', ...proj(ortho, -1.3, 0, -5.0)],
+        ['WHITEBOARD', ...proj(ortho, -3.95, 0, -5.0)],
         ['BACK HALF-WALL', ...proj(ortho, 0.0, 0, -2.8)],
-        ['DOUBLE ENTRY DOORS', ...proj(ortho, -5.2, 0, -1.55)],
+        ['DOUBLE ENTRY DOORS', ...proj(ortho, -5.1, 0, -1.55)],
         ['SHIMA DESKS (W)', ...proj(ortho, -2.9, 0, 1.3)],
-        ['CENTER AISLE (s80)', ...proj(ortho, 0.0, 0, 0.5)],
-        ['ISHIDA DESK + RADIO', ...proj(ortho, 1.72, 0, 2.22)],
-        ['E RAIN WINDOWS', ...proj(ortho, 5.1, 0, 0.5)],
+        ['CENTER AISLE (s80)', ...proj(ortho, 0.0, 0, 0.4)],
+        ['ISHIDA DESK + RADIO', ...proj(ortho, 1.72, 0, 2.68)],
+        ['E RAIN WINDOWS', ...proj(ortho, 4.95, 0, 0.5)],
       ],
-      cams: CAMS.filter((c) => ['D1', 'D2', 'D3', 'D5', 'D7', 'D10'].includes(c.id)).map((c) => ({ id: c.id, p: proj(ortho, ...c.pos), t: proj(ortho, ...c.target) })),
+      cams: CAMS.map((c) => ({ id: c.id, p: proj(ortho, ...c.pos), t: proj(ortho, ...c.target), kind: c.id === 'D8' || c.id === 'D9' ? 'alt' : 'main', off: camOff[c.id] })),
     };
   } else if (shot === 'over') {
     const OVS = [
@@ -286,12 +337,23 @@ function renderFrame(f = 0) {
   } else if (shot === 'views' || shot === 'stills') {
     const c = CAMS[f % CAMS.length]; const bi = shot === 'views' ? 0 : c.blk;
     placeBlock(BLOCKS[bi]); applyVis({ showRoof: true, showNorth: true, showSouth: true, showWest: true, showEast: true });
-    setCam(c); lastMeta = { id: c.id, name: c.name, mm: c.mm, block: BLOCKS[bi].name };
+    setCam(c); lastMeta = { id: c.id, name: c.name, mm: c.mm, block: BLOCKS[bi].name, kind: c.id === 'D8' || c.id === 'D9' ? 'alt' : 'main' };
   } else if (shot === 'block') {
     const b = BLOCKS[f % BLOCKS.length];
     aimOrtho(0, 0, 6.0); active = ortho;
     placeBlock(b); setLight('plan'); applyVis({ showRoof: false, showNorth: true, showSouth: true, showWest: true, showEast: true });
-    lastMeta = { id: b.id, name: b.name, badges: b.badges, chars: (b.show || []).map(([, x, y, z, , tag]) => ({ tag, p: proj(ortho, x, y + 1, z) })) };
+    const arrows = [];
+    if (b.id === 's80-walk') {
+      arrows.push({ a: proj(ortho, -5.0, 1, -1.55), b: proj(ortho, -0.2, 1, 0.10), col: 'cyan', dash: true });
+    } else if (b.id === 's80-stand') {
+      arrows.push({ a: proj(ortho, 0.0, 1, 0.25), b: proj(ortho, 0.15, 1, 2.00), col: 'cyan', dash: true });
+      arrows.push({ a: proj(ortho, 0.25, 1, 2.15), b: proj(ortho, 1.45, 1, 1.72), col: 'cyan' });
+    } else if (b.id === 's80-hit') {
+      arrows.push({ a: proj(ortho, 0.20, 1, 2.15), b: proj(ortho, 0.85, 1, 2.10), col: 'red' });
+      arrows.push({ a: proj(ortho, 1.00, 1, 2.05), b: proj(ortho, 1.65, 1, 1.60), col: 'red' });
+    }
+    const tagCol = (t) => t === 'J' ? 'cyan' : t === 'I' ? 'gold' : 'green';
+    lastMeta = { id: b.id, name: b.name, badges: b.badges, arrows, chars: (b.show || []).map(([, x, y, z, , tag]) => ({ tag, p: proj(ortho, x, y + 1, z), col: tagCol(tag) })) };
   }
   renderer.render(scene, active);
   return renderer.domElement.toDataURL('image/png');

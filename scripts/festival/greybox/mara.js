@@ -23,9 +23,9 @@ const roofGrp = new THREE.Group(); scene.add(roofGrp);
 const castGrp = new THREE.Group(); scene.add(castGrp);
 const groups = { coreGrp, northGrp, southGrp, westGrp, eastGrp, roofGrp, castGrp };
 
-const wallMat = mat(0xa8a496, { roughness: 0.90 });
+const wallMat = mat(0xb6b09f, { roughness: 0.90 });
 const woodMat = mat(0x6e4e30, { roughness: 0.62 });
-const winMat = glow(0xdde6ea);
+const winMat = glow(0xcfdce2);
 
 function sketchTex(kind) {
   return new THREE.MeshStandardMaterial({
@@ -60,10 +60,14 @@ slab(X0 - WT, X1 + WT, 0, RH, Z1, Z1 + WT, wallMat, { parent: southGrp });
 slab(X0 - WT, X0, 0, RH, Z0, Z1, wallMat, { parent: westGrp });
 slab(X1, X1 + WT, 0, RH, Z0, Z1, wallMat, { parent: eastGrp });
 slab(X0, X1, RH - 0.04, RH, Z0, Z1, mat(0x98968a), { parent: roofGrp });
-// Frosted windows (N & E) + grey curtains
+// Frosted windows (N & E) w/ aluminium mullions + grey curtains
 plane(0.74, 0.96, winMat, -0.18, 1.56, Z0 + 0.02, 0, 0, northGrp);
+box(0.03, 0.98, 0.03, -0.18, 1.56, Z0 + 0.03, 0x7a8286, { parent: northGrp });
+box(0.76, 0.03, 0.03, -0.18, 1.56, Z0 + 0.03, 0x7a8286, { parent: northGrp });
 box(0.24, 1.12, 0.06, -0.68, 1.56, Z0 + 0.05, 0x626c72, { parent: northGrp });
 plane(1.38, 1.02, winMat, X1 - 0.02, 1.66, 0.55, 0, -Math.PI / 2, eastGrp);
+box(0.03, 1.04, 0.03, X1 - 0.03, 1.66, 0.55, 0x7a8286, { parent: eastGrp });
+box(0.03, 0.03, 1.40, X1 - 0.03, 1.66, 0.55, 0x7a8286, { parent: eastGrp });
 box(0.06, 1.24, 0.28, X1 - 0.05, 1.66, -0.28, 0x626c72, { parent: eastGrp });
 // West entry doorframe (open)
 box(0.16, 1.98, 0.86, X0 + 0.04, 0.99, 0.35, 0x24282a, { parent: westGrp });
@@ -82,8 +86,11 @@ box(0.46, 0.28, 0.36, -1.28, 1.24, -1.56, 0x262a2c, { parent: coreGrp }); // mic
 box(0.52, 1.02, 0.50, -1.28, 0.51, -1.56, 0xd8dcd8, { parent: coreGrp }); // mini-fridge body
 const fridgeGoods = new THREE.Group(); coreGrp.add(fridgeGoods);
 box(0.44, 0.88, 0.04, -1.28, 0.51, -1.30, glow(0xeaf6f8), { parent: fridgeGoods });
-box(0.08, 0.20, 0.08, -1.40, 0.68, -1.26, 0xf2f4f6, { parent: fridgeGoods });
-box(0.14, 0.12, 0.12, -1.24, 0.64, -1.26, 0x6c4224, { parent: fridgeGoods });
+box(0.08, 0.20, 0.08, -1.40, 0.68, -1.26, 0xf2f4f6, { parent: fridgeGoods }); // milk carton
+box(0.14, 0.12, 0.12, -1.24, 0.64, -1.26, 0x6c4224, { parent: fridgeGoods }); // slice of cake
+box(0.42, 0.02, 0.06, -1.28, 0.56, -1.26, 0xb8ccd0, { parent: fridgeGoods }); // shelf wire
+box(0.22, 0.06, 0.10, -1.28, 0.42, -1.26, 0xe8e0c8, { parent: fridgeGoods }); // egg carton
+cyl(0.035, 0.035, 0.18, -1.12, 0.36, -1.26, 0x48885c, { seg: 8, parent: fridgeGoods }); // green bottle
 const fridgeDoor = new THREE.Group(); fridgeDoor.position.set(-1.02, 0.51, -1.28); coreGrp.add(fridgeDoor);
 box(0.52, 1.00, 0.05, -0.26, 0, 0.02, 0xe4e8e4, { parent: fridgeDoor });
 
@@ -145,10 +152,15 @@ let shot = 'plan', lastMeta = {};
 function renderFrame(f = 0) {
   let active = cam;
   if (shot === 'plan') {
-    aimOrtho(0, 0, 2.35); active = ortho; placeBlock(BLOCKS[1]); setLight('plan'); applyVis({ showRoof: false });
+    aimOrtho(0, 0, 2.55); active = ortho; placeBlock(BLOCKS[1]); setLight('plan'); applyVis({ showRoof: false });
+    const camOff = { M1: [0, -16], M2: [0, -16], M3: [18, 0], M4: [0, 16], M5: [-18, -12], M6: [18, -16] };
     lastMeta = { s0: proj(ortho, -1.5, 0, 1.75), s4: proj(ortho, 0.5, 0, 1.75), scaleM: 2,
-      labels: [['FRIDGE / SHELF', ...proj(ortho, -1.25, 0, -1.5)], ['N WINDOW', ...proj(ortho, -0.18, 0, -1.7)], ['WALL OF DRAWINGS', ...proj(ortho, 1.05, 0, -1.65)], ['FUTON', ...proj(ortho, 0.35, 0, -1.25)], ['ART DESK', ...proj(ortho, 1.30, 0, 0.55)], ['ENTRY DOOR', ...proj(ortho, -1.5, 0, 0.35)]],
-      cams: CAMS.map((c) => ({ id: c.id, p: proj(ortho, ...c.pos), t: proj(ortho, ...c.target) })) };
+      dims: [
+        { a: proj(ortho, X0, 0, Z0), b: proj(ortho, X0, 0, Z1), txt: '3.80 m', side: 'L', off: 26 },
+        { a: proj(ortho, X0, 0, Z1), b: proj(ortho, X1, 0, Z1), txt: '3.40 m', side: 'B', off: 22 },
+      ],
+      labels: [['FRIDGE / SHELF', ...proj(ortho, -1.32, 0, -1.82)], ['N WINDOW', ...proj(ortho, -0.18, 0, -2.18)], ['WALL OF DRAWINGS', ...proj(ortho, 1.15, 0, -2.08)], ['FUTON', ...proj(ortho, 0.35, 0, -1.05)], ['ART DESK', ...proj(ortho, 1.30, 0, 0.55)], ['ENTRY DOOR', ...proj(ortho, -1.92, 0, 0.88)]],
+      cams: CAMS.map((c) => ({ id: c.id, p: proj(ortho, ...c.pos), t: proj(ortho, ...c.target), kind: 'main', off: camOff[c.id] })) };
   } else if (shot === 'over') {
     const OVS = [
       { pos: [-3.8, 3.8, 4.2], target: [0.1, 0.8, -0.2], mm: 26, blk: 1, s: false, w: false, cap: '1. SW Cutaway — Drawings Wall & Futon' },
