@@ -339,16 +339,33 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   fax), behind-counter officer desk & filing east (blinds toward unbuilt detectives' room), and south doorway
   up to 2F `s6`. Cameras `R1`–`R8`, 5 blocking presets, `s5-{plan,views,over}.jpg` (`s5-plan.jpg` copied to
   `public/film/img/sets/police-reception-night/plan.jpg`). Viewer: `node serve.cjs s5-view.html 4177`.
-- `vera.js` + `vera.html` + `vera-view.html` + `vera-sheets.py`: **Vera's Apartment (3F)** (`nw_s3`–`s4`,
-  `nw_s36`, `nw_s52`–`s53`, `nw_s65`, `nw_song_bad-guy_48`–`53`, `nw_s76_maras_message`, `nw_s78`–`s79`,
-  built 18 Dec 2026). `4.40 × 6.40 m` interior + north laundry balcony + east open-air exterior walkway,
-  `H = 2.48 m`, north-up (`-z`). Modeled on 3F (`y = 5.80 m`) of a narrow 4-storey Showa concrete block
-  directly south of the Chuo viaduct per `s3` script (door plaque `302`; note `s52/541` still shows `502`).
-  North sliding rain window, sideboard/lamp/photo/blue umbrella, CRT TV (`weather`/`news`/`static`/`off`) +
-  green armchair, low table (2 mugs), sofa-bed, inward-swinging east steel entry door, SE white-tile bathroom
-  with pink-water basin (`s53`), and SW wardrobe (wine-red dress, `s65`) + kitchenette. Cameras `V1`–`V8`,
-  7 blocking presets, `dusk`/`night`/`dawn`/`plan` lighting, `vera-{plan,views,over}.jpg` (`vera-plan.jpg`
-  copied to `public/film/img/sets/vera-apartment-day/plan.jpg`). Viewer: `node serve.cjs vera-view.html 4178`.
+- `vera.js` + `vera.html` + `vera-view.html` + `vera-sheets.py`: **Vera's Full Apartment (3F, Unit 302) &
+  4-Storey Showa Block** (`nw_s3`–`s4`, `nw_s36`, `nw_s52`–`s53`, `nw_s65`, `nw_s65_b`,
+  `nw_song_bad-guy_48`–`55`, `nw_s76_maras_message`, `nw_s78`–`s79`, rebuilt to v2 on 18 Dec 2026; `968`
+  meshes). Preserves the exact `world.js` 3F footprint (`4.40 × 6.40 m` clear, `28.2 m²`, `H = 2.48 m`,
+  north-up `-z`, mounted at `(-10.80, 5.80, -52.80)` with `extGrp` hidden in `world.js`). Six zones: north
+  laundry balcony (`0.85 m` deep, wet shirt/towel, AC condenser, `s3/32`), main living/sleeping room (north
+  sliding frosted/clear rain glass, NW louvered sideboard + tripod lamp + `MC-60` answering machine + blinking
+  red LED + `金子` noodle-shop family photo + pale-blue umbrella stand dry `s4`–`s65` / empty `s76`–`s79`, west
+  quilted sofa-bed & tall pale-oak 2-door wardrobe w/ dusty `TOKYO` box & chair `s65/487`, slatted chabudai
+  table w/ 2 mugs / `s79` notebook & letter, NE CRT TV `weather`/`news`/`static`/`off` + olive teak armchair +
+  freestanding cheval dressing mirror `s65/232`, `s65/489` tabletop window mirror), sunken slate-tile genkan
+  entry vestibule (shoes, `s76` single red kitten heel, inward-swinging east steel door `302`, toggleable
+  `502` per `s52/541` drift), SE white-tile bathroom (L/R fixed per `s53/219`: looking south, Vera kneels
+  left/east, Jack sits on toilet right/west, tub + frosted window/transom south, gooseneck bare bulb sconce
+  west, foreground tiled washbasin ledge east holding Vera's wet phone `s53/466`/`539`, pink-water enamel
+  basin center, hinged north wood door), SW compact kitchenette (top-load washer, cream 2-door mini-fridge,
+  stainless sink/2-burner hob, rice cooker, kettle, microwave, lit amber 3F south window w/ drapes), and east
+  open-air 3F walkway (`1.25 m` wide, coir mat + `s78` squared envelope, PS doors, electric meter, high
+  frosted window, fluorescent bulkheads, rusty railing & south half-parapet). Standalone `extGrp` builds the
+  full 4-storey Showa concrete block (1F/2F/4F + roof tank/antenna), west black steel dog-leg switchback
+  stairs, stacked east walkways & corrugated tin rain canopies, offset silver downspout, 3 parked bicycles,
+  wet street, utility poles & draped wires, taller flanking 5F beige blocks, low NE houses, elevated E–W Chuo
+  viaduct + catenary trusses + lit 4-car train, opposite banded apartment block + green streetlamp, and rain.
+  Cameras `V1`–`V12`, 11 blocking presets (`Empty` + 10 story beats), `dusk`/`night`/`dawn`/`plan`/`ext`
+  lighting, 6 sheets `vera-{plan,views,shots,blocking,over,audit}.jpg` (`vera-plan.jpg` copied to
+  `public/film/img/sets/vera-apartment-day/plan.jpg`). Viewer: `node serve.cjs vera-view.html 4178` (linked
+  with `world-view.html` and `boso-view.html`).
 - `kurose.js` + `kurose.html` + `kurose-view.html` + `kurose-sheets.py`: **Kurose Development — 40F
   Chairman's Office Penthouse** (`nw_s51` dawn & `nw_s83` day, built 18 Dec 2026). `11.00 × 8.80 m`,
   `H = 3.40 m`, north-up (`-z`). Full-height dark-mullion glass curtain walls on east, south (misty Tokyo

@@ -477,25 +477,31 @@
       "nw_s52",
       "nw_s53",
       "nw_s65",
+      "nw_s65_b",
       "nw_song_bad-guy_48",
       "nw_song_bad-guy_49",
       "nw_song_bad-guy_50",
       "nw_song_bad-guy_51",
       "nw_song_bad-guy_52",
       "nw_song_bad-guy_53",
+      "nw_song_bad-guy_54",
+      "nw_song_bad-guy_55",
       "nw_s76_maras_message",
       "nw_s78",
       "nw_s79"
     ],
     "sources": [
-      "public/film/img/s3/29-veras-building.jpg",
+      "public/film/img/s3/29-apartment-block.jpg",
       "public/film/img/s4/33-the-apartment.jpg",
-      "public/film/img/s36/208-the-call.jpg",
-      "public/film/img/s52/218-the-door.jpg",
+      "public/film/img/s36/208-come-back-safe-anyway.jpg",
+      "public/film/img/s52/218-she-pulls-him-in.jpg",
       "public/film/img/s53/219-pink-water.jpg",
-      "public/film/img/s65/232-the-red-dress.jpg"
+      "public/film/img/s65/232-the-wine-red-dress.jpg",
+      "public/film/img/s65/487-the-top-of-the-wardrobe.jpg",
+      "public/film/img/s78/1307-jack-knocks-once.jpg",
+      "public/film/img/s79/91-grey-light.jpg"
     ],
-    "prompt": "Drawn north-up 3F floor plan (not generated, 1868x1160) from scripts/festival/greybox/vera.js: Vera's Apartment (4.40 x 6.40 m interior + north laundry balcony + east open-air exterior walkway, H 2.48 m), mounted on 3F (y = 5.80 m) of a narrow 4-storey Showa concrete block directly south of the E-W Chuo elevated viaduct at world (-10.80, 5.80, -52.80). Locks north sliding frosted/clear rain window, NW sideboard/lamp/photo/blue umbrella, NE CRT TV + green armchair, central low table (2 cold mugs) on rug, west sofa-bed, inward-swinging east steel entry door (labelled unit 302 per s3 script; s52/541 door plaque reads 502), SE white-tile bathroom with tub/toilet/pink-water basin (s53), and SW wardrobe (wine-red dress, s65) + kitchenette. Shows cameras V1-V8 and 2 m scale bar. For planning; not given to video models as a shot."
+    "prompt": "Drawn north-up 3F floor plan (not generated, 1638x1122) from scripts/festival/greybox/vera.js v2: Vera's Full Apartment (4.40 x 6.40 m clear, 28.2 m2, + 0.85 m north laundry balcony + 1.25 m east open-air exterior walkway, H 2.48 m), mounted on 3F (y = 5.80 m) of a narrow 4-storey Showa concrete block directly south of the E-W Chuo elevated viaduct at world (-10.80, 5.80, -52.80). Locks 6 zones: north balcony, main room (north sliding frosted/clear rain glass, NW sideboard/tripod lamp/MC-60 answerphone/family photo/pale-blue umbrella stand dry s4-s65 & empty s76-s79, west quilted sofa-bed & tall pale-oak wardrobe w/ TOKYO box, slatted low table w/ 2 mugs & s79 notebook, NE CRT TV + olive teak armchair + cheval dressing mirror), sunken genkan entry vestibule (inward-swinging east steel door unit 302 per s3 script; s52/541 reads 502), SE white-tile bathroom (fixed s53/219 L/R: Vera kneels left/east, Jack sits toilet right/west, tub + frosted window south, foreground phone ledge east, pink-water basin center, hinged north wood door), SW kitchenette (washer, mini-fridge, stainless sink/hob, rice cooker, kettle, microwave, lit amber 3F south window), and east 3F walkway. Shows cameras V1-V12, dimension bars, continuity notes, compass, and 2 m scale bar. For planning; not given to video models as a shot."
   },
   {
     "file": "kurose-office-day/plan.jpg",
