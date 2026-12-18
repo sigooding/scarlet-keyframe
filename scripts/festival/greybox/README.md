@@ -62,7 +62,10 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
 - `bar.js` + `bar.html`: **Okada's small bar, Kanda** (scenes 2, 8, 27a, 64, 81). One room 3.7 x 8 m with
   the street door south, the counter and bottle wall west, the rain windows east, and at the north end the lifting
   flap with its gate, the gap between the crates and the ice bin, the TV on its high shelf and the noren doorway to
-  the back room. Jobs: `stills` (ten set cameras V1-V10, by night and by day), `plan` (top-down, north to the
+  the back room; near the south end of the counter sits a compact vintage Showa mechanical till/register beside
+  the beer tap, and tucked beneath the mid-counter overhang is the weathered wooden compartmentalised cash drawer
+  on brass rails (with removable 6-bay coin/note tray, folded yen notes, coins, brushed-steel coin saucer, and the
+  hidden `SHIOHAMA` cassette under-bay for `s64`/`s81`). Jobs: `stills` (ten set cameras V1-V10, by night and by day), `plan` (top-down, north to the
   right), `block` (the five scenes' moves), `over` (roof off), and `shots` (a set camera with the cast in place,
   e.g. `s2-waits`: the journalist on the far stool). Pass the page with a size: `node render.cjs plan out 0
   'bar.html?w=1920&h=1080'`. Each frame writes its labels' and cameras' pixel positions beside it as JSON
@@ -70,23 +73,24 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   33 bar pictures from them (`takes/greybox-guides/bar-*.jpg`). The empty night set
   (`public/film/img/sets/small-bar-night/in.jpg`) was made from V1 with GPT Image 2.5 Sunburst, and
   `colour_match.py` matched its colours to the film's scene 2 frames.
-- `office.js` + `office.html`: **Jack's office** (INT. JACK'S OFFICE — scenes 10, 11, 18 and 21). One room
+- `office.js` + `office.html` + `office-sheets.py`: **Jack's office** (INT. JACK'S OFFICE — scenes 10, 11, 18 and 21). One room
   3.8 x 4.6 m, 2.6 m high, x east / z south in metres, built from the empty set picture
-  (`public/film/img/sets/jack-office-night/wide.jpg`) and the scene-21 day two-shot the user sent as
-  "the main arrangement". North wall: the rain window with venetian blinds and the elevated train passing
-  behind it; the grey steel cupboard under it (its west door swings in, the box he has kept for years behind
-  the files); the four-drawer filing cabinet in the north-east with the muted CRT (the samurai film). Centre:
-  the wooden desk 1.8 x 0.9 m, long axis east-west, with the green banker's lamp and the black rotary phone.
-  **Two chairs, one at each end of the desk, facing each other** (the user: "add 2 chairs"): CHAIR 1, Vera's,
-  at the west end facing east; CHAIR 2, Jack's, at the east end facing west; brown leather, the only chairs in
-  the room — the sofa with its blanket is separate, along the east wall. West wall: the frosted "JACK" door
-  (it swings in), the light switch and the lit sidelight, with the wet landing and the stairs outside.
+  (`public/film/img/sets/jack-office-night/wide.jpg`) and `s10/164`, `165`, `415`, `417`. North wall: the rain
+  window with venetian blinds and the elevated train passing behind it; the grey steel cupboard under it (its west
+  door swings out, the box he has kept for years behind the files); the four-drawer filing cabinet in the
+  north-east with the muted CRT (the samurai film). Centre: the wooden desk rotated 90° to 0.90 x 1.80 m with its
+  long axis **north-south** (narrow panelled end facing south, 3-drawer wooden pedestal on Jack's right/NE); the
+  double-sided green banker's lamp sits on **Jack's left** (SW) and the black rotary phone on **Jack's right**
+  (NW). **Two chairs along the two long sides of the desk, facing each other**: CHAIR 1, Vera's, on the west side
+  facing east; CHAIR 2, Jack's, on the east side facing west; brown leather, the only chairs in the room — the
+  sofa with its blanket is separate, along the east wall. West wall: the north-hinged frosted "JACK" door (swings
+  inward against the north wall), the light switch and the lit sidelight, with the wet landing and the stairs outside.
   Jobs: `stills` (V1-V8 by night and by day, 16 frames), `plan` (top-down, north up), `block` (the four
   scenes' moves, paths, notes and figures), `over` (roof off, night and day), and `shots` with the cast in
   place and each shot's door, prop and figure states: `s10-at-door` (Vera in at the door, Jack at the desk),
   `s10-twoshot` (both seated, door shut — the main arrangement), `s10-door` (the door view, open),
   `s21-main` (day, two coffees). Each frame writes its labels', cameras', figures' and paths' pixel positions
-  beside it as JSON (`GB.meta()`); ffmpeg tiles them into `takes/greybox-guides/office-plan.jpg`,
+  beside it as JSON (`GB.meta()`); `office-sheets.py` assembles them into `takes/greybox-guides/office-plan.jpg`,
   `office-views.jpg`, `office-blocking.jpg`, `office-shots.jpg` and `office-over-night|day.jpg`.
 - `kaneko.js` + `kaneko.html`: **Kaneko's noodle bar and storeroom, The Hive (ground floor)** (scenes 16, 17, 19,
   20, 25, 55, 56, 57, 58, 60, 68, 69, 84 and the raid in s86 / `nw_song_raid_03`–`09`; excludes the s100 new
@@ -347,7 +351,8 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   laundry balcony (`0.85 m` deep, wet shirt/towel, AC condenser, `s3/32`), main living/sleeping room (north
   sliding frosted/clear rain glass, NW louvered sideboard + tripod lamp + `MC-60` answering machine + blinking
   red LED + `金子` noodle-shop family photo + pale-blue umbrella stand dry `s4`–`s65` / empty `s76`–`s79`, west
-  quilted sofa-bed & tall pale-oak 2-door wardrobe w/ dusty `TOKYO` box & chair `s65/487`, slatted chabudai
+  convertible quilted sofa-bed (single 1K room, no separate bedroom: folds to `0.86 m` in `s4`/day or pulls out
+  to `1.24 m` via `bedOut` / `Sofa-Bed Out` in `s36`/`s65`/`s76`, with tucked west zabuton) & tall pale-oak 2-door wardrobe w/ dusty `TOKYO` box & chair `s65/487`, slatted chabudai
   table w/ 2 mugs / `s79` notebook & letter, NE CRT TV `weather`/`news`/`static`/`off` + olive teak armchair +
   freestanding cheval dressing mirror `s65/232`, `s65/489` tabletop window mirror), sunken slate-tile genkan
   entry vestibule (shoes, `s76` single red kitten heel, inward-swinging east steel door `302`, toggleable
