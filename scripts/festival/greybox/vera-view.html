@@ -74,13 +74,14 @@
       <label class="chk"><input type="checkbox" id="v-east" checked> East Walkway</label>
       <label class="chk"><input type="checkbox" id="v-ext"> 4F Exterior</label>
       <label class="chk"><input type="checkbox" id="v-umb" checked> Blue Umbrella</label>
+      <label class="chk"><input type="checkbox" id="v-bed"> Sofa-Bed Out</label>
       <label class="chk"><input type="checkbox" id="v-open"> Entry Door</label>
       <label class="chk"><input type="checkbox" id="v-bath"> Bath Door</label>
       <label class="chk"><input type="checkbox" id="v-train" checked> Chuo Train</label>
       <label class="chk"><input type="checkbox" id="v-rain" checked> Rain Streaks</label>
       <label class="chk"><input type="checkbox" id="v-502"> Plaque 502</label>
     </div></div>
-    <div class="note"><b>Canon note:</b> 3F (4.40 x 6.40 m) mounted at Tokyo world (-10.80, 5.80, -52.80). Bathroom L/R fixed per s53/219 (Vera L, Jack R). Toggle "Plaque 502" for s52/541 still drift.</div>
+    <div class="note"><b>Canon note:</b> 3F 1K studio (4.40 x 6.40 m, single main room w/ pull-out sofa-bed — no separate bedroom) mounted at Tokyo world (-10.80, 5.80, -52.80). Bathroom L/R fixed per s53/219 (Vera L, Jack R). Toggle "Sofa-Bed Out" (s36/s65/s76) or "Plaque 502" (s52/541 drift).</div>
     <div class="links">
       <a class="lnk" href="world-view.html">Tokyo World Map</a>
       <a class="lnk" href="boso-view.html">Boso Coast Map</a>
@@ -107,6 +108,7 @@ const syncVis = () => V.applyVis({
 });
 ['v-roof','v-west','v-south','v-north','v-east','v-ext'].forEach((id) => el(id).onchange = syncVis);
 el('v-umb').onchange = (e) => V.setState({ umb: e.target.checked });
+el('v-bed').onchange = (e) => V.setState({ bedOut: e.target.checked });
 el('v-open').onchange = (e) => V.setState({ door: e.target.checked ? -1.42 : 0 });
 el('v-bath').onchange = (e) => V.setState({ bathDoor: e.target.checked ? 1.62 : 0 });
 el('v-train').onchange = (e) => V.setState({ train: e.target.checked });
@@ -118,6 +120,7 @@ const clearActive = () => {
 };
 const syncUI = (bl) => {
   el('v-umb').checked = !!bl.umb;
+  el('v-bed').checked = !!bl.bedOut;
   el('v-open').checked = Math.abs(bl.door || 0) > 0.1;
   el('v-bath').checked = Math.abs(bl.bathDoor || 0) > 0.1;
   document.querySelectorAll('[data-tv]').forEach((x) => x.classList.toggle('active', x.dataset.tv === bl.tv));

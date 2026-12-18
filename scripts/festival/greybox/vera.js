@@ -670,18 +670,38 @@ box(0.09, 0.08, 0.09, 0.19, 0.775, 0.02, 0xd8d4c8, { parent: makeupGrp }); // ti
 cyl(0.018, 0.020, 0.075, -0.18, 0.772, 0.02, 0xd8b468, { seg: 8, parent: makeupGrp }); // perfume
 makeupGrp.visible = false;
 
-// 4. Quilted grey-taupe low sofa-bed / daybed along west wall (s36/208, s65/487, s76/82)
-const bedGrp = new THREE.Group(); bedGrp.position.set(-1.68, 0, -0.06); coreGrp.add(bedGrp);
-box(0.96, 0.13, 1.96, 0, 0.22, 0, 0x7a5632, { parent: bedGrp }); // warm wood frame
-for (const [lx, lz] of [[-0.42, -0.90], [0.42, -0.90], [-0.42, 0.90], [0.42, 0.90]]) {
+// 4. Convertible quilted grey-taupe sofa-bed along west wall (single 1K studio room — NO separate bedroom!)
+// Folded sofa (0.86 m deep: x -2.16..-1.30) in daytime/s4; pulled-out bed (1.24 m deep: x -2.16..-0.92) in s36/208, s65/487, s76/82.
+const bedGrp = new THREE.Group(); bedGrp.position.set(-2.16, 0, -0.06); coreGrp.add(bedGrp); // anchored to west wall x=-2.16
+box(0.84, 0.13, 1.96, 0.42, 0.22, 0, 0x7a5632, { parent: bedGrp }); // fixed warm-oak rear frame
+for (const [lx, lz] of [[0.06, -0.90], [0.76, -0.90], [0.06, 0.90], [0.76, 0.90]]) {
   cyl(0.022, 0.015, 0.16, lx, 0.08, lz, 0x5c3e22, { parent: bedGrp });
 }
-box(0.94, 0.21, 1.92, 0, 0.39, 0, quiltMat, { cast: true, parent: bedGrp }); // quilted mattress
-box(0.16, 0.44, 1.88, -0.39, 0.68, 0, 0x868276, { rz: -0.12, parent: bedGrp }); // tufted backrest cushion
-box(0.38, 0.12, 0.54, 0.02, 0.54, -0.62, 0x36404a, { ry: 0.08, parent: bedGrp }); // dark pillow
-box(0.66, 0.11, 0.76, 0.04, 0.54, 0.48, 0x1e2834, { ry: -0.16, parent: bedGrp }); // crumpled dark navy throw
+box(0.84, 0.20, 1.92, 0.42, 0.385, 0, quiltMat, { cast: true, parent: bedGrp }); // rear quilted base mattress
+const bedBack = box(0.16, 0.46, 1.88, 0.10, 0.68, 0, 0x868276, { rz: -0.10, cast: true, parent: bedGrp }); // tufted backrest / low headboard
+// Vertical tufting seam ribs on backrest
+for (const bz of [-0.62, 0, 0.62]) box(0.018, 0.40, 0.014, 0.185, 0.68, bz, 0x69655b, { rz: -0.10, parent: bedGrp });
+// Folded-sofa dressing (two upright cushions + neatly folded throw on south end)
+const sofaDressGrp = new THREE.Group(); bedGrp.add(sofaDressGrp);
+box(0.12, 0.30, 0.38, 0.26, 0.61, -0.62, 0x3b4652, { rz: -0.18, ry: 0.12, parent: sofaDressGrp });
+box(0.12, 0.28, 0.36, 0.25, 0.60, 0.60, 0x5c624e, { rz: -0.16, ry: -0.14, parent: sofaDressGrp });
+box(0.70, 0.06, 0.34, 0.46, 0.51, 0.72, 0x1e2834, { parent: sofaDressGrp });
+// Pull-out trundle/extension leaf (slides east +0.38 m when bedOut = true -> total width 1.24 m, matching s65/487)
+const bedExtGrp = new THREE.Group(); bedGrp.add(bedExtGrp);
+box(0.42, 0.13, 1.94, 0.63, 0.22, 0, 0x7a5632, { parent: bedExtGrp });
+for (const lz of [-0.88, 0.88]) cyl(0.020, 0.014, 0.16, 0.80, 0.08, lz, 0x5c3e22, { parent: bedExtGrp });
+box(0.42, 0.20, 1.92, 0.63, 0.385, 0, quiltMat, { cast: true, parent: bedExtGrp });
+// Pulled-out bed dressing (quilted coverlet overhang, flat sleeping pillows, rumpled dark navy throw, seam line)
+const bedDressGrp = new THREE.Group(); bedGrp.add(bedDressGrp);
+box(0.014, 0.008, 1.90, 0.835, 0.488, 0, 0x625e56, { parent: bedDressGrp }); // fold seam between leaves
+box(1.26, 0.028, 1.94, 0.63, 0.495, 0, quiltMat, { parent: bedDressGrp }); // draped quilted bedspread (s65/487)
+box(0.024, 0.26, 1.94, 1.248, 0.37, 0, 0x7d796f, { parent: bedDressGrp }); // east quilted overhang skirt
+box(1.24, 0.26, 0.024, 0.63, 0.37, 0.96, 0x7d796f, { parent: bedDressGrp }); // south quilted overhang skirt
+box(0.38, 0.11, 0.52, 0.42, 0.555, -0.62, 0x36404a, { ry: 0.06, parent: bedDressGrp }); // sleeping pillow
+box(0.34, 0.10, 0.46, 0.78, 0.55, -0.58, 0x454e56, { ry: -0.10, parent: bedDressGrp }); // second pillow
+box(0.92, 0.11, 0.82, 0.68, 0.555, 0.46, 0x1e2834, { ry: -0.12, parent: bedDressGrp }); // rumpled dark navy throw
 // Open flat cardboard "TOKYO" box w/ yellow tissue & wine-red silk dress on bed (s65/488!)
-const boxOnBed = new THREE.Group(); boxOnBed.position.set(0.04, 0.54, -0.06); boxOnBed.rotation.y = 0.22; bedGrp.add(boxOnBed);
+const boxOnBed = new THREE.Group(); boxOnBed.position.set(0.68, 0.56, -0.04); boxOnBed.rotation.y = 0.22; bedGrp.add(boxOnBed);
 const bxSides = [tokyoBoxMat, tokyoBoxMat, mat(0x9a7a4e), mat(0x7e623c), tokyoBoxMat, tokyoBoxMat];
 box(0.42, 0.11, 0.32, 0, 0, 0, bxSides, { parent: boxOnBed });
 box(0.38, 0.03, 0.28, 0, 0.052, 0, 0xe8d48c, { parent: boxOnBed }); // yellowed tissue paper
@@ -727,7 +747,7 @@ const tblPhone = box(0.074, 0.010, 0.145, -0.14, 0.424, -0.10, 0x161a20, { ry: 0
 cyl(0.056, 0.050, 0.026, 0.02, 0.432, -0.02, 0xa8b6bc, { seg: 12, parent: tblGrp });
 box(0.042, 0.014, 0.15, -0.08, 0.426, -0.04, 0x1c1e20, { ry: 1.52, parent: tblGrp });
 // Zabuton floor cushions (W beige for Vera; E olive tufted for s4/385!)
-box(0.52, 0.065, 0.52, -0.80, 0.034, -0.62, 0x8e846c, { ry: 0.10, parent: coreGrp });
+const zabutonW = box(0.52, 0.065, 0.52, -0.80, 0.034, -0.62, 0x8e846c, { ry: 0.10, parent: coreGrp });
 box(0.50, 0.065, 0.50, 0.78, 0.034, -0.62, 0x5c6638, { ry: -0.14, parent: coreGrp });
 // Daniel Voss's open cloth-covered notebook & smoothed letter (s79/91!)
 const papersGrp = new THREE.Group(); papersGrp.position.set(0, 0.425, 0.02); tblGrp.add(papersGrp);
@@ -1233,28 +1253,39 @@ const CAMS = [
 
 // ---------------------------------------------------------------- SCENE BLOCKING (BLOCKS[0..10]; [1] = world.js default!)
 const BLOCKS = [
-  { id: 'vera-empty', name: 'Empty Set', light: 'dusk', tv: 'weather', umb: true, tea: true, box: 'ward', makeup: false, clutch: false, papers: false, env: false, s76: false, door: 0, bathDoor: 0, show: [], badges: ['EMPTY', 'TV:WEATHER', 'UMB:IN'] },
-  { id: 's4-tea', name: 's4: Cold Tea & Phone', light: 'dusk', tv: 'weather', umb: true, tea: true, box: 'ward', makeup: false, clutch: false, papers: false, env: false, s76: false, door: 0, bathDoor: 0, show: [[veraFloor, -0.78, 0.04, -0.62, Math.PI / 2, 'V', 'Vera']], badges: ['DUSK', 'TV:WEATHER', 'UMB:DRY'] },
-  { id: 's4-window', name: 's4: At the Window', light: 'dusk', tv: 'news', umb: true, tea: true, box: 'ward', makeup: false, clutch: false, papers: false, env: false, s76: false, door: 0, bathDoor: 0, show: [[veraStand, 0.24, 0, -1.88, Math.PI, 'V', 'Vera']], badges: ['DUSK', 'TV:NEWS', 'UMB:DRY'] },
-  { id: 's36-call', name: 's36: Night Phone Call', light: 'night', tv: 'off', umb: true, tea: false, box: 'ward', makeup: false, clutch: false, papers: false, env: false, s76: false, door: 0, bathDoor: 0, show: [[veraFloor, -1.02, 0, 0.22, Math.PI / 2, 'V', 'Vera']], badges: ['NIGHT', 'TV:OFF', 'PHONE'] },
-  { id: 's52-door', name: 's52: Pulls Jack In', light: 'dawn', tv: 'off', umb: true, tea: false, box: 'ward', makeup: false, clutch: false, papers: false, env: false, s76: false, door: -1.42, bathDoor: 0, show: [[veraStand, 1.56, -0.036, 1.48, Math.PI * 0.65, 'V', 'Vera'], [jackStand, 2.58, 0, 1.32, -Math.PI / 2, 'J', 'Jack']], badges: ['DAWN', 'DOOR:OPEN', 'JACK IN'] },
-  { id: 's53-bath', name: 's53: Pink Water', light: 'dawn', tv: 'off', umb: true, tea: false, box: 'ward', makeup: false, clutch: false, papers: false, env: false, s76: false, door: 0, bathDoor: 1.88, show: [[jackSit, 0.80, 0, 2.68, Math.PI / 2, 'J', 'Jack'], [veraKneel, 1.72, 0, 2.68, -Math.PI / 2, 'V', 'Vera']], badges: ['DAWN', 'BATH L/R', 'PHONE LEDGE'] },
-  { id: 's65-box', name: 's65: Top of Wardrobe', light: 'dusk', tv: 'off', umb: true, tea: false, box: 'ward', makeup: false, clutch: false, papers: false, env: false, s76: false, door: 0, bathDoor: 0, chairAtWard: true, show: [[veraReach, -1.24, 0.46, 1.54, -Math.PI / 2, 'V', 'Vera']], badges: ['EVENING', 'TOKYO BOX', 'CHAIR'] },
-  { id: 's65-dress', name: 's65: Wine-Red Dress', light: 'dusk', tv: 'off', umb: true, tea: false, box: 'bed-open', makeup: true, clutch: true, papers: false, env: false, s76: false, door: 0, bathDoor: 0, show: [[veraHoldDress, 0.08, 0, 0.22, Math.PI / 2, 'V', 'Vera']], badges: ['EVENING', 'RED DRESS', 'MIRROR'] },
-  { id: 's76-floor', name: 's76: Red Dress & Tape', light: 'night', tv: 'off', umb: false, tea: false, box: 'none', makeup: false, clutch: false, papers: false, env: false, s76: true, door: 0, bathDoor: 0, show: [[veraRedFloor, -1.02, 0, 0.22, Math.PI * 0.42, 'V', 'Vera']], badges: ['NIGHT', 'UMB:EMPTY', '1 SHOE', 'LED'] },
-  { id: 's78-envelope', name: 's78: No Name (Dawn)', light: 'dawn', tv: 'off', umb: false, tea: false, box: 'none', makeup: false, clutch: false, papers: false, env: true, s76: false, door: 0, bathDoor: 0, show: [[jackStand, 2.84, 0, 1.32, -Math.PI / 2, 'J', 'Jack']], badges: ['DAWN', 'ENVELOPE', 'WALKWAY'] },
-  { id: 's79-notebook', name: 's79: Father Notebook', light: 'dawn', tv: 'off', umb: false, tea: false, box: 'none', makeup: false, clutch: false, papers: true, env: false, s76: false, door: 0, bathDoor: 0, show: [[veraRedKneel, -0.78, 0.04, -0.62, Math.PI / 2, 'V', 'Vera']], badges: ['DAWN', 'UMB:EMPTY', 'NOTEBOOK'] },
+  { id: 'vera-empty', name: 'Empty Set', light: 'dusk', tv: 'weather', umb: true, tea: true, bedOut: false, box: 'ward', makeup: false, clutch: false, papers: false, env: false, s76: false, door: 0, bathDoor: 0, show: [], badges: ['EMPTY', 'SOFA:FOLDED', 'TV:WEATHER'] },
+  { id: 's4-tea', name: 's4: Cold Tea & Phone', light: 'dusk', tv: 'weather', umb: true, tea: true, bedOut: false, box: 'ward', makeup: false, clutch: false, papers: false, env: false, s76: false, door: 0, bathDoor: 0, show: [[veraFloor, -0.78, 0.04, -0.62, Math.PI / 2, 'V', 'Vera']], badges: ['DUSK', 'SOFA:FOLDED', 'UMB:DRY'] },
+  { id: 's4-window', name: 's4: At the Window', light: 'dusk', tv: 'news', umb: true, tea: true, bedOut: false, box: 'ward', makeup: false, clutch: false, papers: false, env: false, s76: false, door: 0, bathDoor: 0, show: [[veraStand, 0.24, 0, -1.88, Math.PI, 'V', 'Vera']], badges: ['DUSK', 'SOFA:FOLDED', 'TV:NEWS'] },
+  { id: 's36-call', name: 's36: Night Phone Call', light: 'night', tv: 'off', umb: true, tea: false, bedOut: true, box: 'ward', makeup: false, clutch: false, papers: false, env: false, s76: false, door: 0, bathDoor: 0, show: [[veraFloor, -0.74, 0, 0.22, Math.PI / 2, 'V', 'Vera']], badges: ['NIGHT', 'BED:OUT', 'PHONE'] },
+  { id: 's52-door', name: 's52: Pulls Jack In', light: 'dawn', tv: 'off', umb: true, tea: false, bedOut: false, box: 'ward', makeup: false, clutch: false, papers: false, env: false, s76: false, door: -1.42, bathDoor: 0, show: [[veraStand, 1.56, -0.036, 1.48, Math.PI * 0.65, 'V', 'Vera'], [jackStand, 2.58, 0, 1.32, -Math.PI / 2, 'J', 'Jack']], badges: ['DAWN', 'DOOR:OPEN', 'JACK IN'] },
+  { id: 's53-bath', name: 's53: Pink Water', light: 'dawn', tv: 'off', umb: true, tea: false, bedOut: false, box: 'ward', makeup: false, clutch: false, papers: false, env: false, s76: false, door: 0, bathDoor: 1.88, show: [[jackSit, 0.80, 0, 2.68, Math.PI / 2, 'J', 'Jack'], [veraKneel, 1.72, 0, 2.68, -Math.PI / 2, 'V', 'Vera']], badges: ['DAWN', 'BATH L/R', 'PHONE LEDGE'] },
+  { id: 's65-box', name: 's65: Top of Wardrobe', light: 'dusk', tv: 'off', umb: true, tea: false, bedOut: true, box: 'ward', makeup: false, clutch: false, papers: false, env: false, s76: false, door: 0, bathDoor: 0, chairAtWard: true, show: [[veraReach, -1.24, 0.46, 1.54, -Math.PI / 2, 'V', 'Vera']], badges: ['EVENING', 'BED:OUT', 'TOKYO BOX'] },
+  { id: 's65-dress', name: 's65: Wine-Red Dress', light: 'dusk', tv: 'off', umb: true, tea: false, bedOut: true, box: 'bed-open', makeup: true, clutch: true, papers: false, env: false, s76: false, door: 0, bathDoor: 0, show: [[veraHoldDress, 0.08, 0, 0.22, Math.PI / 2, 'V', 'Vera']], badges: ['EVENING', 'BED:OUT', 'RED DRESS'] },
+  { id: 's76-floor', name: 's76: Red Dress & Tape', light: 'night', tv: 'off', umb: false, tea: false, bedOut: true, box: 'none', makeup: false, clutch: false, papers: false, env: false, s76: true, door: 0, bathDoor: 0, show: [[veraRedFloor, -0.74, 0, 0.22, Math.PI * 0.42, 'V', 'Vera']], badges: ['NIGHT', 'BED:OUT', 'UMB:EMPTY'] },
+  { id: 's78-envelope', name: 's78: No Name (Dawn)', light: 'dawn', tv: 'off', umb: false, tea: false, bedOut: false, box: 'none', makeup: false, clutch: false, papers: false, env: true, s76: false, door: 0, bathDoor: 0, show: [[jackStand, 2.84, 0, 1.32, -Math.PI / 2, 'J', 'Jack']], badges: ['DAWN', 'ENVELOPE', 'WALKWAY'] },
+  { id: 's79-notebook', name: 's79: Father Notebook', light: 'dawn', tv: 'off', umb: false, tea: false, bedOut: false, box: 'none', makeup: false, clutch: false, papers: true, env: false, s76: false, door: 0, bathDoor: 0, show: [[veraRedKneel, -0.78, 0.04, -0.62, Math.PI / 2, 'V', 'Vera']], badges: ['DAWN', 'SOFA:FOLDED', 'NOTEBOOK'] },
 ];
 
-const state = { light: 'dusk', tv: 'weather', umb: true, door: 0, bathDoor: 0, plaque: '302', train: true, rain: true, blockIdx: 1 };
+const state = { light: 'dusk', tv: 'weather', umb: true, bedOut: false, door: 0, bathDoor: 0, plaque: '302', train: true, rain: true, blockIdx: 1 };
 
 function applyVis({ showRoof = true, showNorth = true, showSouth = true, showWest = true, showEast = true, showExt = true } = {}) {
   roofGrp.visible = showRoof; northGrp.visible = showNorth; southGrp.visible = showSouth;
   westGrp.visible = showWest; eastGrp.visible = showEast; extGrp.visible = showExt;
 }
-function setState({ tv, umb, door, bathDoor, plaque, train, rain, tea, box: boxMode, makeup, clutch, papers, env, s76, chairAtWard } = {}) {
+function setState({ tv, umb, bedOut, door, bathDoor, plaque, train, rain, tea, box: boxMode, makeup, clutch, papers, env, s76, chairAtWard } = {}) {
   if (tv && tvMats[tv]) { state.tv = tv; tvScreen.material = tvMats[tv]; }
   if (typeof umb === 'boolean') { state.umb = umb; standUmb.visible = umb; }
+  if (typeof bedOut === 'boolean') {
+    state.bedOut = bedOut;
+    bedExtGrp.visible = bedOut;
+    bedExtGrp.position.x = bedOut ? 0.38 : 0;
+    bedDressGrp.visible = bedOut;
+    sofaDressGrp.visible = !bedOut;
+    bedBack.position.set(bedOut ? 0.09 : 0.10, bedOut ? 0.63 : 0.68, 0);
+    bedBack.rotation.z = bedOut ? -0.18 : -0.10;
+    boxOnBed.position.set(bedOut ? 0.68 : 0.50, bedOut ? 0.56 : 0.54, -0.04);
+    zabutonW.position.set(bedOut ? -0.02 : -0.80, 0.034, bedOut ? -0.62 : -0.62); // tucked under coffee table when bed is pulled out
+  }
   if (typeof tea === 'boolean') teaLiquid.visible = tea;
   if (boxMode) {
     boxOnWard.visible = boxMode === 'ward';
@@ -1303,7 +1334,7 @@ function placeBlock(b) {
   for (const [f, x, y, z, ry] of b.show) { f.visible = true; f.position.set(x, y, z); f.rotation.y = ry; }
   setLight(b.light);
   setState({
-    tv: b.tv, umb: b.umb, tea: b.tea, box: b.box, makeup: b.makeup, clutch: b.clutch,
+    tv: b.tv, umb: b.umb, tea: b.tea, bedOut: !!b.bedOut, box: b.box, makeup: b.makeup, clutch: b.clutch,
     papers: b.papers, env: b.env, s76: b.s76, door: b.door, bathDoor: b.bathDoor,
     chairAtWard: !!b.chairAtWard,
   });
@@ -1410,7 +1441,8 @@ function frame(f = 0) {
     if (isEmpty) {
       if (c.id === 'V3') setState({ door: -1.42 });
       if (c.id === 'V5' || c.id === 'V6') setState({ bathDoor: 1.88 });
-      if (c.id === 'V2') { setLight('night'); ptWin.intensity = 1.35; }
+      if (c.id === 'V2') { setLight('night'); setState({ bedOut: true }); ptWin.intensity = 1.35; }
+      if (c.id === 'V7') { setState({ bedOut: true }); }
       if (c.id === 'V4' || c.id === 'V5' || c.id === 'V6' || c.id === 'V9') setLight('dawn');
       if (c.id === 'V12') { setLight('dawn'); hemi.intensity = 1.45; dir.intensity = 1.05; southLitWin.material.color.setHex(0xffc05c); scene.background.setHex(0x4a6476); }
     } else {

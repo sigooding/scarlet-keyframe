@@ -1,18 +1,20 @@
 // Grey-box set: Jack's office — INT. JACK'S OFFICE (scenes 10, 11, 18, 21).
 // Units are metres. x = east, y = up, z = south (north is -z), as in lane.js and bar.js.
 //
-// THE MAIN ARRANGEMENT (the user's frame, 16 Dec 2026, "this is the main arrangement"): the desk's long
-// axis runs EAST-WEST in the middle of the room, Vera sits at its WEST end and Jack at its EAST end, and
-// they face each other along the desk. North is the window wall: the big rain window with venetian blinds,
+// THE MAIN ARRANGEMENT (164-depends-whos-calling.jpg, 165-face-up.jpg, 415-four-days.jpg): the desk's long
+// axis runs NORTH-SOUTH (0.90 m E-W x 1.80 m N-S, narrow end facing south). Vera sits on its WEST long side
+// and Jack sits on its EAST long side facing west (3-drawer pedestal on his right, NE). From Jack's seat:
+// the green banker's lamp is on his LEFT (SW, closer to the south camera) and the black rotary phone is on
+// his RIGHT (NW, toward the north window). North is the window wall: the big rain window with venetian blinds,
 // the elevated railway passing behind it, and the grey steel cupboard (the sideboard) under it with the
 // binders, the papers and the tape machine. The frosted-glass door with JACK on it is in the WEST wall
 // near the north-west corner, with the light switch and the fixed frosted sidelight south of it. The
 // four-drawer filing cabinet with the muted CRT television on it stands in the north-east, and the sofa
 // he has clearly slept on runs along the EAST wall, blanket and all.
 //
-// THE TWO CHAIRS (the user: "add 2 chairs"): brown leather chairs at the two ends of the desk —
-// CHAIR 1 at the west end for Vera, CHAIR 2 at the east end for Jack. They are the only chairs in the
-// room; the sofa is separate, against the east wall.
+// THE TWO CHAIRS: brown leather chairs along the two long sides of the desk —
+// CHAIR 1 on the west side for Vera (facing east), CHAIR 2 on the east side for Jack (facing west). They are
+// the only chairs in the room; the sofa is separate, against the east wall.
 //
 // Jobs (GB.setShot):
 //   'stills' — frame i renders STILLS[i]: the empty room from eight set cameras V1-V8, by night
@@ -219,33 +221,33 @@ let trainM;
 }
 
 // ---------------------------------------------------------------- the door (frosted glass, JACK) and the sidelight
-const doorPivot = new THREE.Group(); doorPivot.position.set(RX0 + 0.02, 0, DOOR.z1); scene.add(doorPivot);
+const doorPivot = new THREE.Group(); doorPivot.position.set(RX0 + 0.02, 0, DOOR.z0); scene.add(doorPivot);
 window.__door = doorPivot;                                      // a debug handle
 const jackGlassTex = canvasTex(256, 448, (g, w, h) => {
-  g.fillStyle = '#c9d2d4'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 1400; i++) { g.fillStyle = `rgba(255,255,255,${rnd() * 0.25})`; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1 + rnd() * 2); }
-  for (let i = 0; i < 700; i++) { g.fillStyle = `rgba(120,135,140,${rnd() * 0.3})`; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1 + rnd() * 2); }
-  g.fillStyle = '#17181a'; g.font = '700 74px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText('JACK', w / 2, h * 0.34);
-  g.strokeStyle = '#17181a'; g.lineWidth = 3; g.strokeRect(w * 0.16, h * 0.17, w * 0.68, h * 0.33);
+  g.fillStyle = '#aeb6b8'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 1600; i++) { g.fillStyle = `rgba(255,255,255,${rnd() * 0.22})`; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1 + rnd() * 2); }
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(80,92,98,${rnd() * 0.28})`; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1 + rnd() * 2); }
+  g.fillStyle = '#181a1c'; g.font = '700 66px "DejaVu Sans", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('JACK', w / 2, h * 0.30);
 });
 const jackGlassM = new THREE.MeshBasicMaterial({ map: jackGlassTex, side: THREE.DoubleSide, color: 0xdfe7e9 });
 {
-  const leaf = slab(-0.022, 0.022, 0, DOOR.h - 0.02, 0, -(DOOR.z1 - DOOR.z0 - 0.04), WOOD, { parent: doorPivot, cast: true });
+  const leaf = slab(-0.022, 0.022, 0, DOOR.h - 0.02, 0, (DOOR.z1 - DOOR.z0 - 0.04), WOOD, { parent: doorPivot, cast: true });
   leaf.material = mat(0x6a6f6b);                              // painted a shade darker than the wall
   // the glazed upper panel
   const gw = (DOOR.z1 - DOOR.z0) - 0.16;
+  const dw = DOOR.z1 - DOOR.z0;
   const pane = new THREE.Mesh(new THREE.PlaneGeometry(gw, 0.86), jackGlassM);
-  pane.rotation.y = Math.PI / 2; pane.position.set(0.024, 1.5, -gw / 2 - 0.06); doorPivot.add(pane);
+  pane.rotation.y = Math.PI / 2; pane.position.set(0.024, 1.5, gw / 2 + 0.06); doorPivot.add(pane);
   const pane2 = pane.clone(); pane2.rotation.y = -Math.PI / 2; pane2.position.x = -0.024; doorPivot.add(pane2);
   // rails round the glass
-  slab(-0.026, 0.026, 1.0, 1.06, 0, -(DOOR.z1 - DOOR.z0 - 0.04), 0x6a6f6b, { parent: doorPivot });
-  slab(-0.026, 0.026, 1.94, DOOR.h - 0.02, 0, -(DOOR.z1 - DOOR.z0 - 0.04), 0x6a6f6b, { parent: doorPivot });
-  slab(-0.026, 0.026, 1.0, 1.94, -0.09, -0.04, 0x6a6f6b, { parent: doorPivot });
-  slab(-0.026, 0.026, 1.0, 1.94, -(DOOR.z1 - DOOR.z0) + 0.04, -(DOOR.z1 - DOOR.z0) + 0.09, 0x6a6f6b, { parent: doorPivot });
-  // the lever handle, room side
-  box(0.05, 0.03, 0.16, 0.05, 1.0, -0.14, 0xb9bcbd, { parent: doorPivot });
-  box(0.02, 0.1, 0.03, 0.03, 0.95, -0.2, 0x8f9294, { parent: doorPivot });
+  slab(-0.026, 0.026, 1.0, 1.06, 0, dw - 0.04, 0x6a6f6b, { parent: doorPivot });
+  slab(-0.026, 0.026, 1.94, DOOR.h - 0.02, 0, dw - 0.04, 0x6a6f6b, { parent: doorPivot });
+  slab(-0.026, 0.026, 1.0, 1.94, 0.04, 0.09, 0x6a6f6b, { parent: doorPivot });
+  slab(-0.026, 0.026, 1.0, 1.94, dw - 0.09, dw - 0.04, 0x6a6f6b, { parent: doorPivot });
+  // the lever handle, room side (south latch edge, matching 415/417)
+  box(0.05, 0.03, 0.16, 0.05, 1.0, dw - 0.14, 0xb9bcbd, { parent: doorPivot });
+  box(0.02, 0.1, 0.03, 0.03, 0.95, dw - 0.10, 0x8f9294, { parent: doorPivot });
 }
 // the door frame
 for (const z of [DOOR.z0, DOOR.z1]) slab(RX0 - 0.03, RX0 + 0.02, 0, DOOR.h + 0.05, z - 0.04, z + 0.04, 0x5d615e);
@@ -361,63 +363,95 @@ const tvScreenM = new THREE.MeshBasicMaterial({ map: tvFilmTex });
 }
 
 // ---------------------------------------------------------------- the desk, the lamp and the phone
-const DESK = { x0: -0.95, x1: 0.85, z0: -0.50, z1: 0.40, y: 0.75 };
-const deskWoodTex = canvasTex(512, 256, (g, w, h) => {
+// Rotated 90 deg so the long axis runs NORTH-SOUTH (0.90 m E-W x 1.80 m N-S), narrow end facing south
+// (164-depends-whos-calling.jpg, 165-face-up.jpg, 415-four-days.jpg). Shifted slightly west for sofa clearance.
+const DESK = { x0: -0.56, x1: 0.34, z0: -0.98, z1: 0.82, y: 0.75 };
+const DESK_CX = (DESK.x0 + DESK.x1) / 2, DESK_CZ = (DESK.z0 + DESK.z1) / 2;
+const deskWoodTex = canvasTex(256, 512, (g, w, h) => {
   g.fillStyle = '#5b4028'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 26; i++) {                               // planks and grain
-    const y = i * 10 + rnd() * 4;
+  for (let i = 0; i < 24; i++) {                               // planks and grain running N-S
+    const x = i * 11 + rnd() * 3;
     g.fillStyle = `rgba(${60 + rnd() * 40 | 0},${40 + rnd() * 26 | 0},${22 + rnd() * 16 | 0},${0.35 + rnd() * 0.4})`;
-    g.fillRect(0, y, w, 8);
+    g.fillRect(x, 0, 8, h);
     g.strokeStyle = `rgba(30,20,10,${0.2 + rnd() * 0.3})`; g.lineWidth = 1;
-    g.beginPath(); g.moveTo(0, y + 9); g.lineTo(w, y + 9); g.stroke();
+    g.beginPath(); g.moveTo(x + 9, 0); g.lineTo(x + 9, h); g.stroke();
   }
   for (let i = 0; i < 200; i++) {                              // the scratches of twenty years
     g.strokeStyle = `rgba(210,180,140,${0.05 + rnd() * 0.14})`; g.lineWidth = 1;
-    const x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rnd() - 0.5) * 60, y + (rnd() - 0.5) * 8); g.stroke();
+    const x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rnd() - 0.5) * 8, y + (rnd() - 0.5) * 60); g.stroke();
   }
-}, [1.8 / 0.9, 0.9 / 0.45]);
+}, [0.9 / 0.45, 1.8 / 0.9]);
 const deskMat = new THREE.MeshLambertMaterial({ map: deskWoodTex });
 {
+  // Thick overhanging top slab with slim chamfer shadow lip
   const top = new THREE.Mesh(new THREE.BoxGeometry(DESK.x1 - DESK.x0, 0.05, DESK.z1 - DESK.z0), deskMat);
-  top.position.set((DESK.x0 + DESK.x1) / 2, DESK.y - 0.025, (DESK.z0 + DESK.z1) / 2);
+  top.position.set(DESK_CX, DESK.y - 0.025, DESK_CZ);
   top.castShadow = true; top.receiveShadow = true; scene.add(top);
-  for (const x of [DESK.x0 + 0.04, DESK.x1 - 0.04]) {          // the end panels
-    const p = box(0.08, DESK.y - 0.05, 0.84, x, (DESK.y - 0.05) / 2, (DESK.z0 + DESK.z1) / 2, deskMat, { cast: true });
-    p.receiveShadow = true;
+  slab(DESK.x0 + 0.02, DESK.x1 - 0.02, DESK.y - 0.068, DESK.y - 0.05, DESK.z0 + 0.02, DESK.z1 - 0.02, WOOD_D);
+  // Solid panelled south narrow end (facing camera in 164 / 415)
+  const sEnd = box(0.84, DESK.y - 0.05, 0.06, DESK_CX, (DESK.y - 0.05) / 2, DESK.z1 - 0.05, deskMat, { cast: true });
+  sEnd.receiveShadow = true;
+  for (const sx of [-0.34, 0.34]) box(0.06, DESK.y - 0.06, 0.072, DESK_CX + sx, (DESK.y - 0.06) / 2, DESK.z1 - 0.05, WOOD_D); // corner stiles
+  slab(DESK_CX - 0.31, DESK_CX + 0.31, 0.08, DESK.y - 0.14, DESK.z1 - 0.025, DESK.z1 - 0.014, WOOD_D); // recessed panel shadow
+  // 3-drawer wooden pedestal at north end (Jack's right knee, 165-face-up.jpg), drawers facing east (+x)
+  const pedZ0 = DESK.z0 + 0.03, pedZ1 = DESK.z0 + 0.46;
+  const ped = slab(DESK.x0 + 0.04, DESK.x1 - 0.04, 0.06, DESK.y - 0.05, pedZ0, pedZ1, deskMat, { cast: true });
+  ped.receiveShadow = true;
+  for (const [px, pz] of [[DESK.x0 + 0.07, pedZ0 + 0.03], [DESK.x1 - 0.07, pedZ0 + 0.03], [DESK.x0 + 0.07, pedZ1 - 0.03], [DESK.x1 - 0.07, pedZ1 - 0.03]]) {
+    box(0.05, 0.06, 0.05, px, 0.03, pz, WOOD_D);
   }
-  slab(DESK.x0 + 0.08, DESK.x1 - 0.08, 0.2, DESK.y - 0.08, DESK.z0 + 0.03, DESK.z0 + 0.07, WOOD_D);   // the modesty panel, north
-  slab(DESK.x0 + 0.08, DESK.x1 - 0.08, 0.02, 0.06, DESK.z0 + 0.03, DESK.z1 - 0.03, WOOD_D);            // the foot rail
+  for (let i = 0; i < 3; i++) {
+    const dy0 = 0.09 + i * 0.195;
+    slab(DESK.x1 - 0.045, DESK.x1 - 0.024, dy0, dy0 + 0.175, pedZ0 + 0.03, pedZ1 - 0.03, WOOD, { cast: true });
+    box(0.018, 0.024, 0.09, DESK.x1 - 0.016, dy0 + 0.088, (pedZ0 + pedZ1) / 2, 0xb5924f); // brass drawer pull
+  }
+  // Recessed central modesty stretcher & slim upper apron (leaves knee-wells open on both E and W sides)
+  slab(DESK_CX - 0.018, DESK_CX + 0.018, 0.24, DESK.y - 0.07, pedZ1, DESK.z1 - 0.08, WOOD_D);
+  slab(DESK.x0 + 0.05, DESK.x1 - 0.05, DESK.y - 0.13, DESK.y - 0.07, pedZ1, DESK.z1 - 0.08, WOOD_D);
 }
-// the green banker's lamp, west of the centre of the desk (between them, nearer Vera)
-const LAMP = { x: -0.47, z: -0.10 };
-const lampGroup = new THREE.Group(); lampGroup.position.set(LAMP.x, DESK.y, LAMP.z); scene.add(lampGroup);
-const shadeM = glow(0x7fbf4a);
+// the green banker's lamp — SW corner: on JACK'S LEFT (facing west) & foreground-left in 164 / 415 / 417
+const LAMP = { x: -0.34, z: 0.44 };
+const lampGroup = new THREE.Group(); lampGroup.position.set(LAMP.x, DESK.y, LAMP.z); lampGroup.rotation.y = Math.PI * 0.46; scene.add(lampGroup);
+const shadeM = glow(0x7fbf4a); shadeM.side = THREE.DoubleSide;
+const shadeInM = glow(0xfff0c8); shadeInM.side = THREE.BackSide;
 {
-  cyl(0.085, 0.11, 0.03, 0, 0.015, 0, 0xa9854a, { parent: lampGroup });                               // the brass base
-  cyl(0.03, 0.045, 0.05, 0, 0.05, 0, 0xb5924f, { parent: lampGroup });
-  const stem = cyl(0.011, 0.011, 0.3, 0, 0.2, 0.03, 0xc09a55, { parent: lampGroup }); stem.rotation.x = 0.2;
-  const arm = cyl(0.011, 0.011, 0.24, 0, 0.36, 0.1, 0xc09a55, { parent: lampGroup }); arm.rotation.x = 1.25;
-  const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.3, 18, 1, true, 0, Math.PI), shadeM);
-  shade.rotation.set(0, 0, Math.PI / 2); shade.position.set(0, 0.42, 0.16); shade.scale.z = 0.75;
+  cyl(0.082, 0.108, 0.024, 0, 0.012, 0, 0xa9854a, { parent: lampGroup });                              // stepped brass base
+  cyl(0.058, 0.078, 0.018, 0, 0.032, 0, 0xba9654, { parent: lampGroup });
+  cyl(0.022, 0.036, 0.048, 0, 0.064, 0, 0xb5924f, { parent: lampGroup });
+  const stem = cyl(0.010, 0.012, 0.22, 0, 0.18, -0.02, 0xc09a55, { parent: lampGroup }); stem.rotation.x = -0.32;
+  const stem2 = cyl(0.010, 0.010, 0.18, 0, 0.34, 0.01, 0xc09a55, { parent: lampGroup }); stem2.rotation.x = 0.52;
+  const arm = cyl(0.010, 0.010, 0.16, 0, 0.41, 0.10, 0xc09a55, { parent: lampGroup }); arm.rotation.x = 1.48;
+  // Double-sided emerald cased-glass trough shade + warm inner liner + closed end caps
+  const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.25, 18, 1, true, 0, Math.PI), shadeM);
+  shade.rotation.set(0, 0, Math.PI / 2); shade.position.set(0, 0.39, 0.16); shade.scale.set(0.78, 1, 0.88);
   lampGroup.add(shade);
-  const finial = cyl(0.012, 0.012, 0.05, 0, 0.45, 0.02, 0xc09a55, { parent: lampGroup });
-  box(0.3, 0.008, 0.01, 0, 0.44, 0.16, 0xc9a45c, { parent: lampGroup });                              // the harp bar
-  cyl(0.004, 0.004, 0.1, 0.03, 0.32, 0.2, 0xd8d4c0, { parent: lampGroup, seg: 6 });                   // the pull chain
-  const cord = box(0.5, 0.01, 0.02, -0.2, 0.01, 0.06, 0x1c1c1c, { parent: lampGroup });                // the cord across the desk
+  const inner = new THREE.Mesh(new THREE.CylinderGeometry(0.108, 0.108, 0.242, 16, 1, true, 0, Math.PI), shadeInM);
+  inner.rotation.copy(shade.rotation); inner.position.copy(shade.position); inner.scale.copy(shade.scale);
+  lampGroup.add(inner);
+  for (const sx of [-0.125, 0.125]) {
+    const cap = new THREE.Mesh(new THREE.CircleGeometry(0.115, 16, 0, Math.PI), shadeM);
+    cap.rotation.y = Math.PI / 2; cap.position.set(sx, 0.39, 0.16); cap.scale.set(0.88, 0.78, 1);
+    lampGroup.add(cap);
+    cyl(0.010, 0.010, 0.018, sx * 1.04, 0.42, 0.16, 0xc9a45c, { parent: lampGroup }).rotation.z = Math.PI / 2; // pivot thumb screws
+  }
+  box(0.28, 0.008, 0.009, 0, 0.42, 0.16, 0xc9a45c, { parent: lampGroup });                             // brass swivel bar
+  cyl(0.0035, 0.0035, 0.11, 0.01, 0.31, 0.17, 0xd8c890, { parent: lampGroup, seg: 6 });                // pull chain
+  const cord = box(0.012, 0.008, 0.22, 0.0, 0.005, -0.14, 0x1c1c1c, { parent: lampGroup });            // cord tucked toward west desk edge
 }
-// the black rotary phone
-const PHONE = { x: 0.13, z: -0.24 };
-const phoneGroup = new THREE.Group(); phoneGroup.position.set(PHONE.x, DESK.y, PHONE.z); phoneGroup.rotation.y = 0.5; scene.add(phoneGroup);
+// the black rotary phone — NW zone: on JACK'S RIGHT (facing west), dial angled toward Jack (164 / 165 / 415)
+const PHONE = { x: -0.06, z: -0.44 };
+const phoneGroup = new THREE.Group(); phoneGroup.position.set(PHONE.x, DESK.y, PHONE.z); phoneGroup.rotation.y = Math.PI * 0.40; scene.add(phoneGroup);
 {
-  box(0.24, 0.07, 0.22, 0, 0.035, 0, 0x17181a, { parent: phoneGroup, cast: true });
-  box(0.2, 0.05, 0.18, 0, 0.08, 0, 0x1d1e21, { parent: phoneGroup });
-  cyl(0.055, 0.055, 0.015, 0, 0.105, 0, 0xdcdcd4, { parent: phoneGroup });                            // the dial
-  const rest = box(0.24, 0.05, 0.07, 0, 0.13, -0.07, 0x141517, { parent: phoneGroup, cast: true });    // the handset
-  box(0.06, 0.05, 0.09, -0.1, 0.12, -0.07, 0x141517, { parent: phoneGroup });
-  box(0.06, 0.05, 0.09, 0.1, 0.12, -0.07, 0x141517, { parent: phoneGroup });
-  const coil = []; for (let i = 0; i < 40; i++) coil.push(0.12 + i * 0.004, 0.09, 0.02 + Math.sin(i * 0.9) * 0.02);
+  box(0.22, 0.065, 0.21, 0, 0.0325, 0, 0x17181a, { parent: phoneGroup, cast: true });
+  box(0.18, 0.048, 0.17, 0, 0.078, -0.01, 0x1d1e21, { parent: phoneGroup });
+  const dial = cyl(0.052, 0.052, 0.012, 0, 0.095, 0.055, 0xdcdcd4, { parent: phoneGroup }); dial.rotation.x = 0.62; // tilted rotary dial
+  const hub = cyl(0.020, 0.020, 0.016, 0, 0.099, 0.058, 0x1d1e21, { parent: phoneGroup }); hub.rotation.x = 0.62;
+  const rest = box(0.23, 0.046, 0.065, 0, 0.128, -0.06, 0x141517, { parent: phoneGroup, cast: true }); // handset
+  box(0.058, 0.05, 0.085, -0.095, 0.118, -0.06, 0x141517, { parent: phoneGroup });
+  box(0.058, 0.05, 0.085, 0.095, 0.118, -0.06, 0x141517, { parent: phoneGroup });
+  const coil = []; for (let i = 0; i < 40; i++) coil.push(-0.11 - i * 0.003, 0.07 - i * 0.0012, -0.02 + Math.sin(i * 0.9) * 0.018);
   const cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.Float32BufferAttribute(coil, 3));
-  phoneGroup.add(new THREE.Line(cg, new THREE.LineBasicMaterial({ color: 0x101113 })));               // the cord, to the base
+  phoneGroup.add(new THREE.Line(cg, new THREE.LineBasicMaterial({ color: 0x101113 })));               // curled handset cord
 }
 
 // ---------------------------------------------------------------- THE TWO CHAIRS
@@ -437,37 +471,37 @@ function chair() {
   slab(-0.2, 0.2, 0.86, 0.9, -0.27, -0.19, FRAME, { parent: g });                                     // the top rail
   return g;
 }
-const CHAIR1 = chair();                                                             // Vera's chair, west end
-CHAIR1.position.set(-1.45, 0, 0.0); CHAIR1.rotation.y = Math.PI / 2;
-const CHAIR2 = chair();                                                             // Jack's chair, east end
-CHAIR2.position.set(1.30, 0, 0.02); CHAIR2.rotation.y = -Math.PI / 2;
+const CHAIR1 = chair();                                                             // Vera's chair, west long side
+CHAIR1.position.set(-0.84, 0, 0.10); CHAIR1.rotation.y = Math.PI / 2;
+const CHAIR2 = chair();                                                             // Jack's chair, east long side
+CHAIR2.position.set(0.66, 0, 0.10); CHAIR2.rotation.y = -Math.PI / 2;
 
-// ---------------------------------------------------------------- props on the desk (state-driven)
+// ---------------------------------------------------------------- props on the desk (state-driven, N-S desk)
 const props = new THREE.Group(); scene.add(props);
 const P = {};
 window.__P = P;                                                 // a debug handle for the props
 P.riceball = new THREE.Group(); props.add(P.riceball);
-slab(-0.14, 0.06, DESK.y, DESK.y + 0.01, 0.1, 0.24, 0xe8e4d8, { parent: P.riceball });                 // the wrapper
-const ball = new THREE.Mesh(new THREE.SphereGeometry(0.055, 14, 10), mat(0xf2efe6)); ball.position.set(-0.04, DESK.y + 0.05, 0.17); ball.castShadow = true; P.riceball.add(ball);
-slab(-0.09, 0.01, DESK.y + 0.03, DESK.y + 0.07, 0.13, 0.21, 0x1d1d1f, { parent: P.riceball });         // the nori
-P.cup = new THREE.Group(); props.add(P.cup);                                                            // the empty cup and spoon
-cyl(0.045, 0.037, 0.1, 0.36, DESK.y + 0.05, 0.16, 0xdcd9d0, { parent: P.cup });
-const spoon = cyl(0.006, 0.006, 0.14, 0.4, DESK.y + 0.1, 0.14, 0xb9bcbe, { parent: P.cup, seg: 6 }); spoon.rotation.z = 0.5;
-P.clip = box(0.09, 0.008, 0.05, -0.18, DESK.y + 0.005, 0.02, 0xd8262b, { parent: props, cast: true }); // the red bird clip
-P.photos = new THREE.Group(); props.add(P.photos);                                                      // the envelope, the photographs
-slab(-0.1, 0.18, DESK.y, DESK.y + 0.012, 0.18, 0.3, 0xcfc4a8, { parent: P.photos });
-slab(-0.06, 0.14, DESK.y + 0.012, DESK.y + 0.018, 0.2, 0.3, 0xe6e2d4, { parent: P.photos });
-slab(0.0, 0.14, DESK.y + 0.018, DESK.y + 0.023, 0.21, 0.3, 0xd8d2c0, { parent: P.photos });
-P.sketchbook = new THREE.Group(); props.add(P.sketchbook);                                              // the sketchbook, between them
-slab(-0.16, 0.16, DESK.y, DESK.y + 0.035, 0.02, 0.24, 0xcfc8b2, { parent: P.sketchbook, cast: true });
-slab(-0.155, 0.155, DESK.y + 0.035, DESK.y + 0.04, 0.03, 0.23, 0xb7ae95, { parent: P.sketchbook });
-P.letter = box(0.2, 0.006, 0.14, -0.1, DESK.y + 0.04, 0.1, 0xe4dfcd, { parent: props });              // the letter, unfolded (s18)
-P.cups = new THREE.Group(); props.add(P.cups);                                                          // the two paper coffees (s21)
-for (const [x, z] of [[-0.3, 0.16], [0.34, 0.1]]) {
-  cyl(0.04, 0.032, 0.12, x, DESK.y + 0.06, z, 0xd9d2c0, { parent: P.cups });
-  cyl(0.042, 0.042, 0.015, x, DESK.y + 0.125, z, 0x3a3a3c, { parent: P.cups });
+slab(-0.18, 0.02, DESK.y, DESK.y + 0.01, 0.06, 0.22, 0xe8e4d8, { parent: P.riceball });                // wrapper
+const ball = new THREE.Mesh(new THREE.SphereGeometry(0.052, 14, 10), mat(0xf2efe6)); ball.position.set(-0.08, DESK.y + 0.048, 0.14); ball.castShadow = true; P.riceball.add(ball);
+slab(-0.13, -0.03, DESK.y + 0.028, DESK.y + 0.068, 0.10, 0.18, 0x1d1d1f, { parent: P.riceball });      // nori
+P.cup = new THREE.Group(); props.add(P.cup);                                                           // empty cup and spoon (near Jack's left)
+cyl(0.042, 0.035, 0.095, 0.14, DESK.y + 0.048, 0.36, 0xdcd9d0, { parent: P.cup });
+const spoon = cyl(0.006, 0.006, 0.13, 0.18, DESK.y + 0.095, 0.34, 0xb9bcbe, { parent: P.cup, seg: 6 }); spoon.rotation.z = 0.5;
+P.clip = box(0.085, 0.008, 0.045, -0.14, DESK.y + 0.005, -0.06, 0xd8262b, { parent: props, cast: true }); // red bird clip
+P.photos = new THREE.Group(); props.add(P.photos);                                                     // envelope & photographs (165)
+slab(-0.24, 0.04, DESK.y, DESK.y + 0.012, -0.08, 0.10, 0xcfc4a8, { parent: P.photos });
+slab(-0.20, 0.00, DESK.y + 0.012, DESK.y + 0.018, -0.06, 0.08, 0xe6e2d4, { parent: P.photos });
+slab(-0.14, 0.00, DESK.y + 0.018, DESK.y + 0.023, -0.04, 0.09, 0xd8d2c0, { parent: P.photos });
+P.sketchbook = new THREE.Group(); props.add(P.sketchbook);                                             // sketchbook between them
+slab(-0.24, 0.04, DESK.y, DESK.y + 0.032, -0.08, 0.16, 0xcfc8b2, { parent: P.sketchbook, cast: true });
+slab(-0.23, 0.03, DESK.y + 0.032, DESK.y + 0.038, -0.07, 0.15, 0xb7ae95, { parent: P.sketchbook });
+P.letter = box(0.18, 0.006, 0.14, -0.06, DESK.y + 0.04, 0.08, 0xe4dfcd, { parent: props });            // letter unfolded (s18)
+P.cups = new THREE.Group(); props.add(P.cups);                                                         // two paper coffees (s21)
+for (const [x, z] of [[-0.28, -0.14], [0.16, -0.10]]) {
+  cyl(0.038, 0.030, 0.115, x, DESK.y + 0.058, z, 0xd9d2c0, { parent: P.cups });
+  cyl(0.040, 0.040, 0.014, x, DESK.y + 0.12, z, 0x3a3a3c, { parent: P.cups });
 }
-P.box = box(0.4, 0.26, 0.3, -0.3, DESK.y + 0.13, -0.1, 0xa38b62, { parent: props, cast: true });        // the cardboard box (s11)
+P.box = box(0.36, 0.24, 0.28, -0.10, DESK.y + 0.12, -0.04, 0xa38b62, { parent: props, cast: true });   // cardboard box (s11)
 
 // ---------------------------------------------------------------- figures (as in bar.js and s6.js)
 function figure({ height, coat, legs, skin, hair, kind, shirt = 0xb9c1c8 }) {
@@ -567,7 +601,7 @@ function pose(r, kind, x, z, heading, extra = {}) {
 const head = (a, b) => Math.atan2(b[0] - a[0], b[1] - a[1]);
 const HD = { N: Math.PI, S: 0, E: Math.PI / 2, W: -Math.PI / 2 };
 // the chair seats, for the figures: Vera's chair faces east, Jack's west
-const SEAT1 = [-1.45, 0.0], SEAT2 = [1.30, 0.02];
+const SEAT1 = [-0.84, 0.10], SEAT2 = [0.66, 0.10];
 
 // ---------------------------------------------------------------- light
 const hemi = new THREE.HemisphereLight(0xffffff, 0x222222, 1); scene.add(hemi);
@@ -579,7 +613,7 @@ greyDay.castShadow = true; greyDay.shadow.mapSize.set(2048, 2048);
 Object.assign(greyDay.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 0.5, far: 22 });
 greyDay.shadow.bias = -0.0006;
 scene.add(greyDay, greyDay.target);
-const lampLight = new THREE.PointLight(0xffd9a0, 0, 4.2, 2); lampLight.position.set(LAMP.x, DESK.y + 0.45, LAMP.z + 0.1);
+const lampLight = new THREE.PointLight(0xffd9a0, 0, 4.2, 2); lampLight.position.set(LAMP.x + 0.14, DESK.y + 0.36, LAMP.z - 0.02);
 lampLight.castShadow = true; lampLight.shadow.mapSize.set(1024, 1024); lampLight.shadow.bias = -0.004;
 scene.add(lampLight);
 const tvLight = new THREE.PointLight(0x9fc4ff, 0, 3.5, 2); tvLight.position.set(TV.x - 0.2, TV.y + 0.4, TV.z + 0.5); scene.add(tvLight);
@@ -620,7 +654,7 @@ function setTV(on) {
 
 // ---------------------------------------------------------------- state of the room
 function setState(s) {
-  doorPivot.rotation.y = -1.45 * (s.doorOpen || 0);
+  doorPivot.rotation.y = 1.15 * (s.doorOpen || 0);
   window.__cdoor.rotation.y = -0.95 * (s.cupboard ? 1 : 0);
   setTV(s.tv || 'off');
   for (const k of ['riceball', 'cup', 'clip', 'photos', 'sketchbook', 'letter', 'cups', 'box']) P[k].visible = !!(s.props || []).includes(k);
@@ -634,22 +668,22 @@ const lensFov = (mm) => 2 * Math.atan(10.125 / mm) * 180 / Math.PI;             
 const cam = new THREE.PerspectiveCamera(lensFov(24), W / H, 0.03, 80);
 // The set cameras, one per direction the film looks (the empty-set references and the film's own framings).
 const CAMS = [
-  { id: 'V1', name: 'wide', mm: 17, pos: [0.0, 1.3, 1.8], target: [0.0, 1.05, -2.4],
-    what: 'THE WIDE (the empty set, 164, 415): from south of the desk looking north. The desk in the foreground, door LEFT, window and cupboard centre, filing cabinet and CRT RIGHT, sofa at the right edge.' },
-  { id: 'V2', name: 'door', mm: 26, pos: [1.1, 1.3, -0.15], target: [-1.9, 1.3, -1.8],
-    what: 'THE DOOR (417): from the desk looking west at Vera in the doorway, the JACK glass, the switch and the sidelight; the lamp and the phone in the foreground.' },
-  { id: 'V3', name: 'two-shot', mm: 21, pos: [0.0, 1.18, 2.02], target: [0.0, 1.0, -1.0],
-    what: 'THE TWO-SHOT (415, the main arrangement): both seated at the ends of the desk, window behind, door LEFT, cabinet and CRT RIGHT.' },
-  { id: 'V4', name: 'at-jack', mm: 35, pos: [-1.75, 1.42, 0.12], target: [1.4, 1.05, 0.05],
-    what: "AT JACK: over Vera's chair at the west end, the sofa and the cabinet behind him." },
-  { id: 'V5', name: 'at-vera', mm: 35, pos: [1.7, 1.45, 0.12], target: [-1.5, 1.05, 0.0],
-    what: 'AT VERA: over Jack’s chair at the east end, the door and the sidelight behind her.' },
-  { id: 'V6', name: 'window', mm: 24, pos: [-0.15, 1.25, 1.1], target: [0.1, 1.15, -2.5],
+  { id: 'V1', name: 'wide', mm: 19, pos: [-0.08, 1.30, 1.92], target: [-0.04, 1.05, -2.40],
+    what: 'THE WIDE (164, 415): from south of the N-S desk looking north. Narrow desk end in foreground, door LEFT, window/cupboard centre, filing cabinet and CRT RIGHT, sofa at right edge.' },
+  { id: 'V2', name: 'door', mm: 26, pos: [0.76, 1.32, 0.96], target: [-1.85, 1.28, -1.78],
+    what: 'THE DOOR (417): from the desk looking NW at Vera in the doorway, the JACK glass, switch and sidelight; banker lamp (foreground-left) and rotary phone (right) across the desk.' },
+  { id: 'V3', name: 'two-shot', mm: 24, pos: [-0.10, 1.18, 1.96], target: [-0.10, 1.02, -0.40],
+    what: 'THE TWO-SHOT (415, main arrangement): both seated on the long sides of the N-S desk (Vera W, Jack E), lamp on Jack left (SW), phone on Jack right (NW).' },
+  { id: 'V4', name: 'at-jack', mm: 32, pos: [-1.52, 1.40, 0.22], target: [0.75, 1.05, 0.08],
+    what: "AT JACK: over Vera's chair on the west long side, sofa and cabinet behind him." },
+  { id: 'V5', name: 'at-vera', mm: 32, pos: [1.36, 1.42, 0.22], target: [-0.90, 1.05, 0.08],
+    what: "AT VERA: over Jack's chair on the east long side, door and sidelight behind her." },
+  { id: 'V6', name: 'window', mm: 24, pos: [-0.12, 1.25, 1.1], target: [0.08, 1.15, -2.5],
     what: 'THE WINDOW (249): the cupboard with its binders and papers, the rain window and the train passing behind the blinds.' },
   { id: 'V7', name: 'tv-corner', mm: 28, pos: [-0.9, 1.3, 0.75], target: [1.45, 1.35, -2.15],
     what: 'THE CORNER (164): the filing cabinet with the muted CRT above it, the window at the left edge.' },
   { id: 'V8', name: 'sofa', mm: 26, pos: [-0.5, 1.35, -0.6], target: [1.9, 0.75, 0.6],
-    what: 'THE SOFA (the set list: slept on): along the east wall with its blanket, Jack’s chair at the desk in the foreground.' },
+    what: "THE SOFA (slept on): along the east wall with its blanket, Jack's chair at the desk in the foreground." },
 ];
 const OVER = { pos: [-1.6, 5.2, 4.6], target: [0.1, 0.4, -1.0], mm: 24 };
 function aimCam(c) {
@@ -670,6 +704,7 @@ function aimPlan() {
   ortho.up.set(0, 0, -1);                                                           // screen up = north
   ortho.lookAt((PLAN.x0 + PLAN.x1) / 2, 0, (PLAN.z0 + PLAN.z1) / 2);
   ortho.updateProjectionMatrix();
+  ortho.updateMatrixWorld(true);
 }
 const annot = new THREE.Group(); annot.visible = false; scene.add(annot);
 // Labels for the plan and the blocking are drawn in 2D over the rendered frame (fixed pixel font sizes,
@@ -712,10 +747,10 @@ function clearAnnot() { for (const c of [...annot.children]) annot.remove(c); ta
 // the door's swing arc, on the floor
 function doorArc() {
   const pts = [];
-  const open = 1.45, r = (DOOR.z1 - DOOR.z0) - 0.06;
+  const open = 1.15, r = (DOOR.z1 - DOOR.z0) - 0.06;
   for (let i = 0; i <= 16; i++) {
     const t = (i / 16) * open;
-    pts.push(new THREE.Vector3(RX0 + 0.02 + Math.sin(t) * r, 0.015, DOOR.z1 - Math.cos(t) * r));
+    pts.push(new THREE.Vector3(RX0 + 0.02 + Math.sin(t) * r, 0.015, DOOR.z0 + Math.cos(t) * r));
   }
   annot.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xffd166 })));
 }
@@ -728,33 +763,34 @@ function planLabels() {
   tag('the door swings in', [-1.34, -2.06], -60, 66, '#ffd166');
   tag('light switch', [RX0, -1.32], -140, 6, '#e8e8e0');
   tag('the landing, wet; the stairs down', [RX0 - 0.6, 0.4], -190, 26, '#bcd6ee');
-  tag('CHAIR 1 — Vera sits here (west end)', [-1.45, 0.1], -330, -12, '#ffd166');
-  tag('CHAIR 2 — Jack sits here (east end)', [1.3, 0.12], 44, -12, '#7bdff2');
-  fixedTag('2 chairs: one at each end of the desk — they face each other', 400, H - 36, '#ffffff', { bg: 'rgba(30,52,74,0.92)' });
-  tag('DESK 1.8 x 0.9 m', [0, -0.05], -58, -10, '#ffe9a8');
-  tag("green banker's lamp", [-0.47, -0.1], -160, -70, '#c8f0a8');
-  tag('black rotary phone', [0.13, -0.24], 44, -34, '#e8e8e0');
+  tag('CHAIR 1 — Vera (west side, faces E)', [-0.84, 0.10], -340, -18, '#ffd166');
+  tag('CHAIR 2 — Jack (east side, faces W)', [0.66, 0.10], 54, -22, '#7bdff2');
+  fixedTag('Desk 0.9 x 1.8 m N-S (per 164/165/415): Jack faces W — lamp on LEFT (SW), phone on RIGHT (NW), 3 drawers NE', 290, H - 36, '#ffffff', { bg: 'rgba(30,52,74,0.92)' });
+  tag('DESK 0.9 x 1.8 m (N-S)', [DESK_CX, DESK_CZ], -84, 158, '#ffe9a8');
+  tag("3-drawer pedestal", [DESK.x1 - 0.08, DESK.z0 + 0.24], 54, -26, '#e8d9a8');
+  tag("banker's lamp (Jack's LEFT)", [LAMP.x, LAMP.z], -260, 48, '#c8f0a8');
+  tag("rotary phone (Jack's RIGHT)", [PHONE.x, PHONE.z], -270, -34, '#e8e8e0');
   tag('grey steel cupboard', [-1.1, -2.2], -120, 34, '#e8e8e0');
   tag('filing cabinet + muted CRT', [1.43, -2.1], 40, -58, '#b9e6ff');
-  tag('SOFa — he has slept on it', [1.72, 0.8], 34, 44, '#e8ded0');
+  tag('sofa — he has slept on it', [1.72, 0.8], 34, 44, '#e8ded0');
   tag('the elevated railway', [0.6, -2.92], 130, 20, '#e8d9a8');
 }
 
 // ---------------------------------------------------------------- blocking: each scene's positions
 // Positions in metres; heading = the way the figure faces (atan2 of dx, dz). Paths and notes are drawn
 // on the floor in the render and returned in GB.meta() for the sheets.
-const CHAIR1_IN = [-1.45, 0.0], CHAIR2_IN = [1.30, 0.02];
+const CHAIR1_IN = [-0.84, 0.10], CHAIR2_IN = [0.66, 0.10];
 const BLOCKS = [
-  { id: 's10', title: 'Scene 10 — night: Jack at the desk; Vera comes in, wets the floor, and sits at the west chair',
+  { id: 's10', title: 'Scene 10 — night: Jack at the desk; Vera comes in, wets the floor, and sits at the west side',
     state: { doorOpen: 0.9, cupboard: 0, tv: 'film', props: ['riceball', 'cup'] },
     figures: [
       ['jack', 'sit', SEAT2[0], SEAT2[1], HD.W, { turnHead: -0.5 }],
       ['vera', 'sit', SEAT1[0], SEAT1[1], HD.E],
     ],
     paths: [
-      { who: 'vera', color: '#ffd166', pts: [[-2.7, -1.5], [-1.95, -1.7], [-1.6, -1.0], CHAIR1_IN], label: '1 Vera in, wet, the blue umbrella; “Sit down.”' },
+      { who: 'vera', color: '#ffd166', pts: [[-2.7, -1.5], [-1.95, -1.7], [-1.30, -0.95], [-1.15, 0.10], CHAIR1_IN], label: '1 Vera in, wet, the blue umbrella; "Sit down."' },
     ],
-    notes: [[-1.45, 0.0, 'VERA sits (chair 1)'], [1.3, 0.02, 'JACK at the desk (chair 2)'], [-0.18, 0.02, 'the red bird clip on the desk'], [1.43, -2.1, 'the samurai film, muted']],
+    notes: [[-0.84, 0.10, 'VERA sits (chair 1)'], [0.66, 0.10, 'JACK at the desk (chair 2)'], [-0.14, -0.06, 'the red bird clip on the desk'], [1.43, -2.1, 'the samurai film, muted']],
   },
   { id: 's11', title: 'Scene 11 — night, past midnight: the cupboard under the window, the box, then the long dial to Ishida',
     state: { doorOpen: 0, cupboard: 1, tv: 'static', props: ['box'] },
@@ -762,8 +798,8 @@ const BLOCKS = [
       ['jack', 'crouch', -0.95, -1.5, HD.N],
     ],
     paths: [
-      { who: 'jack', color: '#7bdff2', pts: [[1.3, 0.02], [0.7, -0.6], [-0.3, -1.25], [-0.95, -1.5]], label: '1 to the cupboard, the box behind the files' },
-      { who: 'jack', color: '#7bdff2', pts: [[-0.95, -1.5], [-0.4, -0.9], [0.6, -0.3], [1.3, 0.02]], label: '2 back to the desk: he dials', dashed: true },
+      { who: 'jack', color: '#7bdff2', pts: [[0.66, 0.10], [0.76, -1.25], [-0.15, -1.45], [-0.95, -1.5]], label: '1 around desk to cupboard, box behind files' },
+      { who: 'jack', color: '#7bdff2', pts: [[-0.95, -1.5], [-0.15, -1.35], [0.64, -1.15], [0.66, 0.10]], label: '2 back to the desk: he dials', dashed: true },
     ],
     notes: [[-0.95, -1.5, 'JACK crouches at the cupboard'], [-1.2, -2.1, 'the box he has kept for years'], [1.43, -2.1, 'static']],
   },
@@ -773,9 +809,9 @@ const BLOCKS = [
       ['jack', 'sit', SEAT2[0], SEAT2[1], HD.W],
     ],
     paths: [
-      { who: 'jack', color: '#7bdff2', pts: [[1.7, 0.95], [1.55, 0.35], CHAIR2_IN], label: '1 off the sofa, back to the desk' },
+      { who: 'jack', color: '#7bdff2', pts: [[1.35, 0.90], [1.10, 0.35], CHAIR2_IN], label: '1 off the sofa, back to the desk' },
     ],
-    notes: [[-0.1, 0.1, 'the letter, unfolded under the lamp'], [0.13, -0.24, 'the phone RINGS'], [1.3, 0.02, 'JACK sits very still']],
+    notes: [[-0.06, 0.08, 'the letter, unfolded under the lamp'], [PHONE.x, PHONE.z, 'the phone RINGS'], [0.66, 0.10, 'JACK sits very still']],
   },
   { id: 's21', title: 'Scene 21 — day: Vera brings two coffees; the sketchbook between them; she goes',
     state: { doorOpen: 0.5, cupboard: 0, tv: 'film', props: ['cups', 'sketchbook'] },
@@ -784,9 +820,9 @@ const BLOCKS = [
       ['vera', 'sit', SEAT1[0], SEAT1[1], HD.E],
     ],
     paths: [
-      { who: 'vera', color: '#ffd166', pts: [[-2.7, -1.5], [-1.95, -1.7], [-1.6, -1.0], CHAIR1_IN], label: '1 Vera in with two coffees; one goes on the desk' },
+      { who: 'vera', color: '#ffd166', pts: [[-2.7, -1.5], [-1.95, -1.7], [-1.30, -0.95], [-1.15, 0.10], CHAIR1_IN], label: '1 Vera in with two coffees; one goes on the desk' },
     ],
-    notes: [[-0.3, 0.16, 'her coffee'], [0.34, 0.1, 'his coffee'], [0.0, 0.13, 'the sketchbook between them'], [-1.45, 0.0, 'she sits, coat on']],
+    notes: [[-0.28, -0.14, 'her coffee'], [0.16, -0.10, 'his coffee'], [-0.10, 0.04, 'the sketchbook between them'], [-0.84, 0.10, 'she sits, coat on']],
   },
 ];
 function placeBlock(b) {
@@ -815,7 +851,7 @@ const SHOTS = [
   { id: 's10-door', title: 'Scene 10 (417): from the desk, Vera stopped at the door on her way out',
     cam: 'V2', light: 'night', state: { doorOpen: 0.95, cupboard: 0, tv: 'film', props: [] },
     figures: [['vera', 'stand', -1.8, -1.85, head([-1.8, -1.85], [1.0, 0.0])], ['jack', 'sit', SEAT2[0], SEAT2[1], HD.W, { turnHead: -0.7 }]] },
-  { id: 's21-main', title: 'THE MAIN ARRANGEMENT (the user’s frame): day, both at the ends of the desk, two coffees and the sketchbook',
+  { id: 's21-main', title: 'THE MAIN ARRANGEMENT (N-S desk): day, Vera W & Jack E, two coffees and the sketchbook',
     cam: 'V3', light: 'day', state: { doorOpen: 0, cupboard: 0, tv: 'film', props: ['cups', 'sketchbook'] },
     figures: [['vera', 'sit', SEAT1[0], SEAT1[1], HD.E], ['jack', 'sit', SEAT2[0], SEAT2[1], HD.W]] },
 ];
@@ -834,7 +870,7 @@ function drawShot(s) {
 let shot = 'stills';
 const LABELLED = [];
 const ANCHORS = {
-  'desk': [0, DESK.y, -0.05], "chair 1 (Vera's)": [-1.45, 0.5, 0.0], "chair 2 (Jack's)": [1.3, 0.5, 0.02],
+  'desk': [DESK_CX, DESK.y, DESK_CZ], "chair 1 (Vera's)": [SEAT1[0], 0.5, SEAT1[1]], "chair 2 (Jack's)": [SEAT2[0], 0.5, SEAT2[1]],
   "banker's lamp": [LAMP.x, DESK.y + 0.4, LAMP.z], 'rotary phone': [PHONE.x, DESK.y + 0.1, PHONE.z],
   'window': [(WIN.x0 + WIN.x1) / 2, 1.6, RZ0], 'blinds': [(WIN.x0 + WIN.x1) / 2, 1.6, RZ0 + 0.1],
   'cupboard (grey steel)': [-0.6, CUP.h, -2.2], 'filing cabinet': [1.43, 0.9, -2.1], 'CRT (samurai)': [TV.x, TV.y + 0.4, TV.z],

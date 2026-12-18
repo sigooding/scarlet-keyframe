@@ -194,6 +194,8 @@ def make_plan(src, out):
         ('- Umbrella & wardrobe continuity:', True),
         ('  Pale-blue umbrella sits dry in NW stand s4-s65, empty', False),
         ('  s76-s79 (76-02 shows a cylinder beside entry door).', False),
+        ('  Single 1K room (no separate bedroom): sofa-bed folds', False),
+        ('  0.86 m (s4/day) or pulls out 1.24 m (s36/s65/s76).', False),
         ('  Pale-oak wardrobe + TOKYO box sits W beside bed (s65).', False),
     ]
     for ln, bold in notes:
