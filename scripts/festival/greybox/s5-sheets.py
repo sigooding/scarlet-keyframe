@@ -32,7 +32,7 @@ def make_plan(src, out):
     c = Image.new('RGB', (pw + side + pad*3, ph + 68 + pad*2), BG)
     d = ImageDraw.Draw(c)
     hdr(d, c.width, "KANDA POLICE STATION - 1F FRONT COUNTER (s5)",
-        "INT. POLICE STATION, FRONT COUNTER - NIGHT | 8.80 x 6.40 m, H 2.86 m | North UP | World (-45.80, 0.14, 25.20)")
+        "INT. POLICE STATION, FRONT COUNTER - NIGHT | 8.80 x 6.40 m, H 2.86 m | North UP | World (-45.80, 0.14, 77.20)")
     ox, oy = pad, 68 + pad
     c.paste(im, (ox, oy))
     d.rectangle([ox-1, oy-1, ox+pw+1, oy+ph+1], outline=BORDER, width=2)

@@ -1,5 +1,5 @@
-// Import-map shim used ONLY by world.html and world-view.html so all 11 standalone
-// grey-box modules (lane, bar, s5, s6, office, vera, kaneko, hotel, toto, run, hive)
+// Import-map shim used ONLY by world.html and world-view.html so all 12 standalone
+// grey-box modules (lane, bar, s5, s6, office, vera, kurose, kaneko, hotel, toto, run, hive)
 // can be mounted directly into ONE unified Three.js scene with ZERO extra WebGL contexts.
 export * from 'three-real';
 import * as REAL from 'three-real';
