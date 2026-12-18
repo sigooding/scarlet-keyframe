@@ -179,6 +179,212 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
     `service`/`late`/`closed`/`plan` lighting modes, wild-wall cutaway toggles, `D_LOUNGE`/`D_STREET`/`D_STAFF` door
     controls, clock presets + custom time slider, piano/stool 3/umbrella/prop toggles, 6 scene cast blocking states,
     optional camera arrows & `V11` sightline, and `Save PNG`.
+- `toto.js` + `toto.html`: **Toto Shimbun Newsroom (`東都新聞 編集局`) — bullpen, Harada's glass office, SE copy
+  station, east corridor & south elevator lobby** (scenes `nw_s53a`, `nw_s82`, `nw_s82a`). Built on 17 Dec 2026 from
+  the hero master plate `public/film/img/s82/new-empty-newsroom.jpg` and the film's `s53a`, `s82` & `s82a` stills
+  and lip-sync clips. Four connected zones on an upper-floor NW corner (5th/6th floor, overcast Tokyo rain;
+  H 2.90 m throughout):
+  - *Newsroom bullpen (centre)*: 8.80 × 9.60 m (`x = -4.40..+4.40`, `z = -3.80..+5.80`). Exterior rain-streaked
+    windows line the west wall (with a multi-pane Tokyo skyline backdrop that darkens and softly lights up at
+    night). Three evenly spaced ceiling-mounted CRT/LCD TVs hang at `z = -3.42` facing south: **News** (W),
+    **Weather** (C), **Baseball** (E); reverse shots from Harada's office (`V6`) show their dark rear housings.
+    Fourteen steel *shima* desks flank a 1.56 m central north–south aisle (`POD NW` 4, `POD NE` 4 including
+    Kondo's cleared empty desk with archive box, `POD SW` 4, `POD SE` 2). The east wall (`x = +4.40`) holds the
+    analog wall clock, pinned map, `D_EAST` door (`z = -1.75..-0.80`) and glazed corridor partition.
+  - *SE copy station (`s82a`)*: `POD SE` holds only 2 aisle-side desks, opening a 1.55 m east walkway in front of
+    the floor-standing photocopier (`x = +3.96, z = +3.00`, facing west, animated lid, green glowing scan bar,
+    notebook & output tray) and cork noticeboard on the east wall. Camera `V10` sees Vera and Harada beside the
+    copier with a direct diagonal sightline NNW through Harada's glass partition to Jack inside (`300` / `512`),
+    while `V1` cleanly crops the copier out.
+  - *Harada's full-width glass office (north)*: 8.80 × 3.60 m (`x = -4.40..+4.40`, `z = -7.40..-3.80`). 5-bay
+    aluminium-and-glass partition (`z = -3.80`) with dynamic venetian blinds (`setBlinds(0..1)`) and centred
+    `D_OFFICE` (`x = -0.58..+0.58`), east-hinged swinging inward north (folds back against bay 4 glass when open
+    so `V7`/`V8`/`V9` stay completely unobstructed; shut in `s82a`). Four-bay backlit north rain-blinds window
+    behind Harada; 2-bay west rain window; bookcase, filing cabinets and archival side table. **Harada's desk**
+    sits centred at `(0, -5.60)` oriented N–S: Harada north facing south through `D_OFFICE`, visitor south facing
+    north, procedural kanji nameplate `編集局長` facing south, green banker's lamp (lit at night), framed photo of
+    Kondo, and togglable cassette player/notebook (`s82`) and Kondo's card (`s53a`). **180° line at `x = 0`**:
+    `V7` (two-shot), `V8` (OTS Harada, north blinds behind) and `V9` (OTS visitor, glass wall & bullpen behind)
+    all stay east of `x = 0`, keeping the visitor screen LEFT and Harada screen RIGHT.
+  - *East corridor & south elevator lobby*: 2.40 m east corridor (`x = +4.40..+6.80`, `z = -7.40..+8.20`) with
+    north-end stairwell door to the downstairs safe (`nw_b1407`); 2.40 m deep warm-lit interior south elevator
+    lobby (`x = -4.40..+6.80`, `z = +5.80..+8.20`) with elevator double doors and animated `D_ENTRY` glass double
+    doors (`x = -1.05..+1.05`). Because `D_ENTRY` opens onto an interior lobby (not the street), its glass has no
+    raindrops (correcting `new-jack-walks-in-1`). The west (left) leaf carries procedural vector kanji
+    `東都新聞 / 編集局` (no CJK system font required), kept flat while the right leaf swings open in `half` mode.
+  - *Jobs*: `stills` (12 set cameras `V1`–`V12` in `overcast` day and after-hours `night` = 24 frames), `plan`
+    (top-down, north up, no baked text), `block` (6 sequences: `s53a-arrive`, `s53a-talk`, `s82-walkin`,
+    `s82-tape`, `s82a-copy`, `s82a-handoff`), `over` (3 dollhouse cutaways: south overcast day, south night,
+    reverse north day) and `shots` (8 staged cast checks with faceless scale mannequins: `s53a-door`,
+    `s53a-twoshot`, `s82-entry`, `s82-master`, `s82-reverse`, `s82-ots-jack`, `s82a-edge`, `s82a-handoff`).
+  - `toto-sheets.py` builds `takes/greybox-guides/toto-{plan,views,blocking,shots,over,audit}.jpg` (7 OK, 10 MINOR,
+    7 DRIFT across 24 audited stills) plus 9 clean 1920×1080 single-camera guides
+    (`toto-V{1,2,3,7,8,9,10,12}-*-day.jpg` and `toto-V1-bullpen-master-night.jpg`). `toto-plan.jpg` (1824×1560) is
+    installed at `public/film/img/sets/toto-shimbun-day/plan.jpg`.
+  - *Interactive 3D viewer*: `toto-view.html` (served with `node serve.cjs toto-view.html 4173`) wraps `toto.js`
+    with `OrbitControls`, WASD/arrow/Q/E walk-through, north compass, overview presets, instant cuts to `V1`–`V12`,
+    `overcast`/`late`/`night`/`plan` lighting modes, wild-wall cutaway toggles, `D_OFFICE`/`D_ENTRY`/`D_EAST` door
+    controls, partition blinds slider, copier lid/scan bar/cassette/card toggles, 6 scene cast blocking states,
+    optional camera arrows, 180° line & `V10` sightline overlay, and `Save PNG`.
+- `run.js` + `run.html`: **Vera's run route — Station Avenue, signalised crossing, Viaduct Road & The Hive link**
+  (`s73`–`s75` / `nw_song_bad-guy_07`–`47`, excl. `43` empty hotel lounge). Built on 17 Dec 2026 to stitch the
+  existing `loc-the-route.jpg` 5-panel style sheet, `loc-hotel.jpg`, `hive-exterior-night.jpg`,
+  `hive-service-road-plan.jpg`, and `s73`/`s74`/`s75`/`vera_run_new`/`vera_run_takes` stills into one continuous
+  ~91 m L-shaped night-rain exterior (x = east, z = south, y = up in metres; `Y_ROAD = 0.00`, `Y_WALK = 0.14`,
+  `Y_HOTEL = 0.42`, matching `hotel.js`'s rises translated by `(-5.20, +0.42, -13.00)`):
+  - *Station Avenue (E–W, ~54 m)*: road `z = -5.5..+5.5`, walls `z = ±8.8`. Anchors the Old Hotel by the Station
+    north (`x = -10..8`, `D_STREET` at `x = 4.0`, 2 stone steps, flanking palms, 3-panel amber canopy) so Vera
+    exits south and turns east (`+x`) toward the perpendicular N–S elevated steel viaduct (`x = 62..71`, deck
+    `y = 4.65..6.25`, animated 4-car lit commuter train). Warm amber stone facades stay north (breath-catch dark
+    shutters at `x = 27.5`, narrow dark alley gap `x = 29..32` with lone glowing vending machine `VM-1` at
+    `(30.5, 0.14, -10.6)`, NW-corner appliance shop with single-screen glowing static CRT TV at `x = 46.2` for
+    `75-05`); invented cool cyan office blocks flank the south side (bridging `73-05-toward-the-tracks`).
+  - *4-way signalised crossing (`x = 50.0..60.5`)*: 4 zebra crossings + mid-avenue zebra (`x = 24.0`), yellow
+    tactile paving, corner guardrails, and toggleable RED/GREEN pedestrian signals with soft radial halo glow.
+    Vera crosses the north zebra (`z = -7.2`) east on RED (`73-13`), cuts south across the east zebra (`x = 58.6`),
+    and drops her RIGHT red heel in the SE kerb puddle at `(59.95, 0.02, 5.95)` (`73-15` / `75-01`).
+  - *Viaduct Road confrontation (`z = 10..58`)*: riveted steel viaduct bays (`4.8 m` pitch) run along the east
+    side (`x = 62.0`): twin cream vending machines `VM-2/3` (`z = 20.55, 21.80`) + narrow green shutter alcove
+    (`z = 19.6..24.4`), **3** pale shutter bays (`z = 24.4..38.8`, matching `s74/73-two-small-figures` and the
+    scripted 20 m separation; `s74/74` & `74-06` compress to 2), and 2 dark-striped awning bays (`z = 38.8..48.4`).
+    West side (`x = 47.5`) holds the canonical teal-and-white striped awning shop (`z = 18..28.5`, `74-01`/`75-04`)
+    and an **invented** recessed paved vacant lot (`x = 34..47.5, z = 28.5..48.0`, kept clear of lampposts) giving
+    `V9`/`V10` real camera setback for the 20 m wide. Locked 180° axis at `x = 58.6` (Vera `z = 22.8`, Jack
+    `z = 42.8`); cameras `V8`–`V11` stay west so Vera is always screen LEFT (bare right foot, red left heel) and
+    Jack always RIGHT.
+  - *South link to The Hive (`z = 48..96`)*: invented connecting closed garages (`z = 48..64`) carrying the red
+    `8:52` clock sign (`z = 54`) lead straight to The Hive's 7-storey tower (`x = 31..48.5, z = 64..86`, lit back
+    door `z = 76`, green dumpster north at `z = 72.2`, south-face Kaneko shuttered noodle shop with procedural
+    vector `金子` kanji at `x = 40.5, z = 86`, and `KUROSE DEVELOPMENT` hoarding `x = 22..31, z = 86`) opposite the
+    open dark steel viaduct pillars (`z = 58..96.4`), linking directly to `hive-service-road-plan.jpg` and `s70`.
+  - *Jobs*: `stills` (12 set cameras `V1`–`V12` in `run`/RED and `coda`/GREEN = 24 frames), `plan` (top-down,
+    north up, `x = -18..88, z = -26..96`), `block` (6 zoomed route stages `07-12`..`42-47`), `over` (3 brightened
+    aerial district cutaways), and `shots` (8 staged cast verification frames with faceless scale mannequins).
+  - `run-sheets.py` builds `takes/greybox-guides/run-{plan,views,blocking,shots,over,audit}.jpg` (14 OK, 6 MINOR,
+    3 DRIFT, 1 NOTE across 24 audited stills/sheet) plus 11 clean 1920×1080 single-camera guides
+    (`run-V{1,2,3,6,7,8,9,10,12}-*.jpg` and `run-V5-crossing-{red,green}.jpg`). `run-plan.jpg` (1931×1691) is
+    installed at `public/film/img/sets/vera-run-night/plan.jpg`.
+  - *Interactive 3D viewer*: `run-view.html` (served with `node serve.cjs run-view.html 4174`) wraps `run.js`
+    with `OrbitControls`, WASD/arrow/Q/E fly-through, north compass, aerial/top-down presets, instant cuts to
+    `V1`–`V12`, **Play Run / 0–91 m route progress scrubber + Follow camera** (automatically dropping Vera's right
+    red heel at the SE crossing while Jack walks north from The Hive), train position slider, `run`/`coda`/`plan`
+    lighting modes, RED/GREEN signal & passing sedan toggles, block cutaway toggles, 6 blocking beat presets,
+    3D route/Jack/180°/shoe-beacon guide overlay, camera arrows, and `Save PNG`.
+- `hive.js` + `hive.html`: **The Hive — unified 3D building, Mara's death, carpark & escape**
+  (`s15`–`s16`, `s67`–`s71`, and `s85`–`s92` / `nw_song_raid_01`–`35`). Rebuilt on 17 Dec 2026 so
+  **Kaneko's noodle bar**, the **radio repairman's shop + main breaker switch**, the **open-lightwell
+  passage where Mara dies** (`s71`), and the **under-viaduct east service road / carpark** (`s67`/`s70`)
+  all share the **same continuous ground floor (1F)**, reconciling `hive-service-road-plan.jpg`,
+  `hive-passages-roof.jpg`, `hive-section.jpg`, `hive-exterior-night.jpg`, `kaneko.js`, `run.js`,
+  `thehiveescape/style-sheets/continuity.md`, and shipped `s15`–`s16`, `s67`–`s71`, and `s85`–`s92` stills
+  into one continuous ~102 m 3D escape route (`x` = east, `y` = up, `z` = south, `FH = 2.80 m`, building
+  depth `z = -18.0..0.0`):
+  - *Shared 1F ground floor (`y = 0.0`)*: East Annex (`x = 1.4..8.45`) holds Kaneko's straight 3.42 m counter
+    + 6 stools + alarm pipe + `金子` sign + NE indigo noren + storeroom (`x = 5.70..8.45`, matching `kaneko.js`),
+    the **1F radio repairman's shop + rusty main breaker switch** (`x = 1.4..6.75, z = -10.4..-5.0`, door
+    opening WEST directly onto the 1F central passage under the red `ラジオ` sign — matching `s16/186`,
+    `s69/236`, `s71/238`, `s87/124`, and `hive-passages-roof.jpg`), an invented narrow **1F rear bypass
+    corridor** (`x = 6.75..8.45`) behind the radio shop so Vera & Jack evade the 4 masked men's beams, the
+    bolted back door (`x = 8.45, z = -11.6`), and the **1F back-door T-junction where Mara dies** beneath the
+    open rainy lightwell (`x = -1.4..1.4`, with split cloth bag, rice balls & soaking sketchbook pages).
+    Opposite west (`x = -12.0..-1.4`): 1F old woman's sumo room, 1F family dining flat / father w/ bat, and
+    1F curtained dentist's chair (`s16/249`) right beside the main concrete stairwell (`z = -18.0..-14.0`,
+    *"stairs by the dentist"*).
+  - *Upper storeys (2F–4F + 7F crown)*: outer north/west perimeter walls and stairwell flights are sliced per
+    floor so 1F roof-off views cleanly expose the carpark. Because `s16`/`s69`/`s71` place the neighbours on
+    1F while `s90` visits them after `s89`'s stair climb, canonical 1F doorways stay live for `s16`/`s69`/`s71`
+    and the `s90` sweep traverses matching upper rooms directly above: 2F West Tower (`N→S`: old woman →
+    candlelit kitchen → dentist → invented *west interior wooden stair* `x = -13.6..-12.0`, 2F→3F) + quiet
+    tenant flats on 2F East Annex; 3F (`S→N`: violin → wardrobe → barber → wet laundry → shrine hatch → wet
+    **plank at `z = -10.8` directly above Mara's 1F death spot** → pipe gallery w/ low lantern → exit room
+    w/ shuttered east window at `z = -6.0`); 4F East Annex roof (`y = 8.4 m`, water tanks, laundry poles,
+    pigeon cage) and 7-storey West Tower crown (`y = 19.6 m`). Note: `hive-section.jpg` (an AI concept sheet
+    that duplicated the radio shop at 1F/5F, added an extra 2F breaker box, and drew 4 East Annex storeys) is
+    superseded here by the actual film stills (3 interior East Annex floors + 4F roof deck).
+  - *East service road & under-viaduct carpark (`s67`/`s70`)*: road `x = 8.45..14.8`, under-viaduct painted
+    carpark bays `x = 14.8..24.8`. Going S→N from `z = 0`: hero iron fire ladder (`x = 8.8, z = -6.0`,
+    dropping straight onto the same service road 5.6 m south of Mara's door), bolted back door (`z = -11.6`,
+    warm bulb), green dumpster NORTH of door (`z = -15.4..-13.6`, shelter on door/south side), 10 m halfway
+    stop (`z = -21.6`), closed garage shutters (`z = -46..-18`), glowing red `8:52` clock sign + south-facing
+    blade (`z = -39.5`), grey sedan **20 m north of door** (`x = 13.2, z = -31.6`, nose angled WSW toward
+    Hive wall, open **rear-left** door swung outward south, bowing driver, sodium lamp overhead), shooter +
+    dual muzzle flashes between viaduct pillars (`x = 17.3, z = -21.0`), and lit security booth far north
+    (`z = -48.8`). Viaduct deck `y = 8.6..10.2 m` (raised vs `run.js`'s `4.65..6.25 m` to match
+    `hive-section.jpg` & `s67`/`s70` pillar height), with 4-car lit commuter train (hidden/passed in `s92`
+    re-lit), 4F west catwalk (`s91/134`), and caged pillar ladder (`s92/135`).
+  - *Jobs*: `plan` (`0` = north-up 1F + full carpark master plan; `1`–`4` = zoomed 1F/2F/3F/4F floor slices;
+    `5` = north-facing vertical cross-section clipped at `z <= -9.6` exposing Mara's 1F spot directly under
+    the 3F plank, back door, `8:52` sign & commuter train end-face; the `z = -6.0` exit ladder is clipped out),
+    `stills` (24 empty-set frames: `H1`–`H12` active/blackout & lit/alarm, `H12` re-lit with train passed),
+    `block` (6 zoomed top-down north-up stages: `s70` carpark, `s71` Mara dies, `s85`–`s88` 1F bypass, 2F, 3F,
+    `s91`–`s92` exit), `over` (3 cutaways: 1F roof-off SW + carpark, SE blackout ladder/train, SE `s92` re-lit
+    with south facade on), and `shots` (8 staged verification frames with faceless scale mannequins).
+  - `hive-sheets.py` builds `takes/greybox-guides/hive-{plan,floors,views,blocking,shots,over,audit}.jpg`
+    (11 OK, 6 MINOR, 5 DRIFT, 2 NOTE across 24 audited stills/sheets covering `s16`, `s67`, `s69`–`s71`,
+    `s85`–`s92` & `thehiveescape/`) plus 11 clean 1920×1080 single-camera guides (`hive-H{1,2,3,4,5,6,7,9,10,12}-*.jpg`).
+    The unified 2-panel `hive-plan.jpg` (1958×1638: 1F + carpark plan left, clipped cross-section right) is
+    installed at `public/film/img/sets/hive-escape-night/plan.jpg`.
+  - *Interactive 3D viewer*: `hive-view.html` (served with `node serve.cjs hive-view.html 4175`) wraps `hive.js`
+    with `OrbitControls`, WASD/arrow/Q/E fly-through, north compass, **4-scene mode switcher** (`s85–92 Esc`,
+    `s70 Carpark`, `s71 Mara`, `s69 Walk`), 1F+carpark / ladder+train / re-lit presets, instant cuts to
+    `H1`–`H12`, **Play / 0–100% escape scrubber + Follow camera** (auto shutter drop, 1F blackout, passing
+    train & `s92` re-lit aftermath), floor-slice isolation (All/1F/2F/3F/Roof), `alarm`/`blackout`/`relit`/`plan`
+    lighting modes, south-facade/crown/viaduct/shutter toggles, 6 key beat presets, 3D red escape / cyan
+    Mara / amber pursuit ribbons, camera arrows, and `Save PNG`.
+- `s5.js` + `s5.html` + `s5-view.html` + `s5-sheets.py`: **Kanda Police Station — 1F Front Counter Reception**
+  (`nw_s5`, exterior `nw_s93`–`s94`, built 18 Dec 2026). `8.80 × 6.40 m`, `H = 2.86 m`, north-up (`-z`).
+  Green-teal linoleum lobby west with wooden bench & drip puddle, north double sliding frosted-glass doors
+  (recessed canopy, 4 concrete steps & glowing red police globe lamp), 5-bay glazed partition along `x = 0`
+  (crime-watch/wanted posters, open hatch under `10:39` clock, switchable `MARA VOSS` intake monitor + beige
+  fax), behind-counter officer desk & filing east (blinds toward unbuilt detectives' room), and south doorway
+  up to 2F `s6`. Cameras `R1`–`R8`, 5 blocking presets, `s5-{plan,views,over}.jpg` (`s5-plan.jpg` copied to
+  `public/film/img/sets/police-reception-night/plan.jpg`). Viewer: `node serve.cjs s5-view.html 4177`.
+- `vera.js` + `vera.html` + `vera-view.html` + `vera-sheets.py`: **Vera's Apartment (3F)** (`nw_s3`–`s4`,
+  `nw_s36`, `nw_s52`–`s53`, `nw_s65`, `nw_song_bad-guy_48`–`53`, `nw_s76_maras_message`, `nw_s78`–`s79`,
+  built 18 Dec 2026). `4.40 × 6.40 m` interior + north laundry balcony + east open-air exterior walkway,
+  `H = 2.48 m`, north-up (`-z`). Modeled on 3F (`y = 5.80 m`) of a narrow 4-storey Showa concrete block
+  directly south of the Chuo viaduct per `s3` script (door plaque `302`; note `s52/541` still shows `502`).
+  North sliding rain window, sideboard/lamp/photo/blue umbrella, CRT TV (`weather`/`news`/`static`/`off`) +
+  green armchair, low table (2 mugs), sofa-bed, inward-swinging east steel entry door, SE white-tile bathroom
+  with pink-water basin (`s53`), and SW wardrobe (wine-red dress, `s65`) + kitchenette. Cameras `V1`–`V8`,
+  7 blocking presets, `dusk`/`night`/`dawn`/`plan` lighting, `vera-{plan,views,over}.jpg` (`vera-plan.jpg`
+  copied to `public/film/img/sets/vera-apartment-day/plan.jpg`). Viewer: `node serve.cjs vera-view.html 4178`.
+- `world.js` + `world-three-shim.js` + `world.html`: **Unified 3D Tokyo World Map — all 11 grey-box sets in
+  one scene** (built 17 Dec 2026, v2 updated 18 Dec 2026). Uses an import-map proxy (`world-three-shim.js`)
+  to load `run.js`, `hotel.js`, `hive.js`, `kaneko.js`, `lane.js`, `bar.js`, `vera.js`, `office.js`, `s5.js`,
+  `s6.js`, and `toto.js` directly into **one** Three.js `Scene` with **zero edits** to any of the 8 prior
+  standalone set files and a single WebGL context (`6,116` meshes kept / `870` pruned across ground planes,
+  proxy hotel/Hive/Kaneko shells, viaduct ramp overlap, flat `run.js` sheen, lane side-street flanks, and
+  duplicate set rain/skyline boxes; `116` native `PointLight`s + 4 landmark lights pooled into `28` fixed
+  zero-recompile slots with emissive night windows). All 11 sets preserve true compass **north (`-z`, zero
+  rotation)**:
+  - *Exact 1:1 stitched seams (solid boxes on plan)*: `lane ↔ bar` (Okada's bar door at `x = -48.9, z = -50.1`
+    at the **north** end of scene 1's backstreet; `s1` black sedan at the **south** mouth `[-48, 0, -2]`
+    facing north); `hotel ↔ run` (`D_STREET` at exact `(-5.20, +0.42, -13.00)`); `kaneko ⊂ hive` (full
+    `kaneko.js` seated inside The Hive's 1F SE corner at exact `(+3.60, 0, 0)` local to `hive.js`, replacing
+    `hive.js`'s simplified Kaneko interior & closed shutter); `s5 ↔ s6` (Kanda Police 1F reception directly
+    beneath 2F interview room, north foyer doors aligned at `x = -48.0` under the glowing red globe lamp);
+    and `run ↔ hive` (continuous N–S viaduct west edge flush at `x = 62.0`, with a smooth `36 m` 9-segment
+    cosine-eased grade ramp at `z = 42..78` bridging `run.js`'s `y = 4.65..6.25 m` deck up to `hive.js`'s
+    `y = 8.60..10.20 m` deck).
+  - *Compressed Kanda/Tokyo district anchors (dashed boxes & arcs)*: `vera` (3F, `y = 5.80 m`, narrow 4-storey
+    Showa block flanked by infill directly south of the E–W Chuo viaduct); `office` (2F, `y = 3.70 m`, pressed
+    against the E–W Chuo viaduct at `z = -71..-62` so its rail sits at `3.70 + 0.95 = 4.65 m`); `s6` (2F,
+    `y = 3.20 m`, Kanda Police Station podium SW of Station Ave × Kanda Ave, directly over `s5`); and `toto`
+    (5F NW corner, `y = 14.00 m`, atop a 4-storey `東都新聞` Toto Shimbun podium overlooking Kanda Ave).
+  - *Unified infrastructure*: continuous wet asphalt, sidewalks, Kanda Ave + Station Ave crossings, Kanda
+    Station elevated platform canopy, E–W Chuo + N–S Yamanote elevated viaduct with 3 animated commuter trains,
+    toggleable upper building crowns/shells & low-profile Tokyo filler blocks, and 3D story route ribbons
+    (Vera's ~91 m run, The Hive ~102 m escape, Mara's ambush walk, Sakai's lane walk).
+  - *Jobs & sheets*: `plan` (`0–2`), `over` (`0–3`), `places` (`0–10`), `links` (`0–5`). `world-sheets.py`
+    builds `takes/greybox-guides/world-{plan,over,places,links}.jpg` (1.70 MiB total).
+  - *Interactive 3D viewer*: `world-view.html` (served with `node serve.cjs world-view.html 4176`) adds a
+    progress-bar loader, `OrbitControls` + WASD/arrow/Q/E fly-through, north compass, overview presets, smooth
+    fly-to buttons & clickable projected 3D pin labels for all 11 places, dynamic world-transformed inside-set
+    cameras, 6 seam close-ups, `Night Rain`/`Overcast Day`/`Plan Bright` lighting, cutaway/shell/city/route/rain/
+    pin/train toggles, Hive floor-slice (`1F`/`2F`/`3F`/`Roof`/`All`) & scene (`s70`/`s71`/`escape`) controls,
+    Police floor toggle (`Split`/`1F s5 Only`/`2F s6 Capped`), per-set visibility checkboxes, standalone viewer
+    shortcuts, and `Save PNG`.
 - `s6.js` + `s6.html`: **scene 6, the interview room** (b118–b185, 205.21 s). Rebuilt on 16 Dec 2026 from the
   film's own pictures (the user: "improve my version of scene 6 - a 3d map has been made but not very good"):
   - *The room*, measured from the film's wide (b118: its camera 4.8 m from the window wall on the centre line,
@@ -286,6 +492,48 @@ node render.cjs shots R/shots 0-7 'hotel.html?w=1280&h=720'
 node render.cjs block R/block 0-5 'hotel.html?w=1920&h=1180'
 node render.cjs over R/over 0-2 'hotel.html?w=1600&h=900'
 python3 hotel-sheets.py R ../../../takes/greybox-guides
+# Toto Shimbun newsroom (toto.html): plan, 24 views, 6 blocks, 8 shots, 3 cutaways + sheets
+node render.cjs plan R/plan 0 'toto.html?w=1680&h=1480'
+node render.cjs stills R/stills 0-23 'toto.html?w=960&h=540'
+node render.cjs stills R/hd 0,1,2,6,7,8,9,11,12 'toto.html?w=1920&h=1080'   # clean 1080p AI layout guides
+node render.cjs shots R/shots 0-7 'toto.html?w=1280&h=720'
+node render.cjs block R/block 0-5 'toto.html?w=1260&h=1110'
+node render.cjs over R/over 0-2 'toto.html?w=1600&h=900'
+python3 toto-sheets.py R ../../../takes/greybox-guides
+# Vera's run route (run.html): plan, 24 views, 6 blocks, 8 shots, 3 aerial cutaways + sheets
+node render.cjs plan R/plan 0 'run.html?w=1800&h=1600'
+node render.cjs stills R/stills 0-23 'run.html?w=1024&h=576'
+node render.cjs stills R/hd 0,1,2,4,5,6,7,8,9,11,16 'run.html?w=1920&h=1080'  # clean 1080p AI layout guides
+node render.cjs shots R/shots 0-7 'run.html?w=1280&h=720'
+node render.cjs block R/block 0-5 'run.html?w=1000&h=800'
+node render.cjs over R/over 0-2 'run.html?w=1280&h=720'
+python3 run-sheets.py R ../../../takes/greybox-guides
+# The Hive unified set (hive.html): 1F+carpark plan, 4 floor slices, clipped section, 24 views, 6 blocks, 8 shots, 3 cutaways + sheets
+node render.cjs plan R/plan 0 'hive.html?w=1400&h=2000'
+node render.cjs plan R/plan 1-4 'hive.html?w=1380&h=930'
+node render.cjs plan R/plan 5 'hive.html?w=1400&h=880'
+node render.cjs stills R/stills 0-23 'hive.html?w=960&h=540'
+node render.cjs stills R/hd 0,3,4,5,6,8,9,11,13,14,23 'hive.html?w=1920&h=1080'  # clean 1080p AI layout guides
+node render.cjs shots R/shots 0-7 'hive.html?w=1280&h=720'
+node render.cjs block R/block 0-5 'hive.html?w=960&h=680'
+node render.cjs over R/over 0-2 'hive.html?w=1280&h=720'
+python3 hive-sheets.py R ../../../takes/greybox-guides
+# Police Station 1F reception (s5.html): plan, 8 views, 2 cutaways + sheets
+node render.cjs plan R/plan 0 's5.html?w=1400&h=1060'
+node render.cjs views R/views 0-7 's5.html?w=1280&h=720'
+node render.cjs over R/over 0-1 's5.html?w=1280&h=720'
+python3 s5-sheets.py R ../../../takes/greybox-guides
+# Vera's apartment 3F (vera.html): plan, 8 views, 2 cutaways + sheets
+node render.cjs plan R/plan 0 'vera.html?w=1400&h=1060'
+node render.cjs views R/views 0-7 'vera.html?w=1280&h=720'
+node render.cjs over R/over 0-1 'vera.html?w=1280&h=720'
+python3 vera-sheets.py R ../../../takes/greybox-guides
+# Unified 3D Tokyo world map (world.html — mounts all 11 sets live): master plan, 4 overviews, 11 place checks, 6 seam checks
+node render.cjs plan R/plan 0 'world.html?w=1200&h=1500' | tee R/plan.log && grep '^{"w":' R/plan.log > R/info.json
+node render.cjs over R/over 0-3 'world.html?w=1280&h=720'
+node render.cjs places R/places 0-10 'world.html?w=540&h=304'
+node render.cjs links R/links 0-5 'world.html?w=680&h=382'
+python3 world-sheets.py R ../../../takes/greybox-guides
 ```
 In a cloud session `render.cjs` uses the pre-installed Chromium at `/opt/pw-browsers/chromium`.
 

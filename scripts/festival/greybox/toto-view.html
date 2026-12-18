@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toto Shimbun Newsroom — 3D Set Viewer</title>
+<style>
+  :root {
+    --bg: rgba(11, 16, 20, 0.88);
+    --panel: rgba(20, 28, 34, 0.92);
+    --border: #36444a;
+    --ink: #e8ecea;
+    --muted: #98a6aa;
+    --gold: #f0c464;
+    --cyan: #72d4e8;
+    --green: #66cc80;
+    --red: #eb5c52;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #090d11; color: var(--ink); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 12px; }
+  canvas { display: block; width: 100vw; height: 100vh; outline: none; }
+
+  #ui {
+    position: fixed; top: 12px; left: 12px; width: 318px; max-height: calc(100vh - 24px);
+    display: flex; flex-direction: column;
+    background: var(--bg); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.58); overflow: hidden; z-index: 10;
+  }
+  #ui.collapsed #ui-body { display: none; }
+  #ui-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 11px; background: rgba(7,11,14,0.94); border-bottom: 1px solid var(--gold);
+    cursor: pointer; user-select: none;
+  }
+  #ui-head h1 { margin: 0; font-size: 13px; letter-spacing: 0.03em; color: var(--gold); font-weight: 700; }
+  #ui-head span { font-size: 10px; color: var(--muted); display: block; margin-top: 1px; }
+  #toggle-btn {
+    background: transparent; border: 1px solid var(--border); color: var(--ink);
+    border-radius: 5px; width: 24px; height: 24px; cursor: pointer; font-weight: 700; line-height: 1;
+  }
+  #ui-body { padding: 8px 11px 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; }
+  .sec-title {
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 4px; border-bottom: 1px solid #28333a; padding-bottom: 2px;
+  }
+  .sec-title.cyan { color: var(--cyan); }
+  .grid { display: grid; gap: 3px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  button.chip {
+    background: var(--panel); color: var(--ink); border: 1px solid var(--border);
+    border-radius: 5px; padding: 4px 3px; font-size: 10.5px; font-weight: 600;
+    cursor: pointer; text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  button.chip:hover { border-color: var(--gold); background: #222e36; }
+  button.chip.active { background: var(--gold); color: #101316; border-color: var(--gold); }
+  button.chip.office.active { background: var(--cyan); color: #0e1418; border-color: var(--cyan); }
+  button.chip.office:hover { border-color: var(--cyan); }
+  button.chip.copy.active { background: var(--green); color: #0e1418; border-color: var(--green); }
+  button.chip.copy:hover { border-color: var(--green); }
+  button.chip small { font-weight: 400; opacity: 0.78; font-size: 9px; }
+
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; }
+  label.chk { display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 10.5px; color: var(--ink); user-select: none; }
+  label.chk input { accent-color: var(--gold); margin: 0; cursor: pointer; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 3px; }
+  .row label { font-size: 10.5px; color: var(--muted); white-space: nowrap; min-width: 72px; }
+  .row input[type=range] { flex: 1; accent-color: var(--gold); }
+  .row .val { width: 34px; text-align: right; font-variant-numeric: tabular-nums; font-size: 10.5px; color: var(--ink); }
+
+  #hud-bottom {
+    position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%);
+    max-width: min(820px, calc(100vw - 24px));
+    background: var(--bg); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 14px; text-align: center; pointer-events: none; z-index: 9;
+  }
+  #cam-caption { font-size: 12px; color: var(--ink); line-height: 1.35; }
+  #cam-caption b { color: var(--gold); }
+  #help-hint { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+  #compass {
+    position: fixed; top: 12px; right: 12px; width: 52px; height: 52px;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 50%;
+    display: grid; place-items: center; pointer-events: none; z-index: 9;
+  }
+  #compass svg { width: 42px; height: 42px; }
+
+  @media (max-width: 640px) {
+    #ui { width: calc(100vw - 24px); max-height: 55vh; }
+    #hud-bottom { bottom: 8px; padding: 6px 10px; }
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./node_modules/three/build/three.module.js",
+    "three/addons/": "./node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<div id="ui">
+  <div id="ui-head" title="Collapse / expand controls">
+    <div>
+      <h1>TOTO SHIMBUN — 3D SET</h1>
+      <span>Bullpen 8.8×9.6 m · Office 8.8×3.6 m · East Corridor</span>
+    </div>
+    <button id="toggle-btn" type="button" aria-label="Toggle panel">−</button>
+  </div>
+  <div id="ui-body">
+    <div>
+      <div class="sec-title">Overview</div>
+      <div class="grid g2">
+        <button class="chip active" data-preset="dollhouse">Dollhouse 3D (S)</button>
+        <button class="chip" data-preset="dollhouse-rev">Reverse 3D (N)</button>
+        <button class="chip" data-preset="plan">Top-Down (N up)</button>
+        <button class="chip" data-preset="save">Save PNG</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Locked Cameras (V1–V12)</div>
+      <div class="grid g3" id="cam-grid"></div>
+    </div>
+
+    <div>
+      <div class="sec-title">Lighting &amp; Mode</div>
+      <div class="grid g4" id="light-grid">
+        <button class="chip active" data-light="overcast">Day Rain</button>
+        <button class="chip" data-light="late">Late</button>
+        <button class="chip" data-light="night">Night</button>
+        <button class="chip" data-light="plan">Bright</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title cyan">Cutaway &amp; Set State</div>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="vis-roof"> Roof / ceiling</label>
+        <label class="chk"><input type="checkbox" id="vis-south"> South wall/entry</label>
+        <label class="chk"><input type="checkbox" id="vis-north" checked> North windows</label>
+        <label class="chk"><input type="checkbox" id="vis-west" checked> West windows</label>
+        <label class="chk"><input type="checkbox" id="vis-east" checked> East outer wall</label>
+        <label class="chk"><input type="checkbox" id="vis-guides"> Cams / 180° / V10</label>
+      </div>
+      <div class="row">
+        <label>Office door</label>
+        <div class="grid g3" id="do-grid" style="flex:1">
+          <button class="chip active" data-do="open">Open</button>
+          <button class="chip" data-do="ajar">Ajar</button>
+          <button class="chip" data-do="closed">Shut</button>
+        </div>
+      </div>
+      <div class="row">
+        <label>Entry doors</label>
+        <div class="grid g3" id="de-grid" style="flex:1">
+          <button class="chip active" data-de="half">R Open</button>
+          <button class="chip" data-de="open">Both</button>
+          <button class="chip" data-de="closed">Shut</button>
+        </div>
+      </div>
+      <div class="row">
+        <label>East door</label>
+        <div class="grid g3" id="dx-grid" style="flex:1">
+          <button class="chip active" data-dx="closed">Shut</button>
+          <button class="chip" data-dx="ajar">Ajar</button>
+          <button class="chip" data-dx="open">Open</button>
+        </div>
+      </div>
+      <div class="row">
+        <label for="blinds">Glass blinds</label>
+        <input type="range" id="blinds" min="0" max="100" value="74">
+        <span class="val" id="blinds-val">74%</span>
+      </div>
+      <div class="checks" style="margin-top:4px">
+        <label class="chk"><input type="checkbox" id="st-copier"> Copier lid open</label>
+        <label class="chk"><input type="checkbox" id="st-scan"> Scan bar &amp; book</label>
+        <label class="chk"><input type="checkbox" id="st-tape"> Cassette (s82)</label>
+        <label class="chk"><input type="checkbox" id="st-card"> Kondo card (s53a)</label>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Scene Cast &amp; Blocking</div>
+      <div class="grid g3" id="block-grid">
+        <button class="chip active" data-block="">Empty</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="compass" title="North indicator">
+  <svg viewBox="0 0 40 40">
+    <g id="compass-needle" transform="rotate(0 20 20)">
+      <polygon points="20,4 15,20 25,20" fill="#eb5c52"/>
+      <polygon points="20,36 15,20 25,20" fill="#606870"/>
+      <text x="20" y="12.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#fff">N</text>
+    </g>
+  </svg>
+</div>
+
+<div id="hud-bottom">
+  <div id="cam-caption"><b>Dollhouse 3D (S)</b> — Bullpen &amp; 14 desks (center), Harada’s glass office (north/top), SE copy station (right), east corridor &amp; south lobby.</div>
+  <div id="help-hint">Drag to orbit · Right-drag or Shift+drag to pan · Scroll to zoom · WASD / Arrows to walk · Q/E down/up</div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import './toto.js';
+
+const V = window.GB._viewer;
+const { scene, renderer, cam, CAMS, BLOCKS } = V;
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+cam.aspect = window.innerWidth / window.innerHeight;
+cam.updateProjectionMatrix();
+
+const controls = new OrbitControls(cam, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 0.25;
+controls.maxDistance = 46;
+controls.maxPolarAngle = Math.PI * 0.85;
+controls.screenSpacePanning = true;
+
+const officeIds = new Set(['V6', 'V7', 'V8', 'V9']);
+const copyIds = new Set(['V10', 'V11', 'V12']);
+
+// Optional 3D overlay: V1-V12 camera markers + office 180° axis + V10 copy-edge sightline
+const guides = new THREE.Group();
+guides.visible = false;
+scene.add(guides);
+for (const c of CAMS) {
+  const col = copyIds.has(c.id) ? 0x66cc80 : officeIds.has(c.id) ? 0x72d4e8 : 0xf0c464;
+  const g = new THREE.Group();
+  g.position.set(...c.pos);
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), new THREE.MeshBasicMaterial({ color: col })));
+  const dir = new THREE.Vector3(...c.target).sub(g.position).normalize();
+  g.add(new THREE.ArrowHelper(dir, new THREE.Vector3(), 1.05, col, 0.24, 0.14));
+  guides.add(g);
+}
+const addDashed = (pts, color) => {
+  const line = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(pts.map((p) => new THREE.Vector3(...p))),
+    new THREE.LineDashedMaterial({ color, dashSize: 0.22, gapSize: 0.12 }),
+  );
+  line.computeLineDistances();
+  guides.add(line);
+};
+addDashed([[0, 0.06, -7.25], [0, 0.06, -3.90]], 0xeb5c52);          // 180° line inside Harada's office
+addDashed([[2.82, 1.45, 2.25], [1.45, 1.35, -3.80], [0.18, 1.25, -4.62]], 0x72d4e8); // V10 sightline
+
+const uiState = {
+  light: 'overcast',
+  vis: { showRoof: false, showSouth: false, showNorth: true, showWest: true, showEast: true, showExt: false },
+  room: { officeDoor: 'open', entryDoor: 'half', eastDoor: 'closed', blinds: 0.74, copierOpen: false, copierScan: false, tape: false, card: false },
+  blockId: '',
+  activeCam: '',
+  extraFill: true,
+};
+
+const $ = (id) => document.getElementById(id);
+const caption = $('cam-caption');
+
+function syncControls() {
+  $('vis-roof').checked = uiState.vis.showRoof;
+  $('vis-south').checked = uiState.vis.showSouth;
+  $('vis-north').checked = uiState.vis.showNorth;
+  $('vis-west').checked = uiState.vis.showWest;
+  $('vis-east').checked = uiState.vis.showEast;
+  $('vis-guides').checked = guides.visible;
+  $('st-copier').checked = uiState.room.copierOpen;
+  $('st-scan').checked = uiState.room.copierScan;
+  $('st-tape').checked = uiState.room.tape;
+  $('st-card').checked = uiState.room.card;
+  const bp = Math.round(uiState.room.blinds * 100);
+  $('blinds').value = bp;
+  $('blinds-val').textContent = `${bp}%`;
+
+  document.querySelectorAll('#do-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.do === uiState.room.officeDoor));
+  document.querySelectorAll('#de-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.de === uiState.room.entryDoor));
+  document.querySelectorAll('#dx-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.dx === uiState.room.eastDoor));
+  document.querySelectorAll('#light-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.light === uiState.light));
+  document.querySelectorAll('#block-grid .chip').forEach((b) => b.classList.toggle('active', b.dataset.block === uiState.blockId));
+}
+
+function applyAll() {
+  V.setLight(uiState.light);
+  if (uiState.extraFill && uiState.light !== 'plan') {
+    V.hemi.intensity = Math.max(V.hemi.intensity, uiState.light === 'night' ? 0.85 : 1.35);
+    V.fill.intensity = Math.max(V.fill.intensity, uiState.light === 'night' ? 0.30 : 0.48);
+  }
+  const props = ['kondoPhoto'];
+  if (uiState.room.tape) props.push('cassette', 'notebook');
+  if (uiState.room.card) props.push('card');
+  V.setState({
+    doors: { office: uiState.room.officeDoor, entry: uiState.room.entryDoor, east: uiState.room.eastDoor },
+    blinds: uiState.room.blinds,
+    copier: { open: uiState.room.copierOpen, scanning: uiState.room.copierScan, notebook: uiState.room.copierScan, output: uiState.room.copierScan || uiState.room.copierOpen },
+    props,
+  });
+  if (uiState.blockId) {
+    const b = BLOCKS.find((x) => x.id === uiState.blockId);
+    if (b) for (const [who, kind, x, z, hd, extra] of b.figures) V.pose(V.CAST[who], kind, x, z, hd || 0, extra || {});
+  }
+  V.applyVis(uiState.vis);
+  syncControls();
+}
+
+let tween = null;
+function moveTo(pos, target, fov = 46, instant = false) {
+  if (instant) {
+    tween = null;
+    cam.fov = fov;
+    cam.position.set(...pos);
+    controls.target.set(...target);
+    cam.updateProjectionMatrix();
+    controls.update();
+    return;
+  }
+  tween = {
+    t: 0, dur: 0.45,
+    p0: cam.position.clone(), p1: new THREE.Vector3(...pos),
+    g0: controls.target.clone(), g1: new THREE.Vector3(...target),
+    f0: cam.fov, f1: fov,
+  };
+}
+controls.addEventListener('start', () => { tween = null; });
+const clearActivePreset = () => document.querySelectorAll('[data-preset], [data-cam]').forEach((b) => b.classList.remove('active'));
+
+const shortNames = {
+  V1: 'Master N', V2: 'Entry Door', V3: 'Aisle Rev', V4: 'Doorway', V5: 'Floor E', V6: 'Harada POV',
+  V7: '2-Shot W', V8: 'OTS Harada', V9: 'OTS Guest', V10: 'Copy Edge', V11: 'Copier CU', V12: 'Handoff',
+};
+const camGrid = $('cam-grid');
+for (const c of CAMS) {
+  const b = document.createElement('button');
+  b.className = 'chip' + (copyIds.has(c.id) ? ' copy' : officeIds.has(c.id) ? ' office' : '');
+  b.dataset.cam = c.id;
+  b.title = `${c.id} (${c.mm} mm): ${c.what}`;
+  b.innerHTML = `${c.id} <small>${shortNames[c.id]}</small>`;
+  b.addEventListener('click', () => {
+    clearActivePreset(); b.classList.add('active');
+    uiState.activeCam = c.id;
+    uiState.vis = { showRoof: true, showSouth: true, showNorth: true, showWest: true, showEast: true, showExt: true };
+    uiState.extraFill = false;
+    applyAll();
+    moveTo(c.pos, c.target, V.lensFov(c.mm), true);
+    caption.innerHTML = `<b>${c.id} ${c.name}</b> (${c.mm} mm) — ${c.what}`;
+  });
+  camGrid.appendChild(b);
+}
+
+const blockGrid = $('block-grid');
+for (const b of BLOCKS) {
+  const btn = document.createElement('button');
+  btn.className = 'chip';
+  btn.dataset.block = b.id;
+  btn.textContent = b.id;
+  btn.title = b.title;
+  blockGrid.appendChild(btn);
+}
+blockGrid.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-block]');
+  if (!btn) return;
+  const id = btn.dataset.block;
+  uiState.blockId = id;
+  if (id) {
+    const b = BLOCKS.find((x) => x.id === id);
+    if (b && b.state) {
+      uiState.room.officeDoor = b.state.doors.office;
+      uiState.room.entryDoor = b.state.doors.entry;
+      uiState.room.eastDoor = b.state.doors.east;
+      uiState.room.blinds = b.state.blinds;
+      uiState.room.copierOpen = !!b.state.copier.open;
+      uiState.room.copierScan = !!b.state.copier.scanning;
+      uiState.room.tape = (b.state.props || []).includes('cassette');
+      uiState.room.card = (b.state.props || []).includes('card');
+    }
+    uiState.light = id.startsWith('s82a') ? 'late' : 'overcast';
+    caption.innerHTML = `<b>${b.id}</b> — ${b.title}`;
+  }
+  applyAll();
+});
+
+function setDollhouse(instant = false) {
+  clearActivePreset();
+  document.querySelector('[data-preset="dollhouse"]').classList.add('active');
+  uiState.activeCam = '';
+  uiState.vis = { showRoof: false, showSouth: false, showNorth: true, showWest: true, showEast: true, showExt: false };
+  uiState.extraFill = true;
+  applyAll();
+  moveTo([0.9, 13.0, 14.8], [0.9, 0.7, 0.3], 42, instant);
+  caption.innerHTML = '<b>Dollhouse 3D (S)</b> — Bullpen &amp; 14 desks (center), Harada’s glass office (north/top), SE copy station (right), east corridor &amp; south lobby.';
+}
+
+document.querySelectorAll('[data-preset]').forEach((b) => {
+  b.addEventListener('click', () => {
+    const p = b.dataset.preset;
+    if (p === 'save') {
+      renderer.render(scene, cam);
+      const a = document.createElement('a');
+      a.download = `toto-shimbun-${uiState.activeCam || 'view'}.png`;
+      a.href = renderer.domElement.toDataURL('image/png');
+      a.click();
+      return;
+    }
+    clearActivePreset(); b.classList.add('active');
+    uiState.activeCam = '';
+    uiState.extraFill = true;
+    if (p === 'dollhouse') { setDollhouse(false); return; }
+    if (p === 'dollhouse-rev') {
+      uiState.vis = { showRoof: false, showSouth: true, showNorth: false, showWest: true, showEast: true, showExt: false };
+      applyAll();
+      moveTo([1.0, 12.6, -14.6], [0.9, 0.7, 0.6], 42, false);
+      caption.innerHTML = '<b>Reverse 3D (N)</b> — Looking south from Harada’s office across the 5-bay glass wall, TV backs, D_ENTRY &amp; south elevator lobby.';
+    } else if (p === 'plan') {
+      uiState.vis = { showRoof: false, showSouth: true, showNorth: true, showWest: true, showEast: true, showExt: false };
+      uiState.light = 'plan';
+      applyAll();
+      moveTo([1.0, 24.5, 0.45], [1.0, 0, 0.40], 42, false);
+      caption.innerHTML = '<b>Top-Down (N up)</b> — Harada’s office top, bullpen center, east corridor right, south elevator lobby bottom.';
+    }
+  });
+});
+
+$('light-grid').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-light]');
+  if (!b) return;
+  uiState.light = b.dataset.light;
+  applyAll();
+});
+const wireDoor = (id, attr, key) => {
+  $(id).addEventListener('click', (e) => {
+    const b = e.target.closest(`button[data-${attr}]`);
+    if (!b) return;
+    uiState.room[key] = b.dataset[attr];
+    applyAll();
+  });
+};
+wireDoor('do-grid', 'do', 'officeDoor');
+wireDoor('de-grid', 'de', 'entryDoor');
+wireDoor('dx-grid', 'dx', 'eastDoor');
+
+$('blinds').addEventListener('input', (e) => { uiState.room.blinds = Number(e.target.value) / 100; applyAll(); });
+for (const [id, k] of [['vis-roof', 'showRoof'], ['vis-south', 'showSouth'], ['vis-north', 'showNorth'], ['vis-west', 'showWest'], ['vis-east', 'showEast']]) {
+  $(id).addEventListener('change', (e) => { uiState.vis[k] = e.target.checked; applyAll(); });
+}
+$('vis-guides').addEventListener('change', (e) => { guides.visible = e.target.checked; });
+$('st-copier').addEventListener('change', (e) => { uiState.room.copierOpen = e.target.checked; applyAll(); });
+$('st-scan').addEventListener('change', (e) => { uiState.room.copierScan = e.target.checked; if (e.target.checked) uiState.room.copierOpen = true; applyAll(); });
+$('st-tape').addEventListener('change', (e) => { uiState.room.tape = e.target.checked; applyAll(); });
+$('st-card').addEventListener('change', (e) => { uiState.room.card = e.target.checked; applyAll(); });
+
+$('ui-head').addEventListener('click', () => {
+  const ui = $('ui');
+  ui.classList.toggle('collapsed');
+  $('toggle-btn').textContent = ui.classList.contains('collapsed') ? '+' : '−';
+});
+
+const keys = new Set();
+window.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  keys.add(e.code);
+});
+window.addEventListener('keyup', (e) => keys.delete(e.code));
+window.addEventListener('resize', () => {
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  cam.aspect = window.innerWidth / window.innerHeight;
+  cam.updateProjectionMatrix();
+});
+
+const needle = $('compass-needle');
+const fwd = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+let prev = performance.now();
+setDollhouse(true);
+
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(0.05, (now - prev) / 1000);
+  prev = now;
+  if (tween) {
+    tween.t = Math.min(1, tween.t + dt / tween.dur);
+    const e = 1 - Math.pow(1 - tween.t, 3);
+    cam.position.lerpVectors(tween.p0, tween.p1, e);
+    controls.target.lerpVectors(tween.g0, tween.g1, e);
+    cam.fov = tween.f0 + (tween.f1 - tween.f0) * e;
+    cam.updateProjectionMatrix();
+    if (tween.t >= 1) tween = null;
+  }
+  const spd = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 6.5 : 3.2) * dt;
+  cam.getWorldDirection(fwd); fwd.y = 0; if (fwd.lengthSq() > 0) fwd.normalize();
+  right.crossVectors(fwd, up).normalize();
+  const move = new THREE.Vector3();
+  if (keys.has('KeyW') || keys.has('ArrowUp')) move.addScaledVector(fwd, spd);
+  if (keys.has('KeyS') || keys.has('ArrowDown')) move.addScaledVector(fwd, -spd);
+  if (keys.has('KeyD') || keys.has('ArrowRight')) move.addScaledVector(right, spd);
+  if (keys.has('KeyA') || keys.has('ArrowLeft')) move.addScaledVector(right, -spd);
+  if (keys.has('KeyE')) move.y += spd;
+  if (keys.has('KeyQ')) move.y -= spd;
+  if (move.lengthSq() > 0) { tween = null; cam.position.add(move); controls.target.add(move); }
+  controls.update();
+  cam.getWorldDirection(fwd);
+  const deg = Math.atan2(fwd.x, -fwd.z) * 180 / Math.PI;
+  needle.setAttribute('transform', `rotate(${deg.toFixed(1)} 20 20)`);
+  renderer.render(scene, cam);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

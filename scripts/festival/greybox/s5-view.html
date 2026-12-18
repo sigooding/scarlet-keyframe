@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kanda Police Station Reception (s5) — 3D Set Viewer</title>
+<style>
+  :root { --bg: rgba(9,14,16,0.90); --panel: rgba(18,28,30,0.92); --border: #324648; --ink: #e8f0ec; --muted: #92a8a2; --gold: #f0c464; --cyan: #6cb8ff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #080d0e; color: var(--ink); font-family: system-ui, -apple-system, sans-serif; font-size: 12px; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #ui { position: fixed; top: 10px; left: 10px; width: 292px; max-height: calc(100vh - 20px); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; z-index: 10; backdrop-filter: blur(8px); }
+  #ui.collapsed #body { display: none; }
+  #head { display: flex; justify-content: space-between; align-items: center; padding: 8px 11px; border-bottom: 1px solid var(--gold); cursor: pointer; }
+  #head h1 { margin: 0; font-size: 12.6px; color: var(--gold); }
+  #head span { display: block; font-size: 9.8px; color: var(--muted); }
+  #body { padding: 8px 10px 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; }
+  .sec { font-size: 9.2px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); border-bottom: 1px solid #243638; padding-bottom: 2px; margin-bottom: 3px; }
+  .grid { display: grid; gap: 3px; } .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3,1fr); } .g4 { grid-template-columns: repeat(4,1fr); }
+  button.chip { background: var(--panel); color: var(--ink); border: 1px solid var(--border); border-radius: 5px; padding: 4px; font-size: 10.2px; font-weight: 600; cursor: pointer; }
+  button.chip:hover { border-color: var(--gold); } button.chip.active { background: var(--gold); color: #0e1416; border-color: var(--gold); }
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; }
+  label.chk { display: flex; align-items: center; gap: 5px; font-size: 10.5px; cursor: pointer; }
+  label.chk input { accent-color: var(--gold); margin: 0; }
+  a.lnk { display: block; text-align: center; text-decoration: none; color: var(--cyan); border: 1px solid #2c4c68; border-radius: 5px; padding: 4px; font-size: 10.2px; font-weight: 600; }
+  #hud { position: fixed; bottom: 10px; right: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 10.5px; color: var(--muted); }
+  #hud b { color: var(--gold); }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="ui">
+  <div id="head"><div><h1>POLICE RECEPTION (s5)</h1><span>1F Front Counter · 8.8 × 6.4 m · True N</span></div><button id="tbtn" class="chip">–</button></div>
+  <div id="body">
+    <div><div class="sec">Cameras</div><div class="grid g4" id="cams"></div></div>
+    <div><div class="sec">Blocking</div><div class="grid g2" id="blocks"></div></div>
+    <div><div class="sec">Monitor &amp; Doors</div><div class="grid g3"><button class="chip active" data-sc="mara">MARA VOSS</button><button class="chip" data-sc="idle">Idle DB</button><button class="chip" data-sc="off">Off</button></div></div>
+    <div><div class="sec">Lighting</div><div class="grid g2"><button class="chip active" data-lt="night">Night Fluo</button><button class="chip" data-lt="plan">Plan Bright</button></div></div>
+    <div><div class="sec">Visibility</div><div class="checks">
+      <label class="chk"><input type="checkbox" id="v-roof"> Ceiling</label>
+      <label class="chk"><input type="checkbox" id="v-west"> West Wall</label>
+      <label class="chk"><input type="checkbox" id="v-south"> South Wall</label>
+      <label class="chk"><input type="checkbox" id="v-north" checked> North Doors</label>
+      <label class="chk"><input type="checkbox" id="v-east" checked> East Wall</label>
+      <label class="chk"><input type="checkbox" id="v-ext"> Exterior (s93)</label>
+      <label class="chk"><input type="checkbox" id="v-open"> Open Doors</label>
+    </div></div>
+    <a class="lnk" href="world-view.html">Open Full Tokyo World Map ↗</a>
+  </div>
+</div>
+<div id="hud"><b>R8</b> — SW Cutaway Overview (Drag orbit · Scroll zoom · Right-drag pan)</div>
+<script type="module">
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+await import('./s5.js');
+const V = window.GB._viewer;
+const { renderer, scene, cam, CAMS, BLOCKS } = V;
+const resize = () => { renderer.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); };
+addEventListener('resize', resize); resize();
+const ctl = new OrbitControls(cam, renderer.domElement); ctl.enableDamping = true;
+const syncVis = () => V.applyVis({
+  showRoof: document.getElementById('v-roof').checked, showWest: document.getElementById('v-west').checked,
+  showSouth: document.getElementById('v-south').checked, showNorth: document.getElementById('v-north').checked,
+  showEast: document.getElementById('v-east').checked, showExt: document.getElementById('v-ext').checked,
+});
+['v-roof','v-west','v-south','v-north','v-east','v-ext'].forEach((id) => document.getElementById(id).onchange = syncVis);
+document.getElementById('v-open').onchange = (e) => V.setState({ door: e.target.checked ? 1 : 0 });
+const goCam = (c) => {
+  const cut = c.id === 'R8';
+  document.getElementById('v-roof').checked = !cut; document.getElementById('v-west').checked = !cut;
+  document.getElementById('v-south').checked = !cut; document.getElementById('v-ext').checked = c.id === 'R7';
+  syncVis();
+  cam.fov = V.lensFov(c.mm); cam.updateProjectionMatrix();
+  cam.position.set(...c.pos); ctl.target.set(...c.target); ctl.update();
+  document.getElementById('hud').innerHTML = `<b>${c.id}</b> — ${c.name} (${c.mm} mm)`;
+  document.querySelectorAll('#cams .chip').forEach((b) => b.classList.toggle('active', b.dataset.id === c.id));
+};
+CAMS.forEach((c) => { const b = document.createElement('button'); b.className = 'chip'; b.dataset.id = c.id; b.textContent = c.id; b.title = c.name; b.onclick = () => goCam(c); document.getElementById('cams').appendChild(b); });
+BLOCKS.forEach((bl, i) => { const b = document.createElement('button'); b.className = 'chip' + (i === 1 ? ' active' : ''); b.textContent = bl.name; b.onclick = () => { V.placeBlock(bl); document.querySelectorAll('#blocks .chip').forEach((x, j) => x.classList.toggle('active', i === j)); }; document.getElementById('blocks').appendChild(b); });
+document.querySelectorAll('[data-sc]').forEach((b) => b.onclick = () => { V.setState({ screen: b.dataset.sc }); document.querySelectorAll('[data-sc]').forEach((x) => x.classList.toggle('active', x === b)); });
+document.querySelectorAll('[data-lt]').forEach((b) => b.onclick = () => { V.setLight(b.dataset.lt); document.querySelectorAll('[data-lt]').forEach((x) => x.classList.toggle('active', x === b)); });
+document.getElementById('head').onclick = () => { const u = document.getElementById('ui'); u.classList.toggle('collapsed'); document.getElementById('tbtn').textContent = u.classList.contains('collapsed') ? '+' : '–'; };
+goCam(CAMS[7]);
+(function loop() { requestAnimationFrame(loop); ctl.update(); renderer.render(scene, cam); })();
+</script>
+</body>
+</html>
