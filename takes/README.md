@@ -1,6 +1,6 @@
 # Raw takes
 
-Every video take made for the Festival Cut that isn't wholly in the film, with the plans and sketches: 240 files, 1,068 MB. They're kept so none is lost (the user, Dec 2026: "don't lose any clips they still maybe useable - make sure all are saved"). The app never loads them: the film plays only what's in `public/`.
+Every video take made for the Festival Cut that isn't wholly in the film, with the plans and sketches: 260 files, 1,086 MB. They're kept so none is lost (the user, Dec 2026: "don't lose any clips they still maybe useable - make sure all are saved"). The app never loads them: the film plays only what's in `public/`.
 
 - **Kept here:** takes left out, other takes of the same shot, tests, takes still waiting for a verdict, and raw takes longer than the film's copy (the extra frames help when a shot is fitted to its take).
 - **Not kept twice:** a take the film holds whole, in `public/film/video/festival/` or `public/yunas-revenge/video/`. They're listed at the bottom.
@@ -16,12 +16,13 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 
 | Folder | Files | Size | Made | What it is |
 |---|---:|---:|---|---|
-| [`greybox-guides/`](#greybox-guides) | 23 | 41 MB | 16 Dec 2026 | Grey-box guides (rough 3D rehearsals given to HappyWan as its blocking and camera reference), the 3D plan of scene 1's lane, two grey-box animatics (scenes 1 and 6), Okada's bar (its plan, set views, blocking and the audit of its pictures), and scene 6's interview room, rebuilt on 16 Dec 2026 (its plan, set views, coverage, blocking and the audit of its pictures; the first version is kept as `s6-v1-*`). Made with `scripts/festival/greybox/`. |
+| [`greybox-guides/`](#greybox-guides) | 25 | 41 MB | 16–20 Dec 2026 | Grey-box guides (rough 3D rehearsals given to HappyWan as its blocking and camera reference), the 3D plan of scene 1's lane, two grey-box animatics (scenes 1 and 6), Okada's bar (its plan, set views, blocking and the audit of its pictures), and scene 6's interview room, rebuilt on 16 Dec 2026 (its plan, set views, coverage, blocking and the audit of its pictures; the first version is kept as `s6-v1-*`). Made with `scripts/festival/greybox/`. |
 | [`bar-sets/`](#bar-sets) | 2 | 0.6 MB | 15 Dec 2026 | The two raw pictures of the empty bar at night made from the 3D plan (GPT Image 2.5 Sunburst, the one chosen, and Nano Banana 3). |
-| [`plans-and-sketches/`](#plans-and-sketches) | 22 | 12 MB | 15 Dec 2026 | Stylesheets, plans, continuity and take sheets, kept to speed up later takes. |
+| [`plans-and-sketches/`](#plans-and-sketches) | 34 | 18.3 MB | 15–20 Dec 2026 | Stylesheets, plans, continuity and take sheets, and the prompts and voice tracks of scene 6's remake, kept to speed up later takes. |
 | [`happywan-batch/`](#happywan-batch) | 2 | 37.5 MB | 12 Dec 2026 | HappyWan takes from the 12 Dec 2026 batch that the film doesn't hold whole. The other six are in the film whole, so they aren't kept twice. |
 | [`happywan-scene-1/`](#happywan-scene-1) | 3 | 37.0 MB | 15 Dec 2026 | The scene 1 redo's HappyWan takes (the opening street, made from a map of the lane, its two views and the cast heads) that the film doesn't hold whole. Takes 1, 2 and 7 are in the film whole. |
 | [`scene-1-previous/`](#scene-1-previous) | 12 | 41.8 MB | Nov 2026 | Scene 1's earlier clips, taken out of the film when the redo's takes replaced them (13 and 15 Dec 2026). |
+| [`scene-6-previous/`](#scene-6-previous) | 6 | 11.2 MB | 12 Dec 2026 | Scene 6's earlier clips of nw_b119–nw_b128, taken out of the film when the remake's take 1 replaced them (20 Dec 2026). |
 | [`happywan-inn/`](#happywan-inn) | 3 | 60.7 MB | 12 Dec 2026 | The roadside inn's HappyWan takes, made from the empty rooms and the cast (Route 2), that the film doesn't hold whole. The inn's other takes are in the film whole, so they aren't kept twice. |
 | [`happywan-tests/`](#happywan-tests) | 7 | 83.4 MB | 12 Dec 2026 | HappyWan's first takes, of scene 98 (the rooftop), and two Nano Banana 3 pictures made for them. None is in the film yet: they're waiting for the user's verdict. |
 | [`minimax-batch-5/`](#minimax-batch-5) | 8 | 84.4 MB | 7 Dec 2026 | MiniMax H3 takes sent to the user for review in December 2026, still waiting for a verdict. None is in the film yet. |
@@ -54,8 +55,8 @@ HappyWan (`happy-wan`, 720p) takes from the 12 Dec 2026 batch, each made from th
 
 | File | Length | Size | Picture | Sound | Why kept | Looks like |
 |---|---:|---:|---|---|---|---|
-| [`s6a-b119-b122-tea-29s.mp4`](happywan-batch/s6a-b119-b122-tea-29s.mp4) | 29.0 s | 19.6 MB | 1280×720 | yes | longer than the film's copy (29.0 s; the film uses 28.5 s) | `lipsync-vera-and-ishida-i-speak-japanese-1` to `-4` |
-| ↳ | | | | | Vera and Ishida over the tea (scene 6). The film uses its first 28.54 s over nw_b119 to nw_b122. Generation `fwiGMotEvyzPFUUKobWc`. | |
+| [`s6a-b119-b122-tea-29s.mp4`](happywan-batch/s6a-b119-b122-tea-29s.mp4) | 29.0 s | 19.6 MB | 1280×720 | yes | replaced (20 Dec 2026) | `scene-6-previous/lipsync-vera-and-ishida-i-speak-japanese-1` to `-4` |
+| ↳ | | | | | Vera and Ishida over the tea (scene 6). The film used its first 28.54 s over nw_b119 to nw_b122 until 20 Dec 2026, when the remake's take 1 replaced it (Vera's singles had the window straight behind her). Generation `fwiGMotEvyzPFUUKobWc`. | |
 | [`s62b-b1025-b1027-ten-oclock-19s.mp4`](happywan-batch/s62b-b1025-b1027-ten-oclock-19s.mp4) | 19.0 s | 17.9 MB | 1280×720 | yes | longer than the film's copy (19.0 s; the film uses 10.4 s) | `lipsync-vera-and-jack-the-old-hotel` |
 | ↳ | | | | | Jack and Vera at the crossing (scene 62). The film uses only its last 10.38 s, from 8.67 s, over nw_b1027. Its first shot, Jack's "I know. There's something I need to tell you…" over nw_b1025, isn't in the film. Generation `zlJaz5UvJhS3JaiTrs1G`. | |
 
@@ -90,6 +91,19 @@ Scene 1's clips from before the redo, as the film played them. The redo's takes 
 | [`lipsync-sakai-listening-shakes-his-head.mp4`](scene-1-previous/lipsync-sakai-listening-shakes-his-head.mp4) | 2.5 s | 2.5 MB | 1920×1080 | no | replaced (nw_b25), 15 Dec 2026, by the grey-box take | Faces north, unlike the close-ups either side. |
 | [`lipsync-mara-mr-sakai-hold-on.mp4`](scene-1-previous/lipsync-mara-mr-sakai-hold-on.mp4) | 7.1 s | 8.2 MB | 1920×1080 | no | replaced (nw_b39~fc1), 15 Dec 2026, by T6 | Mara kneeling over him: "Mr. Sakai? Hold on, I'll call an ambulance." |
 | [`lipsync-oldman-and-mara-dont-let-them-have.mp4`](scene-1-previous/lipsync-oldman-and-mara-dont-let-them-have.mp4) | 7.2 s | 8.4 MB | 1920×1080 | no | replaced (nw_b42~fc1), 15 Dec 2026, by T6 | "Don't let them have it." / "Have what? I don't —", in sync, but Mara in a black leather jacket and a different street: it didn't cut with T6. |
+
+## scene-6-previous
+
+Scene 6's clips of nw_b119–nw_b128 from before the remake, as the film played them (silent lip-sync pieces). The remake's take 1 (`lipsync-ishida-and-vera-you-must-be-cold-1` to `-7`) replaced them on 20 Dec 2026: Vera's singles had the window straight behind her, which breaks the room's line (`docs/festival-fixes.md`, "Scene 6: which side the window is on").
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`lipsync-vera-and-ishida-i-speak-japanese-1.mp4`](scene-6-previous/lipsync-vera-and-ishida-i-speak-japanese-1.mp4) | 3.8 s | 1.2 MB | 1920×1080 | no | replaced (nw_b119), 20 Dec 2026, by take 1 | Cut from `happywan-batch/s6a-b119-b122-tea-29s.mp4`, which is kept whole. |
+| [`lipsync-vera-and-ishida-i-speak-japanese-2.mp4`](scene-6-previous/lipsync-vera-and-ishida-i-speak-japanese-2.mp4) | 2.7 s | 0.9 MB | 1920×1080 | no | replaced (nw_b120), 20 Dec 2026, by take 1 | As above. |
+| [`lipsync-vera-and-ishida-i-speak-japanese-3.mp4`](scene-6-previous/lipsync-vera-and-ishida-i-speak-japanese-3.mp4) | 3.0 s | 0.9 MB | 1920×1080 | no | replaced (nw_b121), 20 Dec 2026, by take 1 | As above. |
+| [`lipsync-vera-and-ishida-i-speak-japanese-4.mp4`](scene-6-previous/lipsync-vera-and-ishida-i-speak-japanese-4.mp4) | 20.5 s | 5.4 MB | 1920×1080 | no | replaced (nw_b122), 20 Dec 2026, by take 1 | As above. |
+| [`lipsync-ishida-and-vera-you-grew-up-here-1.mp4`](scene-6-previous/lipsync-ishida-and-vera-you-grew-up-here-1.mp4) | 3.7 s | 1.4 MB | 1920×1080 | no | replaced (nw_b127), 20 Dec 2026, by take 1 | The form slid across. The first two pieces of the 12 Dec take `hw/dlb/s6b/take.mp4`, whose raw take isn't kept; its pieces 3–5 still play nw_b129 to nw_b129~fc2 until take 2 is made. |
+| [`lipsync-ishida-and-vera-you-grew-up-here-2.mp4`](scene-6-previous/lipsync-ishida-and-vera-you-grew-up-here-2.mp4) | 4.7 s | 1.4 MB | 1920×1080 | no | replaced (nw_b128), 20 Dec 2026, by take 1 | Ishida: "Name. Height. What she was wearing, if you know." |
 
 ## happywan-inn
 
@@ -405,7 +419,7 @@ Short test renders.
 
 ## Raw takes the film holds whole (not kept twice)
 
-108 raw takes. Each name is the take's scratch name; the film's copy is on the right.
+109 raw takes. Each name is the take's scratch name; the film's copy is on the right.
 
 <details><summary>Show the list</summary>
 
@@ -504,7 +518,8 @@ Short test renders.
 | `t6/takes/B-s9-okada-rain.mp4` | `film/video/festival/lipsync-vera-and-okada-the-hair-clip.mp4` |
 | `test2/listen.mp4` | `film/video/festival/lipsync-jack-listening-his-silence.mp4` |
 | `test2/two.mp4` | `film/video/festival/lipsync-jack-and-mara-prove-it.mp4` |
-| `hw/dlb/s6b/take.mp4` | `film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-1.mp4`, `film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-2.mp4`, `film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-3.mp4`, `film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-4.mp4`, `film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-5.mp4` |
+| `hw/dlb/s6b/take.mp4` | `film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-3.mp4`, `film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-4.mp4`, `film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-5.mp4`; its first two pieces left the film on 20 Dec 2026 and are in `takes/scene-6-previous/` |
+| `s6/t1/take/take1.mp4` | `film/video/festival/lipsync-ishida-and-vera-you-must-be-cold-1.mp4` to `-7.mp4` (scene 6 remake, take 1, 20 Dec 2026: the whole 38.04 s over nw_b118 to nw_b128) |
 | `hw/dlb/s6c/take.mp4` | `film/video/festival/lipsync-vera-and-ishida-stop-saying-that-1.mp4`, `film/video/festival/lipsync-vera-and-ishida-stop-saying-that-2.mp4` |
 | `hw/dlb/s10/take.mp4` | `film/video/festival/lipsync-vera-and-jack-depends-whos-calling-1.mp4`, `film/video/festival/lipsync-vera-and-jack-depends-whos-calling-2.mp4` |
 | `hw/dlb/s20b/take.mp4` | `film/video/festival/lipsync-mara-he-wrote-to-vera.mp4` |
@@ -588,6 +603,7 @@ Short test renders.
 - `s6-audit.jpg`: the scene's 35 shots in the Festival Cut, each beside the model's camera (16 Dec 2026). 24 fit and 1 has a small slip (the umbrella hangs on the far wall). Five shots of Ishida have the window on his right, mirrored (b120, b129~fc1, b151, b151~fc1, b168), and five shots of Vera have it straight behind her head (b122, b137, b137~fc1, b137~fc2, b141~fc1). It names the camera to remake each one from; the list is in `docs/festival-fixes.md`.
 - `s6-greybox-animatic.mp4`: the whole of scene 6 (the interview room, b118–b185) as a grey-box animatic in the rebuilt room (16 Dec 2026): 205.2 s, 1280x720, 24 fps, on the Festival Cut's own clock (4,925 frames, from film frame 9835). It has the scene's own voices, the police-station ambience and the two sound effects. Its 35 shots use the film's own cameras (the setups on `s6-plan.jpg`), and each shot is labelled with its board, action and (where someone speaks) the words. Hands hold their props: the cup set down, the form and pen slid over, Vera writing with her right hand, the photo held up and passed across, the cup crushed in her fist, the card, his tissue wiping the spill, the photo into his pocket. Rendered in 1,000-frame chunks with `node render.cjs anim <dir> <first>-<last> 's6.html?w=1280&h=720'`; the shot table and sound mix come from `scripts/festival/animatic-track.ts nw_s6 scripts/festival/greybox/s6 --wav`.
 - `s6-greybox-animatic-sheet.jpg`: the middle frame of each of its 35 shots, numbered in order.
+- `s6-layout-west-behind-vera.jpg`, `s6-layout-east-behind-ishida.jpg`: the rebuilt room's `refs` job (20 Dec 2026, `node render.cjs refs ...` on `scripts/festival/greybox/s6.js`): the empty room looking at its west end (behind Vera) and its east end (behind Ishida), bare walls, no window behind either. The layouts for the empty-set pictures `public/film/img/sets/police-interview-night/west.jpg` and `east.jpg`, the Route 2 references of the scene 6 remake.
 - `s6-v1-greybox-animatic.mp4`, `s6-v1-greybox-animatic-sheet.jpg`, `s6-v1-room-plan.jpg`: the first version of the room (15 Dec 2026), kept for reference only: its sizes, cameras and figures were rough. Start from the rebuilt one.
 
 - `bar-plan.jpg`: Okada's small bar (scenes 2, 8, 27a, 64, 81) from above, north to the right: every item labelled, the ten set cameras V1–V10, the room's size, and the rules (the mirror law, the far end with the flap, the gate and the gap, the near end, night and day). The same plan is `public/film/img/sets/small-bar-night/plan.jpg`.
@@ -610,3 +626,4 @@ Plans, stylesheets and take sheets kept so later takes start from them (the user
 - `s10-b251-route2-sheet.jpg`: the first Route 2 take (scene 10, the photographs).
 - `inn-takeA-sheet.jpg`, `inn-takeB-C4-sheet.jpg`, `inn-takeC-sheet.jpg`, `inn-next-sheet.jpg`: the roadside inn's take sheets.
 - `inn-set-lobby-sheet.jpg`, `inn-set-bath-sheet.jpg`, `inn-set-misc-sheet.jpg`: the inn's empty-room sheets.
+- `s6-take1-sheet.jpg` to `s6-take4-sheet.jpg`, `s6-take1-prompt.md` to `s6-take4-prompt.md`, `s6-take1-track.mp3` to `s6-take4-track.mp3`: the scene 6 remake (20 Dec 2026, HappyWan, Route 2: the empty room, its bare west and east walls and the two cast heads; walls and words, no guide video). Each take's sheet, its prompt as sent (with the flow's node and the price) and its voice track. Take 1 (nw_b118–nw_b128, 38 s, 23,026 credits) is in the film whole; takes 2–4 (nw_b129–nw_b141~fc1 39 s, nw_b151–nw_b151~fc1 12 s, nw_b168 20 s) are wired and priced on flow `MMuM5HN80aDthhroxRJP` (23,632, 7,271 and 12,119 credits) and wait for credits.

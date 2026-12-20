@@ -4460,12 +4460,12 @@
   "nw_b1178": "/film/video/festival/lipsync-vera-the-call-from-ishida-1.mp4",
   "nw_b1183": "/film/video/festival/lipsync-vera-the-call-from-ishida-2.mp4",
   "nw_b213": "/film/video/festival/lipsync-vera-and-okada-the-hair-clip.mp4",
-  "nw_b119": "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-1.mp4",
-  "nw_b120": "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-2.mp4",
-  "nw_b121": "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-3.mp4",
-  "nw_b122": "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-4.mp4",
-  "nw_b127": "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-1.mp4",
-  "nw_b128": "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-2.mp4",
+  "nw_b119": "/film/video/festival/lipsync-ishida-and-vera-you-must-be-cold-2.mp4",
+  "nw_b120": "/film/video/festival/lipsync-ishida-and-vera-you-must-be-cold-3.mp4",
+  "nw_b121": "/film/video/festival/lipsync-ishida-and-vera-you-must-be-cold-4.mp4",
+  "nw_b122": "/film/video/festival/lipsync-ishida-and-vera-you-must-be-cold-5.mp4",
+  "nw_b127": "/film/video/festival/lipsync-ishida-and-vera-you-must-be-cold-6.mp4",
+  "nw_b128": "/film/video/festival/lipsync-ishida-and-vera-you-must-be-cold-7.mp4",
   "nw_b163": "/film/video/festival/lipsync-vera-and-ishida-stop-saying-that-1.mp4",
   "nw_b167": "/film/video/festival/lipsync-vera-and-ishida-stop-saying-that-2.mp4",
   "nw_b232": "/film/video/festival/lipsync-vera-and-jack-depends-whos-calling-1.mp4",
@@ -4504,7 +4504,8 @@
   "nw_b23": "/film/video/festival/s1-the-old-man-refuses-2.mp4",
   "nw_b24": "/film/video/festival/s1-sakai-no-stay-there-1.mp4",
   "nw_b1722": "/film/video/festival/s1-the-old-man-refuses-5.mp4",
-  "nw_b1723": "/film/video/festival/s1-the-old-man-refuses-6.mp4"
+  "nw_b1723": "/film/video/festival/s1-the-old-man-refuses-6.mp4",
+  "nw_b118": "/film/video/festival/lipsync-ishida-and-vera-you-must-be-cold-1.mp4"
  },
  "sfx": [
   {
@@ -5021,32 +5022,32 @@
    "offsetMs": 5708.333333
   },
   "ac_vox_51": {
-   "offsetMs": -190
+   "offsetMs": 422
   },
   "ac_vox_52": {
-   "offsetMs": 585,
+   "offsetMs": 526,
    "src": "/film/voice/s6/55-vera-coolly-i-speak-japanese-english.mp3",
    "durationMs": 1640
   },
   "ac_vox_53": {
-   "offsetMs": 2728,
-   "src": "/film/voice/s6/55-ishida-of-course-but-this-is-a-repaced.mp3",
-   "durationMs": 5630
+   "offsetMs": 2519,
+   "src": "/film/voice/s6/55-ishida-of-course-but-this-is-a-repaced-repaced.mp3",
+   "durationMs": 5860
   },
   "ac_vox_54": {
-   "offsetMs": 9308,
-   "src": "/film/voice/s6/55-vera-the-officer-looked-at-the-screen-repaced.mp3",
-   "durationMs": 4625
+   "offsetMs": 9209,
+   "src": "/film/voice/s6/55-vera-the-officer-looked-at-the-screen-repaced-repaced.mp3",
+   "durationMs": 4756
   },
   "ac_vox_55": {
-   "offsetMs": 15178,
-   "src": "/film/voice/s6/55-ishida-nothing-is-wrong-we-just-like-repaced.mp3",
-   "durationMs": 3970
+   "offsetMs": 15179,
+   "src": "/film/voice/s6/55-ishida-nothing-is-wrong-we-just-like-repaced-repaced.mp3",
+   "durationMs": 4080
   },
   "ac_vox_56": {
-   "offsetMs": 319,
-   "src": "/film/voice/s6/321-ishida-name-height-what-she-was-wearing-repaced.mp3",
-   "durationMs": 3570
+   "offsetMs": 610,
+   "src": "/film/voice/s6/321-ishida-name-height-what-she-was-wearing-repaced-repaced.mp3",
+   "durationMs": 3750
   },
   "ac_vox_57": {
    "offsetMs": 1165,
@@ -6777,19 +6778,6 @@
     }
    ]
   },
-  "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-1.mp4": {
-   "shot": "nw_b127",
-   "lines": []
-  },
-  "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-2.mp4": {
-   "shot": "nw_b128",
-   "lines": [
-    {
-     "voice": "/film/voice/s6/321-ishida-name-height-what-she-was-wearing-repaced.mp3",
-     "atMs": 319
-    }
-   ]
-  },
   "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-3.mp4": {
    "shot": "nw_b129",
    "lines": [
@@ -6830,6 +6818,66 @@
     {
      "voice": "/film/voice/s6/322-ishida-gently-i-m-sorry-pause-did-repaced.mp3",
      "atMs": 2728
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-and-vera-you-must-be-cold-1.mp4": {
+   "shot": "nw_b118",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-ishida-and-vera-you-must-be-cold-2.mp4": {
+   "shot": "nw_b119",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-ishida-and-vera-you-must-be-cold-3.mp4": {
+   "shot": "nw_b120",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/54-ishida-gently-you-must-be-cold.mp3",
+     "atMs": 422
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-and-vera-you-must-be-cold-4.mp4": {
+   "shot": "nw_b121",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/54-ishida-gently-you-must-be-cold.mp3",
+     "atMs": -1578
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-and-vera-you-must-be-cold-5.mp4": {
+   "shot": "nw_b122",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/55-vera-coolly-i-speak-japanese-english.mp3",
+     "atMs": 526
+    },
+    {
+     "voice": "/film/voice/s6/55-ishida-of-course-but-this-is-a-repaced-repaced.mp3",
+     "atMs": 2519
+    },
+    {
+     "voice": "/film/voice/s6/55-vera-the-officer-looked-at-the-screen-repaced-repaced.mp3",
+     "atMs": 9209
+    },
+    {
+     "voice": "/film/voice/s6/55-ishida-nothing-is-wrong-we-just-like-repaced-repaced.mp3",
+     "atMs": 15179
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-and-vera-you-must-be-cold-6.mp4": {
+   "shot": "nw_b127",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-ishida-and-vera-you-must-be-cold-7.mp4": {
+   "shot": "nw_b128",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/321-ishida-name-height-what-she-was-wearing-repaced-repaced.mp3",
+     "atMs": 610
     }
    ]
   },
@@ -7970,49 +8018,6 @@
     }
    ]
   },
-  "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-1.mp4": {
-   "shot": "nw_b119",
-   "lines": [
-    {
-     "voice": "/film/voice/s6/54-ishida-gently-you-must-be-cold.mp3",
-     "atMs": 3143
-    }
-   ]
-  },
-  "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-2.mp4": {
-   "shot": "nw_b120",
-   "lines": [
-    {
-     "voice": "/film/voice/s6/54-ishida-gently-you-must-be-cold.mp3",
-     "atMs": -190
-    }
-   ]
-  },
-  "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-3.mp4": {
-   "shot": "nw_b121",
-   "lines": []
-  },
-  "/film/video/festival/lipsync-vera-and-ishida-i-speak-japanese-4.mp4": {
-   "shot": "nw_b122",
-   "lines": [
-    {
-     "voice": "/film/voice/s6/55-vera-coolly-i-speak-japanese-english.mp3",
-     "atMs": 585
-    },
-    {
-     "voice": "/film/voice/s6/55-ishida-of-course-but-this-is-a-repaced.mp3",
-     "atMs": 2728
-    },
-    {
-     "voice": "/film/voice/s6/55-vera-the-officer-looked-at-the-screen-repaced.mp3",
-     "atMs": 9308
-    },
-    {
-     "voice": "/film/voice/s6/55-ishida-nothing-is-wrong-we-just-like-repaced.mp3",
-     "atMs": 15178
-    }
-   ]
-  },
   "/film/video/festival/lipsync-vera-and-ishida-stop-saying-that-1.mp4": {
    "shot": "nw_b163",
    "lines": [
@@ -8695,43 +8700,43 @@
    "captions": [
     {
      "text": "I speak Japanese.",
-     "inFrame": 7,
-     "outFrame": 65,
+     "inFrame": 6,
+     "outFrame": 60,
      "speaker": "VERA",
      "isNarration": false
     },
     {
      "text": "Of course. But this is a difficult thing.",
-     "inFrame": 65,
-     "outFrame": 145,
+     "inFrame": 60,
+     "outFrame": 146,
      "speaker": "ISHIDA",
      "isNarration": false
     },
     {
      "text": "It is easier in your own language.",
-     "inFrame": 145,
-     "outFrame": 210,
+     "inFrame": 146,
+     "outFrame": 211,
      "speaker": "ISHIDA",
      "isNarration": false
     },
     {
      "text": "The officer made a phone call the moment he had my sister's name.",
-     "inFrame": 223,
-     "outFrame": 315,
+     "inFrame": 221,
+     "outFrame": 316,
      "speaker": "VERA",
      "isNarration": false
     },
     {
      "text": "Then you came.",
-     "inFrame": 315,
-     "outFrame": 343,
+     "inFrame": 316,
+     "outFrame": 344,
      "speaker": "VERA",
      "isNarration": false
     },
     {
      "text": "A foreign passport. We like to take care with these things.",
      "inFrame": 369,
-     "outFrame": 481,
+     "outFrame": 461,
      "speaker": "ISHIDA",
      "isNarration": false
     }
@@ -9331,9 +9336,9 @@
   "nw_b526": 264,
   "nw_b1235": 96,
   "nw_b213": 360,
-  "nw_b120": 53,
-  "nw_b121": 59,
-  "nw_b127": 77,
+  "nw_b120": 48,
+  "nw_b121": 76,
+  "nw_b127": 91,
   "nw_b163": 289,
   "nw_b232": 332,
   "nw_b1021": 203,
@@ -9377,9 +9382,13 @@
   "nw_b1722": 50,
   "nw_b1723": 51,
   "nw_b39": 233,
-  "nw_b42": 200
+  "nw_b42": 200,
+  "nw_b119": 73,
+  "nw_b122": 461,
+  "nw_b128": 111
  },
  "lCuts": [
+  "ac_vox_55",
   "ac_vox_656"
  ],
  "clipShotFrames": {
@@ -9408,16 +9417,17 @@
   "nw_b117": 77,
   "nw_b1173": 74,
   "nw_b1178": 161,
+  "nw_b118": 53,
   "nw_b1183": 191,
-  "nw_b119": 80,
+  "nw_b119": 73,
   "nw_b12": 52,
-  "nw_b120": 53,
-  "nw_b121": 59,
-  "nw_b122": 481,
+  "nw_b120": 48,
+  "nw_b121": 76,
+  "nw_b122": 461,
   "nw_b1226": 84,
   "nw_b1235": 96,
-  "nw_b127": 77,
-  "nw_b128": 101,
+  "nw_b127": 91,
+  "nw_b128": 111,
   "nw_b129": 156,
   "nw_b129~fc1": 197,
   "nw_b129~fc2": 190,

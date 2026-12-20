@@ -1,4 +1,4 @@
-# Next session: start here (handoff, 16 Dec 2026)
+# Next session: start here (handoff, 16 Dec 2026; scene 6 updated 20 Dec 2026)
 
 The long session of 12–16 Dec 2026 ended here; the user starts a new one to save credits. Read `CLAUDE.md` first (it
 wins over anything older), then this page. Everything below is merged to `main`.
@@ -50,11 +50,20 @@ wins over anything older), then this page. Everything below is merged to `main`.
    (~39 s), 3 = b151–b151~fc1 (~12 s), 4 = b168 (~20 s).
    - **Done (20 Dec):** the bare side walls `police-interview-night/east.jpg` and `west.jpg` (Route 2 pictures for
      the singles); Vera's "I speak Japanese." re-voiced in English (the user: "do it in english";
-     `docs/festival-fixes.md`); take 1's sheet and prompt (`takes/plans-and-sketches/s6-take1-*`).
-   - **Take 1 was started on 20 Dec 2026** (23,026 credits): flow `MMuM5HN80aDthhroxRJP`, node
-     `s891PCTXgz2bj7uOzwFL`, session `Sxv26tIg3SsWoQeJJr8S`, generation `gu0MmnVfIvPwj2eDe0Dm`. If this note is
-     still here, the take was not yet reviewed or installed: fetch it with `creative_get_generations` (it is paid
-     for; never run the node again).
+     `docs/festival-fixes.md`); **take 1 is in the film** (b118–b128, 38 s, 23,026 credits, generation
+     `gu0MmnVfIvPwj2eDe0Dm`): `lipsync-ishida-and-vera-you-must-be-cold-1` to `-7`, the lines fitted to the take, the
+     shots retimed to its cuts. It fixes b120, b122 and b128; the clips it replaced are in `takes/scene-6-previous/`.
+   - **Takes 2–4 are ready to run, waiting for credits** (take 2's run stopped: the workspace was out of credits;
+     nothing was charged). All on ElevenLabs flow `MMuM5HN80aDthhroxRJP`, wired, prompted and priced:
+     take 2 node `vkrtGi3J41T2lqUt1Cer` (b129–b141~fc1, 39 s, 23,632 credits), take 3 node `vrELnC1PD3Up0WuOpavj`
+     (b151–b151~fc1, 12 s, 7,271), take 4 node `j6b0KxaTORODuHcWY04O` (b168, 20 s, 12,119): 43,022 in all. When the
+     user has added credits, run each node once (`creative_run_flow_nodes`, no `estimate_only`), then review, fit
+     and install it as take 1 was (`scripts/festival/fit-to-take/`, then `install_run_clip.py --any --lipsync`).
+     Sheets, prompts (with each node) and tracks: `takes/plans-and-sketches/s6-take<N>-*`.
+   - **Watch for when fitting:** a line that ends a frame or two past the take's cut is refused by `retimeShots`
+     until it is in `lCuts` (take 1's Ishida line at b122 was); the installer then lays every later piece late.
+     After `merge.py` and before the installer, run
+     `npx vitest run src/core/festival-cut.test.ts -t "never makes a shot shorter"`: it names any refused retime.
 5. **Empty sets** for the 12 most-talked places (Route 2 needs them; `public/film/img/sets/README.md` lists what
    exists and what is still to make).
 

@@ -28,7 +28,7 @@ References:
 [picture: `public/film/img/sets/police-interview-night/east.jpg`] is the same room, empty, looking at its right (east) end: Ishida's chair at the end of the table against the bare east wall, with the edge of the window at the left. Use it for what is behind Ishida in his close shots: only the bare concrete east wall, no window.
 [picture: `public/film/img/cast/nw_vera/coat-head.jpg`] is Vera: a locked reference for her face, her blonde hair with its fringe, her cream roll-neck and her dark charcoal coat. Use it only for her, never for its plain grey studio background.
 [picture: `public/film/img/cast/nw_ishida/suit-head.jpg`] is Ishida: a locked reference for his face, his short grey hair, his charcoal tweed jacket and light grey shirt. Use it only for him, never for its plain grey studio background.
-[track: `lipsync-audio/s6-t1-track-en.mp3`] is the scene's dialogue: Ishida's and Vera's own voices, both in English, over the quiet of the police station at night. Use it as the take's soundtrack exactly as it is, from 0 seconds. Each line is spoken at exactly its time in it, by the person named, with that person's lips moving in sync with every syllable: the lips start moving when the voice starts and close when it stops. Nobody's lips move anywhere else; whoever is not speaking keeps their mouth closed and listens.
+[track: `takes/plans-and-sketches/s6-take1-track.mp3`] is the scene's dialogue: Ishida's and Vera's own voices, both in English, over the quiet of the police station at night. Use it as the take's soundtrack exactly as it is, from 0 seconds. Each line is spoken at exactly its time in it, by the person named, with that person's lips moving in sync with every syllable: the lips start moving when the voice starts and close when it stops. Nobody's lips move anywhere else; whoever is not speaking keeps their mouth closed and listens.
 
 The props: a plain white paper cup of hot tea, which Ishida sets on the table in front of Vera, by her right hand, in Shot 2; from then on it stays there, untouched, a thin curl of steam rising from it. A single printed white form and a blue ballpoint pen, which Ishida carries in with the tea and lays face down on the table in front of himself in Shot 2; in Shot 9 he slides them across to her, and from then on they lie on the table in front of her. The form's printing is small and cannot be read.
 
@@ -47,3 +47,20 @@ Voices: only the two voices in the dialogue track, at its times, both speaking E
 
 Keep both faces, hair and clothes exactly as in the references. Nobody else is in the room. No text anywhere: the form's printing is too small to read. The camera stays still in every shot. All movement is at natural, real-time speed, never sped up.
 ````
+
+## The take (20 Dec 2026)
+
+- Generation `gu0MmnVfIvPwj2eDe0Dm` on flow `MMuM5HN80aDthhroxRJP` (node `s891PCTXgz2bj7uOzwFL`): 38.04 s, 1280x720,
+  24 fps, with sound; 23,026 credits. Installed whole over nw_b118–nw_b128, so the raw take isn't kept twice.
+- **Cuts** at 2.21, 5.25, 7.25, 10.42, 12.67, 18.92, 24.54, 29.62 and 33.42 s (planned 2.2, 5.2, 7.25, 10.45, 12.65,
+  18.9, 24.5, 29.65, 33.4). Bare walls behind both singles, no window; the cup, form, pen and umbrella where the
+  prompt put them; the form slid face up with the pen in shot 9. One slip: in the tea insert her fingers touch the cup.
+- **Lips**, measured against the take's own sound (`lips_by_shot.py`): in step in every speaking shot (Vera 0.87 and
+  0.76, Ishida 0.43, 0.77 and 0.60). The take's sound runs 0.1–0.4 s behind the track it was given (median +0.2 s),
+  so the lines were fitted to the take's sound, not the track.
+- **Fitted** with `scripts/festival/fit-to-take/` (`subphr.py --db -16 --min 3` to split Vera's long line; 35 of 36
+  windows within 40 ms after the fit). The pieces: nw_b118 0–53 frames, nw_b119 53–126, nw_b120 126–174, nw_b121
+  174–250, nw_b122 250–711 (the take's shots 5–8), nw_b127 711–802 (the form), nw_b128 802–913.
+- Ishida's "Nothing is wrong. We just like to take care…" (`ac_vox_55`) ends 1.2 frames past the cut to the form, so
+  it is in `lCuts`; without that, the 461-frame retime of nw_b122 was refused and the installer laid b127 and b128
+  0.83 s late.
