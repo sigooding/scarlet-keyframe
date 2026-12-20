@@ -57,10 +57,12 @@ Keep both faces, hair and clothes exactly as in the references. Nobody else is i
   prompt put them; the form slid face up with the pen in shot 9. One slip: in the tea insert her fingers touch the cup.
 - **Lips**, measured against the take's own sound (`lips_by_shot.py`): in step in every speaking shot (Vera 0.87 and
   0.76, Ishida 0.43, 0.77 and 0.60). The take's sound runs 0.1–0.4 s behind the track it was given (median +0.2 s),
-  so the lines were fitted to the take's sound, not the track.
+  so the lines were fitted to the take's sound, not the track. Against the film's own mix (after the fit) the same: in
+  step in every speaking shot. Shot 3 alone reads "lips early by 1.33 s": Ishida's mouth is open at the cut (5.25 s)
+  and closes over 0.4 s before "You must be cold." (about 5.9–6.9 s), which his lips do form, on time.
 - **Fitted** with `scripts/festival/fit-to-take/` (`subphr.py --db -16 --min 3` to split Vera's long line; 35 of 36
   windows within 40 ms after the fit). The pieces: nw_b118 0–53 frames, nw_b119 53–126, nw_b120 126–174, nw_b121
   174–250, nw_b122 250–711 (the take's shots 5–8), nw_b127 711–802 (the form), nw_b128 802–913.
-- Ishida's "Nothing is wrong. We just like to take care…" (`ac_vox_55`) ends 1.2 frames past the cut to the form, so
+- Ishida's "A foreign passport. We like to take care with these things." (`ac_vox_55`) ends 1.2 frames past the cut to the form, so
   it is in `lCuts`; without that, the 461-frame retime of nw_b122 was refused and the installer laid b127 and b128
   0.83 s late.
