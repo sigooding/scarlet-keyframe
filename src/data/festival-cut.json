@@ -4934,6 +4934,18 @@
    "fadeOutMs": 1500,
    "loop": false,
    "maxMs": 5000
+  },
+  {
+   "id": "fc_sfx_35",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/tea-cup-down.mp3",
+   "anchorId": "nw_b119",
+   "gain": 1.23,
+   "fileMs": 209,
+   "offsetMs": 947,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
   }
  ],
  "ambience": [

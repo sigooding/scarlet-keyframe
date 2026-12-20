@@ -66,3 +66,10 @@ Keep both faces, hair and clothes exactly as in the references. Nobody else is i
 - Ishida's "A foreign passport. We like to take care with these things." (`ac_vox_55`) ends 1.2 frames past the cut to the form, so
   it is in `lCuts`; without that, the 461-frame retime of nw_b122 was refused and the installer laid b127 and b128
   0.83 s late.
+- **The cup** (the user, 20 Dec 2026: "we have cup sound on original can we just add a cup sound. and keep the films
+  original mix"): the take's own sound of the cup being set down is now in the film, and nothing else in the film's mix changed.
+  - The click is at 3.174 s, frame 76, when the cup comes to rest on the table.
+  - The file is `public/film/sfx/festival/tea-cup-down.mp3`: 0.16 s cut from the take at 3.155–3.315 s, with a 3 ms fade
+    in and an 80 ms fade out.
+  - It is `fc_sfx_35`, on nw_b119 at 947 ms, gain 1.23. That puts it 1 dB under "You must be cold.", as in the take.
+  - The rest of the take's sound is not used.

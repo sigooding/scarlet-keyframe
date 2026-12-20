@@ -31,6 +31,12 @@ One HappyWan take covers one dialogue exchange or a run of consecutive shots, wh
 - **Render time:** 15 s took about 15 minutes; 21 s or less has always finished (8–20 min). 30 s about 23 min; 33 s about 28 min; the inn's 44 s take A finished in about 13.
 - **Take up to 45 s (the model's maximum).** The user (14 Dec 2026): "45s for happy wan" — use the full length when an exchange needs it rather than splitting it. Some long tries did time out ("Timed out while processing" after 30–35 min: two 45 s tries of scene 98 and the inn's 38 s call), so if one times out, split the exchange where one speaker hands over to the other. The user thinks the model is slow because it is new and busy.
 - **Sound** is free on HappyWan (`generate_audio: true`). It follows the track, but it is the model's own copy of it: words land 0 to 3.1 s from the track's times and a line can come out shorter or re-voiced. That's why the lines are fitted to the take afterwards.
+- **A take's own effects can go into the film.** The film keeps its own mix (the take plays muted), but a sound the take gets right can be lifted out on its own. The user, 20 Dec 2026, on scene 6 take 1's cup: "we have cup sound on original can we just add a cup sound. and keep the films original mix". To lift one:
+  - cut a short piece of the raw take around the sound (3 ms fade in, a short fade out) and save it in `public/film/sfx/festival/`;
+  - add it as an `sfx` entry on the shot where it happens, with `offsetMs` = its time in the take minus that shot's start in the take;
+  - set `gain` so it sits against the nearest line as it did in the take.
+
+  The cup: `tea-cup-down.mp3`, `fc_sfx_35` on nw_b119 (`takes/plans-and-sketches/s6-take1-prompt.md`). Noise reduction (`afftdn`) didn't help: it hardly lowered the room under the click, and it moved the sound 25 ms late.
 
 ## Route 2: empty sets + cast heads (the default references)
 
