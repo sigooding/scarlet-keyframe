@@ -89,9 +89,9 @@ Not a review note: the rebuilt 3D room (`scripts/festival/greybox/s6.js`) checke
 | --- | --- | --- | --- |
 | nw_b120 | `lipsync-vera-and-ishida-i-speak-japanese-2.mp4` (picture 54) | the window on Ishida's right. **Remade 20 Dec 2026 (take 1).** | C |
 | nw_b129~fc1 | `lipsync-ishida-and-vera-you-grew-up-here-4.mp4` | the window on Ishida's right | C |
-| nw_b151 | `57-he-waits.jpg` | the window on Ishida's right | C |
-| nw_b151~fc1 | `lipsync-ishida-did-she-mention-kanda-friends-there-work.mp4` | the window on Ishida's right | C |
-| nw_b168 | `408-a-matter-between-criminal-groups-r1.jpg` | over Vera: the window on Ishida's right | D |
+| nw_b151 | `57-he-waits.jpg` | the window on Ishida's right. **Remade 20 Dec 2026 (take 3).** | C |
+| nw_b151~fc1 | `lipsync-ishida-did-she-mention-kanda-friends-there-work.mp4` | the window on Ishida's right. **Remade 20 Dec 2026 (take 3).** | C |
+| nw_b168 | `408-a-matter-between-criminal-groups-r1.jpg` | over Vera: the window on Ishida's right. **Remade 20 Dec 2026 (take 4).** | D |
 | nw_b122 | `lipsync-vera-and-ishida-i-speak-japanese-4.mp4` | the window straight behind Vera (picture 55 has it at her right, as it should be). **Remade 20 Dec 2026 (take 1).** | F |
 | nw_b137, nw_b137~fc2 | `323-the-pen-stops.jpg` | the window straight behind Vera | E |
 | nw_b137~fc1 | `lipsync-vera-she-was-four-she-doesn-t-remember-him.mp4` | the window straight behind Vera | E |
@@ -102,7 +102,8 @@ b120 and b122 are inside one HappyWan take (b119–b122), and b128 and b129~fc1 
 
 **The remake (the user, 16 Dec 2026: "Remake the 10 shots"), in four HappyWan Route 2 takes** (the empty room, its bare west and east walls `police-interview-night/west.jpg` and `east.jpg`, the two cast heads; walls and words, no guide video). Each take's sheet, prompt and track are in `takes/plans-and-sketches/s6-take<N>-*`.
 - **Take 1, nw_b118–nw_b128 (38 s): in the film (20 Dec 2026)** as `lipsync-ishida-and-vera-you-must-be-cold-1` to `-7`, fitted to the take (the lines moved to where its sound has them, the shots retimed to its cuts; Ishida's "…We like to take care with these things." plays on two frames over the form insert, an L-cut). It fixes b120, b122 and b128. The clips it replaced are in `takes/scene-6-previous/`.
-- **Takes 2–4: ready on the flow, waiting for credits** (ElevenLabs flow `MMuM5HN80aDthhroxRJP`): take 2, nw_b129–nw_b141~fc1, 39 s, node `vkrtGi3J41T2lqUt1Cer`, 23,632 credits (b129~fc1, b137, b137~fc1, b137~fc2, b141~fc1); take 3, nw_b151–nw_b151~fc1, 12 s, node `vrELnC1PD3Up0WuOpavj`, 7,271 (b151, b151~fc1); take 4, nw_b168, 20 s, node `j6b0KxaTORODuHcWY04O`, 12,119 (b168). Until then those shots play as before. Take 2's first run stopped because the workspace was out of credits (nothing was charged).
+- **Takes 3 and 4: in the film (20 Dec 2026).** Take 3 (nw_b151, 12 s) as `lipsync-ishida-and-vera-did-she-ever-speak-of-your-family-1` to `-3`: Ishida mouthed Vera's off-screen "No.", so the film cuts to 20 frames of her from take 1 there (the user: "maybe it can just cut to her listening"; `takes/plans-and-sketches/s6-take3-prompt.md`). Take 4 (nw_b168, 20 s) as `lipsync-ishida-and-vera-two-separate-things-1`.
+- **Take 2 (nw_b129–nw_b141~fc1) timed out** at 39 s ("Timed out while processing", node `vkrtGi3J41T2lqUt1Cer`). It was split at its middle cut, where Ishida hands over to Vera: take 2a (shots 1–3, nw_b129–nw_b129~fc2, 23 s, node `S6mx0L94VtosgQ1twXt0`, 13,937 credits) and take 2b (shots 4–6, nw_b137–nw_b141~fc1, 17 s, node `goVdKfweUW0pmP7470GM`, 10,301), both run 20 Dec 2026. Their tracks leave the off-screen speaker out of each single (`s6-take2a-track.mp3`, `s6-take2b-track.mp3`). Until they are in, those shots play as before.
 
 **Vera's "I speak Japanese." is now spoken in English** (the user, 20 Dec 2026: "do it in english"). The film's voice said it in Japanese (日本語は話せます, "Nihongo wa hanasemasu"). The new line is `/film/voice/s6/55-vera-coolly-i-speak-japanese-english.mp3`, in her saved voice `4Rn2L1CRjYh93G56jNXI` ("Vera", eleven_v4, "[coolly] I speak Japanese.", −19.8 LUFS against the film's −19, so no gain fix). It replaces the Japanese file in `clipPatches.ac_vox_52`. Take 1 (20 Dec 2026) was made with it, so it now sits where the take's own sound has it (0.53 s into nw_b122), with its lip-sync timing. The subtitle was already English and is unchanged. The Japanese files stay in the repository.
 
