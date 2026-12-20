@@ -449,6 +449,12 @@
   "frames": 196,
   "lastMoving": 191
  },
+ "/film/video/festival/lipsync-ishida-and-vera-two-separate-things-1.mp4": {
+  "bytes": 6415831,
+  "fps": 24,
+  "frames": 481,
+  "lastMoving": 480
+ },
  "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-3.mp4": {
   "bytes": 1903189,
   "fps": 24,
@@ -515,11 +521,17 @@
   "frames": 206,
   "lastMoving": 201
  },
- "/film/video/festival/lipsync-ishida-did-she-mention-kanda-friends-there-work.mp4": {
-  "bytes": 835261,
-  "fps": 25,
-  "frames": 89,
-  "lastMoving": 87
+ "/film/video/festival/lipsync-ishida-did-she-ever-speak-of-your-family-1.mp4": {
+  "bytes": 2721075,
+  "fps": 24,
+  "frames": 195,
+  "lastMoving": 194
+ },
+ "/film/video/festival/lipsync-ishida-did-she-ever-speak-of-your-family-2.mp4": {
+  "bytes": 1361085,
+  "fps": 24,
+  "frames": 104,
+  "lastMoving": 103
  },
  "/film/video/festival/lipsync-ishida-first-flowers.mp4": {
   "bytes": 5968471,

@@ -4505,7 +4505,8 @@
   "nw_b24": "/film/video/festival/s1-sakai-no-stay-there-1.mp4",
   "nw_b1722": "/film/video/festival/s1-the-old-man-refuses-5.mp4",
   "nw_b1723": "/film/video/festival/s1-the-old-man-refuses-6.mp4",
-  "nw_b118": "/film/video/festival/lipsync-ishida-and-vera-you-must-be-cold-1.mp4"
+  "nw_b118": "/film/video/festival/lipsync-ishida-and-vera-you-must-be-cold-1.mp4",
+  "nw_b168": "/film/video/festival/lipsync-ishida-and-vera-two-separate-things-1.mp4"
  },
  "sfx": [
   {
@@ -5287,6 +5288,18 @@
   },
   "ac_vox_16": {
    "offsetMs": 3769
+  },
+  "ac_vox_73": {
+   "offsetMs": 6333
+  },
+  "ac_vox_85": {
+   "offsetMs": 500
+  },
+  "ac_vox_86": {
+   "offsetMs": 15133
+  },
+  "ac_vox_87": {
+   "offsetMs": 16333
   }
  },
  "voiceGainDb": {
@@ -5826,9 +5839,15 @@
    "beatId": "nw_b151",
    "cuts": [
     {
+     "from": 0,
+     "to": 183,
+     "picture": "video:/film/video/festival/lipsync-ishida-did-she-ever-speak-of-your-family-1.mp4",
+     "text": "Ishida waits, kindly, as if he knows there is more. She doesn't give it."
+    },
+    {
      "from": 183,
      "to": 275,
-     "picture": "video:/film/video/festival/lipsync-ishida-did-she-mention-kanda-friends-there-work.mp4",
+     "picture": "video:/film/video/festival/lipsync-ishida-did-she-ever-speak-of-your-family-2.mp4",
      "text": "Ishida: Did she mention Kanda? Friends there? Work?"
     }
    ]
@@ -6790,6 +6809,27 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-ishida-and-vera-two-separate-things-1.mp4": {
+   "shot": "nw_b168",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/59-ishida-what-i-know-is-that-two.mp3",
+     "atMs": 500
+    },
+    {
+     "voice": "/film/voice/s6/60-vera-may-be.mp3",
+     "atMs": 15133
+    },
+    {
+     "voice": "/film/voice/s6/60-ishida-may-be.mp3",
+     "atMs": 16333
+    },
+    {
+     "voice": "/film/voice/s6/61-vera-low-controlled-she-is-my-sister.mp3",
+     "atMs": 19842
+    }
+   ]
+  },
   "/film/video/festival/lipsync-ishida-and-vera-you-grew-up-here-3.mp4": {
    "shot": "nw_b129",
    "lines": [
@@ -6902,7 +6942,16 @@
     }
    ]
   },
-  "/film/video/festival/lipsync-ishida-did-she-mention-kanda-friends-there-work.mp4": {
+  "/film/video/festival/lipsync-ishida-did-she-ever-speak-of-your-family-1.mp4": {
+   "shot": "nw_b151",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/57-ishida-did-she-ever-speak-of-your.mp3",
+     "atMs": 1750
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-did-she-ever-speak-of-your-family-2.mp4": {
    "shot": "nw_b151~fc1",
    "lines": [
     {
@@ -9338,6 +9387,45 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b168": {
+   "captions": [
+    {
+     "text": "What I know is that two men were killed in Kanda,",
+     "inFrame": 12,
+     "outFrame": 84,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    },
+    {
+     "text": "and that it is a matter between criminal groups.",
+     "inFrame": 84,
+     "outFrame": 160,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    },
+    {
+     "text": "And that your sister is a young woman who has not called her sister for three days.",
+     "inFrame": 160,
+     "outFrame": 285,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    },
+    {
+     "text": "Those may be two separate things.",
+     "inFrame": 285,
+     "outFrame": 340,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    },
+    {
+     "text": "May be.",
+     "inFrame": 368,
+     "outFrame": 431,
+     "speaker": "VERA",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
@@ -9397,7 +9485,8 @@
   "nw_b42": 200,
   "nw_b119": 73,
   "nw_b122": 461,
-  "nw_b128": 111
+  "nw_b128": 111,
+  "nw_b168": 481
  },
  "lCuts": [
   "ac_vox_55",
@@ -9466,6 +9555,7 @@
   "nw_b1469~fc1": 76,
   "nw_b1497": 142,
   "nw_b15": 71,
+  "nw_b151": 183,
   "nw_b151~fc1": 92,
   "nw_b155": 106,
   "nw_b1558": 94,
@@ -9481,6 +9571,7 @@
   "nw_b1662": 46,
   "nw_b167": 85,
   "nw_b1675": 157,
+  "nw_b168": 481,
   "nw_b1687": 304,
   "nw_b17": 72,
   "nw_b1706": 177,
