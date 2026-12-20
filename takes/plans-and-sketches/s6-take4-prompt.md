@@ -41,3 +41,22 @@ Voices: only the two voices in the dialogue track, at its times, both speaking E
 
 Keep both faces, hair and clothes exactly as in the references. Nobody else is in the room. No text anywhere. The camera stays still in every shot. All movement is at natural, real-time speed, never sped up.
 ````
+
+## The take (20 Dec 2026)
+
+- **The generation:** `K1vLsrL83TvPBjtpJzbJ` on flow `MMuM5HN80aDthhroxRJP` (node `j6b0KxaTORODuHcWY04O`). It is 20.04 s,
+  1280x720, 24 fps, with sound, and cost 12,119 credits. It took about 5.5 minutes.
+- **Cuts** at 14.42 and 16.12 s (planned 14.4 and 16.1).
+- **What it shows:** Ishida against the bare east wall, then Vera against the bare west wall, then Ishida. From about
+  17 s he takes a folded white tissue from his inside pocket and reaches across. By the end his hand goes out of frame
+  at the lower left, into nw_b173.
+- **Lips:** Ishida's are in step (r 0.63 and 0.96). Vera's "May be" in shot 2 comes 0.33 s after the take's own
+  sound, so her line was fitted to her lips (lag 833 ms in the plan), not to the sound. `slide.py`: 27 of 28 windows
+  are within 40 ms; the one off is that line, on purpose.
+- **Sound:** it kept the track exactly, with every phrase at the track's 0.5 s lead-in.
+- **Fitted** with `scripts/festival/fit-to-take/`:
+  - nw_b168 is retimed from 460 to 481 frames (the whole take), so the cut from the crushed cup now comes 0.5 s before
+    Ishida speaks.
+  - The lines moved: `ac_vox_85` to 500 ms, Vera's `ac_vox_86` to 15,133 ms, `ac_vox_87` to 16,333 ms.
+  - Vera's "She is my sister" (`ac_vox_88`, on nw_b173, starting 0.2 s before its cut) moves with nw_b173.
+- **Installed** whole as `lipsync-ishida-and-vera-two-separate-things-1`.

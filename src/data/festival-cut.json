@@ -5290,7 +5290,7 @@
    "offsetMs": 3769
   },
   "ac_vox_73": {
-   "offsetMs": 6333
+   "offsetMs": 6625
   },
   "ac_vox_85": {
    "offsetMs": 500
@@ -5840,15 +5840,21 @@
    "cuts": [
     {
      "from": 0,
-     "to": 183,
-     "picture": "video:/film/video/festival/lipsync-ishida-did-she-ever-speak-of-your-family-1.mp4",
-     "text": "Ishida waits, kindly, as if he knows there is more. She doesn't give it."
+     "to": 148,
+     "picture": "video:/film/video/festival/lipsync-ishida-and-vera-did-she-ever-speak-of-your-family-1.mp4",
+     "text": "Ishida: Did she ever speak of your family? Anything she had been thinking about?"
     },
     {
-     "from": 183,
+     "from": 148,
+     "to": 168,
+     "picture": "video:/film/video/festival/lipsync-ishida-and-vera-did-she-ever-speak-of-your-family-2.mp4",
+     "text": "Vera: No."
+    },
+    {
+     "from": 168,
      "to": 275,
-     "picture": "video:/film/video/festival/lipsync-ishida-did-she-ever-speak-of-your-family-2.mp4",
-     "text": "Ishida: Did she mention Kanda? Friends there? Work?"
+     "picture": "video:/film/video/festival/lipsync-ishida-and-vera-did-she-ever-speak-of-your-family-3.mp4",
+     "text": "Ishida waits, kindly, as if he knows there is more. She doesn't give it. Ishida: Did she mention Kanda? Friends there? Work?"
     }
    ]
   },
@@ -6809,6 +6815,37 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-ishida-and-vera-did-she-ever-speak-of-your-family-1.mp4": {
+   "shot": "nw_b151",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/57-ishida-did-she-ever-speak-of-your.mp3",
+     "atMs": 1750
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-and-vera-did-she-ever-speak-of-your-family-2.mp4": {
+   "shot": "nw_b151~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/57-vera-no.mp3",
+     "atMs": 458
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-and-vera-did-she-ever-speak-of-your-family-3.mp4": {
+   "shot": "nw_b151~fc2",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/57-vera-no.mp3",
+     "atMs": -375
+    },
+    {
+     "voice": "/film/voice/s6/58-ishida-did-she-ever-mention-kanda-friends.mp3",
+     "atMs": 625
+    }
+   ]
+  },
   "/film/video/festival/lipsync-ishida-and-vera-two-separate-things-1.mp4": {
    "shot": "nw_b168",
    "lines": [
@@ -6939,24 +6976,6 @@
     {
      "voice": "/film/voice/s23/199-ishida-because-you-ll-find-out-anyway.mp3",
      "atMs": 1342
-    }
-   ]
-  },
-  "/film/video/festival/lipsync-ishida-did-she-ever-speak-of-your-family-1.mp4": {
-   "shot": "nw_b151",
-   "lines": [
-    {
-     "voice": "/film/voice/s6/57-ishida-did-she-ever-speak-of-your.mp3",
-     "atMs": 1750
-    }
-   ]
-  },
-  "/film/video/festival/lipsync-ishida-did-she-ever-speak-of-your-family-2.mp4": {
-   "shot": "nw_b151~fc1",
-   "lines": [
-    {
-     "voice": "/film/voice/s6/58-ishida-did-she-ever-mention-kanda-friends.mp3",
-     "atMs": 0
     }
    ]
   },
@@ -9426,6 +9445,38 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b151": {
+   "captions": [
+    {
+     "text": "Did she ever speak of your family?",
+     "inFrame": 42,
+     "outFrame": 95,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    },
+    {
+     "text": "Anything she had been thinking about?",
+     "inFrame": 95,
+     "outFrame": 159,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    },
+    {
+     "text": "No.",
+     "inFrame": 159,
+     "outFrame": 183,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "Did she mention Kanda? Friends there? Work?",
+     "inFrame": 183,
+     "outFrame": 275,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
@@ -9555,8 +9606,9 @@
   "nw_b1469~fc1": 76,
   "nw_b1497": 142,
   "nw_b15": 71,
-  "nw_b151": 183,
-  "nw_b151~fc1": 92,
+  "nw_b151": 148,
+  "nw_b151~fc1": 20,
+  "nw_b151~fc2": 107,
   "nw_b155": 106,
   "nw_b1558": 94,
   "nw_b1567": 161,

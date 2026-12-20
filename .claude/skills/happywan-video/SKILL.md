@@ -37,6 +37,9 @@ One HappyWan take covers one dialogue exchange or a run of consecutive shots, wh
   - set `gain` so it sits against the nearest line as it did in the take.
 
   The cup: `tea-cup-down.mp3`, `fc_sfx_35` on nw_b119 (`takes/plans-and-sketches/s6-take1-prompt.md`). Noise reduction (`afftdn`) didn't help: it hardly lowered the room under the click, and it moved the sound 25 ms late.
+- **In a single, keep the off-screen voice out of the track** (20 Dec 2026). HappyWan puts any voice in the track on the face it shows, whatever the prompt says: in scene 6 take 3, Ishida's single, he mouthed Vera's off-screen "No." (the user: "in first clip there he says veras line "no""). The whole-take lip check still read "in step", because `lips_by_shot.py` can't tell whose voice it is: look with `--show` wherever someone speaks off screen.
+  - So for any shot that shows one face while the other person speaks, swap the off-screen lines in the track for the room's own tone (crossfade a quiet stretch of the same track over them; times stay put), and say in the prompt that the other person speaks off screen, unheard, while the face on screen keeps its mouth closed. The film's own voices still play those lines. Two-shots keep both voices. Scene 6's takes 2a and 2b were made this way (`takes/plans-and-sketches/s6-take2a-track.mp3`, `s6-take2b-track.mp3`).
+  - If a take already has it, cut to the listener rather than remaking it (the user: "maybe it can just cut to her listening"). Scene 6's nw_b151 now cuts to 20 frames of Vera from take 1: she listens, then her mouth opens on the "No." (moved 7 frames to meet it), and the cut back to Ishida comes after his mouth has closed. No credits spent (`takes/plans-and-sketches/s6-take3-prompt.md`).
 
 ## Route 2: empty sets + cast heads (the default references)
 
