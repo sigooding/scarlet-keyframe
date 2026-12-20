@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vera's Full Apartment (3F, Unit 302) — 3D Set Viewer</title>
+<style>
+  :root { --bg: rgba(12,15,20,0.90); --panel: rgba(24,28,34,0.92); --border: #44423a; --ink: #f0ece4; --muted: #a8a090; --gold: #f2c266; --cyan: #72d6e8; --green: #6cce86; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #0c1016; color: var(--ink); font-family: system-ui, -apple-system, sans-serif; font-size: 12px; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #ui { position: fixed; top: 10px; left: 10px; width: 312px; max-height: calc(100vh - 20px); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; z-index: 10; backdrop-filter: blur(8px); display: flex; flex-direction: column; }
+  #ui.collapsed #body { display: none; }
+  #head { display: flex; justify-content: space-between; align-items: center; padding: 8px 11px; border-bottom: 1px solid var(--gold); cursor: pointer; flex-shrink: 0; }
+  #head h1 { margin: 0; font-size: 12.6px; color: var(--gold); letter-spacing: 0.02em; }
+  #head span { display: block; font-size: 9.8px; color: var(--muted); }
+  #body { padding: 8px 10px 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; }
+  .sec { font-size: 9.2px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); border-bottom: 1px solid #34322a; padding-bottom: 2px; margin-bottom: 3px; }
+  .grid { display: grid; gap: 3px; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: repeat(3,1fr); }
+  .g4 { grid-template-columns: repeat(4,1fr); }
+  .g6 { grid-template-columns: repeat(6,1fr); }
+  button.chip { background: var(--panel); color: var(--ink); border: 1px solid var(--border); border-radius: 5px; padding: 4px 5px; font-size: 9.8px; font-weight: 600; cursor: pointer; text-align: center; }
+  button.chip:hover { border-color: var(--gold); }
+  button.chip.active { background: var(--gold); color: #12100c; border-color: var(--gold); }
+  button.chip.bath.active { background: var(--cyan); border-color: var(--cyan); }
+  button.chip.ext.active { background: var(--green); border-color: var(--green); }
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; }
+  label.chk { display: flex; align-items: center; gap: 5px; font-size: 10.2px; cursor: pointer; }
+  label.chk input { accent-color: var(--gold); margin: 0; }
+  .note { font-size: 9.6px; color: var(--muted); line-height: 1.35; background: rgba(16,20,26,0.7); border: 1px solid #2e3238; border-radius: 6px; padding: 5px 7px; }
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  a.lnk { display: block; text-align: center; text-decoration: none; color: var(--cyan); border: 1px solid #2d4c5c; border-radius: 5px; padding: 4px 5px; font-size: 10px; font-weight: 600; }
+  a.lnk:hover { background: rgba(114,214,232,0.12); }
+  #hud { position: fixed; bottom: 10px; right: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 10.5px; color: var(--muted); }
+  #hud b { color: var(--gold); }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="ui">
+  <div id="head"><div><h1>VERA'S APARTMENT (3F)</h1><span>Unit 302 · s3–4, s36, s52–53, s65, s76, s78–79 · True N</span></div><button id="tbtn" class="chip">-</button></div>
+  <div id="body">
+    <div><div class="sec">Quick Overviews</div><div class="grid g4">
+      <button class="chip active" data-ov="sw">SW Cut</button>
+      <button class="chip" data-ov="se">SE Bath</button>
+      <button class="chip" data-ov="nw">NW Rev</button>
+      <button class="chip ext" data-ov="ext">4F Block</button>
+    </div></div>
+    <div><div class="sec">Cameras (V1–V12)</div><div class="grid g6" id="cams"></div></div>
+    <div><div class="sec">Scene Blocking (11 Stages)</div><div class="grid g2" id="blocks"></div></div>
+    <div><div class="sec">CRT TV &amp; Lighting</div>
+      <div class="grid g4" style="margin-bottom:3px">
+        <button class="chip active" data-tv="weather">Weather</button>
+        <button class="chip" data-tv="news">News</button>
+        <button class="chip" data-tv="static">Static</button>
+        <button class="chip" data-tv="off">Off</button>
+      </div>
+      <div class="grid g4">
+        <button class="chip active" data-lt="dusk">Dusk</button>
+        <button class="chip" data-lt="night">Night</button>
+        <button class="chip" data-lt="dawn">Dawn</button>
+        <button class="chip" data-lt="plan">Plan</button>
+      </div>
+    </div>
+    <div><div class="sec">Doors, Props &amp; Structure</div><div class="checks">
+      <label class="chk"><input type="checkbox" id="v-roof"> Ceiling</label>
+      <label class="chk"><input type="checkbox" id="v-west"> West Wall</label>
+      <label class="chk"><input type="checkbox" id="v-south"> South Wall</label>
+      <label class="chk"><input type="checkbox" id="v-north" checked> North Window</label>
+      <label class="chk"><input type="checkbox" id="v-east" checked> East Walkway</label>
+      <label class="chk"><input type="checkbox" id="v-ext"> 4F Exterior</label>
+      <label class="chk"><input type="checkbox" id="v-umb" checked> Blue Umbrella</label>
+      <label class="chk"><input type="checkbox" id="v-bed"> Sofa-Bed Out</label>
+      <label class="chk"><input type="checkbox" id="v-open"> Entry Door</label>
+      <label class="chk"><input type="checkbox" id="v-bath"> Bath Door</label>
+      <label class="chk"><input type="checkbox" id="v-train" checked> Chuo Train</label>
+      <label class="chk"><input type="checkbox" id="v-rain" checked> Rain Streaks</label>
+      <label class="chk"><input type="checkbox" id="v-502"> Plaque 502</label>
+    </div></div>
+    <div class="note"><b>Canon note:</b> 3F 1K studio (4.40 x 6.40 m, single main room w/ pull-out sofa-bed — no separate bedroom) mounted at Tokyo world (-10.80, 5.80, -52.80). Bathroom L/R fixed per s53/219 (Vera L, Jack R). Toggle "Sofa-Bed Out" (s36/s65/s76) or "Plaque 502" (s52/541 drift).</div>
+    <div class="links">
+      <a class="lnk" href="world-view.html">Tokyo World Map</a>
+      <a class="lnk" href="boso-view.html">Boso Coast Map</a>
+      <a class="lnk" href="inn-view.html">Roadside Inn</a>
+      <a class="lnk" href="kaneko-new-view.html">Kaneko's New</a>
+    </div>
+  </div>
+</div>
+<div id="hud"><b>SW Cutaway</b> — Vera's Full 3F Apartment (Drag orbit · Scroll zoom · Right-drag pan)</div>
+<script type="module">
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+await import('./vera.js');
+const V = window.GB._viewer;
+const { renderer, scene, cam, CAMS, BLOCKS } = V;
+const resize = () => { renderer.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); };
+addEventListener('resize', resize); resize();
+const ctl = new OrbitControls(cam, renderer.domElement); ctl.enableDamping = true;
+const el = (id) => document.getElementById(id);
+
+const syncVis = () => V.applyVis({
+  showRoof: el('v-roof').checked, showWest: el('v-west').checked,
+  showSouth: el('v-south').checked, showNorth: el('v-north').checked,
+  showEast: el('v-east').checked, showExt: el('v-ext').checked,
+});
+['v-roof','v-west','v-south','v-north','v-east','v-ext'].forEach((id) => el(id).onchange = syncVis);
+el('v-umb').onchange = (e) => V.setState({ umb: e.target.checked });
+el('v-bed').onchange = (e) => V.setState({ bedOut: e.target.checked });
+el('v-open').onchange = (e) => V.setState({ door: e.target.checked ? -1.42 : 0 });
+el('v-bath').onchange = (e) => V.setState({ bathDoor: e.target.checked ? 1.62 : 0 });
+el('v-train').onchange = (e) => V.setState({ train: e.target.checked });
+el('v-rain').onchange = (e) => V.setState({ rain: e.target.checked });
+el('v-502').onchange = (e) => V.setState({ plaque: e.target.checked ? '502' : '302' });
+
+const clearActive = () => {
+  document.querySelectorAll('#cams .chip, [data-ov]').forEach((b) => b.classList.remove('active'));
+};
+const syncUI = (bl) => {
+  el('v-umb').checked = !!bl.umb;
+  el('v-bed').checked = !!bl.bedOut;
+  el('v-open').checked = Math.abs(bl.door || 0) > 0.1;
+  el('v-bath').checked = Math.abs(bl.bathDoor || 0) > 0.1;
+  document.querySelectorAll('[data-tv]').forEach((x) => x.classList.toggle('active', x.dataset.tv === bl.tv));
+  document.querySelectorAll('[data-lt]').forEach((x) => x.classList.toggle('active', x.dataset.lt === bl.light));
+};
+
+const OVS = {
+  sw: { pos: [-7.8, 7.6, 5.2], target: [-0.8, 0.8, -0.3], mm: 28, vis: [0,0,0,1,1,0], label: 'SW Cutaway — Main Room & Walk' },
+  se: { pos: [6.0, 6.2, 6.6], target: [-0.3, 0.7, 1.4], mm: 30, vis: [0,1,0,1,0,0], label: 'SE Cutaway — Bathroom (s53 L/R)' },
+  nw: { pos: [-7.2, 6.4, -6.6], target: [-0.4, 0.8, 0.9], mm: 28, vis: [0,0,1,0,1,0], label: 'NW Reverse Cutaway — Kitchen & Bath' },
+  ext: { pos: [6.4, 3.8, 19.6], target: [-2.2, 0.4, 0.0], mm: 24, vis: [1,1,1,1,1,1], label: 'Full 4F Showa Block & Chuo Viaduct' },
+};
+const goOv = (key) => {
+  const o = OVS[key]; if (!o) return;
+  const [r, w, s, n, e, x] = o.vis;
+  el('v-roof').checked = !!r; el('v-west').checked = !!w; el('v-south').checked = !!s;
+  el('v-north').checked = !!n; el('v-east').checked = !!e; el('v-ext').checked = !!x;
+  V.mirGrp.visible = true;
+  if (key === 'ext') V.setLight('ext');
+  else if (V.state.light === 'ext') V.setLight('dusk');
+  syncVis();
+  cam.fov = V.lensFov(o.mm); cam.updateProjectionMatrix();
+  cam.position.set(...o.pos); ctl.target.set(...o.target); ctl.update();
+  clearActive();
+  document.querySelector(`[data-ov="${key}"]`)?.classList.add('active');
+  el('hud').innerHTML = `<b>${o.label}</b> (Drag orbit · Scroll zoom · Right-drag pan)`;
+};
+
+const goCam = (c) => {
+  el('v-roof').checked = true; el('v-west').checked = true; el('v-south').checked = true;
+  el('v-north').checked = true; el('v-east').checked = true; el('v-ext').checked = !!c.ext;
+  V.mirGrp.visible = c.id !== 'V8';
+  syncVis();
+  cam.fov = V.lensFov(c.mm); cam.updateProjectionMatrix();
+  cam.position.set(...c.pos); ctl.target.set(...c.target); ctl.update();
+  clearActive();
+  document.querySelector(`#cams .chip[data-id="${c.id}"]`)?.classList.add('active');
+  el('hud').innerHTML = `<b>${c.id}</b> — ${c.name} (${c.mm} mm)`;
+};
+
+document.querySelectorAll('[data-ov]').forEach((b) => b.onclick = () => goOv(b.dataset.ov));
+CAMS.forEach((c) => {
+  const b = document.createElement('button');
+  b.className = 'chip' + (['V5','V6'].includes(c.id) ? ' bath' : ['V4','V9','V11','V12'].includes(c.id) ? ' ext' : '');
+  b.dataset.id = c.id; b.textContent = c.id; b.title = `${c.name} (${c.mm} mm)`;
+  b.onclick = () => goCam(c);
+  el('cams').appendChild(b);
+});
+BLOCKS.forEach((bl, i) => {
+  const b = document.createElement('button');
+  b.className = 'chip' + (i === 1 ? ' active' : '');
+  b.textContent = bl.name;
+  b.onclick = () => {
+    V.placeBlock(bl); syncUI(bl);
+    document.querySelectorAll('#blocks .chip').forEach((x, j) => x.classList.toggle('active', i === j));
+  };
+  el('blocks').appendChild(b);
+});
+document.querySelectorAll('[data-tv]').forEach((b) => b.onclick = () => {
+  V.setState({ tv: b.dataset.tv });
+  document.querySelectorAll('[data-tv]').forEach((x) => x.classList.toggle('active', x === b));
+});
+document.querySelectorAll('[data-lt]').forEach((b) => b.onclick = () => {
+  V.setLight(b.dataset.lt);
+  document.querySelectorAll('[data-lt]').forEach((x) => x.classList.toggle('active', x === b));
+});
+el('head').onclick = () => {
+  const u = el('ui'); u.classList.toggle('collapsed');
+  el('tbtn').textContent = u.classList.contains('collapsed') ? '+' : '-';
+};
+
+// Restore mirror visibility when user orbits away manually
+ctl.addEventListener('start', () => { V.mirGrp.visible = true; });
+syncUI(BLOCKS[1]);
+goOv('sw');
+(function loop() { requestAnimationFrame(loop); ctl.update(); renderer.render(scene, cam); })();
+</script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nobody's Witness — Unified 3D Boso Coast Map (s28–s50)</title>
+<style>
+  :root {
+    --bg: rgba(9, 14, 20, 0.90);
+    --panel: rgba(18, 26, 34, 0.92);
+    --border: #33444f;
+    --ink: #e8eef2;
+    --muted: #96a8b2;
+    --gold: #f2c666;
+    --cyan: #6ee2f0;
+    --pink: #ff74b8;
+    --red: #ff525c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #060b10; color: var(--ink); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 12px; }
+  canvas { display: block; width: 100vw; height: 100vh; outline: none; }
+
+  #ui {
+    position: fixed; top: 10px; left: 10px; width: 320px; max-height: calc(100vh - 20px);
+    display: flex; flex-direction: column;
+    background: var(--bg); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.65); overflow: hidden; z-index: 20;
+  }
+  #ui.collapsed #ui-body { display: none; }
+  #ui-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 11px; background: rgba(6,10,15,0.96); border-bottom: 1px solid var(--gold);
+    cursor: pointer; user-select: none;
+  }
+  #ui-head h1 { margin: 0; font-size: 12.6px; letter-spacing: 0.03em; color: var(--gold); font-weight: 700; }
+  #ui-head span { font-size: 9.6px; color: var(--muted); display: block; margin-top: 1px; }
+  #toggle-btn {
+    background: transparent; border: 1px solid var(--border); color: var(--ink);
+    border-radius: 5px; width: 22px; height: 22px; cursor: pointer; font-weight: 700; line-height: 1;
+  }
+  #ui-body { padding: 7px 10px 9px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; }
+  .sec-title {
+    font-size: 9.2px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 3px; border-bottom: 1px solid #26333c; padding-bottom: 2px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .sec-title.cyan { color: var(--cyan); }
+  .sec-title.red { color: var(--red); }
+  .grid { display: grid; gap: 3px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  button.chip {
+    background: var(--panel); color: var(--ink); border: 1px solid var(--border);
+    border-radius: 5px; padding: 4px 3px; font-size: 9.8px; font-weight: 600;
+    cursor: pointer; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  button.chip:hover { border-color: var(--gold); background: #21303b; }
+  button.chip.active { background: var(--gold); color: #101418; border-color: var(--gold); }
+  button.chip.place { border-left: 3px solid var(--pc, var(--gold)); text-align: left; padding-left: 6px; }
+  button.chip.place.active { background: var(--pc, var(--gold)); color: #0b1015; }
+  a.chip-link {
+    display: block; text-decoration: none; background: #14222c; color: var(--cyan);
+    border: 1px solid #2d4c5c; border-radius: 5px; padding: 4px 6px; font-size: 10px; font-weight: 600; text-align: center;
+  }
+  a.chip-link:hover { border-color: var(--cyan); background: #1b303e; }
+
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+  label.chk { display: flex; align-items: center; gap: 4px; cursor: pointer; font-size: 9.9px; color: var(--ink); user-select: none; white-space: nowrap; }
+  label.chk input { accent-color: var(--gold); margin: 0; cursor: pointer; }
+
+  #compass {
+    position: fixed; top: 12px; right: 12px; width: 48px; height: 48px; z-index: 15;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; pointer-events: none;
+  }
+  #compass-needle { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 18px solid var(--red); transform-origin: 50% 75%; }
+  #compass span { position: absolute; top: 2px; font-size: 9px; font-weight: 800; color: var(--gold); }
+
+  #hud {
+    position: fixed; bottom: 10px; right: 10px; z-index: 15;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 10px; font-size: 10.2px; color: var(--muted); max-width: 440px;
+  }
+  #hud b { color: var(--gold); }
+  #hud .sub { font-size: 9.4px; margin-top: 2px; opacity: 0.85; }
+
+  #pins { position: fixed; inset: 0; pointer-events: none; z-index: 10; overflow: hidden; }
+  .pin {
+    position: absolute; transform: translate(-50%, -100%); pointer-events: auto;
+    background: rgba(9, 14, 20, 0.86); border: 1px solid var(--pc, #f2c666); color: #eef4f7;
+    border-radius: 99px; padding: 2px 8px 2px 6px; font-size: 10px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 5px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.55); transition: transform 0.1s ease, background 0.1s ease;
+  }
+  .pin:hover { background: var(--pc, #f2c666); color: #0b1015; transform: translate(-50%, -106%) scale(1.05); }
+  .pin .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pc, #f2c666); flex-shrink: 0; }
+  .pin:hover .dot { background: #0b1015; }
+  .pin .tag { font-size: 8.6px; opacity: 0.78; font-weight: 600; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./node_modules/three/build/three.module.js",
+    "three/addons/": "./node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="pins"></div>
+<div id="compass"><div id="compass-needle"></div><span>N</span></div>
+
+<div id="ui">
+  <div id="ui-head">
+    <div>
+      <h1>BOSO COAST 3D MAP</h1>
+      <span>All s28–s50 + s59 locations · True N · Pacific E</span>
+    </div>
+    <button id="toggle-btn" title="Collapse">–</button>
+  </div>
+  <div id="ui-body">
+    <div>
+      <div class="sec-title">Overview</div>
+      <div class="grid g4">
+        <button class="chip active" data-ov="0">South Hero</button>
+        <button class="chip" data-ov="1">Coast Day</button>
+        <button class="chip" data-ov="2">Inn Raid</button>
+        <button class="chip" data-ov="top">Top-Down</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title cyan">Jump To Place (8) <span id="active-scenes" style="font-weight:500;color:var(--muted)">s28–s50</span></div>
+      <div class="grid g2" id="places-grid"></div>
+    </div>
+
+    <div>
+      <div class="sec-title red">Story Stage &amp; Blocking</div>
+      <div class="grid g2" id="stages-grid"></div>
+    </div>
+
+    <div>
+      <div class="sec-title">Film-Matched Cameras (B1–B8)</div>
+      <div class="grid g4" id="cams-grid"></div>
+    </div>
+
+    <div>
+      <div class="sec-title">Roadside Inn Floor</div>
+      <div class="grid g3">
+        <button class="chip" data-fl="1">1F Lobby/Kit</button>
+        <button class="chip active" data-fl="2">2F Room/Bath</button>
+        <button class="chip" data-fl="0">Both Floors</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Lighting</div>
+      <div class="grid g4">
+        <button class="chip active" data-light="night">Night</button>
+        <button class="chip" data-light="day">Day</button>
+        <button class="chip" data-light="blackout">Blackout</button>
+        <button class="chip" data-light="plan">Plan</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Display</div>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="chk-cut" checked> Roofs Off</label>
+        <label class="chk"><input type="checkbox" id="chk-routes" checked> Story Routes</label>
+        <label class="chk"><input type="checkbox" id="chk-rain" checked> Rain</label>
+        <label class="chk"><input type="checkbox" id="chk-pins" checked> Pin Labels</label>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <a class="chip-link" href="inn-view.html" target="_blank">Roadside Inn ↗</a>
+      <a class="chip-link" href="world-view.html" target="_blank">Tokyo Map ↗</a>
+      <a class="chip-link" href="kaneko-new-view.html" target="_blank">Kaneko's New ↗</a>
+      <button class="chip" id="btn-save">Save PNG</button>
+    </div>
+  </div>
+</div>
+
+<div id="hud">
+  <div id="hud-title"><b>South Hero Cutaway</b> — Fishing Town (E) → Roadside Inn (W)</div>
+  <div class="sub">Drag orbit · Right-drag pan · Scroll zoom · WASD/Arrows move · Q/E up/down · Shift fast</div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const url = new URL('./boso.js', import.meta.url);
+url.search = `?viewer=1&w=${window.innerWidth}&h=${window.innerHeight}`;
+await import(url.href);
+
+const V = window.GB._viewer;
+const { scene, cam, renderer, PLACES, STAGES, LINKS, OVERS, state } = V;
+renderer.setSize(window.innerWidth, window.innerHeight);
+cam.aspect = window.innerWidth / window.innerHeight;
+cam.updateProjectionMatrix();
+
+const controls = new OrbitControls(cam, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.maxDistance = 300;
+controls.minDistance = 1.2;
+controls.maxPolarAngle = Math.PI * 0.495;
+
+// Start in South Hero Cutaway offset slightly west so both inn (W) and coast (E) sit clear of the left sidebar
+V.setStage(3);
+V.setLight('night');
+state.cut = true; state.floor = 2; state.sakaiCut = 'roof';
+V.applyVis();
+cam.position.set(-18, 76, 124);
+controls.target.set(-14, 1, 2);
+controls.update();
+
+const hudTitle = document.getElementById('hud-title');
+const activeScenes = document.getElementById('active-scenes');
+const needle = document.getElementById('compass-needle');
+const pinsEl = document.getElementById('pins');
+let showPins = true;
+
+let fly = null;
+function flyTo(pos, target, fov = 42, dur = 650, label = '') {
+  fly = {
+    t0: performance.now(), dur,
+    p0: cam.position.clone(), p1: new THREE.Vector3(...pos),
+    g0: controls.target.clone(), g1: new THREE.Vector3(...target),
+    f0: cam.fov, f1: fov,
+  };
+  if (label) hudTitle.innerHTML = label;
+}
+controls.addEventListener('start', () => { fly = null; });
+
+function markActive(sel, val, key) {
+  document.querySelectorAll(sel).forEach((b) => b.classList.toggle('active', b.dataset[key] === String(val)));
+}
+function syncChecks() {
+  document.getElementById('chk-cut').checked = state.cut;
+  document.getElementById('chk-routes').checked = state.routes;
+  document.getElementById('chk-rain').checked = state.rain;
+  markActive('[data-fl]', state.floor, 'fl');
+  markActive('[data-light]', state.light, 'light');
+  markActive('[data-st]', state.stage, 'st');
+}
+
+// Places + pins
+const placesGrid = document.getElementById('places-grid');
+const pins = [];
+function selectPlace(p) {
+  activeScenes.textContent = p.scenes;
+  markActive('[data-pl]', p.id, 'pl');
+  document.querySelectorAll('[data-ov],[data-lk]').forEach((x) => x.classList.remove('active'));
+  state.cut = (p.id === 'sakai' || p.id.startsWith('inn-')) && p.id !== 'inn-front' && p.id !== 'inn-yard';
+  state.floor = p.floor || (p.id === 'inn-2f' ? 2 : 0);
+  state.sakaiCut = p.id === 'sakai' ? 'north' : 'roof';
+  V.setStage(p.stage);
+  V.setLight(p.light);
+  V.applyVis();
+  syncChecks();
+  flyTo(p.focus.pos, p.focus.target, p.focus.fov, 650, `<b>${p.name}</b> (${p.scenes}) — ${p.note}`);
+}
+PLACES.forEach((p) => {
+  const b = document.createElement('button');
+  b.className = 'chip place';
+  b.dataset.pl = p.id;
+  b.style.setProperty('--pc', p.color);
+  b.textContent = p.short;
+  b.title = `${p.name} (${p.scenes})`;
+  b.onclick = () => selectPlace(p);
+  placesGrid.appendChild(b);
+
+  const pin = document.createElement('button');
+  pin.className = 'pin';
+  pin.style.setProperty('--pc', p.color);
+  const tag = p.id === 'inn-2f' ? '2F' : p.id.startsWith('inn-l') || p.id.startsWith('inn-k') ? '1F' : '';
+  pin.innerHTML = `<span class="dot"></span>${p.short}${tag ? ` <span class="tag">${tag}</span>` : ''}`;
+  pin.onclick = () => selectPlace(p);
+  pinsEl.appendChild(pin);
+  pins.push({ p, el: pin, v: new THREE.Vector3(...p.labelPos) });
+});
+
+// Stages
+const stagesGrid = document.getElementById('stages-grid');
+STAGES.forEach((st, i) => {
+  const b = document.createElement('button');
+  b.className = 'chip' + (i === 3 ? ' active' : '');
+  b.dataset.st = i;
+  b.textContent = st.name;
+  b.title = st.desc;
+  b.onclick = () => {
+    V.setStage(i);
+    V.applyVis();
+    syncChecks();
+    hudTitle.innerHTML = `<b>${st.name}</b> — ${st.desc}`;
+  };
+  stagesGrid.appendChild(b);
+});
+
+// Film cameras B1-B8
+const camsGrid = document.getElementById('cams-grid');
+LINKS.forEach((lk, i) => {
+  const b = document.createElement('button');
+  b.className = 'chip';
+  b.dataset.lk = i;
+  b.textContent = lk.short.replace('Farm Gate', 'Gate');
+  b.title = lk.title;
+  b.onclick = () => {
+    markActive('[data-lk]', i, 'lk');
+    document.querySelectorAll('[data-ov],[data-pl]').forEach((x) => x.classList.remove('active'));
+    state.cut = lk.cut; state.floor = lk.floor || 0; state.sakaiCut = lk.sakaiCut; state.routes = false;
+    V.setStage(lk.stage); V.setLight(lk.light); V.applyVis();
+    syncChecks();
+    flyTo(lk.pos, lk.target, lk.fov, 650, `<b>${lk.title}</b>`);
+  };
+  camsGrid.appendChild(b);
+});
+
+// Overviews
+document.querySelectorAll('[data-ov]').forEach((b) => {
+  b.onclick = () => {
+    const k = b.dataset.ov;
+    markActive('[data-ov]', k, 'ov');
+    document.querySelectorAll('[data-pl],[data-lk]').forEach((x) => x.classList.remove('active'));
+    if (k === 'top') {
+      state.cut = true; state.floor = 1; state.sakaiCut = 'roof'; state.routes = true;
+      V.setLight('plan'); V.applyVis(); syncChecks();
+      flyTo([4, 155, 2], [4, 0, 1], 46, 650, '<b>Top-Down Master Plan</b> — North is UP');
+    } else {
+      const ov = OVERS[+k];
+      state.cut = ov.cut; state.floor = ov.floor; state.routes = ov.routes; state.rain = ov.rain; state.sakaiCut = ov.cut ? 'roof' : false;
+      V.setStage(ov.stage); V.setLight(ov.light); V.applyVis(); syncChecks();
+      flyTo(ov.pos, ov.target, ov.fov, 700, `<b>${ov.title}</b>`);
+    }
+  };
+});
+
+// Floors, lighting, checkboxes
+document.querySelectorAll('[data-fl]').forEach((b) => {
+  b.onclick = () => { state.floor = +b.dataset.fl; V.applyVis(); syncChecks(); };
+});
+document.querySelectorAll('[data-light]').forEach((b) => {
+  b.onclick = () => { V.setLight(b.dataset.light); V.applyVis(); syncChecks(); };
+});
+document.getElementById('chk-cut').onchange = (e) => { state.cut = e.target.checked; state.sakaiCut = state.cut ? 'roof' : false; V.applyVis(); };
+document.getElementById('chk-routes').onchange = (e) => { state.routes = e.target.checked; V.applyVis(); };
+document.getElementById('chk-rain').onchange = (e) => { state.rain = e.target.checked; V.applyVis(); };
+document.getElementById('chk-pins').onchange = (e) => { showPins = e.target.checked; if (!showPins) pins.forEach((x) => { x.el.style.display = 'none'; }); };
+document.getElementById('btn-save').onclick = () => {
+  renderer.render(scene, cam);
+  const a = document.createElement('a'); a.download = 'boso-coast-3d.png'; a.href = renderer.domElement.toDataURL('image/png'); a.click();
+};
+document.getElementById('ui-head').onclick = () => {
+  const ui = document.getElementById('ui');
+  ui.classList.toggle('collapsed');
+  document.getElementById('toggle-btn').textContent = ui.classList.contains('collapsed') ? '+' : '–';
+};
+
+const keys = new Set();
+window.addEventListener('keydown', (e) => { if (e.target.tagName !== 'INPUT') keys.add(e.code); });
+window.addEventListener('keyup', (e) => keys.delete(e.code));
+window.addEventListener('resize', () => {
+  cam.aspect = window.innerWidth / window.innerHeight;
+  cam.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+const tmpFwd = new THREE.Vector3(), tmpRight = new THREE.Vector3(), tmpProj = new THREE.Vector3();
+let lastT = performance.now(), clock = 0;
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now; clock += dt;
+  V.setTime(clock);
+
+  if (fly) {
+    const u = Math.min(1, (now - fly.t0) / fly.dur), e = 1 - Math.pow(1 - u, 3);
+    cam.position.lerpVectors(fly.p0, fly.p1, e);
+    controls.target.lerpVectors(fly.g0, fly.g1, e);
+    cam.fov = fly.f0 + (fly.f1 - fly.f0) * e;
+    cam.updateProjectionMatrix();
+    if (u >= 1) fly = null;
+  }
+  if (keys.size) {
+    const sp = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 40 : 14) * dt;
+    cam.getWorldDirection(tmpFwd); tmpFwd.y = 0; if (tmpFwd.lengthSq() > 1e-6) tmpFwd.normalize();
+    tmpRight.crossVectors(tmpFwd, cam.up).normalize();
+    const mv = new THREE.Vector3();
+    if (keys.has('KeyW') || keys.has('ArrowUp')) mv.addScaledVector(tmpFwd, sp);
+    if (keys.has('KeyS') || keys.has('ArrowDown')) mv.addScaledVector(tmpFwd, -sp);
+    if (keys.has('KeyD') || keys.has('ArrowRight')) mv.addScaledVector(tmpRight, sp);
+    if (keys.has('KeyA') || keys.has('ArrowLeft')) mv.addScaledVector(tmpRight, -sp);
+    if (keys.has('KeyE') || keys.has('Space')) mv.y += sp;
+    if (keys.has('KeyQ')) mv.y -= sp;
+    if (mv.lengthSq() > 0) { fly = null; cam.position.add(mv); controls.target.add(mv); }
+  }
+  controls.update();
+  renderer.render(scene, cam);
+
+  cam.getWorldDirection(tmpFwd);
+  needle.style.transform = `rotate(${(-Math.atan2(tmpFwd.x, -tmpFwd.z) * 180 / Math.PI).toFixed(1)}deg)`;
+
+  if (showPins) {
+    const w = window.innerWidth, h = window.innerHeight;
+    for (const item of pins) {
+      tmpProj.copy(item.v).project(cam);
+      if (tmpProj.z < -1 || tmpProj.z > 1) { item.el.style.display = 'none'; continue; }
+      const x = (tmpProj.x + 1) * w * 0.5, y = (1 - tmpProj.y) * h * 0.5;
+      if (x < -80 || x > w + 80 || y < -40 || y > h + 40) { item.el.style.display = 'none'; continue; }
+      item.el.style.display = 'flex';
+      item.el.style.left = `${x.toFixed(1)}px`;
+      item.el.style.top = `${y.toFixed(1)}px`;
+    }
+  }
+}
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

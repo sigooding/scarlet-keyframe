@@ -315,12 +315,103 @@ for (const [z, k] of [[-7.4, 0], [-7.8, 1]]) for (let j = 0; j < 2; j++) CRATES.
 // the far corner of the serving aisle and against the north wall, three high
 for (const [x, z] of [[-1.08, -7.75], [-1.08, -7.35], [-1.6, -7.75], [-1.6, -7.3], [-1.6, -6.85]])
   for (let j = 0; j < (z > -7.0 ? 2 : 3); j++) CRATES.push(crate(x, j * 0.31, z, 0, (j + Math.round(x * 10)) % 2 ? 0xb53a2e : 0xc9a03c));
-// the old cash drawer: a wooden box with a lid, under the counter top on the work ledge, mid-counter
-const DRAWER = { x: -0.4, z: -3.45 };
-const drawer = new THREE.Group(); drawer.position.set(DRAWER.x, 0.84, DRAWER.z); scene.add(drawer);
-slab(-0.17, 0.17, 0, 0.12, -0.24, 0.24, 0x5a3e2a, { parent: drawer, cast: true });
-const drawerLid = new THREE.Group(); drawerLid.position.set(-0.17, 0.12, 0); drawer.add(drawerLid);
-slab(0, 0.34, 0, 0.02, -0.24, 0.24, 0x6b4a32, { parent: drawerLid });
+// the old wooden cash drawer (s64/231-232, s81): weathered hollow wooden box on brass under-counter rails
+// with a removable 6-bay dark-metal coin/note tray, yen bills, coins, round metal coin saucer, and the
+// cracked cream SHIOHAMA cassette hidden inside (pulled open in s64/s81; peeking slightly ajar at rest)
+const DRAWER = { x: -0.44, z: -3.45 };
+const drawerWoodTex = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#5c3f28'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 32; i++) {
+    g.fillStyle = `rgba(${50 + rnd() * 48 | 0},${32 + rnd() * 30 | 0},${18 + rnd() * 18 | 0},0.42)`;
+    g.fillRect(0, i * 8, w, 6);
+  }
+  for (let i = 0; i < 120; i++) {
+    g.fillStyle = `rgba(22,14,8,${0.08 + rnd() * 0.18})`;
+    g.fillRect(rnd() * w, rnd() * h, 14 + rnd() * 36, 1.5);
+  }
+});
+const drawerWoodMat = new THREE.MeshLambertMaterial({ map: drawerWoodTex });
+const drawer = new THREE.Group(); drawer.position.set(DRAWER.x, 0.85, DRAWER.z); scene.add(drawer);
+// Under-counter brass slide rails (fixed to the underside of the counter top)
+for (const rz of [-0.26, 0.26]) slab(C.bx0 - 0.01, C.bx1 - 0.08, 0.975, 0.995, DRAWER.z + rz - 0.012, DRAWER.z + rz + 0.012, 0x9e8348);
+{
+  const dw = 0.36, dh = 0.125, dl = 0.48, t = 0.016;
+  // Hollow open-top wooden box (floor + 4 plank walls)
+  slab(-dw / 2, dw / 2, 0, t, -dl / 2, dl / 2, drawerWoodMat, { parent: drawer });
+  slab(-dw / 2, -dw / 2 + t, 0, dh, -dl / 2, dl / 2, drawerWoodMat, { parent: drawer, cast: true }); // front (west, faces Okada)
+  slab(dw / 2 - t, dw / 2, 0, dh, -dl / 2, dl / 2, drawerWoodMat, { parent: drawer });
+  slab(-dw / 2, dw / 2, 0, dh, -dl / 2, -dl / 2 + t, drawerWoodMat, { parent: drawer });
+  slab(-dw / 2, dw / 2, 0, dh, dl / 2 - t, dl / 2, drawerWoodMat, { parent: drawer });
+  // Brass cup pull handle & keyhole escutcheon on the west face (serving aisle)
+  box(0.022, 0.032, 0.085, -dw / 2 - 0.011, dh * 0.56, 0, 0xc2a258, { parent: drawer });
+  box(0.010, 0.022, 0.018, -dw / 2 - 0.005, dh * 0.56, 0.11, 0x8f7438, { parent: drawer });
+  // Internal wooden divider (separates front coin tray bay from hidden rear/bottom bay)
+  slab(-dw / 2 + t, dw / 2 - t, t, dh * 0.62, -0.02, -0.008, 0x472f1c, { parent: drawer });
+  // Cracked cream SHIOHAMA cassette resting in the bottom hidden compartment (s64/232, s81)
+  const hiddenCass = new THREE.Group(); hiddenCass.position.set(0.02, t + 0.008, -0.14); hiddenCass.rotation.y = 0.24; drawer.add(hiddenCass);
+  box(0.10, 0.013, 0.064, 0, 0, 0, 0xd8d2c0, { parent: hiddenCass });
+  box(0.072, 0.002, 0.036, 0, 0.007, -0.004, 0xeae5d6, { parent: hiddenCass }); // paper label
+  box(0.044, 0.002, 0.014, 0, 0.008, 0.010, 0x262420, { parent: hiddenCass }); // tape window
+  // Removable dark-metal 6-compartment coin & bill tray
+  const tray = new THREE.Group(); tray.position.set(0, 0.042, 0); drawer.add(tray);
+  window.__barTray = tray;
+  slab(-0.155, 0.155, 0, 0.008, -0.215, 0.215, 0x3b4042, { parent: tray });
+  for (const tz of [-0.215, 0.0, 0.215]) slab(-0.155, 0.155, 0, 0.056, tz - 0.005, tz + 0.005, 0x4a5054, { parent: tray });
+  for (const tx of [-0.155, -0.052, 0.052, 0.155]) slab(tx - 0.005, tx + 0.005, 0, 0.056, -0.215, 0.215, 0x4a5054, { parent: tray });
+  // Folded yen notes (1,000-yen slate-blue & 10,000-yen ochre) + tiny brass/silver coin stacks
+  for (const [bx, col] of [[-0.10, 0x6f8596], [0.0, 0xb89c68], [0.10, 0x7c8e82]]) {
+    box(0.078, 0.012, 0.145, bx, 0.014, 0.108, col, { parent: tray });
+    box(0.012, 0.014, 0.06, bx, 0.022, 0.125, 0xc2a868, { parent: tray }); // brass bill clip
+  }
+  for (const [cx, cz, col, ch] of [
+    [-0.11, -0.11, 0xc9cdd0, 0.018], [-0.08, -0.14, 0xd4b262, 0.012],
+    [0.0, -0.10, 0xc9cdd0, 0.022], [0.02, -0.15, 0xa8643c, 0.014],
+    [0.09, -0.12, 0xd4b262, 0.016], [0.11, -0.08, 0xc9cdd0, 0.010],
+  ]) cyl(0.014, 0.014, ch, cx, 0.008 + ch / 2, cz, col, { parent: tray, seg: 10 });
+}
+const drawerLid = new THREE.Group(); drawerLid.position.set(-0.18, 0.125, 0); drawer.add(drawerLid); // kept for legacy compat (open-top under counter)
+// Round brushed-steel coin saucer (katorai) beside Okada's spot on the serving lip (s64/231)
+cyl(0.068, 0.056, 0.014, -0.46, 0.848, -3.10, 0xa4aab0, { seg: 16 });
+cyl(0.054, 0.054, 0.006, -0.46, 0.854, -3.10, 0x7b8288, { seg: 14 });
+for (const [dx, dz, col] of [[-0.015, 0.008, 0xd4b262], [0.016, -0.006, 0xc9cdd0]]) cyl(0.012, 0.012, 0.004, -0.46 + dx, 0.859, -3.10 + dz, col, { seg: 10 });
+
+// Compact vintage Showa mechanical cash register / till on the south end of the counter (between beer tap & stool 1)
+const TILL = { x: -0.34, y: C.y, z: -1.72 };
+const till = new THREE.Group(); till.position.set(TILL.x, TILL.y, TILL.z); till.rotation.y = -Math.PI / 2; scene.add(till); // front faces west toward Okada
+{
+  const bodyM = mat(0x28322c);                                         // weathered dark Showa hammer-tone green-black enamel
+  const brassM = mat(0xb8964c);
+  const chromeM = mat(0xbcc2c6);
+  // Lower plinth & built-in small cash drawer
+  box(0.32, 0.075, 0.34, 0, 0.0375, 0, 0x3b2a1c, { parent: till, cast: true });
+  box(0.28, 0.052, 0.014, 0, 0.038, 0.172, 0x4c3624, { parent: till });
+  cyl(0.014, 0.014, 0.018, 0, 0.038, 0.184, brassM, { parent: till, seg: 10 }).rotation.x = Math.PI / 2;
+  // Stepped cast-metal upper housing
+  box(0.30, 0.16, 0.22, 0, 0.155, -0.04, bodyM, { parent: till, cast: true });
+  box(0.29, 0.095, 0.14, 0, 0.12, 0.08, bodyM, { parent: till, cast: true });
+  // Brass trim strip & angled 4x4 cream/red mechanical key bank facing Okada (+z)
+  box(0.31, 0.014, 0.014, 0, 0.078, 0.168, brassM, { parent: till });
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+    const kc = (c === 3 && r === 0) ? 0xb4382c : (r === 3 ? 0xc2a258 : 0xe4dfd0);
+    cyl(0.012, 0.012, 0.012, -0.084 + c * 0.056, 0.105 + r * 0.024, 0.132 - r * 0.026, kc, { parent: till, seg: 8 });
+  }
+  // Raised dual-sided glass price-flag hood reading "0" / "¥0"
+  box(0.26, 0.072, 0.095, 0, 0.27, -0.06, bodyM, { parent: till, cast: true });
+  box(0.268, 0.012, 0.102, 0, 0.308, -0.06, brassM, { parent: till });
+  const flagTex = canvasTex(128, 40, (g, w, h) => {
+    g.fillStyle = '#181c1a'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#ece6d4'; g.font = '700 22px "DejaVu Sans", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('Y  0  0  0', w / 2, h / 2);
+  });
+  const flagM = new THREE.MeshBasicMaterial({ map: flagTex });
+  const fp1 = new THREE.Mesh(new THREE.PlaneGeometry(0.21, 0.048), flagM); fp1.position.set(0, 0.27, -0.011); till.add(fp1);
+  const fp2 = fp1.clone(); fp2.rotation.y = Math.PI; fp2.position.z = -0.109; till.add(fp2);
+  // Chrome side crank handle & white receipt paper roll stub
+  cyl(0.007, 0.007, 0.045, 0.165, 0.145, -0.02, chromeM, { parent: till, seg: 8 }).rotation.z = Math.PI / 2;
+  box(0.012, 0.085, 0.016, 0.186, 0.175, -0.02, chromeM, { parent: till });
+  cyl(0.010, 0.010, 0.036, 0.205, 0.212, -0.02, 0x1e1a18, { parent: till, seg: 8 }).rotation.z = Math.PI / 2;
+  box(0.052, 0.032, 0.006, -0.105, 0.248, -0.01, 0xebe6d8, { parent: till }); // paper receipt tongue
+}
 // the sink and a glass rack on the work ledge; the beer tap on the counter at the near end
 slab(C.bx0 + 0.04, C.bx1 - 0.1, 0.84, 0.86, -2.35, -2.95, 0xa9adb0);
 slab(C.bx0 + 0.04, C.bx1 - 0.1, 0.84, 0.9, -4.6, -5.1, 0x6a6e70);
@@ -664,6 +755,11 @@ function setState(s) {
   flap.rotation.x = s.flapUp ? -1.72 : 0;
   gate.rotation.y = s.gateOpen ? 1.25 : 0;
   door.rotation.y = s.doorOpen ? -1.2 * s.doorOpen : 0;
+  drawer.position.x = DRAWER.x - 0.24 * (s.drawerOpen ?? 0.55);          // slides west into serving aisle
+  if (window.__barTray) {
+    window.__barTray.position.y = 0.042 + 0.065 * (s.trayOut || 0);
+    window.__barTray.position.x = -0.14 * (s.trayOut || 0);
+  }
   setTV(!!s.tv);
   for (const k of ['notebook', 'beer', 'umbrella', 'card', 'cassette', 'glasses']) if (P[k]) P[k].visible = !!(s.props || []).includes(k);
   // the far stool: knocked over after the shots
@@ -725,6 +821,7 @@ function aimPlan() {
   ortho.up.set(-1, 0, 0);                                             // screen up = west, so north (-z) is to the right
   ortho.lookAt((PLAN.x0 + PLAN.x1) / 2, 0, (PLAN.z0 + PLAN.z1) / 2);
   ortho.updateProjectionMatrix();
+  ortho.updateMatrixWorld(true);
 }
 
 // ---------------------------------------------------------------- blocking: each scene's positions, top-down
@@ -778,7 +875,7 @@ const BLOCKS = [
     notes: [[-0.95, -6.85, 'VERA where Mara crouched, looks up at the TV'], [-1.0, -6.1, 'OKADA'], [0.5, -9.0, '"I was in the back. Moving crates."'], [-0.2, -6.07, 'the card on the counter']],
   },
   { id: 's64', title: 'Scene 64 — night, late, TV off: Jack slides the cassette over; the cash drawer',
-    state: { mat: true, tv: false, props: ['cassette', 'glasses'] },
+    state: { mat: true, tv: false, drawerOpen: 1, trayOut: 0.7, props: ['cassette', 'glasses'] },
     figures: [
       ['jack', 'sit', STOOL_X, STOOLS[2], HD.W],
       ['okada', 'reach', -0.95, -3.5, HD.E],
@@ -790,7 +887,7 @@ const BLOCKS = [
     notes: [[DRAWER.x, DRAWER.z, 'cash drawer'], [-1.55, -7.05, 'TV off']],
   },
   { id: 's81', title: 'Scene 81 — day, chairs on the tables: the cassette back out of the drawer; two glasses',
-    state: { chairsUp: true, mat: true, props: ['cassette', 'glasses'] },
+    state: { chairsUp: true, mat: true, drawerOpen: 1, trayOut: 1.0, props: ['cassette', 'glasses'] },
     figures: [
       ['jack', 'stand', 0.72, -3.55, HD.W],
       ['okada', 'reach', -0.95, -3.5, HD.E],
@@ -838,7 +935,7 @@ const ANCHORS = {
   'ice bin': [-0.4, 0.78, (ICE.z0 + ICE.z1) / 2], 'crates': [-1.1, 0.9, -7.55], 'THE GAP': [-0.95, 0.4, -6.8],
   'back bar: bottles': [-1.7, 1.5, -3.6], 'menu tags': [RX0, 2.24, -2.5], 'TV (high shelf)': [TV.x, TV.y, TV.z],
   'back doorway (noren)': [(DB.x0 + DB.x1) / 2, 1.6, RZ0], 'back room': [0.6, 1.0, -9.4], 'back door': [0.92, 1.0, BKZ0],
-  'cash drawer': [DRAWER.x, 0.9, DRAWER.z], 'sink': [-0.4, 0.86, -2.65], 'beer fridge': [-1.03, 1.0, -0.4],
+  'cash drawer': [DRAWER.x, 0.9, DRAWER.z], 'till / register': [TILL.x, TILL.y + 0.22, TILL.z], 'sink': [-0.4, 0.86, -2.65], 'beer fridge': [-1.03, 1.0, -0.4],
   'beer tap': [-0.42, 1.3, -1.35], 'serving aisle': [-1.03, 0.5, -4.2], 'customer aisle': [0.98, 0.1, -3.0],
   'side passage': [3.0, 0.2, -4.5], 'the lane': [0.5, 0.2, 2.5], 'mat (scene 8 on)': [0.55, 0.01, -5.8],
   'umbrella stand': [1.66, 0.48, -0.32], 'radio': [-1.69, 1.0, -4.55], 'pendant lamps': [-0.28, 2.06, -3.9],

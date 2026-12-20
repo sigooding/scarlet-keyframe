@@ -65,7 +65,7 @@ def arrow(d, pts, color, width=5, dashed=False):
 PLAN_LABELS = {
     'the lane': ('at', (150, 575), 'THE LANE (rain)'), 'street door': ('lead', (150, 705), None),
     'umbrella stand': ('lead', (300, 800), None),
-    'beer fridge': ('in', None, None), 'beer tap': ('in', None, None), 'sink': ('in', None, None), 'cash drawer': ('in', None, None),
+    'beer fridge': ('in', None, None), 'beer tap': ('lead', (355, 215), 'beer tap'), 'till / register': ('lead', (485, 160), 'till (Showa register)'), 'sink': ('in', None, None), 'cash drawer': ('in', None, None),
     'counter': ('at', (1040, 478), 'COUNTER'), 'serving aisle': ('in', None, "SERVING AISLE (Okada's side)"),
     'customer aisle': ('in', None, 'CUSTOMER AISLE'), 'stool 1': ('in', None, None),
     'stool 6 (the far stool)': ('in', None, "stool 6: the journalist's"),
@@ -91,7 +91,7 @@ RULES = [
         'The back doorway, hung with an indigo noren, leads to the back room: crates, a steel shelf, a sink, the steel back door.']),
     ('THE NEAR END (south)', [
         'The street door: wooden, glazed top half, a noren outside, the amber sign and a red lantern over it; the lane outside, raining.',
-        'An umbrella stand inside the door; the beer tap and the sink at the near end of the counter; the cash drawer in the middle.']),
+        'An umbrella stand inside the door; the beer tap, compact Showa mechanical till/register, and sink at the near end of the counter; the wooden compartmentalised cash drawer in the middle (with removable coin/note tray, coin saucer, and hidden cassette under-bay for s64/s81).']),
     ('SIZES', ['The bar 3.7 m wide, 8.0 m deep, ceiling 2.55 m. Counter top 1.05 m high; stool seats 0.74 m. The back room 2.5 x 2.6 m.']),
     ('NIGHT AND DAY', [
         'Night (scenes 2, 64): the pendants lit, the bottles glowing, the TV on (off in 64), blue rain light in the windows.',
