@@ -100,6 +100,8 @@ Not a review note: the rebuilt 3D room (`scripts/festival/greybox/s6.js`) checke
 
 b120 and b122 are inside one HappyWan take (b119–b122), and b128 and b129~fc1 inside another (b127–b129~fc2): remaking them means remaking that exchange, with the room's sides said in the prompt.
 
+**Vera's "I speak Japanese." is now spoken in English** (the user, 20 Dec 2026: "do it in english"). The film's voice said it in Japanese (日本語は話せます, "Nihongo wa hanasemasu"). The new line is `/film/voice/s6/55-vera-coolly-i-speak-japanese-english.mp3`, in her saved voice `4Rn2L1CRjYh93G56jNXI` ("Vera", eleven_v4, "[coolly] I speak Japanese.", −19.8 LUFS against the film's −19, so no gain fix). It replaces the Japanese file in `clipPatches.ac_vox_52`, placed so its words start where the Japanese ones did (11.0 s into the scene), and in the b122 clip's `lipSyncTimings`. The subtitle was already English and is unchanged. The Japanese files stay in the repository.
+
 ## Story
 
 **The Sakai letter now goes from Mara to Jack** (fixed Dec 2026 with option 3, "both"). The user found the hole: Mara never gave Jack the letter, yet he leaves it at Vera's door in scenes 77–79.

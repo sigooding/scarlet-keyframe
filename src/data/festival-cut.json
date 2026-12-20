@@ -5024,9 +5024,9 @@
    "offsetMs": -190
   },
   "ac_vox_52": {
-   "offsetMs": 285,
-   "src": "/film/voice/s6/55-vera-coolly-i-speak-japanese-repaced.mp3",
-   "durationMs": 2030
+   "offsetMs": 585,
+   "src": "/film/voice/s6/55-vera-coolly-i-speak-japanese-english.mp3",
+   "durationMs": 1640
   },
   "ac_vox_53": {
    "offsetMs": 2728,
@@ -7996,8 +7996,8 @@
    "shot": "nw_b122",
    "lines": [
     {
-     "voice": "/film/voice/s6/55-vera-coolly-i-speak-japanese-repaced.mp3",
-     "atMs": 285
+     "voice": "/film/voice/s6/55-vera-coolly-i-speak-japanese-english.mp3",
+     "atMs": 585
     },
     {
      "voice": "/film/voice/s6/55-ishida-of-course-but-this-is-a-repaced.mp3",
