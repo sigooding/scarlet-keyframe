@@ -92,6 +92,45 @@
     "prompt": "Reference 1 provides the reverse view of the police interview room exactly. Take out every person. Keep table, chairs, frosted window with rain. Note: this reverse came out the same as the wide; flagged for redo."
   },
   {
+    "file": "police-interview-night/east.jpg",
+    "place": "police-interview-night",
+    "slugline": "INT. POLICE STATION, INTERVIEW ROOM - MOMENTS LATER",
+    "view": "east",
+    "scenes": [
+      "nw_s6"
+    ],
+    "sources": [
+      "takes/greybox-guides/s6-layout-east-behind-ishida.jpg",
+      "public/film/img/sets/police-interview-night/wide.jpg"
+    ],
+    "prompt": "GPT Image 2.5 Sunburst, 1K, high, 675 credits (16 Dec 2026). Reference 1, the 3D model of this room from this camera (scripts/festival/greybox/s6.js, job 'refs', east-behind-ishida), gives the camera, perspective and where everything is; Reference 2, the room as it looks in the film (wide.jpg), gives the materials, colours, light and film grain. The empty interview room at night in the rain, from the south -west part of the room looking east: the right-hand part of the frosted window with the tissues on its sill at the LEFT edge, the north-east corner, the bare east wall with its black skirting, the table running from the lower left to the east wall and Ishida's empty chair at its far end. Nobody in the room, no writing anywhere. Colours then matched to wide.jpg (scripts/festival/greybox/colour_match.py, banded at 80%). The Route 2 picture for the singles of Ishida (he sits at the east end, against this wall)."
+  },
+  {
+    "file": "police-interview-night/west.jpg",
+    "place": "police-interview-night",
+    "slugline": "INT. POLICE STATION, INTERVIEW ROOM - MOMENTS LATER",
+    "view": "west",
+    "scenes": [
+      "nw_s6"
+    ],
+    "sources": [
+      "takes/greybox-guides/s6-layout-west-behind-vera.jpg",
+      "public/film/img/sets/police-interview-night/wide.jpg"
+    ],
+    "prompt": "GPT Image 2.5 Sunburst, 1K, high, 675 credits (16 Dec 2026). Reference 1, the 3D model of this room from this camera (scripts/festival/greybox/s6.js, job 'refs', west-behind-vera), gives the camera, perspective and where everything is; Reference 2, the room as it looks in the film (wide.jpg), gives the materials, colours, light and film grain. The empty interview room at night in the rain, from the south -east part of the room looking west: the left-hand part of the frosted window at the RIGHT edge, the pilaster in the north-west corner, the bare west wall with its black skirting, the table running from the lower right to the west wall and Vera's empty chair at its far end. Nobody in the room, no writing anywhere. Colours then matched to wide.jpg (scripts/festival/greybox/colour_match.py, banded at 80%). The Route 2 picture for the singles of Vera (she sits at the west end, against this wall)."
+  },
+  {
+    "file": "police-interview-night/plan.jpg",
+    "place": "police-interview-night",
+    "slugline": "INT. POLICE STATION, INTERVIEW ROOM",
+    "view": "plan",
+    "scenes": [
+      "nw_s6"
+    ],
+    "sources": [],
+    "prompt": "Drawn plan (not generated), from the grey-box model scripts/festival/greybox/s6.js (rebuilt 16 Dec 2026), north up: every item labelled, the eight set cameras, the film's camera setups A-K and inserts I1-I7, the line between Vera (west) and Ishida (east), sizes and the rules. For planning; not given to video models as a shot."
+  },
+  {
     "file": "inn-lobby-night/wide.jpg",
     "place": "inn-lobby-night",
     "slugline": "INT. ROADSIDE INN, LOBBY - NIGHT",

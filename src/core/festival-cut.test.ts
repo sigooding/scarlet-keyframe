@@ -865,7 +865,7 @@ describe("The Festival Cut", () => {
       expect(refused.report.retimeRefused.join("\n")).toContain(`${id}: ${line.id} ends at frame`);
       expect(timeline(refused.project).length.get(id)).toBe(Number(f.beat.durationFrames));
       // listed as an L-cut, the line plays on over the next shot at its own time, and so does its subtitle
-      const { project, report } = finishWith({ retimeShots: { ...data.retimeShots, [id]: frames }, lCuts: [line.id] });
+      const { project, report } = finishWith({ retimeShots: { ...data.retimeShots, [id]: frames }, lCuts: [...(data.lCuts ?? []), line.id] });
       expect(report.retimeRefused).toEqual([]);
       const after = timeline(project);
       expect(after.length.get(id)).toBe(frames);
