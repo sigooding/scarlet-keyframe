@@ -301,6 +301,12 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
     (`camDef`, 30 mm, 0.46 m up at `(1.2, -6.3)`, looking east down Station Ave), Vera running east at `(5.6, -7.0)`
     just past the hotel door. `node render.cjs shots R 8 'run.html?w=1280&h=720'` renders it
     (`takes/greybox-guides/run-follow-b7.jpg`); the old shots stay 0–7.
+    Shots 9–22 (added 21 Dec 2026, the user: "i just meant review the rooms to the images"): the cameras of the run's
+    takes, each with its own `camDef`: 9–16 are take A's T1–T8 (`nw_song_b6`–`b13`), 17 is T9 (the car, from the 45 s
+    take), 18–22 are take B's B1–B5 (`b14`–`b18`: the car, VM-1, the chime corner, on red, the shoe). Rendered beside
+    their boards in `takes/greybox-guides/run-take-a-check.jpg` and `run-take-b-check.jpg`. No geometry changed: the set
+    already agreed with the boards; where boards disagree with each other (b6's railway along the street) it follows
+    b9 and the take prompts say so.
   - `run-sheets.py` builds `takes/greybox-guides/run-{plan,views,blocking,shots,over,audit}.jpg` (14 OK, 6 MINOR,
     3 DRIFT, 1 NOTE across 24 audited stills/sheet) plus 11 clean 1920×1080 single-camera guides
     (`run-V{1,2,3,6,7,8,9,10,12}-*.jpg` and `run-V5-crossing-{red,green}.jpg`). `run-plan.jpg` (1931×1691) is

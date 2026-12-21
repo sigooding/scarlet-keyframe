@@ -1249,6 +1249,57 @@ const SHOTS = [
     title: 's73-follow (F1): low handheld follow behind Vera as she breaks into a run east from the hotel door (nw_song_b7)',
     state: { light: 'run', signal: 'red', trainZ: 0, trainVis: true, shoe: false, car: false },
     figures: [['vera', 'run', 5.6, -7.0, HD.E, { y: Y_WALK, phase: 0.8, bag: true, phone: true }]] },
+  // Added 21 Dec 2026: the nine cameras of the 45 s take of the run (nw_song_b6-b14, one shot each, 5 s apart;
+  // takes/plans-and-sketches/bad-guy-run45-prompt.md), placed along the route in order: the door (x 4.6), the follow
+  // (F1), the phone, out into the road for the wide (x 10-11), back on the sidewalk, the lamp post at x 14 (her
+  // right hand: it stands at the kerb, on her right as she runs east), the shutters (x 27.5) and the car (x 34-37).
+  // Frames 9-17 of the 'shots' job; T2 is F1 again.
+  ...[
+    ['T1', 'door-low', 26, [-1.2, 0.75, -6.6], [28.0, 1.9, -7.4], 'b6: low beside the hotel front, looking east; she stops at the canopy edge and stares at the railway',
+      [['vera', 'stand', 4.6, -7.6, HD.E, { y: Y_WALK, bag: true, phone: true }]]],
+    ['T2', 'follow-low', 30, [1.2, 0.46, -6.3], [44.0, 2.6, -4.6], 'b7: low handheld follow behind her on the north sidewalk (F1)',
+      [['vera', 'run', 5.6, -7.0, HD.E, { y: Y_WALK, phase: 0.8, bag: true, phone: true }]]],
+    ['T3', 'phone-lead', 40, [9.75, 1.22, -6.85], [8.5, 1.18, -7.0], 'b8: close at chest height ahead of her, backing away; phone in her left fist, looking west',
+      [['vera', 'run', 8.5, -7.0, HD.E, { y: Y_WALK, phase: 0.5, bag: true, phone: true }]]],
+    ['T4', 'high-wide', 30, [-6.0, 5.6, -0.6], [40.0, 2.2, -0.4], 'b9: high and wide from behind over the avenue; she runs in the road toward the lit train',
+      [['vera', 'run', 10.0, -0.6, HD.E, { y: Y_ROAD, phase: 1.2, bag: true, phone: true }]]],
+    ['T5', 'face-lead', 45, [12.1, 1.45, -0.85], [11.0, 1.55, -0.9], 'b10: close-up leading her, a little below her eyes, looking west back along the avenue',
+      [['vera', 'run', 11.0, -0.9, HD.E, { y: Y_ROAD, phase: 2.0, bag: true, phone: true }]]],
+    ['T6', 'feet-track', 32, [12.6, 0.28, -5.0], [12.6, 0.3, -7.4], 'b11: ground-level tracking from the road side; she runs left to right',
+      [['vera', 'run', 12.6, -6.9, HD.E, { y: Y_WALK, phase: 2.6, bag: true, phone: true }]]],
+    ['T7', 'kerb-lamp', 30, [18.0, 0.65, -5.75], [12.0, 1.2, -6.9], 'b12: low from the kerb ahead, looking west; she stumbles and grabs the lamp post (x 14) with her right hand',
+      [['vera', 'run', 13.3, -6.6, HD.E, { y: Y_WALK, phase: 0.4, bag: true, phone: true }]]],
+    ['T8', 'shutters', 30, [21.0, 0.95, -4.4], [34.0, 1.3, -7.6], 'b13: low from the road side, looking ENE; she stops bent at the shutters, the viaduct at the right',
+      [['vera', 'breath', 27.5, -7.6, HD.E, { y: Y_WALK, bag: true, phone: true }]]],
+    ['T9', 'kerb-car', 28, [29.5, 0.45, -5.15], [64.0, 1.9, -4.7], 'b14: low at the north kerb looking east; the sedan passes in the near (north) lane, she runs on, left',
+      [['vera', 'run', 37.0, -7.0, HD.E, { y: Y_WALK, phase: 1.6, bag: true, phone: true }]], true],
+  ].map(([id, name, mm, pos, target, what, figures, car = false]) => ({
+    id: `take45-${id}`, cam: id, camDef: { id, name, mm, pos, target, what },
+    title: `take45 ${id} (${name}): ${what}`,
+    state: { light: 'run', signal: 'red', trainZ: 0, trainVis: true, shoe: false, car },
+    figures,
+  })),
+  // Added 21 Dec 2026: the 45 s take timed out, so the run became take A (b6-b13, 40 s: T1-T8 above) and take B
+  // (b14-b18, 25 s), the user's "cut to 40secs and add another after". Take B's five cameras, frames 18-22 of 'shots':
+  // the car passes her just past the shutters, she runs past VM-1 in its dark gap, the chime at the NW corner, across
+  // the north zebra on red, and the right heel left in the SE kerb puddle as she turns south toward the camera.
+  ...[
+    ['B1', 'kerb-car', 28, [24.5, 0.45, -5.15], [64.0, 1.9, -4.7], 'b14: low at the north kerb looking east; the sedan has passed her in the near lane and pulls away',
+      [['vera', 'run', 31.0, -7.0, HD.E, { y: Y_WALK, phase: 1.6, bag: true, phone: true }]], true, false],
+    ['B2', 'vending-pass', 32, [30.5, 1.2, -3.0], [30.5, 1.3, -11.0], 'b15: from the road side, still, on VM-1 in its dark gap; she runs past it left to right',
+      [['vera', 'run', 29.6, -7.0, HD.E, { y: Y_WALK, phase: 2.4, bag: true, phone: true }]], false, false],
+    ['B3', 'chime-corner', 30, [48.8, 0.8, -5.9], [61.0, 2.0, -7.6], 'b16: low on the NW corner by the signal post, looking east along the north zebra at the red signal; she steps off',
+      [['vera', 'run', 49.6, -7.2, HD.E, { y: Y_WALK, phase: 0.6, bag: true, phone: true }]], false, false],
+    ['B4', 'on-red', 26, [52.2, 1.35, 1.8], [61.2, 2.1, -7.2], 'b17: from the SW of the junction (V5), she runs left to right across the north zebra on red',
+      [['vera', 'run', 55.5, -7.2, HD.E, { y: Y_ROAD, phase: 1.1, bag: true, phone: true }]], false, false],
+    ['B5', 'shoe-stays', 38, [59.8, 0.42, 8.8], [59.2, 0.2, -2.0], 'b18: low at the SE kerb (V6); she turns south across the east zebra toward us, the right heel stays in the puddle',
+      [['vera', 'run', 58.8, 2.6, HD.S, { y: Y_ROAD, phase: 0.9, bag: true, phone: true, bareRight: true }]], false, true],
+  ].map(([id, name, mm, pos, target, what, figures, car, shoe]) => ({
+    id: `take45-${id}`, cam: id, camDef: { id, name, mm, pos, target, what },
+    title: `take45 ${id} (${name}): ${what}`,
+    state: { light: 'run', signal: 'red', trainZ: 0, trainVis: true, shoe, car },
+    figures,
+  })),
 ];
 
 function placeBlock(b) {
