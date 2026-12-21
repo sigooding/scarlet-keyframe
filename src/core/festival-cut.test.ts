@@ -16,6 +16,7 @@ import {
   FESTIVAL_CUTOUT_DEPTH_START,
   FESTIVAL_DEPTH_END,
   FESTIVAL_DEPTH_START,
+  FESTIVAL_REMOVED_LIGHT_KEYS,
   FESTIVAL_REMOVED_LOOK_KEYS,
   HANDHELD_SCENES,
   MAX_CUTOUTS,
@@ -372,21 +373,21 @@ describe("The Festival Cut", () => {
     expect(parallaxOf(shoes?.animation, 0.24, 113)).toBeGreaterThanOrEqual(0);
   });
 
-  it("keeps the rain outdoors: an indoor shot is dry, the street keeps its rain", () => {
-    const dry = new Set(data.dry ?? []);
-    expect(dry.size).toBeGreaterThan(40);
-    let checked = 0;
+  it("draws no particles: no rain, drizzle, dust motes or smoke over any picture or clip", () => {
+    // the user, 21 Dec 2026: "can you get rid of all light and particle effects on festive cut". The rain is in the
+    // pictures, the clips and the sound.
     for (const scene of festival.story.scenes) {
+      expect(scene.particles, String(scene.id)).toBe("none");
+      expect(scene.particleConfig, String(scene.id)).toBeUndefined();
       for (const b of scene.dialogueBeats ?? []) {
-        if (!dry.has(String(b.id).replace(/~fc\d+$/, ""))) continue;
-        expect(b.particles, String(b.id)).toBe("none");
-        checked += 1;
+        expect(b.particles ?? "none", String(b.id)).toBe("none");
+        expect(b.particleConfig, String(b.id)).toBeUndefined();
       }
     }
-    expect(checked).toBeGreaterThanOrEqual(dry.size);
-    // the lane outside the service still rains
-    const lane = festival.story.scenes.find((sc) => sc.id === "nw_song_service_30")!;
-    expect(lane.dialogueBeats?.[0].particles ?? lane.particles).toBe("drizzle");
+    // what each frame actually plays
+    for (const f of buildKeyframes(festival.story)) expect(f.beat.particles ?? f.scene.particles ?? "none", f.id).toBe("none");
+    // the Director's Export is the original: it keeps its weather
+    expect(exportCut.story.scenes.filter((sc) => sc.particles && sc.particles !== "none").length).toBeGreaterThan(200);
   });
 
   it("credits the cast to ElevenLabs and ends on the credits, without the tagline", () => {
@@ -610,21 +611,26 @@ describe("The Festival Cut", () => {
     expect(standsStill.sort(), "pieces whose clip stops moving more than 6 frames before the cut").toEqual([...still].sort());
   });
 
-  it("lights the practicals: a soft glow that breathes, never on a shot that already has its own lights", () => {
-    let lit = 0;
-    for (const b of beats(festival.story)) {
-      const was = exportBeats.get(String(b.id));
-      if (was?.cinematic?.lights) {
-        expect(b.cinematic?.lights).toEqual(was.cinematic.lights);
-        continue;
-      }
-      for (const l of (b.cinematic?.lights as { intensity: number; size: number }[] | undefined) ?? []) {
-        expect(l.intensity).toBeLessThanOrEqual(0.4);
-        expect(l.size).toBeLessThanOrEqual(20);
-        lit += 1;
-      }
+  it("draws no light effects: no lamp glows, lens flares, fog, rain on the lens or dark wash", () => {
+    // the user, 21 Dec 2026: "can you get rid of all light and particle effects on festive cut"
+    const looks = [...festival.story.scenes.map((sc) => sc.cinematic), ...beats(festival.story).map((b) => b.cinematic)].filter(
+      Boolean,
+    ) as Record<string, unknown>[];
+    for (const look of looks) for (const k of FESTIVAL_REMOVED_LIGHT_KEYS) expect(look[k], k).toBeUndefined();
+    // what each frame actually plays (a shot with no settings of its own plays its scene's)
+    for (const f of buildKeyframes(festival.story)) {
+      expect(f.cinematic?.lights ?? [], f.id).toEqual([]);
+      expect(f.cinematic?.lightSource, f.id).toBeFalsy();
+      expect(f.cinematic?.lensFlare, f.id).toBeFalsy();
+      expect(f.cinematic?.flares ?? [], f.id).toEqual([]);
+      expect(f.cinematic?.rainOnLens, f.id).toBeFalsy();
+      expect(f.cinematic?.depthFog, f.id).toBeFalsy();
+      expect(f.cinematic?.dimAmount ?? 0, f.id).toBe(0);
     }
-    expect(lit).toBeGreaterThan(200);
+    // the Director's Export is the original: it keeps its lights
+    const exported = [...exportCut.story.scenes.map((sc) => sc.cinematic), ...beats(exportCut.story).map((b) => b.cinematic)];
+    expect(exported.filter((look) => look?.lights?.length).length).toBeGreaterThan(50);
+    expect(exported.filter((look) => look?.lensFlare).length).toBeGreaterThan(5);
   });
 
   it("runs the bar pianist's Bad Guy into the full song, in step and in key", () => {
@@ -731,12 +737,10 @@ describe("The Festival Cut", () => {
     expect(g.length).toBeLessThan(voices);
   });
 
-  it("never flickers: no film-grade overlay, and no light pulsing faster than every 2 seconds", () => {
+  it("never flickers: no film-grade overlay (its brightness flicker made a viewer feel sick), and no light to pulse", () => {
     for (const b of beats(festival.story)) {
-      const was = exportBeats.get(String(b.id));
       expect(Boolean(b.cinematic?.filmGrade), String(b.id)).toBe(false);
-      if (was?.cinematic?.lights) continue;
-      for (const l of (b.cinematic?.lights as { pulseSeconds: number }[] | undefined) ?? []) expect(l.pulseSeconds).toBeGreaterThanOrEqual(2);
+      expect(b.cinematic?.lights, String(b.id)).toBeUndefined();
     }
   });
 
@@ -757,9 +761,8 @@ describe("The Festival Cut", () => {
       expect(f.cinematic?.vignette, f.id).toBeFalsy();
       if (f.cinematic?.lights?.length || f.cinematic?.lightSource) expect(f.cinematic?.volumetricShafts, f.id).toBe(false);
     }
-    // grain is texture and stays, and the practicals still glow
+    // grain is texture and stays
     expect(beats(festival.story).filter((b) => b.cinematic?.grain).length).toBeGreaterThan(800);
-    expect(beats(festival.story).filter((b) => b.cinematic?.lights?.length).length).toBeGreaterThan(300);
     // the Director's Export is the original: it keeps its grades, noir lighting, vignettes and shafts
     const exported = looks(exportCut.story);
     expect(exported.filter((look) => look.colorGrade).length).toBeGreaterThan(700);

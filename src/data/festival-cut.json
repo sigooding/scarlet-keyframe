@@ -4510,7 +4510,8 @@
   "nw_b145": "/film/video/festival/lipsync-ishida-and-vera-when-did-you-last-see-her-1.mp4",
   "nw_b147": "/film/video/festival/lipsync-ishida-and-vera-when-did-you-last-see-her-2.mp4",
   "nw_b148": "/film/video/festival/lipsync-ishida-and-vera-when-did-you-last-see-her-3.mp4",
-  "nw_b149": "/film/video/festival/lipsync-ishida-and-vera-when-did-you-last-see-her-4.mp4"
+  "nw_b149": "/film/video/festival/lipsync-ishida-and-vera-when-did-you-last-see-her-4.mp4",
+  "nw_b176": "/film/video/festival/s6-rain-on-the-frosted-window.mp4"
  },
  "sfx": [
   {
@@ -9831,6 +9832,7 @@
   "nw_b1722": 50,
   "nw_b1723": 51,
   "nw_b1724": 45,
+  "nw_b176": 204,
   "nw_b18": 52,
   "nw_b187": 117,
   "nw_b190": 96,

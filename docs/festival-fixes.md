@@ -2,15 +2,17 @@
 
 These are notes from the user's reviews. Each problem was let through for now and may be fixed later. Read this before remaking a shot, so the redo deals with it. Delete an item once it is fixed.
 
+**Fix a take's mistake with HappyWan Edit first** (the user, 21 Dec 2026: "and happywan edit when mistakes arise"): `happy-wan-edit-video` re-renders the take, or just the stretch that's wrong, with the change written in words, at the same length, so no timing moves. Remake only if the edit can't fix it. How: `happywan-video`, "To try next".
+
 ## To finish later (Dec 2026)
 
 The user's word: "do what you can for now and add note to finish later", with images and voice only until more credits are added. What is left needs video:
 
 | Item | Shot | What to make | About |
 | --- | --- | --- | --- |
-| 02 | nw_b644, first take | Vera's lines again, facing the camera (below) | about 4,400 credits (MiniMax H3, one take); a HappyWan take is the main method now |
-| 04, 09, 10, 11, 13 | see below | only if the user asks: they passed these | HappyWan (Route 2) main method; MiniMax H3 ~4,000–5,000 each |
-| 01, letter | nw_b636, nw_b479, nw_b509, nw_b526 | optional: the stills below as real motion (Kling, LTX or MiniMax H3) | 1,000 to 3,000 each |
+| 02 | nw_b644, first take | Vera's lines again, facing the camera (below) | a HappyWan take (about 606 credits a second), or HappyWan Edit on the take |
+| 04, 09, 10, 11, 13 | see below | only if the user asks: they passed these | HappyWan Edit on the take, or a HappyWan (Route 2) take |
+| 01, letter | nw_b636, nw_b479, nw_b509, nw_b526 | optional: the stills below as real motion (HappyWan) | about 606 credits a second |
 
 The ElevenLabs connector would not show the credit balance (Dec 2026: "This connector requires additional permissions"). The user can reconnect it in the connector settings to fix that.
 
@@ -39,7 +41,7 @@ Three 15 s takes made from only the room and the characters (the lip-sync skill,
 
 ## Batch four lip syncs (MiniMax H3, Dec 2026)
 
-All fourteen takes went in on the user's word ("the rest are all good"). The numbers are the order of the review copies. The skill has the method and the lessons: `.claude/skills/whole-shot-lipsync/SKILL.md`, "The fourth MiniMax batch".
+All fourteen takes went in on the user's word ("the rest are all good"). The numbers are the order of the review copies. The method and the lessons are history now: `.claude/skills/whole-shot-lipsync/history/nov-2026.md`, "The fourth MiniMax batch".
 
 ### The user's notes
 
@@ -106,6 +108,7 @@ b120 and b122 are inside one HappyWan take (b119–b122), and b128 and b129~fc1 
 - **Take 2 (nw_b129–nw_b141~fc1) timed out** at 39 s ("Timed out while processing", node `vkrtGi3J41T2lqUt1Cer`; whether it was charged isn't known). It was split at its middle cut, where Ishida hands over to Vera, into take 2a (shots 1–3, nw_b129–nw_b129~fc2, 23 s, node `S6mx0L94VtosgQ1twXt0`, 13,937 credits) and take 2b (shots 4–6, nw_b137–nw_b141~fc1, 17 s, node `goVdKfweUW0pmP7470GM`, 10,301), both run 20 Dec 2026. Their tracks leave the off-screen speaker out of each single (`s6-take2a-track.mp3`, `s6-take2b-track.mp3`). **Both are in the film (20 Dec 2026)**, fitted to the takes as take 1 was: take 2a whole as `lipsync-ishida-and-vera-voss-you-grew-up-here-1` to `-3`, take 2b as `lipsync-vera-she-was-four-and-the-photograph-1` to `-4` (prompts and notes: `takes/plans-and-sketches/s6-take2a-prompt.md`, `s6-take2b-prompt.md`). The clips they replaced are in `takes/scene-6-previous/`.
 - **nw_b141, the passport photograph: take 2b's own insert, with Mara put in.** Take 2b cut to Vera's hands: she opens her wallet, lifts the photograph, looks at it and hands it across. The model had no picture of Mara, so the photograph showed a child. Rather than remake it (the user: "it has to be visually perfect so don't have to cut to the script if other ways make it better"), Mara's photograph from the b145 still was tracked onto the card frame by frame, with Vera's fingers in front: `s6-passport-photo-mara.mp4` (2.2 s, the take's frames 191–243, so no timing moved). It replaces the LTX clip `ltx-passport-photo.mp4`, whose view of the photo didn't match the shots around it. The method is in `takes/plans-and-sketches/s6-b141-passport-composite/`.
 - **Take 5, nw_b145–nw_b149 (14 s): in the film (21 Dec 2026)** as `lipsync-ishida-and-vera-when-did-you-last-see-her-1` to `-4` (node `TgRcc6j5D3QvznwVpXWa`, 8,483 credits). It replaces the four stills between take 2b and take 3: the b145 insert, whose table top didn't match the takes around it, becomes Ishida's hands laying Mara's photograph on the form and squaring it, then Vera ("Thursday. At my apartment. We had dinner."), Ishida ("And how did she seem?"), Vera ("Normal."). Mara's photograph went in as its own reference (`public/film/img/props/mara-passport-photo.jpg`, cleaned from the b141 composite) and came out right first time. The lines are fitted to the take (`ac_vox_68` to `ac_vox_71`; "Normal." placed by the lip shapes). nw_b147 and nw_b148 had no subtitles in either cut; the Festival Cut now gives them their lines (`textPatches`). Prompt and notes: `takes/plans-and-sketches/s6-take5-prompt.md`.
+- **nw_b176, the rain on the frosted window: a motion clip (21 Dec 2026)** as `s6-rain-on-the-frosted-window.mp4` (LTX 2 Fast, 10 s, node `ORd49e1w68gY3kO6xnzt`, 2,424 credits). Rain runs down the glass behind Vera's still fist, the crushed cup and the spilt tea, with the take's own rain and hum in the file; Ishida's "Go home, Miss Voss…" plays over it off screen as before. LTX pushed the camera in about 5% over its first 1.6 s although the prompt said it doesn't move, so the film starts the take at 1.58 s (204 frames, the shot's own length, nothing retimed). Notes: `takes/plans-and-sketches/s6-b176-prompt.md`; raw take in `takes/motion-clips/`.
 - **Still open in this stretch:** in take 2a's two-shots Ishida listens with his lips softly parted.
 
 **Vera's "I speak Japanese." is now spoken in English** (the user, 20 Dec 2026: "do it in english"). The film's voice said it in Japanese (日本語は話せます, "Nihongo wa hanasemasu"). The new line is `/film/voice/s6/55-vera-coolly-i-speak-japanese-english.mp3`, in her saved voice `4Rn2L1CRjYh93G56jNXI` ("Vera", eleven_v4, "[coolly] I speak Japanese.", −19.8 LUFS against the film's −19, so no gain fix). It replaces the Japanese file in `clipPatches.ac_vox_52`. Take 1 (20 Dec 2026) was made with it, so it now sits where the take's own sound has it (0.53 s into nw_b122), with its lip-sync timing. The subtitle was already English and is unchanged. The Japanese files stay in the repository.

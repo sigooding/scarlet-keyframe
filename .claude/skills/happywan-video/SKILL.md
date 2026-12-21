@@ -1,15 +1,15 @@
 ---
 name: happywan-video
-description: Make video for Nobody's Witness / Scarlet Keyframe with HappyWan (`happy-wan`, 720p) through the ElevenLabs connector - the main method for all dialogue and video work since Dec 2026. One take covers a whole exchange or scene (up to 45 s, the model's maximum): several reference pictures plus one voice track, the model cutting between shots and lip-syncing each speaker to the track. Uses Route 2 references (empty sets + cast heads). Use this whenever the user asks for a video take, a lip sync, a talking shot, "the HappyWan method", "make them talk", "a scene at a time", dialogue video, or asks to make a shot alive with people in it, even if they never name HappyWan - and read it before any other video skill.
+description: Make video for Nobody's Witness / Scarlet Keyframe with HappyWan (`happy-wan`, 720p) through the ElevenLabs connector - the only video method (Dec 2026), for dialogue, scenes with characters and shots without them alike. One take covers a whole exchange or scene (up to 45 s, the model's maximum): several reference pictures plus one voice track, the model cutting between shots and lip-syncing each speaker to the track. Uses Route 2 references (empty sets + cast heads). Use this whenever the user asks for a video take, a lip sync, a talking shot, "the HappyWan method", "make them talk", "a scene at a time", dialogue video, or asks to make any shot alive, moving or animated, even if they never name HappyWan. There are no fallback models.
 ---
 
-# HappyWan video: the main method (from Dec 2026)
+# HappyWan video: the only method (from Dec 2026)
 
-**HappyWan (`happy-wan`) with Route 2 references is how video is made from now on.** The user, 12 Dec 2026: "in the future the whole movie will be done using this video technique… we'll do a scene at a time", and on the first Route 2 take (scene 10's photographs): "thats the best video method we have used to date its really good".
+**HappyWan (`happy-wan`) with Route 2 references is how video is made from now on, and the only way.** The user, 12 Dec 2026: "in the future the whole movie will be done using this video technique… we'll do a scene at a time", and on the first Route 2 take (scene 10's photographs): "thats the best video method we have used to date its really good". 21 Dec 2026: "the skill should only list happywan", "MiniMax H3, HeyGen are no longer fallbacks".
 
 One HappyWan take covers one dialogue exchange or a run of consecutive shots, whatever the shots are (one shot, a shot/reverse-shot, several rooms). It cuts where the prompt says, lip-syncs every on-camera speaker to the voice track, and takes its own sound from the track.
 
-**What this skill supersedes.** Before Dec 2026 the lip-sync skill (`whole-shot-lipsync`) and CLAUDE.md named other models as "the default": MiniMax H3 (Nov–Dec 2026), HeyGen Avatar 6 Turbo (Nov 2026), Seedance 2.5 Flash (Nov 2026). Those are now **fallbacks only** (see "When not to use HappyWan" below). Anything in another skill or in old notes that calls one of them "the default", or says to make "ONE clip per shot" with one picture, is older than this method. Where documents disagree, the newer date wins, and this skill + CLAUDE.md are newer than the rest.
+**What this skill supersedes.** Before Dec 2026 other skills (`whole-shot-lipsync`, `kling-video`, `seedance-video`) and CLAUDE.md named other video models as the default or a fallback. **None is used any more: there are no fallbacks** (unless the user names a model). Those folders stay only for the scripts this method runs (`shot-info.ts`, `shot-voice-track.ts`, the installers, `lips_by_shot.py`, `fit-to-take/`) and as the history of the clips already in the film. Anything in another skill or in old notes that names another model, or says to make "ONE clip per shot" with one picture, is older than this method. Where documents disagree, the newer date wins, and this skill + CLAUDE.md are newer than the rest.
 
 ## The method at a glance
 
@@ -101,11 +101,24 @@ Details for installers are in `whole-shot-lipsync/SKILL.md` ("Installing"): all 
 - **Name a clip for its speakers** (`lipsync-<a>-and-<b>-<words>` or `<a>-and-<b>-…`): the sync guard reads the speakers from the name.
 - **Keep the raw take:** if the film doesn't hold it whole (longer than the film's copy, a different trim, not installed), copy it to `takes/happywan-<scene>/` and add it to `takes/README.md` before the PR.
 
-## When NOT to use HappyWan
+## Every kind of shot is HappyWan
 
-- **A single face talking, close-up, one shot, under ~15 s, no cuts needed** — HeyGen Avatar 6 Turbo (one picture + track, ~303 credits/s, the user scored it 10/10) is still the cheap, high-quality *fallback* for this one case (and it's the only option when a head is small in the frame). Use it only when a HappyWan take is not possible: HappyWan is the main method and the user wants it used. (MiniMax H3, ~364/s, 768p, ≤15 s, also cuts on time with the track: second fallback; Seedance 2.5 Flash (~1,830/s) only if the user asks.)
-- **A shot with no characters** (a street, a room, a prop, a car, an establishing shot): no voice track is needed. HappyWan can do it with Route 2 references, or use Kling/LTX/Gemini/MiniMax from the `kling-video` skill (cheaper for a single still-to-motion shot: LTX 2 Fast ~242/s, Gemini ~439/s, Kling 4 ~951/s). See `kling-video/SKILL.md`.
-- **A face that must do a big physical action** with no dialogue: the motion models follow actions better; see `kling-video/SKILL.md`.
+- **A single face talking, close-up, one shot, however short:** a HappyWan take of it, or better, of the exchange around it.
+- **A shot with no characters** (a street, a room, a prop, a car, an establishing shot): HappyWan with Route 2 references, the empty place as the reference and every movement written in words. No voice track is needed. Outside, the rain is in the prompt and its sound.
+- **A big physical action:** HappyWan, with the action written out step by step, its pace given ("at natural, real-time speed") and, where positions matter, a grey-box guide video (`scripts/festival/greybox/`).
+
+## To try next: HappyWan Extend, and HappyWan Edit for mistakes (the user, 21 Dec 2026)
+
+The user: "we'll try using happy wan extend in future may improve outcomes"; "and happywan edit when mistakes arise". Neither is tried yet. What the connector says (21 Dec 2026, model guide and schema):
+- **`happy-wan-extend-video`** continues one source clip: wire the take (2–45 s) to `reference_videos` (required) and prompt only what happens next. `duration_secs` (2–45) is the length of the new part; the aspect follows the source; `resolution` 480p/720p/1080p (default 1080p: set 720p to match our takes); `generate_audio` on by default.
+- **Price:** the source clip is billed too, at the output rate. Extending a 20 s take by 20 s costs about 40 s of HappyWan (~24,000 credits at 720p), so price it with `estimate_only`. Sending only the take's last seconds as the source would cost less, but the model would see less of the room and the faces: test which holds better.
+- **No pictures and no voice track:** its only inputs are the prompt and the source clip. The faces, room and light come from the source, but the new part's speech can't follow our track: write each line's words, speaker and time in the prompt, then fit the film's lines to the take (`scripts/festival/fit-to-take/`) and check the lips (`lips_by_shot.py`). Or extend only stretches without dialogue.
+- **Where it may help:** an exchange too long for one take (a take that times out could be made shorter and then extended); the next take of a scene that must match the last one (it starts from where the last take ends); and a take that came back too short for its lines.
+- **HappyWan Edit** (`happy-wan-edit-video`): **try it first when a take has a mistake, before a remake.** It re-renders a source clip with the change written in words: wire the take (2–45 s) to `video` (required; cite it as `@Video1`), and optionally the right pictures to `reference_images` (a cast head, the prop as it should look) and the track to `reference_audios`. The output is as long as the source, so no timing moves; `resolution` 480p/720p/1080p (default 1080p: set 720p), `generate_audio` on by default. Price it with `estimate_only`.
+  - **The kind of mistakes it's for:** a prop that came out wrong (b141's passport photograph showed a child), a second copy of a face (the inn's two Jacks, B2b), a wrong colour (scene 1 take 5's white sedan), masks that drift from shot to shot (the inn raid, E).
+  - **Edit only the stretch that's wrong:** cut it out of the take on its cuts (2 s at least), name the change first and then everything that stays the same (the faces, the lips, the camera, the positions, the timing), and lay the fixed piece back over the same frames.
+  - **Check it as a new take:** faces against the cast pictures, lips against the track (`lips_by_shot.py`, `sync_check.py`), and that nothing else moved. Send it to the user before installing.
+- Show the user a sheet first, as for any take, and record what came back here.
 
 ## Prompt template (Route 2)
 
@@ -188,7 +201,7 @@ These are the original notes, kept as written; paths to the fit scripts are `scr
   - **Ask for a small gesture plainly, with its time.** Take 3 asked for "he shakes his head, barely", and he closed his eyes instead (the user: "sakai doesn't shake his head?"). "Barely" reads as almost nothing. Write the movement out: "at 9.5 s he turns his head slowly to his left, then to his right, once: no". Check a gesture frame by frame (every 0.4 s) before describing the take to the user.
   - **A shooting can be blocked.** Take 4 (a man raises a suppressed pistol and the old man falls) failed with "This generation may violate our Terms of Service and has been blocked." Keep the gun and the shot off screen: cut away to a face or the rain on the sound of it.
 - **Price:** about 606 credits a second at 720p: 8,483 for 14 s, 18,178 for 30 s, 19,996 for 33 s. The estimate is the price. Its first takes were charged half that, until partway through the 12 Dec batch, so count the full rate.
-- **Prompt:** as for MiniMax ("One generation per exchange"): what happens, the place, the people, each reference's job, then `Shot N [a-bs]:` for every shot, with every phrase timed and the camera written out. Then the sound, and "keep the faces, hair and clothes exactly as in the references". Worked prompts, with their results, are in `examples/` beside this skill.
+- **Prompt:** what happens, the place, the people, each reference's job, then `Shot N [a-bs]:` for every shot, with every phrase timed and the camera written out. Then the sound, and "keep the faces, hair and clothes exactly as in the references". Worked prompts, with their results, are in `examples/` beside this skill.
 - **Cuts land within 0.1 s of the times asked**, unless an action in the shot runs long (the inn's stairs climb took 1.07 s more, and that cut came that much later):
 
   | Take | Asked (s) | Came (s) |
@@ -249,4 +262,4 @@ The 12 Dec batch (eight takes, route 1, 74,834 credits) and b251 were fitted thi
 - **13 Dec 2026:** scene 1 redo (opening street) from a map of the lane, two views and cast heads (`takes/happywan-scene-1/`; takes 1, 2 and 7 in the film whole).
 - **20 Dec 2026:** scene 6 remake in Route 2 (the empty interview room, its bare side walls, the two heads): takes 1 (38 s), 2a (23 s), 2b (17 s), 3 (12 s) and 4 (20 s), all in the film; `takes/happywan-scene-6/` holds the two the film doesn't hold whole.
 - **21 Dec 2026:** scene 6 take 5 (14 s, 8,483 credits) over nw_b145–nw_b149, the stills between takes 2b and 3: the photo insert, then Vera, Ishida, Vera. Mara's photo went in as its own reference. In the film whole (`takes/plans-and-sketches/s6-take5-prompt.md`).
-- **The older model logs** (MiniMax batches, the HeyGen method, the Nov 2026 scene-by-scene lip syncs) are history only, in `whole-shot-lipsync/history/nov-2026.md`.
+- **The logs of the models used before HappyWan** are history only, in `whole-shot-lipsync/history/nov-2026.md`.

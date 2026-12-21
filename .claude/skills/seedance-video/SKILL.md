@@ -1,9 +1,11 @@
 ---
 name: seedance-video
-description: Prompt and run Seedance 2.5, 2.5 Flash, 2.5 Edit and 2.5 Extend for Nobody's Witness / Scarlet Keyframe through the ElevenLabs connector. Above all for one generation per dialogue exchange (several reference pictures plus one voice track, the model cutting between shots and lip-syncing each speaker), and for multi-shot clips, timed beats, editing or extending a clip, or toning a performance down. Use this whenever the user mentions Seedance, "upload all and do as one shot", a whole exchange or scene in one clip, multi-reference video, @image or @audio references, timestamps or cut timing in a video prompt, or an actor who came out too aggressive, too flat or over the top, even if they never name Seedance.
+description: History only - how Seedance 2.5 was prompted for the Nobody's Witness / Scarlet Keyframe Festival Cut in Nov 2026. Not a way to make new video: HappyWan is the only video model (happywan-video), with no fallbacks. Read it only if the user names Seedance.
 ---
 
 # Seedance 2.5
+
+**History only (21 Dec 2026).** HappyWan is the only video model, with no fallbacks (the user, 21 Dec 2026: "the skill should only list happywan", "MiniMax H3, HeyGen are no longer fallbacks"): make every new take by `.claude/skills/happywan-video/SKILL.md`. Nothing below is for a new take unless the user names Seedance; it records how Seedance was used.
 
 Seedance reads a prompt like a shot brief: every clause becomes a directive it tries to hold. It takes several pictures,
 a voice track and a prompt in one pass and cuts between shots by itself — as HappyWan (`happy-wan`) and MiniMax H3
