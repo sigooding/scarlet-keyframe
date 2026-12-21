@@ -12,6 +12,8 @@ stays behind. `b19` ("no one else is here") opens Viaduct Road and Jack, so it s
 - **Node:** `Je53k2yM0Zwnet8DYv4S` on the flow `cB26AsKFjJ0Yo9lHXAdc` (`happy-wan`,
   `{"resolution":"720p","aspect_ratio":"16:9","duration_secs":25,"generate_audio":true}`), a copy of take 2 with b6, b8,
   b10 and b13 unwired and four pictures added. **Price 15,148 credits.**
+- **Run** (the user, 21 Dec 2026: "go ahead with take B - the 3d is just to create a uniform video having full 3d
+  city helps i think"): once, as it stands, while take A rendered. Session `ODoHXYr43wRcIx41dSef`, 15,148 credits.
 - **References (eight, in this order):** the character sheet and its face close-up (who she is), b9's board (the
   avenue, her soaked from behind), b11's (the heels), `vera_run_new/73-11-the-vending-machine.jpg` (shot 2),
   b16's board `s73/549-the-crossing-chimes.jpg` (shot 3), b17's `vera_run_new/73-13-on-red.jpg` (shot 4, its car left

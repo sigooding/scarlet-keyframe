@@ -7,6 +7,11 @@ when we use it". Every place in the film is a grey-box set in this folder, and t
 `world.js` (Tokyo, 25 sets in one city, true north up) and `boso.js` (the coast, the highway and the roadside inn).
 **`scenes.md` says which set each scene is in**, and which five places have no set yet.
 
+**What it is for** (the user, 21 Dec 2026, on Vera's run: "the 3d is just to create a uniform video having full 3d
+city helps i think"): one city that every take agrees with, so takes made apart cut together as one film. The same
+streets, the same side of the street, the same direction of travel, the same landmarks in the same places, whichever
+take a shot comes from. It is a reference for consistency, not a picture: rough blocks in the right places are enough.
+
 - **Setup in a new session:** `npm install` here (three 0.187.0). A render is
   `node render.cjs <job> <outDir> <frames> '<set>.html?w=1280&h=720'` (headless Chromium; the whole Tokyo map loads in
   about 7 s, a frame takes about a second). To look around: `node serve.cjs <set>-view.html <port>` (`world-view.html`
