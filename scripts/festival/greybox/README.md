@@ -1,4 +1,37 @@
-# Grey-box layout and motion guides (scene 1 lane)
+# Grey-box sets, the 3D world map, and motion guides
+
+## Start here: the 3D world map, for references (21 Dec 2026)
+
+The user, 21 Dec 2026: "created 3d world map of the movie for references", and "probably will need some refinements
+when we use it". Every place in the film is a grey-box set in this folder, and two maps put them together:
+`world.js` (Tokyo, 25 sets in one city, true north up) and `boso.js` (the coast, the highway and the roadside inn).
+**`scenes.md` says which set each scene is in**, and which five places have no set yet.
+
+- **Setup in a new session:** `npm install` here (three 0.187.0). A render is
+  `node render.cjs <job> <outDir> <frames> '<set>.html?w=1280&h=720'` (headless Chromium; the whole Tokyo map loads in
+  about 7 s, a frame takes about a second). To look around: `node serve.cjs <set>-view.html <port>` (`world-view.html`
+  on 4176, `boso-view.html` on 4180).
+- **How a take uses it:**
+  1. Find the scene's set in `scenes.md`, and open its plan and views (`takes/greybox-guides/<set>-*.jpg`).
+  2. **Refine the set first, against the scene's own pictures** (as `s6-audit.jpg` and `bar-audit.jpg` do): which side
+     each door, window, counter and prop is on, who sits where, which way they face, what is seen behind them. Where
+     the film's pictures disagree among themselves, ask the user which is right. Fix it in the set's own `<set>.js`
+     (the maps load the same file), re-render its sheets, keep them, and add a dated line to its entry below saying
+     what changed. A new camera for a take goes in as a shot of its own at the end of the set's list (so the old
+     frame numbers still render the same shots), like `run.js`'s `s73-follow`.
+  3. Write the prompt's room map from the set: where each person is, which way each faces and looks, where each
+     shot's camera stands, and which way people move through the city (north, the routes between places).
+  4. Put the set's plan and a render from each shot's camera on the take sheet with `--map` (grey cards: for us and the
+     user, never sent to the model).
+  5. Make what a take is missing from it: an empty set (the 3D view gives the layout, the film's board the look), a
+     start or end frame, or a guide video (`reference_videos`, billed for its own length).
+  Don't give the model a still of the grey box (a plan with text, the grey figures) as a picture reference: the model
+  copies what it sees. A guide video is the exception, with the prompt saying it shows positions, not looks.
+- **First use** (21 Dec 2026): the user's follow shot of Vera for `nw_song_b7`: `run.js` shot `s73-follow` (camera `F1`,
+  low behind her on the north sidewalk, looking east), rendered as `takes/greybox-guides/run-follow-b7.jpg`, on the
+  sheet `takes/plans-and-sketches/bad-guy-b7-follow-sheet.jpg`.
+
+## Scene 1's lane: the first grey box (15 Dec 2026)
 
 A rough 3D model of a set, rendered from the film's camera, to give HappyWan an exact
 blocking and camera reference (`reference_videos`). The idea comes from the "rehearse it
@@ -264,6 +297,10 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   - *Jobs*: `stills` (12 set cameras `V1`–`V12` in `run`/RED and `coda`/GREEN = 24 frames), `plan` (top-down,
     north up, `x = -18..88, z = -26..96`), `block` (6 zoomed route stages `07-12`..`42-47`), `over` (3 brightened
     aerial district cutaways), and `shots` (8 staged cast verification frames with faceless scale mannequins).
+    Shot 8, `s73-follow` (added 21 Dec 2026 for the user's follow shot of `nw_song_b7`): its own camera `F1`
+    (`camDef`, 30 mm, 0.46 m up at `(1.2, -6.3)`, looking east down Station Ave), Vera running east at `(5.6, -7.0)`
+    just past the hotel door. `node render.cjs shots R 8 'run.html?w=1280&h=720'` renders it
+    (`takes/greybox-guides/run-follow-b7.jpg`); the old shots stay 0–7.
   - `run-sheets.py` builds `takes/greybox-guides/run-{plan,views,blocking,shots,over,audit}.jpg` (14 OK, 6 MINOR,
     3 DRIFT, 1 NOTE across 24 audited stills/sheet) plus 11 clean 1920×1080 single-camera guides
     (`run-V{1,2,3,6,7,8,9,10,12}-*.jpg` and `run-V5-crossing-{red,green}.jpg`). `run-plan.jpg` (1931×1691) is

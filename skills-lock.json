@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "happywan-pe-en": {
+      "computedHash": "f53603a07fa28ca9b8e296a5c598bb2b0cfe28d082db921938eb95e79c7243f9",
+      "source": "happywan.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://www.happywan.com",
+      "wellKnownDigest": "sha256:9ccea54ff133f3824e40b6c625c2b64e409f389feac86a8ee0e454b44b3c0646"
+    }
+  },
+  "version": 2
+}
