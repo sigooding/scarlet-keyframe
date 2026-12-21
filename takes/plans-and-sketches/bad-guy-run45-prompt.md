@@ -41,7 +41,23 @@ across all of them. Shot 2 is the user's own follow shot (first planned alone: `
     `hT8t3SL15i8pLlub57Hi`. Its prompt as sent is under "Take A" at the end.
   - **Take B, `nw_song_b14`-`nw_song_b18`, 25 s** (the car, the vending machine, the crossing chime, on red, the shoe
     left in the puddle): node `Je53k2yM0Zwnet8DYv4S`, 15,148 credits. Sheet `bad-guy-run-take-b-sheet.jpg`, prompt
-    `bad-guy-run-take-b-prompt.md`.
+    `bad-guy-run-take-b-prompt.md`. **Landed** (25.04 s, cuts exactly at 5, 10, 15 and 20 s;
+    `takes/happywan-run/run-takeB-b14-b18-25s.mp4`). Good: the car splashing past, the red signal, the crossing on
+    red. Wrong: shot 2 (b15) shows two Veras at once (6.5 s) in a long-sleeved wine-red coat, copied from the
+    vending-machine board's billowing wrap; in shot 5 (b18) the right shoe comes off, then the left vanishes too, so
+    she is barefoot on both feet from 22.1 s.
+- **Take A timed out too** (40 s; "Timed out while processing" after about 35 minutes). I proposed two halves of 20 s
+  or less; **the user: "no do at least 35 sec each do one first then use extend".** So:
+  - **A1, `nw_song_b6`-`nw_song_b12`, 35 s** (seven shots, hard cuts at 5-30 s): node `4un6uT5SHuUgMWwfA4ic`, a copy of
+    take A with b13's picture unwired and shot 8 (the shutters) taken out; shot 7 (the lamp post) now holds her face in
+    the lamp's light for a moment before she pushes off, so the extension's source has her face in it. 21,208
+    credits; run once: session `5CaWYT4LrrzKMjAAlGDl`, generation `1kiUVIdnzh6lVic6IS94`.
+  - **A2, `nw_song_b13`-`nw_song_b19`, 35 s more, by HappyWan Extend** (`happy-wan-extend-video`): A1's last seconds
+    as the source (billed too), then b13 the shutters, b14 the car, b15 the vending machine, b16 the chime, b17 on red,
+    b18 the right shoe stays, b19 the empty road beneath the railway. It remakes take B's span in one chain with A1,
+    so the whole run (b6-b19, 70 s) comes from one take and its continuation; take B stays as the other version of
+    b14-b18. Extend takes no pictures, so every place and prop is in words: "the slip dress, bare shoulders and arms,
+    no coat"; "only the right shoe comes off".
 - **The user asked "did you review the 3d world?" ("i just meant review the rooms to the images").** Before take 1 I had
   used the run set's route, sides and directions and its own picture audit (`run-audit.jpg`, 20 Dec), and rendered
   one camera (F1). Now every board of both takes is checked beside the same camera in the set

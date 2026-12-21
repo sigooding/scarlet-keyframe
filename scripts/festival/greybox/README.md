@@ -122,7 +122,7 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   north-east with the muted CRT (the samurai film). Centre: the wooden desk rotated 90° to 0.90 x 1.80 m with its
   long axis **north-south** (narrow panelled end facing south, 3-drawer wooden pedestal on Jack's right/NE); the
   double-sided green banker's lamp sits on **Jack's left** (SW) and the black rotary phone on **Jack's right**
-  (NW). **Two chairs along the two long sides of the desk, facing each other**: CHAIR 1, Vera's, on the west side
+  (the north end, just east of the centre line, as in 164 and 415). **Two chairs along the two long sides of the desk, facing each other**: CHAIR 1, Vera's, on the west side
   facing east; CHAIR 2, Jack's, on the east side facing west; brown leather, the only chairs in the room — the
   sofa with its blanket is separate, along the east wall. West wall: the north-hinged frosted "JACK" door (swings
   inward against the north wall), the light switch and the lit sidelight, with the wet landing and the stairs outside.
@@ -133,6 +133,17 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   `s21-main` (day, two coffees). Each frame writes its labels', cameras', figures' and paths' pixel positions
   beside it as JSON (`GB.meta()`); `office-sheets.py` assembles them into `takes/greybox-guides/office-plan.jpg`,
   `office-views.jpg`, `office-blocking.jpg`, `office-shots.jpg` and `office-over-night|day.jpg`.
+  **Checked against the film (21 Dec 2026**, the user: "hows jacks office look in 3d? matching the pics"):
+  `takes/greybox-guides/office-check.jpg` puts seven of the film's office pictures (the empty set, 164, 417, 415,
+  249, 271, 21-00) beside the same view in the set (made with `check-sheet.py`). The layout matches every one. Where the
+  pictures disagree or differ: the door is frosted glass with JACK in 417, 435 and 193 but a plain door standing open
+  in the empty set, 164 and 189 (the set keeps the JACK door); the pictures' sidelight is frosted, the set's clear with
+  rain; 271 (day) has a bigger window with the blinds up, a white and teal train, no lamp and the phone on the
+  cupboard. **The sofa stays** (the user: "probably better without sofa - not really room for it is there", then "or
+  add it it up to you"): it is in nearly every office picture (164, 249, 271, 21-00, 189, 435) and in both empty-set
+  references, it carries "he sleeps here" in s21, and the plan has it clear of Jack's chair by about half a metre.
+  Taking it out of the set alone would make the set disagree with the pictures it exists to match. The phone's place
+  was written as "NW"; it is the north end, just east of the centre line (fixed in the comments and the plan's label).
 - `kaneko.js` + `kaneko.html`: **Kaneko's noodle bar and storeroom, The Hive (ground floor)** (scenes 16, 17, 19,
   20, 25, 55, 56, 57, 58, 60, 68, 69, 84 and the raid in s86 / `nw_song_raid_03`–`09`; excludes the s100 new
   brick-arch epilogue). Built on 17 Dec 2026 from `public/film/img/sheets/hive-counter.jpg`, `hive-storeroom.jpg`,

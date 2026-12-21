@@ -5,7 +5,7 @@
 // axis runs NORTH-SOUTH (0.90 m E-W x 1.80 m N-S, narrow end facing south). Vera sits on its WEST long side
 // and Jack sits on its EAST long side facing west (3-drawer pedestal on his right, NE). From Jack's seat:
 // the green banker's lamp is on his LEFT (SW, closer to the south camera) and the black rotary phone is on
-// his RIGHT (NW, toward the north window). North is the window wall: the big rain window with venetian blinds,
+// his RIGHT (the north end, just east of the centre line, toward the window). North is the window wall: the big rain window with venetian blinds,
 // the elevated railway passing behind it, and the grey steel cupboard (the sideboard) under it with the
 // binders, the papers and the tape machine. The frosted-glass door with JACK on it is in the WEST wall
 // near the north-west corner, with the light switch and the fixed frosted sidelight south of it. The
@@ -438,7 +438,7 @@ const shadeInM = glow(0xfff0c8); shadeInM.side = THREE.BackSide;
   cyl(0.0035, 0.0035, 0.11, 0.01, 0.31, 0.17, 0xd8c890, { parent: lampGroup, seg: 6 });                // pull chain
   const cord = box(0.012, 0.008, 0.22, 0.0, 0.005, -0.14, 0x1c1c1c, { parent: lampGroup });            // cord tucked toward west desk edge
 }
-// the black rotary phone — NW zone: on JACK'S RIGHT (facing west), dial angled toward Jack (164 / 165 / 415)
+// the black rotary phone — the north end, just east of the centre line: on JACK'S RIGHT (facing west), dial angled toward Jack (164 / 165 / 415)
 const PHONE = { x: -0.06, z: -0.44 };
 const phoneGroup = new THREE.Group(); phoneGroup.position.set(PHONE.x, DESK.y, PHONE.z); phoneGroup.rotation.y = Math.PI * 0.40; scene.add(phoneGroup);
 {
@@ -673,7 +673,7 @@ const CAMS = [
   { id: 'V2', name: 'door', mm: 26, pos: [0.76, 1.32, 0.96], target: [-1.85, 1.28, -1.78],
     what: 'THE DOOR (417): from the desk looking NW at Vera in the doorway, the JACK glass, switch and sidelight; banker lamp (foreground-left) and rotary phone (right) across the desk.' },
   { id: 'V3', name: 'two-shot', mm: 24, pos: [-0.10, 1.18, 1.96], target: [-0.10, 1.02, -0.40],
-    what: 'THE TWO-SHOT (415, main arrangement): both seated on the long sides of the N-S desk (Vera W, Jack E), lamp on Jack left (SW), phone on Jack right (NW).' },
+    what: 'THE TWO-SHOT (415, main arrangement): both seated on the long sides of the N-S desk (Vera W, Jack E), lamp on Jack left (SW), phone on Jack right (the north end).' },
   { id: 'V4', name: 'at-jack', mm: 32, pos: [-1.52, 1.40, 0.22], target: [0.75, 1.05, 0.08],
     what: "AT JACK: over Vera's chair on the west long side, sofa and cabinet behind him." },
   { id: 'V5', name: 'at-vera', mm: 32, pos: [1.36, 1.42, 0.22], target: [-0.90, 1.05, 0.08],
@@ -765,7 +765,7 @@ function planLabels() {
   tag('the landing, wet; the stairs down', [RX0 - 0.6, 0.4], -190, 26, '#bcd6ee');
   tag('CHAIR 1 — Vera (west side, faces E)', [-0.84, 0.10], -340, -18, '#ffd166');
   tag('CHAIR 2 — Jack (east side, faces W)', [0.66, 0.10], 54, -22, '#7bdff2');
-  fixedTag('Desk 0.9 x 1.8 m N-S (per 164/165/415): Jack faces W — lamp on LEFT (SW), phone on RIGHT (NW), 3 drawers NE', 290, H - 36, '#ffffff', { bg: 'rgba(30,52,74,0.92)' });
+  fixedTag('Desk 0.9 x 1.8 m N-S (per 164/165/415): Jack faces W — lamp on LEFT (SW), phone on RIGHT (N end), 3 drawers NE', 290, H - 36, '#ffffff', { bg: 'rgba(30,52,74,0.92)' });
   tag('DESK 0.9 x 1.8 m (N-S)', [DESK_CX, DESK_CZ], -84, 158, '#ffe9a8');
   tag("3-drawer pedestal", [DESK.x1 - 0.08, DESK.z0 + 0.24], 54, -26, '#e8d9a8');
   tag("banker's lamp (Jack's LEFT)", [LAMP.x, LAMP.z], -260, 48, '#c8f0a8');
