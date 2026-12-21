@@ -14,14 +14,23 @@ across all of them. Shot 2 is the user's own follow shot (first planned alone: `
 
 ## Status (21 Dec 2026)
 
-- **Built and priced, not generated.** The flow is "Nobody's Witness: Vera's run b6-b14 (HappyWan 45 s)" on the
-  ElevenLabs connector, flow id `cB26AsKFjJ0Yo9lHXAdc`, video node `bLnNS6L3MMKogPLUk5UX` (`happy-wan`,
+- **Take 1 generated on the boards (Route 1).** The flow is "Nobody's Witness: Vera's run b6-b14 (HappyWan 45 s)" on
+  the ElevenLabs connector, flow id `cB26AsKFjJ0Yo9lHXAdc`, video node `bLnNS6L3MMKogPLUk5UX` (`happy-wan`,
   `{"resolution":"720p","aspect_ratio":"16:9","duration_secs":45,"generate_audio":true}`), the six pictures wired to
-  `reference_images` and the prompt below set as its parts list. Read back with `creative_get_flow_node`: the six
-  pictures on `reference_images`, `start_frame` empty.
-- **Price:** `estimate_only` = **27,267 credits** (about $4.96).
-- **The run was refused: the workspace is out of credits** (nothing started, nothing charged). When credits are added,
-  run it once: `creative_run_flow_nodes` with that flow id and node id. Don't rebuild it.
+  `reference_images` and the prompt below set as its parts list (read back: the six pictures on `reference_images`,
+  `start_frame` empty).
+- **Price:** **27,267 credits** (about $4.96). The first try was refused for lack of credits (nothing charged); the user
+  added credits ("ok credits are in") and kept the prompt and the face picture as they were ("just keep the image",
+  "keep as is"). It was run once: session `5YpPS18BDufGqLAznRuM`, generation `NqI6DmmVafFk90aHFyC6`.
+- **Then, with take 1 already rendering, the user asked for a character sheet first** ("actually create a character
+  ref first - isnt that in the wan skill?", "use nano banana 3 if so", "use the getting ready with lipstick on and the
+  room pics they are better look of her", "make her have lipstick on" "in the character sheet", "make sure cinematic is
+  in the happywan prompt", "no music"). The connector can't stop a run, so take 1 finishes as it is. The sheet:
+  `public/film/img/cast/nw_vera/dress-sheet.jpg` + `dress-head.jpg` (`vera-dress-sheet-prompt.md`).
+- **Take 2 is built and priced, not run** (27,267 credits): node `Da1xNWto6d75Mq2TGbop` on the same flow, a copy of
+  take 1 with the character sheet (`3Pvk1F29r2sQ7ue4i7az`) and its close-up (`BEHiLSpFUx6kzQiYq71B`) added to
+  `reference_images` (eight pictures), and the prompt changed as in "Take 2" below. It runs only if take 1's Vera, dress
+  or face doesn't hold, or the user asks for it (one take per exchange; CLAUDE.md "Credits").
 
 ## The shots (the sheet: `bad-guy-run45-sheet.jpg`)
 
@@ -152,6 +161,25 @@ in the near lane on the right of frame, close to the lens, its tyres hissing thr
 its red tail lights glowing as it drives on ahead of her toward the railway. She keeps running, small and alone, as the
 tail lights pull away.
 ```
+
+## Take 2 (node `Da1xNWto6d75Mq2TGbop`, built and priced, not run): what changes from take 1
+
+- **References (eight):** the six boards above, plus `cast/nw_vera/dress-sheet.jpg` (the flow's generated node
+  `3Pvk1F29r2sQ7ue4i7az`) and `cast/nw_vera/dress-head.jpg` (`BEHiLSpFUx6kzQiYq71B`, attached from commit `2f03f40`).
+- **`[Overview]`** starts "A cinematic night-time chase montage from a feature film" and calls the dress "a wine-red silk
+  slip dress".
+- **`[Reference assets]`** starts with the sheet: "[sheet] is Vera, a character sheet: on the left a close-up of her
+  face, then the same woman full length from the front, from her right side and from behind. All four show one woman.
+  [head] is a clear close-up of the same woman's face. Use these two for who she is in every shot: her face, her deep
+  wine-red lipstick, her blonde shoulder-length hair with its fringe, the wine-red silk slip dress with its draped cowl
+  neckline, and the small dark bag on a thin strap over her right shoulder, resting at her right hip. Never use their
+  plain grey studio background." The three Vera boards follow as "the same woman in this scene, in the rain … Use them
+  for how the rain soaks her hair, skin and dress, and for the places"; the phone, heels and shutters pictures as before.
+- **`[Overall direction]`:** "Keep her face, her lipstick, her hair, the dress, the bag, the phone and the shoes exactly
+  as in the references, the same in every shot. Cinematic and photorealistic, in the street's own light … The full 16:9
+  frame, no letterbox bars. Clean image: no film grain and no added colour grade." The sound line still ends "No music,
+  no voices." (the user: "no music").
+- **Shot 5** adds "her wine-red lipstick" to the close-up. The other shots are unchanged.
 
 ## After the take
 
