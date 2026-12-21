@@ -88,234 +88,239 @@ Every video clip the Festival Cut plays, in film order. **Timecode** is what the
 | 07:00:05 | 6 — The interview room | `nw_b122` | 19.21 s | `festival/lipsync-ishida-and-vera-you-must-be-cold-5.mp4` | 19.71 s |
 | 07:19:10 | 6 — The interview room | `nw_b127` | 3.79 s | `festival/lipsync-ishida-and-vera-you-must-be-cold-6.mp4` | 4.29 s |
 | 07:23:05 | 6 — The interview room | `nw_b128` | 4.63 s | `festival/lipsync-ishida-and-vera-you-must-be-cold-7.mp4` | 4.63 s |
-| 07:27:20 | 6 — The interview room | `nw_b129` | 6.50 s | `festival/lipsync-ishida-and-vera-you-grew-up-here-3.mp4` | 7.00 s |
-| 07:34:08 | 6 — The interview room | `nw_b129~fc1` | 8.21 s | `festival/lipsync-ishida-and-vera-you-grew-up-here-4.mp4` | 8.71 s |
-| 07:42:13 | 6 — The interview room | `nw_b129~fc2` | 7.92 s | `festival/lipsync-ishida-and-vera-you-grew-up-here-5.mp4` | 8.42 s |
-| 07:51:18 | 6 — The interview room | `nw_b137~fc1` | 3.38 s | `festival/lipsync-vera-she-was-four-she-doesn-t-remember-him.mp4` | 2.92 s |
-| 07:58:07 | 6 — The interview room | `nw_b141` | 2.33 s | `festival/ltx-passport-photo.mp4` | 8.42 s |
-| 08:00:15 | 6 — The interview room | `nw_b141~fc1` | 5.58 s | `festival/lipsync-vera-she-gave-me-two.mp4` | 6.08 s |
-| 08:27:05 | 6 — The interview room | `nw_b151~fc1` | 3.83 s | `festival/lipsync-ishida-did-she-mention-kanda-friends-there-work.mp4` | 3.56 s |
-| 08:31:01 | 6 — The interview room | `nw_b155` | 4.42 s | `festival/lipsync-vera-breaks-off.mp4` | 4.92 s |
-| 08:40:14 | 6 — The interview room | `nw_b157~fc1` | 1.83 s | `festival/lipsync-vera-is-she-hurt.mp4` | 1.48 s |
-| 08:45:12 | 6 — The interview room | `nw_b157~fc3` | 2.75 s | `festival/lipsync-vera-that-s-not-the-same-as-saying-she-isn-t.mp4` | 2.60 s |
-| 08:50:03 | 6 — The interview room | `nw_b163` | 12.04 s | `festival/lipsync-vera-and-ishida-stop-saying-that-1.mp4` | 12.54 s |
-| 09:02:04 | 6 — The interview room | `nw_b167` | 3.54 s | `festival/lipsync-vera-and-ishida-stop-saying-that-2.mp4` | 4.04 s |
-| 10:15:09 | 7 — The detectives' room | `nw_b187` | 4.88 s | `festival/alive-s7-detectives-room.mp4` | 5.38 s |
-| 10:27:09 | 7 — The detectives' room | `nw_b190` | 4.00 s | `festival/lipsync-ishida-listening-the-photograph.mp4` | 4.50 s |
-| 10:50:07 | 8 — We're closed | `nw_b200~fc1` | 1.38 s | `festival/lipsync-okada-no.mp4` | 1.17 s |
-| 10:53:13 | 8 — We're closed | `nw_b200~fc3` | 2.71 s | `festival/lipsync-okada-i-looked-no.mp4` | 2.96 s |
-| 11:12:17 | 9 — Behind the counter | `nw_b213` | 15.00 s | `festival/lipsync-vera-and-okada-the-hair-clip.mp4` | 15.50 s |
-| 11:44:20 | 10 — Depends who's calling | `nw_b224` | 6.00 s | `festival/s10-the-railway-building.mp4` | 6.50 s |
-| 11:55:10 | 10 — Depends who's calling | `nw_b232` | 13.83 s | `festival/lipsync-vera-and-jack-depends-whos-calling-1.mp4` | 14.33 s |
-| 12:09:06 | 10 — Depends who's calling | `nw_b239` | 12.21 s | `festival/lipsync-vera-and-jack-depends-whos-calling-2.mp4` | 12.71 s |
-| 12:42:12 | 10 — Depends who's calling | `nw_b251` | 13.83 s | `festival/lipsync-vera-and-jack-thats-us.mp4` | 14.33 s |
-| 13:18:07 | 10 — Depends who's calling | `nw_b266` | 1.71 s | `festival/lipsync-vera-so-you-ll-look.mp4` | 1.48 s |
-| 14:37:15 | 11 — Two men laughing | `nw_b298` | 2.79 s | `festival/lipsync-jack-twenty-years-ishida.mp4` | 2.28 s |
-| 15:35:04 | 12 — The strap | `nw_b324` | 5.00 s | `festival/alive-s12-gutters.mp4` | 5.50 s |
-| 16:20:05 | 14 — Someone who meant to come back | `nw_b346` | 11.67 s | `festival/lipsync-vera-it-was-about-dad-it-is-always-about-dad.mp4` | 11.24 s |
-| 16:53:11 | 14 — Someone who meant to come back | `nw_b355` | 13.38 s | `festival/lipsync-vera-a-story-i-used-to-tell-her.mp4` | 13.88 s |
-| 17:22:23 | 14 — Forty metres | `nw_b365` | 5.33 s | `festival/alive-s14a-wipers.mp4` | 5.83 s |
-| 17:28:07 | 14 — Forty metres | `nw_b370` | 7.42 s | `festival/alive-s14a-lane-mouth.mp4` | 7.92 s |
-| 17:43:14 | 14 — Forty metres | `nw_b379` | 5.33 s | `festival/lipsync-jack-at-the-car-window.mp4` | 5.83 s |
-| 17:48:22 | 14 — Forty metres | `nw_b379~fc1` | 6.63 s | `festival/lipsync-vera-at-the-wheel-1.mp4` | 7.13 s |
-| 17:55:13 | 14 — Forty metres | `nw_b379~fc2` | 2.79 s | `festival/lipsync-jack-at-the-window-1.mp4` | 3.29 s |
-| 17:58:08 | 14 — Forty metres | `nw_b379~fc3` | 5.25 s | `festival/lipsync-vera-at-the-wheel-2.mp4` | 5.75 s |
-| 18:03:14 | 14 — Forty metres | `nw_b379~fc4` | 3.13 s | `festival/lipsync-jack-at-the-window-2.mp4` | 3.63 s |
-| 18:08:10 | 14 — Forty metres | `nw_b386~fc1` | 2.08 s | `festival/lipsync-vera-i-brought-food.mp4` | 1.64 s |
-| 18:20:17 | 14 — Forty metres | `nw_b390` | 14.42 s | `festival/lipsync-vera-and-jack-a-lifestyle.mp4` | 14.92 s |
-| 18:53:04 | 14 — Forty metres | `nw_b404` | 6.13 s | `festival/alive-s14a-red-bird-swings.mp4` | 6.63 s |
-| 18:59:07 | 14 — Forty metres | `nw_b407` | 9.54 s | `festival/lipsync-vera-and-jack-she-always-runs.mp4` | 10.04 s |
-| 19:08:20 | 14 — Forty metres | `nw_b411` | 9.00 s | `festival/lipsync-jack-runners-dont-pack.mp4` | 9.00 s |
-| 19:31:22 | 14 — Forty metres | `nw_b417` | 3.25 s | `festival/alive-s14a-shuttered-door.mp4` | 3.75 s |
-| 19:57:07 | 14 — Forty metres | `nw_b430` | 11.75 s | `festival/lipsync-jack-and-vera-thats-a-lie.mp4` | 12.25 s |
-| 20:14:08 | 14 — Forty metres | `nw_b437` | 4.63 s | `festival/alive-s14a-headlights-swing.mp4` | 5.13 s |
-| 20:18:23 | 15 — Forgotten by the city | `nw_b439` | 6.54 s | `festival/alive-s15-glass-towers.mp4` | 7.04 s |
-| 20:25:12 | 15 — Forgotten by the city | `nw_b442` | 7.17 s | `festival/alive-s15-the-hive.mp4` | 7.67 s |
-| 20:35:16 | 16 — Everybody sees him | `nw_b449` | 4.42 s | `festival/alive-s16-narrow-corridor.mp4` | 4.92 s |
-| 23:03:18 | 20 — Prove it | `nw_b498` | 7.71 s | `festival/lipsync-jack-and-mara-prove-it.mp4` | 8.21 s |
-| 23:51:14 | 20 — Prove it (cont.) | `nw_b517` | 25.79 s | `festival/lipsync-mara-he-wrote-to-vera.mp4` | 26.29 s |
-| 24:17:09 | 20 — Prove it (cont.) | `nw_b519` | 2.17 s | `festival/lipsync-jack-and-mara-i-called-her-a-coward-1.mp4` | 2.67 s |
-| 24:19:13 | 20 — Prove it (cont.) | `nw_b520` | 8.79 s | `festival/lipsync-jack-and-mara-i-called-her-a-coward-2.mp4` | 9.29 s |
-| 24:28:08 | 20 — Prove it (cont.) | `nw_b521` | 3.42 s | `festival/lipsync-jack-and-mara-i-called-her-a-coward-3.mp4` | 3.92 s |
-| 24:31:18 | 20 — Prove it (cont.) | `nw_b523` | 12.88 s | `festival/lipsync-mara-they-have-my-passport.mp4` | 13.38 s |
-| 24:50:06 | 20 — Prove it (cont.) | `nw_b523~fc2` | 4.58 s | `festival/lipsync-mara-switching-off-lights.mp4` | 4.20 s |
-| 25:41:08 | 22 — Somewhere like this | `nw_b548` | 11.58 s | `festival/lipsync-vera-and-jack-somewhere-like-this.mp4` | 12.08 s |
-| 25:52:22 | 22 — Somewhere like this | `nw_b551` | 7.50 s | `festival/lipsync-vera-i-stayed-awake.mp4` | 8.00 s |
-| 26:00:10 | 22 — Somewhere like this | `nw_b551~fc1` | 8.29 s | `festival/lipsync-vera-he-was-different-here.mp4` | 8.79 s |
-| 26:08:17 | 22 — Somewhere like this | `nw_b553` | 11.88 s | `festival/lipsync-vera-and-jack-do-you-believe-it.mp4` | 12.38 s |
-| 26:20:14 | 22 — Somewhere like this | `nw_b555` | 13.50 s | `festival/lipsync-vera-i-believe-he-was-sad.mp4` | 14.00 s |
-| 26:34:02 | 22 — Somewhere like this | `nw_b555~fc1` | 10.50 s | `festival/lipsync-jack-and-vera-i-threw-it-in-the-bin.mp4` | 11.00 s |
-| 26:44:14 | 22 — Somewhere like this | `nw_b555~fc2` | 7.96 s | `festival/lipsync-vera-nobody-even-looked.mp4` | 8.46 s |
-| 26:52:13 | 22 — Somewhere like this | `nw_b560` | 3.79 s | `festival/lipsync-vera-and-jack-paid-to-listen-1.mp4` | 4.29 s |
-| 26:56:08 | 22 — Somewhere like this | `nw_b562` | 3.67 s | `festival/lipsync-vera-and-jack-paid-to-listen-2.mp4` | 4.17 s |
-| 27:00:00 | 22 — Somewhere like this | `nw_b563` | 5.71 s | `festival/lipsync-vera-and-jack-paid-to-listen-3.mp4` | 6.21 s |
-| 27:05:17 | 22 — Somewhere like this | `nw_b566` | 11.92 s | `festival/lipsync-vera-and-jack-the-first-person.mp4` | 12.42 s |
-| 27:22:03 | 23 — You never call | `nw_b574` | 7.67 s | `festival/lipsync-ishida-and-jack-you-never-call.mp4` | 8.17 s |
-| 27:29:19 | 23 — You never call | `nw_b578` | 2.71 s | `festival/lipsync-ishida-the-skewer.mp4` | 3.21 s |
-| 27:32:12 | 23 — You never call | `nw_b579` | 6.29 s | `festival/lipsync-ishida-in-the-bubble-years.mp4` | 6.79 s |
-| 27:38:19 | 23 — You never call | `nw_b579~fc1` | 9.00 s | `festival/lipsync-ishida-first-flowers.mp4` | 9.50 s |
-| 27:47:19 | 23 — You never call | `nw_b580` | 12.67 s | `festival/lipsync-jack-and-ishida-the-shiohama-fire.mp4` | 13.17 s |
-| 28:00:11 | 23 — You never call | `nw_b580~fc1` | 10.13 s | `festival/lipsync-ishida-he-had-cancer.mp4` | 10.63 s |
-| 28:10:14 | 23 — You never call | `nw_b580~fc2` | 7.71 s | `festival/lipsync-jack-and-ishida-confess-what.mp4` | 8.21 s |
-| 28:18:07 | 23 — You never call | `nw_b584` | 3.83 s | `festival/lipsync-jack-and-ishida-why-tell-me.mp4` | 4.33 s |
-| 28:22:03 | 23 — You never call | `nw_b586` | 8.08 s | `festival/lipsync-ishida-because-you-will-find-out.mp4` | 8.58 s |
-| 28:30:05 | 23 — You never call | `nw_b586~fc1` | 11.67 s | `festival/lipsync-ishida-and-jack-i-still-signed-it.mp4` | 12.17 s |
-| 28:41:21 | 23 — You never call | `nw_b589` | 13.00 s | `festival/lipsync-ishida-i-have-carried-it.mp4` | 13.50 s |
-| 28:54:21 | 23 — You never call | `nw_b589~fc1` | 9.50 s | `festival/lipsync-jack-and-ishida-sakai-had-a-wife.mp4` | 10.00 s |
-| 29:04:09 | 23 — You never call | `nw_b592` | 3.38 s | `festival/lipsync-ishida-the-address.mp4` | 3.88 s |
-| 29:07:18 | 23 — You never call | `nw_b593` | 3.21 s | `festival/s23-the-lanterns-sway.mp4` | 3.71 s |
-| 29:38:21 | 25 — The number 114 | `nw_b605` | 10.50 s | `festival/lipsync-mara-he-knew-me.mp4` | 10.75 s |
-| 30:41:08 | 25 — The number 114 | `nw_b622~fc1` | 2.54 s | `festival/lipsync-jack-because-nobody-knows-where-you-are.mp4` | 2.28 s |
-| 30:45:16 | 25 — The number 114 | `nw_b625~fc1` | 1.54 s | `festival/lipsync-mara-is-she-eating.mp4` | 1.32 s |
-| 30:56:11 | 25 — The number 114 | `nw_b629~fc1` | 2.50 s | `festival/lipsync-jack-last-night-she-had-noodles.mp4` | 2.12 s |
-| 31:12:00 | 25 — Breakfast | `nw_b636` | 10.75 s | `festival/lipsync-vera-and-jack-whats-this.mp4` | 11.25 s |
-| 31:22:18 | 25 — Breakfast | `nw_b641` | 7.38 s | `festival/lipsync-vera-reporting-on-me.mp4` | 7.88 s |
-| 31:30:03 | 25 — Breakfast | `nw_b644` | 11.96 s | `festival/lipsync-vera-she-used-to-stand-over-me.mp4` | 12.46 s |
-| 31:42:02 | 25 — Breakfast | `nw_b644~fc1` | 8.42 s | `festival/lipsync-jack-and-vera-she-sounds-like-she-was-right.mp4` | 8.92 s |
-| 31:53:18 | 25 — Breakfast | `nw_b651` | 5.33 s | `festival/alive-s25a-rain-on-the-window.mp4` | 5.83 s |
-| 32:02:16 | 26 — The second hand | `nw_b659` | 5.08 s | `festival/train-loop-alive.mp4` | 5.58 s |
-| 32:33:01 | 26 — The second hand | `nw_b668` | 14.71 s | `festival/lipsync-vera-and-jack-the-lighter.mp4` | 15.21 s |
-| 35:13:04 | 29 — The tea she does not want to pour | `nw_b718` | 13.96 s | `festival/lipsync-mrssakai-and-jack-the-police-already-came.mp4` | 14.46 s |
-| 35:27:03 | 29 — The tea she does not want to pour | `nw_b725` | 6.88 s | `festival/lipsync-jack-a-man-a-debt.mp4` | 7.38 s |
-| 35:34:00 | 29 — The tea she does not want to pour | `nw_b726` | 11.75 s | `festival/lipsync-mrssakai-he-started-going-to-temple.mp4` | 12.25 s |
-| 35:45:18 | 29 — The tea she does not want to pour | `nw_b726~fc1` | 9.33 s | `festival/lipsync-mrssakai-a-letter-in-english.mp4` | 9.83 s |
-| 35:55:02 | 29 — The tea she does not want to pour | `nw_b726~fc2` | 9.08 s | `festival/lipsync-mrssakai-when-the-doctor-told-him.mp4` | 9.58 s |
-| 36:04:04 | 29 — The tea she does not want to pour | `nw_b728` | 11.42 s | `festival/lipsync-jack-and-mrssakai-every-january.mp4` | 11.92 s |
-| 36:15:14 | 29 — The tea she does not want to pour | `nw_b728~fc1` | 7.75 s | `festival/lipsync-mrssakai-he-left-these-here.mp4` | 8.25 s |
-| 36:23:08 | 29 — The tea she does not want to pour | `nw_b732` | 3.63 s | `festival/s29-jack-reads-the-receipt.mp4` | 4.13 s |
-| 36:30:23 | 29 — The tea she does not want to pour | `nw_b736` | 5.96 s | `festival/lipsync-mrssakai-quiet-grief.mp4` | 6.46 s |
-| 36:36:22 | 30 — A light ahead | `nw_b737` | 4.83 s | `festival/alive-s30-only-thing-moving.mp4` | 5.33 s |
-| 36:41:18 | 30 — A light ahead | `nw_b738` | 4.33 s | `festival/alive-s30-light-ahead.mp4` | 4.83 s |
-| 36:46:02 | 31 — The only car | `nw_b739` | 3.25 s | `festival/alive-s31-the-inn.mp4` | 3.75 s |
-| 36:49:08 | 31 — The only car | `nw_b742` | 5.04 s | `festival/alive-inn-jack-arrives-1.mp4` | 5.54 s |
-| 36:54:09 | 32 — Just one night | `nw_b743` | 6.50 s | `festival/lipsync-mrsnoda-and-jack-just-one-night-1.mp4` | 7.00 s |
-| 37:00:21 | 32 — Just one night | `nw_b748` | 2.42 s | `festival/lipsync-mrsnoda-and-jack-just-one-night-2.mp4` | 2.92 s |
-| 37:03:07 | 32 — Just one night | `nw_b749` | 11.25 s | `festival/lipsync-mrsnoda-and-jack-just-one-night-3.mp4` | 11.75 s |
-| 37:14:13 | 33 — The window swollen shut | `nw_b750` | 16.25 s | `festival/lipsync-mrsnoda-and-jack-just-one-night-4.mp4` | 16.75 s |
-| 37:30:19 | 33 — The window swollen shut | `nw_b755` | 7.63 s | `festival/lipsync-mrsnoda-and-jack-just-one-night-5.mp4` | 8.13 s |
-| 37:38:10 | 34 — Twenty years of Januaries | `nw_b757` | 6.00 s | `festival/alive-inn-receipt-and-payphone-1.mp4` | 6.50 s |
-| 37:44:10 | 34 — Twenty years of Januaries | `nw_b759` | 4.42 s | `festival/alive-inn-receipt-and-payphone-2.mp4` | 4.92 s |
-| 37:48:20 | 35 — The pink payphone | `nw_b761` | 5.63 s | `festival/alive-inn-receipt-and-payphone-3.mp4` | 6.13 s |
-| 37:54:11 | 36 — Come back safe anyway | `nw_b762` | 20.04 s | `festival/lipsync-vera-and-jack-did-you-find-anything-1.mp4` | 20.54 s |
-| 38:20:12 | 36 — Come back safe anyway | `nw_b773` | 4.38 s | `festival/lipsync-jack-and-vera-come-back-safe-anyway-1.mp4` | 4.88 s |
-| 38:24:21 | 36 — Come back safe anyway | `nw_b774` | 2.33 s | `festival/lipsync-jack-and-vera-come-back-safe-anyway-2.mp4` | 2.83 s |
-| 38:27:05 | 36 — Come back safe anyway | `nw_b774~fc1` | 1.00 s | `festival/lipsync-jack-and-vera-come-back-safe-anyway-3.mp4` | 1.50 s |
-| 38:28:05 | 36 — Come back safe anyway | `nw_b776` | 5.33 s | `festival/lipsync-jack-and-vera-come-back-safe-anyway-4.mp4` | 5.83 s |
-| 38:33:13 | 37 — The keys are always in it | `nw_b778` | 3.88 s | `festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-1.mp4` | 4.38 s |
-| 38:37:10 | 37 — The keys are always in it | `nw_b779` | 3.17 s | `festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-2.mp4` | 3.67 s |
-| 38:40:14 | 37 — The keys are always in it | `nw_b780` | 2.25 s | `festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-3.mp4` | 2.75 s |
-| 38:42:20 | 37 — The keys are always in it | `nw_b780~fc1` | 5.88 s | `festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-4.mp4` | 6.38 s |
-| 38:48:17 | 37 — The keys are always in it | `nw_b783` | 15.04 s | `festival/lipsync-mrsnoda-sorry-about-the-truck-1.mp4` | 15.54 s |
-| 39:03:18 | 38 — Four black sedans | `nw_b787` | 5.63 s | `festival/alive-s38-2am-headlights.mp4` | 6.13 s |
-| 39:54:04 | The raid on the inn: My husband — | `nw_b818` | 3.21 s | `festival/lipsync-mrs-noda-my-husband.mp4` | 3.71 s |
-| 40:26:14 | The raid on the inn: Come on. Come on. | `nw_b847` | 4.04 s | `festival/lipsync-jack-come-on-come-on.mp4` | 4.54 s |
-| 40:57:02 | 50 — Hand starts to shake | `nw_b865` | 3.96 s | `festival/alive-s50-pickup-drives-on.mp4` | 4.46 s |
-| 41:21:03 | 53 — Pink water | `nw_b876` | 14.67 s | `festival/lipsync-jack-and-vera-pink-water.mp4` | 15.17 s |
-| 41:35:19 | 53 — Pink water | `nw_b883` | 2.54 s | `festival/alive-s53-she-wrings-the-cloth.mp4` | 3.04 s |
-| 41:38:08 | 53 — Pink water | `nw_b884` | 6.25 s | `festival/lipsync-jack-and-vera-on-the-floor.mp4` | 6.75 s |
-| 41:44:14 | 53 — Pink water | `nw_b887` | 2.83 s | `festival/lipsync-jack-listening-eyes-to-the-phone.mp4` | 3.33 s |
-| 41:49:02 | 53 — Pink water | `nw_b888~fc1` | 2.21 s | `festival/lipsync-vera-wrings-the-cloth.mp4` | 2.71 s |
-| 41:51:07 | 53 — Pink water | `nw_b891` | 2.63 s | `festival/lipsync-vera-listening-glances-back.mp4` | 3.13 s |
-| 41:54:16 | 53 — Pink water | `nw_b893` | 2.08 s | `festival/lipsync-vera-jack-what.mp4` | 2.58 s |
-| 41:56:18 | 53 — Pink water | `nw_b894` | 9.50 s | `festival/lipsync-jack-careful-steady.mp4` | 10.00 s |
-| 42:06:06 | 53 — Pink water | `nw_b899` | 7.42 s | `festival/lipsync-jack-and-vera-before-the-kiss.mp4` | 7.92 s |
-| 42:30:01 | 53 — There was no car | `nw_b910~fc1` | 9.50 s | `festival/lipsync-harada-and-vera-a-letter-from-lawyers-1.mp4` | 10.00 s |
-| 42:39:13 | 53 — There was no car | `nw_b910~fc2` | 5.38 s | `festival/lipsync-harada-and-vera-a-letter-from-lawyers-2.mp4` | 5.88 s |
-| 42:44:22 | 53 — There was no car | `nw_b916` | 15.04 s | `festival/lipsync-harada-and-vera-which-detective.mp4` | 15.54 s |
-| 45:55:08 | 60 — I want my sister | `nw_b985` | 10.42 s | `festival/lipsync-mara-she-was-right-there.mp4` | 10.92 s |
-| 46:05:18 | 60 — I want my sister | `nw_b991` | 11.92 s | `festival/lipsync-mara-and-jack-she-was-so-happy.mp4` | 12.42 s |
-| 46:17:16 | 60 — I want my sister | `nw_b991~fc1` | 10.08 s | `festival/lipsync-mara-i-want-my-sister.mp4` | 10.58 s |
-| 46:27:18 | 60 — I want my sister | `nw_b996` | 10.79 s | `festival/lipsync-jack-moving-you-out-of-here.mp4` | 11.29 s |
-| 46:38:13 | 60 — I want my sister | `nw_b996~fc1` | 6.21 s | `festival/lipsync-mara-and-jack-and-then.mp4` | 6.71 s |
-| 46:44:18 | 61 — Nine o'clock | `nw_b1001` | 4.00 s | `festival/alive-s61-under-the-expressway.mp4` | 4.50 s |
-| 47:16:15 | 61 — Nine o'clock | `nw_b1008~fc1` | 1.75 s | `festival/lipsync-jack-tomorrow-night.mp4` | 1.32 s |
-| 47:19:05 | 61 — Nine o'clock | `nw_b1012` | 10.75 s | `festival/lipsync-ishida-nine-oclock.mp4` | 11.25 s |
-| 47:48:16 | 62 — Like a date | `nw_b1019` | 4.38 s | `festival/lipsync-jack-and-vera-like-a-date-1.mp4` | 4.88 s |
-| 47:53:01 | 62 — Like a date | `nw_b1020` | 3.21 s | `festival/lipsync-jack-and-vera-like-a-date-2.mp4` | 3.71 s |
-| 47:56:06 | 62 — Like a date | `nw_b1021` | 8.46 s | `festival/lipsync-jack-and-vera-like-a-date-3.mp4` | 8.96 s |
-| 48:13:14 | 62 — Like a date | `nw_b1027` | 10.38 s | `festival/lipsync-vera-and-jack-the-old-hotel.mp4` | 10.88 s |
-| 50:49:01 | 67 — A different clock | `nw_b1096` | 7.04 s | `festival/alive-s67-steam-street.mp4` | 7.54 s |
-| 51:03:09 | 68 — Rice balls for the car | `nw_b1099~fc1` | 2.54 s | `festival/lipsync-mara-thank-you-for.mp4` | 2.28 s |
-| 51:05:22 | 68 — Rice balls for the car | `nw_b1106` | 5.83 s | `festival/lipsync-kaneko-come-back-with-your-sister.mp4` | 6.33 s |
-| 51:11:18 | 68 — Rice balls for the car | `nw_b1107` | 3.88 s | `festival/alive-s68-like-a-grandmother.mp4` | 4.38 s |
-| 51:15:15 | 68 — Rice balls for the car | `nw_b1706` | 7.38 s | `festival/lipsync-jack-and-mara-at-the-curtain.mp4` | 7.88 s |
-| 51:23:00 | 68 — Rice balls for the car | `nw_b1706~fc1` | 2.50 s | `festival/lipsync-jack-in-the-car-we-have-to-move.mp4` | 2.44 s |
-| 51:25:12 | 68 — Rice balls for the car | `nw_b1706~fc2` | 4.96 s | `festival/lipsync-jack-and-mara-at-the-curtain-two.mp4` | 5.46 s |
-| 51:30:17 | 68 — Rice balls for the car | `nw_b1713~fc1` | 1.88 s | `festival/lipsync-mara-did-he-kill-himself.mp4` | 1.80 s |
-| 51:32:14 | 68 — Rice balls for the car | `nw_b1714` | 1.17 s | `festival/lipsync-jack-no.mp4` | 1.67 s |
-| 51:33:22 | 68 — Rice balls for the car | `nw_b1715~fc1` | 1.38 s | `festival/lipsync-mara-what-happened.mp4` | 1.32 s |
-| 51:35:07 | 68 — Rice balls for the car | `nw_b1716` | 6.17 s | `festival/lipsync-jack-tells-her.mp4` | 6.67 s |
-| 51:41:15 | 68 — Rice balls for the car | `nw_b1717~fc1` | 1.50 s | `festival/lipsync-mara-who-killed-him.mp4` | 1.48 s |
-| 51:43:03 | 68 — Rice balls for the car | `nw_b1718` | 1.04 s | `festival/lipsync-jack-answers.mp4` | 1.54 s |
-| 51:45:10 | 68 — Rice balls for the car | `nw_b1719~fc1` | 1.92 s | `festival/lipsync-mara-i-have-to-tell-vera.mp4` | 1.80 s |
-| 51:47:08 | 68 — Rice balls for the car | `nw_b1719~fc2` | 2.33 s | `festival/lipsync-jack-at-the-telephone.mp4` | 2.83 s |
-| 52:37:23 | 70 — Position | `nw_b1131~fc1` | 1.63 s | `festival/lipsync-mara-that-s-him.mp4` | 1.33 s |
-| 52:40:20 | 70 — Position | `nw_b1131~fc3` | 2.29 s | `festival/lipsync-mara-the-bar-his-voice.mp4` | 2.54 s |
-| 52:43:03 | 70 — Position | `nw_b1136` | 2.83 s | `festival/lipsync-driver-and-jack-run-1.mp4` | 3.33 s |
-| 52:45:23 | 70 — Position | `nw_b1138` | 2.63 s | `festival/lipsync-driver-and-jack-run-2.mp4` | 3.13 s |
-| 52:48:14 | 70 — Position | `nw_b1139` | 2.71 s | `festival/lipsync-driver-and-jack-run-3.mp4` | 3.21 s |
-| 53:23:01 | 71 — Everyone's awake | `nw_b1151` | 6.50 s | `festival/alive-s71-windows-wake.mp4` | 7.00 s |
-| 54:07:22 | 71 — Everyone's awake | `nw_b1173` | 3.08 s | `festival/alive-s71-bulbs-swing.mp4` | 3.58 s |
-| 54:23:15 | 72 — The call | `nw_b1178` | 6.71 s | `festival/lipsync-vera-the-call-from-ishida-1.mp4` | 7.21 s |
-| 54:30:08 | 72 — The call | `nw_b1183` | 7.96 s | `festival/lipsync-vera-the-call-from-ishida-2.mp4` | 8.46 s |
-| 55:25:09 | The night after the call: and starts to run. | `nw_song_b7` | 5.00 s | `festival/she-runs.mp4` | 5.04 s |
-| 56:00:09 | The night after the call: A car passes, its tyres hissing. | `nw_song_b14` | 5.00 s | `festival/car-passes.mp4` | 5.04 s |
-| 56:50:22 | The night after the call: You knew. | `nw_b1226` | 3.50 s | `festival/lipsync-vera-you-knew.mp4` | 4.00 s |
-| 56:54:10 | The night after the call: Jack doesn't answer. That silence is the | `nw_song_b25` | 5.00 s | `festival/lipsync-jack-listening-his-silence.mp4` | 5.50 s |
-| 57:05:21 | The night after the call: Why didn't you tell me? | `nw_b1235` | 4.00 s | `festival/lipsync-vera-why-didnt-you-tell-me.mp4` | 4.50 s |
-| 57:41:00 | The night after the call: In the black water, her reflection. For  | `nw_song_b31` | 5.00 s | `festival/alive-song-black-water-reflection.mp4` | 5.50 s |
-| 57:51:00 | The night after the call: Above them, an elevated train passes. | `nw_song_b33` | 5.00 s | `festival/train-above.mp4` | 5.04 s |
-| 57:56:00 | The night after the call: A single red shoe in a puddle on an empt | `nw_song_b34` | 5.00 s | `festival/red-shoe.mp4` | 5.04 s |
-| 58:01:00 | The night after the call: The hotel lounge, empty. The blue umbrel | `nw_song_b35` | 5.00 s | `festival/alive-song-empty-lounge.mp4` | 5.50 s |
-| 58:16:00 | The night after the call: A small television in a shop window, sho | `nw_song_b38` | 5.00 s | `festival/alive-song-static-in-a-window.mp4` | 5.50 s |
-| 58:21:00 | The night after the call: The signal turns green for no one. The o | `nw_song_b39` | 5.00 s | `festival/alive-song-empty-crossing.mp4` | 5.50 s |
-| 60:25:22 | 77 — The black glass | `nw_b1301~fc1` | 2.42 s | `festival/lipsync-jack-maybe-that-was-a-mistake.mp4` | 1.96 s |
-| 60:39:10 | 78 — No name | `nw_b1306` | 5.46 s | `festival/alive-s78-walkway.mp4` | 5.96 s |
-| 62:45:08 | 80 — Where to find them | `nw_b1344` | 9.83 s | `festival/lipsync-jack-at-ishidas-desk.mp4` | 10.33 s |
-| 62:55:04 | 80 — Where to find them | `nw_b1349` | 5.13 s | `festival/lipsync-ishida-you-told-me-yourself.mp4` | 5.63 s |
-| 63:03:05 | 80 — Where to find them | `nw_b1351` | 4.21 s | `festival/lipsync-ishida-listening-was-that-you.mp4` | 4.71 s |
-| 63:07:10 | 80 — Where to find them | `nw_b1352` | 4.71 s | `festival/lipsync-ishida-of-all-the-people.mp4` | 5.21 s |
-| 63:32:11 | 80 — Where to find them | `nw_b1360` | 2.79 s | `festival/lipsync-ishida-sakais-thing.mp4` | 3.29 s |
-| 66:31:17 | 82 — The notebook photocopied | `nw_b1412` | 6.58 s | `festival/lipsync-vera-it-isnt-yours-either.mp4` | 7.08 s |
-| 66:48:00 | 83 — It's just a face | `nw_b1419` | 16.54 s | `festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-1.mp4` | 17.04 s |
-| 67:04:13 | 83 — It's just a face | `nw_b1424` | 16.50 s | `festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-2.mp4` | 17.00 s |
-| 67:37:08 | 83 — It's just a face | `nw_b1434` | 4.42 s | `festival/lipsync-vera-its-just-a-face.mp4` | 4.92 s |
-| 67:59:02 | 84 — Three feet away | `nw_b1444` | 4.54 s | `festival/alive-s84-the-bulb.mp4` | 5.04 s |
-| 68:25:00 | 84 — Three feet away | `nw_b1456~fc1` | 2.04 s | `festival/lipsync-vera-that-s-me.mp4` | 1.80 s |
-| 68:49:22 | 84 — Three feet away | `nw_b1465` | 7.83 s | `festival/lipsync-jack-i-told-him.mp4` | 8.33 s |
-| 68:57:18 | 84 — Three feet away | `nw_b1465~fc1` | 3.92 s | `festival/lipsync-jack-i-trusted-him-i-m-so-sorry.mp4` | 3.56 s |
-| 69:12:05 | 84 — Three feet away | `nw_b1469~fc1` | 3.17 s | `festival/lipsync-vera-i-m-not-going-to-tell-you-it-wasn-t-your.mp4` | 2.92 s |
-| 69:53:04 | The raid on the Hive: Four masked men enter the Hive, single f | `nw_song_raid_01:nw_song_b1` | 3.13 s | `festival/kling-raid-single-file.mp4` | 3.63 s |
-| 69:56:07 | The raid on the Hive: Doors close softly as they pass. The Hiv | `nw_song_raid_02:nw_song_b2` | 3.13 s | `festival/gemini-raid-doors-close.mp4` | 3.63 s |
-| 69:59:10 | The raid on the Hive: Kaneko strikes the iron pipe three times | `nw_song_raid_03:nw_song_b3` | 3.13 s | `festival/kling-raid-three-strikes.mp4` | 3.63 s |
-| 70:18:12 | The raid on the Hive: I have lived here fifty years. They can  | `nw_b1497` | 5.92 s | `festival/lipsync-kaneko-fifty-years.mp4` | 6.42 s |
-| 70:31:16 | The raid on the Hive: He pulls the main switch. | `nw_song_raid_11:nw_song_b6` | 3.13 s | `festival/kling-raid-main-switch.mp4` | 3.63 s |
-| 70:37:22 | The raid on the Hive: The masked men stop. Flashlights snap on | `nw_song_raid_13:nw_song_b8` | 3.13 s | `festival/kling-raid-flashlights.mp4` | 3.63 s |
-| 70:50:10 | The raid on the Hive: Her thumb on the lighter's wheel. She do | `nw_song_raid_17:nw_song_b12` | 3.13 s | `festival/gemini-raid-unlit-lighter.mp4` | 3.63 s |
-| 71:09:04 | The raid on the Hive: A passage through the inside of someone' | `nw_song_raid_23:nw_song_b18` | 3.13 s | `festival/kling-raid-wardrobe-barber-a.mp4` | 3.63 s |
-| 71:12:07 | The raid on the Hive: The barber turns his chair to the wall. | `nw_song_raid_24:nw_song_b19` | 3.13 s | `festival/kling-raid-wardrobe-barber-b.mp4` | 3.63 s |
-| 71:15:10 | The raid on the Hive: Wet sheets part and close behind them. | `nw_song_raid_25:nw_song_b20` | 3.13 s | `festival/kling-raid-laundry.mp4` | 3.63 s |
-| 71:34:04 | The raid on the Hive: A train roars over them. Her hand is in  | `nw_song_raid_31:nw_song_b26` | 3.13 s | `festival/train-over-hands.mp4` | 5.04 s |
-| 71:37:07 | The raid on the Hive: When the train has passed, the ladder is | `nw_song_raid_32:nw_song_b27` | 3.13 s | `festival/alive-raid-train-has-passed.mp4` | 3.63 s |
-| 72:04:02 | 93 — He knows this car | `nw_b1558` | 3.92 s | `festival/alive-s93-wipers.mp4` | 4.42 s |
-| 72:31:20 | 95 — Taillights | `nw_b1567` | 6.71 s | `festival/s95-taillights.mp4` | 7.21 s |
-| 73:03:07 | Mara's service: Rain. The last of the light. | `nw_song_service_01:nw_song_b1` | 4.71 s | `festival/alive-service-viaduct-dusk.mp4` | 5.21 s |
-| 73:08:00 | Mara's service: Mourners under black umbrellas crowd the | `nw_song_service_02:nw_song_b2` | 4.71 s | `festival/alive-service-umbrellas.mp4` | 5.21 s |
-| 73:45:16 | Mara's service: Mara's photograph. Chrysanthemums, incen | `nw_song_service_10:nw_song_b10` | 4.71 s | `festival/alive-service-incense.mp4` | 5.21 s |
-| 74:09:05 | Mara's service: Jack watches Vera. | `nw_song_service_15:nw_song_b15` | 4.71 s | `festival/lipsync-jack-listening-grieving.mp4` | 5.21 s |
-| 74:28:01 | Mara's service: The incense goes straight up. | `nw_song_service_19:nw_song_b19` | 4.71 s | `festival/incense.mp4` | 5.04 s |
-| 74:46:21 | Mara's service: Rain on the window. The light going. | `nw_song_service_23:nw_song_b23` | 4.71 s | `festival/alive-service-rain-on-window.mp4` | 5.21 s |
-| 75:43:09 | Mara's service: It rains all night. | `nw_song_service_35:nw_song_b35` | 4.71 s | `festival/rains-all-night.mp4` | 5.04 s |
-| 76:42:17 | 98 — The rain has stopped | `nw_b1632~fc1` | 4.08 s | `festival/lipsync-vera-liar-it-was-mine.mp4` | 3.72 s |
-| 76:47:11 | 98 — The rain has stopped | `nw_b1635` | 11.00 s | `festival/lipsync-jack-i-promised-her.mp4` | 11.50 s |
-| 77:20:08 | 98 — The rain has stopped | `nw_b1648` | 10.25 s | `festival/alive-s98-they-watch-it-pass.mp4` | 10.75 s |
-| 77:43:16 | 98 — The rain has stopped | `nw_b1659` | 4.42 s | `festival/alive-s98-train-passes.mp4` | 4.92 s |
-| 77:48:02 | 99 — The Hive coming down, then the plaza | `nw_b1661` | 4.00 s | `festival/ltx-hive-cut-open-a.mp4` | 4.50 s |
-| 77:52:02 | 99 — The Hive coming down, then the plaza | `nw_b1662` | 1.92 s | `festival/ltx-hive-cut-open-b.mp4` | 2.42 s |
-| 78:22:02 | 100 — The city goes on | `nw_b1675` | 6.54 s | `festival/alive-s100-kaneko-steam.mp4` | 7.04 s |
-| 78:57:01 | 100 — The city goes on | `nw_b1687` | 12.67 s | `festival/ltx-final-three-in-the-steam.mp4` | 13.17 s |
+| 07:27:20 | 6 — The interview room | `nw_b129` | 6.58 s | `festival/lipsync-ishida-and-vera-voss-you-grew-up-here-1.mp4` | 7.08 s |
+| 07:34:10 | 6 — The interview room | `nw_b129~fc1` | 8.13 s | `festival/lipsync-ishida-and-vera-voss-you-grew-up-here-2.mp4` | 8.63 s |
+| 07:42:13 | 6 — The interview room | `nw_b129~fc2` | 8.33 s | `festival/lipsync-ishida-and-vera-voss-you-grew-up-here-3.mp4` | 8.33 s |
+| 07:50:21 | 6 — The interview room | `nw_b137` | 1.29 s | `festival/lipsync-vera-she-was-four-and-the-photograph-1.mp4` | 1.79 s |
+| 07:52:04 | 6 — The interview room | `nw_b137~fc1` | 3.38 s | `festival/lipsync-vera-she-was-four-and-the-photograph-2.mp4` | 3.88 s |
+| 07:55:13 | 6 — The interview room | `nw_b137~fc2` | 3.29 s | `festival/lipsync-vera-she-was-four-and-the-photograph-3.mp4` | 3.79 s |
+| 07:58:20 | 6 — The interview room | `nw_b141` | 2.21 s | `festival/s6-passport-photo-mara.mp4` | 2.21 s |
+| 08:01:01 | 6 — The interview room | `nw_b141~fc1` | 6.04 s | `festival/lipsync-vera-she-was-four-and-the-photograph-4.mp4` | 6.54 s |
+| 08:20:11 | 6 — The interview room | `nw_b151` | 6.17 s | `festival/lipsync-ishida-and-vera-did-she-ever-speak-of-your-family-1.mp4` | 6.67 s |
+| 08:26:15 | 6 — The interview room | `nw_b151~fc1` | 0.83 s | `festival/lipsync-ishida-and-vera-did-she-ever-speak-of-your-family-2.mp4` | 1.33 s |
+| 08:27:11 | 6 — The interview room | `nw_b151~fc2` | 4.46 s | `festival/lipsync-ishida-and-vera-did-she-ever-speak-of-your-family-3.mp4` | 4.96 s |
+| 08:31:22 | 6 — The interview room | `nw_b155` | 4.42 s | `festival/lipsync-vera-breaks-off.mp4` | 4.92 s |
+| 08:41:11 | 6 — The interview room | `nw_b157~fc1` | 1.83 s | `festival/lipsync-vera-is-she-hurt.mp4` | 1.48 s |
+| 08:46:09 | 6 — The interview room | `nw_b157~fc3` | 2.75 s | `festival/lipsync-vera-that-s-not-the-same-as-saying-she-isn-t.mp4` | 2.60 s |
+| 08:51:00 | 6 — The interview room | `nw_b163` | 12.04 s | `festival/lipsync-vera-and-ishida-stop-saying-that-1.mp4` | 12.54 s |
+| 09:03:01 | 6 — The interview room | `nw_b167` | 3.54 s | `festival/lipsync-vera-and-ishida-stop-saying-that-2.mp4` | 4.04 s |
+| 09:06:14 | 6 — The interview room | `nw_b168` | 20.04 s | `festival/lipsync-ishida-and-vera-two-separate-things-1.mp4` | 20.04 s |
+| 10:17:03 | 7 — The detectives' room | `nw_b187` | 4.88 s | `festival/alive-s7-detectives-room.mp4` | 5.38 s |
+| 10:29:03 | 7 — The detectives' room | `nw_b190` | 4.00 s | `festival/lipsync-ishida-listening-the-photograph.mp4` | 4.50 s |
+| 10:52:01 | 8 — We're closed | `nw_b200~fc1` | 1.38 s | `festival/lipsync-okada-no.mp4` | 1.17 s |
+| 10:55:07 | 8 — We're closed | `nw_b200~fc3` | 2.71 s | `festival/lipsync-okada-i-looked-no.mp4` | 2.96 s |
+| 11:14:11 | 9 — Behind the counter | `nw_b213` | 15.00 s | `festival/lipsync-vera-and-okada-the-hair-clip.mp4` | 15.50 s |
+| 11:46:14 | 10 — Depends who's calling | `nw_b224` | 6.00 s | `festival/s10-the-railway-building.mp4` | 6.50 s |
+| 11:57:04 | 10 — Depends who's calling | `nw_b232` | 13.83 s | `festival/lipsync-vera-and-jack-depends-whos-calling-1.mp4` | 14.33 s |
+| 12:11:00 | 10 — Depends who's calling | `nw_b239` | 12.21 s | `festival/lipsync-vera-and-jack-depends-whos-calling-2.mp4` | 12.71 s |
+| 12:44:06 | 10 — Depends who's calling | `nw_b251` | 13.83 s | `festival/lipsync-vera-and-jack-thats-us.mp4` | 14.33 s |
+| 13:20:01 | 10 — Depends who's calling | `nw_b266` | 1.71 s | `festival/lipsync-vera-so-you-ll-look.mp4` | 1.48 s |
+| 14:39:09 | 11 — Two men laughing | `nw_b298` | 2.79 s | `festival/lipsync-jack-twenty-years-ishida.mp4` | 2.28 s |
+| 15:36:22 | 12 — The strap | `nw_b324` | 5.00 s | `festival/alive-s12-gutters.mp4` | 5.50 s |
+| 16:21:23 | 14 — Someone who meant to come back | `nw_b346` | 11.67 s | `festival/lipsync-vera-it-was-about-dad-it-is-always-about-dad.mp4` | 11.24 s |
+| 16:55:05 | 14 — Someone who meant to come back | `nw_b355` | 13.38 s | `festival/lipsync-vera-a-story-i-used-to-tell-her.mp4` | 13.88 s |
+| 17:24:17 | 14 — Forty metres | `nw_b365` | 5.33 s | `festival/alive-s14a-wipers.mp4` | 5.83 s |
+| 17:30:01 | 14 — Forty metres | `nw_b370` | 7.42 s | `festival/alive-s14a-lane-mouth.mp4` | 7.92 s |
+| 17:45:08 | 14 — Forty metres | `nw_b379` | 5.33 s | `festival/lipsync-jack-at-the-car-window.mp4` | 5.83 s |
+| 17:50:16 | 14 — Forty metres | `nw_b379~fc1` | 6.63 s | `festival/lipsync-vera-at-the-wheel-1.mp4` | 7.13 s |
+| 17:57:07 | 14 — Forty metres | `nw_b379~fc2` | 2.79 s | `festival/lipsync-jack-at-the-window-1.mp4` | 3.29 s |
+| 18:00:02 | 14 — Forty metres | `nw_b379~fc3` | 5.25 s | `festival/lipsync-vera-at-the-wheel-2.mp4` | 5.75 s |
+| 18:05:08 | 14 — Forty metres | `nw_b379~fc4` | 3.13 s | `festival/lipsync-jack-at-the-window-2.mp4` | 3.63 s |
+| 18:10:04 | 14 — Forty metres | `nw_b386~fc1` | 2.08 s | `festival/lipsync-vera-i-brought-food.mp4` | 1.64 s |
+| 18:22:11 | 14 — Forty metres | `nw_b390` | 14.42 s | `festival/lipsync-vera-and-jack-a-lifestyle.mp4` | 14.92 s |
+| 18:54:22 | 14 — Forty metres | `nw_b404` | 6.13 s | `festival/alive-s14a-red-bird-swings.mp4` | 6.63 s |
+| 19:01:01 | 14 — Forty metres | `nw_b407` | 9.54 s | `festival/lipsync-vera-and-jack-she-always-runs.mp4` | 10.04 s |
+| 19:10:14 | 14 — Forty metres | `nw_b411` | 9.00 s | `festival/lipsync-jack-runners-dont-pack.mp4` | 9.00 s |
+| 19:33:16 | 14 — Forty metres | `nw_b417` | 3.25 s | `festival/alive-s14a-shuttered-door.mp4` | 3.75 s |
+| 19:59:01 | 14 — Forty metres | `nw_b430` | 11.75 s | `festival/lipsync-jack-and-vera-thats-a-lie.mp4` | 12.25 s |
+| 20:16:02 | 14 — Forty metres | `nw_b437` | 4.63 s | `festival/alive-s14a-headlights-swing.mp4` | 5.13 s |
+| 20:20:17 | 15 — Forgotten by the city | `nw_b439` | 6.54 s | `festival/alive-s15-glass-towers.mp4` | 7.04 s |
+| 20:27:06 | 15 — Forgotten by the city | `nw_b442` | 7.17 s | `festival/alive-s15-the-hive.mp4` | 7.67 s |
+| 20:37:10 | 16 — Everybody sees him | `nw_b449` | 4.42 s | `festival/alive-s16-narrow-corridor.mp4` | 4.92 s |
+| 23:05:12 | 20 — Prove it | `nw_b498` | 7.71 s | `festival/lipsync-jack-and-mara-prove-it.mp4` | 8.21 s |
+| 23:53:08 | 20 — Prove it (cont.) | `nw_b517` | 25.79 s | `festival/lipsync-mara-he-wrote-to-vera.mp4` | 26.29 s |
+| 24:19:03 | 20 — Prove it (cont.) | `nw_b519` | 2.17 s | `festival/lipsync-jack-and-mara-i-called-her-a-coward-1.mp4` | 2.67 s |
+| 24:21:07 | 20 — Prove it (cont.) | `nw_b520` | 8.79 s | `festival/lipsync-jack-and-mara-i-called-her-a-coward-2.mp4` | 9.29 s |
+| 24:30:02 | 20 — Prove it (cont.) | `nw_b521` | 3.42 s | `festival/lipsync-jack-and-mara-i-called-her-a-coward-3.mp4` | 3.92 s |
+| 24:33:12 | 20 — Prove it (cont.) | `nw_b523` | 12.88 s | `festival/lipsync-mara-they-have-my-passport.mp4` | 13.38 s |
+| 24:52:00 | 20 — Prove it (cont.) | `nw_b523~fc2` | 4.58 s | `festival/lipsync-mara-switching-off-lights.mp4` | 4.20 s |
+| 25:43:02 | 22 — Somewhere like this | `nw_b548` | 11.58 s | `festival/lipsync-vera-and-jack-somewhere-like-this.mp4` | 12.08 s |
+| 25:54:16 | 22 — Somewhere like this | `nw_b551` | 7.50 s | `festival/lipsync-vera-i-stayed-awake.mp4` | 8.00 s |
+| 26:02:04 | 22 — Somewhere like this | `nw_b551~fc1` | 8.29 s | `festival/lipsync-vera-he-was-different-here.mp4` | 8.79 s |
+| 26:10:11 | 22 — Somewhere like this | `nw_b553` | 11.88 s | `festival/lipsync-vera-and-jack-do-you-believe-it.mp4` | 12.38 s |
+| 26:22:08 | 22 — Somewhere like this | `nw_b555` | 13.50 s | `festival/lipsync-vera-i-believe-he-was-sad.mp4` | 14.00 s |
+| 26:35:20 | 22 — Somewhere like this | `nw_b555~fc1` | 10.50 s | `festival/lipsync-jack-and-vera-i-threw-it-in-the-bin.mp4` | 11.00 s |
+| 26:46:08 | 22 — Somewhere like this | `nw_b555~fc2` | 7.96 s | `festival/lipsync-vera-nobody-even-looked.mp4` | 8.46 s |
+| 26:54:07 | 22 — Somewhere like this | `nw_b560` | 3.79 s | `festival/lipsync-vera-and-jack-paid-to-listen-1.mp4` | 4.29 s |
+| 26:58:02 | 22 — Somewhere like this | `nw_b562` | 3.67 s | `festival/lipsync-vera-and-jack-paid-to-listen-2.mp4` | 4.17 s |
+| 27:01:18 | 22 — Somewhere like this | `nw_b563` | 5.71 s | `festival/lipsync-vera-and-jack-paid-to-listen-3.mp4` | 6.21 s |
+| 27:07:11 | 22 — Somewhere like this | `nw_b566` | 11.92 s | `festival/lipsync-vera-and-jack-the-first-person.mp4` | 12.42 s |
+| 27:23:21 | 23 — You never call | `nw_b574` | 7.67 s | `festival/lipsync-ishida-and-jack-you-never-call.mp4` | 8.17 s |
+| 27:31:13 | 23 — You never call | `nw_b578` | 2.71 s | `festival/lipsync-ishida-the-skewer.mp4` | 3.21 s |
+| 27:34:06 | 23 — You never call | `nw_b579` | 6.29 s | `festival/lipsync-ishida-in-the-bubble-years.mp4` | 6.79 s |
+| 27:40:13 | 23 — You never call | `nw_b579~fc1` | 9.00 s | `festival/lipsync-ishida-first-flowers.mp4` | 9.50 s |
+| 27:49:13 | 23 — You never call | `nw_b580` | 12.67 s | `festival/lipsync-jack-and-ishida-the-shiohama-fire.mp4` | 13.17 s |
+| 28:02:05 | 23 — You never call | `nw_b580~fc1` | 10.13 s | `festival/lipsync-ishida-he-had-cancer.mp4` | 10.63 s |
+| 28:12:08 | 23 — You never call | `nw_b580~fc2` | 7.71 s | `festival/lipsync-jack-and-ishida-confess-what.mp4` | 8.21 s |
+| 28:20:01 | 23 — You never call | `nw_b584` | 3.83 s | `festival/lipsync-jack-and-ishida-why-tell-me.mp4` | 4.33 s |
+| 28:23:21 | 23 — You never call | `nw_b586` | 8.08 s | `festival/lipsync-ishida-because-you-will-find-out.mp4` | 8.58 s |
+| 28:31:23 | 23 — You never call | `nw_b586~fc1` | 11.67 s | `festival/lipsync-ishida-and-jack-i-still-signed-it.mp4` | 12.17 s |
+| 28:43:15 | 23 — You never call | `nw_b589` | 13.00 s | `festival/lipsync-ishida-i-have-carried-it.mp4` | 13.50 s |
+| 28:56:15 | 23 — You never call | `nw_b589~fc1` | 9.50 s | `festival/lipsync-jack-and-ishida-sakai-had-a-wife.mp4` | 10.00 s |
+| 29:06:03 | 23 — You never call | `nw_b592` | 3.38 s | `festival/lipsync-ishida-the-address.mp4` | 3.88 s |
+| 29:09:12 | 23 — You never call | `nw_b593` | 3.21 s | `festival/s23-the-lanterns-sway.mp4` | 3.71 s |
+| 29:40:15 | 25 — The number 114 | `nw_b605` | 10.50 s | `festival/lipsync-mara-he-knew-me.mp4` | 10.75 s |
+| 30:43:02 | 25 — The number 114 | `nw_b622~fc1` | 2.54 s | `festival/lipsync-jack-because-nobody-knows-where-you-are.mp4` | 2.28 s |
+| 30:47:10 | 25 — The number 114 | `nw_b625~fc1` | 1.54 s | `festival/lipsync-mara-is-she-eating.mp4` | 1.32 s |
+| 30:58:05 | 25 — The number 114 | `nw_b629~fc1` | 2.50 s | `festival/lipsync-jack-last-night-she-had-noodles.mp4` | 2.12 s |
+| 31:13:18 | 25 — Breakfast | `nw_b636` | 10.75 s | `festival/lipsync-vera-and-jack-whats-this.mp4` | 11.25 s |
+| 31:24:12 | 25 — Breakfast | `nw_b641` | 7.38 s | `festival/lipsync-vera-reporting-on-me.mp4` | 7.88 s |
+| 31:31:21 | 25 — Breakfast | `nw_b644` | 11.96 s | `festival/lipsync-vera-she-used-to-stand-over-me.mp4` | 12.46 s |
+| 31:43:20 | 25 — Breakfast | `nw_b644~fc1` | 8.42 s | `festival/lipsync-jack-and-vera-she-sounds-like-she-was-right.mp4` | 8.92 s |
+| 31:55:12 | 25 — Breakfast | `nw_b651` | 5.33 s | `festival/alive-s25a-rain-on-the-window.mp4` | 5.83 s |
+| 32:04:10 | 26 — The second hand | `nw_b659` | 5.08 s | `festival/train-loop-alive.mp4` | 5.58 s |
+| 32:34:19 | 26 — The second hand | `nw_b668` | 14.71 s | `festival/lipsync-vera-and-jack-the-lighter.mp4` | 15.21 s |
+| 35:14:22 | 29 — The tea she does not want to pour | `nw_b718` | 13.96 s | `festival/lipsync-mrssakai-and-jack-the-police-already-came.mp4` | 14.46 s |
+| 35:28:21 | 29 — The tea she does not want to pour | `nw_b725` | 6.88 s | `festival/lipsync-jack-a-man-a-debt.mp4` | 7.38 s |
+| 35:35:18 | 29 — The tea she does not want to pour | `nw_b726` | 11.75 s | `festival/lipsync-mrssakai-he-started-going-to-temple.mp4` | 12.25 s |
+| 35:47:12 | 29 — The tea she does not want to pour | `nw_b726~fc1` | 9.33 s | `festival/lipsync-mrssakai-a-letter-in-english.mp4` | 9.83 s |
+| 35:56:20 | 29 — The tea she does not want to pour | `nw_b726~fc2` | 9.08 s | `festival/lipsync-mrssakai-when-the-doctor-told-him.mp4` | 9.58 s |
+| 36:05:22 | 29 — The tea she does not want to pour | `nw_b728` | 11.42 s | `festival/lipsync-jack-and-mrssakai-every-january.mp4` | 11.92 s |
+| 36:17:08 | 29 — The tea she does not want to pour | `nw_b728~fc1` | 7.75 s | `festival/lipsync-mrssakai-he-left-these-here.mp4` | 8.25 s |
+| 36:25:02 | 29 — The tea she does not want to pour | `nw_b732` | 3.63 s | `festival/s29-jack-reads-the-receipt.mp4` | 4.13 s |
+| 36:32:17 | 29 — The tea she does not want to pour | `nw_b736` | 5.96 s | `festival/lipsync-mrssakai-quiet-grief.mp4` | 6.46 s |
+| 36:38:16 | 30 — A light ahead | `nw_b737` | 4.83 s | `festival/alive-s30-only-thing-moving.mp4` | 5.33 s |
+| 36:43:12 | 30 — A light ahead | `nw_b738` | 4.33 s | `festival/alive-s30-light-ahead.mp4` | 4.83 s |
+| 36:47:20 | 31 — The only car | `nw_b739` | 3.25 s | `festival/alive-s31-the-inn.mp4` | 3.75 s |
+| 36:51:02 | 31 — The only car | `nw_b742` | 5.04 s | `festival/alive-inn-jack-arrives-1.mp4` | 5.54 s |
+| 36:56:03 | 32 — Just one night | `nw_b743` | 6.50 s | `festival/lipsync-mrsnoda-and-jack-just-one-night-1.mp4` | 7.00 s |
+| 37:02:15 | 32 — Just one night | `nw_b748` | 2.42 s | `festival/lipsync-mrsnoda-and-jack-just-one-night-2.mp4` | 2.92 s |
+| 37:05:01 | 32 — Just one night | `nw_b749` | 11.25 s | `festival/lipsync-mrsnoda-and-jack-just-one-night-3.mp4` | 11.75 s |
+| 37:16:07 | 33 — The window swollen shut | `nw_b750` | 16.25 s | `festival/lipsync-mrsnoda-and-jack-just-one-night-4.mp4` | 16.75 s |
+| 37:32:13 | 33 — The window swollen shut | `nw_b755` | 7.63 s | `festival/lipsync-mrsnoda-and-jack-just-one-night-5.mp4` | 8.13 s |
+| 37:40:04 | 34 — Twenty years of Januaries | `nw_b757` | 6.00 s | `festival/alive-inn-receipt-and-payphone-1.mp4` | 6.50 s |
+| 37:46:04 | 34 — Twenty years of Januaries | `nw_b759` | 4.42 s | `festival/alive-inn-receipt-and-payphone-2.mp4` | 4.92 s |
+| 37:50:14 | 35 — The pink payphone | `nw_b761` | 5.63 s | `festival/alive-inn-receipt-and-payphone-3.mp4` | 6.13 s |
+| 37:56:05 | 36 — Come back safe anyway | `nw_b762` | 20.04 s | `festival/lipsync-vera-and-jack-did-you-find-anything-1.mp4` | 20.54 s |
+| 38:22:06 | 36 — Come back safe anyway | `nw_b773` | 4.38 s | `festival/lipsync-jack-and-vera-come-back-safe-anyway-1.mp4` | 4.88 s |
+| 38:26:15 | 36 — Come back safe anyway | `nw_b774` | 2.33 s | `festival/lipsync-jack-and-vera-come-back-safe-anyway-2.mp4` | 2.83 s |
+| 38:28:23 | 36 — Come back safe anyway | `nw_b774~fc1` | 1.00 s | `festival/lipsync-jack-and-vera-come-back-safe-anyway-3.mp4` | 1.50 s |
+| 38:29:23 | 36 — Come back safe anyway | `nw_b776` | 5.33 s | `festival/lipsync-jack-and-vera-come-back-safe-anyway-4.mp4` | 5.83 s |
+| 38:35:07 | 37 — The keys are always in it | `nw_b778` | 3.88 s | `festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-1.mp4` | 4.38 s |
+| 38:39:04 | 37 — The keys are always in it | `nw_b779` | 3.17 s | `festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-2.mp4` | 3.67 s |
+| 38:42:08 | 37 — The keys are always in it | `nw_b780` | 2.25 s | `festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-3.mp4` | 2.75 s |
+| 38:44:14 | 37 — The keys are always in it | `nw_b780~fc1` | 5.88 s | `festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-4.mp4` | 6.38 s |
+| 38:50:11 | 37 — The keys are always in it | `nw_b783` | 15.04 s | `festival/lipsync-mrsnoda-sorry-about-the-truck-1.mp4` | 15.54 s |
+| 39:05:12 | 38 — Four black sedans | `nw_b787` | 5.63 s | `festival/alive-s38-2am-headlights.mp4` | 6.13 s |
+| 39:55:22 | The raid on the inn: My husband — | `nw_b818` | 3.21 s | `festival/lipsync-mrs-noda-my-husband.mp4` | 3.71 s |
+| 40:28:08 | The raid on the inn: Come on. Come on. | `nw_b847` | 4.04 s | `festival/lipsync-jack-come-on-come-on.mp4` | 4.54 s |
+| 40:58:20 | 50 — Hand starts to shake | `nw_b865` | 3.96 s | `festival/alive-s50-pickup-drives-on.mp4` | 4.46 s |
+| 41:22:21 | 53 — Pink water | `nw_b876` | 14.67 s | `festival/lipsync-jack-and-vera-pink-water.mp4` | 15.17 s |
+| 41:37:13 | 53 — Pink water | `nw_b883` | 2.54 s | `festival/alive-s53-she-wrings-the-cloth.mp4` | 3.04 s |
+| 41:40:02 | 53 — Pink water | `nw_b884` | 6.25 s | `festival/lipsync-jack-and-vera-on-the-floor.mp4` | 6.75 s |
+| 41:46:08 | 53 — Pink water | `nw_b887` | 2.83 s | `festival/lipsync-jack-listening-eyes-to-the-phone.mp4` | 3.33 s |
+| 41:50:20 | 53 — Pink water | `nw_b888~fc1` | 2.21 s | `festival/lipsync-vera-wrings-the-cloth.mp4` | 2.71 s |
+| 41:53:01 | 53 — Pink water | `nw_b891` | 2.63 s | `festival/lipsync-vera-listening-glances-back.mp4` | 3.13 s |
+| 41:56:10 | 53 — Pink water | `nw_b893` | 2.08 s | `festival/lipsync-vera-jack-what.mp4` | 2.58 s |
+| 41:58:12 | 53 — Pink water | `nw_b894` | 9.50 s | `festival/lipsync-jack-careful-steady.mp4` | 10.00 s |
+| 42:08:00 | 53 — Pink water | `nw_b899` | 7.42 s | `festival/lipsync-jack-and-vera-before-the-kiss.mp4` | 7.92 s |
+| 42:31:19 | 53 — There was no car | `nw_b910~fc1` | 9.50 s | `festival/lipsync-harada-and-vera-a-letter-from-lawyers-1.mp4` | 10.00 s |
+| 42:41:07 | 53 — There was no car | `nw_b910~fc2` | 5.38 s | `festival/lipsync-harada-and-vera-a-letter-from-lawyers-2.mp4` | 5.88 s |
+| 42:46:16 | 53 — There was no car | `nw_b916` | 15.04 s | `festival/lipsync-harada-and-vera-which-detective.mp4` | 15.54 s |
+| 45:57:02 | 60 — I want my sister | `nw_b985` | 10.42 s | `festival/lipsync-mara-she-was-right-there.mp4` | 10.92 s |
+| 46:07:12 | 60 — I want my sister | `nw_b991` | 11.92 s | `festival/lipsync-mara-and-jack-she-was-so-happy.mp4` | 12.42 s |
+| 46:19:10 | 60 — I want my sister | `nw_b991~fc1` | 10.08 s | `festival/lipsync-mara-i-want-my-sister.mp4` | 10.58 s |
+| 46:29:12 | 60 — I want my sister | `nw_b996` | 10.79 s | `festival/lipsync-jack-moving-you-out-of-here.mp4` | 11.29 s |
+| 46:40:07 | 60 — I want my sister | `nw_b996~fc1` | 6.21 s | `festival/lipsync-mara-and-jack-and-then.mp4` | 6.71 s |
+| 46:46:12 | 61 — Nine o'clock | `nw_b1001` | 4.00 s | `festival/alive-s61-under-the-expressway.mp4` | 4.50 s |
+| 47:18:09 | 61 — Nine o'clock | `nw_b1008~fc1` | 1.75 s | `festival/lipsync-jack-tomorrow-night.mp4` | 1.32 s |
+| 47:20:23 | 61 — Nine o'clock | `nw_b1012` | 10.75 s | `festival/lipsync-ishida-nine-oclock.mp4` | 11.25 s |
+| 47:50:10 | 62 — Like a date | `nw_b1019` | 4.38 s | `festival/lipsync-jack-and-vera-like-a-date-1.mp4` | 4.88 s |
+| 47:54:19 | 62 — Like a date | `nw_b1020` | 3.21 s | `festival/lipsync-jack-and-vera-like-a-date-2.mp4` | 3.71 s |
+| 47:58:00 | 62 — Like a date | `nw_b1021` | 8.46 s | `festival/lipsync-jack-and-vera-like-a-date-3.mp4` | 8.96 s |
+| 48:15:08 | 62 — Like a date | `nw_b1027` | 10.38 s | `festival/lipsync-vera-and-jack-the-old-hotel.mp4` | 10.88 s |
+| 50:50:19 | 67 — A different clock | `nw_b1096` | 7.04 s | `festival/alive-s67-steam-street.mp4` | 7.54 s |
+| 51:05:03 | 68 — Rice balls for the car | `nw_b1099~fc1` | 2.54 s | `festival/lipsync-mara-thank-you-for.mp4` | 2.28 s |
+| 51:07:16 | 68 — Rice balls for the car | `nw_b1106` | 5.83 s | `festival/lipsync-kaneko-come-back-with-your-sister.mp4` | 6.33 s |
+| 51:13:12 | 68 — Rice balls for the car | `nw_b1107` | 3.88 s | `festival/alive-s68-like-a-grandmother.mp4` | 4.38 s |
+| 51:17:09 | 68 — Rice balls for the car | `nw_b1706` | 7.38 s | `festival/lipsync-jack-and-mara-at-the-curtain.mp4` | 7.88 s |
+| 51:24:18 | 68 — Rice balls for the car | `nw_b1706~fc1` | 2.50 s | `festival/lipsync-jack-in-the-car-we-have-to-move.mp4` | 2.44 s |
+| 51:27:06 | 68 — Rice balls for the car | `nw_b1706~fc2` | 4.96 s | `festival/lipsync-jack-and-mara-at-the-curtain-two.mp4` | 5.46 s |
+| 51:32:11 | 68 — Rice balls for the car | `nw_b1713~fc1` | 1.88 s | `festival/lipsync-mara-did-he-kill-himself.mp4` | 1.80 s |
+| 51:34:08 | 68 — Rice balls for the car | `nw_b1714` | 1.17 s | `festival/lipsync-jack-no.mp4` | 1.67 s |
+| 51:35:16 | 68 — Rice balls for the car | `nw_b1715~fc1` | 1.38 s | `festival/lipsync-mara-what-happened.mp4` | 1.32 s |
+| 51:37:01 | 68 — Rice balls for the car | `nw_b1716` | 6.17 s | `festival/lipsync-jack-tells-her.mp4` | 6.67 s |
+| 51:43:09 | 68 — Rice balls for the car | `nw_b1717~fc1` | 1.50 s | `festival/lipsync-mara-who-killed-him.mp4` | 1.48 s |
+| 51:44:21 | 68 — Rice balls for the car | `nw_b1718` | 1.04 s | `festival/lipsync-jack-answers.mp4` | 1.54 s |
+| 51:47:04 | 68 — Rice balls for the car | `nw_b1719~fc1` | 1.92 s | `festival/lipsync-mara-i-have-to-tell-vera.mp4` | 1.80 s |
+| 51:49:02 | 68 — Rice balls for the car | `nw_b1719~fc2` | 2.33 s | `festival/lipsync-jack-at-the-telephone.mp4` | 2.83 s |
+| 52:39:17 | 70 — Position | `nw_b1131~fc1` | 1.63 s | `festival/lipsync-mara-that-s-him.mp4` | 1.33 s |
+| 52:42:14 | 70 — Position | `nw_b1131~fc3` | 2.29 s | `festival/lipsync-mara-the-bar-his-voice.mp4` | 2.54 s |
+| 52:44:21 | 70 — Position | `nw_b1136` | 2.83 s | `festival/lipsync-driver-and-jack-run-1.mp4` | 3.33 s |
+| 52:47:17 | 70 — Position | `nw_b1138` | 2.63 s | `festival/lipsync-driver-and-jack-run-2.mp4` | 3.13 s |
+| 52:50:08 | 70 — Position | `nw_b1139` | 2.71 s | `festival/lipsync-driver-and-jack-run-3.mp4` | 3.21 s |
+| 53:24:19 | 71 — Everyone's awake | `nw_b1151` | 6.50 s | `festival/alive-s71-windows-wake.mp4` | 7.00 s |
+| 54:09:16 | 71 — Everyone's awake | `nw_b1173` | 3.08 s | `festival/alive-s71-bulbs-swing.mp4` | 3.58 s |
+| 54:25:09 | 72 — The call | `nw_b1178` | 6.71 s | `festival/lipsync-vera-the-call-from-ishida-1.mp4` | 7.21 s |
+| 54:32:02 | 72 — The call | `nw_b1183` | 7.96 s | `festival/lipsync-vera-the-call-from-ishida-2.mp4` | 8.46 s |
+| 55:27:03 | The night after the call: and starts to run. | `nw_song_b7` | 5.00 s | `festival/she-runs.mp4` | 5.04 s |
+| 56:02:03 | The night after the call: A car passes, its tyres hissing. | `nw_song_b14` | 5.00 s | `festival/car-passes.mp4` | 5.04 s |
+| 56:52:16 | The night after the call: You knew. | `nw_b1226` | 3.50 s | `festival/lipsync-vera-you-knew.mp4` | 4.00 s |
+| 56:56:04 | The night after the call: Jack doesn't answer. That silence is the | `nw_song_b25` | 5.00 s | `festival/lipsync-jack-listening-his-silence.mp4` | 5.50 s |
+| 57:07:15 | The night after the call: Why didn't you tell me? | `nw_b1235` | 4.00 s | `festival/lipsync-vera-why-didnt-you-tell-me.mp4` | 4.50 s |
+| 57:42:18 | The night after the call: In the black water, her reflection. For  | `nw_song_b31` | 5.00 s | `festival/alive-song-black-water-reflection.mp4` | 5.50 s |
+| 57:52:18 | The night after the call: Above them, an elevated train passes. | `nw_song_b33` | 5.00 s | `festival/train-above.mp4` | 5.04 s |
+| 57:57:18 | The night after the call: A single red shoe in a puddle on an empt | `nw_song_b34` | 5.00 s | `festival/red-shoe.mp4` | 5.04 s |
+| 58:02:18 | The night after the call: The hotel lounge, empty. The blue umbrel | `nw_song_b35` | 5.00 s | `festival/alive-song-empty-lounge.mp4` | 5.50 s |
+| 58:17:18 | The night after the call: A small television in a shop window, sho | `nw_song_b38` | 5.00 s | `festival/alive-song-static-in-a-window.mp4` | 5.50 s |
+| 58:22:18 | The night after the call: The signal turns green for no one. The o | `nw_song_b39` | 5.00 s | `festival/alive-song-empty-crossing.mp4` | 5.50 s |
+| 60:27:16 | 77 — The black glass | `nw_b1301~fc1` | 2.42 s | `festival/lipsync-jack-maybe-that-was-a-mistake.mp4` | 1.96 s |
+| 60:41:04 | 78 — No name | `nw_b1306` | 5.46 s | `festival/alive-s78-walkway.mp4` | 5.96 s |
+| 62:47:02 | 80 — Where to find them | `nw_b1344` | 9.83 s | `festival/lipsync-jack-at-ishidas-desk.mp4` | 10.33 s |
+| 62:56:22 | 80 — Where to find them | `nw_b1349` | 5.13 s | `festival/lipsync-ishida-you-told-me-yourself.mp4` | 5.63 s |
+| 63:04:23 | 80 — Where to find them | `nw_b1351` | 4.21 s | `festival/lipsync-ishida-listening-was-that-you.mp4` | 4.71 s |
+| 63:09:04 | 80 — Where to find them | `nw_b1352` | 4.71 s | `festival/lipsync-ishida-of-all-the-people.mp4` | 5.21 s |
+| 63:34:05 | 80 — Where to find them | `nw_b1360` | 2.79 s | `festival/lipsync-ishida-sakais-thing.mp4` | 3.29 s |
+| 66:33:11 | 82 — The notebook photocopied | `nw_b1412` | 6.58 s | `festival/lipsync-vera-it-isnt-yours-either.mp4` | 7.08 s |
+| 66:49:18 | 83 — It's just a face | `nw_b1419` | 16.54 s | `festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-1.mp4` | 17.04 s |
+| 67:06:07 | 83 — It's just a face | `nw_b1424` | 16.50 s | `festival/lipsync-kurose-and-vera-he-sat-where-you-re-sitting-2.mp4` | 17.00 s |
+| 67:39:02 | 83 — It's just a face | `nw_b1434` | 4.42 s | `festival/lipsync-vera-its-just-a-face.mp4` | 4.92 s |
+| 68:00:20 | 84 — Three feet away | `nw_b1444` | 4.54 s | `festival/alive-s84-the-bulb.mp4` | 5.04 s |
+| 68:26:18 | 84 — Three feet away | `nw_b1456~fc1` | 2.04 s | `festival/lipsync-vera-that-s-me.mp4` | 1.80 s |
+| 68:51:16 | 84 — Three feet away | `nw_b1465` | 7.83 s | `festival/lipsync-jack-i-told-him.mp4` | 8.33 s |
+| 68:59:12 | 84 — Three feet away | `nw_b1465~fc1` | 3.92 s | `festival/lipsync-jack-i-trusted-him-i-m-so-sorry.mp4` | 3.56 s |
+| 69:13:23 | 84 — Three feet away | `nw_b1469~fc1` | 3.17 s | `festival/lipsync-vera-i-m-not-going-to-tell-you-it-wasn-t-your.mp4` | 2.92 s |
+| 69:54:22 | The raid on the Hive: Four masked men enter the Hive, single f | `nw_song_raid_01:nw_song_b1` | 3.13 s | `festival/kling-raid-single-file.mp4` | 3.63 s |
+| 69:58:01 | The raid on the Hive: Doors close softly as they pass. The Hiv | `nw_song_raid_02:nw_song_b2` | 3.13 s | `festival/gemini-raid-doors-close.mp4` | 3.63 s |
+| 70:01:04 | The raid on the Hive: Kaneko strikes the iron pipe three times | `nw_song_raid_03:nw_song_b3` | 3.13 s | `festival/kling-raid-three-strikes.mp4` | 3.63 s |
+| 70:20:06 | The raid on the Hive: I have lived here fifty years. They can  | `nw_b1497` | 5.92 s | `festival/lipsync-kaneko-fifty-years.mp4` | 6.42 s |
+| 70:33:10 | The raid on the Hive: He pulls the main switch. | `nw_song_raid_11:nw_song_b6` | 3.13 s | `festival/kling-raid-main-switch.mp4` | 3.63 s |
+| 70:39:16 | The raid on the Hive: The masked men stop. Flashlights snap on | `nw_song_raid_13:nw_song_b8` | 3.13 s | `festival/kling-raid-flashlights.mp4` | 3.63 s |
+| 70:52:04 | The raid on the Hive: Her thumb on the lighter's wheel. She do | `nw_song_raid_17:nw_song_b12` | 3.13 s | `festival/gemini-raid-unlit-lighter.mp4` | 3.63 s |
+| 71:10:22 | The raid on the Hive: A passage through the inside of someone' | `nw_song_raid_23:nw_song_b18` | 3.13 s | `festival/kling-raid-wardrobe-barber-a.mp4` | 3.63 s |
+| 71:14:01 | The raid on the Hive: The barber turns his chair to the wall. | `nw_song_raid_24:nw_song_b19` | 3.13 s | `festival/kling-raid-wardrobe-barber-b.mp4` | 3.63 s |
+| 71:17:04 | The raid on the Hive: Wet sheets part and close behind them. | `nw_song_raid_25:nw_song_b20` | 3.13 s | `festival/kling-raid-laundry.mp4` | 3.63 s |
+| 71:35:22 | The raid on the Hive: A train roars over them. Her hand is in  | `nw_song_raid_31:nw_song_b26` | 3.13 s | `festival/train-over-hands.mp4` | 5.04 s |
+| 71:39:01 | The raid on the Hive: When the train has passed, the ladder is | `nw_song_raid_32:nw_song_b27` | 3.13 s | `festival/alive-raid-train-has-passed.mp4` | 3.63 s |
+| 72:05:20 | 93 — He knows this car | `nw_b1558` | 3.92 s | `festival/alive-s93-wipers.mp4` | 4.42 s |
+| 72:33:14 | 95 — Taillights | `nw_b1567` | 6.71 s | `festival/s95-taillights.mp4` | 7.21 s |
+| 73:05:01 | Mara's service: Rain. The last of the light. | `nw_song_service_01:nw_song_b1` | 4.71 s | `festival/alive-service-viaduct-dusk.mp4` | 5.21 s |
+| 73:09:18 | Mara's service: Mourners under black umbrellas crowd the | `nw_song_service_02:nw_song_b2` | 4.71 s | `festival/alive-service-umbrellas.mp4` | 5.21 s |
+| 73:47:10 | Mara's service: Mara's photograph. Chrysanthemums, incen | `nw_song_service_10:nw_song_b10` | 4.71 s | `festival/alive-service-incense.mp4` | 5.21 s |
+| 74:10:23 | Mara's service: Jack watches Vera. | `nw_song_service_15:nw_song_b15` | 4.71 s | `festival/lipsync-jack-listening-grieving.mp4` | 5.21 s |
+| 74:29:19 | Mara's service: The incense goes straight up. | `nw_song_service_19:nw_song_b19` | 4.71 s | `festival/incense.mp4` | 5.04 s |
+| 74:48:15 | Mara's service: Rain on the window. The light going. | `nw_song_service_23:nw_song_b23` | 4.71 s | `festival/alive-service-rain-on-window.mp4` | 5.21 s |
+| 75:45:03 | Mara's service: It rains all night. | `nw_song_service_35:nw_song_b35` | 4.71 s | `festival/rains-all-night.mp4` | 5.04 s |
+| 76:44:11 | 98 — The rain has stopped | `nw_b1632~fc1` | 4.08 s | `festival/lipsync-vera-liar-it-was-mine.mp4` | 3.72 s |
+| 76:49:05 | 98 — The rain has stopped | `nw_b1635` | 11.00 s | `festival/lipsync-jack-i-promised-her.mp4` | 11.50 s |
+| 77:22:02 | 98 — The rain has stopped | `nw_b1648` | 10.25 s | `festival/alive-s98-they-watch-it-pass.mp4` | 10.75 s |
+| 77:45:10 | 98 — The rain has stopped | `nw_b1659` | 4.42 s | `festival/alive-s98-train-passes.mp4` | 4.92 s |
+| 77:49:20 | 99 — The Hive coming down, then the plaza | `nw_b1661` | 4.00 s | `festival/ltx-hive-cut-open-a.mp4` | 4.50 s |
+| 77:53:20 | 99 — The Hive coming down, then the plaza | `nw_b1662` | 1.92 s | `festival/ltx-hive-cut-open-b.mp4` | 2.42 s |
+| 78:23:20 | 100 — The city goes on | `nw_b1675` | 6.54 s | `festival/alive-s100-kaneko-steam.mp4` | 7.04 s |
+| 78:58:19 | 100 — The city goes on | `nw_b1687` | 12.67 s | `festival/ltx-final-three-in-the-steam.mp4` | 13.17 s |
 
-285 pieces on screen, from 285 clips.
+290 pieces on screen, from 290 clips.
 
 ## In the folder but not in the film
 
