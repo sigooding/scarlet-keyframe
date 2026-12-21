@@ -4506,7 +4506,11 @@
   "nw_b1722": "/film/video/festival/s1-the-old-man-refuses-5.mp4",
   "nw_b1723": "/film/video/festival/s1-the-old-man-refuses-6.mp4",
   "nw_b118": "/film/video/festival/lipsync-ishida-and-vera-you-must-be-cold-1.mp4",
-  "nw_b168": "/film/video/festival/lipsync-ishida-and-vera-two-separate-things-1.mp4"
+  "nw_b168": "/film/video/festival/lipsync-ishida-and-vera-two-separate-things-1.mp4",
+  "nw_b145": "/film/video/festival/lipsync-ishida-and-vera-when-did-you-last-see-her-1.mp4",
+  "nw_b147": "/film/video/festival/lipsync-ishida-and-vera-when-did-you-last-see-her-2.mp4",
+  "nw_b148": "/film/video/festival/lipsync-ishida-and-vera-when-did-you-last-see-her-3.mp4",
+  "nw_b149": "/film/video/festival/lipsync-ishida-and-vera-when-did-you-last-see-her-4.mp4"
  },
  "sfx": [
   {
@@ -5312,6 +5316,20 @@
   },
   "ac_vox_67": {
    "offsetMs": 6209
+  },
+  "ac_vox_68": {
+   "offsetMs": 1717
+  },
+  "ac_vox_69": {
+   "offsetMs": 983,
+   "src": "/film/voice/s6/56-vera-three-days-ago-at-my-apartment-repaced.mp3",
+   "durationMs": 3340
+  },
+  "ac_vox_70": {
+   "offsetMs": 802
+  },
+  "ac_vox_71": {
+   "offsetMs": 1242
   }
  },
  "voiceGainDb": {
@@ -6935,6 +6953,50 @@
     {
      "voice": "/film/voice/s6/322-ishida-gently-i-m-sorry-pause-did-repaced-repaced.mp3",
      "atMs": 3018
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-and-vera-when-did-you-last-see-her-1.mp4": {
+   "shot": "nw_b145",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/56-ishida-when-did-you-last-see-your.mp3",
+     "atMs": 1717
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-and-vera-when-did-you-last-see-her-2.mp4": {
+   "shot": "nw_b147",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/56-vera-three-days-ago-at-my-apartment-repaced.mp3",
+     "atMs": 983
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-and-vera-when-did-you-last-see-her-3.mp4": {
+   "shot": "nw_b148",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/56-vera-three-days-ago-at-my-apartment-repaced.mp3",
+     "atMs": -3225
+    },
+    {
+     "voice": "/film/voice/s6/57-ishida-and-how-did-she-seem.mp3",
+     "atMs": 802
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-ishida-and-vera-when-did-you-last-see-her-4.mp4": {
+   "shot": "nw_b149",
+   "lines": [
+    {
+     "voice": "/film/voice/s6/57-ishida-and-how-did-she-seem.mp3",
+     "atMs": -1531
+    },
+    {
+     "voice": "/film/voice/s6/57-vera-hesitantly-normal.mp3",
+     "atMs": 1242
     }
    ]
   },
@@ -9549,6 +9611,50 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b145": {
+   "captions": [
+    {
+     "text": "When did you last see her?",
+     "inFrame": 46,
+     "outFrame": 88,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b149": {
+   "captions": [
+    {
+     "text": "Normal.",
+     "inFrame": 35,
+     "outFrame": 92,
+     "speaker": "VERA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b147": {
+   "captions": [
+    {
+     "text": "Thursday. At my apartment. We had dinner.",
+     "inFrame": 27,
+     "outFrame": 101,
+     "speaker": "VERA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b148": {
+   "captions": [
+    {
+     "text": "And how did she seem?",
+     "inFrame": 22,
+     "outFrame": 56,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
@@ -9612,7 +9718,11 @@
   "nw_b168": 481,
   "nw_b129": 553,
   "nw_b137": 191,
-  "nw_b141": 198
+  "nw_b141": 198,
+  "nw_b145": 88,
+  "nw_b147": 101,
+  "nw_b148": 56,
+  "nw_b149": 92
  },
  "lCuts": [
   "ac_vox_55",
@@ -9677,10 +9787,14 @@
   "nw_b1424": 396,
   "nw_b1434": 106,
   "nw_b1444": 109,
+  "nw_b145": 88,
   "nw_b1456~fc1": 49,
   "nw_b1465": 188,
   "nw_b1465~fc1": 94,
   "nw_b1469~fc1": 76,
+  "nw_b147": 101,
+  "nw_b148": 56,
+  "nw_b149": 92,
   "nw_b1497": 142,
   "nw_b15": 71,
   "nw_b151": 148,
