@@ -107,6 +107,19 @@ Details for installers are in `whole-shot-lipsync/SKILL.md` ("Installing"): all 
 - **A shot with no characters** (a street, a room, a prop, a car, an establishing shot): HappyWan with Route 2 references, the empty place as the reference and every movement written in words. No voice track is needed. Outside, the rain is in the prompt and its sound.
 - **A big physical action:** HappyWan, with the action written out step by step, its pace given ("at natural, real-time speed") and, where positions matter, a grey-box guide video (`scripts/festival/greybox/`).
 
+## To try next: HappyWan Extend, and HappyWan Edit for mistakes (the user, 21 Dec 2026)
+
+The user: "we'll try using happy wan extend in future may improve outcomes"; "and happywan edit when mistakes arise". Neither is tried yet. What the connector says (21 Dec 2026, model guide and schema):
+- **`happy-wan-extend-video`** continues one source clip: wire the take (2–45 s) to `reference_videos` (required) and prompt only what happens next. `duration_secs` (2–45) is the length of the new part; the aspect follows the source; `resolution` 480p/720p/1080p (default 1080p: set 720p to match our takes); `generate_audio` on by default.
+- **Price:** the source clip is billed too, at the output rate. Extending a 20 s take by 20 s costs about 40 s of HappyWan (~24,000 credits at 720p), so price it with `estimate_only`. Sending only the take's last seconds as the source would cost less, but the model would see less of the room and the faces: test which holds better.
+- **No pictures and no voice track:** its only inputs are the prompt and the source clip. The faces, room and light come from the source, but the new part's speech can't follow our track: write each line's words, speaker and time in the prompt, then fit the film's lines to the take (`scripts/festival/fit-to-take/`) and check the lips (`lips_by_shot.py`). Or extend only stretches without dialogue.
+- **Where it may help:** an exchange too long for one take (a take that times out could be made shorter and then extended); the next take of a scene that must match the last one (it starts from where the last take ends); and a take that came back too short for its lines.
+- **HappyWan Edit** (`happy-wan-edit-video`): **try it first when a take has a mistake, before a remake.** It re-renders a source clip with the change written in words: wire the take (2–45 s) to `video` (required; cite it as `@Video1`), and optionally the right pictures to `reference_images` (a cast head, the prop as it should look) and the track to `reference_audios`. The output is as long as the source, so no timing moves; `resolution` 480p/720p/1080p (default 1080p: set 720p), `generate_audio` on by default. Price it with `estimate_only`.
+  - **The kind of mistakes it's for:** a prop that came out wrong (b141's passport photograph showed a child), a second copy of a face (the inn's two Jacks, B2b), a wrong colour (scene 1 take 5's white sedan), masks that drift from shot to shot (the inn raid, E).
+  - **Edit only the stretch that's wrong:** cut it out of the take on its cuts (2 s at least), name the change first and then everything that stays the same (the faces, the lips, the camera, the positions, the timing), and lay the fixed piece back over the same frames.
+  - **Check it as a new take:** faces against the cast pictures, lips against the track (`lips_by_shot.py`, `sync_check.py`), and that nothing else moved. Send it to the user before installing.
+- Show the user a sheet first, as for any take, and record what came back here.
+
 ## Prompt template (Route 2)
 
 Worked, as-sent examples with results: `examples/happywan-route2-s10-b251.md` (scene 10 photographs, 14 s, four cuts, 8,483 credits), `examples/happywan-route2-inn-a.md` (inn take A, 44 s), `examples/happywan-route2-inn-c.md`.

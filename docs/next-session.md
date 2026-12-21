@@ -79,6 +79,10 @@ wins over anything older), then this page. Everything below is merged to `main`.
 - **Video is HappyWan only** (the user, 21 Dec 2026: "the skill should only list happywan", "MiniMax H3, HeyGen are
   no longer fallbacks"): every new take, with or without characters, by `.claude/skills/happywan-video/SKILL.md`. The
   `kling-video`, `whole-shot-lipsync` and `seedance-video` folders are kept for their scripts and as history.
+- **To try: HappyWan Extend, and HappyWan Edit for mistakes** (the user, 21 Dec 2026: "we'll try using happy wan extend in future may improve outcomes";
+  "and happywan edit when mistakes arise"). Extend (`happy-wan-extend-video`) continues a take; Edit (`happy-wan-edit-video`)
+  re-renders a take with a change written in words, at the same length: try it on a take's mistake before a remake.
+  See "To try next" in `happywan-video`.
 - **No light or particle effects in the Festival Cut** (21 Dec 2026): no lamp glows, flares, fog, rain on the lens,
   dark wash, or drawn rain, dust or smoke; grain stays (CLAUDE.md, "No grade, noir lighting…").
 - **Credits:** the ElevenLabs connector cannot read the balance ("requires additional permissions"); ask the user.

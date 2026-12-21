@@ -2,15 +2,17 @@
 
 These are notes from the user's reviews. Each problem was let through for now and may be fixed later. Read this before remaking a shot, so the redo deals with it. Delete an item once it is fixed.
 
+**Fix a take's mistake with HappyWan Edit first** (the user, 21 Dec 2026: "and happywan edit when mistakes arise"): `happy-wan-edit-video` re-renders the take, or just the stretch that's wrong, with the change written in words, at the same length, so no timing moves. Remake only if the edit can't fix it. How: `happywan-video`, "To try next".
+
 ## To finish later (Dec 2026)
 
 The user's word: "do what you can for now and add note to finish later", with images and voice only until more credits are added. What is left needs video:
 
 | Item | Shot | What to make | About |
 | --- | --- | --- | --- |
-| 02 | nw_b644, first take | Vera's lines again, facing the camera (below) | about 4,400 credits (MiniMax H3, one take); a HappyWan take is the main method now |
-| 04, 09, 10, 11, 13 | see below | only if the user asks: they passed these | HappyWan (Route 2) main method; MiniMax H3 ~4,000–5,000 each |
-| 01, letter | nw_b636, nw_b479, nw_b509, nw_b526 | optional: the stills below as real motion (Kling, LTX or MiniMax H3) | 1,000 to 3,000 each |
+| 02 | nw_b644, first take | Vera's lines again, facing the camera (below) | a HappyWan take (about 606 credits a second), or HappyWan Edit on the take |
+| 04, 09, 10, 11, 13 | see below | only if the user asks: they passed these | HappyWan Edit on the take, or a HappyWan (Route 2) take |
+| 01, letter | nw_b636, nw_b479, nw_b509, nw_b526 | optional: the stills below as real motion (HappyWan) | about 606 credits a second |
 
 The ElevenLabs connector would not show the credit balance (Dec 2026: "This connector requires additional permissions"). The user can reconnect it in the connector settings to fix that.
 
@@ -39,7 +41,7 @@ Three 15 s takes made from only the room and the characters (the lip-sync skill,
 
 ## Batch four lip syncs (MiniMax H3, Dec 2026)
 
-All fourteen takes went in on the user's word ("the rest are all good"). The numbers are the order of the review copies. The skill has the method and the lessons: `.claude/skills/whole-shot-lipsync/SKILL.md`, "The fourth MiniMax batch".
+All fourteen takes went in on the user's word ("the rest are all good"). The numbers are the order of the review copies. The method and the lessons are history now: `.claude/skills/whole-shot-lipsync/history/nov-2026.md`, "The fourth MiniMax batch".
 
 ### The user's notes
 
