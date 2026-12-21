@@ -42,22 +42,29 @@ wins over anything older), then this page. Everything below is merged to `main`.
    Cheapest picture model that kept the layout: Nano Banana 3 (407 credits at 1K) lost the way behind the bar, so
    the user chose Sunburst (675 at 1K high) for sets; use Sunburst when the layout matters.
 3. **Scene 1 redo:** the takes after T6 (T1–T5, T7), a lip-sync pass on T6's shots 4–5, and b24's board text.
-4. **Scene 6: done (20 Dec 2026).** The user (16 Dec): "Remake the 10 shots", walls and words, no guide video. All
+4. **Scene 6: done (20–21 Dec 2026).** The user (16 Dec): "Remake the 10 shots", walls and words, no guide video. All
    ten shots that broke the line (`takes/greybox-guides/s6-audit.jpg`) are remade in HappyWan Route 2 takes on flow
    `MMuM5HN80aDthhroxRJP`, each fitted to its take (the lines moved to the take's sound, the shots retimed to its cuts):
    take 1 (b118–b128, 38 s), take 2a (b129–b129~fc2, 23 s), take 2b (b137–b141~fc1, 17 s), take 3 (b151, 12 s) and
-   take 4 (b168, 20 s). Take 2 (39 s) timed out, so it was split at its middle cut into 2a and 2b. The clips they
-   replaced are in `takes/scene-6-previous/`; prompts, tracks and what came back in
-   `takes/plans-and-sketches/s6-take*`; the details in `docs/festival-fixes.md`.
+   take 4 (b168, 20 s). Take 2 (39 s) timed out, so it was split at its middle cut into 2a and 2b. Take 5 (b145–b149,
+   14 s, 21 Dec 2026) replaces the four stills between takes 2b and 3. The clips they replaced are in
+   `takes/scene-6-previous/`; prompts, tracks and what came back in `takes/plans-and-sketches/s6-take*`; the details
+   in `docs/festival-fixes.md`.
    - **b151:** Ishida mouthed Vera's off-screen "No." in take 3, so the film cuts to 20 frames of her listening from
      take 1 there (the user: "maybe it can just cut to her listening").
    - **b141:** take 2b's own insert of the passport photo, with Mara's photograph put in place of the child the model
      drew (the user: "it has to be visually perfect"). The method, to reuse for any flat prop:
      `takes/plans-and-sketches/s6-b141-passport-composite/`.
    - **Also in:** take 1's cup sound in the film's mix (`fc_sfx_35`); Vera's "I speak Japanese." in English.
-   - **Left:** the b145 still (`325-squared-to-the-corner-r1.jpg`) has a different table top from the takes around
-     it (a short motion clip could replace it). On the flow, take 3b's node `7qsIs9Nd3Ky1zu9OvTo2` (never run) and its
-     track node `RJnxJpaoAo7SCxHBHxcA` are still there; delete them or leave them.
+   - **b145–b149 (take 5, 21 Dec 2026):** Ishida lays Mara's photograph on the form, then Vera, Ishida, Vera
+     ("When did you last see her?" to "Normal."). Mara's photo went in as its own reference
+     (`public/film/img/props/mara-passport-photo.jpg`) and came out right first time. b147 and b148 had no subtitles
+     in either cut; the Festival Cut now has them (`textPatches`).
+   - **Left:** scene 6's remaining stills are nw_b157, ~fc2 and ~fc4 (one picture, `157-the-shootings-in-kanda.jpg`,
+     in three pieces around Vera's two lip syncs), nw_b173 (21 s, `61-in-japanese.jpg`), nw_b176
+     (`409-rain-on-the-frosted-window.jpg`), nw_b179 (`62-the-card.jpg`), nw_b184 and nw_b185 (`326-no-trace.jpg`,
+     `327-the-inside-pocket.jpg`). On the flow, take 3b's node `7qsIs9Nd3Ky1zu9OvTo2` (never run) and its track
+     node `RJnxJpaoAo7SCxHBHxcA` are still there; delete them or leave them.
    - **Watch for when fitting:** a line that ends a frame or two past the take's cut is refused by `retimeShots`
      until it is in `lCuts` (take 1's Ishida line at b122 was); the installer then lays every later piece late.
      After `merge.py` and before the installer, run
