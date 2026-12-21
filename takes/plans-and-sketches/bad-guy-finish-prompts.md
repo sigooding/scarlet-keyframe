@@ -37,6 +37,23 @@ on hands, feet, a clock, an umbrella; setups that come back (the wide under the 
 over-the-shoulder on Jack is M1 shot 7 and M2 shot 2). Its slow motion is left out: the lips and the song need real
 time.
 
+**Hands (checked 21 Dec 2026, before the takes):** b1187 (the still before take H), b1 and b4 hold the phone in her right hand; A1, which follows the hotel, has the bag strap on her right shoulder and the phone in her left hand. So H has the phone at her right ear, passes it to her left hand at the bar while her right hand drops the lighter in the bag (as b3's board), and she leaves with the bag on her right shoulder and the phone in her left hand. The meeting and the flat keep the bag on her right shoulder.
+
+## Runs (flow IwYa4BQBMOcOAyQiNAM4, 720p, 16:9, sound on)
+
+All six priced together with `estimate_only`: 90,285 credits. Wave 1 started 21 Dec 2026, after the user's go-ahead ("all good just do it"); wave 2 (M2, M3) waits for M1's review so any fix carries into them.
+
+| Take | Node | Length | Credits | Session | Wave |
+|---|---|---|---|---|---|
+| H | `t64IifttzXjLoy3nasRN` | 34 s | 20,602 | `toiLe9ruGAIlvpiwOkTB` | 1 |
+| M1 | `hdzfagcwV0jROf7a8vM6` | 30 s | 18,178 | `ruLJ62fMZZQ7E4UlGhW6` | 1 |
+| MA | `B9RnKmh5LnCbzVM3XqZu` | 11 s | 6,665 | `gow9O5R8UKxjlCjpDquc` | 1 |
+| MH | `gKGOC8Vde7ODAgJ9tCB7` | 16 s | 9,695 | `lvbF5hhCmtoykp6l1kXa` | 1 |
+| M2 | `k48DL64vMxNIUCbwdiDX` | 27 s | 16,360 | | 2 |
+| M3 | `34bicGYIbS5NlQXZBb6G` | 31 s | 18,784 | | 2 |
+
+Sheets: `bad-guy-finish-{H,M1,M2,M3,MA,MH}-sheet.jpg` in this folder.
+
 ## Take H: the hotel lounge, `nw_song_b1` to `nw_song_b5` (34 s)
 
 References (Route 2): the empty lounge `sets/hotel-lounge-night/lounge-empty.jpg` (recreated sharp from b35's clip,
@@ -50,7 +67,7 @@ A cinematic, slow, intimate night scene in the lounge bar of an old Tokyo hotel,
 
 [Reference assets]
 [picture: lounge-empty] is the hotel lounge, empty: the straight walnut bar with its stools, the wall clock and the lit bottle shelves behind it, the upright piano, the green leather armchairs and warm table lamps, the tall windows running with rain, the brass-framed glass doors, and the pale blue umbrella leaning against the bar. Use it for the room, its light and its colours in every shot.
-[picture: dress-sheet] is Vera: a close-up of her face, then full length from the front, from her right side and from behind. All four show one woman: blonde shoulder-length hair with a fringe, deep wine-red lipstick, the wine-red silk slip dress, dark red patent heels, a small dark bag on a thin strap.
+[picture: dress-sheet] is Vera: a close-up of her face, then full length from the front, from her right side and from behind. All four show one woman: blonde shoulder-length hair with a fringe, deep wine-red lipstick, the wine-red silk slip dress, dark red patent heels, a small dark bag on a thin strap. Never use the sheet's plain grey background.
 [picture: dress-head] is a clear close-up of her face.
 
 [Overall direction]
@@ -58,15 +75,16 @@ Tokyo, late at night, heavy rain streaming down the lounge windows. The lounge i
 The people in the room, for the whole take: the pianist, an older man in a cream dinner jacket, sits at the upright piano with his back to the room and plays through every shot; he never stops and never leaves. One bartender in a white jacket and a black bow tie stays behind the far end of the bar, polishing glasses; he never leaves. No one else is in the room.
 Vera holds her phone to her ear in shot 1 and listens; the caller is not heard. Nobody speaks in any shot: Vera's lips stay closed throughout.
 Camera: long lenses, shallow focus, slow sideways moves, Vera framed off-centre, often through the lamps, chair backs and brass door frames in the foreground.
+Cinematic and photorealistic, in the lounge's own light: the warm lamps and the cool blue of the rain-streaked windows. The full 16:9 frame, no letterbox bars. No added colour grade. No subtitles or captions.
 Keep the faces, hair and clothes exactly as in the references. All movement is at natural, real-time speed.
 Sound: the hush of the lounge, rain against the windows, the clock ticking, glass set down on wood, her heels on the carpet and then on marble. The piano is not heard. No music, no voices.
 
 [Shot plan]
-Shot 1 [0-13.3s]: A slow sideways track at seated height across the lounge, past warm lamp shades and the dark backs of armchairs in the foreground, comes to rest on Vera on her stool at the bar, framed off-centre on the right between a lamp and the brass door frame. She holds the phone to her left ear with her left hand and listens, very still; only her eyes move, and once she swallows. The pianist plays at the upright piano at the left of frame, his back to us; the bartender polishes a glass at the far end of the bar. Her lips stay closed.
-Shot 2 [13.3-18.3s]: Hard cut. A close-up of Vera, her face on the left third of the frame, the lamp glowing softly behind her and the pianist out of focus beyond. Slowly she lowers the phone from her ear and looks down at its lit screen, the call from ISHIDA; its cold light falls on her face. Her lips stay closed. The camera holds still.
-Shot 3 [18.3-23.3s]: Hard cut. A close-up of the wall clock above the bar, its second hand ticking, from 18.3 to 19.8 s. Then a hard cut to her hands on the bar, close, beside the glass: she picks up the old steel flip-top lighter, snaps its lid shut with her thumb, drops it into her small dark bag and closes the bag. The bartender, soft, polishes a glass at the far end of the bar.
-Shot 4 [23.3-28.3s]: Hard cut. Vera has slipped off the stool, the bag on her right shoulder and the phone in her left hand. She walks carefully across the lounge toward the brass doors on the right, holding herself together, not running yet. A slow sideways track at hip height follows her from behind the armchairs and lamps, which slide past in the foreground. The pianist plays on at the left. Her umbrella stays leaning against the stool at the bar.
-Shot 5 [28.3-34s]: Hard cut. A low, still shot at the bar: the pale blue umbrella leaning against the bar stool, sharp in the foreground on the left. Beyond it, soft, Vera walks out through the brass-framed glass doors on the right without looking back and is gone; the doors swing slowly shut behind her. The pianist keeps playing at the far left. Hold on the umbrella.
+Shot 1 [0-13.3s]: A slow sideways track at seated height across the lounge, past warm lamp shades and the dark backs of armchairs in the foreground, comes to rest on Vera on her stool at the bar, framed off-centre on the right between a lamp and the brass door frame. She holds the phone to her right ear with her right hand and listens, very still; only her eyes move, and once she swallows. The pianist plays at the upright piano at the left of frame, his back to us; the bartender polishes a glass at the far end of the bar. Her lips stay closed.
+Shot 2 [13.3-18.3s]: Hard cut. A close-up of Vera, her face on the left third of the frame, the lamp glowing softly behind her and the pianist out of focus beyond. Slowly she lowers the phone from her ear in her right hand and looks down at its lit screen, the call from ISHIDA; its cold light falls on her face. Her lips stay closed. The camera holds still.
+Shot 3 [18.3-23.3s]: Hard cut. A close-up of the wall clock above the bar, its second hand ticking, from 18.3 to 19.8 s. Then a hard cut to her hands on the bar, close, beside the glass: the phone now in her left hand, she picks up the old steel flip-top lighter with her right hand, snaps its lid shut with her thumb, drops it into her small dark bag and closes the bag. The bartender, soft, polishes a glass at the far end of the bar.
+Shot 4 [23.3-28.3s]: Hard cut. Vera has slipped off the stool, the bag on her right shoulder and the phone in her left hand. She walks carefully across the lounge toward the brass doors on the right, holding herself together, not running yet. A slow sideways track at hip height follows her from behind the armchairs and lamps, which slide past in the foreground. The pianist plays on at the left. Her umbrella stays where it leans at the bar.
+Shot 5 [28.3-34s]: Hard cut. A low, still shot at the bar: the pale blue umbrella leaning against the bar beside the stool, sharp in the foreground on the left. Beyond it, soft, Vera walks out through the brass-framed glass doors on the right without looking back and is gone; the doors swing slowly shut behind her. The pianist keeps playing at the far left. Hold on the umbrella.
 ```
 
 ## Take M1: the meeting, `nw_song_b20` to `nw_song_b25` (30 s)
@@ -84,14 +102,16 @@ A cinematic night scene in heavy rain, filmed in the manner of In the Mood for L
 [picture: meet-east-empty] is the meeting place from across the road, looking at the railway: the steel viaduct above, the pale roll-up shutters beneath it, the two lit cream vending machines and a green shutter on the left, dark striped awnings on the right, the wet road shining in front. Use it for the place, its light and its colours.
 [picture: road-south-empty] is the same road from high up at its north end, looking south: the viaduct's arches and vending machines on the left, old buildings with striped shop awnings and warm streetlights on the right.
 [picture: machines-wait] is the same road at ground level beside the two vending machines.
-[picture: dress-wet-sheet] is Vera tonight: a close-up of her face, then full length from the front, from her right side and from behind. One woman, soaked through: wet blonde hair with the fringe plastered to her forehead, the wine-red silk slip dress dark with rain and clinging, faded lipstick, the small dark bag on a thin strap on her right shoulder. She has lost one shoe: her left foot wears the dark red patent heel, her right foot is bare.
+[picture: dress-wet-sheet] is Vera tonight: a close-up of her face, then full length from the front, from her right side and from behind. One woman, soaked through: wet blonde hair with the fringe plastered to her forehead, the wine-red silk slip dress dark with rain and clinging, faded lipstick, the small dark bag on a thin strap on her right shoulder. She has lost one shoe: her left foot wears the dark red patent heel, her right foot is bare. Never use the sheet's plain grey background.
 [picture: dress-wet-head] is a clear close-up of her soaked face.
-[picture: coat-full] and [picture: coat-head] are Jack: a lean man of about fifty in a long black wool overcoat over a white open-necked shirt, black trousers and black boots; dark hair streaked with grey, swept back; stubble. Tonight he is soaked, his hair wet.
+[picture: coat-full] and [picture: coat-head] are Jack: a lean man of about fifty in a long black wool overcoat over a white open-necked shirt, black trousers and black boots; dark hair streaked with grey, swept back; stubble. Tonight he is soaked, his hair wet. Never use the plain grey background of these two.
 [picture: his-hands] is only for Jack's hands: dark with dried blood he has not washed off, in the creases and under the nails.
+[track: m1-track] is this take's voice track, the whole take from 0 s: Vera's two lines at the times given in the shot plan, over the sound of the rain. Her lips follow it exactly.
 
 [Overall direction]
 Tokyo, night, heavy rain falling the whole time; the road is wet and shining. The road runs north to south beneath the railway viaduct. The viaduct, its shutters and the two vending machines are on the east side of the road; the shops with striped awnings are on the west side. Vera comes running from the north and stops by the vending machines. Jack stands twenty metres south of her in the middle of the road, facing her, his arms hanging at his sides. Every camera stays on the west side of the road, so Vera is always on the left of the frame and Jack always on the right: she looks to the right of frame, he looks to the left. Her hands are empty; her phone is in her bag.
 Camera: long lenses and shallow focus, slow sideways moves, the two of them framed off-centre and partly hidden by the foreground (an awning's dripping edge, the side of a vending machine, a shoulder).
+Cinematic and photorealistic, in the street's own light: the white glow of the vending machines, the warm streetlights, the cold blue of the night. The full 16:9 frame, no letterbox bars. No added colour grade. No subtitles or captions.
 Keep the faces, hair and clothes exactly as in the references: her dress stays soaked, her left foot in the heel and her right foot bare in every shot. All movement is at natural, real-time speed.
 Lips: Vera speaks only the two lines below, at the times given; her lips form every word from its start to its end and are closed outside them. Jack never speaks: his lips stay closed in every shot.
 Sound: hard rain on the road and on the viaduct above, water running off the awnings, the hum of the vending machines, her bare foot and her one heel on the wet road. The only voice is Vera's. No music.
@@ -99,8 +119,8 @@ Sound: hard rain on the road and on the viaduct above, water running off the awn
 [Shot plan]
 Shot 1 [0-5s]: Close on Jack's left hand hanging at his side, from low behind him and to his left: the fingers dark with dried blood, rain dripping from them, the hem of his black coat stirring. The camera drifts slowly sideways. Far beyond his hand, soft and out of focus at the left of frame, a small figure in red runs down the road toward him and slows.
 Shot 2 [5-7.5s]: Hard cut. The wide from across the road, under a shop's striped awning whose dripping edge hangs like a curtain of water across the top of the frame: Vera at the left by the two glowing vending machines, slowing and stopping; Jack at the right in front of the shutters, still; twenty metres of wet, shining road between them. Both stay in the frame. The camera holds still.
-Shot 3 [7.5-10s]: Hard cut. A tight, off-centre close-up of Vera, her face at the right edge of the frame, the vending machines' white glow soft behind her on the left. Rain runs down her face with her tears; she cries almost silently, her lips pressed together. Long lens, still.
-Shot 4 [10-12s]: Hard cut. At ground level on the wet road: Jack's black shoes take one step toward her, from the right of frame to the left, into a puddle that breaks the reflection of the vending machines' light. He stops.
+Shot 3 [7.5-10s]: Hard cut. A tight, off-centre close-up of Vera, her face at the right edge of the frame, the vending machines' white glow soft behind her on the left. She looks to the right of frame, toward him. Rain runs down her face with her tears; she cries almost silently, her lips pressed together. Long lens, still.
+Shot 4 [10-12s]: Hard cut. At ground level on the wet road: Jack's black boots take one step toward her, from the right of frame to the left, into a puddle that breaks the reflection of the vending machines' light. He stops.
 Shot 5 [12-15.5s]: Hard cut. Vera in profile, a medium close-up from her right side, facing the right of frame, the vending machines' glow behind her. Her right hand comes up, palm out, toward him. From 12.65 to 13.4 s she says "Don't.", her lips forming the word; then her lips close and she holds her hand up, trembling.
 Shot 6 [15.5-20.1s]: Hard cut. A sideways tracking shot at ankle height, moving with her as she walks toward him from the left of frame to the right: her bare right foot nearest the lens on the wet road, her left foot in the red patent heel beyond it; uneven steps, the heel clicking, the bare foot slapping softly, a slight limp, the soaked hem of the dress at her knees.
 Shot 7 [20.1-24s]: Hard cut. Over Jack's left shoulder, from behind him and to his left: his dark wet shoulder and the back of his head fill the right side of the frame, soft; Vera's face beyond him at the left of centre, sharp, close to him now, rain on her face. From 20.75 to 21.95 s she says "You knew.", her lips forming both words; then her lips close and she holds his gaze.
@@ -116,11 +136,18 @@ References: as M1 without `road-south-empty`. Track: `meet-m2-track.mp3`.
 A cinematic night scene in heavy rain, filmed in the manner of In the Mood for Love: on the empty road under the railway, Vera, soaked and with one shoe, strikes Jack once and accuses him, then breaks and falls to her knees on the wet road. Six shots, hard cuts; Vera speaks five short lines.
 
 [Reference assets]
-(the same pictures and jobs as in M1, without road-south-empty)
+[picture: meet-east-empty] is the meeting place from across the road, looking at the railway: the steel viaduct above, the pale roll-up shutters beneath it, the two lit cream vending machines and a green shutter on the left, dark striped awnings on the right, the wet road shining in front. Use it for the place, its light and its colours.
+[picture: machines-wait] is the same road at ground level beside the two vending machines.
+[picture: dress-wet-sheet] is Vera tonight: a close-up of her face, then full length from the front, from her right side and from behind. One woman, soaked through: wet blonde hair with the fringe plastered to her forehead, the wine-red silk slip dress dark with rain and clinging, faded lipstick, the small dark bag on a thin strap on her right shoulder. She has lost one shoe: her left foot wears the dark red patent heel, her right foot is bare. Never use the sheet's plain grey background.
+[picture: dress-wet-head] is a clear close-up of her soaked face.
+[picture: coat-full] and [picture: coat-head] are Jack: a lean man of about fifty in a long black wool overcoat over a white open-necked shirt, black trousers and black boots; dark hair streaked with grey, swept back; stubble. Tonight he is soaked, his hair wet. Never use the plain grey background of these two.
+[picture: his-hands] is only for Jack's hands: dark with dried blood he has not washed off, in the creases and under the nails.
+[track: m2-track] is this take's voice track, the whole take from 0 s: Vera's five lines at the times given in the shot plan, over the sound of the rain. Her lips follow it exactly.
 
 [Overall direction]
 Tokyo, night, heavy rain falling the whole time; the road under the railway is wet and shining, the two vending machines glowing on the east side, the shuttered viaduct above. Vera and Jack stand an arm's length apart in the middle of the road, she on the north side, he on the south. Every camera stays on the west side of the road, so Vera is always on the left of the frame and Jack always on the right: she looks to the right of frame, he looks to the left.
 Camera: long lenses and shallow focus, slow sideways moves, faces off-centre and partly hidden by a shoulder or a strand of wet hair.
+Cinematic and photorealistic, in the street's own light: the white glow of the vending machines, the warm streetlights, the cold blue of the night. The full 16:9 frame, no letterbox bars. No added colour grade. No subtitles or captions.
 Keep the faces, hair and clothes exactly as in the references: her dress stays soaked, her left foot in the heel and her right foot bare. All movement is at natural, real-time speed.
 Lips: Vera speaks only the five lines below, at the times given; her lips form every word from its start to its end and are closed outside them. Jack never speaks: his lips stay closed in every shot.
 Sound: hard rain on the road and the viaduct, the hum of the vending machines, the dull thump of her fist on his coat, her breathing, and her knees hitting the wet road. The only voice is Vera's. No music.
@@ -143,11 +170,18 @@ References: as M1. No track.
 A cinematic, wordless night scene in heavy rain, filmed in the manner of In the Mood for Love: on the empty road under the railway, Vera, on her knees, clings to Jack's coat, pushes him away and covers her face, while a train passes overhead. Six shots, hard cuts.
 
 [Reference assets]
-(the same pictures and jobs as in M1)
+[picture: meet-east-empty] is the meeting place from across the road, looking at the railway: the steel viaduct above, the pale roll-up shutters beneath it, the two lit cream vending machines and a green shutter on the left, dark striped awnings on the right, the wet road shining in front. Use it for the place, its light and its colours.
+[picture: road-south-empty] is the same road from high up at its north end, looking south: the viaduct's arches and vending machines on the left, old buildings with striped shop awnings and warm streetlights on the right.
+[picture: machines-wait] is the same road at ground level beside the two vending machines.
+[picture: dress-wet-sheet] is Vera tonight: a close-up of her face, then full length from the front, from her right side and from behind. One woman, soaked through: wet blonde hair with the fringe plastered to her forehead, the wine-red silk slip dress dark with rain and clinging, faded lipstick, the small dark bag on a thin strap on her right shoulder. She has lost one shoe: her left foot wears the dark red patent heel, her right foot is bare. Never use the sheet's plain grey background.
+[picture: dress-wet-head] is a clear close-up of her soaked face.
+[picture: coat-full] and [picture: coat-head] are Jack: a lean man of about fifty in a long black wool overcoat over a white open-necked shirt, black trousers and black boots; dark hair streaked with grey, swept back; stubble. Tonight he is soaked, his hair wet. Never use the plain grey background of these two.
+[picture: his-hands] is only for Jack's hands: dark with dried blood he has not washed off, in the creases and under the nails.
 
 [Overall direction]
 Tokyo, night, heavy rain falling the whole time; the road under the railway is wet and shining. Vera kneels on the road in the middle of it, both knees down, near the two glowing vending machines on the east side; Jack crouches facing her, a step to her south. Every camera stays on the west side of the road, so Vera is always on the left of the frame and Jack always on the right. Both of them are in every shot that shows the place: no one leaves and no one disappears. Neither speaks: their lips stay closed except for breathing and crying.
 Camera: long lenses and shallow focus, slow drifts, the two of them small in the wide shots and partly hidden by the foreground in the close ones.
+Cinematic and photorealistic, in the street's own light: the white glow of the vending machines, the warm streetlights, the cold blue of the night. The full 16:9 frame, no letterbox bars. No added colour grade. No subtitles or captions.
 Keep the faces, hair and clothes exactly as in the references: her dress stays soaked, her left foot in the heel and her right foot bare. All movement is at natural, real-time speed.
 Sound: hard rain on the road and the viaduct, her sobbing breath, the hum of the vending machines, and in shot 6 a train thundering over the viaduct. No music, no voices.
 
@@ -155,7 +189,7 @@ Sound: hard rain on the road and the viaduct, her sobbing breath, the hum of the
 Shot 1 [0-5s]: Close, at kneeling height from the side: her hands grab the front of his wet coat, the black wool bunched in her fists, knuckles white; she pulls herself against him and presses her forehead to his chest; his dark, blood-stained hands come to rest on her back. Shallow focus, a slow drift.
 Shot 2 [5-10s]: Hard cut. A medium two-shot in profile at kneeling height: Vera at the left, Jack at the right. She lifts her head and looks at the coat in her fists, as if she has only now understood whose it is, then shoves him away with both hands; he rocks back onto one hand on the wet road and stays there, crouched, a metre from her. The camera holds still.
 Shot 3 [10-15s]: Hard cut. The extreme wide from across the road under a shop's striped awning, its dripping edge a curtain of water across the top of the frame: two small figures on the huge, empty, shining road, Vera kneeling at the left near the glowing vending machines and Jack crouched a metre to her right, the shutters and the viaduct above them. Both stay in the frame for the whole shot. The camera holds still.
-Shot 4 [15-20s]: Hard cut. Low over a black puddle on the road: in the water, upside down, the reflection of both of them, Vera kneeling and Jack crouched beside her, and the vending machines' glow; rain rings break the reflection. For a moment the rain eases, the water goes still and the reflection is perfectly clear; then the rain returns and breaks it again. Their real figures stay soft at the top of the frame.
+Shot 4 [15-20s]: Hard cut. Low over a black puddle on the road: in the water, upside down, the reflection of both of them, Vera kneeling and Jack crouched beside her, and the vending machines' glow; rain rings break the reflection. For a second the street in the water is different: the rain stops falling into it, the water goes still and the reflection is perfectly clear, both of them in it; then the rain comes back and breaks it again. Their real figures stay soft at the top of the frame.
 Shot 5 [20-25s]: Hard cut. An off-centre close-up of Vera covering her face with both hands, her shoulders shaking, rain on her hair and arms; Jack's dark wet shoulder soft in the right foreground, crouched beside her, still. A slow push in.
 Shot 6 [25-31s]: Hard cut. A low wide from the west kerb, looking up at the viaduct: the two small figures on the road in the lower part of the frame, Vera kneeling at the left and Jack crouched at the right; a lit train passes along the viaduct overhead from left to right, its windows strobing light over them and over the wet road; then it is gone and there is only the rain. The camera holds still.
 ```
@@ -170,15 +204,16 @@ References: the boards `vera_run_takes/75-03-the-hive-shut--79-the-hive-shut-v1.
 Two cinematic, still night shots of empty places in Tokyo in heavy rain, after everyone has gone: the shut Hive, then the two vending machines under the railway. One hard cut.
 
 [Reference assets]
-[picture: hive-shut] is the street of the Hive: closed shopfronts, a faded sign, laundry hanging under an awning, a single lamp over a shutter. Shot 1.
+[picture: hive-shut] is the street of the Hive at night: the noodle shop with its shutter down, closed shopfronts, laundry hanging under an awning, a single lamp over a shutter. Shot 1.
 [picture: machines-wait] is the two vending machines under the railway, the empty wet road, the shutters, the striped awning across the road. Shot 2.
 
 [Overall direction]
-Tokyo, night, heavy rain falling the whole time. No people anywhere: both places are empty. Keep both places exactly as in the references. All movement is at natural, real-time speed.
+Tokyo, night, heavy rain falling the whole time. No people anywhere: both places are empty. Cinematic and photorealistic, in each place's own light. The full 16:9 frame, no letterbox bars. No added colour grade. No subtitles or captions.
+Keep both places exactly as in the references. All movement is at natural, real-time speed.
 Sound: hard rain, water dripping from the awnings, the hum of the vending machines. No music, no voices.
 
 [Shot plan]
-Shot 1 [0-5s]: The Hive's street: rain falling hard through the lamp's light, the laundry under the awning stirring and dripping, water running down the shutters. A very slow push in.
+Shot 1 [0-5s]: The Hive's street, the noodle shop's shutter down: rain falling hard through the lamp's light, the laundry under the awning stirring and dripping, water running down the shutters. A very slow push in.
 Shot 2 [5-11s]: Hard cut. The two vending machines under the railway, glowing on the empty wet road, rain falling through their light, the striped awning across the road dripping. The camera holds still.
 ```
 
@@ -196,17 +231,18 @@ A cinematic, quiet night sequence in heavy rain, filmed in the manner of In the 
 [picture: walkway-empty] is the open-air walkway on the third floor of her block: doors on the left, a rusted railing on the right, the railway beyond, the wet floor reflecting the lamps. Shot 1.
 [picture: door-empty] is inside her dark flat at the front door: the door open onto the lit, rainy walkway, and the white umbrella stand just inside on the left, empty. Shot 2.
 [picture: room-night] is her dark room: the sofa-bed on the left, the window streaked with rain, a small table. Shot 3.
-[picture: dress-wet-sheet] is Vera tonight: a close-up of her face, then full length from the front, from her right side and from behind. One woman, soaked through, the small dark bag on her right shoulder; her left foot wears the dark red patent heel and her right foot is bare.
+[picture: dress-wet-sheet] is Vera tonight: a close-up of her face, then full length from the front, from her right side and from behind. One woman, soaked through, the small dark bag on her right shoulder; her left foot wears the dark red patent heel and her right foot is bare. Never use the sheet's plain grey background.
 [picture: dress-wet-head] is a clear close-up of her soaked face.
 
 [Overall direction]
-Tokyo, night, heavy rain. Her flat is the third door on the left along the walkway. She is alone; no one else appears. She does not speak. Her dress stays soaked, her left foot in the heel and her right foot bare, the bag on her right shoulder.
+Tokyo, night, heavy rain. Her flat's door is on the left of the walkway. She is alone; no one else appears. She does not speak. Her dress stays soaked, her left foot in the heel and her right foot bare, the bag on her right shoulder.
 Camera: still or very slow, framed along the walkway and through the doorway.
+Cinematic and photorealistic, in the place's own light: the walkway lamps, then the dark flat lit only by the doorway and the rain-streaked window. The full 16:9 frame, no letterbox bars. No added colour grade. No subtitles or captions.
 Keep the faces, hair and clothes exactly as in the references. All movement is at natural, real-time speed.
 Sound: hard rain on the walkway roof and the railing, a train passing below, her uneven steps (one heel, one bare foot), the door, then the quiet of the room with the rain on the window. No music, no voices.
 
 [Shot plan]
-Shot 1 [0-5s]: From low at the near end of the walkway: Vera walks away from us along it in the rain, slowly, limping, toward her door; the lamps above, the railing on the right, a train's lit windows sliding past below. She stops at the third door on the left.
+Shot 1 [0-5s]: From low at the near end of the walkway: Vera walks away from us along it in the rain, slowly, limping, toward her door; the lamps above, the railing on the right, a train's lit windows sliding past below. She stops at her door on the left.
 Shot 2 [5-10s]: Hard cut. From inside her dark flat, low by the entry: the front door swings open; Vera stands in the doorway facing in, toward us, backlit by the walkway lamp, the rain behind her, and steps inside onto the dark floor. The white umbrella stand, empty, stands sharp in the foreground on the left; she is soft.
 Shot 3 [10-16s]: Hard cut. Inside the dark room, a still wide from the entry: Vera sits on the floor with her back against the sofa-bed, her legs out in front of her, her left foot still in the red heel and her right foot bare; the window behind her is streaked with rain, and its cold light and the shadows of the running water fall on her and on the wall. She stares at nothing. A very slow push in.
 ```
