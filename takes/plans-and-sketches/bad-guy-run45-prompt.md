@@ -177,8 +177,9 @@ tail lights pull away.
   for how the rain soaks her hair, skin and dress, and for the places"; the phone, heels and shutters pictures as before.
 - **`[Overall direction]`:** "Keep her face, her lipstick, her hair, the dress, the bag, the phone and the shoes exactly
   as in the references, the same in every shot. Cinematic and photorealistic, in the street's own light … The full 16:9
-  frame, no letterbox bars. Clean image: no film grain and no added colour grade." The sound line still ends "No music,
-  no voices." (the user: "no music").
+  frame, no letterbox bars. No added colour grade." The sound line still ends "No music, no voices." (the user: "no
+  music"). It says nothing about grain (the user, 21 Dec 2026: "in future don't prompt no film grain. i removed from
+  film because the videos have it"); take 1's prompt above still has "Clean image: no film grain".
 - **Shot 5** adds "her wine-red lipstick" to the close-up. The other shots are unchanged.
 
 ## After the take
