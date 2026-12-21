@@ -51,13 +51,27 @@ across all of them. Shot 2 is the user's own follow shot (first planned alone: `
   - **A1, `nw_song_b6`-`nw_song_b12`, 35 s** (seven shots, hard cuts at 5-30 s): node `4un6uT5SHuUgMWwfA4ic`, a copy of
     take A with b13's picture unwired and shot 8 (the shutters) taken out; shot 7 (the lamp post) now holds her face in
     the lamp's light for a moment before she pushes off, so the extension's source has her face in it. 21,208
-    credits; run once: session `5CaWYT4LrrzKMjAAlGDl`, generation `1kiUVIdnzh6lVic6IS94`.
+    credits; run once: session `5CaWYT4LrrzKMjAAlGDl`, generation `1kiUVIdnzh6lVic6IS94`. **Landed** in 22 minutes
+    (35.04 s, 1280×720: the first 35 s HappyWan take to finish), cuts at 4.79, 9.83, 14.83, 19.83, 24.75 and 29.71 s
+    (each 0.2-0.3 s early). Everything held: her face and lipstick, the dress, the bag at her right hip, the phone in
+    her left hand with ISHIDA on the screen (shot 3), the rain, the railway across the far end (shots 2 and 4), and she
+    runs left to right in the feet shot. In shot 7 the camera swings in fast as she grabs the lamp post (31.4 s): a
+    move, not a cut. Her shoes are red patent mid-heels with pointed toes, not the prompt's "stiletto heels": that is
+    what the heels board (b11) and the character sheet show, so the take followed the pictures. **Installed** over
+    b6-b12 on the take's own cuts (`--frames 115,121,120,120,118,119,128`; without it the installer kept the 5 s grid,
+    since the take is long enough, and every piece would have ended on a few frames of the next shot): pieces
+    `bad-guy-run-a1-1` to `-7`, each checked frame by frame against the take.
   - **A2, `nw_song_b13`-`nw_song_b19`, 35 s more, by HappyWan Extend** (`happy-wan-extend-video`): A1's last seconds
     as the source (billed too), then b13 the shutters, b14 the car, b15 the vending machine, b16 the chime, b17 on red,
     b18 the right shoe stays, b19 the empty road beneath the railway. It remakes take B's span in one chain with A1,
     so the whole run (b6-b19, 70 s) comes from one take and its continuation; take B stays as the other version of
     b14-b18. Extend takes no pictures, so every place and prop is in words: "the slip dress, bare shoulders and arms,
-    no coat"; "only the right shoe comes off".
+    no coat"; "only the right shoe comes off". Source: A1 from 32.5 s to its end (2.54 s: her face at the lamp post,
+    pushing off, running past the lens), `takes/happywan-run/run-takeA1-tail-2.5s.mp4`, attached from its raw GitHub
+    URL as node `9yQDkbc6Ge1OFVVhnOqS` and wired to `reference_videos`. Node `Hi5lEIYzXG6yUXLJxszB`
+    (`{"resolution":"720p","duration_secs":35,"generate_audio":true}`; the node adds `aspect_ratio: auto`), the prompt
+    below ("Take A2"). **22,753 credits** ((2.54 + 35) s × about 606); run once: session `swvTUSlVvUnEACqQuh38`,
+    generation `0bwHdLr0TAvbD01HJVx2`.
 - **The user asked "did you review the 3d world?" ("i just meant review the rooms to the images").** Before take 1 I had
   used the run set's route, sides and directions and its own picture audit (`run-audit.jpg`, 20 Dec), and rendered
   one camera (F1). Now every board of both takes is checked beside the same camera in the set
@@ -313,4 +327,35 @@ Shot 5 [20-25 s]: Hard cut. A handheld close-up from the front, the camera runni
 Shot 6 [25-30 s]: Hard cut. A ground-level tracking shot from the road side, the lens skimming just above the wet stone, moving with her feet as she runs from the left of frame to the right. Her dark red stilettos strike the puddles and water splashes up; an ankle wobbles and a heel skids an inch before she pushes on. The hem of the wine-red dress swings at the top of the frame.
 
 Shot 7 [30-35 s]: Hard cut. A low shot from the kerb ahead of her, looking back along the sidewalk as she runs toward the camera. A heel skids on a wet drain cover and she stumbles, her knee nearly giving way. She grabs a lamp post at the edge of the kerb with her right hand and hangs on to it for a moment, close to the camera, her face lit by the lamp above her: rain streaming down it, her mouth open, gasping, her eyes fixed past the camera on the railway ahead. Then she pushes off and keeps going, running close past the camera and out of the right of frame.
+```
+
+## Take A2 (node `Hi5lEIYzXG6yUXLJxszB`, HappyWan Extend, 35 s new, `nw_song_b13`-`nw_song_b19`): the prompt as sent
+
+One reference on `reference_videos`: A1's last 2.54 s (`takes/happywan-run/run-takeA1-tail-2.5s.mp4`, node `9yQDkbc6Ge1OFVVhnOqS`). Each `@Video1` below is a `video_reference` part to it. Extend takes no pictures, so the places, the car, the vending machine, the crossing and the shoe are all in words. It opens with the prompt guide's words for a forward extension ("Continue the action after the end of @Video1"), and describes her shoes as A1 shows them (mid-heels, not stilettos).
+
+```text
+[Overview]
+Continue the action after the end of @Video1: a cinematic night-time chase montage from a feature film, the rest of Vera's run, seven new shots of five seconds each, with a hard cut at the very start and at 5, 10, 15, 20, 25 and 30 seconds. Vera, desperate and unsteady in high heels and her wine-red silk slip dress, stops for breath by closed shutters, runs on along the wide Tokyo avenue past a lone vending machine and across the crossing under the elevated railway against a red light, loses her right shoe there, and runs on alone into the empty road beneath the railway. It ends with her small and alone far down that road.
+
+[Reference assets]
+@Video1 is the run so far, which this video continues. Pick up straight after its last frame: she has just pushed off the lamp post and run on toward the railway. Take everything about her from it and keep it exactly the same in every shot: her face, her deep wine-red lipstick, her wet blonde shoulder-length hair with its fringe, the wine-red silk slip dress with thin straps and a draped cowl neckline, her bare shoulders and arms (no coat, no jacket, no sleeves), the small dark bag on a thin strap over her right shoulder at her right hip, the phone in her left hand, and her dark red patent shoes with pointed toes and slim, medium-height heels (out of sight in it, the same as in the run so far) until the right one comes off in shot 6. Take the street from it too: the hard rain, the wet shining avenue, the warm amber street lamps and the old stone buildings with their lit windows. The elevated railway, which is out of sight in it, is described below.
+
+[Overall direction]
+Tokyo, night, heavy rain, the same avenue and the same light as in @Video1. She keeps running east along the north sidewalk toward the elevated railway, which crosses the far end of the avenue on a steel bridge at right angles to the street. At the junction under the railway she runs over the crossing against the red light, comes off it at the far corner and runs on into the road that runs beneath the railway. Whenever she is seen from the side on the avenue, the camera is on the road side of her and she runs from the left of frame to the right. Rain falls hard in every shot; the roads and sidewalks are wet and shining, every light reflected in them, with puddles along the kerbs. Vera is the only person in the whole video: one woman, never two, and nobody else on the streets. The only other things that move are one dark car in shot 2 and the lit train on the bridge. She does not speak. Cinematic and photorealistic, in the streets' own light: warm amber from the lamps and shopfronts, cool teal from the offices, the red pedestrian signal at the crossing. A natural, slightly wide lens; shallow focus in the close shots, the background soft. The full 16:9 frame, no letterbox bars. No added colour grade. No subtitles, captions or words on screen. All movement is at natural, real-time speed, never slow motion and never sped up: she runs as fast as she can in heels, which is not fast.
+Sound: the hiss of hard rain on the streets throughout, her heels on the wet stone (one heel and one bare foot after shot 6), her ragged breathing, the train on the bridge, in shot 2 the car's tyres hissing through the water, and in shot 4 the crossing signal's electronic chime. No music, no voices.
+
+[Shot plan]
+Shot 1 [0-5 s]: Hard cut from the end of @Video1. A still medium shot from the road side, low, looking east along the sidewalk toward the railway, the camera slowly pushing in. On the left of frame, a row of closed metal shutters and a dark brick wall; far off at the right of frame, the elevated railway and its lit station glowing through the rain. Vera staggers to a stop by the shutters and bends forward, her right hand pressed to her chest, the phone in her left hand, gasping, the rain pouring over her back and bare shoulders. After a long second she straightens and runs on along the sidewalk toward the railway, away from the camera.
+
+Shot 2 [5-10 s]: Hard cut. A low shot from the kerb at road level, looking east along the avenue toward the railway. Vera runs away from us along the sidewalk on the left. A dark saloon car comes from behind the camera and splashes past in the near lane on the right of frame, close to the lens, its tyres hissing through the water and throwing up spray, its red tail lights glowing as it drives on ahead of her toward the railway. She keeps running, small and alone, as the tail lights pull away.
+
+Shot 3 [10-15 s]: Hard cut. A still shot from the road on a lone white vending machine glowing on the corner of a dark grey stone building, a dark side street beside it, rain streaming through its light. Vera runs past it once, from the left of frame to the right, close to the lens: the wine-red slip dress, her bare shoulders and arms, her wet hair flying. She is gone out of the right of frame, and nobody else appears. The vending machine glows on, alone.
+
+Shot 4 [15-20 s]: Hard cut. A low shot at the corner of the crossing under the railway, beside the black post of the pedestrian signal: the red standing figure glows at the right of frame and the empty zebra crossing stretches over the wet road ahead, rain bouncing on the stripes. The signal's electronic chime rings out. Vera rushes past close to the camera from the left and runs out onto the crossing without slowing, away from us.
+
+Shot 5 [20-25 s]: Hard cut. A wide shot from the corner across the junction: Vera runs over the zebra crossing against the red light, from the left of frame to the right, her heels splashing through the water on the white stripes, the red standing figure glowing on the signal at the right of frame, the steel railway bridge above with the lit train crossing it. The road is empty.
+
+Shot 6 [25-30 s]: Hard cut. A low shot from the gutter at the far end of the crossing, looking along the kerb: the kerb and the sidewalk on the left, the last white stripes on the right. Vera comes off the stripes close to the camera, running away from us. Her right heel skids on a wet stripe and the right shoe twists off her foot; she stumbles, catches herself and runs on without looking back, the left shoe still on her left foot and her right foot bare. Only the right shoe comes off; the left one stays on. The single dark red patent shoe lies on its side in a puddle in the foreground by the kerb, rain pattering into the water around it, as she runs on into the distance.
+
+Shot 7 [30-35 s]: Hard cut. A high, wide shot looking along the road that runs beneath the railway, the camera slowly rising: the railway's riveted steel girders and the closed shutters in its arches down the left side, two vending machines glowing at the near end, shops with striped awnings and closed shutters down the right, street lamps fading into the rain. The long road is wet, shining and empty but for Vera, small in the middle of it, running away from us, limping on one heel and one bare foot. No one else is here.
 ```
