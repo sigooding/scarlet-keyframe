@@ -359,3 +359,35 @@ Shot 6 [25-30 s]: Hard cut. A low shot from the gutter at the far end of the cro
 
 Shot 7 [30-35 s]: Hard cut. A high, wide shot looking along the road that runs beneath the railway, the camera slowly rising: the railway's riveted steel girders and the closed shutters in its arches down the left side, two vending machines glowing at the near end, shops with striped awnings and closed shutters down the right, street lamps fading into the rain. The long road is wet, shining and empty but for Vera, small in the middle of it, running away from us, limping on one heel and one bare foot. No one else is here.
 ```
+
+### What A2 gave (installed over `nw_song_b13`-`nw_song_b19`, 21 Dec 2026)
+
+- **Render:** 35 s new from the 2.54 s tail, 22,753 credits, rendered in about 16 minutes. It opens straight on shot 1 (no part of the source is repeated), and every shot is the one asked for, in order, at the asked times: cuts at frames 122, 242, 362, 482, 602 and 722 (5.08, 10.08, 15.08, 20.08, 25.08, 30.08 s). Rain in every shot, one woman throughout.
+- **16 frames a second.** Extend's output is 16 fps shown at 24: every third frame repeats the one before (frames 1, 4, 7 …), so the motion steps slightly. A fresh `happy-wan` take (A1) is true 24 fps. ffmpeg's motion interpolation made it smooth on slow moves but smeared her body where she rushes close past the lens (shot 4) and where the shoe slips off (shot 6), so A2 plays on its own frames. A better interpolator (RIFE) would need packages installed here.
+- **The shoe.** Shot 6 loses the right shoe as asked: a slingback on the ground, where her shoes are pumps (the user: "shoe is ok don't worry about it"). But in shot 7 she ran on in both heels (the user: "shot after the shoe comes off she has it on again").
+- **The fix, HappyWan Edit** (node `gPU0cgbrxvy3kwC8kgi5`, `happy-wan-edit-video`, 720p, sound off): source `takes/happywan-run/run-takeA2-shot7.mp4` (A2 frames 722-840) on `video`, the feet still `run-takeA2-feet-ref.jpg` (A2 frame 652: left heel on, right foot bare) on `reference_images`. 6,009 credits for 5 s: it bills the source as well as the output, about 1,212 a second. Rendered in about 5 minutes. Her right foot is bare and the left in its heel in every frame, and nothing else moved: same framing, the camera's rise, the street, the rain, nobody new; a touch brighter, which a hard cut hides. It came back 117 frames (2 short of the source, within the model's 0.2 s) and at true 24 fps. The film plays A2's frames 0-721 and then the edit (`bad-guy-run-a2-7`, b19 = 117 frames).
+- **The prompt format:** the Edit refuses `video_reference` parts in its prompt (the source is on its `video` port), so the source is named in plain text as `@Video1`; the picture is an `image_reference` part. The prompt, in the guide's four parts:
+
+```text
+[Overview]
+A cinematic edit of @Video1, a high, wide night shot of Vera running away down an empty, rain-soaked Tokyo road beneath an elevated railway. Change only her feet: she lost her right shoe a moment before, so she runs on with her right foot bare and her left foot still in its dark red heel.
+
+[Reference assets]
+@Video1 is the source shot to edit. Keep all of it except her right foot.
+@Image1 shows her feet a moment earlier, from close behind: her left foot in its dark red patent heel, her right foot bare. Use it only to show which foot is bare and the shoe that stays on her left foot.
+
+[Overall direction]
+The change, for the whole shot: Vera's right foot is bare and her left foot still wears its dark red patent heel. With one heel and one bare foot she runs a little unevenly, a slight limp, her body dipping lower each time her bare right foot lands, while she keeps the same path and pace down the middle of the road as in @Video1. No shoe appears on her right foot at any moment.
+Keep everything else exactly as in @Video1: the high camera and its slow rise, the framing and timing, the long wet road shining with reflections, the railway's riveted steel girders and arches on the left, the glowing vending machines, the shops and striped awnings on the right, the street lamps, the heavy rain falling throughout, her wine-red silk slip dress, her wet blonde hair, her bare arms and shoulders and the small dark bag, and where she is in the frame at every moment. She is the only person in the shot. All movement is at natural, real-time speed.
+
+[Shot plan]
+0-4.96 s: one continuous shot, as in @Video1 from its first frame to its last. Vera runs away from the camera down the middle of the road, small in the frame, her right foot bare and her left foot in the dark red heel, limping slightly, as the camera slowly rises.
+```
+
+### The run's sound: the takes' own, with the song over it
+
+The user, 21 Dec 2026: "can you keep the sounds in the video as they are realistic and then just have music over top"; on the preview: "perfect".
+- A1's and A2's own sound (rain, her heels and breathing, the car, the crossing chime, the train, the stumble; no music, no voices) are `public/film/sfx/festival/bad-guy-run-a1.mp3` and `-a2.mp3`, each brought to -24 LUFS with a -1 dBFS peak limit (A1 +2.2 dB, A2 +5.8 dB; A2's bed came out about 4 dB quieter than A1's). A2's is cut to the film's 839 frames.
+- In `festival-cut.json`: `fc_sfx_36` (A1, on `nw_song_b6`) and `fc_sfx_37` (A2, on `nw_song_b13`), gain 0.94, so with the mixer's lanes (effects 0.85, music 0.8) they sit as in the preview, about 6 dB under the song (Bad Guy, `ac_mus_771`, unchanged at 0.81). A2's fades out over its last 0.6 s as the rain bed after the run (`ac_amb_843`, patched to start 0.6 s before `nw_song_b20` and fade in over it) comes up, so the rain isn't doubled over b19.
+- Out (`removeClips`): the film's run effects `ac_sfx_585`-`589` (heels twice, the car, the crossing, the shoe splash) and the rain bed `ac_amb_842`; the festival's added heels `fc_sfx_14` is gone from `sfx`. The festival test lets an effect go only where a take's own sound (a festival effect from `/film/sfx/festival/`) plays across all of its time.
+- Preview sent to the user: the 70 s of picture with this mix (scratch, not kept).

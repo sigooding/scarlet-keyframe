@@ -377,11 +377,47 @@
   "frames": 128,
   "lastMoving": 127
  },
- "/film/video/festival/car-passes.mp4": {
-  "bytes": 4526911,
+ "/film/video/festival/bad-guy-run-a2-1.mp4": {
+  "bytes": 3712127,
   "fps": 24,
-  "frames": 121,
-  "lastMoving": 120
+  "frames": 134,
+  "lastMoving": 133
+ },
+ "/film/video/festival/bad-guy-run-a2-2.mp4": {
+  "bytes": 3988693,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 130
+ },
+ "/film/video/festival/bad-guy-run-a2-3.mp4": {
+  "bytes": 2714091,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 131
+ },
+ "/film/video/festival/bad-guy-run-a2-4.mp4": {
+  "bytes": 4356432,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 131
+ },
+ "/film/video/festival/bad-guy-run-a2-5.mp4": {
+  "bytes": 4195650,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 131
+ },
+ "/film/video/festival/bad-guy-run-a2-6.mp4": {
+  "bytes": 4499811,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 131
+ },
+ "/film/video/festival/bad-guy-run-a2-7.mp4": {
+  "bytes": 2964583,
+  "fps": 24,
+  "frames": 117,
+  "lastMoving": 116
  },
  "/film/video/festival/gemini-raid-doors-close.mp4": {
   "bytes": 1299462,
