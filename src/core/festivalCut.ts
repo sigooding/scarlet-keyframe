@@ -33,8 +33,8 @@
 //    for the pictures and the engine, and a longer closing montage in story order, re-timed so they end as the song does.
 //  - Look. No colour grade, noir lighting, vignette or light shafts anywhere (the user, Dec 2026): every picture plays
 //    in its own colours and light, without the export's grades (Tokyo noir, midnight teal, IMAX), its eye lights, blind
-//    slats, key slashes and rim lights, its darkened corners or its shafts of light. Grain is made consistent across
-//    the film. No flicker anywhere: the film-grade overlay's flicker is never switched on.
+//    slats, key slashes and rim lights, its darkened corners or its shafts of light, and no grain (the user, 21 Dec
+//    2026: "Remove grain too"). No flicker anywhere: the film-grade overlay's flicker is never switched on.
 //
 // Data: src/data/festival-cut.json, made by scripts/build-festival-cut.mjs. Code is pure: the input is never changed.
 
@@ -218,6 +218,7 @@ export interface FestivalReport {
   gradesRemoved: number;
   noirLightingRemoved: number;
   vignettesRemoved: number;
+  grainRemoved: number;
   /** scenes and shots that lost a light effect (lamp glows, lens flares, fog, rain on the lens, the dark wash) */
   lightEffectsRemoved: number;
   /** scenes and shots that lost drawn particles (rain, drizzle, dust motes, smoke and the like) */
@@ -230,9 +231,10 @@ export interface FestivalReport {
   warnings: string[];
 }
 
-/** What the festival takes off every scene and shot: the colour grade (its wash and filter), the film-stock grade, the
- *  noir lighting (eye light, blind slats, key slash, rim light) and the vignette. The user, Dec 2026: "remove all the
- *  noir lighting effects on festival version", "and any color grading", "remove vignette and light shafts". */
+/** What the festival takes off every scene and shot: the colour grade (its wash and filter), the film-stock grade (its
+ *  brightness flicker, 2.6 times a second, and scratches made a viewer feel sick), the noir lighting (eye light, blind
+ *  slats, key slash, rim light), the vignette and the grain. The user, Dec 2026: "remove all the noir lighting effects on
+ *  festival version", "and any color grading", "remove vignette and light shafts"; 21 Dec 2026: "Remove grain too". */
 export const FESTIVAL_REMOVED_LOOK_KEYS = [
   "colorGrade",
   "filmGrade",
@@ -241,12 +243,14 @@ export const FESTIVAL_REMOVED_LOOK_KEYS = [
   "vignette",
   "vignetteStrength",
   "shaftsIntensity",
+  "grain",
+  "grainOpacity",
 ] as const;
 
 /** The light effects the festival takes off every scene and shot: the lamp glows (`lights`, and the old single light),
  *  lens flares, depth fog, rain on the lens, cast shadows and the dark wash (`dimAmount`). The user, 21 Dec 2026: "can
  *  you get rid of all light and particle effects on festive cut". The particles (`particles`, `particleConfig`) go too,
- *  in `noParticles`. Grain stays: it is the film's texture, not a light or a particle. */
+ *  in `noParticles`, and the grain with the look (FESTIVAL_REMOVED_LOOK_KEYS). */
 export const FESTIVAL_REMOVED_LIGHT_KEYS = [
   "lights",
   "lightSource",
@@ -269,6 +273,7 @@ function plainLook(cinematic: AnyRecord, report: FestivalReport): AnyRecord {
   if (cinematic.colorGrade) report.gradesRemoved += 1;
   if (cinematic.hitchcockLighting) report.noirLightingRemoved += 1;
   if (cinematic.vignette) report.vignettesRemoved += 1;
+  if (cinematic.grain) report.grainRemoved += 1;
   if (FESTIVAL_REMOVED_LIGHT_KEYS.some((k) => k in cinematic && cinematic[k] !== undefined && cinematic[k] !== false && cinematic[k] !== 0))
     report.lightEffectsRemoved += 1;
   const out: AnyRecord = { ...cinematic };
@@ -597,6 +602,7 @@ function finish(
     gradesRemoved: 0,
     noirLightingRemoved: 0,
     vignettesRemoved: 0,
+    grainRemoved: 0,
     lightEffectsRemoved: 0,
     particlesRemoved: 0,
     retimeRefused: [],
@@ -777,12 +783,6 @@ function finish(
       const frames = Math.max(1, framesOf.get(id) ?? Math.round(Number(beat.durationFrames) || 0));
       const cinematic: AnyRecord = { ...(beat.cinematic ?? {}) };
 
-      // Look: one grain across the feature (the grades, noir lighting, vignette and light shafts come off after this pass).
-      // Never the "film grade" overlay: it carries a brightness flicker (2.6 times a second) and scratches, which made a
-      // viewer feel sick.
-      cinematic.grain = true;
-      cinematic.grainOpacity = 0.045;
-
       // Motion: a real clip made from this picture. A video shot has no depth or cut-outs of its own, and no camera
       // move: the clip plays in its own framing (see above).
       const video = DATA.videoShots?.[id];
@@ -881,9 +881,9 @@ function finish(
     }
   }
 
-  // Look: no colour grade, noir lighting, vignette, light shafts, light effects or particles anywhere in the Festival
-  // Cut, so every picture and clip plays in its own colours, light and weather. Every scene and every shot (video, card
-  // and cutaway too) loses them: a shot with no settings of its own plays its scene's. Grain stays.
+  // Look: no colour grade, noir lighting, vignette, grain, light shafts, light effects or particles anywhere in the
+  // Festival Cut, so every picture and clip plays in its own colours, light and weather. Every scene and every shot
+  // (video, card and cutaway too) loses them: a shot with no settings of its own plays its scene's.
   for (const scene of story.scenes) {
     if (scene.cinematic) scene.cinematic = plainLook(scene.cinematic, report);
     noParticles(scene, true, report);
@@ -1013,4 +1013,4 @@ function finish(
 export const FESTIVAL_DATA = BASE_DATA;
 
 /** Bump when the finishing code changes in a way the data does not show. */
-export const FESTIVAL_CODE_VERSION = 10;
+export const FESTIVAL_CODE_VERSION = 11;

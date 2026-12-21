@@ -744,9 +744,9 @@ describe("The Festival Cut", () => {
     }
   });
 
-  it("plays every picture in its own colours and light: no grade, film stock, noir lighting, vignette or light shafts", () => {
+  it("plays every picture in its own colours and light: no grade, film stock, noir lighting, vignette, grain or light shafts", () => {
     // the user, Dec 2026: "remove all the noir lighting effects on festival version", "and any color grading",
-    // "remove vignette and light shafts"
+    // "remove vignette and light shafts"; 21 Dec 2026: "Remove grain too"
     const looks = (s: StoryLike) =>
       [...s.scenes.map((sc) => sc.cinematic), ...beats(s).map((b) => b.cinematic)].filter(Boolean) as Record<string, unknown>[];
     for (const look of looks(festival.story)) {
@@ -759,16 +759,16 @@ describe("The Festival Cut", () => {
       expect(f.cinematic?.colorGrade, f.id).toBeFalsy();
       expect(f.cinematic?.hitchcockLighting, f.id).toBeFalsy();
       expect(f.cinematic?.vignette, f.id).toBeFalsy();
+      expect(f.cinematic?.grain, f.id).toBeFalsy();
       if (f.cinematic?.lights?.length || f.cinematic?.lightSource) expect(f.cinematic?.volumetricShafts, f.id).toBe(false);
     }
-    // grain is texture and stays
-    expect(beats(festival.story).filter((b) => b.cinematic?.grain).length).toBeGreaterThan(800);
     // the Director's Export is the original: it keeps its grades, noir lighting, vignettes and shafts
     const exported = looks(exportCut.story);
     expect(exported.filter((look) => look.colorGrade).length).toBeGreaterThan(700);
     expect(exported.filter((look) => look.hitchcockLighting).length).toBeGreaterThan(100);
     expect(exported.filter((look) => look.vignette).length).toBeGreaterThan(700);
     expect(exported.filter((look) => look.volumetricShafts === true).length).toBeGreaterThan(100);
+    expect(exported.filter((look) => look.grain).length).toBeGreaterThan(100);
   });
 
   it("a Festival Cut saved before an update is rebuilt, not restored (switching to it, or reopening the app)", () => {
