@@ -35,3 +35,30 @@ Voices: only the two voices in the dialogue track, at its times, both speaking E
 
 Keep his face, hair and clothes exactly as in the reference. Nobody else is in the room; Vera stays off screen. No text anywhere. The camera stays still all through the shot. All movement is at natural, real-time speed, never sped up.
 ````
+
+## The take (20 Dec 2026)
+
+- **The generation:** `PN8lC4f4xFcNMuilIbCG` on flow `MMuM5HN80aDthhroxRJP` (node `vrELnC1PD3Up0WuOpavj`). It is 12.04 s,
+  1280x720, 24 fps, with sound, and cost 7,271 credits. It ran together with takes 2 and 4 and took about 7.5 minutes.
+  The raw take is kept as `takes/happywan-scene-6/s6-take3-b151-12s.mp4`: the film no longer holds it whole.
+- **What it shows:** one shot, no cuts. Ishida is against the bare east wall, with no window, turned three-quarters to the
+  left and looking off the left edge at Vera. His eyes are down at the start, then come up to her.
+- **Sound:** it kept the track's times exactly (every phrase at lag 0).
+- **The fault: Ishida says Vera's "No."** The user: "in first clip there he says veras line "no"". His mouth opens at
+  6.42–6.75 s, on her off-screen "No." (frame by frame: closed at 6.42, open 0.21 at 6.54, closed again by 6.75). The whole
+  take's lip check still read "in step" (r 0.76): `lips_by_shot.py` can't tell whose voice it is, so look with `--show`
+  wherever someone speaks off screen. HappyWan puts any voice in the track on the face it shows, whatever the prompt says.
+- **The fix: a cut to Vera, not a remake** (the user: "maybe it can just cut to her listening"). A remake with an
+  Ishida-only track (`s6-take3b-track.mp3`, node `7qsIs9Nd3Ky1zu9OvTo2`, about 7,300 credits) was set up and never run.
+  Instead nw_b151 is now three pieces:
+  - nw_b151, frames 0–148: take 3 frames 0–147. Ishida asks both questions; the cut comes 0.5 s after the second.
+  - nw_b151~fc1, frames 148–168 (0.83 s): Vera's close-up from take 1 (`s6/t1/take/take1.mp4` frames 253–272, the half
+    second before "I speak Japanese"). She listens for half a second, then her mouth opens once and she lowers her eyes.
+  - nw_b151~fc2, frames 168–275: take 3 frames 168–274. Ishida waits, then asks about Kanda, friends, work.
+  Her "No." (`ac_vox_73`) moved 7 frames later (`offsetMs` 6333 to 6625) so it starts as her mouth opens (frame 161 of the
+  shot); its subtitle moved with it (`textPatches` nw_b151). It ends just after the cut back, over Ishida's closed mouth.
+  Against the film's own mix: Ishida in step (r 0.70 and 0.84), Vera's mouth open from the frame the "No." starts.
+- **Installed** as `lipsync-ishida-and-vera-did-she-ever-speak-of-your-family-1` to `-3` (made by splicing take 1's 20
+  frames into take 3, then `install_run_clip.py --any` over the three pieces). The first install's
+  `lipsync-ishida-did-she-ever-speak-of-your-family-1` and `-2` were never on main and are gone. The old
+  `lipsync-ishida-did-she-mention-kanda-friends-there-work` is in `takes/scene-6-previous/`.

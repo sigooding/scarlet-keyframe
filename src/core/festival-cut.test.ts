@@ -579,13 +579,13 @@ describe("The Festival Cut", () => {
     // The lists are the pauses known when this test went in (docs/timeline-fits-video-plan.md, on the app's lengths):
     // a new one fails, so fit the shot to its take; a fixed one fails too, so take it off its list.
     const pastEnd = new Set([
-      "nw_b1008~fc1", "nw_b1099~fc1", "nw_b1131~fc1", "nw_b1301~fc1", "nw_b137~fc1", "nw_b1456~fc1", "nw_b1465~fc1",
-      "nw_b1469~fc1", "nw_b151~fc1", "nw_b157~fc1", "nw_b157~fc3", "nw_b1632~fc1", "nw_b1706~fc1", "nw_b1713~fc1", "nw_b1715~fc1",
+      "nw_b1008~fc1", "nw_b1099~fc1", "nw_b1131~fc1", "nw_b1301~fc1", "nw_b1456~fc1", "nw_b1465~fc1",
+      "nw_b1469~fc1", "nw_b157~fc1", "nw_b157~fc3", "nw_b1632~fc1", "nw_b1706~fc1", "nw_b1713~fc1", "nw_b1715~fc1",
       "nw_b1719~fc1", "nw_b200~fc1", "nw_b266", "nw_b298", "nw_b346", "nw_b386~fc1", "nw_b523~fc2", "nw_b622~fc1", "nw_b625~fc1",
       "nw_b629~fc1",     ]);
     const still = new Set([
-      "nw_b1008~fc1", "nw_b1099~fc1", "nw_b1131~fc1", "nw_b1131~fc3", "nw_b1226", "nw_b1301~fc1", "nw_b137~fc1",
-      "nw_b1444", "nw_b1465~fc1", "nw_b151~fc1", "nw_b157~fc1", "nw_b1632~fc1", "nw_b298", "nw_b346", "nw_b386~fc1", "nw_b523~fc2",
+      "nw_b1008~fc1", "nw_b1099~fc1", "nw_b1131~fc1", "nw_b1131~fc3", "nw_b1226", "nw_b1301~fc1",
+      "nw_b1444", "nw_b1465~fc1", "nw_b157~fc1", "nw_b1632~fc1", "nw_b298", "nw_b346", "nw_b386~fc1", "nw_b523~fc2",
       "nw_b605", "nw_b622~fc1", "nw_b629~fc1", "nw_b818", "nw_b847",
     ]);
     const facts = videoClips as Record<string, { bytes: number; fps: number; frames: number; lastMoving: number }>;

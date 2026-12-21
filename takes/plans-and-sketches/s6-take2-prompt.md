@@ -8,10 +8,9 @@ The plan and the pictures sent are on `s6-take2-sheet.jpg` beside this file; the
   It remakes the four shots of this stretch that broke the line (Ishida mirrored at b129~fc1; Vera with the window behind her at b137, b137~fc1, b137~fc2 and b141~fc1), and replaces the older takes there (`lipsync-ishida-and-vera-you-grew-up-here-3` to `-5`, `lipsync-vera-she-was-four-she-doesn-t-remember-him`, `ltx-passport-photo`, `lipsync-vera-she-gave-me-two`): never mix the new take with them.
 - **Pictures:** the empty room from the door, the two bare side walls (`west.jpg`, `east.jpg`) and the two cast heads.
 - **Track:** `shot-voice-track.ts nw_b129 ishida+vera <out> --to nw_b145`, cut at 39.0 s (39.03 s, −19.9 LUFS). Word times from a transcription of the track.
-- **On the flow:** ElevenLabs flow `MMuM5HN80aDthhroxRJP`, node `vkrtGi3J41T2lqUt1Cer` (`duration_secs` 39), wired and priced at
-  23,632 credits (estimate, 20 Dec 2026). Not run yet: take 2's run stopped because the workspace was out of credits (nothing
-  was charged). Once there are credits, run the node once (`creative_run_flow_nodes`), then review, fit and install it as
-  take 1 was.
+- **On the flow:** ElevenLabs flow `MMuM5HN80aDthhroxRJP`, node `vkrtGi3J41T2lqUt1Cer` (`duration_secs` 39), priced at
+  23,632 credits (estimate, 20 Dec 2026). Its first run stopped because the workspace was out of credits (nothing was
+  charged); the second timed out (below).
 
 Each `[picture: …]` or `[track: …]` is a reference part in the parts list (`image_reference` or `audio_reference`,
 with the node id of that file on the flow); the rest is text, as sent.
@@ -44,3 +43,11 @@ Voices: only the two voices in the dialogue track, at its times, both speaking E
 
 Keep both faces, hair and clothes exactly as in the references. Nobody else is in the room. No text anywhere: the form's printing is too small to read. The camera stays still in every shot. All movement is at natural, real-time speed, never sped up.
 ````
+
+## The run (20 Dec 2026)
+
+- **It timed out** at 39 s ("Timed out while processing"). Whether it was charged isn't known: the connector can't read
+  the account's usage. A long HappyWan take can time out: take 1 (38 s) finished, this one (39 s) didn't.
+- **So it was split in two** at its middle cut, where Ishida hands over to Vera: take 2a (shots 1–3, nw_b129 to
+  nw_b129~fc2, 23 s) and take 2b (shots 4–6, nw_b137 to nw_b141~fc1, 17 s), with the same shots and words, each track
+  leaving out the voice of whoever is off screen. Both are in the film: `s6-take2a-prompt.md` and `s6-take2b-prompt.md`.
