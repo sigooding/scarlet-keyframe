@@ -23,7 +23,8 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 | [`happywan-batch/`](#happywan-batch) | 2 | 37.5 MB | 12 Dec 2026 | HappyWan takes from the 12 Dec 2026 batch that the film doesn't hold whole. The other six are in the film whole, so they aren't kept twice. |
 | [`happywan-scene-1/`](#happywan-scene-1) | 3 | 37.0 MB | 15 Dec 2026 | The scene 1 redo's HappyWan takes (the opening street, made from a map of the lane, its two views and the cast heads) that the film doesn't hold whole. Takes 1, 2 and 7 are in the film whole. |
 | [`scene-1-previous/`](#scene-1-previous) | 12 | 41.8 MB | Nov 2026 | Scene 1's earlier clips, taken out of the film when the redo's takes replaced them (13 and 15 Dec 2026). |
-| [`happywan-run/`](#happywan-run) | 1 | 33.7 MB | 21 Dec 2026 | Vera's run in the Bad Guy song (`nw_song_b6`-`nw_song_b19`): the HappyWan takes the film doesn't hold whole. |
+| [`happywan-run/`](#happywan-run) | 2 | 37.7 MB | 21 Dec 2026 | Vera's run in the Bad Guy song (`nw_song_b6`-`nw_song_b19`): the HappyWan takes the film doesn't hold whole, and the source A2 was extended from. Take A1 (b6-b12) is in the film whole. |
+| [`run-previous/`](#run-previous) | 1 | 4.2 MB | 25 Nov 2026 | Vera's run's earlier clips, taken out of the film when the HappyWan takes replaced them (21 Dec 2026). |
 | [`happywan-scene-6/`](#happywan-scene-6) | 2 | 22.7 MB | 20 Dec 2026 | The scene 6 remake's HappyWan takes (the empty interview room, its two bare side walls and the cast heads) that the film doesn't hold whole: takes 2b and 3. Takes 1, 2a, 4 and 5 are in the film whole. |
 | [`scene-6-previous/`](#scene-6-previous) | 13 | 24.9 MB | Nov to 12 Dec 2026 | Scene 6's earlier clips of nw_b119–nw_b151, taken out of the film when the remake's takes 1, 2a, 2b and 3 replaced them (20 Dec 2026). |
 | [`happywan-inn/`](#happywan-inn) | 3 | 60.7 MB | 12 Dec 2026 | The roadside inn's HappyWan takes, made from the empty rooms and the cast (Route 2), that the film doesn't hold whole. The inn's other takes are in the film whole, so they aren't kept twice. |
@@ -107,8 +108,18 @@ HappyWan (`happy-wan`, 720p) takes of Vera's run in the Bad Guy song, `nw_song_b
 
 | File | Length | Size | Picture | Sound | Why kept | Looks like |
 |---|---:|---:|---|---|---|---|
-| [`run-takeB-b14-b18-25s.mp4`](happywan-run/run-takeB-b14-b18-25s.mp4) | 25.0 s | 33.7 MB | 1280×720 | yes | waiting: the extension of A1 remakes the same five shots | not in the film yet |
+| [`run-takeB-b14-b18-25s.mp4`](happywan-run/run-takeB-b14-b18-25s.mp4) | 25.0 s | 35.3 MB | 1280×720 | yes | waiting: the extension of A1 remakes the same five shots | not in the film yet |
 | ↳ | | | | | Take B (15,148 credits): the car, the vending machine, the crossing chime, on red, the shoe left in the puddle; cuts exactly at 5, 10, 15 and 20 s. Good: the car, the red signal, the crossing on red. Wrong: two Veras at once by the vending machine (6.5 s) in a long-sleeved coat, and both shoes gone after the shoe shot (22.1 s). | |
+| [`run-takeA1-tail-2.5s.mp4`](happywan-run/run-takeA1-tail-2.5s.mp4) | 2.5 s | 2.4 MB | 1280×720 | yes | the source take A2 was extended from (HappyWan Extend) | the last 2.5 s of take A1, which the film holds whole (`bad-guy-run-a1-7`) |
+| ↳ | | | | | Take A1 (21,208 credits, 35 s, `nw_song_b6`-`nw_song_b12`) landed in 22 minutes, the first 35 s take to finish; it is in the film whole as `bad-guy-run-a1-1` to `-7`, on its own cuts (4.79, 9.83, 14.83, 19.83, 24.75 and 29.71 s), so it isn't kept twice. This is its stretch from 32.5 s (frame 780) to the end: her face in the lamp light at the lamp post, pushing off, running past the lens. A2 got only these seconds, because Extend bills the source too. | |
+
+## run-previous
+
+Vera's run's clips from before the HappyWan takes, as the film played them. Take A1 replaced `she-runs.mp4` on 21 Dec 2026 (`nw_song_b7` is now `bad-guy-run-a1-2`, the low follow shot behind her).
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`she-runs.mp4`](run-previous/she-runs.mp4) | 5.0 s | 4.2 MB | 1920×1080 | no | replaced (`nw_song_b7`), 21 Dec 2026, by take A1 | A side-on shot of her running across the street, made with an older model (Nov 2026). |
 
 ## happywan-scene-6
 
