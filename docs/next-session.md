@@ -83,8 +83,8 @@ wins over anything older), then this page. Everything below is merged to `main`.
   "and happywan edit when mistakes arise"). Extend (`happy-wan-extend-video`) continues a take; Edit (`happy-wan-edit-video`)
   re-renders a take with a change written in words, at the same length: try it on a take's mistake before a remake.
   See "To try next" in `happywan-video`.
-- **No light or particle effects in the Festival Cut** (21 Dec 2026): no lamp glows, flares, fog, rain on the lens,
-  dark wash, or drawn rain, dust or smoke; grain stays (CLAUDE.md, "No grade, noir lighting…").
+- **No light or particle effects, and no grain, in the Festival Cut** (21 Dec 2026): no lamp glows, flares, fog,
+  rain on the lens, dark wash, drawn rain, dust or smoke, and no grain (CLAUDE.md, "No grade, noir lighting…").
 - **Credits:** the ElevenLabs connector cannot read the balance ("requires additional permissions"); ask the user.
   Prices: HappyWan ~606 credits a second (a 14 s take ≈ 8,500); a grey-box guide video is billed for its own length
   too. Price with `estimate_only` first; never call a generation again to retry.
