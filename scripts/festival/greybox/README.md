@@ -7,6 +7,14 @@ when we use it". Every place in the film is a grey-box set in this folder, and t
 `world.js` (Tokyo, 25 sets in one city, true north up) and `boso.js` (the coast, the highway and the roadside inn).
 **`scenes.md` says which set each scene is in**, and which five places have no set yet.
 
+**What it is for** (the user, 21 Dec 2026, on Vera's run: "the 3d is just to create a uniform video having full 3d
+city helps i think"): one city that every take agrees with, so takes made apart cut together as one film. The same
+streets, the same side of the street, the same direction of travel, the same landmarks in the same places, whichever
+take a shot comes from. It is a reference for consistency, not a picture: rough blocks in the right places are enough.
+Don't polish it past that (the user, the same evening: "the run in 3d doesnt need to be perfect - we already producing
+the vodeo for that anyway"): fix what would mislead a prompt (a side, a direction, a prop in the wrong place), and once
+a take of a place exists, the take is the better reference.
+
 - **Setup in a new session:** `npm install` here (three 0.187.0). A render is
   `node render.cjs <job> <outDir> <frames> '<set>.html?w=1280&h=720'` (headless Chromium; the whole Tokyo map loads in
   about 7 s, a frame takes about a second). To look around: `node serve.cjs <set>-view.html <port>` (`world-view.html`
@@ -114,7 +122,7 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   north-east with the muted CRT (the samurai film). Centre: the wooden desk rotated 90° to 0.90 x 1.80 m with its
   long axis **north-south** (narrow panelled end facing south, 3-drawer wooden pedestal on Jack's right/NE); the
   double-sided green banker's lamp sits on **Jack's left** (SW) and the black rotary phone on **Jack's right**
-  (NW). **Two chairs along the two long sides of the desk, facing each other**: CHAIR 1, Vera's, on the west side
+  (the north end, just east of the centre line, as in 164 and 415). **Two chairs along the two long sides of the desk, facing each other**: CHAIR 1, Vera's, on the west side
   facing east; CHAIR 2, Jack's, on the east side facing west; brown leather, the only chairs in the room — the
   sofa with its blanket is separate, along the east wall. West wall: the north-hinged frosted "JACK" door (swings
   inward against the north wall), the light switch and the lit sidelight, with the wet landing and the stairs outside.
@@ -125,6 +133,17 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   `s21-main` (day, two coffees). Each frame writes its labels', cameras', figures' and paths' pixel positions
   beside it as JSON (`GB.meta()`); `office-sheets.py` assembles them into `takes/greybox-guides/office-plan.jpg`,
   `office-views.jpg`, `office-blocking.jpg`, `office-shots.jpg` and `office-over-night|day.jpg`.
+  **Checked against the film (21 Dec 2026**, the user: "hows jacks office look in 3d? matching the pics"):
+  `takes/greybox-guides/office-check.jpg` puts seven of the film's office pictures (the empty set, 164, 417, 415,
+  249, 271, 21-00) beside the same view in the set (made with `check-sheet.py`). The layout matches every one. Where the
+  pictures disagree or differ: the door is frosted glass with JACK in 417, 435 and 193 but a plain door standing open
+  in the empty set, 164 and 189 (the set keeps the JACK door); the pictures' sidelight is frosted, the set's clear with
+  rain; 271 (day) has a bigger window with the blinds up, a white and teal train, no lamp and the phone on the
+  cupboard. **The sofa stays** (the user: "probably better without sofa - not really room for it is there", then "or
+  add it it up to you"): it is in nearly every office picture (164, 249, 271, 21-00, 189, 435) and in both empty-set
+  references, it carries "he sleeps here" in s21, and the plan has it clear of Jack's chair by about half a metre.
+  Taking it out of the set alone would make the set disagree with the pictures it exists to match. The phone's place
+  was written as "NW"; it is the north end, just east of the centre line (fixed in the comments and the plan's label).
 - `kaneko.js` + `kaneko.html`: **Kaneko's noodle bar and storeroom, The Hive (ground floor)** (scenes 16, 17, 19,
   20, 25, 55, 56, 57, 58, 60, 68, 69, 84 and the raid in s86 / `nw_song_raid_03`–`09`; excludes the s100 new
   brick-arch epilogue). Built on 17 Dec 2026 from `public/film/img/sheets/hive-counter.jpg`, `hive-storeroom.jpg`,
@@ -301,6 +320,16 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
     (`camDef`, 30 mm, 0.46 m up at `(1.2, -6.3)`, looking east down Station Ave), Vera running east at `(5.6, -7.0)`
     just past the hotel door. `node render.cjs shots R 8 'run.html?w=1280&h=720'` renders it
     (`takes/greybox-guides/run-follow-b7.jpg`); the old shots stay 0–7.
+    Shots 9–22 (added 21 Dec 2026, the user: "i just meant review the rooms to the images"): the cameras of the run's
+    takes, each with its own `camDef`: 9–16 are take A's T1–T8 (`nw_song_b6`–`b13`), 17 is T9 (the car, from the 45 s
+    take), 18–22 are take B's B1–B5 (`b14`–`b18`: the car, VM-1, the chime corner, on red, the shoe). Rendered beside
+    their boards in `takes/greybox-guides/run-take-a-check.jpg` and `run-take-b-check.jpg`. No geometry changed: the set
+    already agreed with the boards; where boards disagree with each other (b6's railway along the street) it follows
+    b9 and the take prompts say so.
+    Two cameras moved the same day (the user: "you can change it if need be - if flaws?"): T5 (b10) stood too close
+    to her head, and B5 (b18) was V6's camera looking north, with her coming toward it barefoot before the shoe; it now
+    looks south along the SE kerb from the gutter, the shoe in front and her past it, as 73-15 does. Panels redone on
+    both check sheets.
   - `run-sheets.py` builds `takes/greybox-guides/run-{plan,views,blocking,shots,over,audit}.jpg` (14 OK, 6 MINOR,
     3 DRIFT, 1 NOTE across 24 audited stills/sheet) plus 11 clean 1920×1080 single-camera guides
     (`run-V{1,2,3,6,7,8,9,10,12}-*.jpg` and `run-V5-crossing-{red,green}.jpg`). `run-plan.jpg` (1931×1691) is

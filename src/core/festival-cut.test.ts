@@ -193,10 +193,30 @@ describe("The Festival Cut", () => {
     }
     const removed = new Set(data.removeClips ?? []);
     const mine = new Map((festival.audioClips ?? []).map((c) => [c.id, c]));
+    // An effect may go only where a take's own sound replaces it (the user, 21 Dec 2026, on Vera's run: "keep the sounds
+    // in the video as they are realistic and then just have music over top"): a festival effect made from the take
+    // (/film/sfx/festival/) plays across all of its time on the festival's clock.
+    const shotStart = new Map<string, number>();
+    let clock = 0;
+    for (const f of buildKeyframes(festival.story)) {
+      if (!shotStart.has(String(f.beat.id))) shotStart.set(String(f.beat.id), clock);
+      clock += (played(f) / 24) * 1000;
+    }
+    const takeSoundCovers = (clip: { anchorId: string; offsetMs: number; durationMs: number }): boolean => {
+      const from = (shotStart.get(clip.anchorId) ?? NaN) + clip.offsetMs;
+      const to = from + clip.durationMs;
+      return (festival.audioClips ?? []).some((c) => {
+        if (!c.id.startsWith("fc_") || c.lane !== "sfx" || !c.src.startsWith("/film/sfx/festival/")) return false;
+        const at = (shotStart.get(c.anchorId) ?? NaN) + c.offsetMs;
+        return at <= from + 1 && at + c.durationMs >= to - 1;
+      });
+    };
     for (const clip of exportCut.audioClips ?? []) {
       if (removed.has(clip.id)) {
-        // only ambience, or a line cut on purpose: a voice may go only with its subtitle (removeCaptions on its shot)
+        // only ambience, a line cut on purpose (a voice may go only with its subtitle: removeCaptions on its shot), or an
+        // effect a take's own sound replaces
         if (clip.lane === "voice") expect(data.removeCaptions?.[clip.anchorId]?.length ?? 0, clip.id).toBeGreaterThan(0);
+        else if (clip.lane === "sfx") expect(takeSoundCovers(clip), `${clip.id}: a take's own sound plays across it`).toBe(true);
         else expect(clip.lane, clip.id).toBe("ambience");
         expect(mine.has(clip.id)).toBe(false);
         continue;

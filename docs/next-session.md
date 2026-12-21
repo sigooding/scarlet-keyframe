@@ -1,4 +1,4 @@
-# Next session: start here (handoff, 16 Dec 2026; scene 6, the Festival Cut's look and the 3D world map updated 21 Dec 2026)
+# Next session: start here (handoff, 16 Dec 2026; scene 6, the Festival Cut's look, the 3D world map and Vera's run updated 21 Dec 2026)
 
 The long session of 12–16 Dec 2026 ended here; the user starts a new one to save credits. Read `CLAUDE.md` first (it
 wins over anything older), then this page. Everything below is merged to `main`.
@@ -74,15 +74,15 @@ wins over anything older), then this page. Everything below is merged to `main`.
 5. **Empty sets** for the 12 most-talked places (Route 2 needs them; `public/film/img/sets/README.md` lists what
    exists and what is still to make). Make them from the 3D world map's views (the layout) and the film's boards
    (the look), as the empty bar was.
-6. **Vera's run, `nw_song_b6`–`nw_song_b14`, as ONE 45 s take: built, waiting for credits.** It began as the
-   user's idea for b7 (21 Dec 2026: a low-angle handheld follow shot behind her, heels slipping on the wet sidewalk),
-   then: "use some creativity with it you make the camera choices" and "maybe a 45second vid because more
-   consitant". Nine 5 s shots, one camera each; shot 2 is their follow shot. It is set up on the ElevenLabs flow
-   `cB26AsKFjJ0Yo9lHXAdc`, node `bLnNS6L3MMKogPLUk5UX` (references wired, prompt set, priced at 27,267 credits);
-   the run was refused because the workspace is out of credits. When the user adds credits, run that node once
-   (`creative_run_flow_nodes`), then review, send and install it as `takes/plans-and-sketches/bad-guy-run45-prompt.md`
-   says ("After the take"). It replaces `festival/she-runs.mp4` (b7) and `festival/car-passes.mp4` (b14). The rest of
-   the run (b15–b18, 20 s) could then be HappyWan Extend from it.
+6. **Vera's run, `nw_song_b6`–`nw_song_b19`: done (21 Dec 2026).** The 45 s take and a 40 s take timed out, so
+   (the user: "no do at least 35 sec each do one first then use extend") take A1 (35 s, b6–b12) was made fresh and
+   take A2 (35 s, b13–b19) by HappyWan Extend from A1's last 2.5 s. A2's shot 7 (b19) plays a HappyWan Edit that bares
+   her right foot after the lost shoe. The run plays the takes' own sound with the song over it (the user: "perfect").
+   The old clips are in `takes/run-previous/`; take B (b14–b18) is kept as an alternate in `takes/happywan-run/`. All
+   of it: `takes/plans-and-sketches/bad-guy-run45-prompt.md`.
+7. **Next: the act's last scenes with Jack (`nw_song_b20` on), "In the Mood for Love" style camera shots** (the user,
+   21 Dec 2026). Plan them from the run set and the takes' last frames (the road under the railway), show the sheet,
+   then make them.
 
 ## Things to know
 
