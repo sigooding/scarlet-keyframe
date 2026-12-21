@@ -1,11 +1,11 @@
 ---
 name: kling-video
-description: Turn a Nobody's Witness / Scarlet Keyframe still into a real-motion clip with Kling (Kling 4, Kling 3 Pro, Kling 2.6 Pro), Gemini Omni Flash or LTX 2 Fast (long takes) through the ElevenLabs connector, and lay it over its Festival Cut shot - for shots without characters, action beats, or a single still brought alive. For dialogue and talking shots use HappyWan (happywan-video/SKILL.md) - the main method since Dec 2026, which replaces MiniMax H3 as the default for exchanges. Use this whenever the user wants a shot "alive", "in video", moving or animated, image-to-video, the Hive escape or another action sequence as video, or asks about Kling, video tests, video prompting or a clip's own sound, even if they never name Kling.
+description: Scripts and history for the motion clips already in the Nobody's Witness / Scarlet Keyframe Festival Cut, made with other models before HappyWan became the only video model. Not a way to make new video: every new take, with or without characters, is HappyWan (happywan-video). Use this skill for its scripts - shot-info.ts (a shot's frames, picture, neighbours and same-picture run: step 1 of any take), install_run_clip.py (--any lays one take over a run of shots), install_motion_clip.py, install_transition_clip.py, lock_camera.py - or to look up how an old clip in the film was made.
 ---
 
-# Kling video for the Festival Cut
+# Kling, Gemini and LTX clips: history and scripts
 
-**When to use this skill (Dec 2026):** for **shots without characters** (a street, a room, a prop, a car, a light) and **action beats** — motion from a still. **Dialogue and any scene with people talking goes to HappyWan** (`.claude/skills/happywan-video/SKILL.md`, the main method since Dec 2026): HappyWan with Route 2 references makes one take of the whole exchange with lip sync and cuts. MiniMax H3, HeyGen etc. remain fallbacks for lip sync (see `whole-shot-lipsync/SKILL.md`). This skill's model notes, prices and installer are current for motion clips.
+**History and scripts only (21 Dec 2026).** HappyWan is the only video model, with no fallbacks (the user, 21 Dec 2026: "the skill should only list happywan", "MiniMax H3, HeyGen are no longer fallbacks"): make every new take, with or without characters, by `.claude/skills/happywan-video/SKILL.md`. Nothing below is for a new clip. The scripts are still used by HappyWan's workflow: `scripts/shot-info.ts` (step 1 of any take), `install_run_clip.py` (`--any` lays a take over a run of shots), `install_motion_clip.py`, `install_transition_clip.py` and `lock_camera.py`. The notes below record how the Kling, Gemini and LTX clips still in the film were made.
 
 ## What the tests showed
 

@@ -9,8 +9,9 @@ The user, 4 Dec 2026: "i think changing timeline to fit video might be better", 
   by default (trim to last moving frame, `retimeShots` or the cut's `to`, `lCuts` for a line the shorter shot would chop,
   re-pin); `--hold` keeps the old padded way. Helper: `scripts/festival/fit_take.py`. The fit-to-take line scripts moved
   to `scripts/festival/fit-to-take/`.
-- **HappyWan (Route 2) is now the main video method** (the user, 14 Dec 2026: "i want happywan mainly used"); MiniMax H3
-  and HeyGen Avatar 6 Turbo are fallbacks. See `.claude/skills/happywan-video/SKILL.md` and `CLAUDE.md`.
+- **HappyWan (Route 2) is the only video method** (the user, 14 Dec 2026: "i want happywan mainly used"; 21 Dec 2026:
+  "the skill should only list happywan", "MiniMax H3, HeyGen are no longer fallbacks"). See
+  `.claude/skills/happywan-video/SKILL.md` and `CLAUDE.md`.
 - Items 9 (`sameRun` across scene boundaries) and 10 (`videoTakes` ledger) are not built yet.
 - The group D takes and the same-picture takes were made with MiniMax H3 and are waiting for the user's review.
 

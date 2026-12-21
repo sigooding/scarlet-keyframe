@@ -1,4 +1,4 @@
-# Next session: start here (handoff, 16 Dec 2026; scene 6 updated 21 Dec 2026)
+# Next session: start here (handoff, 16 Dec 2026; scene 6 and the Festival Cut's look updated 21 Dec 2026)
 
 The long session of 12–16 Dec 2026 ended here; the user starts a new one to save credits. Read `CLAUDE.md` first (it
 wins over anything older), then this page. Everything below is merged to `main`.
@@ -60,10 +60,12 @@ wins over anything older), then this page. Everything below is merged to `main`.
      ("When did you last see her?" to "Normal."). Mara's photo went in as its own reference
      (`public/film/img/props/mara-passport-photo.jpg`) and came out right first time. b147 and b148 had no subtitles
      in either cut; the Festival Cut now has them (`textPatches`).
+   - **b176 (21 Dec 2026):** the rain on the frosted window is an LTX 2 Fast clip (10 s, 2,424 credits), Ishida's
+     "Go home, Miss Voss…" playing over it off screen. LTX pushed in about 5% over its first 1.6 s, so the film
+     starts the take at 1.58 s (`takes/plans-and-sketches/s6-b176-prompt.md`).
    - **Left:** scene 6's remaining stills are nw_b157, ~fc2 and ~fc4 (one picture, `157-the-shootings-in-kanda.jpg`,
-     in three pieces around Vera's two lip syncs), nw_b173 (21 s, `61-in-japanese.jpg`), nw_b176
-     (`409-rain-on-the-frosted-window.jpg`), nw_b179 (`62-the-card.jpg`), nw_b184 and nw_b185 (`326-no-trace.jpg`,
-     `327-the-inside-pocket.jpg`). On the flow, take 3b's node `7qsIs9Nd3Ky1zu9OvTo2` (never run) and its track
+     in three pieces around Vera's two lip syncs), nw_b173 (21 s, `61-in-japanese.jpg`), nw_b179 (`62-the-card.jpg`),
+     nw_b184 and nw_b185 (`326-no-trace.jpg`, `327-the-inside-pocket.jpg`). On the flow, take 3b's node `7qsIs9Nd3Ky1zu9OvTo2` (never run) and its track
      node `RJnxJpaoAo7SCxHBHxcA` are still there; delete them or leave them.
    - **Watch for when fitting:** a line that ends a frame or two past the take's cut is refused by `retimeShots`
      until it is in `lCuts` (take 1's Ishida line at b122 was); the installer then lays every later piece late.
@@ -74,6 +76,11 @@ wins over anything older), then this page. Everything below is merged to `main`.
 
 ## Things to know
 
+- **Video is HappyWan only** (the user, 21 Dec 2026: "the skill should only list happywan", "MiniMax H3, HeyGen are
+  no longer fallbacks"): every new take, with or without characters, by `.claude/skills/happywan-video/SKILL.md`. The
+  `kling-video`, `whole-shot-lipsync` and `seedance-video` folders are kept for their scripts and as history.
+- **No light or particle effects in the Festival Cut** (21 Dec 2026): no lamp glows, flares, fog, rain on the lens,
+  dark wash, or drawn rain, dust or smoke; grain stays (CLAUDE.md, "No grade, noir lighting…").
 - **Credits:** the ElevenLabs connector cannot read the balance ("requires additional permissions"); ask the user.
   Prices: HappyWan ~606 credits a second (a 14 s take ≈ 8,500); a grey-box guide video is billed for its own length
   too. Price with `estimate_only` first; never call a generation again to retry.

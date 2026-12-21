@@ -1,17 +1,18 @@
 ---
 name: whole-shot-lipsync
-description: Make dialogue video for a Nobody's Witness / Scarlet Keyframe shot or exchange with HappyWan - the main method (see happywan-video) - or with the fallback talking-head models (HeyGen Avatar 6 / 6 Turbo, MiniMax H3, Aurora / OmniHuman) from one picture and one voice track. Covers building the voice track, the 2-3 shots of a speaker, pauses and timing, sync, installing a take and fitting the timeline to it. Use this whenever the user asks for lip sync, a talking shot, a character speaking on camera, any of those model names, "make them talk", or asks about silence, timing or sync in a shot, even if the user never says "whole shot".
+description: The dialogue toolkit behind every HappyWan take for Nobody's Witness / Scarlet Keyframe (HappyWan is the only video model; see happywan-video): building the voice track, the 2-3 shots of a speaker, pauses and timing, checking lips and sync, installing a take and fitting the timeline and the lines to it. Use this whenever a take needs its voice track built, its lips or sound checked, its lines fitted or its install, or the user asks about lip sync, a talking shot, "make them talk", silence, timing or sync in a shot, even if the user never says "whole shot".
 ---
 
 # Lip sync for the Festival Cut
 
-**The main method is HappyWan with Route 2 references: read `.claude/skills/happywan-video/SKILL.md` first and use it.** It is the user's method since Dec 2026 ("the whole movie will be done using this video technique… we'll do a scene at a time"): one `happy-wan` take covers the whole exchange (several shots, several people, cuts where the prompt says), from the empty sets and the cast heads plus one voice track.
+**HappyWan with Route 2 references is the only video model: read `.claude/skills/happywan-video/SKILL.md` first and use it.** There are no fallbacks (the user, 21 Dec 2026: "the skill should only list happywan", "MiniMax H3, HeyGen are no longer fallbacks"). It is the user's method since Dec 2026 ("the whole movie will be done using this video technique… we'll do a scene at a time"): one `happy-wan` take covers the whole exchange (several shots, several people, cuts where the prompt says), from the empty sets and the cast heads plus one voice track.
 
-This skill covers the rest:
-- **the voice track** every lip-sync model is driven by (`shot-voice-track.ts`): the actors' own lines at their film times, room tone in the gaps;
-- **the fallback talking-head models** (HeyGen Avatar 6 Turbo, MiniMax H3, Aurora, OmniHuman): one picture + one track, no cuts, for a single close face, a head too small for HappyWan or a shot that needs no exchange. Use them only when HappyWan is not possible;
+This skill covers the tools around a take:
+- **the voice track** every take is driven by (`shot-voice-track.ts`): the actors' own lines at their film times, room tone in the gaps;
 - **checking lips, sound and timing**;
-- **installing** any lip-sync take (HappyWan's included) and **fitting the timeline to it**.
+- **installing** a take and **fitting the timeline to it**.
+
+The talking-head models used before HappyWan are history, not fallbacks: their table, scores and methods are in `history/nov-2026.md`. Findings first measured on them are kept here where they hold for any take.
 
 ## The rule: the track decides the timing, the take decides the length
 
@@ -41,32 +42,13 @@ npx vite-node .claude/skills/whole-shot-lipsync/scripts/shot-voice-track.ts <bea
 - **Joining two trims of one track:** pass the file to ffmpeg twice (`-i T -i T`). One input fed to two trims came out 3.7 s long.
 - **Give the model the track as an https URL.** The ElevenLabs connector takes files by URL (`creative_attach_reference_file`). Copy just the mp3 (not its `.json`) into `lipsync-audio/`, commit, push, and attach `https://raw.githubusercontent.com/<owner>/<repo>/<commit-sha>/lipsync-audio/<file>.mp3`. Delete the folder again before the PR is merged.
 
-## Which model: HappyWan first, the rest are fallbacks
+## The model: HappyWan only
 
-| Model | Pictures + track | Cuts | Price (credits a second) | Verdict |
-|---|---|---|---|---|
-| **`happy-wan` (720p)** | several pictures (`reference_images`, up to 50) + track (`reference_audios`, up to 10) | **yes, timed in the prompt** | **about 606** (14 s = 8,483) | **The main method since Dec 2026: use it first, for every dialogue exchange or scene.** Takes up to 45 s (the model's maximum). See `happywan-video`. |
-| `heygen-avatar6-turbo` (1080p) | 1 (`image`) + track | no | about 303 | **Fallback** for one close face, one shot, no cuts: best quality of the single-picture models (the user scored it 10/10) and the cheapest. Refused Ishida's scene 80 face (ToS); refusals aren't charged. Don't resend a picture it refused; use Aurora 2.0. |
-| `minimax-h3` (768p) | several (`reference_images`) + track (`reference_audios`), not with start/end frames | yes, on time | about 364 | **Fallback** (was the Dec 2026 default before HappyWan): works for shots without characters too. Tests: scene 4 voicemail scored 10/10 ("10/10 for the price… that's the one from now on" — since superseded by HappyWan). Up to 15 s a take. |
-| `minimax-h3-max` | no references (start frame only) | no | about 364 at 768p; 13 s = 4,726 | Fallback: faithful to the still, a bit pixelated. Max lip-sync variant needs ≥5 s audio, one face, no prompt. |
-| `creatify-aurora` / `aurora-2.0` (720p) | 1 + track | no | about 848 / about 640 | Aurora's look was rated well, but it moves every face to the one voice: single-face pictures only. Aurora 2.0 took the face HeyGen refused. |
-| `bytedance-omnihuman-v1.5` (1080p) | 1 + track | no | about 970 | Strong quality (user 9/10), slow (~6 min), 3.2× Turbo's price. |
-| `bytedance-seedance-v2.5` / `-flash` | up to 10 + track | yes (within ~0.5 s) | about 2,800 / about 1,830 | Only if the user asks (see `seedance-video`). Flash made scene 70's exchange. |
-| `minimax-h3-max-lipsync`, `veed-fabric-1-fast` (1,212, 720p only) | 1 + track | no | about 970 / 1,212 | Untested. |
+`happy-wan` (720p): several pictures (`reference_images`, up to 50) plus the track (`reference_audios`, up to 10); it cuts where the prompt says; about 606 credits a second (14 s = 8,483); up to 45 s a take (the model's maximum). See `happywan-video`.
 
-Prices are `estimate_only` figures from Nov–Dec 2026. Price every take first with `estimate_only` (it's free). **One take per exchange or shot; never call a generation a second time to retry** (it charges again). When testing models, give each a different shot/scene so every take can go into the film (the user's rule). The old model tables and scores are in `history/nov-2026.md`.
+Price every take first with `estimate_only` (it's free). **One take per exchange or shot; never call a generation a second time to retry** (it charges again).
 
-**HeyGen Avatar 6 Turbo, the fallback path** (the user's pick from Nov 2026; still the best single-picture quality):
-1. **Track:** the speaker's lines at their film times with room tone in the gaps (the track script's default).
-2. **Prompt:** the performance, plus at most one clear gesture timed in clip seconds ("at about 5 seconds she glances down at the table, then back up"). HeyGen sends the prompt as a motion prompt; the track decides the words and timing. One cue per clip for a clear gesture; check it with `.claude/skills/whole-shot-lipsync/scripts/cue_check.py` or by eye.
-3. **Speaker not in the picture:** cut to their close-up for the line, and let the shot's own picture or clip play before it.
-4. **Breath:** build the track and the cut to hold about half a second after the line (see "A breath after the line").
-5. **Check:** `mouth_check.py` ratio ≥5, lips starting and stopping with the voice; `cue_check.py` for the gesture.
-6. **Score used to decide:** 10/10 for a single close face; a take is about 303 credits a second.
-
-**Two people talking in one picture (HeyGen, fallback):** one clip works (tested Nov 2026 on s20 b498: "Prove it.", 7.7 s, 2,424 credits). Track: both speakers' lines mixed (above). Prompt: who speaks first, by position and look, and when the other answers ("First the man standing on the right speaks… Then, at about 5 seconds, the young woman sitting on the left answers him. Whoever is not speaking listens with their mouth closed."). Result: each face moved its lips only during its own lines. Caveats: HeyGen re-posed Jack at the start (frame 0 isn't the still); a man and a woman may be matched by voice automatically, so two men or two women are untested. Name the clip `lipsync-<a>-and-<b>-<words>` so the sync guard records both speakers; crop and enlarge each face to measure it. With HappyWan this case is simply one shot of the take's prompt ("both faces in frame, Jack says … then Mara says …").
-
-**Longer than one take (over 45 s):** with HappyWan, split the exchange into takes of up to 45 s at a pause where the speaker changes (or one shot per take); make each take from its own `--from` to `--cut-to` frames (the track script's `--from`/`--to`), and install each with `install_clip.py`. With the fallback models, cut the shot into blocks of ≤15 s and put each block in as a cut over its frames. Make each join change framing: two joins with the same close-up on both sides make the face jump.
+**Longer than one take (over 45 s):** with HappyWan, split the exchange into takes of up to 45 s at a pause where the speaker changes (or one shot per take); make each take from its own `--from` to `--cut-to` frames (the track script's `--from`/`--to`), and install each with `install_clip.py`. Make each join change framing: two joins with the same close-up on both sides make the face jump.
 
 ## Steps (HappyWan, one exchange)
 
@@ -94,8 +76,8 @@ Then: `happywan-video/SKILL.md` ("The method at a glance") for the track, the pr
 - **Lips:** `.claude/skills/whole-shot-lipsync/scripts/mouth_check.py` (setup in its header) should give a ratio of 5 or more, lips starting and stopping with the voice. In a room-tone track the lag figure reads wrong (room tone reads as constant voice), so compare `lips_move_s` with the phrase times. `lips_by_shot.py` plots lips per shot on a long take.
 - **Sound against the track:** `.claude/skills/whole-shot-lipsync/scripts/sync_check.py <take.mp4> <track.mp3>` slides a 0.8 s window over every voiced stretch; 0 ms on every window of a good take and lists the windows that don't match. A window that only matches at an offset is a line the model said late or early; a room-tone bed makes silencedetect useless, so use this script.
 - **A HappyWan take's own sound moves the lines** (0–3.1 s). The film's lines are fitted to the take afterwards (`scripts/festival/fit-to-take/`): the film plays the take muted over its own voice files, so each line must sit where the take says it. Only the gaps are changed, never a word.
-- **The kiss test (does silence time the lips?):** yes — in eight measured HeyGen clips the lips moved 9–42× more during the lines than in silence; room tone worked as well (40×). Room tone doesn't move the mouth.
-- **A line can be late in a MiniMax take** (batch five, Dec 2026): the lips follow the take's own sound, so trim that many whole frames off the take's head before installing, when every line is late by the same amount; else fit the line as an L-cut.
+- **The kiss test:** the mouth rests in the track's silences and room tone (a `mouth_check.py` ratio of 5 or more). Measured on the Nov 2026 clips: the lips moved 9–42× more during the lines than in silence, 40× against room tone (`history/nov-2026.md`).
+- **A line can be late in a take** (first seen in Dec 2026): the lips follow the take's own sound, so fit the line to the lips (`scripts/festival/fit-to-take/`); when every line is late by the same amount, trimming that many whole frames off the take's head also works.
 - **Sync guard:** `lipsync-timings.ts --write <clip>` records each clip's line timing in `lipSyncTimings`; the festival test fails if a line moves by more than a frame. `--check` lists drift. Never re-record a timing to make the test pass if the lips are actually off: put the line back, or remake the take.
 
 ## Installing a take, and fitting the timeline to it
@@ -185,67 +167,27 @@ The film often holds one picture over several beats, each with its own line. The
 
 ## The speaker isn't in the picture
 
-When a shot's picture doesn't show the person speaking, the Festival Cut cuts to their close-up for the line. Examples are a point-of-view shot or someone's hands. This was already done for Vera in b137 and b157. Make the close-up with this skill, from the same angle used for them elsewhere in the scene.
+When a shot's picture doesn't show the person speaking (a point-of-view shot, someone's hands), the Festival Cut cuts to them for the line, as for Vera in b137 and b157. With HappyWan, write that shot into the take's prompt: the speaker, from the side of the room they're on, for the line, then back. A take that gives the line to the wrong face can be mended by cutting to the speaker from another take of the scene (nw_b151 cuts to Vera from take 1 for her "No.").
 
-**The passport photo** (scene 6, beats 25–27 of the film file, joined in nw_b141) was done this way, at the user's request (Nov 2026, the HeyGen fallback):
-1. **Track:** `--from 32` starts 1.3 s before Vera's line, so the model begins at rest. (Room tone is the default; `--silent` leaves the gaps silent.) The scene's room tone (the police-station loop) fills the gaps, and Ishida's off-screen "In case." comes out of it.
-2. **Clip:** HeyGen, from Vera facing camera over Ishida's shoulder (`s6_picks/55-i-speak-japanese-v1.jpg`), 2,121 credits.
-3. **Install:** `--cut-from 56` drops the lead-in. The cut runs from just before her line; the shot's own video (the LTX passport clip) plays before it, and the shot is fitted to what the take really covers.
+## Checking the lips (`mouth_check.py`)
 
-So the photo stays on screen while the narration describes it. Then Vera says her line, and looks down as Ishida echoes "In case."
-
-## Does silence time the lips right? (measured)
-
-Yes. The models make the clip exactly as long as the track, and the mouth rests through the silences. `.claude/skills/whole-shot-lipsync/scripts/mouth_check.py` measured eight HeyGen Avatar 6 whole-shot clips (Nov 2026):
-- **Speech against silence:** in seven clips the lips moved 9–42 times more during the lines than in the silences. In the eighth it was 3 times: the face turned and was tracked only 84% of the time.
-- **Timing:** in six clips the lip movement lined up with the voice within 0–120 ms, the lips slightly ahead as in real speech.
-
-So a line placed at its film time in a silent track plays at that time. The timing needs no prompt.
-
-**Room tone instead of silence works just as well.** The passport cut's track had the scene's own room sound in its gaps instead of silence. The lips moved 40 times more during the line than in the room-tone gaps, the top of the silence range. They lined up with the voice at −120 ms. The model doesn't mouth room tone.
-
-Check each new clip (the setup is in the script's header):
+Check each new take (the setup is in the script's header):
 ```bash
 <venv>/bin/python -I .claude/skills/whole-shot-lipsync/scripts/mouth_check.py <face_landmarker.task> <clip.mp4>
 ```
-A ratio under 5 means the mouth moves in the silences, so look at the clip. A download that came back without sound needs `--track <track.mp3>`.
+A ratio under 5 means the mouth moves in the silences, so look at the clip. A download that came back without sound needs `--track <track.mp3>`. On a long take with cuts, use `lips_by_shot.py` (lips per shot). The measurements behind the ratio (Nov 2026) are in `history/nov-2026.md`.
 
 ## Timing in the prompt
 
-HeyGen sends the prompt as a *motion* prompt: tone, energy, head movement, gestures. Its guide documents no timeline control, and the prompt can't change what is said or when. The track decides that.
+HappyWan follows the prompt's times: its cuts land within 0.1 s of the times asked, so give every shot and every line its time (`Shot N [a–bs]:`). Write a gesture out plainly with its time ("at 9.5 s he turns his head slowly to his left, then to his right, once: no"), never a hint like "barely" (`happywan-video`). Its own sound can move a line (0–3.1 s), and its lips can follow the prompt's times rather than the track, so check both (`sync_check.py`, `lips_by_shot.py`) and fit the lines to the take.
 
-So put the timing in the track (silence where the actor listens), and keep the prompt about the performance: *"She listens quietly, then answers, eyes lowered; small head movements."*
+## Listening
 
-- **A timed cue landed, once.** The passport cut's prompt said *"at about 5 seconds she glances down at the table, then back up at him"*. She looked down from 4.3 to 5.4 s and back up: the eyes-down score went from 0.05 to 0.75, and the head tipped about 10°. That's within half a second of the cue, so HeyGen can place a simple gesture in time. Its own unprompted glances happen too: there was a blink-glance as she started speaking. So give one cue per clip, for a clear gesture, in clip seconds, and check it with `.claude/skills/whole-shot-lipsync/scripts/cue_check.py` (eyes-down and head tilt every quarter second) or by eye.
-- **MiniMax H3 Max takes no prompt at all.**
-- **Timed action without speech:** `ltx-audio-to-video` is documented to follow moments in an audio track ("on the first beat drop…"). Also untested.
-
-## Listening: does the face stay alive in the silences?
-
-Yes. In the silent stretches of eight HeyGen clips (1 to 4.3 s each), the listener kept moving:
-- the head moved 3–12°/s, against 14–67°/s while speaking;
-- the eyes kept shifting, and blinks came now and then;
-- the mouth stayed closed.
-
-It reads as calm listening, not a frozen still (measured with `.claude/skills/whole-shot-lipsync/scripts/idle_check.py`, Nov 2026). The liveliest listening was the passport cut, where a timed cue ("glances down at about 5 s") gave her something to do. So when the actor has a long listen, give the prompt one reaction for it.
-
-**A clip that is all listening works** (tested Nov 2026 on Jack's close-up in the Vera montage, nw_song_b25: "Jack doesn't answer. That silence is the answer.", 5 s, 1,515 credits). This is the cheap way to bring a silent face alive.
-- **Track:** the scene's room tone only: `shot-voice-track.ts <beat> <speaker> <out> --listen`. Here that was traffic and a vending-machine hum. Leave out the music, because a song with vocals could make the mouth move.
-- **Not refused:** HeyGen took a track with no speech.
-- **Mouth:** closed the whole time, so nothing was mouthed (lip movement 0.08; lips never apart).
-- **Motion:** the head moved a calm 4.8°/s, and the eyes moved.
-- **Timed cues: partly followed.** The eyes dropped at 4.0 s (asked for 3.5 s) but hadn't come back up when the clip ended at 4.9 s. The blink asked for at 2 s didn't show as a full blink. Ask for fewer, bigger reactions, and keep them away from the clip's last second.
-- **Name:** `lipsync-<speaker>-listening-<words>`. The installer skips the voice-offset check and the sync guard records no lines, since there's nothing to keep in step.
-- **Cost:** about 303 credits a second. Bringing a face alive with Kling 4 costs 951 a second, Gemini 439, and LTX 2 Fast 242 (but it drifts on faces).
-
-**A specific gesture only half works** (tested Nov 2026 on Sakai in scene 1, b25: "Then he shakes his head. Barely.", 2 s, 909 credits; HeyGen bills at least 3 s). The prompt asked for one slow, small shake of the head, as if to say "not now", with the mouth closed.
-- **Mouth:** closed throughout.
-- **Gesture:** the head turned slowly one way, 7° over 2 s, and never came back, so there was no side-to-side shake. It reads as a weary turn, which suits "Barely", but not as a clear "no".
-- **Conclusion:** with no speech to drive it, HeyGen follows the mood, not the action. For a gesture that must read (a shake, a nod, a turn to look), use a video model such as Kling 4 or Gemini, which follow actions; see the `kling-video` skill. A longer clip (3 s or more) and a plain description ("shakes his head slowly from side to side, twice") might help HeyGen; that's untested.
+In the prompt, say that whoever isn't speaking listens with their mouth closed, and that each speaker's lips close outside their own lines (CLAUDE.md, "Lips follow the sound exactly"). When a shot holds on a listener for long, give them one timed reaction (a glance down, a small nod), written out plainly and kept away from the shot's last second. `idle_check.py` measures how much a listening face moves (head and eyes); the Nov 2026 measurements are in `history/nov-2026.md`.
 
 ## Keeping it in sync
 
-**The film never plays a lip-sync clip's own sound.** HeyGen returns the clip with the exact track it was given. `install_clip.py` strips that sound, and the film's own voice clip plays at its film time over the muted clip. Nothing is re-voiced or overdubbed with a different take. The clip was made from those same voice clips at those same times, so lips and voice match when it goes in. The installer also measures and corrects any offset (0 ms on the passport cut), and `mouth_check.py` measures the lips.
+**The film never plays a take's own voices.** The film plays the take muted, and its own voice clips play at their film times over it. Nothing is re-voiced or overdubbed with a different take. The lines are fitted to the take's lips before it goes in (`scripts/festival/fit-to-take/`), the installer measures and corrects any offset, and `mouth_check.py` / `lips_by_shot.py` measure the lips.
 
 **The risk is a later edit.** If a line or a shot is retimed after its lip sync is made, the lips stay where they were. So:
 - each clip's line timing is recorded in `lipSyncTimings` in `src/data/festival-cut.json`;
@@ -253,9 +195,9 @@ It reads as calm listening, not a frozen still (measured with `.claude/skills/wh
 - the festival test "keeps every lip sync in step with its voice" fails if any line moves by more than a frame;
 - `lipsync-timings.ts --check` lists any drift.
 
-**Before installing a MiniMax take, check its sound is the track:** `.claude/skills/whole-shot-lipsync/scripts/sync_check.py <take.mp4> <track.mp3>` (0 ms in every voiced window; a window that doesn't match is a word the model lost or changed).
+**Before installing a take, check its sound against the track:** `.claude/skills/whole-shot-lipsync/scripts/sync_check.py <take.mp4> <track.mp3>` (0 ms in every voiced window; a window that doesn't match is a word the model lost or changed).
 
-**MiniMax can say a line late, and the lips follow its own copy** (batch five, Dec 2026). Mrs Noda's take (nw_b818) said "My husband" about 0.3 s after the track had it. The mouth matched the take's own sound, so laid over the film's voice, the lips would trail by 0.3 s.
+**A take can say a line late, and the lips follow its own copy** (first seen in batch five, Dec 2026). Mrs Noda's take (nw_b818) said "My husband" about 0.3 s after the track had it. The mouth matched the take's own sound, so laid over the film's voice, the lips would trail by 0.3 s.
 - `sync_check.py` shows it as a voiced window that doesn't match, or matches only at an offset.
 - Measure the lag on the take's own sound, then trim that many whole frames off the take's head before installing (7 frames there).
 - That only works when every line on the face is late by the same amount: check the other lines still match after the trim. If they don't, install the take in pieces, or make it again.
@@ -264,22 +206,7 @@ If the test fails, either put the line back, or remake that lip sync (new track,
 
 ## Two people talking in one picture
 
-**HeyGen can do it in one clip** (tested Nov 2026 on s20 b498, Jack then Mara: "Prove it.", 7.7 s, 2,424 credits). The two faces were small, about 85 px wide in a wide shot.
-- **Track:** both speakers' lines over the room tone. Build one track per speaker, the second with `--silent`, and mix them:
-  ```bash
-  ffmpeg -i a.mp3 -i b.mp3 -filter_complex "[0][1]amix=inputs=2:normalize=0:duration=first" both.mp3
-  ```
-  Copy the first track's `.json` as `both.mp3.json` for the installer.
-- **Prompt:** who speaks first, by position and look, and when the other answers: *"First the man standing on the right speaks, calm but pressing, his hands open. Then, at about 5 seconds, the young woman sitting on the left answers him. Whoever is not speaking listens with their mouth closed."*
-- **Result:** each face moved its lips only during its own lines. Jack's lips moved 20 times more during his line than during Mara's; hers moved 7 times more during her line than during his. The wide framing held. Jack gestured as he spoke, then Mara turned to him and answered.
-- **Caveats:**
-  - HeyGen re-posed Jack at the start (hands down, where the still has them raised), so frame 0 isn't the still.
-  - With a man and a woman, HeyGen may be matching voices to faces by itself, so the prompt may not be what did it. **Two men or two women are untested;** that's where the prompt would have to do the work.
-- **Name and check:** call the clip `lipsync-<a>-and-<b>-<words>` (for example `lipsync-jack-and-mara-prove-it`), so the sync guard records both speakers' lines. To measure each face on its own, crop around each face and enlarge it: the face tracker misses faces this small in the full frame.
-
-If a pair ever animates the wrong face, the fallbacks are:
-- cut to each speaker's close-up;
-- one clip per face, laid back into the frame (untested).
+With HappyWan this is one shot of the take's prompt: both faces in frame, each line with its speaker (by position and look), its words and its times, and "whoever is not speaking listens with their mouth closed". Name the clip `lipsync-<a>-and-<b>-<words>` so the sync guard records both speakers' lines. To measure each face on its own, crop around each face and enlarge it: the face tracker misses small faces in the full frame. If the take animates the wrong face, cut to each speaker for their line.
 
 ## Gotchas
 
@@ -295,4 +222,4 @@ If a pair ever animates the wrong face, the fallbacks are:
   - `lipSyncTimings` stay as they are, since no frame moves.
 ## History
 
-The Nov–Dec 2026 logs — the MiniMax batches, the HeyGen scene-by-scene lip syncs, the Seedance exchange, the scores and the route 2 tests — are in `history/nov-2026.md`. They record what was tried and what was paid; they are not instructions. Where an old note disagrees with this skill or with `happywan-video`, the newer date wins, and CLAUDE.md wins over both.
+The Nov–Dec 2026 logs of the models used before HappyWan (their batches, scores, prices and tests, and the sections moved out of this skill on 21 Dec 2026) are in `history/nov-2026.md`. They record what was tried and what was paid; they are not instructions. Where an old note disagrees with this skill or with `happywan-video`, the newer date wins, and CLAUDE.md wins over both.

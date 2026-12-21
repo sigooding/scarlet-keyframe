@@ -16,8 +16,9 @@
 //    (mode static: the keys already carry the move). A shot with no move at all gets a slow push-in, or a slow
 //    lateral drift on a wide shot, so no frame is a dead still. The four Vertigo dolly-zooms are left alone. The
 //    raids, the Hive shootout, Vera's run and the night of the call go handheld: a float over the shot's own move.
-//  - Light. A shot whose picture has a practical in it (a lamp, a street light, a neon sign, a vending machine) gets
-//    a soft glow on it that breathes the way that light would, slowly: neon and flame a little more, a lamp barely.
+//  - Light and particles: none (the user, 21 Dec 2026: "can you get rid of all light and particle effects on festive
+//    cut"). No glow on a lamp or sign, no lens flare, no fog, no rain on the lens, no dark wash, and no rain, drizzle,
+//    dust motes, smoke, snow or embers drawn over a picture or clip: each plays with only the light and weather it has.
 //  - Motion. Six shots play as real motion, made from their own pictures (Vera starting to run, the train overhead,
 //    the red shoe, the car, the incense, the rain at the service).
 //  - Pictures. A handful of stills with visible faults (reviewed frame by frame) are replaced by repaired versions
@@ -25,8 +26,7 @@
 //  - Sound. Every line of dialogue brought to one level (within 1.5 dB of the film's median, never more than 6 dB
 //    of correction); Foley where the film had none, Kurose's sedan, a fuller Hive shootout; the rain under Mara's service plays
 //    only outside, so the song has the room to itself indoors.
-//  - Weather. A scene's rain falls outdoors only: the indoor shots in it (Kaneko's room at the service, inside the
-//    cars, the altar room, the hotel lounge, Vera's flat) are dry, and hear the rain outside.
+//  - Weather. The rain is in the pictures, the clips and the sound: the app draws none (see Light and particles).
 //  - Credits. The cast is credited to ElevenLabs, who made it; the tagline is gone from the title card and the end
 //    card after the credits is left out, so the film ends on the credits. The closing song comes up from under the
 //    last scene to full as the credits start and plays to its last note: the credits carry the film's own credit lines
@@ -34,8 +34,7 @@
 //  - Look. No colour grade, noir lighting, vignette or light shafts anywhere (the user, Dec 2026): every picture plays
 //    in its own colours and light, without the export's grades (Tokyo noir, midnight teal, IMAX), its eye lights, blind
 //    slats, key slashes and rim lights, its darkened corners or its shafts of light. Grain is made consistent across
-//    the film. No flicker anywhere: the film-grade overlay's flicker is never switched on, and no light pulses faster
-//    than once in two seconds.
+//    the film. No flicker anywhere: the film-grade overlay's flicker is never switched on.
 //
 // Data: src/data/festival-cut.json, made by scripts/build-festival-cut.mjs. Code is pure: the input is never changed.
 
@@ -111,7 +110,8 @@ export interface FestivalData {
   pictureReplacements: Record<string, string>;
   /** picture path -> people cut out: depth map with them painted out, the plate, a layer per person */
   cutoutsByPicture?: Record<string, FestivalCutout>;
-  /** beat ids of indoor shots (a room, inside a car; a split shot's pieces follow it): the scene's rain stays outside */
+  /** beat ids of indoor shots (a room, inside a car; a split shot's pieces follow it). Not used since 21 Dec 2026: the
+   *  Festival Cut draws no rain anywhere (see FESTIVAL_REMOVED_LIGHT_KEYS). Kept in case the drawn rain comes back. */
   dry?: string[];
   /** beat id -> the title card it shows instead (the credits) */
   titleCards?: Record<string, FestivalTitleCard>;
@@ -147,7 +147,8 @@ export interface FestivalData {
   musicHandoffs?: FestivalMusicHandoff[];
   /** cards the festival adds to the credits (more of the closing montage, and the film's own credit lines) */
   creditCards?: { sceneId: string; cards: FestivalCreditCard[] };
-  /** picture path -> the practical light in it (x, y in % of the frame; its colour) */
+  /** picture path -> the practical light in it (x, y in % of the frame; its colour). Not used since 21 Dec 2026: the
+   *  Festival Cut adds no glow (see FESTIVAL_REMOVED_LIGHT_KEYS). Kept in case the glows come back (`practicalLight`). */
   practicalByPicture?: Record<string, { x: number; y: number; color: string }>;
   /** beat id -> a real-motion clip made from its picture */
   videoShots?: Record<string, string>;
@@ -205,12 +206,10 @@ export interface FestivalReport {
   depthAdded: number;
   depthKept: number;
   depthSoftened: number;
-  dryShots: number;
   cutoutShots: number;
   dollyRebased: number;
   movesAdded: number;
   handheldShots: number;
-  lightsAdded: number;
   videoShots: number;
   picturesReplaced: number;
   soundsAdded: number;
@@ -219,6 +218,10 @@ export interface FestivalReport {
   gradesRemoved: number;
   noirLightingRemoved: number;
   vignettesRemoved: number;
+  /** scenes and shots that lost a light effect (lamp glows, lens flares, fog, rain on the lens, the dark wash) */
+  lightEffectsRemoved: number;
+  /** scenes and shots that lost drawn particles (rain, drizzle, dust motes, smoke and the like) */
+  particlesRemoved: number;
   /** retimeShots entries not applied, and why (a line or effect would run past the shortened shot's end) */
   retimeRefused: string[];
   /** moveCuts entries not applied, and why */
@@ -240,16 +243,47 @@ export const FESTIVAL_REMOVED_LOOK_KEYS = [
   "shaftsIntensity",
 ] as const;
 
+/** The light effects the festival takes off every scene and shot: the lamp glows (`lights`, and the old single light),
+ *  lens flares, depth fog, rain on the lens, cast shadows and the dark wash (`dimAmount`). The user, 21 Dec 2026: "can
+ *  you get rid of all light and particle effects on festive cut". The particles (`particles`, `particleConfig`) go too,
+ *  in `noParticles`. Grain stays: it is the film's texture, not a light or a particle. */
+export const FESTIVAL_REMOVED_LIGHT_KEYS = [
+  "lights",
+  "lightSource",
+  "lightColor",
+  "lightRadius",
+  "lensFlare",
+  "flares",
+  "depthFog",
+  "fogStrength",
+  "rainOnLens",
+  "rainLensIntensity",
+  "shadowCasting",
+  "shadowIntensity",
+  "dimAmount",
+] as const;
+
 /** A look with none of the above, and its light shafts switched off. Off, not taken off: a shot with lights draws shafts
- *  unless `volumetricShafts` is false. */
+ *  unless `volumetricShafts` is false (and the app's own dust shows in a lit shot's shafts). */
 function plainLook(cinematic: AnyRecord, report: FestivalReport): AnyRecord {
   if (cinematic.colorGrade) report.gradesRemoved += 1;
   if (cinematic.hitchcockLighting) report.noirLightingRemoved += 1;
   if (cinematic.vignette) report.vignettesRemoved += 1;
+  if (FESTIVAL_REMOVED_LIGHT_KEYS.some((k) => k in cinematic && cinematic[k] !== undefined && cinematic[k] !== false && cinematic[k] !== 0))
+    report.lightEffectsRemoved += 1;
   const out: AnyRecord = { ...cinematic };
   for (const k of FESTIVAL_REMOVED_LOOK_KEYS) delete out[k];
+  for (const k of FESTIVAL_REMOVED_LIGHT_KEYS) delete out[k];
   out.volumetricShafts = false;
   return out;
+}
+
+/** No drawn particles: a scene's are "none" (its shots inherit that), and a shot loses its own. */
+function noParticles(holder: AnyRecord, isScene: boolean, report: FestivalReport): void {
+  if (holder.particles !== undefined && holder.particles !== "none") report.particlesRemoved += 1;
+  delete holder.particleConfig;
+  if (isScene) holder.particles = "none";
+  else delete holder.particles;
 }
 
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
@@ -381,7 +415,8 @@ function breathe(beat: BeatLike, frames: number, from: number, to: number): void
   beat.animation = anim;
 }
 
-/** How the light in the picture breathes, from what the shot says it is. */
+/** How the light in the picture breathes, from what the shot says it is. Not used since 21 Dec 2026 (the Festival Cut
+ *  draws no glows); kept with `practicalByPicture` in case they come back. */
 export function practicalLight(spot: { x: number; y: number; color: string }, text: string): AnyRecord {
   const t = text.toLowerCase();
   let pulseSeconds = 4.5;
@@ -550,12 +585,10 @@ function finish(
     depthAdded: 0,
     depthKept: 0,
     depthSoftened: 0,
-    dryShots: 0,
     cutoutShots: 0,
     dollyRebased: 0,
     movesAdded: 0,
     handheldShots: 0,
-    lightsAdded: 0,
     videoShots: 0,
     picturesReplaced: 0,
     soundsAdded: 0,
@@ -564,6 +597,8 @@ function finish(
     gradesRemoved: 0,
     noirLightingRemoved: 0,
     vignettesRemoved: 0,
+    lightEffectsRemoved: 0,
+    particlesRemoved: 0,
     retimeRefused: [],
     moveCutsRefused: [],
     warnings: [],
@@ -714,7 +749,6 @@ function finish(
     order.push(id);
   }
 
-  const dry = new Set(DATA.dry ?? []);
   for (const scene of story.scenes) {
     const handheld = HANDHELD_SCENES.test(String(scene.id));
     for (const beat of scene.dialogueBeats ?? []) {
@@ -723,11 +757,6 @@ function finish(
       if (card) {
         beat.titleCard = { ...card };
         beat.text = card.kicker ? `${card.kicker}: ${card.title}` : card.title;
-      }
-      // Weather: a scene's rain falls outdoors only. An indoor shot is dry (it still hears the rain outside).
-      if (dry.has(String(beat.id).replace(/~fc\d+$/, ""))) {
-        beat.particles = "none";
-        report.dryShots += 1;
       }
       const pic = typeof beat.background === "string" ? beat.background : "";
       if (!pic.startsWith("/film/img/") && !beat.gap && beat.cinematic?.depthMap) {
@@ -759,10 +788,6 @@ function finish(
       const video = DATA.videoShots?.[id];
       if (video) {
         beat.background = `video:${video}`;
-        // A motion clip (Kling, LTX, Gemini, Veo) already moves the rain it shows: the app's rain on top would double it.
-        // A lip sync keeps the app's rain, since its background doesn't move.
-        const weather = String(beat.particles ?? scene.particles ?? "");
-        if (!video.includes("/lipsync-") && (weather === "rain" || weather === "drizzle")) beat.particles = "none";
         for (const k of ["depthMap", "depthPlate", "depthCutouts", "depthAmount", "depthMotion", "depthFocus"]) delete cinematic[k];
         cinematic.mode = "static";
         delete beat.animation;
@@ -778,13 +803,6 @@ function finish(
         report.picturesReplaced += 1;
       }
       const shown = repaired ?? pic;
-
-      // Light: the practical in the picture glows, unless the shot already has lights of its own.
-      const practical = DATA.practicalByPicture?.[shown];
-      if (practical && !(Array.isArray(cinematic.lights) && cinematic.lights.length) && !cinematic.lightSource) {
-        cinematic.lights = [practicalLight(practical, String(beat.text ?? ""))];
-        report.lightsAdded += 1;
-      }
 
       if (repaired && cinematic.depthMap) {
         // A rig drawn on the faulty picture (its plate and cut-outs are slices of it) would paint the old picture
@@ -863,12 +881,16 @@ function finish(
     }
   }
 
-  // Look: no colour grade, noir lighting, vignette or light shafts anywhere in the Festival Cut, so every picture and
-  // clip plays in its own colours and light. Every scene and every shot (video, card and cutaway too) loses them: a shot
-  // with no settings of its own plays its scene's. Grain, the practicals' glow and lens flares stay.
+  // Look: no colour grade, noir lighting, vignette, light shafts, light effects or particles anywhere in the Festival
+  // Cut, so every picture and clip plays in its own colours, light and weather. Every scene and every shot (video, card
+  // and cutaway too) loses them: a shot with no settings of its own plays its scene's. Grain stays.
   for (const scene of story.scenes) {
     if (scene.cinematic) scene.cinematic = plainLook(scene.cinematic, report);
-    for (const beat of scene.dialogueBeats ?? []) if (beat.cinematic) beat.cinematic = plainLook(beat.cinematic, report);
+    noParticles(scene, true, report);
+    for (const beat of scene.dialogueBeats ?? []) {
+      if (beat.cinematic) beat.cinematic = plainLook(beat.cinematic, report);
+      noParticles(beat, false, report);
+    }
   }
 
   // Each shot's start, on the festival's clock.
@@ -991,4 +1013,4 @@ function finish(
 export const FESTIVAL_DATA = BASE_DATA;
 
 /** Bump when the finishing code changes in a way the data does not show. */
-export const FESTIVAL_CODE_VERSION = 9;
+export const FESTIVAL_CODE_VERSION = 10;

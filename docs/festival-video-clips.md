@@ -109,6 +109,7 @@ Every video clip the Festival Cut plays, in film order. **Timecode** is what the
 | 08:51:16 | 6 — The interview room | `nw_b163` | 12.04 s | `festival/lipsync-vera-and-ishida-stop-saying-that-1.mp4` | 12.54 s |
 | 09:03:17 | 6 — The interview room | `nw_b167` | 3.54 s | `festival/lipsync-vera-and-ishida-stop-saying-that-2.mp4` | 4.04 s |
 | 09:07:06 | 6 — The interview room | `nw_b168` | 20.04 s | `festival/lipsync-ishida-and-vera-two-separate-things-1.mp4` | 20.04 s |
+| 09:48:05 | 6 — The interview room | `nw_b176` | 8.50 s | `festival/s6-rain-on-the-frosted-window.mp4` | 8.50 s |
 | 10:17:19 | 7 — The detectives' room | `nw_b187` | 4.88 s | `festival/alive-s7-detectives-room.mp4` | 5.38 s |
 | 10:29:19 | 7 — The detectives' room | `nw_b190` | 4.00 s | `festival/lipsync-ishida-listening-the-photograph.mp4` | 4.50 s |
 | 10:52:17 | 8 — We're closed | `nw_b200~fc1` | 1.38 s | `festival/lipsync-okada-no.mp4` | 1.17 s |
@@ -324,7 +325,7 @@ Every video clip the Festival Cut plays, in film order. **Timecode** is what the
 | 78:24:12 | 100 — The city goes on | `nw_b1675` | 6.54 s | `festival/alive-s100-kaneko-steam.mp4` | 7.04 s |
 | 78:59:11 | 100 — The city goes on | `nw_b1687` | 12.67 s | `festival/ltx-final-three-in-the-steam.mp4` | 13.17 s |
 
-294 pieces on screen, from 294 clips.
+295 pieces on screen, from 295 clips.
 
 ## In the folder but not in the film
 
