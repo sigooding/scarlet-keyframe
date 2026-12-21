@@ -1,0 +1,171 @@
+# Bad Guy song, b6 to b14: Vera's run as ONE 45 s HappyWan take (built, waiting for credits)
+
+The user, 21 Dec 2026, on Vera's run:
+- the idea: "Low-angle handheld follow shot behind Vera trying to break into a run in stiletto heels down a wet sidewalk,
+  heels slipping slightly on each strike, tring to balance, soft background motion blur, 35mm film look. maybe
+  somethig like this would be better for vera? just a thought", and "just so we can make some of the other shots a
+  tiny bit more cinematic";
+- how to prompt: "only use the skills prompting and use with elevenlabs";
+- the camera: "use some creativity with it you make the camera choices";
+- the length: "maybe a 45second vid because more consitant".
+
+So the run's nine five-second beats, b6 to b14, are one take: Vera, the dress, the street and the light stay the same
+across all of them. Shot 2 is the user's own follow shot (first planned alone: `bad-guy-b7-follow-prompt.md`).
+
+## Status (21 Dec 2026)
+
+- **Built and priced, not generated.** The flow is "Nobody's Witness: Vera's run b6-b14 (HappyWan 45 s)" on the
+  ElevenLabs connector, flow id `cB26AsKFjJ0Yo9lHXAdc`, video node `bLnNS6L3MMKogPLUk5UX` (`happy-wan`,
+  `{"resolution":"720p","aspect_ratio":"16:9","duration_secs":45,"generate_audio":true}`), the six pictures wired to
+  `reference_images` and the prompt below set as its parts list. Read back with `creative_get_flow_node`: the six
+  pictures on `reference_images`, `start_frame` empty.
+- **Price:** `estimate_only` = **27,267 credits** (about $4.96).
+- **The run was refused: the workspace is out of credits** (nothing started, nothing charged). When credits are added,
+  run it once: `creative_run_flow_nodes` with that flow id and node id. Don't rebuild it.
+
+## The shots (the sheet: `bad-guy-run45-sheet.jpg`)
+
+| Shot | Take time | Beat | Board's words | Camera (my choices, as the user asked) |
+|---|---|---|---|---|
+| 1 | 0–5 s | nw_song_b6 | Vera comes out of the hotel into the rain, | Low on the sidewalk beside the hotel, looking east along its front, slow push-in: the brass door swings open, she bursts out, stops at the canopy's edge, stares at the railway, sets off away from us |
+| 2 | 5–10 s | nw_song_b7 | and starts to run. | The user's shot: low-angle handheld follow from behind, heels slipping on each strike, right arm out for balance, the shopfronts sliding past in soft motion blur |
+| 3 | 10–15 s | nw_song_b8 | The call is still lit in her fist: ISHIDA. | Handheld close at chest height leading her (the camera backing away): the phone in her left fist, ISHIDA lit, rain on the glass, her face just out of frame |
+| 4 | 15–20 s | nw_song_b9 | The railway glows at the end of the street. She runs at it. | High and wide from behind over the avenue, slowly sinking as it drifts forward: she is small in the shining road, the lit train crossing the bridge |
+| 5 | 20–25 s | nw_song_b10 | Rain plasters her hair to her face. | Handheld close-up leading her, slightly below her eyeline: hair plastered, rain streaming, mouth open, eyes past the lens |
+| 6 | 25–30 s | nw_song_b11 | Not elegantly. Badly. In heels, in the red dress. | Ground-level tracking beside her feet from the road side, left to right: stilettos in the puddles, an ankle wobbling, a heel skidding an inch |
+| 7 | 30–35 s | nw_song_b12 | She keeps going, slipping, stumbling. | Low from the kerb ahead of her: she runs at the camera, skids on a drain cover, catches a lamp post with her right hand, runs close past and out right |
+| 8 | 35–40 s | nw_song_b13 | Stopping for half a second because she can't breathe. | Still, low, from the road side, slow push-in: she stops by the shutters, bent, right hand on her chest, gasping, then runs on out right |
+| 9 | 40–45 s | nw_song_b14 | A car passes, its tyres hissing. | Low from the kerb at road level, looking east: a dark saloon car splashes past the lens in the near lane (Japan drives on the left), its tail lights pulling away ahead of her |
+
+- **Why these cameras:** the run keeps changing distance so the montage breathes: close and physical (2, 3, 5, 6), then
+  wide and small (4: one woman in an empty city), then still (8: the run stops with her breath), and it ends on the
+  car leaving her behind. Seen side-on she always runs left to right; the camera stays on the road side of her.
+- **The 3D world map** (`scripts/festival/greybox/run.js`, blocking stages 1 and 2) gave the geography: the hotel door
+  on the north side of Station Avenue, the run EAST to the viaduct, out into the road by b9, back to the north
+  sidewalk at the shutters (b13), the eastbound sedan in the north lane (b14). Its grey cards are on the sheet; none is
+  sent.
+- **"35mm film look":** read as the lens feel (a natural, slightly wide lens, shallow focus in the close shots). No film
+  grain and no film colour, since grain left the Festival Cut the same day ("Remove grain too").
+
+## References (Route 1: six of the nine boards, in this order)
+
+1. `public/film/img/s73/69-vera-runs.jpg` (b6): Vera from the front at the hotel door; the door and steps.
+2. `public/film/img/vera_run_new/73-05-toward-the-tracks.jpg` (b9): Vera from behind (the rear view a follow shot needs,
+   as the skill advises); the avenue and the railway.
+3. `public/film/img/vera_run_new/73-06-her-face.jpg` (b10): her face, close (a clear face picture for the close-ups).
+4. `public/film/img/s73/547-the-call-still-lit.jpg` (b8): the phone in her **left** hand, the ISHIDA call screen.
+5. `public/film/img/vera_run_new/73-07-heels-on-wet-pavement.jpg` (b11): the dark red patent stilettos.
+6. `public/film/img/vera_run_new/73-09-she-cannot-breathe.jpg` (b13): the shutters, the brick wall, her pose.
+
+Not sent: b7 (the old side-on clip), b12 (a frame from an older take) and b14 (the old car clip): those shots are
+written in words. Attached from `raw.githubusercontent.com/sigooding/scarlet-keyframe/df4965b0aa2a6fd422a30125aa37259224f426d6/...`.
+There is no Route 2 yet (no empty Station Avenue pictures, no cast picture of Vera in the dress).
+
+## Prompt (as set on the node)
+
+Written with the `happywan-pe-en` skill's four parts. Each `[picture N]` is an `image_reference` part naming that
+picture's node.
+
+```text
+[Overview]
+A night-time chase montage from a feature film: nine shots of five seconds each, with a hard cut at 5, 10, 15, 20, 25,
+30, 35 and 40 seconds. Vera bursts out of an old station hotel into heavy rain and runs, desperate and unsteady in
+stiletto heels and a wine-red slip dress, down a wide Tokyo avenue toward an elevated railway glowing at the far end. It
+ends with her running on alone as a car's red tail lights pull away ahead of her.
+
+[Reference assets]
+These three pictures show the same woman, Vera: [picture 1] from the front, as she comes out of the hotel door;
+[picture 2] from behind, running down the avenue toward the railway; and [picture 3] a close-up of her face. Use them for
+her face, her wet shoulder-length blonde hair, the wine-red slip dress and the small black bag on a thin strap at her
+right hip, the same in every shot. The first of them also supplies the hotel's brass-framed glass door, its two stone
+steps and the wet sidewalk outside it (shot 1). The second also supplies the avenue: wide and wet, shopfronts with
+awnings and warm lamps along the left-hand sidewalk, offices with teal-lit windows across the road on the right, and the
+elevated railway across the far end with a lit commuter train on it and a red signal beside it.
+[picture 4] is her phone, in her left hand: an incoming call from ISHIDA, the screen lit, exactly as in this picture
+(shot 3).
+[picture 5] is her dark red patent stiletto heels and the way they splash on the wet stone (shots 2, 6 and 7).
+[picture 6] is the stretch of sidewalk where she stops for breath, closed metal shutters and a dark brick wall with the
+lit railway station glowing beyond, and her pose there: bent forward, her right hand pressed to her chest (shot 8).
+
+[Overall direction]
+Tokyo, night, heavy rain. The hotel is on the north side of the avenue. She comes out of it and runs east the whole
+time, toward the elevated railway that crosses the far end of the avenue. Whenever she is seen from the side, the camera
+is on the road side of her and she runs from the left of frame to the right. Rain is falling hard in every shot; the
+road and the sidewalks are wet and shining, every light reflected in them, with puddles along the kerbs. Vera is alone:
+no one else is on the street. The only other things that move are the lit train on the bridge and one car in shot 9.
+She does not speak. The phone stays in her left hand in every shot. Keep her face, hair, dress, bag, phone and shoes
+exactly as in the references, the same in every shot. Realistic, in the street's own light: warm amber from the lamps
+and shopfronts, cool teal from the offices, the red signal by the bridge. A natural, slightly wide lens; shallow focus
+in the close shots, the background soft. Clean image: no film grain and no added colour grade. No subtitles or
+captions; the only words on screen are on her phone in shot 3. All movement is at natural, real-time speed, never slow
+motion and never sped up: she runs as fast as she can in heels, which is not fast.
+Sound: the hiss of hard rain on the street throughout, her heels on the wet stone, her ragged breathing, the train on
+the bridge far ahead, and in shot 9 the car's tyres hissing through the water. No music, no voices.
+
+[Shot plan]
+Shot 1 [0-5 s]: A low shot on the sidewalk beside the hotel, looking east along its front, the camera slowly pushing
+in. The brass-framed glass door on the left swings open and Vera bursts out into the rain, the lit phone in her left
+hand. She comes down the two wet stone steps and stops for a heartbeat at the edge of the amber canopy, the rain hitting
+her bare shoulders, and stares down the avenue at the railway glowing in the distance. Then she sets off toward it, away
+from the camera.
+
+Shot 2 [5-10 s]: Hard cut. A low-angle handheld follow shot from behind Vera: the camera is just above the wet pavement,
+a few steps behind her on the sidewalk, looking east down the avenue toward the railway, the shopfronts down the left
+side of the frame. She tries to break into a run in her stiletto heels: short, quick strides. On each strike a heel
+slips slightly on the wet stone; she wobbles, throws her right arm out to keep her balance, catches herself and keeps
+going. The handheld camera shakes lightly in time with the operator's running steps. The focus stays on her, and the
+lamps and shopfronts slide past on the left in a soft motion blur. Her face is not seen.
+
+Shot 3 [10-15 s]: Hard cut. A handheld close shot at chest height, just ahead of her, the camera moving backward as she
+runs toward it. Her left fist, at the right of frame, clutches the phone against her chest, its screen facing us and
+still lit with the call from ISHIDA, rain beading on the glass. Her collarbone and the wet strap of her dress are at the
+left of frame; her face is just out of frame above. The phone bobs with every stride; the lit street behind her is
+blurred into soft circles of light.
+
+Shot 4 [15-20 s]: Hard cut. A high, wide shot from behind, the camera above the middle of the avenue, slowly sinking as
+it drifts forward. Vera is small in the middle of the shining road, running away from us toward the elevated railway at
+the far end, where the lit commuter train slides across the bridge beside the red signal. Shopfronts with awnings on the
+left, teal-lit offices on the right, the wet road reflecting every light.
+
+Shot 5 [20-25 s]: Hard cut. A handheld close-up from the front, the camera running backward just ahead of her and
+slightly below her eyeline. Her face fills the frame: wet hair plastered across her forehead and cheek, rain streaming
+down her face, her mouth open as she gasps for breath, her eyes fixed just past the lens on the railway ahead. The
+street lights behind her smear into soft blurred circles. She does not speak.
+
+Shot 6 [25-30 s]: Hard cut. A ground-level tracking shot from the road side, the lens skimming just above the wet stone,
+moving with her feet as she runs from the left of frame to the right. Her dark red stilettos strike the puddles and
+water splashes up; an ankle wobbles and a heel skids an inch before she pushes on. The hem of the wine-red dress swings
+at the top of the frame.
+
+Shot 7 [30-35 s]: Hard cut. A low shot from the kerb ahead of her, looking back along the sidewalk as she runs toward the
+camera. A heel skids on a wet drain cover and she stumbles, her knee nearly giving way. She grabs a lamp post with her
+right hand, pushes off it and keeps going, running close past the camera and out of the right of frame.
+
+Shot 8 [35-40 s]: Hard cut. A still medium shot from the road side, low, facing the sidewalk, the camera slowly pushing
+in. Vera staggers to a stop by a row of closed metal shutters and a dark brick wall and bends forward, her right hand
+pressed to her chest, gasping, the rain pouring over her back and shoulders, the lit railway station glowing in the
+distance at the right of frame. After a long second she straightens and runs on, out of the right of frame.
+
+Shot 9 [40-45 s]: Hard cut. A low shot from the kerb at road level, looking east along the avenue toward the railway.
+Vera runs away from us along the sidewalk on the left. A dark saloon car comes from behind the camera and splashes past
+in the near lane on the right of frame, close to the lens, its tyres hissing through the water and throwing up spray,
+its red tail lights glowing as it drives on ahead of her toward the railway. She keeps running, small and alone, as the
+tail lights pull away.
+```
+
+## After the take
+
+1. Look at it: `scripts/festival/fit-to-take/cuts.py <take> 5 10 15 20 25 30 35 40` (where the cuts landed) and a
+   contact sheet of each shot (face, dress, the phone's hand and its ISHIDA screen, the heels, no second person, rain in
+   every shot). Send the raw take to the user.
+2. Install it over the nine beats: `python3 .claude/skills/kling-video/scripts/install_run_clip.py <take>
+   vera-run-b6-b14 nw_song_b6 nw_song_b7 nw_song_b8 nw_song_b9 nw_song_b10 nw_song_b11 nw_song_b12 nw_song_b13
+   nw_song_b14 --any` (the take's cuts decide the beats' lengths). A shot that comes out wrong (the phone's name
+   garbled, a second face) keeps its still instead, or goes to HappyWan Edit first.
+3. The old clips it replaces, `festival/she-runs.mp4` (b7) and `festival/car-passes.mp4` (b14), go to `takes/` with a
+   line in `takes/README.md`.
+4. `npm run build:festival-cut`, `npx vite-node scripts/festival/pin-clip-shots.ts`,
+   `npx vite-node scripts/festival/audit-video-fit.ts`, `npx vite-node scripts/festival/video-map.ts`, `npx vitest run`.
+5. Next: the rest of the run, b15 to b18 (the vending machine, the crossing chimes, on red, the lost heel; 20 s), could
+   be HappyWan Extend from this take, so it starts from where this one ends (the user: "we'll try using happy wan
+   extend in future may improve outcomes").

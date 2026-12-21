@@ -3,7 +3,8 @@
 // suggestions on the take").
 //
 //   npx vite-node scripts/festival/take-sheet.ts <out.jpg> <shot> [<shot> ...] [--title "..."] [--plan "..."]...
-//        [--ref <picture>[::<job>]]... [--alt-ref <picture>[::<job>]]... [--not-sent <shot>[::<why>]]... [--context N]
+//        [--ref <picture>[::<job>]]... [--alt-ref <picture>[::<job>]]... [--map <picture>[::<job>]]...
+//        [--not-sent <shot>[::<why>]]... [--context N]
 //
 // One card per shot of the take: the picture the model would be given, the shot's id and scene, where it sits on the
 // Festival Cut's clock, how long it is, what the cut shows there now (a still or which clip), every line spoken while it
@@ -20,6 +21,9 @@
 // the model frames every shot itself from the prompt. Give --alt-ref pictures to offer route 2 on the sheet; the header
 // then says which pictures each route sends. "::<job>" after a reference prints what it is for under it, e.g.
 // --alt-ref "/film/img/s72/69-the-wait.jpg::the lounge: room, light, pianist, clock".
+// --map shows a picture for the user that is never sent to the model (grey): the set's 3D plan or a render of the shot's
+// camera from the 3D world map (scripts/festival/greybox/, the user, 21 Dec 2026: "created 3d world map of the movie for
+// references"). A --map, --ref or --alt-ref picture can also be a file in the repo, e.g. takes/greybox-guides/x.jpg.
 // --not-sent marks a take shot whose own picture route 1 leaves out (fewer references, or a board that's wrong): its
 // card is dimmed and says why, e.g. --not-sent "nw_b1640::her face is hidden; the bend is described in words".
 import { execFileSync } from "node:child_process";
@@ -41,11 +45,11 @@ import { FPS, playedFrames } from "../../src/core/timing";
 const ROOT = resolve(import.meta.dirname ?? ".", "../..");
 const args = process.argv.slice(2);
 const flag = (name: string) => args.flatMap((a, i) => (a === name && args[i + 1] !== undefined ? [args[i + 1]] : []));
-const valued = new Set(["--title", "--plan", "--ref", "--alt-ref", "--not-sent", "--context"]);
+const valued = new Set(["--title", "--plan", "--ref", "--alt-ref", "--map", "--not-sent", "--context"]);
 const plain = args.filter((a, i) => !valued.has(a) && !valued.has(args[i - 1] ?? ""));
 const [out, ...shots] = plain;
 if (!out || !shots.length) {
-  console.error("usage: take-sheet.ts <out.jpg> <shot> [<shot> ...] [--title t] [--plan line]... [--ref picture[::job]]... [--alt-ref picture[::job]]... [--context N]");
+  console.error("usage: take-sheet.ts <out.jpg> <shot> [<shot> ...] [--title t] [--plan line]... [--ref picture[::job]]... [--alt-ref picture[::job]]... [--map picture[::job]]... [--context N]");
   process.exit(1);
 }
 const context = Number(flag("--context")[0] ?? 1);
@@ -94,6 +98,8 @@ function src(picture: string): string | undefined {
     return assets.get(picture.slice(6));
   }
   const rel = picture.replace(/^video:/, "");
+  // a file in the repo itself (a 3D render or plan in takes/), not one of the film's own pictures
+  if (!rel.startsWith("/film/") && !picture.startsWith("video:") && existsSync(join(ROOT, rel))) return pathToFileURL(join(ROOT, rel)).href;
   const file = join(ROOT, "public", rel);
   if (!rel.startsWith("/film/") || !existsSync(file)) return undefined;
   if (!picture.startsWith("video:")) return pathToFileURL(file).href;
@@ -122,7 +128,7 @@ const takeEnd = starts[indices[indices.length - 1]] + playedFrames(frames[indice
 // one card per shot (its pieces together), in film order, with the context around the take
 type Card = {
   id: string; scene: string; startF: number; frames: number; picture: string; now: string[]; lines: string[]; board: string;
-  role: "take" | "before" | "after" | "ref" | "alt"; samePicture?: boolean; cuts: string[]; job?: string;
+  role: "take" | "before" | "after" | "ref" | "alt" | "map"; samePicture?: boolean; cuts: string[]; job?: string;
 };
 const cards: Card[] = [];
 const pictureOf = (f: any) => String(f?.picture ?? f?.beat?.background ?? "");
@@ -190,21 +196,23 @@ for (const card of cards) {
 const takePictures = new Set(cards.filter((c) => c.role === "take").map((c) => c.picture));
 // a neighbour that already plays a clip of that picture can't freeze; one that shows it as a still can
 for (const c of cards) if (c.role !== "take" && c.picture && takePictures.has(c.picture) && c.now.some((n) => n.includes(": still "))) c.samePicture = true;
-const refCard = (spec: string, role: "ref" | "alt"): Card => {
+const refCard = (spec: string, role: "ref" | "alt" | "map"): Card => {
   const [picture, job = ""] = spec.split("::");
   return { id: picture.split("/").pop() ?? picture, scene: "reference", startF: -1, frames: 0, picture, now: [], lines: [], board: "", role, cuts: [], job };
 };
 for (const ref of flag("--ref")) cards.push(refCard(ref, "ref"));
 for (const ref of flag("--alt-ref")) cards.push(refCard(ref, "alt"));
+for (const ref of flag("--map")) cards.push(refCard(ref, "map"));
 const routes = flag("--alt-ref").length > 0;
 const notSent = new Map(flag("--not-sent").map((spec) => { const [id, why = ""] = spec.split("::"); return [id, why] as [string, string]; }));
 const unsent = (c: Card) => c.role === "take" && notSent.has(c.id);
 const allSent = notSent.size ? " except the ones marked not sent" : "";
-const roleLabel = (r: Card["role"]) => (r === "take" ? "in the take" : r === "alt" ? "route 2 picture" : r === "ref" && routes ? "route 1 reference" : r);
+const roleLabel = (r: Card["role"]) => (r === "take" ? "in the take" : r === "alt" ? "route 2 picture" : r === "map" ? "3D map, not sent" : r === "ref" && routes ? "route 1 reference" : r);
 const blue = flag("--ref").length;
 const sends = routes
   ? `Route 1 (the boards) sends the model the orange pictures${allSent}${blue ? ", and the blue ones" : ""}. Route 2 (room and characters only) sends only the green ones: the model frames every shot itself from the prompt. Check the setting behind each person in a green picture: the model can copy it into a shot (test A, Dec 2026, took its last shot's street from the character picture).`
   : `The model gets the orange pictures${allSent}${blue ? ", and the blue ones" : ""}.`;
+const sendsAll = flag("--map").length ? `${sends} The grey ones are for us only (the 3D world map): never sent.` : sends;
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const filmClock = (f: number) => { const s = f / FPS; return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`; };
@@ -214,16 +222,16 @@ body{margin:0;background:#111;color:#ddd;font:15px/1.35 "DejaVu Sans",sans-serif
 header{padding:18px 22px 6px} h1{margin:0 0 6px;font-size:24px;color:#fff} .plan{margin:2px 0;color:#cfc6b0}
 .meta{color:#999;margin-top:6px} .grid{display:flex;flex-wrap:wrap;gap:14px;padding:14px 22px 22px}
 .card{width:460px;background:#1c1c1c;border:3px solid #333;border-radius:8px;overflow:hidden}
-.card.take{border-color:#e0a030} .card.before,.card.after{opacity:.6} .card.ref{border-color:#5a8fd0} .card.alt{border-color:#4fbf7a}
+.card.take{border-color:#e0a030} .card.before,.card.after{opacity:.6} .card.ref{border-color:#5a8fd0} .card.alt{border-color:#4fbf7a} .card.map{border-color:#8a8a8a;border-style:dashed}
 .card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
 .noimg{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#777;background:#000}
 .body{padding:8px 10px 10px} .id{font-weight:bold;color:#fff} .role{float:right;font-size:12px;text-transform:uppercase;color:#e0a030}
-.before .role,.after .role{color:#aaa} .ref .role{color:#7fb0ff} .alt .role{color:#7fe0a0} .small{color:#999;font-size:13px} .line{margin-top:4px;color:#f2e7cf}
+.before .role,.after .role{color:#aaa} .ref .role{color:#7fb0ff} .alt .role{color:#7fe0a0} .map .role{color:#c8c8c8} .small{color:#999;font-size:13px} .line{margin-top:4px;color:#f2e7cf}
 .job{margin-top:4px;color:#e8e8e8;font-weight:bold} .sends{margin-top:6px;color:#fff}
 .board{margin-top:4px;color:#b9b2a2;font-style:italic} .same{margin-top:6px;color:#ff7a6a;font-weight:bold}
 .card.unsent{border-style:dashed;border-color:#8a6a30} .card.unsent img{opacity:.45} .unsent-note{margin-top:6px;color:#e0a030;font-weight:bold}
 </style><header><h1>${esc(title)}</h1>${flag("--plan").map((p) => `<div class="plan">${esc(p)}</div>`).join("")}
-<div class="sends">${esc(sends)}</div>
+<div class="sends">${esc(sendsAll)}</div>
 <div class="meta">Take: ${filmClock(takeStart)} to ${filmClock(takeEnd)} on the Festival Cut's clock, ${seconds(takeEnd - takeStart)}. Orange: the take's shots. Dimmed: the shots either side. Times are from the take's start.</div></header>
 <div class="grid">${cards.map((c) => {
   const s = src(c.picture);

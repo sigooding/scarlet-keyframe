@@ -16,13 +16,32 @@ One HappyWan take covers one dialogue exchange or a run of consecutive shots, wh
 1. **Pick the shots.** `shot-info.ts` around the exchange; `sameRun` shows same-picture runs (merge them). Take a sheet, show the user, wait for their suggestions (CLAUDE.md: show the shots before generating).
 2. **Build one track for the whole take:** `shot-voice-track.ts <first beat> <speaker>+<speaker> <out.mp3> --to <last beat>`. Both voices at their film times, room tone in the gaps. (At least a near-silent track fails on HappyWan: always lay room tone or weather under it.)
 3. **Pick Route 2 references:** the empty room(s) and the cast heads on plain grey. Show both routes on the sheet if the room is not ready.
-4. **Write the prompt** (template below): the room map and spatial awareness, each reference's job, every shot with `Shot N [a–bs]:`, every line timed, the camera, the sound, then "keep the faces, hair and clothes exactly as in the references".
+4. **Write the prompt** with the `happywan-pe-en` skill's method, in its four parts (next section and the template below): each reference's job, the room map and spatial awareness, every shot with `Shot N [a–bs]:`, every line timed, each shot's camera (the choices are ours to make), the sound, and "keep the faces, hair and clothes exactly as in the references".
 5. **Generate one take.** `creative_create_flow`, attach the pictures and track by raw GitHub URL at a commit, add a `video-generation` node with `model_id: "happy-wan"`, `model_parameters: {"resolution": "720p", "aspect_ratio": "16:9", "duration_secs": N, "generate_audio": true}`, connect the pictures to `reference_images` and the track to `reference_audios` (**not** `connect_from`, which wires `start_frame`), set the prompt as a parts list (`text`, `image_reference`, `audio_reference` with the node ids), price with `estimate_only`, run once. One take per exchange: never call a generation again to retry.
 6. **Look at the take, send it to the user raw, then fit and install.**
    - `review.py <take> <sheet.jpg> <times...>` and `cuts.py <take> <expected s>...` (in `scripts/festival/fit-to-take/`) show the rooms, faces, props and where the model actually cut.
    - Fit the film's lines to the take: `scripts/festival/fit-to-take/` (`dump-runs.ts` → `phrases.py` → `repace.py` → `slide.py` → `merge.py`). HappyWan's sound moves the lines by 0–3 s; the film plays the take muted over its own voice files, so the lines move to where the take says them (never the words, only the gaps).
    - Install: `install_run_clip.py <take> <slug> <shots...> --any --lipsync <work>/plan-out/<name>-voices.wav` (pieces laid over the shots' exact frames; the shots are already fitted by `merge.py`'s `retimeShots`), or `install_clip.py <track.mp3> <take> <slug>` for a single shot.
    - `npm run build:festival-cut`, `audit-video-fit.ts`, `npx vitest run src/core/festival-cut.test.ts`. Keep the raw take in `takes/` unless the film holds it whole.
+
+## Writing the prompt: the `happywan-pe-en` skill (21 Dec 2026)
+
+HappyWan's own prompt guide is installed as the skill `happywan-pe-en` (`.agents/skills/happywan-pe-en/SKILL.md`, linked from `.claude/skills/`, its source pinned in `skills-lock.json`; installed from www.happywan.com on the user's request). **The user, 21 Dec 2026: "only use the skills prompting and use with elevenlabs".** So:
+- **Use it to write the prompt, and only for that.** Every take is still made through the ElevenLabs connector as this skill says (flow, `happy-wan` node, references wired to `reference_images` / `reference_audios`, `estimate_only`, one run), never through HappyWan's own site, app or API.
+- **Skip its other parts:** its "Check for updates" step (it runs `npx skills update`; update it only when the user asks), and its settings and media limits, which are HappyWan's own app's. The node's own fields and limits apply (`creative_get_model_schema`, or read the node back): `duration_secs` 2–45 whole seconds, `aspect_ratio` `16:9`, `resolution` `720p`, `generate_audio`.
+- **Its tags are our parts.** Where it writes `@Image1` or `@Audio1`, our prompt has an `image_reference` or `audio_reference` part naming that reference's node (a reference video likewise; check the part's type on the node before the first use), in the order the references are wired.
+- **Where it disagrees with CLAUDE.md or this skill, ours wins:** no film look, grain or colour grade unless the user asks (it suggests describing film looks); rain in every outside shot; Route 2 when the sets exist; no grey-box stills sent (a guide video only); the lip rules for every line.
+
+What it adds, and we now do in every prompt:
+- **Four parts:** `[Overview]` (one sentence: what happens and how it ends), `[Reference assets]` (one line per reference: what it supplies, to whom, in which shots), `[Overall direction]` (the place and its landmarks, i.e. our room map; the people, their clothes and props; the look; the rules for the whole take: sound, camera approach, what stays the same) and `[Shot plan]` (per shot: who is where, facing and looking where, holding what; the action as start, trigger, action, result; the camera; the sound).
+- **Several views of one person are bound together** ("these three pictures show the same woman, Vera: … from the front, … from behind, … a close-up of her face"), and a shot from behind or a turn gets a back or side view: a front head alone leaves the back to guesswork.
+- **Every exclusion says what stays:** "No music, no voices. Keep the rain, her heels and her breathing."
+- **Words on screen are named separately** ("the only words on screen are on her phone in shot 3: ISHIDA"), with a picture of the screen.
+- **Dense speech is flagged:** no more than about five English words a second of speaking; a line denser than that needs a longer window.
+- **A move is described by what the viewer sees:** where the camera starts and ends, its speed, the shake of a handheld, what blurs and what stays sharp.
+- **Settings go outside the prompt**, in the node's fields. Our opening line still names the cuts and their times, which has kept them on time.
+
+First used: Vera's run, b6–b14, one 45 s take (`takes/plans-and-sketches/bad-guy-run45-prompt.md`).
 
 ## Length, price and render time
 
@@ -50,6 +69,11 @@ The user's method, first used for the roadside inn and scene 10. The model is gi
 - **the place, empty**: a wide picture of the set from each direction a camera looks (for outside scenes, a map/aerial of the whole place plus the two directions, e.g. `public/film/img/sets/backstreet-kanda-night/{aerial,north,south}.jpg`);
 - **the people**: each character's cast head on plain grey (`public/film/img/cast/<id>/...-head.jpg`), cast as "Use it only for her face, hair and clothes, never for its plain grey studio background".
 
+**Start from the 3D world map** (the user, 21 Dec 2026: "created 3d world map of the movie for references"; "probably will need some refinements when we use it"). Every place in the film is a grey-box set in `scripts/festival/greybox/`, put together as one Tokyo (`world.js`, 25 sets) and the Boso coast (`boso.js`); `scripts/festival/greybox/scenes.md` says which set holds the scene. Before writing a take:
+1. Open the scene's set and **refine it against the scene's own pictures** (sides, doors, windows, props, who sits where); ask the user where the pictures disagree, fix the set's own file and keep the re-rendered sheets (its README, "Start here").
+2. Take the room map, each shot's camera position and the directions people move from it (the city has a true north: Vera runs EAST from the hotel to the viaduct).
+3. Put its plan and a render from each shot's camera on the take sheet with `--map` (grey cards, never sent). Don't send the model a still of the grey box; a guide video is the only grey-box reference it gets (below).
+
 Photos are indexed in `public/film/img/sets/README.md` / `cast/README.md` with `index.json` beside them. Making a new empty room is a Nano Banana 3 edit of the scene's best board (or a clean board from the existing art); put it under `sets/<place>/` with an entry in the README + index.
 
 **Each picture gets a job in the prompt** (the worked prompts in `examples/` show the style):
@@ -73,7 +97,7 @@ Photos are indexed in `public/film/img/sets/README.md` / `cast/README.md` with `
 - **Keep a speaking face turned slightly towards the camera**: not full profile.
 - **A near-silent track fails**: always have room tone or weather under the voice (`shot-voice-track.ts` does this by default); a digital-silence track failed twice and charged twice.
 - **Ask for a small gesture plainly, with its time** ("at 9.5 s he turns his head slowly to his left, then to his right, once: no"), and check it frame by frame.
-- **Lock the camera in every shot** unless the shot asks for a move ("The camera is still."). The Festival Cut adds no camera move to a clip (CLAUDE.md), so the take's camera is the shot's camera.
+- **Name each shot's camera** (the user, 21 Dec 2026: "just so we can make some of the other shots a tiny bit more cinematic"): its angle and height, the lens feel, and a move where it serves the shot (next section); otherwise "The camera is still." The Festival Cut adds no camera move to a clip (CLAUDE.md), so the take's camera is the shot's camera.
 - **Rain outside** in every outside prompt (CLAUDE.md), except scene 98.
 - **Join two trims of one track** by passing the file to ffmpeg twice (`-i T -i T`); one input fed to two trims came out 3.7 s long.
 - **Cuts land where asked** (b251: asked 2.0/6.3/8.4, came 2.04/6.38/8.42; scene 98 take 3: 2.9/7.1/21.9 → 2.92/7.17/21.92). `cuts.py` measures them.
@@ -120,36 +144,45 @@ The user: "we'll try using happy wan extend in future may improve outcomes"; "an
   - **Check it as a new take:** faces against the cast pictures, lips against the track (`lips_by_shot.py`, `sync_check.py`), and that nothing else moved. Send it to the user before installing.
 - Show the user a sheet first, as for any take, and record what came back here.
 
+## A tiny bit more cinematic (the user, 21 Dec 2026)
+
+The user's example, for Vera's run: "Low-angle handheld follow shot behind Vera trying to break into a run in stiletto heels down a wet sidewalk, heels slipping slightly on each strike, tring to balance, soft background motion blur, 35mm film look. maybe somethig like this would be better for vera? just a thought", and "just so we can make some of the other shots a tiny bit more cinematic". What that asks of every prompt:
+- **The camera, in film words, for each shot:** the angle and height (low, near the ground; eye level; high, looking down), the rig and the move where it helps (a handheld follow behind someone running; a slow push in on a realisation; a slow pan with a passing car; tracking alongside a walk), and where the move starts and ends. A still shot says so.
+- **The lens feel:** close or wide, shallow focus with the background soft, motion blur from a move, what stays sharp ("the focus stays on her").
+- **The body's physical truth:** weight, balance, breath, what the feet, the shoes and the ground do ("a heel slips slightly on each strike, she throws out her free arm to keep her balance").
+- **Dialogue too, gently:** a slow move or a low angle is fine in a talking shot. The lip rules stay (each line timed, a speaking face turned towards the camera, no over-the-shoulder shots), and so does real-time speed.
+- **The camera choices are ours to make** (the user, 21 Dec 2026: "use some creativity with it you make the camera choices"). Design each shot's camera for what the beat is about, and vary it across a sequence so it breathes: close and physical, then wide and small (one person in an empty city), then still where the action stops. Keep the 180° line, and name the choices on the take sheet so the user can change them.
+- **A run of short beats is one long take** (the user, 21 Dec 2026: "maybe a 45second vid because more consitant"): a montage of 5 s beats in one place goes into a single take of up to 45 s with a hard cut on each beat, so the face, the clothes, the street and the light stay the same across all of them. Use each beat's board where it helps (front, back and face views of the person, a prop's screen), and write the rest in words.
+- **"35mm film look":** taken as the lens feel, "a natural, slightly wide lens; shallow focus in the close shots", with "no film grain and no added colour grade", because grain and grades left the Festival Cut the same day (21 Dec 2026). Ask for the film stock's grain and colour only if the user says so.
+- **First planned:** Vera's run, `nw_song_b6`–`nw_song_b14`, one 45 s take with nine cameras (`takes/plans-and-sketches/bad-guy-run45-prompt.md` and `-sheet.jpg`); shot 2 is the user's low follow from behind, rendered first from the 3D run route (`run.js` shot `s73-follow`, `bad-guy-b7-follow-*`). Built and priced (27,267 credits); waiting for credits.
+
 ## Prompt template (Route 2)
 
-Worked, as-sent examples with results: `examples/happywan-route2-s10-b251.md` (scene 10 photographs, 14 s, four cuts, 8,483 credits), `examples/happywan-route2-inn-a.md` (inn take A, 44 s), `examples/happywan-route2-inn-c.md`.
+In the `happywan-pe-en` skill's four parts (21 Dec 2026). The worked, as-sent examples below are older and put the place first and the references after it; they hold the same content and worked well: `examples/happywan-route2-s10-b251.md` (scene 10 photographs, 14 s, four cuts, 8,483 credits), `examples/happywan-route2-inn-a.md` (inn take A, 44 s), `examples/happywan-route2-inn-c.md`. The first prompt in the four parts: `takes/plans-and-sketches/bad-guy-run45-prompt.md`.
 
 ````text
-A [tone] scene from a feature film: one N-second take with hard cuts between K shots. [One line: what happens.]
+[Overview]
+A [tone] scene from a feature film: one take with hard cuts between K shots, at <t1>, <t2> … seconds. [One sentence: what happens, and how it ends.]
 
-[The place], [city, district], [time of day]. [Weather if outside: "It is raining outside: …"]. [The room's fixed points and light, in words: the desk, the lamp, the window, the door, the counter…]
+[Reference assets]
+[picture: `public/film/img/sets/<place>/wide.jpg`] is [the place], empty: use it for [the room and its contents] throughout. Nobody is in it; [the characters] are added as described.
+[picture: `public/film/img/cast/<id>/<head>.jpg`] is [Name]: use it only for [his/her] face, hair and clothes, never for its plain grey studio background. [Several views of one person: "These pictures show the same woman, [Name]: … from the front, … from behind."]
+[picture: a prop, photograph or screen seen up close] is [the prop]: [who holds it, in which shots; "whenever it is seen, it shows exactly this picture"].
+[track: `the track (shot-voice-track.ts, above)`] is the scene's dialogue: [Name]'s and [Name]'s own voices over [the scene's quiet]. Play it as the take's soundtrack exactly as it is, from 0 seconds. Each line is spoken at exactly its time in it, by the person named, with that person's lips moving in sync with every syllable: the lips start moving when the voice starts and close when it stops. Nobody's lips move anywhere else; whoever is not speaking keeps their mouth closed and listens.
 
-[Character] is … (age, hair, clothes, bearing). [Character 2] is … They are [who is where: left/right, near/far, facing what].
-
-References:
-[picture: `public/film/img/sets/<place>/wide.jpg`] is [the place], empty: use it for [the room and its contents]. Nobody is in it; [the characters] are added as described.
-[picture: `public/film/img/cast/<id>/<head>.jpg`] is [Name]: a locked reference for [face, hair, clothes]. Use it only for [him/her], never for its plain grey studio background.
-[track: `the track (shot-voice-track.ts, above)`] is the scene's dialogue: [Name]'s and [Name]'s own voices over [the scene's quiet]. Use it as the take's soundtrack exactly as it is, from 0 seconds. Each line is spoken at exactly its time in it, by the person named, with that person's lips moving in sync with every syllable: the lips start moving when the voice starts and close when it stops. Nobody's lips move anywhere else; whoever is not speaking keeps their mouth closed and listens.
-
-The props: [each prop, where it is, who holds it from which shot on; prints/pictures are still: "nobody in it moves or speaks"].
-
-Shot 1 [0-<t>s]: [framing, as the reference], the camera is still. [Who is where, what they do, when.] From <a> to <b> seconds [Name] says quietly: "<line>".
-Shot 2 [<t>-<t2>s]: hard cut to [framing]. … The camera is still.
-…
-
+[Overall direction]
+[The place], [city, district], [time of day]. [Outside: "Rain is falling hard; the street is wet and shining, every light reflected in it."] The room map: [the fixed points and light: the desk, the lamp, the window, the door, the counter…]; [who is where: left/right of frame, near/far, facing what, looking at whom]; [where people enter and leave]. [Character] is … (age, hair, clothes, bearing). [Character 2] is … The props: [each prop, where it is, who holds it from which shot on; prints/pictures are still: "nobody in it moves or speaks"]. Nobody else is in the room. Keep [both] faces, hair and clothes exactly as in the references. Realistic, in the place's own light; no film grain and no added colour grade. No subtitles or captions[; the only words on screen are …]. [The camera moves only as each shot says / The camera stays still in every shot.] All movement is at natural, real-time speed, never sped up: people walk at a normal, steady walking pace unless a shot says they run.
 Voices: only the [two] voices in the dialogue track, at its times. Sound: [the scene's own sounds: rain on the roof, a train, the room's quiet]. No music.
 
-Keep [both] faces, hair and clothes exactly as in the references. Nobody else is in the room. No text anywhere. The camera stays still in every shot. All movement is at natural, real-time speed, never sped up: people walk at a normal, steady walking pace unless a shot says they run.
+[Shot plan]
+Shot 1 [0-<t>s]: [shot size and subject; the camera: angle, height, lens feel; still, or the move and where it starts and ends: "a low-angle handheld follow shot behind her"]. [Who is where, facing and looking where, holding what.] [The action: start, trigger, action, result.] From <a> to <b> seconds [Name] says quietly: "<line>" ([her] lips form every word from <a> to <b>; closed before and after).
+Shot 2 [<t>-<t2>s]: Hard cut. [Shot size and camera.] …
+…
 ````
 
 ## Grey-box guides as a reference video (trial, Dec 2026)
 
-`scripts/festival/greybox/` renders a rough 3D rehearsal of a shot or a whole take; wire it to `reference_videos`. Why and how
+`scripts/festival/greybox/` renders a rough 3D rehearsal of a shot or a whole take; wire it to `reference_videos`. Every place now has a set to rehearse in (the 3D world map, 21 Dec 2026: `scenes.md` in that folder). Why and how
 we use it (the user's six points: continuity, plans, sets, action, animatics, start and end frames) is in its README.
 It is billed for its own full length at the take's rate: (take + guide) x ~606 credits a second.
 - **b24-b25 (4 s, no dialogue):** followed the guide closely; installed ("perfect").

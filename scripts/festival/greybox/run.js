@@ -1241,6 +1241,14 @@ const SHOTS = [
   { id: 's74-hive', cam: 'V12', title: 's74-hive (V12): Link to hive-service-road-plan — Hive door & dumpster L, 8:52 sign ahead, pillars R',
     state: { light: 'run', signal: 'red', trainZ: 30, trainVis: false, shoe: true, car: false },
     figures: [['jack', 'walk', 52.8, 69.5, HD.N]] },
+  // Added 21 Dec 2026 for a planned take (the user's idea: "Low-angle handheld follow shot behind Vera trying to break
+  // into a run in stiletto heels down a wet sidewalk"): her own camera, low on the north sidewalk west of D_STREET,
+  // looking east down Station Ave at the viaduct. It is not one of CAMS (the stills job counts CAMS in two halves).
+  { id: 's73-follow', cam: 'F1', camDef: { id: 'F1', name: 'follow-low', mm: 30, pos: [1.2, 0.46, -6.3], target: [44.0, 2.6, -4.6],
+      what: 'FOLLOW LOW (E, behind Vera, 0.3 m above the sidewalk): hotel canopy L, Station Ave E to the glowing viaduct; she runs away from camera.' },
+    title: 's73-follow (F1): low handheld follow behind Vera as she breaks into a run east from the hotel door (nw_song_b7)',
+    state: { light: 'run', signal: 'red', trainZ: 0, trainVis: true, shoe: false, car: false },
+    figures: [['vera', 'run', 5.6, -7.0, HD.E, { y: Y_WALK, phase: 0.8, bag: true, phone: true }]] },
 ];
 
 function placeBlock(b) {
@@ -1338,7 +1346,7 @@ function renderFrame(f) {
     lastMeta = { w: W, h: H, over: f };
   } else if (curShot === 'shots') {
     const s = SHOTS[f % SHOTS.length];
-    const c = CAMS.find((x) => x.id === s.cam);
+    const c = s.camDef || CAMS.find((x) => x.id === s.cam);
     applyVis({ showWest: true, showSouth: true, showNorth: true, showFar: true, showCat: true, showRain: true });
     placeBlock(s);
     aimCam(c);

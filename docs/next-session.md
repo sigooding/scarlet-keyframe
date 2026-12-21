@@ -1,4 +1,4 @@
-# Next session: start here (handoff, 16 Dec 2026; scene 6 and the Festival Cut's look updated 21 Dec 2026)
+# Next session: start here (handoff, 16 Dec 2026; scene 6, the Festival Cut's look and the 3D world map updated 21 Dec 2026)
 
 The long session of 12–16 Dec 2026 ended here; the user starts a new one to save credits. Read `CLAUDE.md` first (it
 wins over anything older), then this page. Everything below is merged to `main`.
@@ -72,10 +72,35 @@ wins over anything older), then this page. Everything below is merged to `main`.
      After `merge.py` and before the installer, run
      `npx vitest run src/core/festival-cut.test.ts -t "never makes a shot shorter"`: it names any refused retime.
 5. **Empty sets** for the 12 most-talked places (Route 2 needs them; `public/film/img/sets/README.md` lists what
-   exists and what is still to make).
+   exists and what is still to make). Make them from the 3D world map's views (the layout) and the film's boards
+   (the look), as the empty bar was.
+6. **Vera's run, `nw_song_b6`–`nw_song_b14`, as ONE 45 s take: built, waiting for credits.** It began as the
+   user's idea for b7 (21 Dec 2026: a low-angle handheld follow shot behind her, heels slipping on the wet sidewalk),
+   then: "use some creativity with it you make the camera choices" and "maybe a 45second vid because more
+   consitant". Nine 5 s shots, one camera each; shot 2 is their follow shot. It is set up on the ElevenLabs flow
+   `cB26AsKFjJ0Yo9lHXAdc`, node `bLnNS6L3MMKogPLUk5UX` (references wired, prompt set, priced at 27,267 credits);
+   the run was refused because the workspace is out of credits. When the user adds credits, run that node once
+   (`creative_run_flow_nodes`), then review, send and install it as `takes/plans-and-sketches/bad-guy-run45-prompt.md`
+   says ("After the take"). It replaces `festival/she-runs.mp4` (b7) and `festival/car-passes.mp4` (b14). The rest of
+   the run (b15–b18, 20 s) could then be HappyWan Extend from it.
 
 ## Things to know
 
+- **The 3D world map** (the user, 21 Dec 2026: "created 3d world map of the movie for references"; "probably will
+  need some refinements when we use it"): every place in the film is a grey-box set in `scripts/festival/greybox/`,
+  put together as one Tokyo (`world.js`, 25 sets) and the Boso coast (`boso.js`). `scenes.md` there says which set
+  each scene is in; five places have none yet (Jack's car, the commuter train, the small crossing of `s27`/`s62`,
+  the arcade kiosk of `s54`, the plaza of `s99a`). Start every take from the scene's set, and refine the set first
+  against the scene's pictures (its README, "Start here"). The take sheet shows its plan and camera renders with
+  `--map`, never sent to the model.
+- **A tiny bit more cinematic** (the user, 21 Dec 2026): each shot's camera in film words (angle, height, lens, a
+  move where it helps), and the body's physical truth. The camera choices are ours ("use some creativity with it
+  you make the camera choices"), and a run of short beats is one long take ("maybe a 45second vid because more
+  consitant"). See CLAUDE.md and `happywan-video`.
+- **Prompts are written with the `happywan-pe-en` skill** (HappyWan's own prompt guide, installed 21 Dec 2026 in
+  `.agents/skills/`, pinned in `skills-lock.json`): its four parts, overview, reference assets, overall direction and
+  shot plan. The user: "only use the skills prompting and use with elevenlabs": the takes are still made through the
+  ElevenLabs connector, and its update check, settings and limits are skipped. `happywan-video`, "Writing the prompt".
 - **Video is HappyWan only** (the user, 21 Dec 2026: "the skill should only list happywan", "MiniMax H3, HeyGen are
   no longer fallbacks"): every new take, with or without characters, by `.claude/skills/happywan-video/SKILL.md`. The
   `kling-video`, `whole-shot-lipsync` and `seedance-video` folders are kept for their scripts and as history.
