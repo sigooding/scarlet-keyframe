@@ -11,6 +11,9 @@ when we use it". Every place in the film is a grey-box set in this folder, and t
 city helps i think"): one city that every take agrees with, so takes made apart cut together as one film. The same
 streets, the same side of the street, the same direction of travel, the same landmarks in the same places, whichever
 take a shot comes from. It is a reference for consistency, not a picture: rough blocks in the right places are enough.
+Don't polish it past that (the user, the same evening: "the run in 3d doesnt need to be perfect - we already producing
+the vodeo for that anyway"): fix what would mislead a prompt (a side, a direction, a prop in the wrong place), and once
+a take of a place exists, the take is the better reference.
 
 - **Setup in a new session:** `npm install` here (three 0.187.0). A render is
   `node render.cjs <job> <outDir> <frames> '<set>.html?w=1280&h=720'` (headless Chromium; the whole Tokyo map loads in
@@ -312,6 +315,10 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
     their boards in `takes/greybox-guides/run-take-a-check.jpg` and `run-take-b-check.jpg`. No geometry changed: the set
     already agreed with the boards; where boards disagree with each other (b6's railway along the street) it follows
     b9 and the take prompts say so.
+    Two cameras moved the same day (the user: "you can change it if need be - if flaws?"): T5 (b10) stood too close
+    to her head, and B5 (b18) was V6's camera looking north, with her coming toward it barefoot before the shoe; it now
+    looks south along the SE kerb from the gutter, the shoe in front and her past it, as 73-15 does. Panels redone on
+    both check sheets.
   - `run-sheets.py` builds `takes/greybox-guides/run-{plan,views,blocking,shots,over,audit}.jpg` (14 OK, 6 MINOR,
     3 DRIFT, 1 NOTE across 24 audited stills/sheet) plus 11 clean 1920×1080 single-camera guides
     (`run-V{1,2,3,6,7,8,9,10,12}-*.jpg` and `run-V5-crossing-{red,green}.jpg`). `run-plan.jpg` (1931×1691) is

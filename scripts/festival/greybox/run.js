@@ -1263,7 +1263,7 @@ const SHOTS = [
       [['vera', 'run', 8.5, -7.0, HD.E, { y: Y_WALK, phase: 0.5, bag: true, phone: true }]]],
     ['T4', 'high-wide', 30, [-6.0, 5.6, -0.6], [40.0, 2.2, -0.4], 'b9: high and wide from behind over the avenue; she runs in the road toward the lit train',
       [['vera', 'run', 10.0, -0.6, HD.E, { y: Y_ROAD, phase: 1.2, bag: true, phone: true }]]],
-    ['T5', 'face-lead', 45, [12.1, 1.45, -0.85], [11.0, 1.55, -0.9], 'b10: close-up leading her, a little below her eyes, looking west back along the avenue',
+    ['T5', 'face-lead', 45, [12.4, 1.26, -0.85], [11.0, 1.24, -0.9], 'b10: close-up leading her, a little below her eyes, looking west back along the avenue',
       [['vera', 'run', 11.0, -0.9, HD.E, { y: Y_ROAD, phase: 2.0, bag: true, phone: true }]]],
     ['T6', 'feet-track', 32, [12.6, 0.28, -5.0], [12.6, 0.3, -7.4], 'b11: ground-level tracking from the road side; she runs left to right',
       [['vera', 'run', 12.6, -6.9, HD.E, { y: Y_WALK, phase: 2.6, bag: true, phone: true }]]],
@@ -1282,7 +1282,11 @@ const SHOTS = [
   // Added 21 Dec 2026: the 45 s take timed out, so the run became take A (b6-b13, 40 s: T1-T8 above) and take B
   // (b14-b18, 25 s), the user's "cut to 40secs and add another after". Take B's five cameras, frames 18-22 of 'shots':
   // the car passes her just past the shutters, she runs past VM-1 in its dark gap, the chime at the NW corner, across
-  // the north zebra on red, and the right heel left in the SE kerb puddle as she turns south toward the camera.
+  // the north zebra on red, and the right heel left in the SE kerb puddle as she runs on south. B5 was first V6's
+  // camera (looking north: she came toward us barefoot before reaching the shoe); moved the same day into the gutter
+  // at the end of the east zebra, looking south along the SE kerb, as 73-15 frames it: the kerb on the left, the
+  // stripes on the right, the shoe in front, and her beyond it, running on. (Looking west from under the bridge, the
+  // raised corner hides the shoe.)
   ...[
     ['B1', 'kerb-car', 28, [24.5, 0.45, -5.15], [64.0, 1.9, -4.7], 'b14: low at the north kerb looking east; the sedan has passed her in the near lane and pulls away',
       [['vera', 'run', 31.0, -7.0, HD.E, { y: Y_WALK, phase: 1.6, bag: true, phone: true }]], true, false],
@@ -1292,8 +1296,8 @@ const SHOTS = [
       [['vera', 'run', 49.6, -7.2, HD.E, { y: Y_WALK, phase: 0.6, bag: true, phone: true }]], false, false],
     ['B4', 'on-red', 26, [52.2, 1.35, 1.8], [61.2, 2.1, -7.2], 'b17: from the SW of the junction (V5), she runs left to right across the north zebra on red',
       [['vera', 'run', 55.5, -7.2, HD.E, { y: Y_ROAD, phase: 1.1, bag: true, phone: true }]], false, false],
-    ['B5', 'shoe-stays', 38, [59.8, 0.42, 8.8], [59.2, 0.2, -2.0], 'b18: low at the SE kerb (V6); she turns south across the east zebra toward us, the right heel stays in the puddle',
-      [['vera', 'run', 58.8, 2.6, HD.S, { y: Y_ROAD, phase: 0.9, bag: true, phone: true, bareRight: true }]], false, true],
+    ['B5', 'shoe-stays', 32, [60.2, 0.32, 3.3], [58.5, 0.8, 20.0], 'b18: low in the gutter at the end of the east zebra, looking south along the SE kerb; the right heel stays in the puddle, she runs on south',
+      [['vera', 'run', 59.6, 9.5, HD.S, { y: Y_ROAD, phase: 0.9, bag: true, phone: true, bareRight: true }]], false, true],
   ].map(([id, name, mm, pos, target, what, figures, car, shoe]) => ({
     id: `take45-${id}`, cam: id, camDef: { id, name, mm, pos, target, what },
     title: `take45 ${id} (${name}): ${what}`,
