@@ -4523,7 +4523,12 @@
   "nw_song_b16": "/film/video/festival/bad-guy-run-a2-4.mp4",
   "nw_song_b17": "/film/video/festival/bad-guy-run-a2-5.mp4",
   "nw_song_b18": "/film/video/festival/bad-guy-run-a2-6.mp4",
-  "nw_song_b19": "/film/video/festival/bad-guy-run-a2-7.mp4"
+  "nw_song_b19": "/film/video/festival/bad-guy-run-a2-7.mp4",
+  "nw_song_b36": "/film/video/festival/bad-guy-empty-1.mp4",
+  "nw_song_b37": "/film/video/festival/bad-guy-empty-2.mp4",
+  "nw_song_b40": "/film/video/festival/bad-guy-home-1.mp4",
+  "nw_song_b41": "/film/video/festival/bad-guy-home-2.mp4",
+  "nw_song_b42": "/film/video/festival/bad-guy-home-3.mp4"
  },
  "sfx": [
   {
@@ -4975,6 +4980,18 @@
    "fadeInMs": 80,
    "fadeOutMs": 600,
    "loop": false
+  },
+  {
+   "id": "fc_sfx_38",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/bad-guy-home.mp3",
+   "anchorId": "nw_song_b40",
+   "gain": 0.94,
+   "fileMs": 15000,
+   "offsetMs": 0,
+   "fadeInMs": 120,
+   "fadeOutMs": 600,
+   "loop": false
   }
  ],
  "ambience": [
@@ -5366,6 +5383,12 @@
    "offsetMs": -600,
    "fadeInMs": 600,
    "durationMs": 86266.667
+  },
+  "ac_amb_845": {
+   "anchorId": "nw_b1697",
+   "offsetMs": -600,
+   "fadeInMs": 600,
+   "durationMs": 55391.667
   }
  },
  "voiceGainDb": {
@@ -9765,7 +9788,9 @@
   "nw_song_b11": 119,
   "nw_song_b12": 128,
   "nw_song_b13": 122,
-  "nw_song_b19": 117
+  "nw_song_b19": 117,
+  "nw_song_b40": 116,
+  "nw_song_b42": 124
  },
  "lCuts": [
   "ac_vox_55",
@@ -10055,8 +10080,13 @@
   "nw_song_b33": 120,
   "nw_song_b34": 120,
   "nw_song_b35": 120,
+  "nw_song_b36": 120,
+  "nw_song_b37": 120,
   "nw_song_b38": 120,
   "nw_song_b39": 120,
+  "nw_song_b40": 116,
+  "nw_song_b41": 120,
+  "nw_song_b42": 124,
   "nw_song_b6": 115,
   "nw_song_b7": 121,
   "nw_song_b8": 120,

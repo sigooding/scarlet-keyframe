@@ -25,6 +25,7 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 | [`scene-1-previous/`](#scene-1-previous) | 12 | 41.8 MB | Nov 2026 | Scene 1's earlier clips, taken out of the film when the redo's takes replaced them (13 and 15 Dec 2026). |
 | [`happywan-run/`](#happywan-run) | 4 | 40.8 MB | 21 Dec 2026 | Vera's run in the Bad Guy song (`nw_song_b6`-`nw_song_b19`): take B (an alternate), the source A2 was extended from, and A2's shot 7 with the feet still that a HappyWan Edit fixed it with. Take A1 (b6-b12) is in the film whole; take A2 (b13-b19) is too, but for its shot 7, which plays the edit. |
 | [`run-previous/`](#run-previous) | 2 | 8.7 MB | 25 Nov 2026 | Vera's run's earlier clips, taken out of the film when the HappyWan takes replaced them (21 Dec 2026). |
+| [`happywan-song/`](#happywan-song) | 2 | 23.1 MB | 21 Dec 2026 | HappyWan takes of the Bad Guy song after Vera's run (the hotel, the meeting with Jack, the empty places, coming home) that the film doesn't hold whole. |
 | [`happywan-scene-6/`](#happywan-scene-6) | 2 | 22.7 MB | 20 Dec 2026 | The scene 6 remake's HappyWan takes (the empty interview room, its two bare side walls and the cast heads) that the film doesn't hold whole: takes 2b and 3. Takes 1, 2a, 4 and 5 are in the film whole. |
 | [`scene-6-previous/`](#scene-6-previous) | 13 | 24.9 MB | Nov to 12 Dec 2026 | Scene 6's earlier clips of nw_b119–nw_b151, taken out of the film when the remake's takes 1, 2a, 2b and 3 replaced them (20 Dec 2026). |
 | [`happywan-inn/`](#happywan-inn) | 3 | 60.7 MB | 12 Dec 2026 | The roadside inn's HappyWan takes, made from the empty rooms and the cast (Route 2), that the film doesn't hold whole. The inn's other takes are in the film whole, so they aren't kept twice. |
@@ -125,6 +126,17 @@ Vera's run's clips from before the HappyWan takes, as the film played them. Take
 |---|---:|---:|---|---|---|---|
 | [`she-runs.mp4`](run-previous/she-runs.mp4) | 5.0 s | 4.2 MB | 1920×1080 | no | replaced (`nw_song_b7`), 21 Dec 2026, by take A1 | A side-on shot of her running across the street, made with an older model (Nov 2026). |
 | [`car-passes.mp4`](run-previous/car-passes.mp4) | 5.0 s | 4.5 MB | 1920×1080 | no | replaced (`nw_song_b14`), 21 Dec 2026, by take A2 | A car passing her on the wet avenue, made with an older model (Nov 2026); the 3D check found it ran the wrong way, and she was barefoot too early. |
+
+## happywan-song
+
+HappyWan (`happy-wan`, 720p, 16:9, sound on) takes of the Bad Guy song after Vera's run, `nw_song_b1` to `nw_song_b42`: the hotel lounge, the meeting with Jack under the railway, the empty places and her coming home, filmed in the manner of In the Mood for Love (the user, 21 Dec 2026: "for the final scenes in this act with jack I want 'In the Mood for Love' style camera shots"). Route 2: the empty places and the cast sheets, every shot written in words. Plans, prompts and take sheets: `plans-and-sketches/bad-guy-finish-prompts.md` and `bad-guy-finish-*-sheet.jpg`. Each take is laid over its shots' own span on the film's clock, so the song stays in step; the film plays the first part of each take.
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`song-b36-b37-empty-places-11s.mp4`](happywan-song/song-b36-b37-empty-places-11s.mp4) | 11.0 s | 10.0 MB | 1280×720 | yes | longer than the film's copy (11.0 s; the film uses 10.0 s) | `bad-guy-empty-1`, `-2` |
+| ↳ | | | | | Take MA (6,665 credits, about 4 minutes): the shut Hive's street in the rain with a slow push in, then a hard cut at exactly 5.00 s to the two vending machines under the railway. No one in either. The film plays its first 10 s over b36 and b37 (120 frames each), with the film's own rain bed and vending hum. | |
+| [`song-b40-b42-home-16s.mp4`](happywan-song/song-b40-b42-home-16s.mp4) | 16.0 s | 13.1 MB | 1280×720 | yes | longer than the film's copy (16.0 s; the film uses 15.0 s) | `bad-guy-home-1` to `-3` |
+| ↳ | | | | | Take MH (9,695 credits, about 11 minutes): she limps along the walkway to her door; from inside the dark flat she steps in, facing us (the user's note on b41: "entering flat"); she sits on the floor against the bed by the rain-streaked window. Her left foot is in the red heel and the right bare all through. Cuts at 4.83 and 9.83 s, so b40-b42 are 116, 120 and 124 frames (15 s, as before). Its own sound (rain, her uneven steps, the door, the room) plays as `fc_sfx_38` under the song, as for the run, and the flat's rain bed (`ac_amb_845`) now comes in 0.6 s before scene 76 and still ends where it did. | |
 
 ## happywan-scene-6
 
