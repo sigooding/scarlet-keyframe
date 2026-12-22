@@ -408,6 +408,35 @@ export class WebAudioPlaybackEngine {
     return this.anchorPlayheadMs + elapsedSec * 1000 * this.playSpeed;
   }
 
+  /**
+   * Where the song being heard now is, in ms on the film's clock: the clock less the time the sound takes to leave the
+   * speakers (a few hundredths of a second wired, a fifth of a second or more over Bluetooth). A picture that must
+   * match the sound (a singer's lips) follows this. `undefined` while playing but nothing is heard yet (the first
+   * moments after play, before the output catches up with the clock).
+   */
+  getHeardPlayheadMs(): number | undefined {
+    if (!this.playing || !this.ctx) return this.anchorPlayheadMs;
+    const heardCtxTime = this.ctx.currentTime - this.outputDelaySec(this.ctx);
+    if (heardCtxTime < this.anchorCtxTime) return undefined;
+    return this.anchorPlayheadMs + (heardCtxTime - this.anchorCtxTime) * 1000 * this.playSpeed;
+  }
+
+  /** How far the sound leaving the speakers is behind `ctx.currentTime`, in seconds (at most 0.3 s). */
+  private outputDelaySec(ctx: AudioContext): number {
+    let delay = (Number(ctx.baseLatency) || 0) + (Number(ctx.outputLatency) || 0);
+    try {
+      // The output's own timestamp, where the browser gives one: the context time being heard at a moment.
+      const stamp = typeof ctx.getOutputTimestamp === "function" ? ctx.getOutputTimestamp() : undefined;
+      if (stamp && Number(stamp.contextTime) > 0 && Number(stamp.performanceTime) > 0) {
+        const heardNow = Number(stamp.contextTime) + (performance.now() - Number(stamp.performanceTime)) / 1000;
+        delay = ctx.currentTime - heardNow;
+      }
+    } catch {
+      // Keep the latency figures.
+    }
+    return Number.isFinite(delay) ? Math.max(0, Math.min(0.3, delay)) : 0;
+  }
+
   startPlayback(fromMs: number, speed = 1): void {
     this.stopAllSources();
     const ctx = this.ensureContext();

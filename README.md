@@ -370,9 +370,16 @@ The viewer used to jump the clip to each new frame while playing, 24 times a sec
 in Chromium, a 10 s clip showed **1 frame out of 96** in four seconds of playback, and one jump while scrubbing took
 150–1,000 ms. Now:
 
-- **While playing, a clip plays by itself** and is only steered to the playhead (a little faster or slower; one jump
-  if it falls well behind). Stopped, scrubbing, stepping or shuttling back, every frame is exact as before. The
-  render page (MP4 export) still steps every frame exactly.
+- **While playing, a clip plays by itself** and is only steered to the song (a little faster or slower, 8% at most;
+  one jump if it falls well behind). Stopped, scrubbing, stepping or shuttling back, every frame is exact as before.
+  The render page (MP4 export) still steps every frame exactly.
+- **Clips start in step with the song** (Dec 2026, after the I See music video's lips were late at the start of each
+  shot). The next clip is set up out of sight 1.5 s before its cut, loaded and on its first frame, and starts there at
+  the cut without a seek. A clip is steered to the song as you hear it: between the frames the screen is drawn for,
+  and after the speakers' delay. When play is pressed, it waits for the song to be heard. A clip that must seek first
+  starts ahead by the time a seek takes, learnt from each start. Measured in Chromium against the song as heard, the
+  first second of each shot went from a median 33 ms late (35% of frames within half a frame) to 4–6 ms (78–90% over
+  two runs). The code is in `src/core/clipSync.ts`.
 - **Light copies.** `npm run serve` and `npm run dev` make, in the background, a copy of every clip under
   `public/film/video/` that is 960 px wide with a keyframe every 12 frames and no sound, plus a still of its first
   frame, under `public/proxies/` (mirroring the clip's path; never committed). The viewer plays the copy while you
