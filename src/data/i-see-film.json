@@ -1,0 +1,276 @@
+{
+ "id": "i-see-film",
+ "title": "I See (music video)",
+ "tagline": "A 1960s music video",
+ "gameKind": "storyboard",
+ "startSceneId": "isee_video",
+ "characters": [
+  {
+   "id": "isee_stage",
+   "name": "Action",
+   "role": "Visual and sound directions",
+   "avatarUrl": ""
+  },
+  {
+   "id": "isee_singer",
+   "name": "The singer",
+   "role": "Sings \"I See\" on a stage with a painted moon",
+   "avatarUrl": "/i-see/img/singer-face.jpg"
+  },
+  {
+   "id": "isee_choir",
+   "name": "The choir",
+   "role": "Children, heard but seen only as silhouettes against the moon",
+   "avatarUrl": ""
+  }
+ ],
+ "captionStyle": {
+  "position": "bottom",
+  "size": "M",
+  "backgroundBox": false,
+  "showSpeaker": false,
+  "italicNarration": true
+ },
+ "cutOptions": {
+  "aspectFraming": "16:9"
+ },
+ "productionStatus": "Finished music video: 2:01, 22 shots cut to the song, 4:3 inside the 16:9 frame",
+ "independentStoryboardPictures": true,
+ "scenes": [
+  {
+   "id": "isee_video",
+   "title": "I See: music video",
+   "animaticMark": "01",
+   "nodeType": "cutscene",
+   "prose": "",
+   "musicMode": "track",
+   "musicUrl": "/i-see/audio/i-see.mp3",
+   "musicLevel": 1,
+   "musicLoop": false,
+   "musicFadeSeconds": 0,
+   "dialogueBeats": [
+    {
+     "id": "isee_b01",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "Fade in on her profile at the microphone, the painted moon behind her; the camera pulls back to a medium shot, the children's choir in silhouette at the right.",
+     "background": "video:/i-see/video/01-profile-pull-back.mp4",
+     "backgroundHold": false,
+     "durationFrames": 230,
+     "captions": []
+    },
+    {
+     "id": "isee_b02",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "Wide: the whole stage and the painted moon; she stands small at the microphone in a pool of light, the choir in silhouette at the right.",
+     "background": "video:/i-see/video/02-the-stage.mp4",
+     "backgroundHold": false,
+     "durationFrames": 125,
+     "captions": []
+    },
+    {
+     "id": "isee_b03",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "From the front: she sings into the microphone, framed by the moon.",
+     "background": "video:/i-see/video/03-front.mp4",
+     "backgroundHold": false,
+     "durationFrames": 115,
+     "captions": []
+    },
+    {
+     "id": "isee_b04",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "Close-up in profile at the microphone, the moon and the choir's silhouettes behind her.",
+     "background": "video:/i-see/video/04-profile.mp4",
+     "backgroundHold": false,
+     "durationFrames": 100,
+     "captions": []
+    },
+    {
+     "id": "isee_b05",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "Close-up from the front, the camera pushing in slowly to her face as she sings; the choir's silhouettes at the right.",
+     "background": "video:/i-see/video/05-push-in.mp4",
+     "backgroundHold": false,
+     "durationFrames": 232,
+     "captions": []
+    },
+    {
+     "id": "isee_b06",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "Wide, from the side of the stage: she sings at the microphone stand under the moon; the camera drifts.",
+     "background": "video:/i-see/video/06-the-stage.mp4",
+     "backgroundHold": false,
+     "durationFrames": 106,
+     "captions": []
+    },
+    {
+     "id": "isee_b07",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "Medium shot from the side: she sings, closes her eyes and turns toward the microphone as the camera moves round her.",
+     "background": "video:/i-see/video/07-eyes-closed.mp4",
+     "backgroundHold": false,
+     "durationFrames": 141,
+     "captions": []
+    },
+    {
+     "id": "isee_b08",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "Medium shot, three-quarter: she sings, one hand at her side, the choir's silhouettes under the moon.",
+     "background": "video:/i-see/video/08-three-quarter.mp4",
+     "backgroundHold": false,
+     "durationFrames": 87,
+     "captions": []
+    },
+    {
+     "id": "isee_b09",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "Close-up, straight on: she sings into the microphone, the moon filling the frame behind her.",
+     "background": "video:/i-see/video/09-close-up.mp4",
+     "backgroundHold": false,
+     "durationFrames": 74,
+     "captions": []
+    },
+    {
+     "id": "isee_b10",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "From high above: she looks up from her pool of light on the dark stage, singing.",
+     "background": "video:/i-see/video/10-from-above.mp4",
+     "backgroundHold": false,
+     "durationFrames": 93,
+     "captions": []
+    },
+    {
+     "id": "isee_b11",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "Extreme close-up of her eyes; the camera eases back to her face as she closes her eyes and sings.",
+     "background": "video:/i-see/video/11-her-eyes.mp4",
+     "backgroundHold": false,
+     "durationFrames": 167,
+     "captions": []
+    },
+    {
+     "id": "isee_b12",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "Wide from the front, pushing in: she sings at the microphone in front of the moon, the choir at the right.",
+     "background": "video:/i-see/video/12-wide-push-in.mp4",
+     "backgroundHold": false,
+     "durationFrames": 155,
+     "captions": []
+    },
+    {
+     "id": "isee_b13",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "Close-up in profile at the microphone, the choir's silhouettes below the moon.",
+     "background": "video:/i-see/video/13-profile.mp4",
+     "backgroundHold": false,
+     "durationFrames": 94,
+     "captions": []
+    },
+    {
+     "id": "isee_b14",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "Close-up from the front: she ends the line and smiles.",
+     "background": "video:/i-see/video/14-smile.mp4",
+     "backgroundHold": false,
+     "durationFrames": 45,
+     "captions": []
+    },
+    {
+     "id": "isee_b15",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "Wide, pushing in: she stands at the microphone with her hands together, the choir at the right.",
+     "background": "video:/i-see/video/15-hands-together.mp4",
+     "backgroundHold": false,
+     "durationFrames": 170,
+     "captions": []
+    },
+    {
+     "id": "isee_b16",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "Medium shot from the side: eyes closed and hands together, she sways a little; the camera moves with her.",
+     "background": "video:/i-see/video/16-eyes-closed.mp4",
+     "backgroundHold": false,
+     "durationFrames": 126,
+     "captions": []
+    },
+    {
+     "id": "isee_b17",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "Pushing in from a medium shot to a close-up: she opens her eyes and smiles.",
+     "background": "video:/i-see/video/17-smile.mp4",
+     "backgroundHold": false,
+     "durationFrames": 84,
+     "captions": []
+    },
+    {
+     "id": "isee_b18",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "Wide: the whole stage again; she stands at the microphone in the light, the choir at the right.",
+     "background": "video:/i-see/video/18-the-stage.mp4",
+     "backgroundHold": false,
+     "durationFrames": 128,
+     "captions": []
+    },
+    {
+     "id": "isee_b19",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "Close-up in profile, eyes closed, singing softly into the microphone.",
+     "background": "video:/i-see/video/19-profile.mp4",
+     "backgroundHold": false,
+     "durationFrames": 170,
+     "captions": []
+    },
+    {
+     "id": "isee_b20",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "The painted moon alone; the camera sinks to the children's choir standing in silhouette against it.",
+     "background": "video:/i-see/video/20-the-moon.mp4",
+     "backgroundHold": false,
+     "durationFrames": 128,
+     "captions": []
+    },
+    {
+     "id": "isee_b21",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "Close-up from the side, eyes closed; she opens them and smiles.",
+     "background": "video:/i-see/video/21-close-up-smile.mp4",
+     "backgroundHold": false,
+     "durationFrames": 88,
+     "captions": []
+    },
+    {
+     "id": "isee_b22",
+     "characterId": "isee_stage",
+     "text": "",
+     "shotDescription": "At the microphone; the camera pulls back to the whole stage under the moon, and the picture fades to black.",
+     "background": "video:/i-see/video/22-pull-back.mp4",
+     "backgroundHold": false,
+     "durationFrames": 251,
+     "captions": []
+    }
+   ],
+   "choices": []
+  }
+ ]
+}

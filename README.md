@@ -234,6 +234,17 @@ That film's pictures, voices and sounds stay in Scarlet Reel; this repository do
 and pick scarlett-witness's `public` folder; then every picture in it is in the picture browser. The link is forgotten
 when the page reloads.
 
+## Yuna's Revenge and I See
+
+Two small films sit beside it in the film selector. Each is one scene: a video clip per shot under one music track,
+written into the app by a script from its takes.
+
+- **Yuna's Revenge (trailer)**, 36 s: `scripts/yunas-revenge/cut-trailer.py`, media in `public/yunas-revenge/`.
+- **I See (music video)**, 2:01, a 1960s music video for the song: `scripts/i-see/cut-music-video.py`, media in
+  `public/i-see/`. Its picture is 4:3. The viewer crops a clip to fill the 16:9 frame, so each clip carries the 4:3
+  picture in the middle of a 16:9 frame, black at the sides, and the film adds no letterbox. The light copies cover
+  `public/film/video/` only, so these clips have a keyframe every second instead, which keeps scrubbing smooth.
+
 ## Making MP4 export faster
 
 Export is **CPU-bound, not GPU-bound**, which is why a fast GPU sits at a few per cent while it works. Each frame is
