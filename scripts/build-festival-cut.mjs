@@ -100,11 +100,15 @@ for (const c of Object.values(cutoutsByPicture)) used.push(c.depthMap, c.depthPl
 for (const s of [...(out.sfx ?? []), ...(out.ambience ?? []), ...(out.music ?? []), ...(out.voices ?? [])]) for (const part of s.src.split("+")) if (part.includes("/")) used.push(part.replace(/^file:/, ""));
 for (const patch of Object.values(out.clipPatches ?? {})) if (typeof patch.src === "string" && patch.src.startsWith("/")) used.push(patch.src);
 for (const p of used) index.add(p);
-if (index.size !== before) writeFileSync(MEDIA_INDEX, `${JSON.stringify([...index].sort(), null, 2)}\n`);
+const added = index.size - before;
+// A clip taken out of the film (moved to takes/) leaves the index, so the editor doesn't list a file that is gone.
+let dropped = 0;
+for (const p of [...index]) if (p.startsWith("/film/video/") && !existsSync(join(PUBLIC, p))) { index.delete(p); dropped += 1; }
+if (added || dropped) writeFileSync(MEDIA_INDEX, `${JSON.stringify([...index].sort(), null, 2)}\n`);
 
 console.log(`${pictures.size} pictures; ${Object.keys(depthByPicture).length} with a depth map; ${pictures.size - Object.keys(depthByPicture).length} without`);
 console.log(`${Object.keys(cutoutsByPicture).length} pictures with people cut out`);
-console.log(`${Object.keys(pictureReplacements).length} repaired pictures; ${index.size - before} files added to the media index`);
+console.log(`${Object.keys(pictureReplacements).length} repaired pictures; ${added} files added to the media index${dropped ? `, ${dropped} clips no longer in the folder taken out` : ""}`);
 
 // Clip facts for the tests: every clip the cut shows, measured once (again when its file's size changes).
 const shown = new Set(Object.values(out.videoShots ?? {}));

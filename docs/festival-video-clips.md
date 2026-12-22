@@ -268,6 +268,12 @@ Every video clip the Festival Cut plays, in film order. **Timecode** is what the
 | 54:10:08 | 71 — Everyone's awake | `nw_b1173` | 3.08 s | `festival/alive-s71-bulbs-swing.mp4` | 3.58 s |
 | 54:26:01 | 72 — The call | `nw_b1178` | 6.71 s | `festival/lipsync-vera-the-call-from-ishida-1.mp4` | 7.21 s |
 | 54:32:18 | 72 — The call | `nw_b1183` | 7.96 s | `festival/lipsync-vera-the-call-from-ishida-2.mp4` | 8.46 s |
+| 54:49:11 | The night after the call: Vera doesn't move. The piano plays on. | `nw_song_b1` | 2.58 s | `festival/bad-guy-hotel-1.mp4` | 3.08 s |
+| 54:52:01 | The night after the call: She was with Mr. Jack. He had been hidin | `nw_b1190` | 10.79 s | `festival/bad-guy-hotel-2.mp4` | 11.29 s |
+| 55:02:20 | The night after the call: The phone slowly lowers from her ear. | `nw_song_b2` | 4.96 s | `festival/bad-guy-hotel-3.mp4` | 5.46 s |
+| 55:07:19 | The night after the call: The clock ticks. She puts his lighter in | `nw_song_b3` | 5.00 s | `festival/bad-guy-hotel-4.mp4` | 5.50 s |
+| 55:12:19 | The night after the call: Not running yet. Walking very carefully. | `nw_song_b4` | 5.00 s | `festival/bad-guy-hotel-5.mp4` | 5.50 s |
+| 55:17:19 | The night after the call: The blue umbrella stays where she left i | `nw_song_b5` | 5.00 s | `festival/bad-guy-hotel-6.mp4` | 5.50 s |
 | 55:22:19 | The night after the call: Vera comes out of the hotel into the rai | `nw_song_b6` | 4.79 s | `festival/bad-guy-run-a1-1.mp4` | 5.29 s |
 | 55:27:14 | The night after the call: and starts to run. | `nw_song_b7` | 5.04 s | `festival/bad-guy-run-a1-2.mp4` | 5.54 s |
 | 55:32:15 | The night after the call: The call is still lit in her fist: ISHID | `nw_song_b8` | 5.00 s | `festival/bad-guy-run-a1-3.mp4` | 5.50 s |
@@ -282,15 +288,26 @@ Every video clip the Festival Cut plays, in film order. **Timecode** is what the
 | 56:17:22 | The night after the call: She runs through it on red. | `nw_song_b17` | 5.00 s | `festival/bad-guy-run-a2-5.mp4` | 5.50 s |
 | 56:22:22 | The night after the call: One heel skids. The shoe stays behind in | `nw_song_b18` | 5.00 s | `festival/bad-guy-run-a2-6.mp4` | 5.50 s |
 | 56:27:22 | The night after the call: In a city of fourteen million people, no | `nw_song_b19` | 4.88 s | `festival/bad-guy-run-a2-7.mp4` | 4.88 s |
-| 56:53:08 | The night after the call: You knew. | `nw_b1226` | 3.50 s | `festival/lipsync-vera-you-knew.mp4` | 4.00 s |
-| 56:56:20 | The night after the call: Jack doesn't answer. That silence is the | `nw_song_b25` | 5.00 s | `festival/lipsync-jack-listening-his-silence.mp4` | 5.50 s |
+| 56:32:19 | The night after the call: His hands are dark. He has not washed th | `nw_song_b20` | 5.00 s | `festival/lipsync-vera-dont-you-knew-1.mp4` | 5.50 s |
+| 56:37:19 | The night after the call: Vera slows. Stops. Twenty metres apart. | `nw_song_b21` | 2.58 s | `festival/lipsync-vera-dont-you-knew-2.mp4` | 3.08 s |
+| 56:40:09 | The night after the call: She is crying, almost silently. | `nw_song_b22` | 2.42 s | `festival/lipsync-vera-dont-you-knew-3.mp4` | 2.92 s |
+| 56:42:19 | The night after the call: Jack takes one step toward her. | `nw_song_b23` | 2.04 s | `festival/lipsync-vera-dont-you-knew-4.mp4` | 2.54 s |
+| 56:44:20 | The night after the call: Don't. | `nw_b1221` | 3.50 s | `festival/lipsync-vera-dont-you-knew-5.mp4` | 4.00 s |
+| 56:48:08 | The night after the call: She walks toward him. One shoe, one bare | `nw_song_b24` | 4.63 s | `festival/lipsync-vera-dont-you-knew-6.mp4` | 5.13 s |
+| 56:52:23 | The night after the call: You knew. | `nw_b1226` | 3.83 s | `festival/lipsync-vera-dont-you-knew-7.mp4` | 4.33 s |
+| 56:56:19 | The night after the call: Jack doesn't answer. That silence is the | `nw_song_b25` | 5.04 s | `festival/lipsync-vera-dont-you-knew-8.mp4` | 5.54 s |
 | 57:08:07 | The night after the call: Why didn't you tell me? | `nw_b1235` | 4.00 s | `festival/lipsync-vera-why-didnt-you-tell-me.mp4` | 4.50 s |
 | 57:43:10 | The night after the call: In the black water, her reflection. For  | `nw_song_b31` | 5.00 s | `festival/alive-song-black-water-reflection.mp4` | 5.50 s |
 | 57:53:10 | The night after the call: Above them, an elevated train passes. | `nw_song_b33` | 5.00 s | `festival/train-above.mp4` | 5.04 s |
 | 57:58:10 | The night after the call: A single red shoe in a puddle on an empt | `nw_song_b34` | 5.00 s | `festival/red-shoe.mp4` | 5.04 s |
 | 58:03:10 | The night after the call: The hotel lounge, empty. The blue umbrel | `nw_song_b35` | 5.00 s | `festival/alive-song-empty-lounge.mp4` | 5.50 s |
+| 58:08:10 | The night after the call: The Hive at night. The noodle shop shutt | `nw_song_b36` | 5.00 s | `festival/bad-guy-empty-1.mp4` | 5.50 s |
+| 58:13:10 | The night after the call: The vending machines hum, lit, waiting f | `nw_song_b37` | 5.00 s | `festival/bad-guy-empty-2.mp4` | 5.50 s |
 | 58:18:10 | The night after the call: A small television in a shop window, sho | `nw_song_b38` | 5.00 s | `festival/alive-song-static-in-a-window.mp4` | 5.50 s |
 | 58:23:10 | The night after the call: The signal turns green for no one. The o | `nw_song_b39` | 5.00 s | `festival/alive-song-empty-crossing.mp4` | 5.50 s |
+| 58:28:10 | The night after the call: Home. | `nw_song_b40` | 4.83 s | `festival/bad-guy-home-1.mp4` | 5.33 s |
+| 58:33:06 | The night after the call: The umbrella stand by the door is empty. | `nw_song_b41` | 5.00 s | `festival/bad-guy-home-2.mp4` | 5.50 s |
+| 58:38:06 | The night after the call: Vera sits on the floor, still in the rui | `nw_song_b42` | 5.17 s | `festival/bad-guy-home-3.mp4` | 5.67 s |
 | 60:28:08 | 77 — The black glass | `nw_b1301~fc1` | 2.42 s | `festival/lipsync-jack-maybe-that-was-a-mistake.mp4` | 1.96 s |
 | 60:41:20 | 78 — No name | `nw_b1306` | 5.46 s | `festival/alive-s78-walkway.mp4` | 5.96 s |
 | 62:47:18 | 80 — Where to find them | `nw_b1344` | 9.83 s | `festival/lipsync-jack-at-ishidas-desk.mp4` | 10.33 s |
@@ -337,9 +354,9 @@ Every video clip the Festival Cut plays, in film order. **Timecode** is what the
 | 78:24:12 | 100 — The city goes on | `nw_b1675` | 6.54 s | `festival/alive-s100-kaneko-steam.mp4` | 7.04 s |
 | 78:59:11 | 100 — The city goes on | `nw_b1687` | 12.67 s | `festival/ltx-final-three-in-the-steam.mp4` | 13.17 s |
 
-307 pieces on screen, from 307 clips.
+324 pieces on screen, from 324 clips.
 
 ## In the folder but not in the film
 
-- `festival/car-passes.mp4` 
+None.
 

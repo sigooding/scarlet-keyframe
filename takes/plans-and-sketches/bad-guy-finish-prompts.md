@@ -16,8 +16,8 @@ The user, 21 Dec 2026:
 | Take | Shots (film order) | Length | Price | Voice track |
 |---|---|---|---|---|
 | H | `nw_song_b1`, `nw_b1190`, `nw_song_b2`-`b5` (the hotel lounge) | 34 s | 20,602 | none: Ishida's line on the phone plays from the film, nobody on screen speaks |
-| M1 | `nw_song_b20`-`b23`, `nw_b1221`, `nw_song_b24`, `nw_b1226`, `nw_song_b25` | 30 s | 18,178 | `lipsync-audio/meet-m1-track.mp3` (29.04 s) |
-| M2 | `nw_song_b26`, `nw_b1232`, `nw_b1235`, `nw_b1237`, `nw_b1240`, `nw_b1241`, `nw_song_b27` | 27 s | 16,360 | `lipsync-audio/meet-m2-track.mp3` (26.58 s) |
+| M1 | `nw_song_b20`-`b23`, `nw_b1221`, `nw_song_b24`, `nw_b1226`, `nw_song_b25` | 30 s | 18,178 | `bad-guy-finish-m1-track.mp3` (29.04 s) |
+| M2 | `nw_song_b26`, `nw_b1232`, `nw_b1235`, `nw_b1237`, `nw_b1240`, `nw_b1241`, `nw_song_b27` | 27 s | 16,360 | `bad-guy-finish-m2-track.mp3` (26.58 s) |
 | M3 | `nw_song_b28`-`b33` | 31 s | 18,784 | none (no words) |
 | MA | `nw_song_b36`, `nw_song_b37` (the Hive shut, the machines wait) | 11 s | 6,665 | none |
 | MH | `nw_song_b40`-`b42` (the walkway, the door, the floor) | 16 s | 9,695 | none |
@@ -45,12 +45,16 @@ All six priced together with `estimate_only`: 90,285 credits. Wave 1 started 21 
 
 | Take | Node | Length | Credits | Session | Wave |
 |---|---|---|---|---|---|
-| H | `t64IifttzXjLoy3nasRN` | 34 s | 20,602 | `toiLe9ruGAIlvpiwOkTB` | 1 |
-| M1 | `hdzfagcwV0jROf7a8vM6` | 30 s | 18,178 | `ruLJ62fMZZQ7E4UlGhW6` | 1 |
-| MA | `B9RnKmh5LnCbzVM3XqZu` | 11 s | 6,665 | `gow9O5R8UKxjlCjpDquc` | 1 |
-| MH | `gKGOC8Vde7ODAgJ9tCB7` | 16 s | 9,695 | `lvbF5hhCmtoykp6l1kXa` | 1 |
-| M2 | `k48DL64vMxNIUCbwdiDX` | 27 s | 16,360 | | 2 |
-| M3 | `34bicGYIbS5NlQXZBb6G` | 31 s | 18,784 | | 2 |
+| H | `t64IifttzXjLoy3nasRN` | 34 s | 20,602 | `toiLe9ruGAIlvpiwOkTB` | 1: in the film (22 Dec 2026) |
+| M1 | `hdzfagcwV0jROf7a8vM6` | 30 s | 18,178 | `ruLJ62fMZZQ7E4UlGhW6` | 1: in the film (22 Dec 2026) |
+| MA | `B9RnKmh5LnCbzVM3XqZu` | 11 s | 6,665 | `gow9O5R8UKxjlCjpDquc` | 1: in the film (21 Dec 2026) |
+| MH | `gKGOC8Vde7ODAgJ9tCB7` | 16 s | 9,695 | `lvbF5hhCmtoykp6l1kXa` | 1: in the film (21 Dec 2026) |
+| M2 | `k48DL64vMxNIUCbwdiDX` | 27 s | 16,360 | | 2: not run yet |
+| M3 | `34bicGYIbS5NlQXZBb6G` | 31 s | 18,784 | | 2: not run yet |
+
+**Wave 2 waits for credits.** M1 passed its review, so M2 and M3 were started together on 22 Dec 2026 (35,144 credits), but the workspace had run out of credits: nothing started and nothing was charged. Both nodes are set up on the flow with their pictures and M2's track; once credits are added, price them again with `estimate_only` and run them once, then fit and install them over `nw_song_b26`-`b33` like M1 (`takes/README.md`, `happywan-song`).
+
+**Installed (22 Dec 2026):** H over `nw_song_b1`, `nw_b1190`, `nw_song_b2`-`b5` on its own cuts (`install_run_clip.py --any --frames 62,259,119,120,120,120`, no voice track); M1 over `nw_song_b20`-`b25` after fitting its two lines (`scripts/festival/fit-to-take/`: `phrases.py`, `repace.py`, `merge.py`, then `install_run_clip.py --any --lipsync`). Each keeps its run's total length, so the song stays in step. The model played "You knew." 0.48 s later than the track, and her lips follow its own sound, so the line moved with it; the correlation figure (lips 0.5 s ahead) came from her crying open-mouthed before each line, and the lips' close (0.05 s after the word) settled it.
 
 Sheets: `bad-guy-finish-{H,M1,M2,M3,MA,MH}-sheet.jpg` in this folder.
 

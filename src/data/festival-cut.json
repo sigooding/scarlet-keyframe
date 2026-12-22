@@ -4373,7 +4373,7 @@
   "nw_b1648": "/film/video/festival/alive-s98-they-watch-it-pass.mp4",
   "nw_b818": "/film/video/festival/lipsync-mrs-noda-my-husband.mp4",
   "nw_b847": "/film/video/festival/lipsync-jack-come-on-come-on.mp4",
-  "nw_b1226": "/film/video/festival/lipsync-vera-you-knew.mp4",
+  "nw_b1226": "/film/video/festival/lipsync-vera-dont-you-knew-7.mp4",
   "nw_b725": "/film/video/festival/lipsync-jack-a-man-a-debt.mp4",
   "nw_b641": "/film/video/festival/lipsync-vera-reporting-on-me.mp4",
   "nw_song_raid_01:nw_song_b1": "/film/video/festival/kling-raid-single-file.mp4",
@@ -4390,7 +4390,7 @@
   "nw_song_raid_02:nw_song_b2": "/film/video/festival/gemini-raid-doors-close.mp4",
   "nw_b1235": "/film/video/festival/lipsync-vera-why-didnt-you-tell-me.mp4",
   "nw_b141": "/film/video/festival/s6-passport-photo-mara.mp4",
-  "nw_song_b25": "/film/video/festival/lipsync-jack-listening-his-silence.mp4",
+  "nw_song_b25": "/film/video/festival/lipsync-vera-dont-you-knew-8.mp4",
   "nw_b498": "/film/video/festival/lipsync-jack-and-mara-prove-it.mp4",
   "nw_b1412": "/film/video/festival/lipsync-vera-it-isnt-yours-either.mp4",
   "nw_b1434": "/film/video/festival/lipsync-vera-its-just-a-face.mp4",
@@ -4528,7 +4528,19 @@
   "nw_song_b37": "/film/video/festival/bad-guy-empty-2.mp4",
   "nw_song_b40": "/film/video/festival/bad-guy-home-1.mp4",
   "nw_song_b41": "/film/video/festival/bad-guy-home-2.mp4",
-  "nw_song_b42": "/film/video/festival/bad-guy-home-3.mp4"
+  "nw_song_b42": "/film/video/festival/bad-guy-home-3.mp4",
+  "nw_song_b20": "/film/video/festival/lipsync-vera-dont-you-knew-1.mp4",
+  "nw_song_b21": "/film/video/festival/lipsync-vera-dont-you-knew-2.mp4",
+  "nw_song_b22": "/film/video/festival/lipsync-vera-dont-you-knew-3.mp4",
+  "nw_song_b23": "/film/video/festival/lipsync-vera-dont-you-knew-4.mp4",
+  "nw_b1221": "/film/video/festival/lipsync-vera-dont-you-knew-5.mp4",
+  "nw_song_b24": "/film/video/festival/lipsync-vera-dont-you-knew-6.mp4",
+  "nw_song_b1": "/film/video/festival/bad-guy-hotel-1.mp4",
+  "nw_b1190": "/film/video/festival/bad-guy-hotel-2.mp4",
+  "nw_song_b2": "/film/video/festival/bad-guy-hotel-3.mp4",
+  "nw_song_b3": "/film/video/festival/bad-guy-hotel-4.mp4",
+  "nw_song_b4": "/film/video/festival/bad-guy-hotel-5.mp4",
+  "nw_song_b5": "/film/video/festival/bad-guy-hotel-6.mp4"
  },
  "sfx": [
   {
@@ -5389,6 +5401,12 @@
    "offsetMs": -600,
    "fadeInMs": 600,
    "durationMs": 55391.667
+  },
+  "ac_vox_590": {
+   "offsetMs": 300
+  },
+  "ac_vox_591": {
+   "offsetMs": 855
   }
  },
  "voiceGainDb": {
@@ -7667,10 +7685,6 @@
    "shot": "nw_song_service_15:nw_song_b15",
    "lines": []
   },
-  "/film/video/festival/lipsync-jack-listening-his-silence.mp4": {
-   "shot": "nw_song_b25",
-   "lines": []
-  },
   "/film/video/festival/lipsync-jack-maybe-that-was-a-mistake.mp4": {
    "shot": "nw_b1301~fc1",
    "lines": [
@@ -8571,6 +8585,48 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-vera-dont-you-knew-1.mp4": {
+   "shot": "nw_song_b20",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-vera-dont-you-knew-2.mp4": {
+   "shot": "nw_song_b21",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-vera-dont-you-knew-3.mp4": {
+   "shot": "nw_song_b22",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-vera-dont-you-knew-4.mp4": {
+   "shot": "nw_song_b23",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-vera-dont-you-knew-5.mp4": {
+   "shot": "nw_b1221",
+   "lines": [
+    {
+     "voice": "/film/voice/s74/74-vera-dont.mp3",
+     "atMs": 300
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-dont-you-knew-6.mp4": {
+   "shot": "nw_song_b24",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-vera-dont-you-knew-7.mp4": {
+   "shot": "nw_b1226",
+   "lines": [
+    {
+     "voice": "/film/voice/s74/74-vera-you-knew.mp3",
+     "atMs": 855
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-dont-you-knew-8.mp4": {
+   "shot": "nw_song_b25",
+   "lines": []
+  },
   "/film/video/festival/lipsync-vera-he-was-different-here.mp4": {
    "shot": "nw_b551~fc1",
    "lines": [
@@ -8833,15 +8889,6 @@
     {
      "voice": "/film/voice/s53/221-vera-what.mp3",
      "atMs": 375
-    }
-   ]
-  },
-  "/film/video/festival/lipsync-vera-you-knew.mp4": {
-   "shot": "nw_b1226",
-   "lines": [
-    {
-     "voice": "/film/voice/s74/74-vera-you-knew.mp3",
-     "atMs": 0
     }
    ]
   },
@@ -9790,7 +9837,16 @@
   "nw_song_b13": 122,
   "nw_song_b19": 117,
   "nw_song_b40": 116,
-  "nw_song_b42": 124
+  "nw_song_b42": 124,
+  "nw_song_b21": 62,
+  "nw_song_b22": 58,
+  "nw_song_b23": 49,
+  "nw_b1221": 84,
+  "nw_song_b24": 111,
+  "nw_b1226": 92,
+  "nw_song_b25": 121,
+  "nw_b1190": 259,
+  "nw_song_b2": 119
  },
  "lCuts": [
   "ac_vox_55",
@@ -9825,11 +9881,13 @@
   "nw_b118": 53,
   "nw_b1183": 191,
   "nw_b119": 73,
+  "nw_b1190": 259,
   "nw_b12": 52,
   "nw_b120": 48,
   "nw_b121": 76,
   "nw_b122": 461,
-  "nw_b1226": 84,
+  "nw_b1221": 84,
+  "nw_b1226": 92,
   "nw_b1235": 96,
   "nw_b127": 91,
   "nw_b128": 111,
@@ -10065,6 +10123,7 @@
   "nw_b996~fc1": 149,
   "nw_dc_intro_1": 190,
   "nw_dc_logo_1": 238,
+  "nw_song_b1": 62,
   "nw_song_b10": 118,
   "nw_song_b11": 119,
   "nw_song_b12": 128,
@@ -10075,7 +10134,14 @@
   "nw_song_b17": 120,
   "nw_song_b18": 120,
   "nw_song_b19": 117,
-  "nw_song_b25": 120,
+  "nw_song_b2": 119,
+  "nw_song_b20": 120,
+  "nw_song_b21": 62,
+  "nw_song_b22": 58,
+  "nw_song_b23": 49,
+  "nw_song_b24": 111,
+  "nw_song_b25": 121,
+  "nw_song_b3": 120,
   "nw_song_b31": 120,
   "nw_song_b33": 120,
   "nw_song_b34": 120,
@@ -10084,9 +10150,11 @@
   "nw_song_b37": 120,
   "nw_song_b38": 120,
   "nw_song_b39": 120,
+  "nw_song_b4": 120,
   "nw_song_b40": 116,
   "nw_song_b41": 120,
   "nw_song_b42": 124,
+  "nw_song_b5": 120,
   "nw_song_b6": 115,
   "nw_song_b7": 121,
   "nw_song_b8": 120,

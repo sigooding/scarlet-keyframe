@@ -605,7 +605,7 @@ describe("The Festival Cut", () => {
       "nw_b1719~fc1", "nw_b200~fc1", "nw_b266", "nw_b298", "nw_b346", "nw_b386~fc1", "nw_b523~fc2", "nw_b622~fc1", "nw_b625~fc1",
       "nw_b629~fc1",     ]);
     const still = new Set([
-      "nw_b1008~fc1", "nw_b1099~fc1", "nw_b1131~fc1", "nw_b1131~fc3", "nw_b1226", "nw_b1301~fc1",
+      "nw_b1008~fc1", "nw_b1099~fc1", "nw_b1131~fc1", "nw_b1131~fc3", "nw_b1301~fc1",
       "nw_b1444", "nw_b1465~fc1", "nw_b157~fc1", "nw_b1632~fc1", "nw_b298", "nw_b346", "nw_b386~fc1", "nw_b523~fc2",
       "nw_b605", "nw_b622~fc1", "nw_b629~fc1", "nw_b818", "nw_b847",
     ]);
