@@ -4526,7 +4526,7 @@
   "nw_song_b19": "/film/video/festival/bad-guy-run-a2-7.mp4",
   "nw_song_b36": "/film/video/festival/bad-guy-empty-1.mp4",
   "nw_song_b37": "/film/video/festival/bad-guy-empty-2.mp4",
-  "nw_song_b40": "/film/video/festival/bad-guy-home-1.mp4",
+  "nw_song_b40": "/film/video/festival/bad-guy-home-end-door.mp4",
   "nw_song_b41": "/film/video/festival/bad-guy-home-2.mp4",
   "nw_song_b42": "/film/video/festival/bad-guy-home-3.mp4",
   "nw_song_b20": "/film/video/festival/lipsync-vera-dont-you-knew-1.mp4",
@@ -4982,7 +4982,7 @@
   {
    "id": "fc_sfx_38",
    "lane": "sfx",
-   "src": "/film/sfx/festival/bad-guy-home.mp3",
+   "src": "/film/sfx/festival/bad-guy-home-end-door.mp3",
    "anchorId": "nw_song_b40",
    "gain": 0.94,
    "fileMs": 15000,

@@ -19,6 +19,10 @@
 //      opening onto a parallel N-S walkway (matches the narrow s3/29 block & world.js podium),
 //      while s52/218, s78/88-1309 & 76-01/02 frame the door as a south-facing dead-end cap. Locked
 //      to the narrow east-wall entry (V3/V4/V9 cover all walkway angles; noted on audit sheet).
+//      CORRECTED 22 Dec 2026 (the user: "the door she goes in should be the end one", "its where jack leaves the
+//      diary"): her own front door is the END door, the dead-end cap with the brown mat, as s78/88, s52/218 and 76-01/02
+//      have it; the doors on the side wall are the neighbours'. This model still has the narrow east-wall entry: for a
+//      shot at her door use sets/vera-apartment-night/walkway-end-door.jpg (and song-b40-home-end-door-6s.mp4), not V4/V9.
 //   4. Umbrella stand: s4/33-34 & s79/91 place the pale-blue ceramic stand in the NW corner beside
 //      the sideboard & curtain; 76-02 shows an empty grey cylinder beside the entry door.
 //   5. Opposite view: s3/29 puts the E-W Chuo viaduct behind (north of) the block; s4/33 shows a

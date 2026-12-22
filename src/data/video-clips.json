@@ -341,12 +341,6 @@
   "frames": 132,
   "lastMoving": 131
  },
- "/film/video/festival/bad-guy-home-1.mp4": {
-  "bytes": 2726256,
-  "fps": 24,
-  "frames": 128,
-  "lastMoving": 127
- },
  "/film/video/festival/bad-guy-home-2.mp4": {
   "bytes": 2252731,
   "fps": 24,
@@ -358,6 +352,12 @@
   "fps": 24,
   "frames": 136,
   "lastMoving": 135
+ },
+ "/film/video/festival/bad-guy-home-end-door.mp4": {
+  "bytes": 2426748,
+  "fps": 24,
+  "frames": 120,
+  "lastMoving": 119
  },
  "/film/video/festival/bad-guy-hotel-1.mp4": {
   "bytes": 1500631,

@@ -967,7 +967,7 @@
     "file": "vera-apartment-night/walkway-empty.jpg",
     "place": "vera-apartment-night",
     "slugline": "EXT. VERA'S APARTMENT BLOCK - THIRD-FLOOR WALKWAY - NIGHT (RAIN)",
-    "view": "the open walkway from its near end, looking along it: doors on the left, the railing and the railway on the right",
+    "view": "the open walkway from its near end, looking along it: the neighbours' doors on the left, the railing and the railway on the right",
     "scenes": [
       "nw_song_bad-guy_48"
     ],
@@ -975,6 +975,21 @@
       "public/film/img/vera_run_new/76-01-the-walkway.jpg"
     ],
     "prompt": "Nano Banana 3 edit (gemini-nano-banana-3, 2K 16:9, then 1920x1080), 21 Dec 2026, 458 credits; Vera taken out of b40's board: Reference 1 is an open-air walkway along the third floor of an old Tokyo apartment block at night in heavy rain: apartment doors and windows along the concrete wall on the left, a rusted railing on the right, the railway and its overhead wires beyond, and the wet concrete floor reflecting the ceiling lamps. Take out the woman in the dark red dress walking away down the walkway, and fill in the walkway behind her, so it is empty. Change nothing else: the same camera, framing, light, rain and reflections. Add nothing new."
+  },
+  {
+    "file": "vera-apartment-night/walkway-end-door.jpg",
+    "place": "vera-apartment-night",
+    "slugline": "EXT. VERA'S APARTMENT BLOCK - THIRD-FLOOR WALKWAY, HER OWN DOOR - NIGHT (RAIN)",
+    "view": "along the end of the walkway to her own front door: the wide grey door at the very end, the brown doormat in front of it; the neighbours' doors on the left, the railing and the railway on the right",
+    "scenes": [
+      "nw_song_bad-guy_48",
+      "nw_s78"
+    ],
+    "sources": [
+      "public/film/img/s78/88-the-walkway.jpg",
+      "public/film/img/sets/vera-apartment-night/walkway-empty.jpg"
+    ],
+    "prompt": "Nano Banana 3 edit (gemini-nano-banana-3, 2K 16:9, thinking high, then 1920x1080), 22 Dec 2026, 611 credits: Turn reference 1 from grey morning into night, in heavy rain. Reference 1 is the end of an open-air walkway on the third floor of an old Tokyo apartment block: a wide grey steel door at the very end, facing us, with its round handle and lock on its right side and a brown doormat on the floor in front of it; on the left wall a frosted window, an electricity meter, a grey door with a letter slot, a narrow utility door with a tube lamp above it, and a small window; on the right a rusted railing on a low concrete wall, and beyond it tiled roofs, overhead wires and a railway viaduct. Reference 2 is the same walkway on a rainy night, seen from further back. Use it only for the light, the colours and the weather: the tube lamp on the left wall glows warm amber and lights the ceiling, the left wall, the end door and the doormat; the sky is a very dark blue-green; small orange and white city lights burn in the distance beyond the viaduct; fine streaks of rain fall beyond the railing and drip from the edge of the roof; the wet concrete floor shines and reflects the lamp. Keep everything else in reference 1 exactly as it is: the same camera position, framing and lens, the same end door at the same size, the same doormat, doors, windows, meter, railing, roofs, wires and viaduct, each in the same place. The end door is closed and clearly lit, so it is the first thing we see. Nobody is there. Add nothing new. A sharp, high-resolution photograph with no text."
   },
   {
     "file": "vera-apartment-night/door-from-genkan-empty.jpg",

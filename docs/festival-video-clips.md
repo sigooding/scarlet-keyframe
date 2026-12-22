@@ -315,7 +315,7 @@ Every video clip the Festival Cut plays, in film order. **Timecode** is what the
 | 58:13:10 | The night after the call: The vending machines hum, lit, waiting f | `nw_song_b37` | 5.00 s | `festival/bad-guy-empty-2.mp4` | 5.50 s |
 | 58:18:10 | The night after the call: A small television in a shop window, sho | `nw_song_b38` | 5.00 s | `festival/alive-song-static-in-a-window.mp4` | 5.50 s |
 | 58:23:10 | The night after the call: The signal turns green for no one. The o | `nw_song_b39` | 5.00 s | `festival/alive-song-empty-crossing.mp4` | 5.50 s |
-| 58:28:10 | The night after the call: Home. | `nw_song_b40` | 4.83 s | `festival/bad-guy-home-1.mp4` | 5.33 s |
+| 58:28:10 | The night after the call: Home. | `nw_song_b40` | 4.83 s | `festival/bad-guy-home-end-door.mp4` | 5.00 s |
 | 58:33:06 | The night after the call: The umbrella stand by the door is empty. | `nw_song_b41` | 5.00 s | `festival/bad-guy-home-2.mp4` | 5.50 s |
 | 58:38:06 | The night after the call: Vera sits on the floor, still in the rui | `nw_song_b42` | 5.17 s | `festival/bad-guy-home-3.mp4` | 5.67 s |
 | 60:28:08 | 77 — The black glass | `nw_b1301~fc1` | 2.42 s | `festival/lipsync-jack-maybe-that-was-a-mistake.mp4` | 1.96 s |
@@ -368,5 +368,5 @@ Every video clip the Festival Cut plays, in film order. **Timecode** is what the
 
 ## In the folder but not in the film
 
-None.
+- `festival/bad-guy-home-1.mp4` 
 

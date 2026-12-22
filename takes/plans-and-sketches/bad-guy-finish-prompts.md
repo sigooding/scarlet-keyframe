@@ -21,6 +21,7 @@ The user, 21 Dec 2026:
 | M3 | `nw_song_b28`-`b33` | 31 s | 18,784 | none (no words) |
 | MA | `nw_song_b36`, `nw_song_b37` (the Hive shut, the machines wait) | 11 s | 6,665 | none |
 | MH | `nw_song_b40`-`b42` (the walkway, the door, the floor) | 16 s | 9,695 | none |
+| MH2 | `nw_song_b40` again: her own door is the END one (22 Dec 2026) | 6 s | 3,636 | none |
 
 149 s, about 90,300 credits; with the pictures (about 4,000) it leaves about 15,000 of the 110,000 for one fix (an Edit is
 about 1,200 a second of source). Kept as they are: b34 the red shoe, b35 the empty lounge (it already shows the
@@ -48,7 +49,8 @@ All six priced together with `estimate_only`: 90,285 credits. Wave 1 started 21 
 | H | `t64IifttzXjLoy3nasRN` | 34 s | 20,602 | `toiLe9ruGAIlvpiwOkTB` | 1: in the film (22 Dec 2026) |
 | M1 | `hdzfagcwV0jROf7a8vM6` | 30 s | 18,178 | `ruLJ62fMZZQ7E4UlGhW6` | 1: in the film (22 Dec 2026) |
 | MA | `B9RnKmh5LnCbzVM3XqZu` | 11 s | 6,665 | `gow9O5R8UKxjlCjpDquc` | 1: in the film (21 Dec 2026) |
-| MH | `gKGOC8Vde7ODAgJ9tCB7` | 16 s | 9,695 | `lvbF5hhCmtoykp6l1kXa` | 1: in the film (21 Dec 2026) |
+| MH | `gKGOC8Vde7ODAgJ9tCB7` | 16 s | 9,695 | `lvbF5hhCmtoykp6l1kXa` | 1: b41 and b42 in the film (21 Dec 2026); b40 replaced by MH2 |
+| MH2 | `N22UbgI9Zp1r0LyG5EyD` | 6 s | 3,636 | `kIYiyYRi29jDYWUnY8dl` | the end door: in the film (22 Dec 2026) |
 | M2 | `k48DL64vMxNIUCbwdiDX` | 27 s | 16,360 | `MfPZe5SEZJCXDNyZQ9gf` | 2: in the film (22 Dec 2026) |
 | M3 | `34bicGYIbS5NlQXZBb6G` | 31 s | 18,784 | `Y5Hm5PVy4njKg2kpu5mD` | 2: in the film (22 Dec 2026) |
 
@@ -271,3 +273,34 @@ Shot 1 [0-5s]: From low at the near end of the walkway: Vera walks away from us 
 Shot 2 [5-10s]: Hard cut. From inside her dark flat, low by the entry: the front door swings open; Vera stands in the doorway facing in, toward us, backlit by the walkway lamp, the rain behind her, and steps inside onto the dark floor. The white umbrella stand, empty, stands sharp in the foreground on the left; she is soft.
 Shot 3 [10-16s]: Hard cut. Inside the dark room, a still wide from the entry: Vera sits on the floor with her back against the sofa-bed, her legs out in front of her, her left foot still in the red heel and her right foot bare; the window behind her is streaked with rain, and its cold light and the shadows of the running water fall on her and on the wall. She stares at nothing. A very slow push in.
 ```
+
+## Take MH2: her own door, `nw_song_b40` again (6 s, 22 Dec 2026)
+
+The user, on MH's first shot: "at around 58.30 the door she goes in should be the end one", "its where jack leaves the diary". My MH prompt had said "Her flat's door is on the left of the walkway", without looking at scene 78, where Jack leaves the envelope on the mat of the door at the END. **Before writing where a door is, look at every other scene in the same place.**
+
+References: `sets/vera-apartment-night/walkway-end-door.jpg` (scene 78's own view, made night and rain) and Vera soaked (`cast/nw_vera/dress-wet-sheet.jpg`). It has to end with the door shut and the key in the lock, because b41 opens on the same door from inside. The film plays 1.0 to 5.83 s.
+
+```text
+[Overview]
+A cinematic, quiet night shot in heavy rain, filmed in the manner of In the Mood for Love: Vera, soaked and missing one shoe, walks the last few metres of the open walkway to her own front door, the wide grey door at the very end, and puts her key in its lock. One continuous shot from behind her, with no cuts and no words.
+
+[Reference assets]
+[picture: walkway-end-door] is the place, exactly as the camera sees it: the end of the open-air walkway on the third floor of her block, at night in the rain. Her own front door is the wide grey door in the centre of the picture, at the very end, facing us, with the brown doormat on the floor in front of it and its round handle and lock on the door's right side. On the left wall, nearer to us, are a frosted window, a grey door with a letter slot, a narrow utility door with a warm lamp above it and a small window; those are her neighbours'. On the right is the rusted railing, and beyond it tiled roofs, wires and the railway viaduct. Keep this camera position, layout and light.
+[picture: dress-wet-sheet] is Vera tonight: a close-up of her face, then full length from the front, from her right side and from behind. One woman, soaked through: a wine-red silk slip dress clinging to her, wet blonde hair, the small dark bag on her right shoulder. Her left foot wears the dark red patent heel and her right foot is bare. Here she is seen only from behind, as in the last view. Never use the sheet's plain grey background.
+
+[Overall direction]
+Tokyo, night. Heavy rain falls beyond the railing and drips from the edge of the roof; the concrete floor is wet and shining and reflects the lamp.
+The room map: the camera stands in the middle of the walkway at chest height, about five metres from the end door, looking straight at it. The neighbours' doors are on the left of the frame, the railing is on the right, and her own door is in the centre at the far end. Vera is between the camera and her door, with her back to us for the whole shot. She walks away from us in a straight line down the middle of the walkway, past the neighbours' doors, to the brown doormat, and looks only at the end door.
+She is alone; the walkway holds no one else. She does not speak.
+Cinematic and photorealistic, in the walkway's own light: the one warm lamp on the left wall and the dim blue-green night. The full 16:9 frame, no letterbox bars. No added colour grade. No subtitles or captions.
+Keep her hair, dress, bag and shoe exactly as in the reference. All movement is at natural, real-time speed.
+Sound: hard rain on the walkway roof and the railing, her uneven steps (the click of one heel, then the soft wet slap of a bare foot), a train passing in the distance, then the small metal sound of a key in a lock. No music, no voices.
+
+[Shot plan]
+Shot 1 [0-6s]: One continuous take, a slightly wide lens at chest height, level, with a very slow push in toward the end door.
+From 0 to 3.2 seconds: Vera is already in frame from the first moment, seen from behind, about a metre and a half in front of us, from the knees up. The door key is already in her right hand. She walks away from us toward the end door, tired, limping: her weight drops onto the bare right foot, then lifts onto the left heel, and her shoulders dip with each step. Water drips from the hem of her dress.
+From 3.2 to 4 seconds: she steps onto the brown doormat and stops, facing the end door squarely. We now see her full length from behind, small in front of the wide grey door, the red heel on her left foot and her right foot bare on the mat.
+From 4 to 6 seconds: she reaches her right hand to the lock on the right side of the end door, slides the key in and slowly turns it. Her head bows toward the door, and she stays there, still. The end door is closed for the whole shot.
+```
+
+**Checked (22 Dec 2026).** The end door, the mat, the key in her right hand and in the lock on the door's right side; one woman; no turn to the side doors, no cut; the left heel on and the right foot bare; a train on the viaduct at the end. One small thing: the bag hangs on her left shoulder, not the right.
