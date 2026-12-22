@@ -1304,6 +1304,37 @@ const SHOTS = [
     state: { light: 'run', signal: 'red', trainZ: 0, trainVis: true, shoe, car },
     figures,
   })),
+  // Added 22 Dec 2026 for the last two takes of the meeting: M2 (nw_song_b26-b27, the blow and her five lines) and M3
+  // (b28-b33, on their knees, the train above), one camera a shot (the user: "Make sure the next batch is spatially
+  // correct with its prompting"). They stand where take M1 left them: in front of the first pale shutter, 5 m south of
+  // the two vending machines, Vera north and Jack south, an arm's length apart. Every camera stays west of them, so she
+  // is on the left and he is on the right. Frames 23-34 of 'shots'; takes/plans-and-sketches/bad-guy-finish-prompts.md.
+  ...(() => {
+    const V = { bareRight: true, bag: true };
+    const stand = [['vera', 'stand', LINE_X, 26.8, HD.S, V], ['jack', 'stand', LINE_X, 27.55, HD.N]];
+    const blow = [['vera', 'hit', LINE_X, 26.8, HD.S, V], ['jack', 'stand', LINE_X, 27.55, HD.N]];
+    const knees = [['vera', 'kneel', LINE_X, 26.8, HD.S, V], ['jack', 'crouch', LINE_X, 27.75, HD.N]];
+    const apart = [['vera', 'kneel', LINE_X, 26.8, HD.S, V], ['jack', 'crouch', LINE_X, 28.3, HD.N]];
+    return [
+      ['M2-1', 'blow', 50, [53.4, 1.45, 27.2], [62.0, 1.38, 27.2], 'profile two-shot, looking straight east: she strikes his chest', blow],
+      ['M2-2', 'over-jack', 45, [57.95, 1.66, 28.5], [58.75, 1.52, 26.6], 'over his left shoulder, looking north-north-east at her face', stand],
+      ['M2-3', 'her-face', 75, [56.9, 1.52, 28.5], [58.95, 1.5, 26.75], 'her close-up from the south-west, his coat soft at the right', stand],
+      ['M2-4', 'girders', 32, [57.35, 0.8, 27.5], [59.1, 1.95, 26.6], 'low, looking up at her: the viaduct girders above', stand],
+      ['M2-5', 'profile-close', 75, [53.9, 1.52, 27.2], [62.0, 1.52, 27.2], 'the profile two-shot again, closer', stand],
+      ['M2-6', 'knees', 30, [51.6, 0.95, 27.0], [62.0, 1.0, 27.0], 'medium wide at hip height, looking straight east: her knees give way, he crouches in front of her', knees],
+      ['M3-1', 'coat', 60, [55.6, 0.9, 27.25], [62.0, 0.82, 27.25], 'close at kneeling height, looking straight east: her hands in his coat', knees],
+      ['M3-2', 'shove', 40, [54.2, 0.85, 27.5], [62.0, 0.85, 27.5], 'profile two-shot at kneeling height: she shoves him, he rocks back, a metre between them', apart],
+      ['M3-3', 'wide', 24, [45.6, 1.5, 30.2], [62.0, 2.4, 30.2], 'the wide from across the road: two small figures left of centre, the right of the road empty', apart],
+      ['M3-4', 'puddle', 35, [55.9, 0.42, 27.5], [58.6, 0.12, 27.5], 'low over a puddle on the west side of them, looking straight east', apart],
+      ['M3-5', 'covered', 75, [57.5, 1.0, 29.4], [58.62, 0.98, 26.9], 'her close-up over his left shoulder, looking north-north-east', apart],
+      ['M3-6', 'train', 24, [48.6, 0.52, 28.4], [62.0, 4.7, 28.4], 'low from the west kerb, looking up at the viaduct: the pair below, the train above', apart],
+    ].map(([id, name, mm, pos, target, what, figures]) => ({
+      id: `meet-${id}`, cam: id, camDef: { id, name, mm, pos, target, what },
+      title: `${id} (${name}): ${what}`,
+      state: { light: 'run', signal: 'red', trainZ: 30, trainVis: id === 'M3-6', shoe: true, car: false },
+      figures,
+    }));
+  })(),
 ];
 
 function placeBlock(b) {

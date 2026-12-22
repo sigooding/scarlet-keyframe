@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { BUILT_IN_FILMS, createBundledFilm } from "./bundledFilms";
+import { BUILT_IN_FILMS, createBundledFilm, refreshSavedFilm } from "./bundledFilms";
 import { buildAudioClipsFromFilm } from "./audioClips";
 import mediaIndex from "../data/media-index.json";
 
@@ -33,6 +33,24 @@ describe("I See (music video)", () => {
     expect(new Set(urls).size).toBe(urls.length);
   });
 
+  it("brings a saved copy up to date when its shots have changed length, and keeps the old edit", () => {
+    const lengths = (built: { story: ReturnType<typeof project>["story"] }) =>
+      built.story.scenes.flatMap((scene) => scene.dialogueBeats ?? []).map((beat) => Number(beat.durationFrames));
+    // As a browser saved it before the update: the second shot ten frames shorter than its clip is now.
+    const saved = project();
+    for (const story of [saved.story, saved.originalStory]) {
+      const second = story.scenes[0].dialogueBeats![1];
+      second.durationFrames = Number(second.durationFrames) - 10;
+    }
+    const opened = refreshSavedFilm(saved, new Map(), new Map());
+    expect(lengths(opened)).toEqual(lengths(project()));
+    expect(opened.snapshots[0].name).toBe("Before the I See (music video) update");
+    expect(lengths(opened.snapshots[0])).toEqual(lengths(saved));
+    // Opened again it is up to date, and the user's own edits are left alone.
+    opened.story.scenes[0].dialogueBeats![0].durationFrames = 200;
+    expect(refreshSavedFilm(opened, new Map(), new Map())).toBe(opened);
+  });
+
   it("runs the song, and nothing else, under the whole video", () => {
     const scene = project().story.scenes[0];
     expect(scene.musicUrl).toBe(SONG);
@@ -51,6 +69,22 @@ describe("I See (music video)", () => {
     expect(bytes.subarray(0, 3).toString("latin1")).not.toBe("ID3");
     expect(bytes.subarray(bytes.length - 128, bytes.length - 125).toString("latin1")).not.toBe("TAG");
     expect(bytes.includes("APETAGEX")).toBe(false);
+  });
+
+  it("has a page for saving the song and both videos, and every file it names is there at the size it states", () => {
+    const page = readFileSync(publicFile("/i-see/download.html"), "utf8");
+    const named = new Set([...page.matchAll(/(?:href|src|poster)="([^"]+)"/g)].map((match) => match[1]));
+    expect([...named].sort()).toEqual([
+      SONG,
+      "/i-see/download/black-and-white.jpg",
+      "/i-see/download/colour.jpg",
+      "/i-see/download/i-see-black-and-white.mp4",
+      "/i-see/download/i-see-colour.mp4",
+    ]);
+    for (const url of named) expect(existsSync(publicFile(url))).toBe(true);
+    const stated = [...page.matchAll(/class="facts">2:01, MP[34], ([\d.]+) MB<[\s\S]*?class="save" href="([^"]+)"/g)];
+    expect(stated).toHaveLength(3);
+    for (const [, size, url] of stated) expect(Math.abs(statSync(publicFile(url)).size / 1e6 - Number(size))).toBeLessThan(0.6);
   });
 
   it("has no subtitles, and the film adds no letterbox (the 4:3 picture is framed in the clips)", () => {
