@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, ty
 import { flushSync } from "react-dom";
 import { AssetBrowser, type BrowserAsset } from "./components/AssetBrowser";
 import type { SelectedCaptionState } from "./components/CaptionLane";
-import { CinematicPreview } from "./components/CinematicPreview";
+import { CinematicPreview, type ViewerStandby } from "./components/CinematicPreview";
 import { CurveEditor } from "./components/CurveEditor";
 import { CropModal, type CropState } from "./components/CropModal";
 import { ExportModal, type ExportTab, type Mp4ExportCapture, type Mp4ExportQuality } from "./components/ExportModal";
@@ -212,6 +212,7 @@ import { VideoPreloader } from "./components/VideoPreloader";
 import { BUILT_IN_FILMS, createBundledFilm } from "./core/bundledFilms";
 import { effectiveFilmCutOptions } from "./core/filmFraming";
 import { clipFrames, FPS, formatTimecode } from "./core/timing";
+import { CLIP_STANDBY_FRAMES as VIEWER_STANDBY_FRAMES } from "./core/clipSync";
 import {
   applyStudioPatchToStory,
   isStudioPatchPayload,
@@ -450,6 +451,7 @@ declare global {
       getWebAudioClock: () => {
         playing: boolean;
         playheadMs: number;
+        heardMs: number | undefined;
         activeSources: number;
         duckDepth: number;
       };
@@ -626,6 +628,12 @@ export default function App() {
   const drive = useCameraDrive();
   const [direction, setDirection] = useState<1 | -1>(1);
   const [playSpeed, setPlaySpeed] = useState(1);
+  // The song as heard now, in seconds on the film's clock (undefined until it is heard): a playing clip in the viewer
+  // follows it, between frames and after the speakers' delay.
+  const readLiveClockSec = useCallback(() => {
+    const ms = webAudioEngine.getHeardPlayheadMs();
+    return ms === undefined ? undefined : ms / 1000;
+  }, []);
   const renderParams = useMemo(() => {
     if (typeof window === "undefined") return null;
     const sp = new URLSearchParams(window.location.search);
@@ -4521,6 +4529,7 @@ export default function App() {
       getWebAudioClock: () => ({
         playing: webAudioEngine.isPlaying,
         playheadMs: webAudioEngine.getCurrentPlayheadMs(),
+        heardMs: webAudioEngine.getHeardPlayheadMs(),
         activeSources: webAudioEngine.activeSourceCount,
         duckDepth,
       }),
@@ -5709,6 +5718,38 @@ export default function App() {
     };
   }, [compareBundle, activeClip, viewerLocalFrame, playheadFrame, resolveMedia, cropPositionForPicture]);
 
+  // While playing forward, the next shot's clip is set up out of sight shortly before its cut (the viewer's
+  // `standby`), so it starts in step with the song instead of about 0.15 s late.
+  const viewerStandby = useMemo<ViewerStandby | undefined>(() => {
+    if (!playback || direction <= 0 || comparePreviewState || viewerOverlayClip || activeTransition || !activeClip) {
+      return undefined;
+    }
+    const next = clips[activeClip.index + 1];
+    if (!next || next.keyframe.beat.gap || !next.keyframe.picture?.startsWith("video:")) return undefined;
+    if (next.startFrame - playheadFrame > VIEWER_STANDBY_FRAMES) return undefined;
+    const run = pictureRuns[next.index];
+    const shotKeyId = run?.runKeyId ?? next.keyframe.id;
+    if (shotKeyId === viewerShotKeyId) return undefined; // the same picture carries on: its player is already playing
+    return {
+      frame: next.keyframe,
+      shotKeyId,
+      durationFrames: next.durationFrames,
+      presetFrame: run ? Math.max(0, next.startFrame - run.runStartFrame) : 0,
+      carriedStartPose: next.carriedStartPose,
+    };
+  }, [
+    playback,
+    direction,
+    comparePreviewState,
+    viewerOverlayClip,
+    activeTransition,
+    activeClip,
+    clips,
+    playheadFrame,
+    pictureRuns,
+    viewerShotKeyId,
+  ]);
+
   if (loading) {
     if (isRenderMode) {
       return (
@@ -6373,6 +6414,8 @@ export default function App() {
                   resolveMedia={resolveMedia}
                   playing={playback}
                   playRate={playback && direction > 0 ? playSpeed : 0}
+                  liveClockSec={playback && direction > 0 && !comparePreviewState ? readLiveClockSec : undefined}
+                  standby={viewerStandby}
                   soundOn={soundOn}
                   showCaption={showCaptions}
                   showMark={showMarks}

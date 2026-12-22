@@ -41,6 +41,15 @@ import {
 import type { ActiveTransition } from "../sequence/transitions";
 import { sampleDrive, type DriveOffset } from "../core/cameraDrive";
 import { posterFor, proxyFor, useVideoCopies } from "../core/videoProxies";
+import {
+  CLIP_START_WAIT_MAX_MS,
+  clipStartLeadSec,
+  clockOffsetSec,
+  learnClipStart,
+  planClipStart,
+  steeredRate,
+  type ClipStartKind,
+} from "../core/clipSync";
 
 /** While playing, a clip further than this out of step with the playhead jumps back into step (once a second at most);
  *  closer than this it is steered by its speed. */
@@ -48,6 +57,16 @@ const PLAY_DRIFT_JUMP_SEC = 0.25;
 const PLAY_JUMP_COOLDOWN_MS = 1000;
 /** A jump lands this far ahead of the playhead, for the time the jump itself takes. */
 const PLAY_JUMP_LEAD_SEC = 0.06;
+
+/** The next shot, set up out of sight while the transport plays toward its cut (CinematicPreview's `standby`). */
+export interface ViewerStandby {
+  frame: Keyframe;
+  /** The key the shot will have on screen (its picture run's, or its own id), so its player is kept at the cut. */
+  shotKeyId: string;
+  durationFrames: number;
+  presetFrame: number;
+  carriedStartPose?: Partial<EvaluatedPose>;
+}
 
 export interface CinematicPreviewProps {
   frame: Keyframe;
@@ -89,6 +108,14 @@ export interface CinematicPreviewProps {
   /** How fast the transport plays forward (1, 2, …); 0 while stopped, scrubbing or shuttling back. A video shot
    *  plays by itself at this speed instead of being stepped frame by frame. Defaults to 1 while `playing`. */
   playRate?: number;
+  /** While playing: where the song heard now is, in seconds on the film's clock (undefined until it is heard), read
+   *  each time a playing clip is steered, so the clip follows the song between the frames the screen is drawn for and
+   *  after the speakers' delay (core/clipSync). */
+  liveClockSec?: () => number | undefined;
+  /** While playing forward toward a cut to a clip: the next shot, set up out of sight with its clip loaded and on
+   *  its first frame, and kept as the same player when the cut comes. A clip asked to start cold takes about 0.15 s
+   *  (measured in Chromium), which put the picture behind the song at every cut. */
+  standby?: ViewerStandby;
   soundOn: boolean;
   showCaption: boolean;
   showMark: boolean;
@@ -182,6 +209,8 @@ export function CinematicPreview({
   resolveMedia,
   playing,
   playRate,
+  liveClockSec,
+  standby,
   soundOn,
   showCaption,
   showMark,
@@ -885,7 +914,32 @@ export function CinematicPreview({
                 },
               ];
 
-          return items.map((item) => (
+          // The next shot's clip, out of sight until its cut, under the key it will have on screen: React keeps this
+          // player at the cut, so the clip is loaded and on its first frame when it is asked to play.
+          const layers =
+            standby && !transition && !renderMode && standby.shotKeyId !== inKey
+              ? [
+                  ...items,
+                  {
+                    keyId: standby.shotKeyId,
+                    role: "standby" as const,
+                    testId: undefined as string | undefined,
+                    plateTestId: "cinematic-plate-standby",
+                    style: { opacity: 0, zIndex: 0, transition: "none", animation: "none" } as CSSProperties,
+                    shotFrame: standby.frame,
+                    shotLocalFrame: 0,
+                    shotDurationFrames: standby.durationFrames as number | undefined,
+                    shotPresetFrame: standby.presetFrame,
+                    shotCarriedStartPose: standby.carriedStartPose,
+                    shotImageSrc: undefined as string | undefined,
+                    shotImagePosition: undefined as string | undefined,
+                    shotSoundOn: false,
+                    forceUncropped: false,
+                  },
+                ]
+              : items;
+
+          return layers.map((item) => (
             <div
               key={`shot-${item.keyId}`}
               className={`cin-transition-layer cin-transition-${item.role}`}
@@ -903,7 +957,12 @@ export function CinematicPreview({
                 imageSrc={item.shotImageSrc}
                 imagePosition={item.shotImagePosition}
                 resolveMedia={resolveMedia}
-                playRate={renderMode ? 0 : (playRate ?? (playing ? 1 : 0))}
+                playRate={renderMode || item.role === "standby" ? 0 : (playRate ?? (playing ? 1 : 0))}
+                clockFrame={playheadFrame}
+                liveClockSec={renderMode || item.role === "standby" ? undefined : liveClockSec}
+                holdAheadSec={
+                  item.role === "standby" ? clipStartLeadSec("warm") * Math.max(1, playRate ?? 1) : undefined
+                }
                 lightCopies={!renderMode}
                 videoLevel={clampedVideoLevel}
                 renderMode={renderMode}
@@ -1753,6 +1812,9 @@ function ShotLayer({
   imagePosition,
   resolveMedia,
   playRate = 0,
+  clockFrame,
+  liveClockSec,
+  holdAheadSec,
   lightCopies = false,
   videoLevel = 1,
   renderMode = false,
@@ -1776,6 +1838,11 @@ function ShotLayer({
   resolveMedia: (value: string | undefined) => string | undefined;
   /** > 0: the transport plays forward at this speed, and a video plays by itself. 0: every frame is a jump. */
   playRate?: number;
+  /** The film's frame the screen is drawn for, and the song's clock now: a playing clip aims at the song. */
+  clockFrame?: number;
+  liveClockSec?: () => number | undefined;
+  /** The next shot waiting for its cut: its clip is held this far past its frame, where it will start (core/clipSync). */
+  holdAheadSec?: number;
   /** Play the editor's light copy of a clip and show its first-frame still while it loads (never on the render page). */
   lightCopies?: boolean;
   /** Video track mix level [0, 1] (0 when muted or another track is soloed). */
@@ -1824,6 +1891,13 @@ function ShotLayer({
     videoAudioEnabled && soundOn && !renderMode && effectiveVideoVolume > 0 && nativeRate > 0,
   );
   const lastJumpAtRef = useRef(0);
+  // A start under way, until the clip is seen running (to learn how long that kind of start takes).
+  const startRef = useRef<{ kind: ClipStartKind; atSec: number; songSec: number } | null>(null);
+  // Since when a paused clip has waited for the song to be heard at it.
+  const waitSinceRef = useRef<number | null>(null);
+  // Read inside the steering effect, which already runs at every new frame: not dependencies of it.
+  const clockRef = useRef({ clockFrame, liveClockSec });
+  clockRef.current = { clockFrame, liveClockSec };
 
   useEffect(() => {
     const vid = videoRef.current;
@@ -1840,43 +1914,91 @@ function ShotLayer({
       // Playing: the clip plays by itself and is only steered. Jumping to every frame (what this did before) made the
       // browser seek 24 times a second, and a clip with few keyframes never kept up.
       const end = lastSec();
-      if (targetSec >= end) {
+      // Aim at the song as heard now: it has run on since the frame the screen is drawn for began, and the speakers
+      // play it a little later than the clock says (core/clipSync).
+      const { clockFrame: drawnFrame, liveClockSec: readClock } = clockRef.current;
+      const playSecNow = () => targetSec + clockOffsetSec(readClock?.(), drawnFrame, FPS);
+      const playSec = playSecNow();
+      if (playSec >= end) {
         if (!vid.paused) vid.pause();
         if (Number.isFinite(end) && !vid.seeking && Math.abs(vid.currentTime - end) > 0.5 / FPS) vid.currentTime = end;
         return;
       }
-      const drift = vid.currentTime - targetSec;
+      const drift = vid.currentTime - playSec;
       const now = performance.now();
       if (vid.paused) {
-        if (Math.abs(drift) > 0.5 / FPS) vid.currentTime = targetSec;
-        vid.playbackRate = nativeRate;
-        lastJumpAtRef.current = now;
-        void vid.play().catch(() => {});
-        return;
+        const begin = () => {
+          waitSinceRef.current = null;
+          const songSec = playSecNow();
+          // A clip takes a moment to start once asked: start it that far ahead, so it comes in level with the song.
+          // One that is ready close by (the next clip, held at its cut) starts where it stands: a seek would hold the
+          // picture.
+          const start = planClipStart({
+            songSec,
+            currentSec: vid.currentTime,
+            ready: vid.readyState >= 3 && !vid.seeking,
+            rate: nativeRate,
+            endSec: end,
+          });
+          if (start.kind === "seek" && Math.abs(vid.currentTime - start.atSec) > 0.5 / FPS) vid.currentTime = start.atSec;
+          vid.playbackRate = nativeRate;
+          lastJumpAtRef.current = performance.now();
+          startRef.current = { ...start, songSec };
+          void vid.play().catch(() => {});
+        };
+        // Not heard yet: the song is only just starting (the speakers start a moment after the clock). The clip waits
+        // on its frame and starts with the sound, not before it. (At a cut it starts at once: a wait there runs into
+        // the render of the cut and comes in late; a clip a frame ahead is steered back within half a second.)
+        const unheard = () => readClock !== undefined && readClock() === undefined;
+        if (!unheard()) {
+          begin();
+          return;
+        }
+        if (waitSinceRef.current === null) waitSinceRef.current = now;
+        let raf = 0;
+        const wait = () => {
+          if (!unheard() || performance.now() - (waitSinceRef.current ?? 0) > CLIP_START_WAIT_MAX_MS) begin();
+          else raf = requestAnimationFrame(wait);
+        };
+        raf = requestAnimationFrame(wait);
+        return () => cancelAnimationFrame(raf);
+      }
+      const start = startRef.current;
+      if (start && vid.readyState >= 3 && !vid.seeking && vid.currentTime > start.atSec + 0.5 / FPS) {
+        // Running now: how far off it came in tells the next start of its kind how far ahead to start.
+        learnClipStart(start.kind, start.atSec, start.songSec, drift, nativeRate);
+        startRef.current = null;
       }
       if (Math.abs(drift) > PLAY_DRIFT_JUMP_SEC && !vid.seeking && now - lastJumpAtRef.current > PLAY_JUMP_COOLDOWN_MS) {
         // Well out of step (a slow load, a stall): one jump, a little ahead to cover the time the jump takes.
-        vid.currentTime = Math.min(lastSec(), targetSec + PLAY_JUMP_LEAD_SEC * nativeRate);
+        vid.currentTime = Math.min(lastSec(), playSec + PLAY_JUMP_LEAD_SEC * nativeRate);
         lastJumpAtRef.current = now;
+        startRef.current = null;
         return;
       }
+      // Still getting going: there is no speed to steer yet.
+      if (startRef.current) return;
       // A little out of step: lean on the speed rather than jump, which would stall the picture.
-      const rate = nativeRate * (1 + Math.max(-0.08, Math.min(0.08, -drift * 0.5)));
+      const rate = steeredRate(nativeRate, drift);
       if (Math.abs(vid.playbackRate - rate) > 0.004) vid.playbackRate = rate;
       return;
     }
 
-    // Stopped, scrubbing, shuttling back, and every frame of an export: frame-exact.
+    // Stopped, scrubbing, shuttling back, and every frame of an export: frame-exact. (The next shot waiting for its
+    // cut holds just past its frame, where it will start.)
+    startRef.current = null;
+    waitSinceRef.current = null;
     if (!vid.paused) vid.pause();
     if (vid.playbackRate !== 1) vid.playbackRate = 1;
+    const holdSec = targetSec + (holdAheadSec && holdAheadSec > 0 ? holdAheadSec : 0);
     const seek = () => {
-      vid.currentTime = Math.min(targetSec, lastSec());
+      vid.currentTime = Math.min(holdSec, lastSec());
     };
     seek();
     if (vid.readyState >= 1) return;
     vid.addEventListener("loadedmetadata", seek, { once: true });
     return () => vid.removeEventListener("loadedmetadata", seek);
-  }, [remappedLocalFrame, videoSrc, nativeRate, wantVideoAudio, effectiveVideoVolume]);
+  }, [remappedLocalFrame, videoSrc, nativeRate, wantVideoAudio, effectiveVideoVolume, holdAheadSec]);
 
   // Keyframes are the sole camera: Scarlet Reel presets & CSS film-grade animations never run on the plate.
   const effectiveCinematic = useMemo<Record<string, any>>(
