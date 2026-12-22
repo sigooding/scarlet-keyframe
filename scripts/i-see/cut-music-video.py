@@ -6,7 +6,7 @@
 <takes-dir> holds the five HappyWan takes (720p, 4:3, 1112x834, 24 fps), made from the singer's character sheet and
 the empty stage: A.mp4, B.mp4, C.mp4, D.mp4, E.mp4.
 <song.mp3> is the song as the user gave it. Only its sound is copied: its tags (title, artist, lyrics, comment) and
-its cover picture are left behind.
+its cover picture are left behind. The whispering before the first piano note is silenced (the user, 22 Dec 2026).
 <pictures-dir> (optional) holds the two pictures the takes were made from: sheet.jpg (the singer: her face, then full
 length from the front, the side and behind) and stage.jpg (the empty stage: the painted moon, the microphone and the
 choir in silhouette).
@@ -65,6 +65,10 @@ GRADE = (
 )
 FADE_IN = 0.5
 FADE_OUT_AT, FADE_OUT = 120.4, 0.8
+
+# The recording opens with about three seconds of whispering. It is silent up to here (seconds); the first soft piano
+# note starts at 3.19 s.
+QUIET_UNTIL = 3.18
 
 # One shot per row: (clip name, first frame on the song's clock, frames on screen, what it shows). The cuts are the
 # takes' own cuts and the joins between takes.
@@ -148,10 +152,45 @@ def cut_shot(picture, first, count, out, fade):
     assert got == count + TAIL, (out.name, got, count + TAIL)
 
 
+def quiet_opening(mp3, until):
+    """Silence an MP3 up to `until` seconds, then let it in over about 60 ms, without re-encoding: each 12 ms granule
+    carries its own volume (global_gain, 1.5 dB a step), so only those few numbers change and the rest of the song stays
+    bit for bit the same."""
+    rates = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320]
+    data = bytearray(mp3)
+    ramp = [2, 5, 9, 15, 24]  # steps turned down in the last granules before `until`, nearest first
+    at = frame = 0
+    while at + 4 <= len(data):
+        head = data[at:at + 4]
+        assert head[0] == 0xFF and head[1] in (0xFA, 0xFB) and (head[2] >> 2) & 3 == 1, "expected a 48 kHz MPEG-1 Layer III file"
+        size = 144 * rates[head[2] >> 4] * 1000 // 48000 + ((head[2] >> 1) & 1)
+        side = at + 4 + (0 if head[1] & 1 else 2)
+        assert head[3] >> 6 != 3 and head[1] & 1, "expected stereo frames without a checksum"
+        if data[side + 32:side + 36] not in (b"Xing", b"Info"):
+            for granule in range(2):
+                # Where this granule sounds: its place in the stream, less the encoder's and decoder's delay (1105 samples).
+                starts = ((frame * 2 + granule) * 576 - 1105 + 528) / 48000
+                left = int((until - starts) / 0.012)
+                if starts >= until:
+                    return bytes(data)
+                for channel in range(2):
+                    bit = side * 8 + 20 + (granule * 2 + channel) * 59 + 21  # past part2_3_length and big_values
+                    byte, shift = bit // 8, 8 - bit % 8
+                    pair = data[byte] << 8 | data[byte + 1]
+                    gain = pair >> shift & 0xFF
+                    new = max(0, gain - ramp[left]) if left < len(ramp) else 0
+                    pair = pair & ~(0xFF << shift) | new << shift
+                    data[byte], data[byte + 1] = pair >> 8, pair & 0xFF
+            frame += 1
+        at += size
+    return bytes(data)
+
+
 def song(src, out):
-    """The song's sound, untouched (no re-encoding), with no tags and no cover picture."""
+    """The song's sound (no re-encoding), with no tags, no cover picture and no whispering before the first note."""
     run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-map", "0:a:0", "-c:a", "copy", "-map_metadata", "-1",
          "-id3v2_version", "0", "-write_id3v1", "0", str(out)])
+    out.write_bytes(quiet_opening(out.read_bytes(), QUIET_UNTIL))
     head, tail = out.read_bytes()[:10], out.read_bytes()[-128:]
     assert not head.startswith(b"ID3") and not tail.startswith(b"TAG"), "the song still has tags"
 
