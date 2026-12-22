@@ -296,7 +296,13 @@ Every video clip the Festival Cut plays, in film order. **Timecode** is what the
 | 56:48:08 | The night after the call: She walks toward him. One shoe, one bare | `nw_song_b24` | 4.63 s | `festival/lipsync-vera-dont-you-knew-6.mp4` | 5.13 s |
 | 56:52:23 | The night after the call: You knew. | `nw_b1226` | 3.83 s | `festival/lipsync-vera-dont-you-knew-7.mp4` | 4.33 s |
 | 56:56:19 | The night after the call: Jack doesn't answer. That silence is the | `nw_song_b25` | 5.04 s | `festival/lipsync-vera-dont-you-knew-8.mp4` | 5.54 s |
-| 57:08:07 | The night after the call: Why didn't you tell me? | `nw_b1235` | 4.00 s | `festival/lipsync-vera-why-didnt-you-tell-me.mp4` | 4.50 s |
+| 57:01:20 | The night after the call: She hits him. One desperate blow against | `nw_song_b26` | 2.58 s | `festival/lipsync-vera-accuses-jack-1.mp4` | 3.08 s |
+| 57:04:10 | The night after the call: You knew where she was. | `nw_b1232` | 3.46 s | `festival/lipsync-vera-accuses-jack-2.mp4` | 3.96 s |
+| 57:07:21 | The night after the call: Why didn't you tell me? | `nw_b1235` | 4.46 s | `festival/lipsync-vera-accuses-jack-3.mp4` | 4.96 s |
+| 57:12:08 | The night after the call: She was waiting for me. | `nw_b1237` | 3.67 s | `festival/lipsync-vera-accuses-jack-4.mp4` | 4.17 s |
+| 57:16:00 | The night after the call: And I was waiting for you. | `nw_b1240` | 3.25 s | `festival/lipsync-vera-accuses-jack-5.mp4` | 3.75 s |
+| 57:19:06 | The night after the call: And you were with her. | `nw_b1241` | 4.25 s | `festival/lipsync-vera-accuses-jack-6.mp4` | 4.75 s |
+| 57:23:12 | The night after the call: And that is when Vera finally breaks. He | `nw_song_b27` | 4.92 s | `festival/lipsync-vera-accuses-jack-7.mp4` | 5.38 s |
 | 57:43:10 | The night after the call: In the black water, her reflection. For  | `nw_song_b31` | 5.00 s | `festival/alive-song-black-water-reflection.mp4` | 5.50 s |
 | 57:53:10 | The night after the call: Above them, an elevated train passes. | `nw_song_b33` | 5.00 s | `festival/train-above.mp4` | 5.04 s |
 | 57:58:10 | The night after the call: A single red shoe in a puddle on an empt | `nw_song_b34` | 5.00 s | `festival/red-shoe.mp4` | 5.04 s |
@@ -354,7 +360,7 @@ Every video clip the Festival Cut plays, in film order. **Timecode** is what the
 | 78:24:12 | 100 — The city goes on | `nw_b1675` | 6.54 s | `festival/alive-s100-kaneko-steam.mp4` | 7.04 s |
 | 78:59:11 | 100 — The city goes on | `nw_b1687` | 12.67 s | `festival/ltx-final-three-in-the-steam.mp4` | 13.17 s |
 
-324 pieces on screen, from 324 clips.
+330 pieces on screen, from 330 clips.
 
 ## In the folder but not in the film
 

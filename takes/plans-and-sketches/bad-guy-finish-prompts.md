@@ -49,10 +49,12 @@ All six priced together with `estimate_only`: 90,285 credits. Wave 1 started 21 
 | M1 | `hdzfagcwV0jROf7a8vM6` | 30 s | 18,178 | `ruLJ62fMZZQ7E4UlGhW6` | 1: in the film (22 Dec 2026) |
 | MA | `B9RnKmh5LnCbzVM3XqZu` | 11 s | 6,665 | `gow9O5R8UKxjlCjpDquc` | 1: in the film (21 Dec 2026) |
 | MH | `gKGOC8Vde7ODAgJ9tCB7` | 16 s | 9,695 | `lvbF5hhCmtoykp6l1kXa` | 1: in the film (21 Dec 2026) |
-| M2 | `k48DL64vMxNIUCbwdiDX` | 27 s | 16,360 | | 2: not run yet |
+| M2 | `k48DL64vMxNIUCbwdiDX` | 27 s | 16,360 | `MfPZe5SEZJCXDNyZQ9gf` | 2: in the film (22 Dec 2026) |
 | M3 | `34bicGYIbS5NlQXZBb6G` | 31 s | 18,784 | | 2: not run yet |
 
-**Wave 2 waits for credits.** M1 passed its review, so M2 and M3 were started together on 22 Dec 2026 (35,144 credits), but the workspace had run out of credits: nothing started and nothing was charged. Both nodes are set up on the flow with their pictures and M2's track; once credits are added, price them again with `estimate_only`, run M2 once, look at it, then run M3 once, then fit and install them over `nw_song_b26`-`b33` like M1 (`takes/README.md`, `happywan-song`).
+**Wave 2.** M2 ran on 22 Dec 2026, once the user had added credits, and is in the film. M3 waits for the user's word: its node is set up with its pictures; price it again with `estimate_only`, run it once, then lay it over `nw_song_b28`-`b33` (720 frames) with its own sound, like M2 (`takes/README.md`, `happywan-song`).
+
+**M2, checked (22 Dec 2026).** All five cuts within 0.12 s of the times asked. Everything the 3D check had fixed came back right: Vera left and Jack right in all six shots, the pale shutter, the machines' glow, the green shutter and the girders behind them where the prompt put them, one Vera, one Jack, one blow. Her lips follow the take's own voice, which runs up to 0.5 s after the track (her words at 3.0, 7.5, 11.6, 14.8 and 18.3 s), so the film's lines sit there. **What went wrong:** both shoes on in the last shot, although the sheet and the prompt both had her right foot bare; it plays reframed, without her feet. M3 shows them kneeling, so watch her feet there: M3's own words put the bare foot nearest the camera.
 
 **M2 and M3 checked in the 3D street before spending (22 Dec 2026; the user: "Make sure the next batch is spatially correct with its prompting. Don't want to have to do redo as low on credit").** Every shot now has its own camera in `run.js` (frames 23-34 of `shots`), standing the pair where M1 left them; both prompts were rewritten from those views and from M1's picture:
 
@@ -66,7 +68,7 @@ All six priced together with `estimate_only`: 90,285 credits. Wave 1 started 21 
 - **The puddle** holds both of them the right way round (she on the left), and only the street in it changes, as the beat says; the rain no longer stops.
 - **On the nodes since 22 Dec 2026**: read back after the change, each has its six pictures (M2 also its track), the prompts below word for word, 720p, 16:9 and sound on, and neither has ever run. Priced again: 16,360 and 18,784 credits.
 
-**Installed (22 Dec 2026):** H over `nw_song_b1`, `nw_b1190`, `nw_song_b2`-`b5` on its own cuts (`install_run_clip.py --any --frames 62,259,119,120,120,120`, no voice track); M1 over `nw_song_b20`-`b25` after fitting its two lines (`scripts/festival/fit-to-take/`: `phrases.py`, `repace.py`, `merge.py`, then `install_run_clip.py --any --lipsync`). Each keeps its run's total length, so the song stays in step. The model played "You knew." 0.48 s later than the track, and her lips follow its own sound, so the line moved with it; the correlation figure (lips 0.5 s ahead) came from her crying open-mouthed before each line, and the lips' close (0.05 s after the word) settled it.
+**Installed (22 Dec 2026):** H over `nw_song_b1`, `nw_b1190`, `nw_song_b2`-`b5` on its own cuts (`install_run_clip.py --any --frames 62,259,119,120,120,120`, no voice track); M1 over `nw_song_b20`-`b25` after fitting its two lines (`scripts/festival/fit-to-take/`: `phrases.py`, `repace.py`, `merge.py`, then `install_run_clip.py --any --lipsync`). Each keeps its run's total length, so the song stays in step. The model played "You knew." 0.48 s later than the track, and her lips follow its own sound, so the line moved with it; the correlation figure (lips 0.5 s ahead) came from her crying open-mouthed before each line, and the lips' close (0.05 s after the word) settled it. M2 over `nw_song_b26`-`b27` with `--frames 62,83,107,88,78,102,118`, playing its own sound (`scripts/festival/take_sound.py`: a rain bed as an effect, and her five lines in the film's own voice clips); M1's own rain plays under it since then too.
 
 Sheets: `bad-guy-finish-{H,M1,M2,M3,MA,MH}-sheet.jpg` in this folder.
 
