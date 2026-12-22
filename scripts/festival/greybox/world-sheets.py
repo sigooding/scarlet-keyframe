@@ -250,7 +250,8 @@ def make_plan(src, out):
     draw.text((rx + 16, y), 'CONTINUITY & SEAM NOTES', font=F_H2, fill=GOLD); y += 24
     tot_l = info_data.get('totalLightsCaptured', '115+')
     notes = [
-        '- Compass: ALL 25 sets face true North (-z, zero rotation).',
+        '- Compass: 24 of the 25 sets face true North (-z);',
+        '  Jack\'s office is turned: its window faces East (412).',
         '- Exact 1:1 seams (solid boxes):',
         '  * lane <-> bar: Okada Bar at N end (-48.9, -50.1);',
         '    s1 sedan at S mouth (-48, -2); shops screen S view.',
@@ -355,9 +356,9 @@ def main():
         cell_w=440, cell_h=248,
     )
     make_grid(
-        os.path.join(src, 'links'), 8, 4, 2,
+        os.path.join(src, 'links'), 9, 3, 3,
         "NOBODY'S WITNESS - STITCHED SEAM & SIGHTLINE VERIFICATION",
-        'Close-up checks of physical junctions, Police 1F-3F stack, s1 lane sightline, Vera 3F, & Kurose 40F',
+        'Close-up checks of physical junctions, Police 1F-3F stack, s1 lane sightline, Vera 3F, Kurose 40F, & Jack\'s building from the street',
         os.path.join(out, 'world-links.jpg'),
         lambda i, m: (m['title'], GOLD),
         cell_w=540, cell_h=304,

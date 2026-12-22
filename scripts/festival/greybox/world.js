@@ -23,6 +23,12 @@
 //                       two taller newer blocks directly south of the E-W Chuo viaduct (s3/29-30).
 //   - office          : 2F (y = 3.70 m) pressed against the E-W Chuo elevated branch (z = -62..-71),
 //                       so office's rail height (3.70 + 0.95 = 4.65 m) matches the unified viaduct!
+//                       Turned a quarter turn (rotY) since 22 Dec 2026, to match the film's street picture
+//                       (412): the window is the street front, facing EAST over the shop's shutter, the
+//                       street door and the stairwell are at the front's right-hand (north) end, and the
+//                       railway runs along that side. office.js's own "north" (the window) is east here.
+//                       Known difference: 412 has a dark third floor; here scene 98's roof is on the
+//                       second, so that the trains pass at the roof's eye level.
 //   - kurose          : 40F penthouse (compressed y = 26.0 m) atop the newer glass Kurose Development
 //                       HQ highrise north of the Chuo viaduct (30.0, 26.0, -88.0), overlooking Kanda
 //                       and The Hive due south (s51, s83).
@@ -37,8 +43,8 @@
 //   'over'   — 0 = SW hero night cutaway; 1 = SE Hive->Hotel->Kurose night cutaway;
 //              2 = NE elevated night cutaway; 3 = SW overcast day full-shells city view.
 //   'places' — 0..24 = one tight 3D showcase shot for each of the 25 mounted places.
-//   'links'  — 0..7 = seam & sightline close-ups (lane<->bar, hotel<->run, run<->hive ramp,
-//              kaneko c hive, police 1F-3F stack, s1 lane sightline, vera 3F, kurose 40F).
+//   'links'  — 0..8 = seam & sightline close-ups (lane<->bar, hotel<->run, run<->hive ramp,
+//              kaneko c hive, police 1F-3F stack, s1 lane sightline, vera 3F, kurose 40F, Jack's building from the street as in 412).
 
 import * as THREE from 'three-real';
 
@@ -132,11 +138,11 @@ const PLACES = [
   },
   {
     id: 'office', name: "Jack's Office (2F)", short: "Jack's Office", scenes: 's10–11, s18, s21',
-    pos: [18.00, 3.70, -57.50], color: '#58d6b8', link: 'district', viewPage: 'office.html',
-    bounds: [14.5, -60.3, 21.7, -54.5], labelPos: [18.0, 12.0, -57.5],
-    focus: { pos: [9.5, 11.5, -48.0], target: [18.0, 4.9, -57.5] },
-    placeCam: { pos: [10.5, 10.5, -49.2], target: [18.0, 4.9, -57.8], fov: 40 },
-    note: '2F (y=3.70 m) pressed against E-W Chuo viaduct (4.65 m deck)',
+    pos: [18.00, 3.70, -57.50], rotY: -Math.PI / 2, color: '#58d6b8', link: 'district', viewPage: 'office.html',
+    bounds: [15.7, -63.2, 21.7, -55.3], labelPos: [18.0, 12.0, -58.5],
+    focus: { pos: [28.5, 12.5, -48.5], target: [18.2, 4.7, -58.3] },
+    placeCam: { pos: [26.6, 11.6, -49.6], target: [18.2, 4.7, -58.5], fov: 40 },
+    note: '2F (y=3.70 m), window over the street (E), stairwell against the Chuo viaduct (N)',
   },
   {
     id: 'kurose', name: 'Kurose Penthouse (40F)', short: 'Kurose HQ', scenes: 's51, s83',
@@ -476,7 +482,6 @@ const bladeMats = [
   makeBladeMat('#1b1228', '#f0d4ff', '#b26eff', ['H', 'O', 'T', 'E', 'L']),
   makeBladeMat('#281010', '#fff0e0', '#e83c38', ['B', 'O', 'O', 'K', 'S']),
 ];
-const jackBladeMat = makeBladeMat('#141c20', '#ffe4a8', '#e6a84c', ['J', 'A', 'C', 'K', '2', 'F']);
 const policeBladeMat = makeBladeMat('#102238', '#eaf4ff', '#58b0ff', ['P', 'O', 'L', 'I', 'C', 'E']);
 const barSignMat = new THREE.MeshBasicMaterial({
   map: makeTex(192, 64, (g, w, h) => {
@@ -1021,16 +1026,23 @@ const policeFloor2Rear = new THREE.Group(); scene.add(policeFloor2Rear);
   slab(-8.0, 5.4, 15.2, 16.4, -15.6, -10.5, 0x32363a, { parent: shellsGrp });
   plane(6.4, 1.4, hotelSignMat, -1.3, 14.3, -8.84, 0, 0, shellsGrp);
 
-  // Jack's Office 1F Showa podium (y = 0..3.66) + striped awning + external steel stair + blade sign + toggleable 3F cap
+  // Jack's building, ground floor (412-pressed-against-the-railway.jpg): the shop's shutter under a blue awning
+  // on the street front (east), the street door at its right (north) end, the railway along that side. The
+  // stairwell and the street door themselves are part of office.js.
   const sm = [shawaFacMat, shawaFacMat, mat(0x2a2e2c), mat(0x2a2e2c), shawaFacMat, shawaFacMat];
-  slab(15.2, 20.6, 0.14, 3.66, -60.2, -55.1, sm, { cast: true, parent: podiumGrp });
-  box(3.8, 2.5, 0.14, 17.9, 1.4, -55.06, shutterMat, { parent: podiumGrp }); // 1F shutter
-  plane(4.0, 1.05, awningTeal, 17.9, 2.88, -54.58, -0.52, 0, podiumGrp);     // 1F shop awning
-  box(0.24, 1.95, 0.56, 15.02, 4.45, -54.85, jackBladeMat, { parent: podiumGrp }); // JACK 2F vertical blade sign
-  // External iron stair rising along east flank up to Jack's 2F landing
-  for (let i = 0; i < 10; i++) box(0.95, 0.10, 0.42, 21.15, 0.35 + i * 0.35, -55.4 - i * 0.36, 0x363e44, { parent: podiumGrp });
-  slab(20.6, 21.65, 3.55, 3.70, -59.6, -58.4, 0x3a4248, { parent: podiumGrp });
-  box(0.45, 0.55, 0.72, 16.0, 0.55, -54.75, 0x5c6468, { parent: podiumGrp }); // AC unit
+  const jm = mat(0x5d605a);
+  slab(15.75, 20.60, 0.14, 3.62, -59.50, -55.45, jm, { cast: true, parent: podiumGrp });
+  box(3.5, 2.6, 0.10, 20.66, 1.45, -57.45, shutterMat, { ry: Math.PI / 2, parent: podiumGrp });              // the shutter
+  plane(5.6, 0.95, mat(0x2b4256, { side: THREE.DoubleSide }), 21.02, 3.05, -58.35, -0.72, Math.PI / 2, podiumGrp); // the blue awning, over the shutter and the door
+  for (const [y, z] of [[3.0, -55.05], [1.6, -55.05]]) box(0.75, 0.6, 0.4, 19.7, y, z, 0x7c8482, { parent: podiumGrp }); // air conditioners, street side
+  cyl(0.05, 0.05, 6.0, 20.72, 3.2, -59.62, 0x787c76, { seg: 6, parent: podiumGrp });                       // a drainpipe
+  // the street: a utility pole at the near corner with a warm lamp, and the white guard rail along the railway's fence
+  cyl(0.13, 0.16, 9.2, 21.7, 4.6, -54.6, 0x33302c, { seg: 8, parent: podiumGrp });
+  box(1.2, 0.07, 0.07, 22.2, 5.3, -54.6, 0x4a4d4a, { parent: podiumGrp });
+  box(0.55, 0.12, 0.2, 22.8, 5.25, -54.6, glow(0xffb45a), { parent: podiumGrp });
+  for (const y of [0.55, 0.95]) box(12.5, 0.08, 0.08, 28.2, y, -61.2, 0xc9cbc6, { parent: podiumGrp });
+  for (let x = 22; x <= 34.5; x += 2.5) box(0.12, 1.0, 0.12, x, 0.64, -61.2, 0xc9cbc6, { parent: podiumGrp });
+  box(12.5, 2.0, 0.03, 28.2, 1.14, -61.9, new THREE.MeshLambertMaterial({ color: 0x5c6668, transparent: true, opacity: 0.35 }), { parent: podiumGrp });
   // Mara's Apartment 1F residential podium (y=0.14..2.94, supports mara.js 2F at y=3.00)
   slab(-21.05, -17.35, 0.14, 2.94, -39.55, -35.45, sm, { cast: true, parent: podiumGrp });
   // East viaduct service-road kerb, guardrail, wet lane markings & 2 sodium lamps beside bridge-car (74.2, -68)
@@ -1241,7 +1253,7 @@ const policeFloor2Rear = new THREE.Group(); scene.add(policeFloor2Rear);
   addB(-22.5, -15.8, -56.5, -48.5, 13.5, 'tile', { shopW: true });
   addB(-5.2, 4.5, -56.5, -48.5, 13.0, 'tile', { shopS: true });
   addB(6.5, 13.0, -56.5, -48.5, 6.8, 'warm', { shopS: true });
-  addB(24, 44, -56, -42, 7.0, 'warm', { shopS: true });
+  addB(34, 44, -56, -42, 7.0, 'warm', { shopS: true });   // clear of the street in front of Jack's building (412)
   // West of hotel (along Kanda Ave)
   addB(-22, -12, -26, -10, 8.5, 'warm', { shopW: true, shopS: true });
   // Mid-block between run.js, Toto & Hive (kept low so Station Ave & Hotel stay open!)
@@ -1419,7 +1431,7 @@ function shouldPrune(id, bb, sz, c, obj, srcScene) {
     if (obj.isLineSegments && (sz.y > 1.2 || sz.x > 2.5)) return 'set-rain';
   }
   if (id === 'office') {
-    if (c.z < -3.1) return 'fake-train-viaduct';
+    if (obj.userData.standIn) return 'stand-in';        // office.js's own railway and storey above
     if (obj.isLineSegments && (sz.y > 1.2 || sz.x > 2.5)) return 'set-rain';
   }
   if (id === 'hotel') {
@@ -1615,6 +1627,7 @@ async function mountPlace(place) {
   const mount = new THREE.Group();
   mount.name = `mount_${id}`;
   mount.position.set(...pos);
+  mount.rotation.y = place.rotY || 0;
   while (srcScene.children.length) mount.add(srcScene.children[0]);
   mountsGrp.add(mount);
 
@@ -1819,6 +1832,7 @@ const LINKS = [
   { id: 'lane-sightline', title: "SEAM 6 (SIGHTLINE): s1 Lane -> S (Shops, No Police!)", pos: [-48.0, 2.4, -14.0], target: [-48.0, 3.2, 22.0], focus: 'lane', cut: false, hiveFloor: 0, pf: 0 },
   { id: 'vera-chuo', title: "SEAM 7 (DISTRICT): Vera's 4F Block (3F) + Chuo Viaduct", pos: [-12.0, 10.5, -36.0], target: [-10.8, 6.2, -55.0], focus: 'vera', cut: false, hiveFloor: 0, pf: 0 },
   { id: 'kurose-tower', title: "SEAM 8 (HIGHRISE): Kurose HQ 40F & Chuo Viaduct", pos: [12.0, 23.0, -54.0], target: [30.0, 18.0, -88.0], focus: 'kurose', cut: true, hiveFloor: 0, pf: 0 },
+  { id: 'jack-street', title: "SEAM 9 (412): Jack's Building from the Street", pos: [31.4, 1.5, -57.1], target: [18.5, 4.6, -59.4], fov: 46, focus: 'office', cut: false, hiveFloor: 0, pf: 0 },
 ];
 
 function aimPersp(p, t, fov = 42) {
@@ -1904,7 +1918,7 @@ function renderFrame(f = 0) {
     routesGrp.visible = state.routes; cityGrp.visible = true;
     state.focusId = lk.focus;
     setLight(lk.id === 'vera-chuo' || lk.id === 'kurose-tower' ? 'overcast' : 'night');
-    aimPersp(lk.pos, lk.target, 42);
+    aimPersp(lk.pos, lk.target, lk.fov || 42);
     renderer.render(scene, cam);
     lastMeta = { w: W, h: H, kind: 'link', id: lk.id, title: lk.title };
   }
@@ -1929,9 +1943,10 @@ function getSetCameras(id) {
     { id: 'B2', name: 'Door Looking In', pos: [ox + 0.9, oy + 1.45, oz + 0.6], target: [ox - 0.1, oy + 1.15, oz - 6.5], fov: 46 },
     { id: 'B3', name: 'East Side Passage', pos: [ox + 3.0, oy + 1.8, oz + 3.5], target: [ox + 3.0, oy + 1.4, oz - 9.0], fov: 44 },
   ];
-  if (id === 'office') return [
-    { id: 'O1', name: 'Office Cutaway', pos: [ox - 5.2, oy + 5.2, oz + 5.8], target: [ox, oy + 1.0, oz - 0.2], fov: 40 },
-    { id: 'O2', name: 'Desk & Chuo Window', pos: [ox + 0.4, oy + 1.45, oz + 2.1], target: [ox - 0.2, oy + 1.35, oz - 5.0], fov: 46 },
+  if (id === 'office') return [                         // the office is turned: its window (its own north) faces east
+    { id: 'O1', name: 'Office Cutaway', pos: [ox + 8.6, oy + 7.9, oz + 7.9], target: [ox + 0.2, oy + 1.0, oz - 1.0], fov: 40 },
+    { id: 'O2', name: 'Desk & Street Window', pos: [ox - 1.9, oy + 1.35, oz], target: [ox + 5.0, oy + 1.25, oz], fov: 46 },
+    { id: 'O3', name: 'From the Street (412)', pos: [ox + 13.4, 1.5, oz + 0.4], target: [ox + 0.5, 4.6, oz - 1.9], fov: 46 },
   ];
   if (id === 's6') return [
     { id: 'S1', name: 'Interview Room', pos: [ox - 4.2, oy + 4.8, oz + 5.5], target: [ox, oy + 1.0, oz - 0.2], fov: 38 },

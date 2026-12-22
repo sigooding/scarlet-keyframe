@@ -131,9 +131,12 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   (the north end, just east of the centre line, as in 164 and 415). **Two chairs along the two long sides of the desk, facing each other**: CHAIR 1, Vera's, on the west side
   facing east; CHAIR 2, Jack's, on the east side facing west; brown leather, the only chairs in the room — the
   sofa with its blanket is separate, along the east wall. West wall: the north-hinged frosted "JACK" door (swings
-  inward against the north wall), the light switch and the lit sidelight, with the wet landing and the stairs outside.
+  inward against the north wall), the light switch and the frosted sidelight. Outside the door is an **indoor stairwell**
+  (242, 193): a flight straight down west to a half-landing, a wooden handrail on white balusters, the electric meter
+  and a bare bulb on the wall across from it, a rain window a level down, and a second flight back to the street door.
+  The railway runs along the building's west side and away past the window, as in 412.
   Jobs: `stills` (V1-V8 by night and by day, 16 frames), `plan` (top-down, north up), `block` (the four
-  scenes' moves, paths, notes and figures), `over` (roof off, night and day), and `shots` with the cast in
+  scenes' moves, paths, notes and figures), `stairs` (0 = 242 by night, 1 = 193 by day), `over` (roof off, night and day), and `shots` with the cast in
   place and each shot's door, prop and figure states: `s10-at-door` (Vera in at the door, Jack at the desk),
   `s10-twoshot` (both seated, door shut — the main arrangement), `s10-door` (the door view, open),
   `s21-main` (day, two coffees). Each frame writes its labels', cameras', figures' and paths' pixel positions
@@ -150,6 +153,16 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   references, it carries "he sleeps here" in s21, and the plan has it clear of Jack's chair by about half a metre.
   Taking it out of the set alone would make the set disagree with the pictures it exists to match. The phone's place
   was written as "NW"; it is the north end, just east of the centre line (fixed in the comments and the plan's label).
+  **Outside, checked and rebuilt (22 Dec 2026**, the user: "where is scene 10 taken place? does 3d map match up?", "fix 3d if
+  need be"): the room matched, the building and the stairs didn't. The set had an open iron landing in the rain; it now has the
+  stairwell. On the map (`world.js`) the office is turned a quarter turn (`rotY`), so its window is the street front, facing
+  east over the shop's shutter and blue awning, with the street door at the right and the railway along that side, as in 412;
+  `links` 8 is that view, and `office-check.jpg` now shows ten pairs. **Three things to know before a take here:** (1) the
+  film's pictures disagree about what is outside his door: 242, 193, 189 and 435 show the indoor stairwell, while 164 and both
+  empty-set pictures show the door standing open on rain, so the empty set needs a Nano Banana 3 edit (the stairwell outside, or
+  the door shut) first; (2) the stairs' pictures are the mirror image of the room's (rail and sidelight on the left from below
+  in 242, on the right in the set): a take on the stairs follows the picture, and no shot shows room and stairs together; (3)
+  412 has a dark third floor, while the map has scene 98's roof on the second, so that the trains pass at the roof's eye level.
 - `kaneko.js` + `kaneko.html`: **Kaneko's noodle bar and storeroom, The Hive (ground floor)** (scenes 16, 17, 19,
   20, 25, 55, 56, 57, 58, 60, 68, 69, 84 and the raid in s86 / `nw_song_raid_03`–`09`; excludes the s100 new
   brick-arch epilogue). Built on 17 Dec 2026 from `public/film/img/sheets/hive-counter.jpg`, `hive-storeroom.jpg`,
@@ -539,7 +552,7 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
     viaduct with 3 animated commuter trains, toggleable upper building crowns/shells & low-profile Tokyo
     filler blocks, and 3D story route ribbons (Vera's ~91 m run, The Hive ~102 m escape, Mara's ambush walk,
     Sakai's lane walk).
-  - *Jobs & sheets*: `plan` (`0`), `over` (`0–3`), `places` (`0–12`), `links` (`0–7`). `world-sheets.py`
+  - *Jobs & sheets*: `plan` (`0`), `over` (`0–3`), `places` (`0–12`), `links` (`0–8`). `world-sheets.py`
     builds `takes/greybox-guides/world-{plan,over,places,links}.jpg` (v5, 22 sets, 152 native PointLights pooled into 36 live slots, incl. `ishida` 3F above `s6`, `rooftop` above `office`, 4 Yamanote *gado-shita* bays `z = -54/-84/-94/-104`, `bridge-car`, `mara`, `service`, `breakfast`, and `kaneko-new` at
     `(67.00, 0.14, -49.00)` under Yamanote bay `z = -54` w/ amber dashed link from old Kaneko's, plus Vera v2).
   - *Interactive 3D viewer*: `world-view.html` (served with `node serve.cjs world-view.html 4176`) adds a
@@ -692,6 +705,7 @@ node render.cjs stills R/o-stills 0-15 'office.html?w=1600&h=1000'
 node render.cjs shots R/o-shots 0-3 'office.html?w=1600&h=1000'
 node render.cjs block R/o-block 0-3 'office.html?w=1600&h=1000'
 node render.cjs over R/o-over 0-1 'office.html?w=1600&h=1000'
+node render.cjs stairs R/o-stairs 0-1 'office.html?w=1600&h=1000'
 
 # Kaneko's noodle bar & storeroom (kaneko.html): plan, 24 views, 6 blocks, 4 shots, 3 cutaways + sheets
 node render.cjs plan R/plan 0 'kaneko.html?w=1920&h=1180'
@@ -753,8 +767,8 @@ python3 kurose-sheets.py R ../../../takes/greybox-guides
 # Unified 3D Tokyo world map (world.html — mounts all 12 sets live): master plan, 4 overviews, 12 place checks, 8 seam/sightline checks
 node render.cjs plan R/plan 0 'world.html?w=1200&h=1500' | tee R/plan.log && grep '^{"w":' R/plan.log > R/info.json
 node render.cjs over R/over 0-3 'world.html?w=1280&h=720'
-node render.cjs places R/places 0-11 'world.html?w=540&h=304'
-node render.cjs links R/links 0-7 'world.html?w=540&h=304'
+node render.cjs places R/places 0-24 'world.html?w=540&h=304'
+node render.cjs links R/links 0-8 'world.html?w=540&h=304'
 python3 world-sheets.py R ../../../takes/greybox-guides
 # Unified 3D Boso Coast map (boso.html — s28–s50 + s59): 4 plans, 4 overviews, 8 place checks, 8 film cameras (B1–B8)
 node render.cjs plan R/plan 0 'boso.html?w=1560&h=860' | tee R/plan.log && head -n 1 R/plan.log > R/info.json
