@@ -32,6 +32,23 @@
     "prompt": "Reference 1 provides the reverse view of Vera's apartment exactly. Take out every person. Keep window, curtains, television, low table. Add nothing new."
   },
   {
+    "file": "jack-office-night/wide-stairs.jpg",
+    "place": "jack-office-night",
+    "slugline": "INT. JACK'S OFFICE - NIGHT",
+    "view": "wide",
+    "scenes": [
+      "nw_s10",
+      "nw_s11",
+      "nw_s18"
+    ],
+    "sources": [
+      "public/film/img/sets/jack-office-night/reverse.jpg",
+      "public/film/img/s10/242-down-the-stairs.jpg",
+      "public/film/img/s18/435-the-last-page.jpg"
+    ],
+    "prompt": "Reference 1 is Jack's office at night, empty. Keep that photograph exactly as it is. Change only three things, all at the left of the frame: outside the open door, the top landing of the indoor stairwell in reference 2 (dry concrete, stained grey-green plaster, a worn wooden handrail on thin white balusters, a bare bulb's dim warm light; no rain, no sky, no street); the open door's frosted glass has JACK in plain black capitals, as in reference 3; the floor inside the doorway is dry and the frosted sidelight glows with the stairwell's light. No people. (Nano Banana 3, 2K, 763 credits, 22 Dec 2026; the user, on what is outside his door: \"the staircase\". Use this one: the wide and the reverse show rain outside the door.)"
+  },
+  {
     "file": "jack-office-night/wide.jpg",
     "place": "jack-office-night",
     "slugline": "INT. JACK'S OFFICE - NIGHT",

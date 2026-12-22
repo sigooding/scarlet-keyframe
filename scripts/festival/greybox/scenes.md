@@ -26,14 +26,14 @@ from it. How to use the map for a take, and how to refine a set, is at the top o
 | `nw_s7` | The detectives' room | `ishida.js` | Tokyo | `police-detectives-room/plan.jpg` |
 | `nw_s8` | We're closed | `bar.js` | Tokyo | `small-bar-night/plan.jpg` |
 | `nw_s9` | Behind the counter | `bar.js` and `lane.js` (outside the bar's door, in the lane) | Tokyo | — |
-| `nw_s10`, `nw_s11` | Depends who's calling; Two men laughing | `office.js`; the street outside (412) is `world.js`'s link 8; the stairs (242) are `office.js`'s `stairs` job | Tokyo | `jack-office-night/` (wide, reverse): both show rain outside the open door, where 242, 193, 189 and 435 have an indoor stairwell; fix the picture before a take |
+| `nw_s10`, `nw_s11` | Depends who's calling; Two men laughing | `office.js`; the street outside (412) is `world.js`'s link 8; the stairs (242) are `office.js`'s `stairs` job | Tokyo | `jack-office-night/wide-stairs.jpg`: the indoor staircase outside the open door, as in 242, 193, 189 and 435 (the user, 22 Dec 2026: "the staircase"); the older wide and reverse show rain there |
 | `nw_s12` | The strap | `lane.js` | Tokyo | `backstreet-kanda-night/` |
 | `nw_s14` | Someone who meant to come back | `mara.js` | Tokyo | `mara-apartment-day/plan.jpg` |
 | `nw_s14a` | Forty metres | **no set yet** (inside Jack's car, Kanda's streets) | — | — |
 | `nw_s15` | Forgotten by the city | `hive.js` | Tokyo | `hive-escape-night/plan.jpg` |
 | `nw_s16` | Everybody sees him | `hive.js`, `kaneko.js` | Tokyo | `hive-escape-night/`, `kaneko-counter-day/` |
 | `nw_s17`, `nw_s19` | You got old; Past midnight | `kaneko.js` (the counter) | Tokyo | `kaneko-counter-day/plan.jpg` |
-| `nw_s18`, `nw_s21` | After the last train; Footsteps on the stairs | `office.js` | Tokyo | `jack-office-night/` |
+| `nw_s18`, `nw_s21` | After the last train; Footsteps on the stairs | `office.js` | Tokyo | `jack-office-night/wide-stairs.jpg` |
 | `nw_m18` | Montage: to the Hive, after the last train | `hive-walk.js` | Tokyo | `hive-walk-cutscene-night/plan.jpg` |
 | `nw_s20`, `nw_s20_b`, `nw_s20_c`, `nw_s25` | Prove it; The number 114 | `kaneko.js` (the storeroom) | Tokyo | `kaneko-storeroom-night/plan.jpg` |
 | `nw_s22` | Somewhere like this | `noodle-arch.js` | Tokyo | `noodle-arch-night/plan.jpg` |

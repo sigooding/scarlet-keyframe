@@ -4312,7 +4312,7 @@
  },
  "videoShots": {
   "nw_song_b7": "/film/video/festival/bad-guy-run-a1-2.mp4",
-  "nw_song_b33": "/film/video/festival/train-above.mp4",
+  "nw_song_b33": "/film/video/festival/bad-guy-knees-6.mp4",
   "nw_song_b34": "/film/video/festival/red-shoe.mp4",
   "nw_song_b14": "/film/video/festival/bad-guy-run-a2-2.mp4",
   "nw_song_service_19:nw_song_b19": "/film/video/festival/incense.mp4",
@@ -4339,7 +4339,7 @@
   "nw_b737": "/film/video/festival/alive-s30-only-thing-moving.mp4",
   "nw_b1151": "/film/video/festival/alive-s71-windows-wake.mp4",
   "nw_b1173": "/film/video/festival/alive-s71-bulbs-swing.mp4",
-  "nw_song_b31": "/film/video/festival/alive-song-black-water-reflection.mp4",
+  "nw_song_b31": "/film/video/festival/bad-guy-knees-4.mp4",
   "nw_song_b38": "/film/video/festival/alive-song-static-in-a-window.mp4",
   "nw_song_b39": "/film/video/festival/alive-song-empty-crossing.mp4",
   "nw_song_raid_32:nw_song_b27": "/film/video/festival/alive-raid-train-has-passed.mp4",
@@ -4546,7 +4546,11 @@
   "nw_b1237": "/film/video/festival/lipsync-vera-accuses-jack-4.mp4",
   "nw_b1240": "/film/video/festival/lipsync-vera-accuses-jack-5.mp4",
   "nw_b1241": "/film/video/festival/lipsync-vera-accuses-jack-6.mp4",
-  "nw_song_b27": "/film/video/festival/lipsync-vera-accuses-jack-7.mp4"
+  "nw_song_b27": "/film/video/festival/lipsync-vera-accuses-jack-7.mp4",
+  "nw_song_b28": "/film/video/festival/bad-guy-knees-1.mp4",
+  "nw_song_b29": "/film/video/festival/bad-guy-knees-2.mp4",
+  "nw_song_b30": "/film/video/festival/bad-guy-knees-3.mp4",
+  "nw_song_b32": "/film/video/festival/bad-guy-knees-5.mp4"
  },
  "sfx": [
   {
@@ -5010,6 +5014,18 @@
    "offsetMs": 0,
    "fadeInMs": 60,
    "fadeOutMs": 460,
+   "loop": false
+  },
+  {
+   "id": "fc_sfx_41",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/bad-guy-meet-m3.mp3",
+   "anchorId": "nw_song_b28",
+   "gain": 1.1,
+   "fileMs": 31061,
+   "offsetMs": 0,
+   "fadeInMs": 460,
+   "fadeOutMs": 1000,
    "loop": false
   }
  ],
@@ -9928,7 +9944,11 @@
   "nw_b1237": 88,
   "nw_b1240": 78,
   "nw_b1241": 102,
-  "nw_song_b27": 118
+  "nw_song_b27": 118,
+  "nw_song_b29": 116,
+  "nw_song_b30": 118,
+  "nw_song_b32": 124,
+  "nw_song_b33": 122
  },
  "lCuts": [
   "ac_vox_55",
@@ -10229,9 +10249,13 @@
   "nw_song_b25": 121,
   "nw_song_b26": 62,
   "nw_song_b27": 118,
+  "nw_song_b28": 120,
+  "nw_song_b29": 116,
   "nw_song_b3": 120,
+  "nw_song_b30": 118,
   "nw_song_b31": 120,
-  "nw_song_b33": 120,
+  "nw_song_b32": 124,
+  "nw_song_b33": 122,
   "nw_song_b34": 120,
   "nw_song_b35": 120,
   "nw_song_b36": 120,
