@@ -19,14 +19,16 @@ Writes:
   src/data/i-see-film.json           the film: one scene, one beat per shot, the song as its music
   src/data/media-index.json          the new files, so the editor knows they are there
 
-The edit is the one the user was sent (22 Dec 2026): the same takes over the same stretches of the song, the same
-lip-sync corrections, the opening flipped to face the way her picture does, the same 1960s grade and fades.
+The edit is the one the user was sent (22 Dec 2026): the takes over their stretches of the song, the opening flipped to
+face the way her picture does, the 1960s grade and the fades. Two stretches are retimed so her lips meet the words (see
+TAKES). That part needs numpy and OpenCV (pip install numpy opencv-python-headless).
 """
 import json
 import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,22 +37,36 @@ WEB = "/i-see"
 FPS = 24
 TAIL = 12  # frames past the cut in each clip, as in the other built-in films (the last frame, held)
 SRC_W, SRC_H = 1112, 834  # the takes' own size
+SRC_COLOUR = "setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=iec61966-2-1"  # and their colour tags
 FRAME_W, FRAME_H = 1280, 720  # the editor's frame is 16:9: the 4:3 picture sits in the middle, black at the sides
 SONG = f"{WEB}/audio/i-see.mp3"
 FILM = ROOT / "src/data/i-see-film.json"
 
-# Which take plays over which stretch of the song (seconds), and how:
-#   start   where in the song the take's own clock begins (each take was made over its stretch of the song)
-#   delay   the picture plays this much later than the take's own sound, so the lips meet the song
-#   mirror  stretches of the take's own clock shown flipped left to right (the opening faces the way her picture does)
-# B plays in two parts: its first shot needed the same lip correction as A, the rest none.
+# Which take plays over which stretch of the song. Everything is in frames (24 a second):
+#   frames   the stretch on the song's clock: its first frame, and the one after its last
+#   play     which of the take's frames shows when: (song frame, take frame) corners, evenly spread between them, so
+#            two corners one frame apart per frame is real time. Before the first corner the take's first frame holds.
+#   mirror   shown flipped left to right (the opening faces the way her picture does)
+#   between  draw in-between frames where the corners fall between two of the take's (for slowing down)
+#   bridges  between each pair of the take's frames, draw every frame straight from the one to the other: a quick change
+#            without the small movements the take makes on the way
+#   steady   the take's camera pushes in; keep that push-in even although the frames are not (the box, x0 y0 x1 y1, is
+#            where she stands: the camera is measured from the backdrop around it)
+# Two stretches are retimed (the user, 22 Dec 2026: "Lip sync still out at start"):
+#   A3  "I see": sung in 0.8 s (17.09-17.85), but the take mouths it for 3 s. Her mouth now opens just before the "I",
+#       her teeth meet on the "s", and it closes as the note ends. A2, the wide before it, runs 8% slow to make room.
+#   B1  "I see the light": the take is in time by itself from the "s" on. Only its first word is tightened.
 TAKES = [
-    {"name": "A", "file": "A.mp4", "start": 0.0, "from": 0.0, "to": 19.583, "delay": 11 / FPS, "mirror": [(0, 9.125)]},
-    {"name": "B1", "file": "B.mp4", "start": 19.0, "from": 19.583, "to": 23.75, "delay": 11 / FPS},
-    {"name": "B2", "file": "B.mp4", "start": 19.0, "from": 23.75, "to": 47.333},
-    {"name": "C", "file": "C.mp4", "start": 46.83, "from": 47.333, "to": 67.708},
-    {"name": "D", "file": "D.mp4", "start": 67.2, "from": 67.708, "to": 89.333},
-    {"name": "E", "file": "E.mp4", "start": 88.83, "from": 89.333, "to": 121.2},
+    {"name": "A1", "file": "A.mp4", "frames": (0, 230), "play": [(11, 0), (229, 218)], "mirror": True},
+    {"name": "A2", "file": "A.mp4", "frames": (230, 365), "play": [(230, 219), (364, 343)], "between": True},
+    {"name": "A3", "file": "A.mp4", "frames": (365, 460), "steady": (230, 30, 880, 834),
+     "play": [(365, 345), (401, 381), (411, 401), (412, 403), (413, 404), (415, 410), (428, 423), (431, 430), (434, 447), (436, 451), (459, 474)],
+     "bridges": [(404, 410), (430, 447)]},
+    {"name": "B1", "file": "B.mp4", "frames": (460, 559), "play": [(460, 0), (483, 23), (492, 36), (558, 102)]},
+    {"name": "B2", "file": "B.mp4", "frames": (559, 1136), "play": [(559, 103), (1135, 679)]},
+    {"name": "C", "file": "C.mp4", "frames": (1136, 1625), "play": [(1136, 12), (1624, 500)]},
+    {"name": "D", "file": "D.mp4", "frames": (1625, 2144), "play": [(1625, 12), (2143, 530)]},
+    {"name": "E", "file": "E.mp4", "frames": (2144, 2909), "play": [(2144, 12), (2908, 776)]},
 ]
 
 # The 1960s look: softened, a lifted black and a gentle roll-off, warm highlights over cool shadows, a soft glow from the
@@ -74,10 +90,10 @@ QUIET_UNTIL = 3.18
 # takes' own cuts and the joins between takes.
 SHOTS = [
     ("01-profile-pull-back", 0, 230, "Fade in on her profile at the microphone, the painted moon behind her; the camera pulls back to a medium shot, the children's choir in silhouette at the right."),
-    ("02-the-stage", 230, 125, "Wide: the whole stage and the painted moon; she stands small at the microphone in a pool of light, the choir in silhouette at the right."),
-    ("03-front", 355, 115, "From the front: she sings into the microphone, framed by the moon."),
-    ("04-profile", 470, 100, "Close-up in profile at the microphone, the moon and the choir's silhouettes behind her."),
-    ("05-push-in", 570, 232, "Close-up from the front, the camera pushing in slowly to her face as she sings; the choir's silhouettes at the right."),
+    ("02-the-stage", 230, 135, "Wide: the whole stage and the painted moon; she stands small at the microphone in a pool of light, the choir in silhouette at the right."),
+    ("03-front", 365, 95, "From the front: she sings into the microphone, framed by the moon."),
+    ("04-profile", 460, 99, "Close-up in profile at the microphone, the moon and the choir's silhouettes behind her."),
+    ("05-push-in", 559, 243, "Close-up from the front, the camera pushing in slowly to her face as she sings; the choir's silhouettes at the right."),
     ("06-the-stage", 802, 106, "Wide, from the side of the stage: she sings at the microphone stand under the moon; the camera drifts."),
     ("07-eyes-closed", 908, 141, "Medium shot from the side: she sings, closes her eyes and turns toward the microphone as the camera moves round her."),
     ("08-three-quarter", 1049, 87, "Medium shot, three-quarter: she sings, one hand at her side, the choir's silhouettes under the moon."),
@@ -110,25 +126,136 @@ def frames_of(path):
     return int(out.strip())
 
 
-def assemble(takes, tmp):
-    """The picture of the whole video, ungraded and near-lossless: each take over its stretch of the song, frame-exact."""
-    segs = []
-    for t in TAKES:
-        f0, f1 = round(t["from"] * FPS), round(t["to"] * FPS)
-        n = f1 - f0
-        first = round((t["from"] - t["start"] - t.get("delay", 0.0)) * FPS)
-        pad = max(0, -first)
-        first = max(0, first)
-        vf = [f"hflip=enable='between(t,{a},{b - 0.001})'" for a, b in t.get("mirror", [])]
-        vf += [f"trim=start_frame={first}:end_frame={first + n - pad}", "setpts=PTS-STARTPTS"]
-        if pad:
-            vf.append(f"tpad=start={pad}:start_mode=clone")
+def take_frame(play, f):
+    """The take's frame (a fraction, when it falls between two) that shows on song frame f."""
+    if f <= play[0][0]:
+        return play[0][1]
+    for (f0, t0), (f1, t1) in zip(play, play[1:]):
+        if f <= f1:
+            return t0 + (t1 - t0) * (f - f0) / (f1 - f0)
+    raise ValueError(f"song frame {f} is past the last corner")
+
+
+def camera_path(grey, box):
+    """How the take's camera moves, from the backdrop round the box: each frame's scale and shift of its middle against
+    the middle frame, smoothed. Returns a function of the frame's number (a fraction is fine)."""
+    import cv2
+    import numpy as np
+    n, (h, w) = len(grey), grey[0].shape
+    mask = np.full((h, w), 255, np.uint8)
+    x0, y0, x1, y1 = box
+    mask[y0:y1, x0:x1] = 0
+    mid = n // 2
+    points = cv2.goodFeaturesToTrack(grey[mid], 600, 0.004, 7, mask=mask)
+    lk = {"winSize": (25, 25), "maxLevel": 3}
+    path = np.zeros((n, 3))
+    path[mid] = (1, 0, 0)
+    for step in (1, -1):
+        at, good, k = points.copy(), np.ones(len(points), bool), mid + step
+        while 0 <= k < n:
+            to, ok, _ = cv2.calcOpticalFlowPyrLK(grey[k - step], grey[k], at, None, **lk)
+            back, ok2, _ = cv2.calcOpticalFlowPyrLK(grey[k], grey[k - step], to, None, **lk)
+            good &= (ok.ravel() == 1) & (ok2.ravel() == 1) & (np.linalg.norm((back - at).reshape(-1, 2), axis=1) < 0.4)
+            at = to
+            m, _ = cv2.estimateAffinePartial2D(points[good], at[good], method=cv2.RANSAC, ransacReprojThreshold=0.8)
+            c = np.array([w / 2, h / 2])
+            path[k] = (np.hypot(m[0, 0], m[1, 0]), *(m[:, :2] @ c + m[:, 2] - c))
+            k += step
+        assert good.sum() > 200, "lost the backdrop"
+    x = np.arange(n) / n
+    fits = [np.polyfit(x, path[:, i], 5) for i in range(3)]
+    return lambda t: np.array([np.polyval(p, t / n) for p in fits])
+
+
+def replay(src, t, out):
+    """A stretch of a take with its frames shown at other times (TAKES: play, between, bridges, steady)."""
+    import cv2
+    import numpy as np
+    f0, f1 = t["frames"]
+    bridge = lambda w: next((b for b in t.get("bridges", []) if b[0] < w < b[1]), None)
+    when = [take_frame(t["play"], f) for f in range(f0, f1)]
+    if not t.get("between"):
+        when = [w if bridge(w) else round(w) for w in when]
+    first, last = int(min(when)), int(-(-max(when) // 1))
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(src), "-vf", f"trim=start_frame={first}:end_frame={last + 1},setpts=PTS-STARTPTS",
+                          "-pix_fmt", "yuv444p", "-f", "rawvideo", "-"], check=True, stdout=subprocess.PIPE).stdout
+    planes = np.frombuffer(raw, np.uint8).reshape(last + 1 - first, 3, SRC_H, SRC_W)
+    img = [np.dstack(list(p)) for p in planes]  # y, u, v side by side: no colour conversion on the way
+    gx, gy = np.meshgrid(np.arange(SRC_W, dtype=np.float32), np.arange(SRC_H, dtype=np.float32))
+    centre = np.array([SRC_W / 2, SRC_H / 2])
+    if t.get("steady"):
+        cam = camera_path([p[0] for p in planes], t["steady"])
+        ends = cam(when[0] - first), cam(when[-1] - first)
+        even = [ends[0] + (ends[1] - ends[0]) * i / (len(when) - 1) for i in range(len(when))]
+        # the least extra zoom that keeps every frame's edge out of sight
+        need = 1.0
+        for w, want in zip(when, even):
+            have = cam(w - first)
+            for side in (0, 1):
+                room = centre[side] - 1 - abs(have[1 + side] - have[0] / want[0] * want[1 + side])
+                need = max(need, have[0] / want[0] * centre[side] / room)
+        for e in even:
+            e[0] *= need
+    flow = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "yuv444p", "-s", f"{SRC_W}x{SRC_H}", "-r", str(FPS), "-i", "-",
+                            "-vf", f"{SRC_COLOUR},setsar=1,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "10", str(out)], stdin=subprocess.PIPE)
+    for i, w in enumerate(when):
+        k = int(w - first)
+        n, a = k + 1, (w - first) % 1
+        if bridge(w):
+            b0, b1 = bridge(w)
+            k, n, a = b0 - first, b1 - first, (w - b0) / (b1 - b0)
+        x, y = gx, gy
+        if t.get("steady"):
+            have, want = cam(w - first), even[i]
+            z = have[0] / want[0]
+            x = (z * (gx - centre[0] - want[1]) + centre[0] + have[1]).astype(np.float32)
+            y = (z * (gy - centre[1] - want[2]) + centre[1] + have[2]).astype(np.float32)
+        if a < 0.02 or a > 0.98:
+            pic = img[n if a > 0.98 else k]
+            if t.get("steady"):
+                pic = cv2.remap(pic, x, y, cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
+        else:
+            there = flow.calc(planes[k][0], planes[n][0], None)
+            back = flow.calc(planes[n][0], planes[k][0], None)
+            # the nearer of the two, moved to where things are at this moment; never the two mixed, which would show double
+            if a < 0.5:
+                near, move = img[k], -(1 - a) * a * there + a * a * back
+            else:
+                near, move = img[n], (1 - a) ** 2 * there - a * (1 - a) * back
+            pic = cv2.remap(near, x + move[..., 0], y + move[..., 1], cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
+        enc.stdin.write(np.ascontiguousarray(pic.transpose(2, 0, 1)).tobytes())
+    enc.stdin.close()
+    assert enc.wait() == 0
+
+
+def piece(takes, tmp, t):
+    """One take over its stretch of the song, ungraded and near-lossless."""
+    (f0, f1), play = t["frames"], t["play"]
+    n, seg = f1 - f0, tmp / f"seg_{t['name']}.mp4"
+    if len(play) == 2 and play[1][1] - play[0][1] == play[1][0] - play[0][0]:  # real time, start to end
+        hold, first = play[0][0] - f0, play[0][1]
+        vf = ["hflip"] if t.get("mirror") else []
+        vf += [f"trim=start_frame={first}:end_frame={first + n - hold}", "setpts=PTS-STARTPTS"]
+        if hold:
+            vf.append(f"tpad=start={hold}:start_mode=clone")
         vf.append(f"scale={SRC_W}:{SRC_H}:flags=lanczos,setsar=1,format=yuv420p")
-        seg = tmp / f"seg_{t['name']}.mp4"
         run(["ffmpeg", "-v", "error", "-y", "-i", str(takes / t["file"]), "-vf", ",".join(vf), "-an", "-r", str(FPS),
              "-c:v", "libx264", "-preset", "fast", "-crf", "10", str(seg)])
-        assert frames_of(seg) == n, (t["name"], n)
-        segs.append(seg)
+    else:
+        replay(takes / t["file"], t, seg)
+    assert frames_of(seg) == n, (t["name"], n)
+    return seg
+
+
+def assemble(takes, tmp):
+    """The picture of the whole video, ungraded and near-lossless: each take over its stretch of the song, frame-exact."""
+    at = 0
+    for t in TAKES:
+        assert t["frames"][0] == at and t["play"][-1][0] == t["frames"][1] - 1, t["name"]
+        at = t["frames"][1]
+    with ThreadPoolExecutor(4) as pool:
+        segs = list(pool.map(lambda t: piece(takes, tmp, t), TAKES))
     lst = tmp / "list.txt"
     lst.write_text("".join(f"file '{s}'\n" for s in segs))
     picture = tmp / "picture.mp4"
@@ -137,9 +264,15 @@ def assemble(takes, tmp):
     return picture
 
 
-def cut_shot(picture, first, count, out, fade):
+def cut_shot(picture, shot, video_dir):
     """One shot of the picture with its tail, graded, in the 16:9 frame. The tail is held before the grade, so its
     grain still moves."""
+    name, first, count, _desc = shot
+    out, fade = video_dir / f"{name}.mp4", ""
+    if first == 0:
+        fade = f",fade=t=in:st=0:d={FADE_IN}"
+    if first + count == TOTAL:
+        fade = f",fade=t=out:st={FADE_OUT_AT - first / FPS:.4f}:d={FADE_OUT}"
     graph = (
         f"[0:v]trim=start_frame={first}:end_frame={first + count},setpts=PTS-STARTPTS,"
         f"tpad=stop={TAIL}:stop_mode=clone,{GRADE}{fade},"
@@ -150,6 +283,7 @@ def cut_shot(picture, first, count, out, fade):
          "-pix_fmt", "yuv420p", "-profile:v", "high", "-movflags", "+faststart", str(out)])
     got = frames_of(out)
     assert got == count + TAIL, (out.name, got, count + TAIL)
+    return name, count
 
 
 def quiet_opening(mp3, until):
@@ -267,14 +401,9 @@ def main():
         (PUBLIC / "i-see" / sub).mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         picture = assemble(takes, Path(tmp))
-        for i, (name, first, count, _desc) in enumerate(SHOTS):
-            fade = ""
-            if i == 0:
-                fade = f",fade=t=in:st=0:d={FADE_IN}"
-            if i == len(SHOTS) - 1:
-                fade = f",fade=t=out:st={FADE_OUT_AT - first / FPS:.4f}:d={FADE_OUT}"
-            cut_shot(picture, first, count, video_dir / f"{name}.mp4", fade)
-            print(f"{name}: {count} frames ({count / FPS:.2f} s)")
+        with ThreadPoolExecutor(3) as pool:
+            for name, count in pool.map(lambda shot: cut_shot(picture, shot, video_dir), SHOTS):
+                print(f"{name}: {count} frames ({count / FPS:.2f} s)")
     song(song_src, PUBLIC / SONG.lstrip("/"))
     if pics:
         pictures(pics, PUBLIC / "i-see/img")

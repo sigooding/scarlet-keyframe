@@ -170,7 +170,6 @@ import {
   getDirectorsCutLabel,
   normalizeCutOptions,
   openImportedFilmCut,
-  refreshStaleBuiltInCuts,
   repairImportedCutSource,
   switchDirectorsCutWithState,
   type DirectorsCutId,
@@ -209,7 +208,7 @@ import { servesLocalMedia } from "./core/servedMedia";
 import { awaitThumbIndex } from "./core/thumbs";
 import { posterFor, proxyFor, useVideoCopies } from "./core/videoProxies";
 import { VideoPreloader } from "./components/VideoPreloader";
-import { BUILT_IN_FILMS, createBundledFilm } from "./core/bundledFilms";
+import { BUILT_IN_FILMS, createBundledFilm, refreshSavedFilm } from "./core/bundledFilms";
 import { effectiveFilmCutOptions } from "./core/filmFraming";
 import { clipFrames, FPS, formatTimecode } from "./core/timing";
 import { CLIP_STANDBY_FRAMES as VIEWER_STANDBY_FRAMES } from "./core/clipSync";
@@ -974,9 +973,9 @@ export default function App() {
             assets: saved.assets || [],
             snapshots: saved.snapshots || [],
           };
-          // A built-in cut (the Director's Export, the Festival Cut) saved from older app data is rebuilt from the
-          // data this build has: a pull brings new shots, sounds and fixes, and the saved copy would hide them.
-          const normalizedSaved = refreshStaleBuiltInCuts(loadedSaved, initialVoiceDurations, initialMusicDurations);
+          // A built-in cut (the Director's Export, the Festival Cut) or small film saved from older app data is rebuilt
+          // from the data this build has: a pull brings new shots, sounds and fixes, and the saved copy would hide them.
+          const normalizedSaved = refreshSavedFilm(loadedSaved, initialVoiceDurations, initialMusicDurations);
           if (normalizedSaved !== loadedSaved) void saveActiveProject(normalizedSaved).catch(() => {});
           const repairedSaved = repairImportedCutSource(normalizedSaved, () =>
             applyStudioMusicSync(
@@ -2894,7 +2893,10 @@ export default function App() {
     try {
       // Preserve even very recent edits before leaving, including imported projects.
       await saveActiveProject(previous);
-      let next = await loadSavedProject(id) ?? createBundledFilm(id, voiceDurations, musicDurations);
+      const stored = await loadSavedProject(id);
+      let next = stored
+        ? refreshSavedFilm(stored, voiceDurations, musicDurations)
+        : createBundledFilm(id, voiceDurations, musicDurations);
       if (!next) throw new Error("That film could not be found in browser storage.");
       next = {
         ...next,

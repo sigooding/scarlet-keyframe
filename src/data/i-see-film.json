@@ -66,7 +66,7 @@
      "shotDescription": "Wide: the whole stage and the painted moon; she stands small at the microphone in a pool of light, the choir in silhouette at the right.",
      "background": "video:/i-see/video/02-the-stage.mp4",
      "backgroundHold": false,
-     "durationFrames": 125,
+     "durationFrames": 135,
      "captions": []
     },
     {
@@ -76,7 +76,7 @@
      "shotDescription": "From the front: she sings into the microphone, framed by the moon.",
      "background": "video:/i-see/video/03-front.mp4",
      "backgroundHold": false,
-     "durationFrames": 115,
+     "durationFrames": 95,
      "captions": []
     },
     {
@@ -86,7 +86,7 @@
      "shotDescription": "Close-up in profile at the microphone, the moon and the choir's silhouettes behind her.",
      "background": "video:/i-see/video/04-profile.mp4",
      "backgroundHold": false,
-     "durationFrames": 100,
+     "durationFrames": 99,
      "captions": []
     },
     {
@@ -96,7 +96,7 @@
      "shotDescription": "Close-up from the front, the camera pushing in slowly to her face as she sings; the choir's silhouettes at the right.",
      "background": "video:/i-see/video/05-push-in.mp4",
      "backgroundHold": false,
-     "durationFrames": 232,
+     "durationFrames": 243,
      "captions": []
     },
     {
