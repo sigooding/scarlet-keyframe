@@ -30,6 +30,13 @@ wins over anything older), then this page. Everything below is merged to `main`.
 
 ## Open work, roughly in order
 
+**Agreed with the user on 22 Dec 2026:** finish the meeting (M2 is in and they like it; M3 when they say so: item 7);
+then **they watch the whole Festival Cut and send their notes with times** ("Watch the film first"); only then plan the
+next scene, starting from those notes. Suggested to them after that: scene 10 (Vera and Jack's first meeting; 73 s still on pictures, about
+44,000 credits, office set and cast ready), then scene 27 (Vera and Okada; 103 s, no video at all, about 62,000
+credits, needs the empty bar by day). The cut is 82 minutes: 31 of video, 51 of stills; 394 of its 726 spoken lines play
+over stills, some of them on purpose (Mara's message in scene 76, her father's letter in scene 79).
+
 1. **The user's review of their rendered whole movie.** They said they would watch it and report; put their notes
    in `docs/festival-fixes.md` and work from there. They edit the Festival Cut in the editor themselves: when a data
    change reaches `main`, ask them to export their edits first (Export > Portable Bundle) so they can be folded in.
@@ -83,19 +90,16 @@ wins over anything older), then this page. Everything below is merged to `main`.
 7. **The rest of the Bad Guy song (`nw_song_b1`–`b5` and `nw_song_b20`–`b42`), "In the Mood for Love" style camera
    shots** (the user, 21 Dec 2026), as six HappyWan takes at 720p (`takes/plans-and-sketches/bad-guy-finish-prompts.md`):
    - **In the film (21–22 Dec 2026):** H, the hotel lounge (b1, b1190, b2–b5); M1, the meeting under the railway
-     (b20–b25, "Don't." and "You knew."); MA, the empty places (b36–b37); MH, the way home (b40–b42). Each keeps its
-     run's total length, so the song stays in step. The clips they replaced are in `takes/song-previous/`; the raw
-     takes in `takes/happywan-song/`.
-   - **Next: M2 (b26–b27, the blow and the accusations, 27 s, 16,360 credits) and M3 (b28–b33, on their knees, the
-     train above, 31 s, 18,784 credits).** They are set up on the flow (`IwYa4BQBMOcOAyQiNAM4`, nodes `k48DL64vMxNIUCbwdiDX`
-     and `34bicGYIbS5NlQXZBb6G`) with their pictures and M2's track. **M2 has been run: started on 22 Dec 2026 when
-     the user had added credits (run `MfPZe5SEZJCXDNyZQ9gf`, 16,360 credits). Its take is under the node's generations:
-     fetch it from there and don't run M2 again.** M3 hasn't run. **Both were checked in the 3D street on 22 Dec 2026** (the user:
-     "Make sure the next batch is spatially correct with its prompting. Don't want to have to do redo as low on
-     credit"): one camera a shot (`takes/greybox-guides/run-meet-M2.jpg`, `run-meet-M3.jpg`), both prompts rewritten
-     from them and put on the nodes, and Vera's face sent on plain grey. Send the user M2 and
-     look at it with them; when they say so, price M3 with `estimate_only` and run it once; then fit and install both
-     like M1.
+     (b20–b25, "Don't." and "You knew."); M2, the blow and the accusations (b26–b27, her five lines); MA, the
+     empty places (b36–b37); MH, the way home (b40–b42). Each keeps its run's total length, so the song stays in step.
+     M1, M2 and MH play their own sound under it (the user, on M2: "own sound is good"). The clips they replaced are in
+     `takes/song-previous/`; the raw takes in `takes/happywan-song/`.
+   - **Next: M3 (b28–b33, on their knees, the train above, 31 s, 18,784 credits), when the user says so.** It is set up
+     on the flow (`IwYa4BQBMOcOAyQiNAM4`, node `34bicGYIbS5NlQXZBb6G`) with its pictures and has never run. It was
+     checked in the 3D street with M2 (`takes/greybox-guides/run-meet-M3.jpg`), and everything that check fixed came
+     back right in M2. Price it with `estimate_only`, run it once, send it, then lay it over `nw_song_b28`–`b33` (720
+     frames) with its own sound (`scripts/festival/take_sound.py`; nobody speaks in it). Look at her feet first: M2 gave
+     her both shoes in its last shot, so that shot plays reframed, without them.
 
 ## Things to know
 

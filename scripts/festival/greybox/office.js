@@ -12,6 +12,15 @@
 // four-drawer filing cabinet with the muted CRT television on it stands in the north-east, and the sofa
 // he has clearly slept on runs along the EAST wall, blanket and all.
 //
+// OUTSIDE (412-pressed-against-the-railway.jpg): the window looks out over the street in front of the building,
+// and the elevated railway runs along the building's side, past the stairwell and away in front of the window.
+// So a train crosses the window high at the left and lower to the right (189, 435).
+// THE STAIRS (242-down-the-stairs.jpg, 193-footsteps-on-the-stairs.jpg): indoors. A flight drops straight from
+// the JACK door to a half-landing and turns back down to the street door, which is beside the shop's shutter.
+// The room's pictures (164, 415, 417) and the stairs' pictures (242, 193) are mirror images: from outside the
+// door, the sidelight, the handrail and the well are on the LEFT in 242 and on the RIGHT here. The set follows
+// the room. A take on the stairs should follow 242, and never show the room and the stairs in one shot.
+//
 // THE TWO CHAIRS: brown leather chairs along the two long sides of the desk —
 // CHAIR 1 on the west side for Vera (facing east), CHAIR 2 on the east side for Jack (facing west). They are
 // the only chairs in the room; the sofa is separate, against the east wall.
@@ -24,6 +33,8 @@
 //   'block'  — frame i is the i-th scene's blocking (BLOCKS): the figures in place, her way in drawn
 //              on the floor, the notes labelled.
 //   'over'   — a doll's house: roof and south wall away, the whole room from above the south-west.
+//   'stairs' — 0 = the stairwell from the half-landing at night, Vera coming down (242); 1 = by day, Vera
+//              going up with two coffees (193). Both pictures are the mirror of this.
 //   'shots'  — frame i renders SHOTS[i]: a set camera with the cast in place, the layout of one of the
 //              film's pictures (or of the user's main arrangement), to remake it.
 // Rough on purpose: layout, sizes, light and where things are. Figures have no noses or eyes (the user:
@@ -113,9 +124,6 @@ const floorMat = new THREE.MeshLambertMaterial({ map: floorTex });
 {
   const f = new THREE.Mesh(new THREE.PlaneGeometry(RX1 - RX0, RZ1 - RZ0), floorMat);
   f.rotation.x = -Math.PI / 2; f.position.set((RX0 + RX1) / 2, 0, (RZ0 + RZ1) / 2); f.receiveShadow = true; scene.add(f);
-  // the landing outside the door (west), wet
-  const l = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 3.8), mat(0x2c3136));
-  l.rotation.x = -Math.PI / 2; l.position.set(RX0 - 0.58, 0.0, -0.7); l.receiveShadow = true; outside.add(l);
 }
 // ceiling
 slab(RX0 - WT, RX1 + WT, RH, RH + 0.08, RZ0 - WT, RZ1 + WT, CEIL, { parent: roof, cast: true });
@@ -179,12 +187,33 @@ const BLINDS = new THREE.Group(); scene.add(BLINDS);
 
 // ---------------------------------------------------------------- outside: the elevated railway and the rain
 let trainM;
+const rail = new THREE.Group(); outside.add(rail);             // a stand-in: the city map (world.js) has the real one
 {
-  // the deck the train runs on, one storey up: a dark girder band behind the window
-  slab(-9, 9, 0.95, 1.3, -4.7, -4.0, 0x23262b, { parent: outside });
-  slab(-9, 9, 1.3, 1.42, -4.75, -3.95, 0x2c3036, { parent: outside });
-  for (const x of [-6.5, -2.5, 1.5, 5.5]) slab(x - 0.14, x + 0.14, 0, 0.95, -4.5, -4.2, 0x1d2024, { parent: outside });   // piers
-  // the train: lit windows on a dark body, filling the window when it passes
+  // The railway, along the building's side and away past the window. [x, z] of its near face.
+  const RAIL = [[-5.75, 4], [-5.75, -6], [-5.6, -12], [-4.9, -18], [-3.4, -24], [-0.8, -30], [3.2, -35.5], [9, -40], [16, -43]];
+  // an upright band along that line, y0..y1; the texture repeats every `rep` metres
+  const band = (y0, y1, m, off = 0, rep = 14) => {
+    const pos = [], uv = [], idx = []; let d = 0;
+    RAIL.forEach(([x, z], i) => {
+      if (i) d += Math.hypot(x - RAIL[i - 1][0], z - RAIL[i - 1][1]);
+      pos.push(x - off, y0, z, x - off, y1, z); uv.push(d / rep, 0, d / rep, 1);
+      if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); }
+    });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx); g.computeVertexNormals();
+    const o = new THREE.Mesh(g, m); rail.add(o); return o;
+  };
+  band(0.95, 2.55, mat(0x23262b, { side: THREE.DoubleSide }));                   // the deck's girder
+  band(2.55, 3.2, mat(0x2c3036, { side: THREE.DoubleSide }), 0.05);              // the parapet
+  {                                                                              // the top of the deck
+    const pos = [], idx = [];
+    RAIL.forEach(([x, z], i) => { pos.push(x - 0.05, 2.56, z, x - 6, 2.56, z - 2); if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); } });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    rail.add(new THREE.Mesh(g, mat(0x3a4046, { side: THREE.DoubleSide })));
+  }
+  // the train: lit windows on a dark body
   const trainTex = canvasTex(512, 96, (g, w, h) => {
     g.fillStyle = '#1a1e24'; g.fillRect(0, 0, w, h);
     for (let x = 8; x < w - 20; x += 44) {
@@ -193,36 +222,88 @@ let trainM;
       g.fillStyle = 'rgba(30,34,40,0.55)'; g.fillRect(x + 14, 18, 2, 42);
     }
     g.fillStyle = '#12151a'; g.fillRect(0, 66, w, 30);
-  });
-  trainM = glow(0xffffff); trainM.map = trainTex; trainM.color.set(0xffffff);
-  const train = new THREE.Mesh(new THREE.PlaneGeometry(14, 1.5), trainM);
-  train.position.set(0.4, 2.0, -3.96); outside.add(train);
-  slab(-9, 9, 1.42, 3.4, -5.4, -4.75, 0x1b1e23, { parent: outside });                                 // the far side, dark
-  // rain: streaks on the railway side and on the landing
+  }, [1, 1]);
+  trainM = glow(0xffffff, { side: THREE.DoubleSide }); trainM.map = trainTex;
+  band(2.65, 5.2, trainM, 0.6);
+  for (let z = 2; z > -12; z -= 6) slab(-6.6, -5.9, -3.56, 0.95, z - 0.35, z + 0.35, 0x1d2024, { parent: rail });   // piers
+  // rain, over the street and the railway
   const rain = new THREE.Group(); scene.add(rain);
   const pts = [];
   for (let i = 0; i < 700; i++) {
-    let x, z;
-    if (i % 3 === 2) { x = RX0 - 1.05 + rnd() * 1.0; z = -2.6 + rnd() * 3.9; }    // over the landing
-    else { x = -6 + rnd() * 12; z = -4.9 + rnd() * 2.0; }                          // the railway side
-    const y = rnd() * 4.5, l = 0.25 + rnd() * 0.3;
+    const x = -6 + rnd() * 12, z = -4.9 + rnd() * 2.0, y = rnd() * 4.5, l = 0.25 + rnd() * 0.3;
     pts.push(x, y, z, x + 0.01, y - l, z);
   }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
   rain.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0x9ab8d0, transparent: true, opacity: 0.4 })));
-  // the landing: a railing and the stairs going down (242, "her shape goes down the stairs")
-  slab(RX0 - 1.1, RX0 - 0.05, 0, 0.1, 1.15, 1.3, 0x23272c, { parent: outside });                       // the stair head
-  for (let i = 0; i < 5; i++) slab(RX0 - 1.05, RX0 - 0.35, -0.09 * (i + 1), -0.09 * i, 1.3 + i * 0.32, 1.62 + i * 0.32, 0x2a2f34, { parent: outside });
-  for (const z of [-2.5, -1.5, -0.5, 0.5]) box(0.035, 1.0, 0.035, RX0 - 1.08, 0.5, z, 0x3a3f45, { parent: outside });
-  slab(RX0 - 1.1, RX0 - 1.06, 0.98, 1.03, -2.55, 0.9, 0x3a3f45, { parent: outside });                  // the handrail
-  // the storey above and the neighbour, for eye-level stills only
-  slab(RX0 - WT, RX1 + WT, RH + 0.08, 5.6, RZ0 - WT, RZ1 + WT, 0x4a4d51, { parent: tall, cast: true });
-  slab(-7.5, RX0 - WT, 0, 5.2, -4.5, 2.6, 0x3f4246, { parent: tall });                                 // the neighbour, west
+  // the storey above, for eye-level stills only (412 has a third floor; the map puts scene 98's roof here)
+  slab(RX0 - WT, RX1 + WT, RH + 0.08, 5.6, RZ0 - WT, RZ1 + WT, 0x4a4d51, { parent: tall, cast: true }).userData.standIn = true;
+}
+rail.traverse((o) => { o.userData.standIn = true; });
+
+// ---------------------------------------------------------------- the stairwell outside the door (242, 193)
+const STREET = -3.56;                                           // the street, one floor down
+const WELL = { x0: -5.55, x1: RX0 - WT, z0: RZ0, z1: -0.25 };   // inside faces: west, east (the office wall), front, back
+const HALF = STREET / 2 - 0.05;                                 // the half-landing
+const FLT = { x0: WELL.x1 - 0.5, tread: 0.24, a: [WELL.z0, -1.42], b: [-1.28, WELL.z1], n: 9 };   // flight a: door to half-landing; b: on down
+const stepX = (i) => FLT.x0 - FLT.tread * i;                    // the front edge of step i, going down from the door
+const stepY = (i) => HALF / FLT.n * i;
+let bulbM;
+{
+  const PLASTER = 0x7d8478, STEP = 0x5b5f58, STEP_D = 0x484c47, o = { parent: outside };
+  const xh = stepX(FLT.n - 1);                                  // where the half-landing starts
+  slab(FLT.x0, WELL.x1, -0.14, 0, WELL.z0, WELL.z1, STEP, o);                                        // the top landing
+  slab(WELL.x0, xh, HALF - 0.14, HALF, WELL.z0, WELL.z1, STEP, o);                                   // the half-landing
+  for (let i = 1; i < FLT.n; i++) {
+    slab(stepX(i), stepX(i - 1), stepY(i) - 0.24, stepY(i), ...FLT.a, i % 2 ? STEP : STEP_D, o);     // down from the door
+    const y = HALF + (STREET - HALF) / FLT.n * i;
+    slab(xh + FLT.tread * (i - 1), xh + FLT.tread * i, y - 0.24, y, ...FLT.b, i % 2 ? STEP : STEP_D, o);   // and back down
+  }
+  slab(WELL.x0, WELL.x1, STREET - 0.1, STREET, WELL.z0, WELL.z1, STEP_D, o);                         // the street floor
+  // the walls: the front one has the street door; the far end is under the railway's edge, so it is only that high
+  const door = { x0: -3.15, x1: -2.3, h: 2.05 }, zf = [WELL.z0 - WT, WELL.z0], LOW = 0.9, xl = -4.5;
+  slab(door.x1, WELL.x1, STREET, RH, ...zf, PLASTER, o);
+  slab(door.x0, door.x1, STREET + door.h, RH, ...zf, PLASTER, o);
+  slab(xl, door.x0, STREET, RH, ...zf, PLASTER, o);
+  slab(WELL.x0 - WT, xl, STREET, LOW, ...zf, PLASTER, o);
+  slab(xl, WELL.x1, STREET, RH, WELL.z1, WELL.z1 + WT, PLASTER, o);                                  // the back wall
+  slab(WELL.x0 - WT, xl, STREET, LOW, WELL.z1, WELL.z1 + WT, PLASTER, o);
+  slab(WELL.x0 - WT, WELL.x0, STREET, LOW, WELL.z0 - WT, WELL.z1 + WT, PLASTER, o);                  // the far end
+  slab(WELL.x0 - WT, xl, LOW, LOW + 0.05, WELL.z0 - WT, WELL.z1 + WT, PLASTER, { parent: roof });
+  slab(xl - 0.1, xl, LOW, RH, WELL.z0 - WT, WELL.z1 + WT, PLASTER, o);
+  slab(xl - 0.1, WELL.x1, RH, RH + 0.08, WELL.z0 - WT, WELL.z1 + WT, CEIL, { parent: roof });
+  slab(WELL.x1, WELL.x1 + 0.05, STREET, -0.14, WELL.z0, WELL.z1, PLASTER, o);                        // under the office floor
+  // the street door, seen from outside in 412: a narrow metal door under a strip light
+  slab(door.x0, door.x1, STREET, STREET + door.h, WELL.z0 - 0.1, WELL.z0 - 0.05, 0x555c59, o);
+  slab(door.x0 + 0.12, door.x1 - 0.12, STREET + 0.25, STREET + 1.8, WELL.z0 - 0.115, WELL.z0 - 0.1, 0x3b4341, o);
+  box(0.6, 0.06, 0.1, (door.x0 + door.x1) / 2, STREET + door.h + 0.14, WELL.z0 - WT - 0.06, glow(0xe9f2dc), o);
+  // the wet little window under the landing (242: beyond the handrail, one level down)
+  slab(WELL.x1 - 0.03, WELL.x1, -1.55, -0.75, -1.05, -0.45, 0x5d615e, o);
+  { const w = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.7), new THREE.MeshBasicMaterial({ map: rainTex, color: 0x7f9cb4 }));
+    w.rotation.y = -Math.PI / 2; w.position.set(WELL.x1 - 0.035, -1.15, -0.75); outside.add(w); }
+  // the wooden handrail on white balusters, between the two flights
+  const zr = (FLT.a[1] + FLT.b[0]) / 2, top = [FLT.x0 + 0.05, 0.92], bot = [xh, HALF + 0.92];
+  const len = Math.hypot(top[0] - bot[0], top[1] - bot[1]);
+  box(len + 0.1, 0.06, 0.07, (top[0] + bot[0]) / 2, (top[1] + bot[1]) / 2, zr, 0x7a5230, o).rotation.z = Math.atan2(top[1] - bot[1], top[0] - bot[0]);
+  box(0.08, 1.0, 0.08, bot[0] - 0.02, HALF + 0.5, zr, 0xb9bbb0, o);                                  // the newel at the bottom
+  for (let i = 1; i < FLT.n; i++) box(0.025, 0.86, 0.025, stepX(i) + 0.12, stepY(i) + 0.45, zr, 0xb9bbb0, o);
+  slab(FLT.x0 - 0.02, FLT.x0 + 0.04, 0.9, 0.96, zr, WELL.z1, 0x7a5230, o);                           // and across the top, over the lower flight
+  for (let z = zr + 0.15; z < WELL.z1; z += 0.16) box(0.025, 0.9, 0.025, FLT.x0 + 0.01, 0.45, z, 0xb9bbb0, o);
+  // the electric meter and the bare bulb, on the wall across from the handrail
+  slab(-4.05, -3.6, -0.35, 0.45, WELL.z0, WELL.z0 + 0.03, 0x8d8f80, o);
+  slab(-3.96, -3.69, -0.15, 0.25, WELL.z0 + 0.03, WELL.z0 + 0.17, 0x6b7274, o);
+  slab(-3.9, -3.75, -0.32, -0.15, WELL.z0 + 0.03, WELL.z0 + 0.13, 0x25282a, o);
+  for (const x of [-3.88, -3.78]) slab(x - 0.012, x + 0.012, 0.25, RH, WELL.z0, WELL.z0 + 0.03, 0x9a9f96, o);
+  bulbM = glow(0xffd9a0);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), bulbM); bulb.position.set(-3.5, 0.95, WELL.z0 + 0.12); outside.add(bulb);
 }
 
 // ---------------------------------------------------------------- the door (frosted glass, JACK) and the sidelight
 const doorPivot = new THREE.Group(); doorPivot.position.set(RX0 + 0.02, 0, DOOR.z0); scene.add(doorPivot);
 window.__door = doorPivot;                                      // a debug handle
+const frostTex = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#aeb6b8'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 1800; i++) { g.fillStyle = `rgba(${i % 2 ? '255,255,255' : '80,92,98'},${rnd() * 0.22})`; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1 + rnd() * 2); }
+});
 const jackGlassTex = canvasTex(256, 448, (g, w, h) => {
   g.fillStyle = '#aeb6b8'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 1600; i++) { g.fillStyle = `rgba(255,255,255,${rnd() * 0.22})`; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1 + rnd() * 2); }
@@ -256,7 +337,7 @@ slab(RX0 - 0.03, RX0 + 0.02, DOOR.h, DOOR.h + 0.05, DOOR.z0 - 0.04, DOOR.z1 + 0.
 slab(RX0 - 0.012, RX0 + 0.012, 1.16, 1.3, DOOR.z1 - 0.24, DOOR.z1 - 0.1, 0xdcdcd2);
 // the fixed frosted sidelight
 {
-  const sideM = new THREE.MeshBasicMaterial({ map: rainTex, color: 0xb9c9d6, transparent: true, opacity: 0.92, side: THREE.DoubleSide });
+  const sideM = new THREE.MeshBasicMaterial({ map: frostTex, color: 0xb9c9d6, side: THREE.DoubleSide });   // frosted: the stairwell is indoors, so no rain on it
   const pane = new THREE.Mesh(new THREE.PlaneGeometry(SIDE.z1 - SIDE.z0 - 0.1, SIDE.y1 - SIDE.y0 - 0.1), sideM);
   pane.rotation.y = Math.PI / 2; pane.position.set(RX0 + 0.005, (SIDE.y0 + SIDE.y1) / 2, (SIDE.z0 + SIDE.z1) / 2); scene.add(pane);
   for (const z of [SIDE.z0, SIDE.z1]) slab(RX0 - 0.03, RX0 + 0.02, 0, RH, z - 0.04, z + 0.04, 0x5d615e);
@@ -573,7 +654,7 @@ function resetPose(r) {
 function pose(r, kind, x, z, heading, extra = {}) {
   resetPose(r);
   r.root.visible = true;
-  r.root.position.set(x, 0, z);
+  r.root.position.set(x, extra.y || 0, z);
   r.root.rotation.y = heading;
   if (kind === 'walk') {
     r.legL.rotation.x = -0.35; r.legR.rotation.x = 0.3; r.kneeR.rotation.x = 0.35;
@@ -617,8 +698,8 @@ const lampLight = new THREE.PointLight(0xffd9a0, 0, 4.2, 2); lampLight.position.
 lampLight.castShadow = true; lampLight.shadow.mapSize.set(1024, 1024); lampLight.shadow.bias = -0.004;
 scene.add(lampLight);
 const tvLight = new THREE.PointLight(0x9fc4ff, 0, 3.5, 2); tvLight.position.set(TV.x - 0.2, TV.y + 0.4, TV.z + 0.5); scene.add(tvLight);
-const landingLight = new THREE.PointLight(0x8fb0d8, 0, 5, 1.6); landingLight.position.set(RX0 - 0.7, 2.3, -1.2); scene.add(landingLight);
-const trainLight = new THREE.PointLight(0xffe2b0, 0, 6, 1.6); trainLight.position.set(0, 2.0, -3.4); scene.add(trainLight);
+const landingLight = new THREE.PointLight(0xffdca8, 0, 6, 1.6); landingLight.position.set(-3.5, 1.0, -2.1); scene.add(landingLight);   // the stairwell's bulb
+const trainLight = new THREE.PointLight(0xffe2b0, 0, 6, 1.6); trainLight.position.set(-1.6, 2.4, -3.6); scene.add(trainLight);
 
 let LIGHT = 'night';
 function setLight(mode) {
@@ -632,7 +713,7 @@ function setLight(mode) {
   greyDay.intensity = night ? 0 : 2.4;
   lampLight.intensity = night ? 2.6 : 1.2;
   shadeM.color.set(night ? 0x8fcf55 : 0x74b046);
-  landingLight.intensity = night ? 1.1 : 0;
+  landingLight.intensity = night ? 1.4 : 0.5; bulbM.color.set(night ? 0xffd9a0 : 0x8f8a7c);
   trainLight.intensity = night ? 0.9 : 0.15;
   trainM.color.set(night ? 0xffffff : 0x99a3ab);
   glassM.color.set(night ? 0x9db8cc : 0xdfe7ea);
@@ -685,6 +766,9 @@ const CAMS = [
   { id: 'V8', name: 'sofa', mm: 26, pos: [-0.5, 1.35, -0.6], target: [1.9, 0.75, 0.6],
     what: "THE SOFA (slept on): along the east wall with its blanket, Jack's chair at the desk in the foreground." },
 ];
+// the stairwell from the half-landing, looking up at the door (242 and 193 are its mirror)
+const STAIRCAM = { id: 'V9', name: 'stairs', mm: 19, pos: [-5.4, -0.36, -1.6], target: [-2.4, 0.12, -1.66],
+  what: 'THE STAIRS (242, 193): from the half-landing up the flight to the JACK door; meter and bulb on the front wall, handrail and the lower flight on the other side. The pictures are mirrored.' };
 const OVER = { pos: [-1.6, 5.2, 4.6], target: [0.1, 0.4, -1.0], mm: 24 };
 function aimCam(c) {
   cam.up.set(0, 1, 0);
@@ -694,11 +778,11 @@ const STILLS = [];
 for (const light of ['night', 'day']) for (const c of CAMS) STILLS.push({ name: `${c.id}-${c.name}-${light}`, cam: c, light });
 
 // ---------------------------------------------------------------- the plan (top-down, north UP) and labels
-const PLAN = { x0: -2.9, x1: 2.6, z0: -3.3, z1: 2.9 };
+const PLAN = { x0: -5.9, x1: 2.6, z0: -3.3, z1: 2.9 };
 const ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 60);
 function aimPlan() {
   const wz = PLAN.z1 - PLAN.z0, hx = PLAN.x1 - PLAN.x0;
-  const s = Math.max(wz / (W / H), hx);                                             // fit both
+  const s = Math.max(wz, hx / (W / H));                                             // fit both
   ortho.left = -s * (W / H) / 2; ortho.right = s * (W / H) / 2; ortho.top = s / 2; ortho.bottom = -s / 2;
   ortho.position.set((PLAN.x0 + PLAN.x1) / 2, 24, (PLAN.z0 + PLAN.z1) / 2);
   ortho.up.set(0, 0, -1);                                                           // screen up = north
@@ -758,11 +842,14 @@ function planLabels() {
   clearAnnot();
   fixedTag("JACK'S OFFICE — the floor plan, north up", 18, 14, '#ffd166', { font: '700 17px "DejaVu Sans", sans-serif', bg: 'rgba(0,0,0,0)' });
   fixedTag('N', 26, 46, '#ffffff', { font: '700 24px "DejaVu Sans", sans-serif', bg: 'rgba(190,60,60,0.92)' });
-  tag('window + venetian blinds: rain, the train behind', [0, -2.62], -170, -48, '#dfe9f5');
-  tag('door: frosted glass, JACK', [RX0, -1.9], -190, 0, '#ffd166');
+  tag('window + venetian blinds: rain; the street below, the train going away', [0, -2.62], -170, -48, '#dfe9f5');
+  tag('door: frosted glass, JACK', [RX0, -1.9], -236, 14, '#ffd166');
   tag('the door swings in', [-1.34, -2.06], -60, 66, '#ffd166');
   tag('light switch', [RX0, -1.32], -140, 6, '#e8e8e0');
-  tag('the landing, wet; the stairs down', [RX0 - 0.6, 0.4], -190, 26, '#bcd6ee');
+  tag('the stairwell (indoors): down from the door', [-3.4, -2.0], -210, -52, '#bcd6ee');
+  tag('street door (one floor down)', [-2.72, RZ0 - 0.2], -20, -44, '#bcd6ee');
+  tag('half-landing', [-5.0, -1.4], -60, -40, '#bcd6ee');
+  tag('and back down to the street door', [-3.6, -0.75], -190, 60, '#bcd6ee');
   tag('CHAIR 1 — Vera (west side, faces E)', [-0.84, 0.10], -340, -18, '#ffd166');
   tag('CHAIR 2 — Jack (east side, faces W)', [0.66, 0.10], 54, -22, '#7bdff2');
   fixedTag('Desk 0.9 x 1.8 m N-S (per 164/165/415): Jack faces W — lamp on LEFT (SW), phone on RIGHT (N end), 3 drawers NE', 290, H - 36, '#ffffff', { bg: 'rgba(30,52,74,0.92)' });
@@ -773,7 +860,7 @@ function planLabels() {
   tag('grey steel cupboard', [-1.1, -2.2], -120, 34, '#e8e8e0');
   tag('filing cabinet + muted CRT', [1.43, -2.1], 40, -58, '#b9e6ff');
   tag('sofa — he has slept on it', [1.72, 0.8], 34, 44, '#e8ded0');
-  tag('the elevated railway', [0.6, -2.92], 130, 20, '#e8d9a8');
+  tag('the elevated railway, along this side', [-5.95, 1.2], 24, 20, '#e8d9a8');
 }
 
 // ---------------------------------------------------------------- blocking: each scene's positions
@@ -788,7 +875,7 @@ const BLOCKS = [
       ['vera', 'sit', SEAT1[0], SEAT1[1], HD.E],
     ],
     paths: [
-      { who: 'vera', color: '#ffd166', pts: [[-2.7, -1.5], [-1.95, -1.7], [-1.30, -0.95], [-1.15, 0.10], CHAIR1_IN], label: '1 Vera in, wet, the blue umbrella; "Sit down."' },
+      { who: 'vera', color: '#ffd166', pts: [[-4.5, -1.95], [-1.95, -1.85], [-1.30, -0.95], [-1.15, 0.10], CHAIR1_IN], label: '1 Vera in, wet, the blue umbrella; "Sit down."' },
     ],
     notes: [[-0.84, 0.10, 'VERA sits (chair 1)'], [0.66, 0.10, 'JACK at the desk (chair 2)'], [-0.14, -0.06, 'the red bird clip on the desk'], [1.43, -2.1, 'the samurai film, muted']],
   },
@@ -820,7 +907,7 @@ const BLOCKS = [
       ['vera', 'sit', SEAT1[0], SEAT1[1], HD.E],
     ],
     paths: [
-      { who: 'vera', color: '#ffd166', pts: [[-2.7, -1.5], [-1.95, -1.7], [-1.30, -0.95], [-1.15, 0.10], CHAIR1_IN], label: '1 Vera in with two coffees; one goes on the desk' },
+      { who: 'vera', color: '#ffd166', pts: [[-4.5, -1.95], [-1.95, -1.85], [-1.30, -0.95], [-1.15, 0.10], CHAIR1_IN], label: '1 Vera in with two coffees; one goes on the desk' },
     ],
     notes: [[-0.28, -0.14, 'her coffee'], [0.16, -0.10, 'his coffee'], [-0.10, 0.04, 'the sketchbook between them'], [-0.84, 0.10, 'she sits, coat on']],
   },
@@ -866,6 +953,18 @@ function drawShot(s) {
   current = { kind: 'shot', name: s.id, light: s.light, cam: CAMS.find((v) => v.id === s.cam), camera: cam };
 }
 
+// ---------------------------------------------------------------- the stairs: Vera on the flight, 0 = 242 (night, down), 1 = 193 (day, up)
+function drawStairs(i) {
+  const day = i === 1, k = day ? 4 : 5;
+  setLight(day ? 'day' : 'night'); setState(EMPTY_NIGHT);
+  if (!day) hemi.intensity = 1.5;
+  pose(CAST.vera, 'walk', stepX(k) + 0.12, -1.95, day ? HD.E : HD.W, { y: stepY(k) });
+  roof.visible = true; southWall.visible = true; outside.visible = true; tall.visible = true; annot.visible = false;
+  aimCam(STAIRCAM);
+  renderer.render(scene, cam);
+  current = { kind: 'shot', name: day ? 'stairs-day' : 'stairs-night', light: day ? 'day' : 'night', cam: STAIRCAM, camera: cam };
+}
+
 // ---------------------------------------------------------------- jobs
 let shot = 'stills';
 const LABELLED = [];
@@ -876,8 +975,8 @@ const ANCHORS = {
   'cupboard (grey steel)': [-0.6, CUP.h, -2.2], 'filing cabinet': [1.43, 0.9, -2.1], 'CRT (samurai)': [TV.x, TV.y + 0.4, TV.z],
   'sofa': [1.72, 0.6, 0.6], 'blanket': [1.7, 0.65, 0.95], 'door (JACK)': [RX0, 1.5, (DOOR.z0 + DOOR.z1) / 2],
   'light switch': [RX0, 1.23, DOOR.z1 - 0.17], 'sidelight': [RX0, 1.45, (SIDE.z0 + SIDE.z1) / 2],
-  'the landing': [RX0 - 0.6, 0.1, -1.0], 'the stairs': [RX0 - 0.7, 0.0, 1.7], 'the railway': [0, 1.6, -4.3],
-  'the train': [0.4, 2.0, -3.96],
+  'the landing': [RX0 - 0.4, 0.1, -1.9], 'the stairs': [-3.5, -0.8, -1.95], 'the railway': [-5.75, 1.7, -8],
+  'the train': [-5.2, 3.8, -18],
 };
 function project(p, c) {
   const v = new THREE.Vector3(...p).project(c);
@@ -930,6 +1029,7 @@ window.GB = {
     else if (shot === 'block') drawPlan('plan', BLOCKS[f]);
     else if (shot === 'over') drawOver(f === 1 ? 'day' : 'night');
     else if (shot === 'shots') drawShot(SHOTS[f]);
+    else if (shot === 'stairs') drawStairs(f);
     return current.tags ? composite() : renderer.domElement.toDataURL('image/png');
   },
   // what the sheet tools need to label the last frame: the anchors and the cameras projected to pixels

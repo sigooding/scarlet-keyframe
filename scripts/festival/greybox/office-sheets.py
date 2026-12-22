@@ -92,7 +92,7 @@ def main():
     make_grid(
         view_tiles, 4, 4,
         "JACK'S OFFICE — SET CAMERAS V1–V8 (NIGHT & DAY)",
-        "Desk rotated 90 deg N-S (0.90 x 1.80 m) per 164/165/415: Jack east facing west — banker's lamp LEFT (SW), rotary phone RIGHT (NW), 3 drawers NE",
+        "Desk rotated 90 deg N-S (0.90 x 1.80 m) per 164/165/415: Jack east facing west — banker's lamp LEFT (SW), rotary phone RIGHT (the north end), 3 drawers NE",
         os.path.join(odir, 'office-views.jpg'),
     )
 

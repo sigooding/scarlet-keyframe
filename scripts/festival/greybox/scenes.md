@@ -26,7 +26,7 @@ from it. How to use the map for a take, and how to refine a set, is at the top o
 | `nw_s7` | The detectives' room | `ishida.js` | Tokyo | `police-detectives-room/plan.jpg` |
 | `nw_s8` | We're closed | `bar.js` | Tokyo | `small-bar-night/plan.jpg` |
 | `nw_s9` | Behind the counter | `bar.js` and `lane.js` (outside the bar's door, in the lane) | Tokyo | — |
-| `nw_s10`, `nw_s11` | Depends who's calling; Two men laughing | `office.js` | Tokyo | `jack-office-night/` (wide, reverse) |
+| `nw_s10`, `nw_s11` | Depends who's calling; Two men laughing | `office.js`; the street outside (412) is `world.js`'s link 8; the stairs (242) are `office.js`'s `stairs` job | Tokyo | `jack-office-night/` (wide, reverse): both show rain outside the open door, where 242, 193, 189 and 435 have an indoor stairwell; fix the picture before a take |
 | `nw_s12` | The strap | `lane.js` | Tokyo | `backstreet-kanda-night/` |
 | `nw_s14` | Someone who meant to come back | `mara.js` | Tokyo | `mara-apartment-day/plan.jpg` |
 | `nw_s14a` | Forty metres | **no set yet** (inside Jack's car, Kanda's streets) | — | — |
