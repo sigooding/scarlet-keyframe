@@ -311,12 +311,6 @@
   "frames": 125,
   "lastMoving": 124
  },
- "/film/video/festival/alive-song-black-water-reflection.mp4": {
-  "bytes": 2705777,
-  "fps": 24,
-  "frames": 132,
-  "lastMoving": 131
- },
  "/film/video/festival/alive-song-empty-crossing.mp4": {
   "bytes": 2057638,
   "fps": 24,
@@ -400,6 +394,42 @@
   "fps": 24,
   "frames": 132,
   "lastMoving": 131
+ },
+ "/film/video/festival/bad-guy-knees-1.mp4": {
+  "bytes": 2873882,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 131
+ },
+ "/film/video/festival/bad-guy-knees-2.mp4": {
+  "bytes": 2645162,
+  "fps": 24,
+  "frames": 128,
+  "lastMoving": 127
+ },
+ "/film/video/festival/bad-guy-knees-3.mp4": {
+  "bytes": 2552782,
+  "fps": 24,
+  "frames": 130,
+  "lastMoving": 129
+ },
+ "/film/video/festival/bad-guy-knees-4.mp4": {
+  "bytes": 3675468,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 131
+ },
+ "/film/video/festival/bad-guy-knees-5.mp4": {
+  "bytes": 2529848,
+  "fps": 24,
+  "frames": 136,
+  "lastMoving": 135
+ },
+ "/film/video/festival/bad-guy-knees-6.mp4": {
+  "bytes": 3132018,
+  "fps": 24,
+  "frames": 134,
+  "lastMoving": 133
  },
  "/film/video/festival/bad-guy-run-a1-1.mp4": {
   "bytes": 4273804,
@@ -1954,12 +1984,6 @@
   "fps": 24,
   "frames": 173,
   "lastMoving": 170
- },
- "/film/video/festival/train-above.mp4": {
-  "bytes": 2890711,
-  "fps": 24,
-  "frames": 121,
-  "lastMoving": 120
  },
  "/film/video/festival/train-loop-alive.mp4": {
   "bytes": 2686646,

@@ -158,9 +158,9 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   stairwell. On the map (`world.js`) the office is turned a quarter turn (`rotY`), so its window is the street front, facing
   east over the shop's shutter and blue awning, with the street door at the right and the railway along that side, as in 412;
   `links` 8 is that view, and `office-check.jpg` now shows ten pairs. **Three things to know before a take here:** (1) the
-  film's pictures disagree about what is outside his door: 242, 193, 189 and 435 show the indoor stairwell, while 164 and both
-  empty-set pictures show the door standing open on rain, so the empty set needs a Nano Banana 3 edit (the stairwell outside, or
-  the door shut) first; (2) the stairs' pictures are the mirror image of the room's (rail and sidelight on the left from below
+  film's pictures disagree about what is outside his door: 242, 193, 189 and 435 show the indoor stairwell, while 164 and the two
+  older empty-set pictures show the door standing open on rain. The user chose "the staircase" (22 Dec 2026), so a take uses
+  `sets/jack-office-night/wide-stairs.jpg`, which has it; (2) the stairs' pictures are the mirror image of the room's (rail and sidelight on the left from below
   in 242, on the right in the set): a take on the stairs follows the picture, and no shot shows room and stairs together; (3)
   412 has a dark third floor, while the map has scene 98's roof on the second, so that the trains pass at the roof's eye level.
 - `kaneko.js` + `kaneko.html`: **Kaneko's noodle bar and storeroom, The Hive (ground floor)** (scenes 16, 17, 19,

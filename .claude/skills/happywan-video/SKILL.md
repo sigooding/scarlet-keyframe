@@ -85,7 +85,7 @@ Photos are indexed in `public/film/img/sets/README.md` / `cast/README.md` with `
 - First: `nw_vera/dress-sheet.jpg` and `dress-head.jpg` (`takes/plans-and-sketches/vera-dress-sheet-prompt.md`), made while the run's 45 s take was already rendering on the boards.
 
 **Each picture gets a job in the prompt** (the worked prompts in `examples/` show the style):
-`[picture: \`public/film/img/sets/jack-office-night/wide.jpg\`] is Jack's office, empty: use it for the room, the desk, the green lamp, the telephone… Nobody is in it; Vera and Jack are added as described.`
+`[picture: \`public/film/img/sets/jack-office-night/wide-stairs.jpg\`] is Jack's office, empty: use it for the room, the desk, the green lamp, the telephone… Nobody is in it; Vera and Jack are added as described.`
 `[picture: \`public/film/img/cast/nw_vera/coat-head.jpg\`] is Vera: a locked reference for her face, hair, black coat and cream roll-neck. Use it only for her, never for its plain grey studio background.`
 `[track: \`the track (shot-voice-track.ts, above)\`] is the scene's dialogue: … Use it as the take's soundtrack exactly as it is, from 0 seconds. Each line is spoken at exactly its time in it, by the person named, with that person's lips moving in sync with every syllable…`
 
