@@ -335,6 +335,72 @@
   "frames": 132,
   "lastMoving": 131
  },
+ "/film/video/festival/bad-guy-empty-1.mp4": {
+  "bytes": 2826978,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 131
+ },
+ "/film/video/festival/bad-guy-empty-2.mp4": {
+  "bytes": 2485880,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 131
+ },
+ "/film/video/festival/bad-guy-home-1.mp4": {
+  "bytes": 2726256,
+  "fps": 24,
+  "frames": 128,
+  "lastMoving": 127
+ },
+ "/film/video/festival/bad-guy-home-2.mp4": {
+  "bytes": 2252731,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 131
+ },
+ "/film/video/festival/bad-guy-home-3.mp4": {
+  "bytes": 2083542,
+  "fps": 24,
+  "frames": 136,
+  "lastMoving": 135
+ },
+ "/film/video/festival/bad-guy-hotel-1.mp4": {
+  "bytes": 1500631,
+  "fps": 24,
+  "frames": 74,
+  "lastMoving": 73
+ },
+ "/film/video/festival/bad-guy-hotel-2.mp4": {
+  "bytes": 4662854,
+  "fps": 24,
+  "frames": 271,
+  "lastMoving": 270
+ },
+ "/film/video/festival/bad-guy-hotel-3.mp4": {
+  "bytes": 1815841,
+  "fps": 24,
+  "frames": 131,
+  "lastMoving": 130
+ },
+ "/film/video/festival/bad-guy-hotel-4.mp4": {
+  "bytes": 2496877,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 131
+ },
+ "/film/video/festival/bad-guy-hotel-5.mp4": {
+  "bytes": 2765509,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 131
+ },
+ "/film/video/festival/bad-guy-hotel-6.mp4": {
+  "bytes": 1628021,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 131
+ },
  "/film/video/festival/bad-guy-run-a1-1.mp4": {
   "bytes": 4273804,
   "fps": 24,
@@ -959,12 +1025,6 @@
   "frames": 125,
   "lastMoving": 109
  },
- "/film/video/festival/lipsync-jack-listening-his-silence.mp4": {
-  "bytes": 4925260,
-  "fps": 24,
-  "frames": 132,
-  "lastMoving": 116
- },
  "/film/video/festival/lipsync-jack-maybe-that-was-a-mistake.mp4": {
   "bytes": 1015088,
   "fps": 25,
@@ -1469,6 +1529,54 @@
   "frames": 118,
   "lastMoving": 102
  },
+ "/film/video/festival/lipsync-vera-dont-you-knew-1.mp4": {
+  "bytes": 3711834,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 131
+ },
+ "/film/video/festival/lipsync-vera-dont-you-knew-2.mp4": {
+  "bytes": 1625274,
+  "fps": 24,
+  "frames": 74,
+  "lastMoving": 73
+ },
+ "/film/video/festival/lipsync-vera-dont-you-knew-3.mp4": {
+  "bytes": 1694556,
+  "fps": 24,
+  "frames": 70,
+  "lastMoving": 69
+ },
+ "/film/video/festival/lipsync-vera-dont-you-knew-4.mp4": {
+  "bytes": 2409686,
+  "fps": 24,
+  "frames": 61,
+  "lastMoving": 60
+ },
+ "/film/video/festival/lipsync-vera-dont-you-knew-5.mp4": {
+  "bytes": 2214476,
+  "fps": 24,
+  "frames": 96,
+  "lastMoving": 95
+ },
+ "/film/video/festival/lipsync-vera-dont-you-knew-6.mp4": {
+  "bytes": 5671915,
+  "fps": 24,
+  "frames": 123,
+  "lastMoving": 122
+ },
+ "/film/video/festival/lipsync-vera-dont-you-knew-7.mp4": {
+  "bytes": 2060100,
+  "fps": 24,
+  "frames": 104,
+  "lastMoving": 103
+ },
+ "/film/video/festival/lipsync-vera-dont-you-knew-8.mp4": {
+  "bytes": 2136881,
+  "fps": 24,
+  "frames": 133,
+  "lastMoving": 132
+ },
  "/film/video/festival/lipsync-vera-he-was-different-here.mp4": {
   "bytes": 4774944,
   "fps": 24,
@@ -1648,12 +1756,6 @@
   "fps": 24,
   "frames": 65,
   "lastMoving": 49
- },
- "/film/video/festival/lipsync-vera-you-knew.mp4": {
-  "bytes": 788508,
-  "fps": 24,
-  "frames": 96,
-  "lastMoving": 42
  },
  "/film/video/festival/lipsync-youngofficer-whispers-on-the-phone.mp4": {
   "bytes": 3219907,

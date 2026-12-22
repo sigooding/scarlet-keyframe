@@ -856,5 +856,120 @@
       "public/film/img/s77a/1304-sedan-turns-off.jpg"
     ],
     "prompt": "Drawn north-up plan (2200x1240) from scripts/festival/greybox/kurose-street.js: 9.90 x 23.00 m pre-dawn steel-blue financial avenue core mounted flush inside Kanda Ave's northern glass-tower canyon at (-29.00, 0.00, -89.00) west of Kurose 40F HQ. Includes double-white kerb lines, dashed centre line, vertical LED column streetlamp poles, wet-asphalt headlight and crimson taillight reflections, and Kurose's long black chauffeur-driven sedan (4.95 m, tan-leather cabin matching s94, openable rear passenger window with hand and gold wristwatch on the lowered sill) pacing Jack. Shows cameras KS1-KS6, compass, and 5 m scale bar. For planning; not given to video models as a shot."
+  },
+  {
+    "file": "vera-run-night/meet-east-empty.jpg",
+    "place": "vera-run-night",
+    "slugline": "EXT. VIADUCT ROAD - NIGHT (RAIN)",
+    "view": "east across the road at the viaduct: the meeting place, empty (b21's camera)",
+    "scenes": [
+      "nw_song_bad-guy_21",
+      "nw_song_bad-guy_22",
+      "nw_song_bad-guy_23",
+      "nw_song_bad-guy_24",
+      "nw_song_bad-guy_25",
+      "nw_song_bad-guy_26",
+      "nw_song_bad-guy_27",
+      "nw_song_bad-guy_28",
+      "nw_song_bad-guy_29",
+      "nw_song_bad-guy_30",
+      "nw_song_bad-guy_31",
+      "nw_song_bad-guy_32",
+      "nw_song_bad-guy_33",
+      "nw_song_bad-guy_34",
+      "nw_song_bad-guy_35",
+      "nw_song_bad-guy_36",
+      "nw_song_bad-guy_37",
+      "nw_song_bad-guy_38",
+      "nw_song_bad-guy_39",
+      "nw_song_bad-guy_40",
+      "nw_song_bad-guy_41",
+      "nw_song_bad-guy_45"
+    ],
+    "sources": [
+      "public/film/img/s74/74-twenty-metres-apart.jpg"
+    ],
+    "prompt": "Nano Banana 3 edit (gemini-nano-banana-3, 2K 16:9, then 1920x1080), 21 Dec 2026, 458 credits; both people taken out of b21's board: Reference 1 is a night street in Tokyo in heavy rain: a road beside an elevated railway, closed pale roll-up shutters under the railway, two lit cream vending machines and a green shutter on the left, dark striped awnings on the right, and the wet road shining in front. Take out both people: the woman in the dark red dress standing by the vending machines, and the man in the dark coat standing on the right. Fill in what was behind them (the wet asphalt with its reflections, the shutters), so the street is empty. Change nothing else: the same camera, framing, light, rain, reflections, vending machines, shutters and awnings. Add nothing new."
+  },
+  {
+    "file": "vera-run-night/road-south-empty.jpg",
+    "place": "vera-run-night",
+    "slugline": "EXT. VIADUCT ROAD - NIGHT (RAIN)",
+    "view": "high, from the north end of the road, looking south under the viaduct",
+    "scenes": [
+      "nw_song_bad-guy_20",
+      "nw_song_bad-guy_21",
+      "nw_song_bad-guy_22",
+      "nw_song_bad-guy_23",
+      "nw_song_bad-guy_24",
+      "nw_song_bad-guy_25",
+      "nw_song_bad-guy_26",
+      "nw_song_bad-guy_27",
+      "nw_song_bad-guy_28",
+      "nw_song_bad-guy_29",
+      "nw_song_bad-guy_30",
+      "nw_song_bad-guy_31",
+      "nw_song_bad-guy_32",
+      "nw_song_bad-guy_33",
+      "nw_song_bad-guy_34",
+      "nw_song_bad-guy_35",
+      "nw_song_bad-guy_36",
+      "nw_song_bad-guy_37",
+      "nw_song_bad-guy_38",
+      "nw_song_bad-guy_39",
+      "nw_song_bad-guy_40",
+      "nw_song_bad-guy_41",
+      "nw_song_bad-guy_45"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/meet-src-road-south.jpg (a frame of take A2, shot 7: nw_song_b19)"
+    ],
+    "prompt": "Nano Banana 3 edit (gemini-nano-banana-3, 2K 16:9, then 1920x1080), 21 Dec 2026, two edits, 458 credits each. A frame of a take, so it was recreated sharp (CLAUDE.md, 'A frame from a take used as a reference goes through Nano Banana 3 first'). 1, Vera taken out: Reference 1 is a high view down a wet road beneath an elevated railway in Tokyo at night in heavy rain: the railway's steel arches and two lit vending machines on the left, shops with striped awnings and warm streetlights on the right. Take out the small figure of the woman in the dark red dress running away down the middle of the road, and fill in the wet road behind her, so the street is empty. Change nothing else: the same camera, framing, light, rain and reflections. Add nothing new. 2, recreated sharp: Recreate reference 1 as a sharp, high-resolution photograph with fine natural detail: a high view down an empty wet road beneath an elevated railway in Tokyo at night in heavy rain. On the left, the railway's riveted steel girders and arches with two lit vending machines under them; on the right, old buildings with striped shop awnings, potted plants and warm orange streetlights; the wet road shining with reflections and the rain falling. Keep exactly the same camera, framing, layout, light and rain as reference 1, and keep the street empty: no people, no cars. Photorealistic, no text."
+  },
+  {
+    "file": "hotel-lounge-night/lounge-empty.jpg",
+    "place": "hotel-lounge-night",
+    "slugline": "INT. OLD HOTEL BY THE STATION - LOUNGE BAR - NIGHT",
+    "view": "the lounge from the seating, looking at the bar, the piano and the brass doors (b35's camera); closing time, chairs up on the far tables, the pale blue umbrella at the bar",
+    "scenes": [
+      "nw_s72",
+      "nw_song_bad-guy_01",
+      "nw_song_bad-guy_02",
+      "nw_song_bad-guy_03",
+      "nw_song_bad-guy_04",
+      "nw_song_bad-guy_05",
+      "nw_song_bad-guy_06",
+      "nw_song_bad-guy_43"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/hotel-src-empty-lounge-b35.jpg (the frame at 0.5 s of public/film/video/festival/alive-song-empty-lounge.mp4)"
+    ],
+    "prompt": "Nano Banana 3 edit (gemini-nano-banana-3, 2K 16:9, then 1920x1080), 21 Dec 2026, 458 credits; a frame of a clip, recreated sharp: Recreate reference 1 as a sharp, high-resolution photograph with fine natural detail: the empty lounge bar of an old Tokyo hotel late at night, rain streaming down the tall windows on the left; an upright piano against the left wall; a straight walnut bar with leather stools, a wall clock and lit bottle shelves behind it; brass-framed glass doors on the right; green leather armchairs and low tables with warm table lamps in the foreground; a pale blue umbrella leaning against the bar beside the stools. Keep exactly the same camera, framing, layout, light and colours as reference 1, and keep the room empty: no people. Photorealistic, no text."
+  },
+  {
+    "file": "vera-apartment-night/walkway-empty.jpg",
+    "place": "vera-apartment-night",
+    "slugline": "EXT. VERA'S APARTMENT BLOCK - THIRD-FLOOR WALKWAY - NIGHT (RAIN)",
+    "view": "the open walkway from its near end, looking along it: doors on the left, the railing and the railway on the right",
+    "scenes": [
+      "nw_song_bad-guy_48"
+    ],
+    "sources": [
+      "public/film/img/vera_run_new/76-01-the-walkway.jpg"
+    ],
+    "prompt": "Nano Banana 3 edit (gemini-nano-banana-3, 2K 16:9, then 1920x1080), 21 Dec 2026, 458 credits; Vera taken out of b40's board: Reference 1 is an open-air walkway along the third floor of an old Tokyo apartment block at night in heavy rain: apartment doors and windows along the concrete wall on the left, a rusted railing on the right, the railway and its overhead wires beyond, and the wet concrete floor reflecting the ceiling lamps. Take out the woman in the dark red dress walking away down the walkway, and fill in the walkway behind her, so it is empty. Change nothing else: the same camera, framing, light, rain and reflections. Add nothing new."
+  },
+  {
+    "file": "vera-apartment-night/door-from-genkan-empty.jpg",
+    "place": "vera-apartment-night",
+    "slugline": "INT. VERA'S APARTMENT - ENTRY - NIGHT",
+    "view": "from inside the dark flat, low by the entry: the open front door onto the rainy walkway, the empty white umbrella stand on the left",
+    "scenes": [
+      "nw_song_bad-guy_49"
+    ],
+    "sources": [
+      "public/film/img/vera_run_new/76-02-the-empty-umbrella-stand.jpg"
+    ],
+    "prompt": "Nano Banana 3 edit (gemini-nano-banana-3, 2K 16:9, then 1920x1080), 21 Dec 2026, 458 credits; Vera taken out of b41's board (it has her back to us, looking out; the take has her entering, the user: 'entering flat'): Reference 1 is the dark entry of a small Tokyo apartment at night, seen from inside: the front door stands open onto a lit, rainy outdoor walkway with a railing, and a white cylindrical umbrella stand, empty, stands on the floor just inside the door on the left. Take out the woman in the dark red dress standing in the doorway, and fill in the walkway, the railing and the rain behind her, so the doorway is empty. Change nothing else: the same camera, framing, light, rain, the open door and the empty umbrella stand. Add nothing new."
   }
 ]

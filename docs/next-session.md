@@ -1,4 +1,4 @@
-# Next session: start here (handoff, 16 Dec 2026; scene 6, the Festival Cut's look, the 3D world map and Vera's run updated 21 Dec 2026)
+# Next session: start here (handoff, 16 Dec 2026; scene 6, the Festival Cut's look, the 3D world map and Vera's run updated 21 Dec 2026; the Bad Guy song 22 Dec 2026)
 
 The long session of 12–16 Dec 2026 ended here; the user starts a new one to save credits. Read `CLAUDE.md` first (it
 wins over anything older), then this page. Everything below is merged to `main`.
@@ -80,9 +80,17 @@ wins over anything older), then this page. Everything below is merged to `main`.
    her right foot after the lost shoe. The run plays the takes' own sound with the song over it (the user: "perfect").
    The old clips are in `takes/run-previous/`; take B (b14–b18) is kept as an alternate in `takes/happywan-run/`. All
    of it: `takes/plans-and-sketches/bad-guy-run45-prompt.md`.
-7. **Next: the act's last scenes with Jack (`nw_song_b20` on), "In the Mood for Love" style camera shots** (the user,
-   21 Dec 2026). Plan them from the run set and the takes' last frames (the road under the railway), show the sheet,
-   then make them.
+7. **The rest of the Bad Guy song (`nw_song_b1`–`b5` and `nw_song_b20`–`b42`), "In the Mood for Love" style camera
+   shots** (the user, 21 Dec 2026), as six HappyWan takes at 720p (`takes/plans-and-sketches/bad-guy-finish-prompts.md`):
+   - **In the film (21–22 Dec 2026):** H, the hotel lounge (b1, b1190, b2–b5); M1, the meeting under the railway
+     (b20–b25, "Don't." and "You knew."); MA, the empty places (b36–b37); MH, the way home (b40–b42). Each keeps its
+     run's total length, so the song stays in step. The clips they replaced are in `takes/song-previous/`; the raw
+     takes in `takes/happywan-song/`.
+   - **Next: M2 (b26–b27, the blow and the accusations, 27 s, 16,360 credits) and M3 (b28–b33, on their knees, the
+     train above, 31 s, 18,784 credits).** They are set up on the flow (`IwYa4BQBMOcOAyQiNAM4`, nodes `k48DL64vMxNIUCbwdiDX`
+     and `34bicGYIbS5NlQXZBb6G`) with their pictures and M2's track. The run on 22 Dec 2026 stopped because the
+     workspace was out of credits (nothing was charged): once the user adds credits, price them again with
+     `estimate_only`, run them once, then fit and install them like M1.
 
 ## Things to know
 
