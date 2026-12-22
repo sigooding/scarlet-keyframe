@@ -88,12 +88,14 @@ wins over anything older), then this page. Everything below is merged to `main`.
      takes in `takes/happywan-song/`.
    - **Next: M2 (b26–b27, the blow and the accusations, 27 s, 16,360 credits) and M3 (b28–b33, on their knees, the
      train above, 31 s, 18,784 credits).** They are set up on the flow (`IwYa4BQBMOcOAyQiNAM4`, nodes `k48DL64vMxNIUCbwdiDX`
-     and `34bicGYIbS5NlQXZBb6G`) with their pictures and M2's track. The runs tried on 22 Dec 2026 were refused because
-     the workspace was out of credits (nothing was charged). **Both were checked in the 3D street on 22 Dec 2026** (the user:
+     and `34bicGYIbS5NlQXZBb6G`) with their pictures and M2's track. **M2 has been run: started on 22 Dec 2026 when
+     the user had added credits (run `MfPZe5SEZJCXDNyZQ9gf`, 16,360 credits). Its take is under the node's generations:
+     fetch it from there and don't run M2 again.** M3 hasn't run. **Both were checked in the 3D street on 22 Dec 2026** (the user:
      "Make sure the next batch is spatially correct with its prompting. Don't want to have to do redo as low on
      credit"): one camera a shot (`takes/greybox-guides/run-meet-M2.jpg`, `run-meet-M3.jpg`), both prompts rewritten
-     from them and put on the nodes, and Vera's face sent on plain grey. Once the user says the credits are in, price
-     them again with `estimate_only`, run M2 once and look at it, then run M3 once, then fit and install them like M1.
+     from them and put on the nodes, and Vera's face sent on plain grey. Send the user M2 and
+     look at it with them; when they say so, price M3 with `estimate_only` and run it once; then fit and install both
+     like M1.
 
 ## Things to know
 
