@@ -330,6 +330,11 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
     to her head, and B5 (b18) was V6's camera looking north, with her coming toward it barefoot before the shoe; it now
     looks south along the SE kerb from the gutter, the shoe in front and her past it, as 73-15 does. Panels redone on
     both check sheets.
+    Shots 23–34 (added 22 Dec 2026, the user: "Make sure the next batch is spatially correct with its prompting"): the
+    cameras of the meeting's last two takes, `meet-M2-1`–`6` (`nw_song_b26`–`b27`) and `meet-M3-1`–`6` (`b28`–`b33`).
+    The pair stand where take M1 left them (Vera `(58.6, 26.8)` facing south, Jack `0.75` m south of her facing north,
+    `1.5` m after she shoves him), and every camera stays west of them. `node render.cjs shots R 23,24,…,34
+    'run.html?w=1280&h=720'` renders them (`takes/greybox-guides/run-meet-M2.jpg`, `run-meet-M3.jpg`).
   - `run-sheets.py` builds `takes/greybox-guides/run-{plan,views,blocking,shots,over,audit}.jpg` (14 OK, 6 MINOR,
     3 DRIFT, 1 NOTE across 24 audited stills/sheet) plus 11 clean 1920×1080 single-camera guides
     (`run-V{1,2,3,6,7,8,9,10,12}-*.jpg` and `run-V5-crossing-{red,green}.jpg`). `run-plan.jpg` (1931×1691) is
