@@ -457,6 +457,8 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   stairs, stacked east walkways & corrugated tin rain canopies, offset silver downspout, 3 parked bicycles,
   wet street, utility poles & draped wires, taller flanking 5F beige blocks, low NE houses, elevated E–W Chuo
   viaduct + catenary trusses + lit 4-car train, opposite banded apartment block + green streetlamp, and rain.
+  **Her own front door is the END door of the walkway, with the brown mat** (the user, 22 Dec 2026); this model still has it
+  on the side wall, so for a shot at her door use `sets/vera-apartment-night/walkway-end-door.jpg` instead.
   Cameras `V1`–`V12`, 11 blocking presets (`Empty` + 10 story beats), `dusk`/`night`/`dawn`/`plan`/`ext`
   lighting, 6 sheets `vera-{plan,views,shots,blocking,over,audit}.jpg` (`vera-plan.jpg` copied to
   `public/film/img/sets/vera-apartment-day/plan.jpg`). Viewer: `node serve.cjs vera-view.html 4178` (linked

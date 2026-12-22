@@ -16,6 +16,13 @@ The user's word: "do what you can for now and add note to finish later", with im
 
 The ElevenLabs connector would not show the credit balance (Dec 2026: "This connector requires additional permissions"). The user can reconnect it in the connector settings to fix that.
 
+## When the film is finished and there are credits to spare
+
+- **Vera carries her shoe and walks home barefoot** (the user, 22 Dec 2026: "future note for when i can afford it after finishing the movie - she carrys her shoe like most women would - and walks back bearfoot"). She loses the right shoe in `nw_song_b18` (56:23). Now she keeps the left heel on to the end of the sequence; it is more natural that she takes it off and carries it.
+  - **The walk home, all three shots:** `nw_song_b40` (58:28, the walkway and the end door), `nw_song_b41` (58:33, coming in) and `nw_song_b42` (58:38, on the floor, the shoe beside her or still in her hand). One 16 s HappyWan take for the three, about 9,700 credits, so the shoe stays in the same hand.
+  - **First:** a new version of her soaked character sheet (`cast/nw_vera/dress-wet-sheet`) with both feet bare and the one red heel held by its strap or back in her left hand (Nano Banana 3, about 460 credits). The key is in her right hand at the door.
+  - **Leave as they are:** the meeting under the tracks. `nw_song_b24` (56:48) is a close shot of the one heel and the bare foot, and she can take the heel off after it. The last sight of the lost shoe is `nw_song_b34` (57:58).
+
 ## Roadside inn takes (HappyWan, Dec 2026)
 
 The user's review, 12 Dec 2026: "keep em just reference mistakes". These stay in the film as they are. The mistakes are noted here so later takes avoid them.
