@@ -88,8 +88,8 @@ wins over anything older), then this page. Everything below is merged to `main`.
      takes in `takes/happywan-song/`.
    - **Next: M2 (b26–b27, the blow and the accusations, 27 s, 16,360 credits) and M3 (b28–b33, on their knees, the
      train above, 31 s, 18,784 credits).** They are set up on the flow (`IwYa4BQBMOcOAyQiNAM4`, nodes `k48DL64vMxNIUCbwdiDX`
-     and `34bicGYIbS5NlQXZBb6G`) with their pictures and M2's track. The run on 22 Dec 2026 stopped because the
-     workspace was out of credits (nothing was charged). **Both were checked in the 3D street on 22 Dec 2026** (the user:
+     and `34bicGYIbS5NlQXZBb6G`) with their pictures and M2's track. The runs tried on 22 Dec 2026 were refused because
+     the workspace was out of credits (nothing was charged). **Both were checked in the 3D street on 22 Dec 2026** (the user:
      "Make sure the next batch is spatially correct with its prompting. Don't want to have to do redo as low on
      credit"): one camera a shot (`takes/greybox-guides/run-meet-M2.jpg`, `run-meet-M3.jpg`), both prompts rewritten
      from them and put on the nodes, and Vera's face sent on plain grey. Once the user says the credits are in, price
@@ -101,9 +101,10 @@ wins over anything older), then this page. Everything below is merged to `main`.
   need some refinements when we use it"): every place in the film is a grey-box set in `scripts/festival/greybox/`,
   put together as one Tokyo (`world.js`, 25 sets) and the Boso coast (`boso.js`). `scenes.md` there says which set
   each scene is in; five places have none yet (Jack's car, the commuter train, the small crossing of `s27`/`s62`,
-  the arcade kiosk of `s54`, the plaza of `s99a`). Start every take from the scene's set, and refine the set first
-  against the scene's pictures (its README, "Start here"). The take sheet shows its plan and camera renders with
-  `--map`, never sent to the model.
+  the arcade kiosk of `s54`, the plaza of `s99a`). **Use it when it helps, not before every take** (the user, 22 Dec
+  2026: "no need for 3d check - just go by what you think best - 3d was just a mock up", then "3D checks are useful
+  sometimes for some things so don't block there use"): plan from the scene's pictures, and open the set where
+  positions are hard to hold in words.
 - **A tiny bit more cinematic** (the user, 21 Dec 2026): each shot's camera in film words (angle, height, lens, a
   move where it helps), and the body's physical truth. The camera choices are ours ("use some creativity with it
   you make the camera choices"), and a run of short beats is one long take ("maybe a 45second vid because more

@@ -2,6 +2,12 @@
 
 ## Start here: the 3D world map, for references (21 Dec 2026)
 
+**Use it when it helps, not before every take** (the user, 22 Dec 2026: "no need for 3d check - just go by what you
+think best - 3d was just a mock up", then "3D checks are useful sometimes for some things so don't block there use").
+Most takes can be planned from the scene's own pictures. A set earns its time where positions are hard to hold in
+words: several people moving, sides and eyelines across takes made apart, a direction of travel, an empty set's
+layout, a guide video. The steps below are for those takes.
+
 The user, 21 Dec 2026: "created 3d world map of the movie for references", and "probably will need some refinements
 when we use it". Every place in the film is a grey-box set in this folder, and two maps put them together:
 `world.js` (Tokyo, 25 sets in one city, true north up) and `boso.js` (the coast, the highway and the roadside inn).
@@ -19,7 +25,7 @@ a take of a place exists, the take is the better reference.
   `node render.cjs <job> <outDir> <frames> '<set>.html?w=1280&h=720'` (headless Chromium; the whole Tokyo map loads in
   about 7 s, a frame takes about a second). To look around: `node serve.cjs <set>-view.html <port>` (`world-view.html`
   on 4176, `boso-view.html` on 4180).
-- **How a take uses it:**
+- **How a take uses it, when it does:**
   1. Find the scene's set in `scenes.md`, and open its plan and views (`takes/greybox-guides/<set>-*.jpg`).
   2. **Refine the set first, against the scene's own pictures** (as `s6-audit.jpg` and `bar-audit.jpg` do): which side
      each door, window, counter and prop is on, who sits where, which way they face, what is seen behind them. Where
