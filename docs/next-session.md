@@ -30,6 +30,13 @@ wins over anything older), then this page. Everything below is merged to `main`.
 
 ## Open work, roughly in order
 
+**Agreed with the user on 22 Dec 2026:** finish the meeting (M2, their verdict, then M3: item 7); then **they watch the
+whole Festival Cut and send their notes with times** ("Watch the film first"); only then plan the next scene, starting
+from those notes. Suggested to them after that: scene 10 (Vera and Jack's first meeting; 73 s still on pictures, about
+44,000 credits, office set and cast ready), then scene 27 (Vera and Okada; 103 s, no video at all, about 62,000
+credits, needs the empty bar by day). The cut is 82 minutes: 31 of video, 51 of stills; 394 of its 726 spoken lines play
+over stills, some of them on purpose (Mara's message in scene 76, her father's letter in scene 79).
+
 1. **The user's review of their rendered whole movie.** They said they would watch it and report; put their notes
    in `docs/festival-fixes.md` and work from there. They edit the Festival Cut in the editor themselves: when a data
    change reaches `main`, ask them to export their edits first (Export > Portable Bundle) so they can be folded in.
