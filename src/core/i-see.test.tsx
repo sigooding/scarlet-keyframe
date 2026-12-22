@@ -1,0 +1,61 @@
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { BUILT_IN_FILMS, createBundledFilm } from "./bundledFilms";
+import { buildAudioClipsFromFilm } from "./audioClips";
+import mediaIndex from "../data/media-index.json";
+
+const project = () => createBundledFilm("i-see-film", new Map(), new Map())!;
+const beats = () => project().story.scenes.flatMap((scene) => scene.dialogueBeats ?? []);
+const publicFile = (url: string) => resolve(__dirname, "../../public", url.replace(/^\//, ""));
+const SONG = "/i-see/audio/i-see.mp3";
+
+describe("I See (music video)", () => {
+  it("is a bundled two-minute music video in one scene, as long as the song", () => {
+    expect(BUILT_IN_FILMS.map((item) => item.id)).toContain("i-see-film");
+    const built = project();
+    expect(built.story.title).toBe("I See (music video)");
+    expect(built.story.scenes).toHaveLength(1);
+    expect(beats()).toHaveLength(22);
+    const frames = beats().reduce((sum, beat) => sum + Number(beat.durationFrames), 0);
+    expect(frames).toBe(Math.round(121.2 * 24));
+  });
+
+  it("plays every shot from its own clip, and the clips are in the repo", () => {
+    const urls = beats().map((beat) => String(beat.background ?? ""));
+    for (const background of urls) {
+      expect(background).toMatch(/^video:\/i-see\/video\/\d\d-[a-z-]+\.mp4$/);
+      const url = background.slice("video:".length);
+      expect(existsSync(publicFile(url))).toBe(true);
+      expect(statSync(publicFile(url)).size).toBeGreaterThan(100_000);
+      expect(mediaIndex).toContain(url);
+    }
+    expect(new Set(urls).size).toBe(urls.length);
+  });
+
+  it("runs the song, and nothing else, under the whole video", () => {
+    const scene = project().story.scenes[0];
+    expect(scene.musicUrl).toBe(SONG);
+    expect(scene.musicMode).toBe("track");
+    expect(existsSync(publicFile(SONG))).toBe(true);
+    expect(mediaIndex).toContain(SONG);
+    const clips = buildAudioClipsFromFilm(project().story);
+    expect(clips).toHaveLength(1);
+    expect(clips[0].lane).toBe("music");
+    expect(clips[0].src).toBe(SONG);
+    expect(clips[0].durationMs).toBeGreaterThanOrEqual(121_000);
+  });
+
+  it("carries the song's sound only: no tags, lyrics or cover picture", () => {
+    const bytes = readFileSync(publicFile(SONG));
+    expect(bytes.subarray(0, 3).toString("latin1")).not.toBe("ID3");
+    expect(bytes.subarray(bytes.length - 128, bytes.length - 125).toString("latin1")).not.toBe("TAG");
+    expect(bytes.includes("APETAGEX")).toBe(false);
+  });
+
+  it("has no subtitles, and the film adds no letterbox (the 4:3 picture is framed in the clips)", () => {
+    for (const beat of beats()) expect(beat.captions ?? []).toHaveLength(0);
+    expect(project().story.cutOptions?.aspectFraming).toBe("16:9");
+    expect(project().story.scenes[0].letterbox).toBeFalsy();
+  });
+});
