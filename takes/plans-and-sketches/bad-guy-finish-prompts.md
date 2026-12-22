@@ -64,6 +64,7 @@ All six priced together with `estimate_only`: 90,285 credits. Wave 1 started 21 
 - **The wide** is M1's wide: the pair left of centre, the right of the road empty.
 - **The train** runs right to left, as in the film's other train shot and as trains keep left in Japan (the near track).
 - **The puddle** holds both of them the right way round (she on the left), and only the street in it changes, as the beat says; the rain no longer stops.
+- **On the nodes since 22 Dec 2026**: read back after the change, each has its six pictures (M2 also its track), the prompts below word for word, 720p, 16:9 and sound on, and neither has ever run. Priced again: 16,360 and 18,784 credits.
 
 **Installed (22 Dec 2026):** H over `nw_song_b1`, `nw_b1190`, `nw_song_b2`-`b5` on its own cuts (`install_run_clip.py --any --frames 62,259,119,120,120,120`, no voice track); M1 over `nw_song_b20`-`b25` after fitting its two lines (`scripts/festival/fit-to-take/`: `phrases.py`, `repace.py`, `merge.py`, then `install_run_clip.py --any --lipsync`). Each keeps its run's total length, so the song stays in step. The model played "You knew." 0.48 s later than the track, and her lips follow its own sound, so the line moved with it; the correlation figure (lips 0.5 s ahead) came from her crying open-mouthed before each line, and the lips' close (0.05 s after the word) settled it.
 
