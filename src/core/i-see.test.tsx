@@ -71,6 +71,22 @@ describe("I See (music video)", () => {
     expect(bytes.includes("APETAGEX")).toBe(false);
   });
 
+  it("has a page for saving the song and both videos, and every file it names is there at the size it states", () => {
+    const page = readFileSync(publicFile("/i-see/download.html"), "utf8");
+    const named = new Set([...page.matchAll(/(?:href|src|poster)="([^"]+)"/g)].map((match) => match[1]));
+    expect([...named].sort()).toEqual([
+      SONG,
+      "/i-see/download/black-and-white.jpg",
+      "/i-see/download/colour.jpg",
+      "/i-see/download/i-see-black-and-white.mp4",
+      "/i-see/download/i-see-colour.mp4",
+    ]);
+    for (const url of named) expect(existsSync(publicFile(url))).toBe(true);
+    const stated = [...page.matchAll(/class="facts">2:01, MP[34], ([\d.]+) MB<[\s\S]*?class="save" href="([^"]+)"/g)];
+    expect(stated).toHaveLength(3);
+    for (const [, size, url] of stated) expect(Math.abs(statSync(publicFile(url)).size / 1e6 - Number(size))).toBeLessThan(0.6);
+  });
+
   it("has no subtitles, and the film adds no letterbox (the 4:3 picture is framed in the clips)", () => {
     for (const beat of beats()) expect(beat.captions ?? []).toHaveLength(0);
     expect(project().story.cutOptions?.aspectFraming).toBe("16:9");

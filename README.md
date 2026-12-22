@@ -244,6 +244,8 @@ written into the app by a script from its takes.
   `public/i-see/`. Its picture is 4:3. The viewer crops a clip to fill the 16:9 frame, so each clip carries the 4:3
   picture in the middle of a 16:9 frame, black at the sides, and the film adds no letterbox. The light copies cover
   `public/film/video/` only, so these clips have a keyframe every second instead, which keeps scrubbing smooth.
+  To save the song or the video to a phone, open `/i-see/download.html` on the site: the song, and the video in colour
+  and in black and white (phone-size copies in `public/i-see/download/`).
 
 ## Making MP4 export faster
 
