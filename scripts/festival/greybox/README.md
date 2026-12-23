@@ -1,5 +1,8 @@
 # Grey-box sets, the 3D world map, and motion guides
 
+**Search this file, don't read it whole** (20,000 tokens): `scenes.md` says which set a scene is in; grep here for that
+set's name. "Start here" is how to use one.
+
 ## Start here: the 3D world map, for references (21 Dec 2026)
 
 **Use it when it helps, not before every take** (the user, 22 Dec 2026: "no need for 3d check - just go by what you

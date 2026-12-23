@@ -6,7 +6,7 @@ second, so the action carries across the cut.
         [--in S] [--hold]
 
 The clip is made from shot A's picture as the start frame and shot B's as the end frame, with a hard cut asked for at
-the seam (see SKILL.md). This finds that cut (the strongest picture change in the take; if there is none, it splits in
+the seam (see references/full-notes.md). This finds that cut (the strongest picture change in the take; if there is none, it splits in
 proportion to the two shots' lengths), plays each half at real time (never sped up or slowed), writes
 public/film/video/festival/<slug>-a.mp4 and -b.mp4 and makes them the two shots' videos (videoShots).
 

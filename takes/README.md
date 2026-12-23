@@ -1,5 +1,7 @@
 # Raw takes
 
+**Search this file, don't read it whole** (33,000 tokens): grep for the scene, the shot (`nw_b…`) or the folder. "Folders" below says what is where.
+
 Every video take made for the Festival Cut that isn't wholly in the film, with the plans and sketches: 567 files, 1,438.7 MB. They're kept so none is lost (the user, Dec 2026: "don't lose any clips they still maybe useable - make sure all are saved"). The app never loads them: the film plays only what's in `public/`.
 
 - **Kept here:** takes left out, other takes of the same shot, tests, takes still waiting for a verdict, and raw takes longer than the film's copy (the extra frames help when a shot is fitted to its take).
