@@ -44,7 +44,7 @@ from it. How to use the map for a take, and how to refine a set, is at the top o
 | `nw_s27a` | She was here | `bar.js` | Tokyo | `small-bar-night/plan.jpg` |
 | `nw_s28`, `nw_s29` | The sea wall steps; The tea she does not want to pour | `boso.js` | Boso | `sakai-house-day/plan.jpg` |
 | `nw_s30`, `nw_s50` | A light ahead; Hand starts to shake | `boso.js` (the country highway) | Boso | — |
-| `nw_s31`–`nw_s35`, `nw_s37`, `nw_s38`, `nw_cut_inn-raid_01`–`37` | The roadside inn and the raid | `inn.js` (the full inn); `boso.js` (the inn on the coast map) | Boso | `inn-lobby-night/` (wide, plan), `inn-stairs-night/`, `inn-corridor-night/`, `inn-bath-night/`, `inn-room-night/`, `inn-back-porch-night/` |
+| `nw_s31`–`nw_s35`, `nw_s37`, `nw_s38`, `nw_cut_inn-raid_01`–`37` | The roadside inn and the raid | `inn.js` (the full inn, built by `inn-set.js`; the raid's 36 cameras are in `inn-raid.js`); `boso.js` (the coast map; its inn is still the first layout) | Boso | `inn-lobby-night/` (wide, plan), `inn-stairs-night/`, `inn-corridor-night/`, `inn-bath-night/`, `inn-room-night/`, `inn-back-porch-night/` |
 | `nw_s36` | Come back safe anyway | `inn.js` (lobby, the payphone) and `vera.js` (her end of the call) | Boso, Tokyo | `inn-lobby-night/`, `vera-apartment-night/wide.jpg` |
 | `nw_s51` | The model, corrected | `kurose.js` | Tokyo | `kurose-office-day/plan.jpg` |
 | `nw_s52`, `nw_s53` | She pulls him in; Pink water | `vera.js` | Tokyo | `vera-apartment-day/` |

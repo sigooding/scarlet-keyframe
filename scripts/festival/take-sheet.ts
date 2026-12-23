@@ -71,6 +71,7 @@ for (const scene of (directorExport as any).story.scenes) {
   for (const b of scene.dialogueBeats ?? []) { exportPicture.set(String(b.id), String(b.background ?? "")); exportBeat.set(String(b.id), b); }
 }
 const replacements = ((festivalData as any).pictureReplacements ?? {}) as Record<string, string>;
+const shotPictures = ((festivalData as any).shotPictures ?? {}) as Record<string, string>;
 type Caption = { text: string; inFrame: number; speaker?: string; isNarration?: boolean };
 const textPatches = ((festivalData as any).textPatches ?? {}) as Record<string, { text?: string; captions?: Caption[] }>;
 // The script's beats, each under the export shot it was merged into (the export keeps one beat per shot), so a card can
@@ -144,7 +145,7 @@ function addCard(i: number, role: Card["role"]) {
     const shownNow = pictureOf(f);
     const exp = exportPicture.get(baseOf(id)) ?? "";
     const picture = shownNow && !shownNow.startsWith("video:") ? (replacements[shownNow] ?? shownNow)
-      : id.includes("~fc") && shownNow ? shownNow : (replacements[exp] ?? exp);
+      : id.includes("~fc") && shownNow ? shownNow : (shotPictures[id] ?? replacements[exp] ?? exp);
     // the board's words: what happens in the shot (a piece of a split shot leaves them to the shot's own card)
     const board = key.includes("~fc") ? "" : boardOf(baseOf(id));
     card = { id: key, scene: String(f.sceneId), startF: starts[i], frames: 0, picture, now: [], lines: [], board, role, cuts: [] };

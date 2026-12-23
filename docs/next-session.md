@@ -30,6 +30,13 @@ wins over anything older), then this page. Everything below is merged to `main`.
 
 ## Open work, roughly in order
 
+**23 Dec 2026:** the hotel, the inn raid and the family photo have new stills. They are stand-ins and will be replaced
+with video ("but good to have as references"). **From here the work is video, not stills** (the user, the same day:
+"we're concentrating on video version not stils"): but "you can work on
+stills if they help with a coherent video" (an empty room, a character sheet, a start frame, a frame that fixes a place). See `docs/festival-fixes.md`, "The hotel, the inn raid and the family
+photo", which also has the price of finishing the film. Left from the inn's redesign: `boso.js` and the old sheets
+(`takes/greybox-guides/inn-*.jpg`) still show the first layout; `inn-set.js` is the one to use.
+
 **Agreed with the user on 22 Dec 2026:** the meeting is finished (item 7). **Next, asked for the same day: "can we get a
 cohesive roadside inn aswell and for coheseve escape route - might need redesign in 3d"**: one layout for the inn that
 every picture and take agrees with, and one clear way out of it, in the 3D set first (`inn.js`, `boso.js`). Also,

@@ -698,7 +698,14 @@
   "/film/img/s79/92-underlined-twice.jpg": "/film/img/festival/s79/92-underlined-twice-r1.jpg",
   "/film/img/s79/505-neat-slanted-careful.jpg": "/film/img/festival/s79/505-neat-slanted-careful-r1.jpg",
   "/film/img/s53/275-the-kiss-r1.jpg": "/film/img/festival/s53/275-the-kiss-close.jpg",
-  "/film/img/s97a/563-the-saved-drawing.jpg": "/film/img/festival/s97a/563-the-saved-drawing-r1.jpg"
+  "/film/img/s97a/563-the-saved-drawing.jpg": "/film/img/festival/s97a/563-the-saved-drawing-r1.jpg",
+  "/film/img/s65/277-borrowing-it.jpg": "/film/img/festival/s65/277-borrowing-it-lipstick.jpg",
+  "/film/img/s66/492-shaking-the-rain.jpg": "/film/img/festival/s66/492-shaking-the-rain-lipstick.jpg",
+  "/film/img/s66/233-waiting-for-someone.jpg": "/film/img/festival/s66/233-waiting-for-someone-lipstick.jpg",
+  "/film/img/s72/69-the-wait.jpg": "/film/img/festival/s72/69-the-wait-lipstick.jpg",
+  "/film/img/s72/70-the-call.jpg": "/film/img/festival/s72/70-the-call-lipstick.jpg",
+  "/film/img/s55/221-they-match.jpg": "/film/img/festival/s55/221-they-match-print.jpg",
+  "/film/img/s56/473-she-freezes.jpg": "/film/img/festival/s56/473-she-freezes-print.jpg"
  },
  "cutoutsByPicture": {
   "/film/img/festival/cutaways/ishida-on-the-phone.jpg": {
@@ -9854,6 +9861,12 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b789": {
+   "text": "One car. Two. Three. Black sedans, one after another, slowing, turning in, gravel crunching."
+  },
+  "nw_cut_inn-raid_b2": {
+   "text": "Three black cars. Two masked men."
   }
  },
  "retimeScenes": {
@@ -10289,5 +10302,44 @@
   "nw_song_service_19:nw_song_b19": 113,
   "nw_song_service_23:nw_song_b23": 113,
   "nw_song_service_35:nw_song_b35": 113
+ },
+ "shotPictures": {
+  "nw_b789": "/film/img/festival/inn-raid/01-three-black-cars.jpg",
+  "nw_cut_inn-raid_b1": "/film/img/festival/inn-raid/02-eyes-open.jpg",
+  "nw_cut_inn-raid_b2": "/film/img/festival/inn-raid/03-two-masked-men.jpg",
+  "nw_cut_inn-raid_b3": "/film/img/festival/inn-raid/04-they-split.jpg",
+  "nw_cut_inn-raid_b4": "/film/img/festival/inn-raid/05-the-receipts.jpg",
+  "nw_cut_inn-raid_b5": "/film/img/festival/inn-raid/06-two-walk-in.jpg",
+  "nw_b802": "/film/img/festival/inn-raid/07-were-closed.jpg",
+  "nw_cut_inn-raid_b7": "/film/img/festival/inn-raid/08-into-the-ceiling.jpg",
+  "nw_cut_inn-raid_b8": "/film/img/festival/inn-raid/09-key-case-shatters.jpg",
+  "nw_cut_inn-raid_b9": "/film/img/festival/inn-raid/10-boots-on-the-stairs.jpg",
+  "nw_cut_inn-raid_b10": "/film/img/festival/inn-raid/11-toward-the-bath.jpg",
+  "nw_cut_inn-raid_b11": "/film/img/festival/inn-raid/12-the-screens-burst.jpg",
+  "nw_cut_inn-raid_b12": "/film/img/festival/inn-raid/13-bathroom-door.jpg",
+  "nw_cut_inn-raid_b13": "/film/img/festival/inn-raid/14-wont-move.jpg",
+  "nw_cut_inn-raid_b14": "/film/img/festival/inn-raid/15-window-gives.jpg",
+  "nw_cut_inn-raid_b15": "/film/img/festival/inn-raid/16-wet-tin.jpg",
+  "nw_cut_inn-raid_b16": "/film/img/festival/inn-raid/17-kitchen-back-door.jpg",
+  "nw_b817": "/film/img/festival/inn-raid/18-whatever-you-hear.jpg",
+  "nw_b819": "/film/img/festival/inn-raid/19-ill-get-him.jpg",
+  "nw_cut_inn-raid_b20": "/film/img/festival/inn-raid/20-one-gunman-in-the-lobby.jpg",
+  "nw_cut_inn-raid_b21": "/film/img/festival/inn-raid/21-kills-the-lights.jpg",
+  "nw_cut_inn-raid_b22": "/film/img/festival/inn-raid/22-fires-blind.jpg",
+  "nw_b830": "/film/img/festival/inn-raid/23-thank-you-very-much.jpg",
+  "nw_cut_inn-raid_b24": "/film/img/festival/inn-raid/24-has-him.jpg",
+  "nw_cut_inn-raid_b25": "/film/img/festival/inn-raid/25-payphone-rings.jpg",
+  "nw_cut_inn-raid_b26": "/film/img/festival/inn-raid/26-together-in-the-dark.jpg",
+  "nw_b837": "/film/img/festival/inn-raid/27-im-sorry.jpg",
+  "nw_cut_inn-raid_b28": "/film/img/festival/inn-raid/28-through-the-mud.jpg",
+  "nw_cut_inn-raid_b29": "/film/img/festival/inn-raid/29-behind-the-truck.jpg",
+  "nw_cut_inn-raid_b30": "/film/img/festival/inn-raid/30-the-key.jpg",
+  "nw_cut_inn-raid_b31": "/film/img/festival/inn-raid/31-through-the-windscreen.jpg",
+  "nw_cut_inn-raid_b33": "/film/img/festival/inn-raid/32-it-catches.jpg",
+  "nw_cut_inn-raid_b34": "/film/img/festival/inn-raid/33-through-the-gate.jpg",
+  "nw_cut_inn-raid_b35": "/film/img/festival/inn-raid/34-they-dont-chase.jpg",
+  "nw_b854": "/film/img/festival/inn-raid/35-hes-gone.jpg",
+  "nw_cut_inn-raid_b37": "/film/img/festival/inn-raid/36-still-ringing.jpg",
+  "nw_b1177": "/film/img/festival/s72/1177-no-messages-lipstick.jpg"
  }
 }

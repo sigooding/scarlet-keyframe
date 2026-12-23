@@ -333,15 +333,23 @@ describe("The Festival Cut", () => {
   it("breathes the new depth from 0.14 to 0.24 within the parallax limit, and leaves the director's rigs as they were but for that limit", () => {
     const framesOf = new Map(buildKeyframes(festival.story).map((f) => [String(f.beat.id), played(f)]));
     let added = 0;
+    let standIns = 0;
     let limited = 0;
     for (const b of beats(festival.story)) {
       const was = exportBeats.get(String(b.id));
       // a clip (a video shot, or a cut-up shot's first piece playing one) has no depth and no move of the app's
       if (!was || videoShots[String(b.id)] || String(b.background ?? "").startsWith("video:")) continue;
       const frames = framesOf.get(String(b.id)) ?? 1;
-      if (was.cinematic?.depthMap && data.pictureReplacements[String(was.background)]) {
+      const instead = data.shotPictures?.[String(b.id)] ?? data.pictureReplacements[String(was.background)];
+      if (instead && !data.depthByPicture[instead]) {
+        // a stand-in still, kept until its shot is filmed, has no depth map (the user, 23 Dec 2026: "forget depth maps")
+        expect(b.cinematic?.depthMap).toBeUndefined();
+        standIns += 1;
+        continue;
+      }
+      if (was.cinematic?.depthMap && instead) {
         // a rig made for a faulty picture moves to the repaired picture's map; its old plate and cut-outs go
-        expect(b.cinematic?.depthMap).toBe(data.depthByPicture[data.pictureReplacements[String(was.background)]]);
+        expect(b.cinematic?.depthMap).toBe(data.depthByPicture[instead]);
         expect(b.cinematic?.depthPlate).toBeUndefined();
         expect(b.cinematic?.depthCutouts).toBeUndefined();
         continue;
@@ -372,7 +380,7 @@ describe("The Festival Cut", () => {
       expect(keys[keys.length - 1].value).toBe(scaledDepth(to, share));
       if (share < 1) limited += 1;
     }
-    expect(added).toBeGreaterThan(400);
+    expect(added + standIns).toBeGreaterThan(400);
     expect(limited).toBeGreaterThan(50);
   });
 
@@ -502,7 +510,14 @@ describe("The Festival Cut", () => {
       expect(existsSync(`public${to}`), to).toBe(true);
       expect(index.has(to), to).toBe(true);
     }
-    const used = [...Object.values(data.depthByPicture), ...Object.values(videoShots)];
+    // a shot given its own picture shows it (nothing else may cover it), and no two shots of the raid share one
+    const shown = new Map(beats(festival.story).map((b) => [String(b.id), String(b.background)]));
+    for (const [id, own] of Object.entries(data.shotPictures ?? {})) {
+      expect(videoShots[id], id).toBeUndefined();
+      expect(shown.get(id), id).toBe(own);
+    }
+    expect(new Set(Object.values(data.shotPictures ?? {})).size).toBe(Object.keys(data.shotPictures ?? {}).length);
+    const used = [...Object.values(data.depthByPicture), ...Object.values(videoShots), ...Object.values(data.shotPictures ?? {})];
     for (const insert of data.inserts ?? []) for (const cut of insert.cuts) used.push(cut.picture.replace(/^video:/, ""));
     for (const c of Object.values(data.cutoutsByPicture ?? {})) used.push(c.depthMap, c.depthPlate, ...c.depthCutouts.map((x) => x.image));
     for (const s of [...(data.sfx ?? []), ...(data.ambience ?? []), ...(data.music ?? []), ...(data.voices ?? [])]) for (const part of s.src.split("+")) if (part.includes("/")) used.push(part.replace(/^file:/, ""));
