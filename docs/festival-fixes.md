@@ -16,9 +16,9 @@ The user's word: "do what you can for now and add note to finish later", with im
 
 The ElevenLabs connector would not show the credit balance (Dec 2026: "This connector requires additional permissions"). The user can reconnect it in the connector settings to fix that.
 
-## Kaneko's "Eat." in the storeroom (29:19, nw_b597): waiting for the user's pick (23 Dec 2026)
+## Kaneko's "Eat." in the storeroom (29:19, nw_b597): done (23 Dec 2026)
 
-The user: "keneko tells mara "eat" in store room and hands her rice. but her voice is angry and harsh. tone it down", then "ill chose". Four softer readings in her own voice (`vUzt8mUMt5vwWOoJ6szl`, eleven_v4, 124 credits) are in `takes/audio/kaneko-eat/`: `choice-1` to `-4.mp3` are the ones they were sent, numbered the same (1 is the softest by measurement); each `raw-N.mp3` holds several readings. To put the pick in: copy it to `public/film/voice/s25/`, point `clipPatches.ac_vox_307` at it (`src`, `durationMs`), then build and test.
+The user: "keneko tells mara "eat" in store room and hands her rice. but her voice is angry and harsh. tone it down". Four softer readings were made in her own voice (`vUzt8mUMt5vwWOoJ6szl`, eleven_v4, 124 credits), and the user picked number 3: `public/film/voice/s25/181-kaneko-softly-eat.mp3`, through `clipPatches.ac_vox_307`. The other three are in `takes/audio/kaneko-eat/`. When this scene is filmed, use this line and play her the same way: gentle, not gruff.
 
 ## The hotel, the inn raid and the family photo: stills in, video to come (23 Dec 2026)
 
