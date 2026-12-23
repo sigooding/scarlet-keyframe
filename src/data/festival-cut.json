@@ -5467,6 +5467,10 @@
    "durationMs": 2020,
    "offsetMs": 413,
    "gain": 0.88
+  },
+  "ac_vox_307": {
+   "src": "/film/voice/s25/181-kaneko-softly-eat.mp3",
+   "durationMs": 768
   }
  },
  "voiceGainDb": {
