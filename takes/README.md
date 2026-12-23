@@ -1,12 +1,12 @@
 # Raw takes
 
-Every video take made for the Festival Cut that isn't wholly in the film, with the plans and sketches: 559 files, 1,438.3 MB. They're kept so none is lost (the user, Dec 2026: "don't lose any clips they still maybe useable - make sure all are saved"). The app never loads them: the film plays only what's in `public/`.
+Every video take made for the Festival Cut that isn't wholly in the film, with the plans and sketches: 567 files, 1,438.7 MB. They're kept so none is lost (the user, Dec 2026: "don't lose any clips they still maybe useable - make sure all are saved"). The app never loads them: the film plays only what's in `public/`.
 
 - **Kept here:** takes left out, other takes of the same shot, tests, takes still waiting for a verdict, and raw takes longer than the film's copy (the extra frames help when a shot is fitted to its take).
 - **Not kept twice:** a take the film holds whole, in `public/film/video/festival/` or `public/yunas-revenge/video/`. They're listed at the bottom.
 - **Not kept:** scratch renders made from these takes (review copies with labels, reels, side-by-side comparisons, encode tests, trims, previews) and old versions of installed clips that git history already holds.
 - **Second copies:** the generations also stay on the ElevenLabs flows that made them.
-- **Audio:** `audio/scratch-audio.zip` holds the scratch folder's 255 sound files: mostly the voice tracks built for the generations from the film's own voice files, plus voice and music tests.
+- **Audio:** `audio/scratch-audio.zip` holds the scratch folder's 255 sound files: mostly the voice tracks built for the generations from the film's own voice files, plus voice and music tests. `audio/kaneko-eat/` holds four softer readings of Kaneko's "Eat." (scene 25), waiting for the user's pick.
 
 To use a take, install it as a new take with the lip-sync or Kling skill's install script, giving the file's path here. Show it to the user first, as with any take.
 
