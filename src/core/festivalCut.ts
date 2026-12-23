@@ -108,6 +108,10 @@ export interface FestivalData {
   depthByPicture: Record<string, string>;
   /** picture path -> repaired picture path */
   pictureReplacements: Record<string, string>;
+  /** beat id -> the picture this one shot shows, whatever its picture was. For shots that share one picture in the
+   *  Director's Export but each show their own here (the inn raid), and for a recreated still (asset:). It comes before
+   *  pictureReplacements, which changes a picture everywhere it is shown. */
+  shotPictures?: Record<string, string>;
   /** picture path -> people cut out: depth map with them painted out, the plate, a layer per person */
   cutoutsByPicture?: Record<string, FestivalCutout>;
   /** beat ids of indoor shots (a room, inside a car; a split shot's pieces follow it). Not used since 21 Dec 2026: the
@@ -776,9 +780,10 @@ function finish(
       // get two moves, and the shot's push would jump wherever two shots of one take meet (the user, Dec 2026: "better
       // bypass camera movements on video files"). This covers a cutaway piece that plays a clip; a video shot is below.
       if (pic.startsWith("video:")) delete beat.animation;
-      // A recreated still (asset:) is left as it is, unless it is given a real clip: then it plays like any video shot.
-      const clipOnAsset = pic.startsWith("asset:") && Boolean(DATA.videoShots?.[String(beat.id)]);
-      if ((!pic.startsWith("/film/img/") && !clipOnAsset) || beat.gap) continue;
+      // A recreated still (asset:) is left as it is, unless it is given a real clip or its own
+      // picture (shotPictures): then it plays like any video shot, or like any still.
+      const givenOnAsset = pic.startsWith("asset:") && Boolean(DATA.videoShots?.[String(beat.id)] ?? DATA.shotPictures?.[String(beat.id)]);
+      if ((!pic.startsWith("/film/img/") && !givenOnAsset) || beat.gap) continue;
       const id = String(beat.id);
       const frames = Math.max(1, framesOf.get(id) ?? Math.round(Number(beat.durationFrames) || 0));
       const cinematic: AnyRecord = { ...(beat.cinematic ?? {}) };
@@ -796,8 +801,9 @@ function finish(
         continue;
       }
 
-      // Pictures: a repaired still replaces a faulty one (its depth map is looked up for the repaired picture).
-      const repaired = DATA.pictureReplacements[pic];
+      // Pictures: a shot's own picture, or a repaired still in place of a faulty one (its depth map is looked up for the
+      // new picture).
+      const repaired = DATA.shotPictures?.[id] ?? DATA.pictureReplacements[pic];
       if (repaired) {
         beat.background = repaired;
         report.picturesReplaced += 1;

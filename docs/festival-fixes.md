@@ -16,6 +16,29 @@ The user's word: "do what you can for now and add note to finish later", with im
 
 The ElevenLabs connector would not show the credit balance (Dec 2026: "This connector requires additional permissions"). The user can reconnect it in the connector settings to fix that.
 
+## The hotel, the inn raid and the family photo: stills in, video to come (23 Dec 2026)
+
+**These stills are stand-ins.** The user: "these will eventually be replaced with video dont forget", "but good to have as references". Don't polish them or spend more credits on them. When a scene is filmed (HappyWan, Route 2), use them as the storyboard for its places, clothes, props and staging. They have no depth maps on purpose ("forget depth maps"). `shotPictures` in `src/data/festival-cut.json` gives one shot its own picture; `pictureReplacements` changes a picture everywhere it shows.
+
+**Vera in the hotel (50:24-50:40 and 54:17-54:41).** Ready for the night: lipstick on, the wine-red dress, the face of the phone call. The user on the scene: "i like pic at 50:29 so keep that as ref for that scene but reproduce with lipstick on", and "i meant scene when the seated couple watch her walk in".
+- **The scene's reference:** `public/film/img/festival/s66/492-shaking-the-rain-lipstick.jpg` (she walks in, the seated couple watch). The others are in `festival/s65`, `s66` and `s72`, all ending `-lipstick`.
+- The phone clip (`lipsync-vera-the-call-from-ishida-2.mp4`) has the lipstick painted on, frame by frame. Its old version is in git history.
+- Not matched yet: the dress straps are wide in the hotel stills and the phone clip, thin in the entrance picture and the later takes.
+- **Her dress is soaked the moment she leaves the hotel** (the user). She is dry in `bad-guy-hotel-6.mp4` (55:18) and already soaked in `bad-guy-run-a1-1.mp4` (55:23, `nw_song_b6`, 4.8 s). Fix with a HappyWan Edit of that one shot, about 5,800 credits: dry dress and hair as she steps out, and the rain darkens them while she stands and starts to run.
+
+**The inn raid (39:12-40:44, 36 stills in `public/film/img/festival/inn-raid/`, numbered in film order).**
+- **Three black cars, three men, and Jack sees two of them** (at 41:23 he says "Two that I saw. Masks."). The leader and one man go in by the front. The third waits outside, comes round to the back step and fires at Jack crossing the mud. All three stand at the broken gate at the end. The words of `nw_b789` and `nw_cut_inn-raid_b2` say three cars and two men; the scenes' titles in the editor still say four.
+- **The way out:** Jack's window, west along the upstairs corridor, the bath, the tin roof, the gutter, the back step, the kitchen (Mrs. Noda into the pantry), the light switch, the lobby (he takes the gunman while the machine talks), the pantry ("I'm sorry."), the back door, across the mud, the truck's passenger side, the farm gate, the track north to the highway. The 3D is `inn-set.js` and `inn-raid.js` in `scripts/festival/greybox/`; its camera views are in `takes/greybox-guides/inn-raid/`.
+- **Masks and guns.** All the raiders wear black masks and carry guns; **Jack has no gun**. Say it plainly in a prompt: a scene from a film, actors with prop guns, nobody hurt, no blood. All five picture sheets passed with that wording. Don't disguise words to get past a filter; if a model refuses, tell the user.
+- **Look:** natural light and real materials, like the rest of the film (the user found the old pictures had "a comic book look").
+- **Faces drift in wide shots.** The sheets gave Jack another man's face in seven small shots. Enlarge every small face before using a picture. One "recast" sheet (all the small faces enlarged on one page, with his own close-ups as the reference) put them right for 611 credits.
+- **Masks elsewhere:** scene 2's men wear balaclavas, scene 1's are hooded, the Hive raid's (69:55) only cover the lower face. Decide on one look when those scenes are filmed.
+
+**The family photo is one print.** `public/film/img/festival/props/vera-family-photo-print.jpg`: her father in a grey suit holds both girls' hands under the noodle shop's sign, Mara small in pink on the left, Vera in beige on the right. Give it to every take that shows the photo out of its frame. It now shows in scene 10 (`lipsync-vera-and-jack-thats-us.mp4`, its first 49 frames; the old version is in git history), at 43:56 and at 44:13.
+- Once she has taken it out, **the frame at home must be empty or gone**. It still holds a photo at 50:24 and in the later apartment pictures (58:43, 58:59, 60:53, 61:01, 61:08, 61:36, 62:37).
+
+**What the rest costs** (HappyWan, 720p, about 606 credits a second): every still left in the film, without the credits and title cards, is about 47 minutes, so **about 1.7 million credits**, or 1.95 million with 15% for remakes. The shots with speech are 27 of those minutes, about 1 million. The raid's stills are about 57,000, scene 10's about 44,000, scene 27's about 71,000 and the hotel arrival about 13,000.
+
 ## When the film is finished and there are credits to spare
 
 - **Vera carries her shoe and walks home barefoot** (the user, 22 Dec 2026: "future note for when i can afford it after finishing the movie - she carrys her shoe like most women would - and walks back bearfoot"). She loses the right shoe in `nw_song_b18` (56:23). Now she keeps the left heel on to the end of the sequence; it is more natural that she takes it off and carries it.

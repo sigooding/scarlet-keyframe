@@ -8,7 +8,7 @@
 //     /film/depth/<folder>/<stem>-depth.jpg | -depth.png      (made for that picture, e.g. scene 77A)
 //     /film/depth/<folder>/<stem>/depth.png                   (npm run depth, or the film's own)
 // - pictureReplacements, practicalByPicture, videoShots, inserts, sfx, ambience, music, voices, removeClips, clipPatches, voiceGainDb, lipSyncTimings,
-//   retimeShots, moveCuts, lCuts, clipShotFrames and the rest: kept as they are in the file; edit them by hand
+//   retimeShots, moveCuts, lCuts, clipShotFrames, shotPictures (one shot's own picture, by beat id) and the rest: kept as they are in the file; edit them by hand
 //   (practicalByPicture comes from scripts/festival/find_practicals.py, clipShotFrames from scripts/festival/pin-clip-shots.ts).
 // - cutoutsByPicture: for every picture, the newest people-N folder `npm run cutouts` made for it, if any:
 //     /film/depth/<folder>/<stem>/people-N/{depth.png, plate.jpg, cutout-*.png}, with its result.json (the command's
@@ -34,7 +34,7 @@ const VIDEO_CLIPS = join(ROOT, "src/data/video-clips.json");
 const exported = JSON.parse(readFileSync(join(ROOT, "src/data/director-export.json"), "utf8"));
 const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
 const pictureReplacements = previous.pictureReplacements ?? {};
-const KEPT = ["practicalByPicture", "videoShots", "sfx", "ambience", "music", "voices", "removeClips", "clipPatches", "voiceGainDb", "dialogueLufs", "inserts", "dry", "creditCards", "titleCards", "dropScenes", "musicHandoffs", "lipSyncTimings", "removeCaptions", "textPatches", "retimeScenes", "retimeShots", "lCuts", "moveCuts", "clipShotFrames"];
+const KEPT = ["practicalByPicture", "videoShots", "sfx", "ambience", "music", "voices", "removeClips", "clipPatches", "voiceGainDb", "dialogueLufs", "inserts", "dry", "creditCards", "titleCards", "dropScenes", "musicHandoffs", "lipSyncTimings", "removeCaptions", "textPatches", "retimeScenes", "retimeShots", "lCuts", "moveCuts", "clipShotFrames", "shotPictures"];
 
 const pictures = new Set();
 for (const scene of exported.story.scenes) {
@@ -43,6 +43,7 @@ for (const scene of exported.story.scenes) {
   }
 }
 for (const repaired of Object.values(pictureReplacements)) pictures.add(repaired);
+for (const own of Object.values(previous.shotPictures ?? {})) pictures.add(own);
 for (const insert of previous.inserts ?? []) for (const cut of insert.cuts) if (cut.picture.startsWith("/film/img/")) pictures.add(cut.picture);
 for (const card of previous.creditCards?.cards ?? []) if (card.picture.startsWith("/film/img/")) pictures.add(card.picture);
 
@@ -94,7 +95,7 @@ writeFileSync(OUT, `${JSON.stringify(out, null, 1)}\n`);
 
 const index = new Set(JSON.parse(readFileSync(MEDIA_INDEX, "utf8")));
 const before = index.size;
-const used = [...Object.values(depthByPicture), ...Object.values(pictureReplacements), ...Object.values(out.videoShots ?? {})];
+const used = [...Object.values(depthByPicture), ...Object.values(pictureReplacements), ...Object.values(out.shotPictures ?? {}), ...Object.values(out.videoShots ?? {})];
 for (const insert of out.inserts ?? []) for (const cut of insert.cuts) used.push(cut.picture.replace(/^video:/, ""));
 for (const c of Object.values(cutoutsByPicture)) used.push(c.depthMap, c.depthPlate, ...c.depthCutouts.map((x) => x.image));
 for (const s of [...(out.sfx ?? []), ...(out.ambience ?? []), ...(out.music ?? []), ...(out.voices ?? [])]) for (const part of s.src.split("+")) if (part.includes("/")) used.push(part.replace(/^file:/, ""));
