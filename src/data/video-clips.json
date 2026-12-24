@@ -431,8 +431,8 @@
   "frames": 134,
   "lastMoving": 133
  },
- "/film/video/festival/bad-guy-run-a1-1.mp4": {
-  "bytes": 4273804,
+ "/film/video/festival/bad-guy-run-a1-1-dry.mp4": {
+  "bytes": 6475373,
   "fps": 24,
   "frames": 127,
   "lastMoving": 126
@@ -526,6 +526,24 @@
   "fps": 24,
   "frames": 87,
   "lastMoving": 71
+ },
+ "/film/video/festival/home-message-1.mp4": {
+  "bytes": 2704053,
+  "fps": 24,
+  "frames": 106,
+  "lastMoving": 105
+ },
+ "/film/video/festival/home-message-2.mp4": {
+  "bytes": 4723638,
+  "fps": 24,
+  "frames": 303,
+  "lastMoving": 302
+ },
+ "/film/video/festival/home-message-3.mp4": {
+  "bytes": 7190557,
+  "fps": 24,
+  "frames": 481,
+  "lastMoving": 480
  },
  "/film/video/festival/incense.mp4": {
   "bytes": 1677695,
@@ -1300,6 +1318,36 @@
   "fps": 24,
   "frames": 82,
   "lastMoving": 81
+ },
+ "/film/video/festival/lipsync-mother-vera-honey-1.mp4": {
+  "bytes": 2098330,
+  "fps": 24,
+  "frames": 137,
+  "lastMoving": 136
+ },
+ "/film/video/festival/lipsync-mother-vera-honey-2.mp4": {
+  "bytes": 1173281,
+  "fps": 24,
+  "frames": 98,
+  "lastMoving": 97
+ },
+ "/film/video/festival/lipsync-mother-vera-honey-3.mp4": {
+  "bytes": 1560259,
+  "fps": 24,
+  "frames": 94,
+  "lastMoving": 93
+ },
+ "/film/video/festival/lipsync-mother-vera-honey-4.mp4": {
+  "bytes": 1702357,
+  "fps": 24,
+  "frames": 99,
+  "lastMoving": 98
+ },
+ "/film/video/festival/lipsync-mother-vera-honey-5.mp4": {
+  "bytes": 1588951,
+  "fps": 24,
+  "frames": 125,
+  "lastMoving": 124
  },
  "/film/video/festival/lipsync-mrs-noda-my-husband.mp4": {
   "bytes": 948192,

@@ -51,6 +51,6 @@ Load the `happywan-video` skill before any video work. In every take:
 
 - **Keep every take, sketch, plan, sheet and 3D layout;** the scratchpad goes when the session ends. A raw take the film doesn't hold whole goes in `takes/<folder>/` with a line in `takes/README.md`; 3D models in `scripts/festival/greybox/`, their renders in `takes/greybox-guides/`, set plans in `public/film/img/sets/<place>/`, the rest in `takes/plans-and-sketches/`. Scratch renders aren't kept.
 - **Storage:** the repository is over 4 GB (100 MB a file at most), so don't re-commit large media without need. Keep `exports/nobodys-witness.reel.json`: the Director's Export is rebuilt from it, and tests read it.
-- **After installing a clip:** `npm run build:festival-cut`, then `npx vite-node` on `scripts/festival/pin-clip-shots.ts`, `audit-video-fit.ts` and `video-map.ts`.
+- **After installing a clip:** `npm run build:festival-cut`, then `npx vite-node` on `scripts/festival/pin-clip-shots.ts`, `audit-video-fit.ts` and `video-map.ts`. To look at the finished scene with its mix and subtitles: `python3 scripts/festival/scene_preview.py <first shot> <last shot> <out.mp4>`.
 - **Before a PR:** `npm run build:festival-cut` and `npx vitest run` (quicker as `--shard=1/2` and `--shard=2/2` side by side).
 - **The editor** (light copies for smooth playback, the V2 Fill row, a video's own sound) is described in `README.md`: search it by heading.

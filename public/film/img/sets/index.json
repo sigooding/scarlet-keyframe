@@ -1003,5 +1003,71 @@
       "public/film/img/vera_run_new/76-02-the-empty-umbrella-stand.jpg"
     ],
     "prompt": "Nano Banana 3 edit (gemini-nano-banana-3, 2K 16:9, then 1920x1080), 21 Dec 2026, 458 credits; Vera taken out of b41's board (it has her back to us, looking out; the take has her entering, the user: 'entering flat'): Reference 1 is the dark entry of a small Tokyo apartment at night, seen from inside: the front door stands open onto a lit, rainy outdoor walkway with a railing, and a white cylindrical umbrella stand, empty, stands on the floor just inside the door on the left. Take out the woman in the dark red dress standing in the doorway, and fill in the walkway, the railing and the rain behind her, so the doorway is empty. Change nothing else: the same camera, framing, light, rain, the open door and the empty umbrella stand. Add nothing new."
+  },
+  {
+    "file": "hotel-lounge-night/lounge-evening-empty.jpg",
+    "place": "hotel-lounge-night",
+    "slugline": "INT. OLD HOTEL - LOUNGE BAR - NIGHT",
+    "view": "the lounge open in the evening, seen in through the brass doors: piano by the rain windows left, bar and stools right, the clock at 9:58",
+    "scenes": [
+      "nw_s66"
+    ],
+    "sources": [
+      "public/film/img/s66/491-to-almost-no-one.jpg"
+    ],
+    "prompt": "Nano Banana 3 edit (gemini-nano-banana-3, 1K 16:9), 24 Dec 2026, 305 credits: Edit this film still of a hotel lounge bar at night. Change only two things and keep everything else exactly as it is: the same camera position, framing, perspective, furniture, light and colours.\n\n1. Take out all the people, so that the room is completely empty: the man in the dark suit in the armchair on the left, the dark-haired woman in the armchair by the window, and the pianist in the cream jacket. Where they sat, show the empty green leather armchairs, the lamp table and the window behind them, and the empty black piano bench in front of the open keyboard of the upright piano. No drinks left on the tables.\n2. The round wall clock on the dark wooden panel shows two minutes to ten: the short, thick hour hand points almost exactly at the number 10, and the long, thin minute hand points just before the number 12.\n\nNobody is in the picture. Photorealistic, a still from a feature film. No text, no logos."
+  },
+  {
+    "file": "hotel-lounge-night/entrance-empty.jpg",
+    "place": "hotel-lounge-night",
+    "slugline": "INT. OLD HOTEL - LOUNGE ENTRANCE - NIGHT",
+    "view": "from the armchairs to the brass and glass street doors, the rainy night outside",
+    "scenes": [
+      "nw_s66"
+    ],
+    "sources": [
+      "public/film/img/festival/s66/492-shaking-the-rain-lipstick.jpg"
+    ],
+    "prompt": "Nano Banana 3 edit (gemini-nano-banana-3, 1K 16:9), 24 Dec 2026, 305 credits: Edit this film still of the entrance of a hotel lounge bar on a rainy night. Take out all the people and what they carry, so that the place is completely empty: the blonde woman in the red dress with her bag, her umbrella and the falling drops of water, the man in the dark suit in the armchair on the left, and the dark-haired woman in the armchair behind him. Take the two whisky glasses off the table behind him too.\n\nWhere they were, show what is behind them: the empty green leather armchairs with their seats and backs, the dark wooden panel and the brass door frame, the brass and glass street doors with the rainy night behind them, the dark door mat and the beige carpet.\n\nKeep everything else exactly as it is: the same camera position, framing, perspective, the table lamps, the floor lamp, the small candle glass and the ashtray on the table in the foreground, the plant, the walls, the light and the colours. Nobody is in the picture. Photorealistic, a still from a feature film. No text, no logos."
+  },
+  {
+    "file": "vera-apartment-night/machine-side.jpg",
+    "place": "vera-apartment-night",
+    "slugline": "INT. VERA'S APARTMENT - NIGHT",
+    "view": "the far right corner: the end of the bed, the low table by the window, the old television and the answering machine, its light on",
+    "scenes": [
+      "nw_s76_maras_message",
+      "nw_song_bad-guy_51 to _55"
+    ],
+    "sources": [
+      "public/film/img/s76/318-maras-voice.jpg"
+    ],
+    "prompt": "Nano Banana 3 edit, 23 Dec 2026, 611 credits; what it shows is in README.md"
+  },
+  {
+    "file": "vera-apartment-night/machine-side-light-out.jpg",
+    "place": "vera-apartment-night",
+    "slugline": "INT. VERA'S APARTMENT - NIGHT",
+    "view": "machine-side.jpg with the machine's red light out",
+    "scenes": [
+      "nw_song_bad-guy_51 to _55"
+    ],
+    "sources": [
+      "public/film/img/sets/vera-apartment-night/machine-side.jpg"
+    ],
+    "prompt": "Painted out by hand, 23 Dec 2026, no credits"
+  },
+  {
+    "file": "vera-mother-kitchen-day/kitchen-empty.jpg",
+    "place": "vera-mother-kitchen-day",
+    "slugline": "INT. VERA'S MOTHER'S KITCHEN - DAY",
+    "view": "the bright kitchen in America, empty",
+    "scenes": [
+      "nw_song_bad-guy_52"
+    ],
+    "sources": [
+      "public/film/img/vera_run_new/76-05-vera-honey.jpg"
+    ],
+    "prompt": "Nano Banana 3 edit, 23 Dec 2026; what it shows is in README.md"
   }
 ]

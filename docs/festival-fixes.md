@@ -33,7 +33,7 @@ How the letter, the room's window and these takes were fixed: `docs/archive/fest
 - **The scene's reference:** `public/film/img/festival/s66/492-shaking-the-rain-lipstick.jpg` (she walks in, the seated couple watch). The others are in `festival/s65`, `s66` and `s72`, all ending `-lipstick`.
 - The phone clip (`lipsync-vera-the-call-from-ishida-2.mp4`) has the lipstick painted on, frame by frame. Its old version is in git history.
 - Not matched yet: the dress straps are wide in the hotel stills and the phone clip, thin in the entrance picture and the later takes.
-- **Her dress is soaked the moment she leaves the hotel** (the user). She is dry in `bad-guy-hotel-6.mp4` (55:18) and already soaked in `bad-guy-run-a1-1.mp4` (55:23, `nw_song_b6`, 4.8 s). Fix with a HappyWan Edit of that one shot, about 5,800 credits: dry dress and hair as she steps out, and the rain darkens them while she stands and starts to run.
+- **Her dress was soaked the moment she left the hotel** (55:22, `nw_song_b6`): done on 24 Dec 2026 with no new take. The shine of the water is taken off her dress and hair (`bad-guy-run-a1-1-dry.mp4`); the HappyWan Edit had failed. If the user wants her bone dry, a new 5 s take is about 3,000 credits.
 
 **The inn raid (39:12-40:44, 36 stills in `public/film/img/festival/inn-raid/`, numbered in film order).**
 - **Three black cars, three men, and Jack sees two of them** (at 41:23 he says "Two that I saw. Masks."). The leader and one man go in by the front. The third waits outside, comes round to the back step and fires at Jack crossing the mud. All three stand at the broken gate at the end. The words of `nw_b789` and `nw_cut_inn-raid_b2` say three cars and two men; the scenes' titles in the editor still say four.
@@ -44,7 +44,9 @@ How the letter, the room's window and these takes were fixed: `docs/archive/fest
 - **Masks elsewhere:** scene 2's men wear balaclavas, scene 1's are hooded, the Hive raid's (69:55) only cover the lower face. Decide on one look when those scenes are filmed.
 
 **The family photo is one print.** `public/film/img/festival/props/vera-family-photo-print.jpg`: her father in a grey suit holds both girls' hands under the noodle shop's sign, Mara small in pink on the left, Vera in beige on the right. Give it to every take that shows the photo out of its frame. It now shows in scene 10 (`lipsync-vera-and-jack-thats-us.mp4`, its first 49 frames; the old version is in git history), at 43:56 and at 44:13.
-- Once she has taken it out, **the frame at home must be empty or gone**. It still holds a photo at 50:24 and in the later apartment pictures (58:43, 58:59, 60:53, 61:01, 61:08, 61:36, 62:37).
+- Once she has taken it out, **the frame at home must be empty or gone**. It still holds a photo at 50:24 and in the later apartment pictures (60:53, 61:01, 61:08, 61:36, 62:37). The takes of 58:43 to 59:40 show no photo.
+
+**Vera at home (58:43 to 59:40) is video since 24 Dec 2026:** `takes/plans-and-sketches/vera-home-prompts.md`. MOM is only on the lit screen of her phone: the back is plain (the user: "one problem with phone it says mom on the back", of still `s76/315`).
 
 **What the rest costs** (HappyWan, 720p, about 606 credits a second): every still left in the film, without the credits and title cards, is about 47 minutes, so **about 1.7 million credits**, or 1.95 million with 15% for remakes. The shots with speech are 27 of those minutes, about 1 million. The raid's stills are about 57,000, scene 10's about 44,000, scene 27's about 71,000 and the hotel arrival about 13,000.
 
