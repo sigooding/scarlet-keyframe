@@ -17,6 +17,7 @@ To make the missing ones, `docs/agent-prompt-empty-sets-and-cast.md` is the brie
 
 - `nw_mother/home-sheet.jpg`, `home-head.jpg` — Vera and Mara's mother at home in America: oatmeal cardigan, white blouse, grey trousers, hair loosely pinned up, pearl studs, gold band on her left hand (the call at 59:23; from `service_new/style-sheets/vera-mother.jpg`, 23 Dec 2026, Nano Banana 3, 458 credits)
 - `hotel_bartender/sheet.jpg` — the hotel lounge's barman: white shawl-collar dinner jacket, black bow tie, short brown hair, in his forties; close-up and full length (s66, the Bad Guy song's hotel shots; 24 Dec 2026)
+- `hotel_couple/seated.jpg` — the couple in the lounge who look up when Vera walks in: a man in a dark suit with a whisky, a woman with short black hair (cropped from the user's pick, `festival/s66/492`)
 - `nw_mrs_noda/apron-head.jpg` — Mrs. Noda, the inn's owner: dark green work jacket, grey top, beige apron, grey hair in a low bun (s32, s33, s37, the inn raid); full-length not made
 
 Turned-down pictures are in `rejected/`. Missing looks (Vera home sweater, chairman bun, rooftop fleece; Kaneko, Harada, Kurose; Mr. Noda, seen only from behind or asleep; all other minor cast) are still to make.
