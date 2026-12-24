@@ -4519,7 +4519,7 @@
   "nw_b148": "/film/video/festival/lipsync-ishida-and-vera-when-did-you-last-see-her-3.mp4",
   "nw_b149": "/film/video/festival/lipsync-ishida-and-vera-when-did-you-last-see-her-4.mp4",
   "nw_b176": "/film/video/festival/s6-rain-on-the-frosted-window.mp4",
-  "nw_song_b6": "/film/video/festival/bad-guy-run-a1-1.mp4",
+  "nw_song_b6": "/film/video/festival/bad-guy-run-a1-1-dry.mp4",
   "nw_song_b8": "/film/video/festival/bad-guy-run-a1-3.mp4",
   "nw_song_b9": "/film/video/festival/bad-guy-run-a1-4.mp4",
   "nw_song_b10": "/film/video/festival/bad-guy-run-a1-5.mp4",
@@ -4557,7 +4557,15 @@
   "nw_song_b28": "/film/video/festival/bad-guy-knees-1.mp4",
   "nw_song_b29": "/film/video/festival/bad-guy-knees-2.mp4",
   "nw_song_b30": "/film/video/festival/bad-guy-knees-3.mp4",
-  "nw_song_b32": "/film/video/festival/bad-guy-knees-5.mp4"
+  "nw_song_b32": "/film/video/festival/bad-guy-knees-5.mp4",
+  "nw_b1697": "/film/video/festival/home-message-1.mp4",
+  "nw_b1698": "/film/video/festival/home-message-2.mp4",
+  "nw_b1701": "/film/video/festival/home-message-3.mp4",
+  "nw_song_b43": "/film/video/festival/lipsync-mother-vera-honey-1.mp4",
+  "nw_b1273": "/film/video/festival/lipsync-mother-vera-honey-2.mp4",
+  "nw_b1275": "/film/video/festival/lipsync-mother-vera-honey-3.mp4",
+  "nw_song_b44": "/film/video/festival/lipsync-mother-vera-honey-4.mp4",
+  "nw_song_b45": "/film/video/festival/lipsync-mother-vera-honey-5.mp4"
  },
  "sfx": [
   {
@@ -4712,14 +4720,15 @@
   {
    "id": "fc_sfx_16",
    "lane": "sfx",
-   "src": "/film/sfx/phone-vibrate.mp3",
+   "src": "/film/sfx/ringback-tone.mp3",
    "anchorId": "nw_song_b43",
-   "gain": 0.25,
-   "fileMs": 2508,
-   "offsetMs": 0,
-   "fadeInMs": 0,
-   "fadeOutMs": 0,
-   "loop": false
+   "gain": 0.06,
+   "fileMs": 6000,
+   "offsetMs": 2600,
+   "fadeInMs": 20,
+   "fadeOutMs": 120,
+   "loop": false,
+   "maxMs": 1750
   },
   {
    "id": "fc_sfx_17",
@@ -5033,6 +5042,54 @@
    "offsetMs": 0,
    "fadeInMs": 460,
    "fadeOutMs": 1000,
+   "loop": false
+  },
+  {
+   "id": "fc_sfx_42",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/home-message-own-sound.mp3",
+   "anchorId": "nw_b1697",
+   "gain": 1,
+   "fileMs": 36120,
+   "offsetMs": 0,
+   "fadeInMs": 20,
+   "fadeOutMs": 300,
+   "loop": false
+  },
+  {
+   "id": "fc_sfx_43",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/home-mother-call-own-sound.mp3",
+   "anchorId": "nw_song_b43",
+   "gain": 1,
+   "fileMs": 21528,
+   "offsetMs": 0,
+   "fadeInMs": 20,
+   "fadeOutMs": 400,
+   "loop": false
+  },
+  {
+   "id": "fc_sfx_44",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/lighter-lid-shut.mp3",
+   "anchorId": "nw_song_b44",
+   "gain": 0.3,
+   "fileMs": 500,
+   "offsetMs": 1130,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
+  },
+  {
+   "id": "fc_sfx_45",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/lighter-lid-open.mp3",
+   "anchorId": "nw_song_b44",
+   "gain": 0.3,
+   "fileMs": 500,
+   "offsetMs": 2170,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
    "loop": false
   }
  ],
@@ -5430,7 +5487,8 @@
    "anchorId": "nw_b1697",
    "offsetMs": -600,
    "fadeInMs": 600,
-   "durationMs": 55391.667
+   "durationMs": 36322,
+   "fadeOutMs": 900
   },
   "ac_vox_590": {
    "offsetMs": 300
@@ -5471,6 +5529,38 @@
   "ac_vox_307": {
    "src": "/film/voice/s25/181-kaneko-softly-eat.mp3",
    "durationMs": 768
+  },
+  "ac_vox_773": {
+   "offsetMs": 1428
+  },
+  "ac_vox_774": {
+   "offsetMs": 5960
+  },
+  "ac_vox_775": {
+   "offsetMs": 200
+  },
+  "ac_vox_776": {
+   "offsetMs": 7758
+  },
+  "ac_vox_777": {
+   "offsetMs": 16401
+  },
+  "ac_sfx_mara_stop": {
+   "offsetMs": 18235
+  },
+  "ac_vox_601": {
+   "offsetMs": 447
+  },
+  "ac_vox_602": {
+   "offsetMs": 60,
+   "src": "/film/voice/s76/315-mother-calling-out-vera-phone.mp3"
+  },
+  "ac_sfx_603": {
+   "offsetMs": -727,
+   "gain": 0.35
+  },
+  "ac_mus_771": {
+   "durationMs": 267897
   }
  },
  "voiceGainDb": {
@@ -8110,6 +8200,36 @@
    "shot": "nw_b37",
    "lines": []
   },
+  "/film/video/festival/lipsync-mother-vera-honey-1.mp4": {
+   "shot": "nw_song_b43",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-mother-vera-honey-2.mp4": {
+   "shot": "nw_b1273",
+   "lines": [
+    {
+     "voice": "/film/voice/s76/315-mother-warmly-vera-honey.mp3",
+     "atMs": 447
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mother-vera-honey-3.mp4": {
+   "shot": "nw_b1275",
+   "lines": [
+    {
+     "voice": "/film/voice/s76/315-mother-calling-out-vera-phone.mp3",
+     "atMs": 60
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mother-vera-honey-4.mp4": {
+   "shot": "nw_song_b44",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-mother-vera-honey-5.mp4": {
+   "shot": "nw_song_b45",
+   "lines": []
+  },
   "/film/video/festival/lipsync-mrs-noda-my-husband.mp4": {
    "shot": "nw_b818",
    "lines": [
@@ -9871,6 +9991,99 @@
   },
   "nw_cut_inn-raid_b2": {
    "text": "Three black cars. Two masked men."
+  },
+  "nw_b1698": {
+   "captions": [
+    {
+     "text": "Vera? It’s me. I would have called earlier, but it wasn’t safe.",
+     "inFrame": 36,
+     "outFrame": 134,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "I went to find answers about Dad. I needed them.",
+     "inFrame": 144,
+     "outFrame": 229,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "I thought maybe we both did.",
+     "inFrame": 240,
+     "outFrame": 290,
+     "speaker": "MARA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b1701": {
+   "captions": [
+    {
+     "text": "The man who wrote to you was telling the truth.",
+     "inFrame": 5,
+     "outFrame": 66,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "Your detective found Dad’s papers.",
+     "inFrame": 78,
+     "outFrame": 129,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "Dad didn’t kill himself.",
+     "inFrame": 134,
+     "outFrame": 178,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "It’s nearly over. Jack’s taking me somewhere safe tonight.",
+     "inFrame": 187,
+     "outFrame": 279,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "And after that I’m coming home. We can work out the rest together.",
+     "inFrame": 290,
+     "outFrame": 386,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "Vera… I’m sor—",
+     "inFrame": 395,
+     "outFrame": 440,
+     "speaker": "MARA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b1273": {
+   "captions": [
+    {
+     "text": "Vera? Honey?",
+     "inFrame": 11,
+     "outFrame": 56,
+     "speaker": "MOTHER",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b1275": {
+   "captions": [
+    {
+     "text": "Vera?",
+     "inFrame": 3,
+     "outFrame": 32,
+     "speaker": "MOTHER",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
@@ -9965,7 +10178,15 @@
   "nw_song_b29": 116,
   "nw_song_b30": 118,
   "nw_song_b32": 124,
-  "nw_song_b33": 122
+  "nw_song_b33": 122,
+  "nw_b1697": 94,
+  "nw_b1698": 291,
+  "nw_b1701": 481,
+  "nw_song_b43": 125,
+  "nw_b1273": 86,
+  "nw_b1275": 82,
+  "nw_song_b44": 87,
+  "nw_song_b45": 125
  },
  "lCuts": [
   "ac_vox_55",
@@ -10013,6 +10234,8 @@
   "nw_b1240": 78,
   "nw_b1241": 102,
   "nw_b127": 91,
+  "nw_b1273": 86,
+  "nw_b1275": 82,
   "nw_b128": 111,
   "nw_b129": 158,
   "nw_b129~fc1": 195,
@@ -10065,7 +10288,10 @@
   "nw_b1675": 157,
   "nw_b168": 481,
   "nw_b1687": 304,
+  "nw_b1697": 94,
+  "nw_b1698": 291,
   "nw_b17": 72,
+  "nw_b1701": 481,
   "nw_b1706": 177,
   "nw_b1706~fc1": 60,
   "nw_b1706~fc2": 119,
@@ -10283,6 +10509,9 @@
   "nw_song_b40": 116,
   "nw_song_b41": 120,
   "nw_song_b42": 124,
+  "nw_song_b43": 125,
+  "nw_song_b44": 87,
+  "nw_song_b45": 125,
   "nw_song_b5": 120,
   "nw_song_b6": 115,
   "nw_song_b7": 121,

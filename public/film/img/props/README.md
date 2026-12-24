@@ -1,0 +1,12 @@
+# Props seen close
+
+One picture for each thing a camera reads: send it with the take, so it always looks the same.
+
+- `answering-machine.jpg` — Vera's answering machine at home: cream plastic, a black window (AUTOMATIC ANSWERING SYSTEM, MICROCASSETTE), a small red light at the window's left end, the keys PLAY, STOP, REW and FF from left to right (from still `s76/1698`, 23 Dec 2026)
+- `steel-lighter.jpg` — Jack's old steel lighter, which Vera keeps: closed, and open without a flame (from `s65/490` and `vera_run_new/76-07`, 23 Dec 2026)
+- `vera-phone-mom.jpg` — the screen of Vera's phone on MOM's contact, drawn, no credits. The back of the phone is plain: MOM is never printed on it, as it was in still `s76/315` (the user, 23 Dec 2026)
+- `mara-passport-photo.jpg` — Mara's passport photo (scene 6)
+- `daniel-voss-clipping.jpg`, `daniel-voss-notebook-cover.jpg` — their father's newspaper cutting and notebook
+- `jack-investigations-card.jpg` — Jack's business card
+- `sakai-altar-portrait.jpg`, `sakai-letter.jpg` — the portrait on Sakai's altar, and his letter
+- `shiohama-cassette-label.jpg`, `service-road-852.jpg`, `kaneko-sign-board.jpg`, `locker-room-sign.jpg` — a cassette's label and three signs

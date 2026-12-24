@@ -45,7 +45,8 @@ The method is HappyWan's own guide (the `happywan-pe-en` skill; the user: "only 
 - **A phone call cuts to both ends:** both rooms and both heads, each speaker on their own lines.
 - **Pace:** "natural, real-time speed", and a pace for each walk. "Walks fast" and "hurries" became a rush and a jog; "barely" became nothing.
 - **Gestures** plainly, with their time: "at 9.5 s he turns his head slowly to his left, then to his right, once: no". A refusal too: "his hands stay in his coat pockets".
-- **Props:** who holds each, from which shot on. A prop that arrives must arrive on screen.
+- **Props:** who holds each, from which shot on. A prop that arrives must arrive on screen. The light in a prop's picture carries into the take, so match it to the room first.
+- **Feet:** one shoe on, one bare? Say which in every shot where feet show, as "the foot nearer the camera", not left or right.
 - **No over-the-shoulder shot,** and never one person's back and face in the same frame: it drew two Jacks.
 - **Guns:** in plain, honest words (a scene from a film, actors with prop guns, nobody hurt, no blood). A raised or fired gun is often blocked: cut away to a face or the rain on the sound of it. Don't disguise words to get past a filter; if it refuses, tell the user.
 - **Masks:** a picture, and the mask named for each man in every shot.
@@ -72,7 +73,8 @@ The method is HappyWan's own guide (the `happywan-pe-en` skill; the user: "only 
 Both bill the source clip as well as the output, default to 1080p (set 720p) and need `estimate_only` first.
 - **Extend** (`happy-wan-extend-video`), for the second part of a long take: the source goes to `reference_videos`; send only its last 2.5 s or so (2 s is the least), from its last cut. `duration_secs` is the new part. Face, clothes, place and light carry on. It takes no pictures and no track, so it is best without dialogue. It gives 16 frames a second, so motion steps slightly.
 - **Edit** (`happy-wan-edit-video`), for a wrong prop, face, colour or mask, before any remake: cut out only the stretch that's wrong (2 s or more, on its cuts) and wire it to `video`; write `@Video1` as plain text (video parts are refused); the right pictures go to `reference_images`. Name the change first, then everything that stays. About 1,212 credits a second (5 s = 6,009). It can come back 2 frames short, so install it on its own frames, and check it like a new take.
-- **A flat prop** (a photo, a card) can be put right with no credits: `takes/plans-and-sketches/s6-b141-passport-composite/`.
+- **Edit doesn't dry** wet cloth or hair (6,059 credits lost).
+- **Before a remake, try these:** an action that comes too early: re-cut the take's own shots around it. A small mistake in a slow shot: one Nano Banana 3 picture of a crop (305 credits), tracked over the frames (`takes/plans-and-sketches/fix-scripts/`). A flat prop (a photo, a card): `takes/plans-and-sketches/s6-b141-passport-composite/`, no credits.
 - Never mix a take with an older clip of the same exchange: clothes, set and light change at the cut.
 
 ## 3D guide video

@@ -1,0 +1,8 @@
+# Fixes made without a new take (24 Dec 2026)
+
+Kept as worked examples. Their paths point at the session's scratch folder, so change those first.
+
+- `dress-matte.py`, `dress-matte_run.py`: the wet glare taken off Vera's dress and hair as she leaves the hotel (55:22).
+- `home-fix_takeA.py`, `home-teal.py`: two bare feet put into shadow, and a shot that was too blue turned back.
+- `home-reg_feet.py`, `home-track_feet.py`, `home-feet_mask.py`, `home-patch_feet.py`: the shoe moved to the right foot. One frame's feet are cropped (`home-takeC-feet-440.jpg`), corrected by Nano Banana 3 (`home-takeC-feet-440-fixed.jpg`, 305 credits), then tracked over the shot's 125 frames. For a small mistake in a slow, steady shot.
+- `home-home_sound.py`: the takes' own sound joined in the film's order. Two takes in one room had the same room tone 8 dB apart, so they are matched by level alone.
