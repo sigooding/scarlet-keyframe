@@ -8,7 +8,11 @@
 
 Every sound is one the film already has. The starter is the grinding part of engine-cough-die.mp3, made longer and a
 little tired. Times are seconds on the sound's own clock: key1=from-to, cough, glass, key2=from-to, catch (the engine
-fires), end (the cut to the next shot: the rain stops there), away (the engine has faded out). No credits.
+fires), end (the cut to the next shot: the rain stops there), away (the engine has faded out), words=from-to (the
+starter gives way to his line there). No credits.
+
+In the film (26 Dec 2026):  python3 take-7-track.py public/film/sfx/festival/raid-truck.mp3 --film key1=0.5-2.45 \
+    cough=2.5 glass=3.333 key2=4.2-7.35 words=5.4-7.25 catch=7.35 end=9.917 away=15.125
 """
 import subprocess, sys
 from pathlib import Path
@@ -58,8 +62,12 @@ put(fades(rain, *ends), 0, -3); put(fades(roof, *ends), 0, 5)                   
 put(starter(T["key1"][1] - T["key1"][0], .95, .84), T["key1"][0])                      # he turns the key; the starter grinds and sags
 put(fades(ENGINE[int(.04 * SR): int(.62 * SR)], .005, .2), T["cough"], 1)              # one cough, and it dies
 put(fades(ENGINE[int(2.05 * SR):], .01, .3), T["cough"] + .28)
-put(read("sfx/windscreen-crack.mp3"), T["glass"], 3)                                   # the round through the windscreen
-put(starter(T["key2"][1] - T["key2"][0], .88, 1.02), T["key2"][0], -4)                 # the key again; this time it picks up
+put(read("sfx/windscreen-crack.mp3"), T["glass"], 9 if FILM else 3)                                   # the round through the windscreen
+again = starter(T["key2"][1] - T["key2"][0], .88, 1.02)                                # the key again; this time it picks up
+if "words" in T:
+    a, b = (w - T["key2"][0] for w in T["words"]); s = np.arange(len(again)) / SR
+    again *= 10 ** (np.interp(s, [a - .12, a, b, b + .08], [0, -4, -4, 0]) / 20)
+put(again, T["key2"][0], -4)
 if not FILM: put(read("voice/s48/216-jack-come-on-come-on.mp3"), 5.95, 4)              # "Come on." 6.62-7.27 s, "Come on." 7.75-8.47 s
 fires = read("sfx/car-engine-start.mp3")[int(1.45 * SR):]                              # it catches and roars
 if FILM:                                                                               # and carries on under the gate and away down the track

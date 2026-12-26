@@ -31,6 +31,7 @@ npx vite-node $W/shot-voice-track.ts <first beat> <speaker[+speaker]> <out.mp3> 
 1. **Look:** `python3 $F/review.py <take> <sheet.jpg> <seconds>...`. Rooms against the empty sets, each face enlarged against its cast picture, people, props, sides, rain. `python3 $F/cuts.py <take> <expected s>...` gives each cut's frame. Look at the first two frames too: one take opened on a flash of a reference picture.
 2. **Lips, shot by shot:** `<venv>/bin/python -I $W/lips_by_shot.py <face_landmarker.task> <take> <cut>...`. The setup is in `$W/mouth_check.py`'s header.
    - "Unclear", or "early" before a line, is often just parted lips: look with `--show A-B`.
+   - When it says "late" or "early", find the true offset on the frames where the lips are shut: they match an m, b or p in the voice.
    - It follows the biggest face. In a two-shot, crop and enlarge each face to measure it.
    - It can't tell whose voice it hears. Where someone speaks off screen, check that the face on screen stays shut.
 3. **Sound against the track:** `python3 $W/sync_check.py <take> <track.mp3> [--range 1.5]`. 0 ms in every window is in step.
@@ -77,6 +78,7 @@ The user likes it where it's good ("keep the sounds in the video as they are rea
 - **The whole take:** its sound at -24 LUFS as an `sfx` on its first shot, with the film's effects and rain under it in `removeClips`. The song stays.
 - **A take with lines:** `scripts/festival/take_sound.py` (its header says how) splits it into a bed and its lines. Each line goes into the film's own voice clip (`clipPatches`), so the subtitle and the sync guard stay.
 - **One sound** (the tea cup, `fc_sfx_35`): cut a short piece with small fades into `public/film/sfx/festival/`, and add it as an `sfx` with `offsetMs` from the shot's start.
+- **A sound the song would cover** (the truck's starter): measure both, then lower the song between two shots with `musicDips` in `festival-cut.json`.
 
 ## When something is off
 
