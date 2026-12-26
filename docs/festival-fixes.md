@@ -22,6 +22,7 @@ The ElevenLabs connector would not show the credit balance (Dec 2026: "This conn
 - **Mara's new line in scene 20 (`nw_b526`):** "Keep it." comes out whispered, then "Give it to her when it's over." is spoken. If the user wants it all spoken, re-record it (about 70 credits). The line is in the Festival Cut only, not yet in the screenplay and boards in PlayFrame.
 - **Scene 6, take 2a's two-shots:** Ishida listens with his lips softly parted.
 - **Scene 69 (`nw_b1109`, `nw_b1112`),** Jack and Mara walking through the Hive: the test take was left out because its last shot moves to a wet street and they stop walking. A redo needs a character picture set in the passage. The raw take is `takes/minimax-route-2-tests/A-s69-hive-passage.mp4`.
+- **Mara's hair clip has one look:** the flat red enamel songbird in `public/film/img/props/red-bird-clip.jpg`. In `nw_b213` (scene 9, Vera and Okada, `lipsync-vera-and-okada-the-hair-clip.mp4`) it is a plain orange plastic bird in her moving fingers; send the picture if that clip is ever remade. The photographs on Jack's desk (`nw_b251`) had a wrong one too: corrected on 26 Dec 2026 without a new take (`takes/plans-and-sketches/fix-scripts/office-red-bird.py`).
 
 How the letter, the room's window and these takes were fixed: `docs/archive/festival-fixes-done-2026-12-23.md`.
 
