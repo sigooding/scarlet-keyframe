@@ -24,6 +24,8 @@
 // --map shows a picture for the user that is never sent to the model (grey): the set's 3D plan or a render of the shot's
 // camera from the 3D world map (scripts/festival/greybox/, the user, 21 Dec 2026: "created 3d world map of the movie for
 // references"). A --map, --ref or --alt-ref picture can also be a file in the repo, e.g. takes/greybox-guides/x.jpg.
+// "make:" before a reference says it doesn't exist yet and will be made from that picture (an empty room from a shot of
+// it, a character sheet from a still): its card is dimmed and says so, e.g. --alt-ref "make:/film/img/.../x.jpg::the bath, empty".
 // --not-sent marks a take shot whose own picture route 1 leaves out (fewer references, or a board that's wrong): its
 // card is dimmed and says why, e.g. --not-sent "nw_b1640::her face is hidden; the bend is described in words".
 import { execFileSync } from "node:child_process";
@@ -130,6 +132,7 @@ const takeEnd = starts[indices[indices.length - 1]] + playedFrames(frames[indice
 type Card = {
   id: string; scene: string; startF: number; frames: number; picture: string; now: string[]; lines: string[]; board: string;
   role: "take" | "before" | "after" | "ref" | "alt" | "map"; samePicture?: boolean; cuts: string[]; job?: string;
+  toMake?: boolean;
 };
 const cards: Card[] = [];
 const pictureOf = (f: any) => String(f?.picture ?? f?.beat?.background ?? "");
@@ -198,8 +201,10 @@ const takePictures = new Set(cards.filter((c) => c.role === "take").map((c) => c
 // a neighbour that already plays a clip of that picture can't freeze; one that shows it as a still can
 for (const c of cards) if (c.role !== "take" && c.picture && takePictures.has(c.picture) && c.now.some((n) => n.includes(": still "))) c.samePicture = true;
 const refCard = (spec: string, role: "ref" | "alt" | "map"): Card => {
-  const [picture, job = ""] = spec.split("::");
-  return { id: picture.split("/").pop() ?? picture, scene: "reference", startF: -1, frames: 0, picture, now: [], lines: [], board: "", role, cuts: [], job };
+  const [named, job = ""] = spec.split("::");
+  const toMake = named.startsWith("make:");
+  const picture = toMake ? named.slice(5) : named;
+  return { id: toMake ? "to be made" : picture.split("/").pop() ?? picture, scene: "reference", startF: -1, frames: 0, picture, now: [], lines: [], board: "", role, cuts: [], job, toMake };
 };
 for (const ref of flag("--ref")) cards.push(refCard(ref, "ref"));
 for (const ref of flag("--alt-ref")) cards.push(refCard(ref, "alt"));
@@ -230,13 +235,13 @@ header{padding:18px 22px 6px} h1{margin:0 0 6px;font-size:24px;color:#fff} .plan
 .before .role,.after .role{color:#aaa} .ref .role{color:#7fb0ff} .alt .role{color:#7fe0a0} .map .role{color:#c8c8c8} .small{color:#999;font-size:13px} .line{margin-top:4px;color:#f2e7cf}
 .job{margin-top:4px;color:#e8e8e8;font-weight:bold} .sends{margin-top:6px;color:#fff}
 .board{margin-top:4px;color:#b9b2a2;font-style:italic} .same{margin-top:6px;color:#ff7a6a;font-weight:bold}
-.card.unsent{border-style:dashed;border-color:#8a6a30} .card.unsent img{opacity:.45} .unsent-note{margin-top:6px;color:#e0a030;font-weight:bold}
+.card.unsent{border-style:dashed;border-color:#8a6a30} .card.make{border-style:dashed} .card.unsent img,.card.make img{opacity:.45} .unsent-note{margin-top:6px;color:#e0a030;font-weight:bold}
 </style><header><h1>${esc(title)}</h1>${flag("--plan").map((p) => `<div class="plan">${esc(p)}</div>`).join("")}
 <div class="sends">${esc(sendsAll)}</div>
 <div class="meta">Take: ${filmClock(takeStart)} to ${filmClock(takeEnd)} on the Festival Cut's clock, ${seconds(takeEnd - takeStart)}. Orange: the take's shots. Dimmed: the shots either side. Times are from the take's start.</div></header>
 <div class="grid">${cards.map((c) => {
   const s = src(c.picture);
-  return `<div class="card ${c.role}${unsent(c) ? " unsent" : ""}">${s ? `<img src="${s}">` : `<div class="noimg">${esc(c.picture || "no picture")}</div>`}<div class="body">
+  return `<div class="card ${c.role}${unsent(c) ? " unsent" : ""}${c.toMake ? " make" : ""}">${s ? `<img src="${s}">` : `<div class="noimg">${esc(c.picture || "no picture")}</div>`}<div class="body">
 <span class="role">${roleLabel(c.role)}</span><span class="id">${esc(c.id)}</span>
 ${c.startF >= 0 ? `<div class="small">${esc(c.scene)} · at ${filmClock(c.startF)} · ${seconds(c.frames)} · picture ${esc(c.picture.split("/").pop() ?? "")}</div>` : `<div class="small">${esc(c.picture)}</div>`}
 ${c.now.map((n) => `<div class="small">now ${esc(n)}</div>`).join("")}
@@ -245,6 +250,7 @@ ${c.job ? `<div class="job">${esc(c.job)}</div>` : ""}
 ${c.board ? `<div class="board">board: ${esc(c.board)}</div>` : ""}
 ${c.cuts.map((t) => `<div class="board">${esc(t)}</div>`).join("")}
 ${unsent(c) ? `<div class="unsent-note">Not sent to the model${notSent.get(c.id) ? `: ${esc(notSent.get(c.id) ?? "")}` : ""}</div>` : ""}
+${c.toMake ? `<div class="unsent-note">Not made yet: this is the picture it will be made from</div>` : ""}
 ${c.samePicture ? `<div class="same">Same picture as the take: a still of it here would freeze the actor at the cut.</div>` : ""}</div></div>`;
 }).join("")}</div>`;
 

@@ -283,6 +283,7 @@ MiniMax H3 takes sent to the user for review in December 2026, still waiting for
 |---|---:|---:|---|---|---|---|
 | [`1-s44-b818-mrs-noda.mp4`](minimax-batch-5/1-s44-b818-mrs-noda.mp4) | 9.4 s | 12.1 MB | 1344×768 | yes | not found in the film |  |
 | [`2-raid-b847-jack-truck.mp4`](minimax-batch-5/2-raid-b847-jack-truck.mp4) | 10.1 s | 17.2 MB | 1344×768 | yes | not found in the film |  |
+| [`2-raid-b847-jack-truck-no-cars.mp4`](minimax-batch-5/2-raid-b847-jack-truck-no-cars.mp4) | 10.1 s | 14.9 MB | 1344×768 | yes | the same clip with the two cars behind him painted out (26 Dec 2026: ours are parked at the front). In the raid's plan for `b30` to `b33`, once the user says yes | |
 | [`3-song-b1226-you-knew.mp4`](minimax-batch-5/3-song-b1226-you-knew.mp4) | 5.2 s | 7.0 MB | 1344×768 | yes | not found in the film |  |
 | [`4-song-b1237-waiting.mp4`](minimax-batch-5/4-song-b1237-waiting.mp4) | 14.4 s | 19.4 MB | 1344×768 | yes | not found in the film |  |
 | [`5-s82a-b1412-ill-go.mp4`](minimax-batch-5/5-s82a-b1412-ill-go.mp4) | 11.5 s | 11.0 MB | 1344×768 | yes | not found in the film |  |
@@ -816,7 +817,7 @@ Short test renders.
 
 Plans, stylesheets and take sheets kept so later takes start from them (the user, 15 Dec 2026: "keep all sketches plans and 3d layouts to speedup future use"). Take sheets come from `scripts/festival/take-sheet.ts`; the 3D layouts live in `scripts/festival/greybox/`, their renders in `greybox-guides/`; empty-set plans in `public/film/img/sets/<place>/`.
 
-- `inn-raid/`: the raid's 36 stills (23 Dec 2026), which stand in until it is filmed. `prompt-A` to `-D.txt` and `sheet-A-raw` to `-D-raw.jpg`: the four picture sheets, nine shots each, 4K; `places-and-people-A` to `-D.jpg`: the 3D views with who stands where; `jack-fix.jpg`, `jack-face-reference.jpg`, `jack-faces-raw.jpg` and `prompt-jack-faces.txt`: the sheet that put Jack's own face back in the small shots. The finished stills are in `public/film/img/festival/inn-raid/`.
+- `inn-raid/`: the raid's 36 stills (23 Dec 2026), which stand in until it is filmed. `prompt-A` to `-D.txt` and `sheet-A-raw` to `-D-raw.jpg`: the four picture sheets, nine shots each, 4K; `places-and-people-A` to `-D.jpg`: the 3D views with who stands where; `jack-fix.jpg`, `jack-face-reference.jpg`, `jack-faces-raw.jpg` and `prompt-jack-faces.txt`: the sheet that put Jack's own face back in the small shots. The finished stills are in `public/film/img/festival/inn-raid/`. **The plan for filming it** (26 Dec 2026): `plan.md`, with `plan-1.jpg` and `plan-2.jpg` (all 39 shots, made by `plan-page.py`) and `take-2-sheet.jpg`.
 - `hotel-entrance-prompt.txt`, `hotel-faces.jpg`, `hotel-faces-2.jpg`, `vera-face-reference.jpg`, `hotel-lipstick/faces-raw.jpg`: Vera's lipstick and face in the hotel's stills (23 Dec 2026).
 - `s1-backstreet-stylesheet.jpg`: scene 1's stylesheet: the labelled plan of the lane (north up, cameras C1–C4, the rules of left and right), the aerial map, north and south views, Mara and Sakai.
 - `s1-boards.jpg`: scene 1's boards in order, before the redo.
