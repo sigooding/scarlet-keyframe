@@ -49,7 +49,7 @@ The method is HappyWan's own guide (the `happywan-pe-en` skill; the user: "only 
 - **Feet:** one shoe on, one bare? Say which in every shot where feet show, as "the foot nearer the camera", not left or right.
 - **No over-the-shoulder shot,** and never one person's back and face in the same frame: it drew two Jacks.
 - **Guns:** in plain, honest words (a scene from a film, actors with prop guns, nobody hurt, no blood). A raised or fired gun is often blocked: cut away to a face or the rain on the sound of it. A picture of a man holding one was blocked at upload (26 Dec 2026): send his costume with empty hands and name the prop gun in words. Don't disguise words or files to get past a filter; if it refuses, tell the user.
-- **Masks:** a picture, and the mask named for each man in every shot.
+- **Masks:** a picture, and the mask named for each man in every shot. With both they held through five shots (`takes/happywan-inn/raid-take-2-lobby-12s.mp4`). Say "no hole at the mouth" as well: it cut a tiny one.
 - **Exclusions say what stays:** "No music. Keep the rain and her heels." Words on screen are named separately.
 - **Several pictures of one person** are bound together: "all four show one woman".
 
