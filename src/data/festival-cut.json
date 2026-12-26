@@ -7230,6 +7230,18 @@
    }
   }
  ],
+ "musicDips": [
+  {
+   "clipId": "ac_mus_767",
+   "fromAnchorId": "nw_cut_inn-raid_b30",
+   "fromMs": 0,
+   "toAnchorId": "nw_cut_inn-raid_b33",
+   "toMs": 200,
+   "gain": 0.4,
+   "downMs": 400,
+   "upMs": 600
+  }
+ ],
  "lipSyncTimings": {
   "/film/video/festival/lipsync-bartender-and-vera-for-you-1.mp4": {
    "shot": "nw_b1085",
