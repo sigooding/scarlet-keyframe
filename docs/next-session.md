@@ -4,9 +4,9 @@ Everything here is merged to `main`. What was done from 12 to 23 Dec 2026, in fu
 
 ## Where the film stands
 
-- 82 minutes. 347 shots play video (about 33 minutes); the rest are stills (about 49 minutes). `docs/festival-video-clips.md` lists every clip with its timecode.
-- Made in HappyWan so far: the roadside inn's dialogue, scene 6, Vera's arrival at the hotel (50:29 to 50:51), the whole Bad Guy song with Mara's message and the call to her mother (58:28 to 59:40), scene 10's photographs and most of scene 1. The other clips are from older models.
-- **To film every still that's left:** about 1.7 million credits at 720p, or 1.95 million with 15% for remakes. The shots with speech alone: about 1 million. The user had about 12,000 credits on 26 Dec 2026, by our count.
+- 82 minutes. 351 shots play video (about 33 minutes); the rest are stills (about 49 minutes). `docs/festival-video-clips.md` lists every clip with its timecode.
+- Made in HappyWan so far: the roadside inn's dialogue, scene 6, Vera at the hotel (50:29 to 50:51 and 54:13 to 54:50), the whole Bad Guy song with Mara's message and the call to her mother (58:28 to 59:40), scene 10's photographs and most of scene 1. The other clips are from older models.
+- **To film every still that's left:** about 1.7 million credits at 720p, or 1.95 million with 15% for remakes. The shots with speech alone: about 1 million. The user had about 1,100 credits on 26 Dec 2026, by our count.
 
 ## Open work, in order
 
@@ -15,7 +15,6 @@ Everything here is merged to `main`. What was done from 12 to 23 Dec 2026, in fu
 
    | What | Credits, about |
    |---|---|
-   | The hotel wait (54:17 to 54:26, `nw_b1175` to `nw_b1177`; the clock before it moves already) | 5,500 |
    | Scene 10, Vera and Jack's first meeting: only its stills (73 s). The 48 s of video already there were checked on 24 Dec and stay. The office, the staircase outside (`sets/jack-office-night/wide-stairs.jpg`) and the cast are ready | 43,900 |
    | The inn raid (39:12 to 40:44) | 57,400 |
    | Scene 27, Vera and Okada. Needs the empty bar by day first | 71,000 |

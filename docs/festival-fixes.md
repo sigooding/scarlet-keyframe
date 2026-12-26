@@ -29,10 +29,11 @@ How the letter, the room's window and these takes were fixed: `docs/archive/fest
 
 **These stills are stand-ins.** The user: "these will eventually be replaced with video dont forget", "but good to have as references". Don't polish them or spend more credits on them. When a scene is filmed (HappyWan, Route 2), use them as the storyboard for its places, clothes, props and staging. They have no depth maps on purpose ("forget depth maps"). `shotPictures` in `src/data/festival-cut.json` gives one shot its own picture; `pictureReplacements` changes a picture everywhere it shows.
 
-**Vera in the hotel (50:24-50:51 and 54:13-54:41).** The arrival (50:29 to 50:51) is video since 26 Dec 2026. Ready for the night: lipstick on, the wine-red dress, the face of the phone call. The user on the scene: "i like pic at 50:29 so keep that as ref for that scene but reproduce with lipstick on", and "i meant scene when the seated couple watch her walk in".
+**Vera in the hotel (50:24-50:51 and 54:13-54:50).** All video since 26 Dec 2026: the arrival (50:29), the wait (54:17) and Ishida's news (54:41). Ready for the night: lipstick on, the wine-red dress, the face of the phone call. The user on the scene: "i like pic at 50:29 so keep that as ref for that scene but reproduce with lipstick on", and "i meant scene when the seated couple watch her walk in".
 - **The scene's reference:** `public/film/img/festival/s66/492-shaking-the-rain-lipstick.jpg` (she walks in, the seated couple watch). The others are in `festival/s65`, `s66` and `s72`, all ending `-lipstick`.
 - The phone clip (`lipsync-vera-the-call-from-ishida-2.mp4`) has the lipstick painted on, frame by frame. Its old version is in git history.
-- Not matched yet: the dress straps are wide in the hotel stills and the phone clip, thin in the arrival and the later takes. At her door (50:23) the umbrella has a brown wooden handle; everywhere after it is pale blue.
+- Not matched yet: the dress straps are wide in the hotel stills and the phone clip, thin in the arrival, the wait, Ishida's news and the later takes. In the wait (54:23) her handbag hangs on her shoulder; it isn't in the shots after. At her door (50:23) the umbrella has a brown wooden handle; everywhere after it is pale blue.
+- The piano in the wait has a made-up maker's name on it. The user: "leave lettering".
 - **Her dress was soaked the moment she left the hotel** (55:22, `nw_song_b6`): done on 24 Dec 2026 with no new take. The shine of the water is taken off her dress and hair (`bad-guy-run-a1-1-dry.mp4`); the HappyWan Edit had failed. If the user wants her bone dry, a new 5 s take is about 3,000 credits.
 
 **The inn raid (39:12-40:44, 36 stills in `public/film/img/festival/inn-raid/`, numbered in film order).**

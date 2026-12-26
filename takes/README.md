@@ -137,6 +137,13 @@ HappyWan (`happy-wan`, 720p) takes of Vera's run in the Bad Guy song, `nw_song_b
 |---|---:|---:|---|---|---|---|
 | [`hotel-arrival-19s.mp4`](happywan-run/hotel-arrival-19s.mp4) | 19.0 s | 15.8 MB | 1280×720 | yes | raw, with the woman of the couple missing from its first shot; in the film, corrected, as `lipsync-bartender-and-vera-for-you-1` to `-3` (`nw_b1085`, `nw_b1089`, `nw_b1091`) | The lounge at 9:58; Vera comes in from the rain and the couple turn; she sits at the bar; "I'm waiting for someone. A gin and tonic. Please." Cuts at 4.54, 9.04 and 13.04 s. |
 
+**The hotel wait and Ishida's news** (26 Dec 2026, 720p, Route 2, 5,453 credits each; sheets and prompts in `plans-and-sketches/hotel-wait-*` and `hotel-news-*`):
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`hotel-wait-9s.mp4`](happywan-run/hotel-wait-9s.mp4) | 9.0 s | 6.4 MB | 1280×720 | yes | raw; in the film as `hotel-wait-1` to `-3` (`nw_b1175` to `nw_b1177`), its two fingertip taps as `sfx/festival/vera-taps-the-bar.mp3` | Her untouched gin and tonic and the black phone from above; past the white-haired pianist to Vera alone at the bar; her face, the door, the phone lit and dark. Cuts at 2.67 and 5.67 s. The user keeps the made-up maker's name on the piano ("leave lettering"). |
+| [`hotel-news-9s.mp4`](happywan-run/hotel-news-9s.mp4) | 9.0 s | 5.6 MB | 1280×720 | yes | raw; in the film whole as `hotel-news-1` (`nw_b1187`), under Ishida's own voice | From behind the bar, Vera's back, the phone at her right ear, her left hand closing into a fist; then her face, close, pushing in slowly. The cut at 5.17 s falls in Ishida's pause before "She died a short time ago". |
+
 ## run-previous
 
 Vera's run's clips from before the HappyWan takes, as the film played them. Take A1 replaced `she-runs.mp4` on 21 Dec 2026 (`nw_song_b7` is now `bad-guy-run-a1-2`, the low follow shot behind her), and take A2 replaced `car-passes.mp4` the same day (`nw_song_b14` is now `bad-guy-run-a2-2`, the low kerb shot as the car splashes past).
@@ -809,6 +816,7 @@ Plans, stylesheets and take sheets kept so later takes start from them (the user
 - `s6-b176-sheet.jpg`, `s6-b176-prompt.md`: nw_b176, the rain on the frosted window (21 Dec 2026, LTX 2 Fast 10 s, 2,424 credits, node `ORd49e1w68gY3kO6xnzt`). The sheet, the prompt as sent, and how the take was fitted: LTX pushed the camera in about 5% over its first 1.6 s, so the film starts the take at 1.58 s. Raw take in `motion-clips/`.
 - `vera-home-prompts.md`, `vera-home-sheet.jpg`, `vera-home-takeC-track.mp3`: Vera at home (24 Dec 2026): the prompts of the three takes and of the failed dry-dress Edit, the take sheet, and the call's voice track.
 - `hotel-arrival-sheet.jpg`, `hotel-arrival-prompt.txt`, `hotel-arrival-track.mp3`, `hotel-arrival-shot1-frame54.png`, `hotel-arrival-shot1-woman.jpg`: the hotel arrival (24–26 Dec 2026): the take sheet, the prompt as sent (`[[lounge]]` and so on stand for the pictures), the voice track, and the frame before and after the missing woman was added.
+- `fix-scripts/hotel-pianist-hair.py`: the pianist's dark hair turned white in the wide shot of `lipsync-vera-the-call-from-ishida-1.mp4` (frames 121 to 156), so he is the same man as in the takes round it (26 Dec 2026, no credits).
 - `hotel-wait-sheet.jpg`, `hotel-wait-prompt.txt`, `hotel-news-sheet.jpg`, `hotel-news-prompt.txt`: Vera's wait at the bar and Ishida's news (26 Dec 2026): the two take sheets and the prompts as sent.
 - `fix-scripts/`, `home-takeC-feet-440.jpg`, `home-takeC-feet-440-fixed.jpg`: how four mistakes in takes were fixed without a new take (its `README.md`).
 - `s6-b141-passport-composite/`: how Mara's photograph was put into take 2b's own wallet insert (nw_b141), in place of the child the model drew: the steps (its `README.md`), the scripts, the tracking data, the hand and finger edges, Mara's cleaned photo and the plates. Start from it to swap any flat prop in a take.

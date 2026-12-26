@@ -334,11 +334,17 @@ describe("The Festival Cut", () => {
     const framesOf = new Map(buildKeyframes(festival.story).map((f) => [String(f.beat.id), played(f)]));
     let added = 0;
     let standIns = 0;
+    let filmed = 0;
+    let bare = 0;
     let limited = 0;
     for (const b of beats(festival.story)) {
       const was = exportBeats.get(String(b.id));
       // a clip (a video shot, or a cut-up shot's first piece playing one) has no depth and no move of the app's
-      if (!was || videoShots[String(b.id)] || String(b.background ?? "").startsWith("video:")) continue;
+      if (!was) continue;
+      if (videoShots[String(b.id)] || String(b.background ?? "").startsWith("video:")) {
+        if (!was.cinematic?.depthMap) filmed += 1;
+        continue;
+      }
       const frames = framesOf.get(String(b.id)) ?? 1;
       const instead = data.shotPictures?.[String(b.id)] ?? data.pictureReplacements[String(was.background)];
       if (instead && !data.depthByPicture[instead]) {
@@ -369,7 +375,10 @@ describe("The Festival Cut", () => {
         expect(rest).toEqual(wasRest);
         continue;
       }
-      if (!b.cinematic?.depthMap) continue;
+      if (!b.cinematic?.depthMap) {
+        bare += 1;
+        continue;
+      }
       added += 1;
       const keys = b.animation?.depthAmount ?? [];
       const cut = Boolean(b.cinematic?.depthCutouts);
@@ -380,7 +389,9 @@ describe("The Festival Cut", () => {
       expect(keys[keys.length - 1].value).toBe(scaledDepth(to, share));
       if (share < 1) limited += 1;
     }
-    expect(added + standIns).toBeGreaterThan(400);
+    // every shot the export left flat got depth, a stand-in still or a video; filming one moves it from one count to another
+    expect(added + standIns + filmed).toBeGreaterThan(550);
+    expect(bare).toBeLessThan(30);
     expect(limited).toBeGreaterThan(50);
   });
 

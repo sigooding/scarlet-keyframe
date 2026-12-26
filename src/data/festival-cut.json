@@ -4573,7 +4573,8 @@
   "nw_b1091": "/film/video/festival/lipsync-bartender-and-vera-for-you-3.mp4",
   "nw_b1175": "/film/video/festival/hotel-wait-1.mp4",
   "nw_b1176": "/film/video/festival/hotel-wait-2.mp4",
-  "nw_b1177": "/film/video/festival/hotel-wait-3.mp4"
+  "nw_b1177": "/film/video/festival/hotel-wait-3.mp4",
+  "nw_b1187": "/film/video/festival/hotel-news-1.mp4"
  },
  "sfx": [
   {
@@ -5179,12 +5180,12 @@
    "lane": "music",
    "src": "/film/audio/bad-guy-piano.mp3",
    "anchorId": "nw_b1174",
-   "inMs": 187847,
+   "inMs": 187472,
    "gain": 0.72,
    "fadeInMs": 1500,
    "fadeOutMs": 4000,
    "untilAnchorId": "nw_b1190",
-   "maxMs": 42342,
+   "maxMs": 42717,
    "fileMs": 272424
   }
  ],
@@ -10300,7 +10301,8 @@
   "nw_b1091": 240,
   "nw_b1175": 64,
   "nw_b1176": 72,
-  "nw_b1177": 81
+  "nw_b1177": 81,
+  "nw_b1187": 217
  },
  "lCuts": [
   "ac_vox_55",
@@ -10342,6 +10344,7 @@
   "nw_b1178": 161,
   "nw_b118": 53,
   "nw_b1183": 191,
+  "nw_b1187": 217,
   "nw_b119": 73,
   "nw_b1190": 259,
   "nw_b12": 52,
@@ -10694,7 +10697,6 @@
   "nw_cut_inn-raid_b34": "/film/img/festival/inn-raid/33-through-the-gate.jpg",
   "nw_cut_inn-raid_b35": "/film/img/festival/inn-raid/34-they-dont-chase.jpg",
   "nw_b854": "/film/img/festival/inn-raid/35-hes-gone.jpg",
-  "nw_cut_inn-raid_b37": "/film/img/festival/inn-raid/36-still-ringing.jpg",
-  "nw_b1177": "/film/img/festival/s72/1177-no-messages-lipstick.jpg"
+  "nw_cut_inn-raid_b37": "/film/img/festival/inn-raid/36-still-ringing.jpg"
  }
 }
