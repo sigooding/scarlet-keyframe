@@ -1,6 +1,6 @@
 # The inn raid: the plan (26 Dec 2026)
 
-**State:** picture sheet 1 (1,031 credits) and take 2, the lobby (7,271), are made. The masks hold in every shot. The raw take, `takes/happywan-inn/raid-take-2-lobby-12s.mp4`, was sent to the user on 26 Dec 2026: wait for their answer before installing it or making another take. The rest of the raid comes to about 45,000. `plan-1.jpg` and `plan-2.jpg` show all 39 shots (made by `plan-page.py`); `take-2-sheet.jpg` is the first take's sheet.
+**State:** picture sheet 1 (1,031 credits) and take 2, the lobby (7,271), are made, and the lobby is in the film (26 Dec 2026, the user: "Install lobby take"). The masks hold in every shot; their tiny mouth holes were painted out. Five takes and sheets 2 and 3 are left, about 45,000: ask before starting them. `plan-1.jpg` and `plan-2.jpg` show all 39 shots (made by `plan-page.py`); `take-2-sheet.jpg` is the first take's sheet.
 
 About **53,000 credits**: 84 s of new video in six takes (50,900) and three 4K picture sheets (687 each plus about 172 for every picture sent: sheet 1 came to 1,031 with its references joined into two collages). HappyWan, 720p, Route 2. **First: picture sheet 1 (1,031) and take 2, the lobby (7,271), as the test of the masks.** Each take installs on its own, so the user can stop after any of them.
 
@@ -30,7 +30,7 @@ Three cars at most. Two go in first, because at 41:23 he says "Two that I saw. M
 | Take | Shots | Length, credits | Lines |
 |---|---|---|---|
 | 1, they arrive | 1 `nw_b789`, 3 `b2`, 4 `b3` | 9 s, 5,454 | none |
-| 2, the lobby, lit | 6 `b5`, 7 `nw_b802`, 8 `b7`, 9 `b8`, 10 `b9` | 12 s, 7,271, **made**; new shots start on frames 78, 141, 198, 241 | Mr. Noda, "We're closed", from 4.91 s in the take |
+| 2, the lobby, lit | 6 `b5`, 7 `nw_b802`, 8 `b7`, 9 `b8`, 10 `b9` | 12 s, 7,271, **in the film**; new shots start on frames 78, 141, 198, 241 | Mr. Noda, "We're closed", from 4.91 s in the take |
 | 3, upstairs and out | 11 `b10`, 12 `b11`, 13 `b12`, 14 `b13`, 15 `b14`, 16 `b15`, 17 new | 15 s, 9,089 | none |
 | 4, kitchen and pantry | 18 `b16`, 19 `nw_b817`, 20 `nw_b818`, 21 `nw_b819`, 28 `b26`, 29 `nw_b837` | 18 s, 10,907 | "Stay. Whatever you hear." / "My husband" / "I'll get him." / "I'm sorry." |
 | 5, the lobby, dark | 22 `b20`, 23 `b21`, 24 `b22`, 25 `nw_b830`, 26 `b24`, 27 `b25`, 39 `b37` | 16 s, 9,695 | the drinks machine, "Thank you very much." |
