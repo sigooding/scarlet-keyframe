@@ -28,7 +28,7 @@ npx vite-node $W/shot-voice-track.ts <first beat> <speaker[+speaker]> <out.mp3> 
 
 ## Check a take, in this order
 
-1. **Look:** `python3 $F/review.py <take> <sheet.jpg> <seconds>...`. Rooms against the empty sets, each face enlarged against its cast picture, people, props, sides, rain. `python3 $F/cuts.py <take> <expected s>...` gives each cut's frame.
+1. **Look:** `python3 $F/review.py <take> <sheet.jpg> <seconds>...`. Rooms against the empty sets, each face enlarged against its cast picture, people, props, sides, rain. `python3 $F/cuts.py <take> <expected s>...` gives each cut's frame. Look at the first two frames too: one take opened on a flash of a reference picture.
 2. **Lips, shot by shot:** `<venv>/bin/python -I $W/lips_by_shot.py <face_landmarker.task> <take> <cut>...`. The setup is in `$W/mouth_check.py`'s header.
    - "Unclear", or "early" before a line, is often just parted lips: look with `--show A-B`.
    - It follows the biggest face. In a two-shot, crop and enlarge each face to measure it.
@@ -43,9 +43,10 @@ HappyWan's own sound moves words by 0 to 3 s, by different amounts within one ta
 2. `python3 $F/phrases.py <take> <work>/runs.json <name> <work>/align/<name>.json`, then `melmatch.py <take> <align.json>` as a second opinion. Settle differences with `refine.py` or `subphr.py` (`--write`).
 3. `<work>/plan.json`: `{"<name>": {"shots": [ids in order], "frames": {id: frames, from the take's cuts}, "lines": [clip ids], "write": true}}`
 4. `python3 $F/repace.py <work> <name>`, then `python3 $F/slide.py <take> <work>/plan-out/<name>-voices.wav`: every window within 40 ms.
-5. `python3 $F/merge.py <work> <name>`, then `npx vitest run src/core/festival-cut.test.ts -t "never makes a shot shorter"`. It names any shot length that was refused because a line runs past the cut: put that line in `lCuts` before installing, or every later piece lands late.
+5. **Lips, frame by frame:** `<venv>/bin/python -I $F/lip_rows.py <face_landmarker.task> <take> <work> <name> <cut>...` prints lips and voice one character a frame. Shut lips (m, b, p, v) must sit on the dips in the voice: slide a line with `"lags": {clip id: [ms per phrase]}` in `plan.json` and run `repace.py` again.
+6. `python3 $F/merge.py <work> <name>`, then `npx vitest run src/core/festival-cut.test.ts -t "never makes a shot shorter"`. It names any shot length that was refused because a line runs past the cut: put that line in `lCuts` before installing, or every later piece lands late.
 
-If every line is late by the same amount, trim that many whole frames off the take's head instead. Trust the lips over the sound match: set a phrase's `lag` in the align file by hand when they disagree. A line that opens on a hum ("Mmm…") fools the match; lips can lead HappyWan's sound by 0.15 s; and lips sometimes follow the prompt's times instead of the track.
+Several takes in a row: join them into one file first (`ffmpeg` concat), so their lines fit on one clock. If every line is late by the same amount, trim that many whole frames off the take's head instead. Trust the lips over the sound match: set a phrase's `lag` in the align file by hand when they disagree. A line that opens on a hum ("Mmm…") fools the match; lips can lead HappyWan's sound by 0.15 s; and lips sometimes follow the prompt's times instead of the track.
 
 ## Install
 

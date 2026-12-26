@@ -4,9 +4,9 @@ Everything here is merged to `main`. What was done from 12 to 23 Dec 2026, in fu
 
 ## Where the film stands
 
-- 82 minutes. 351 shots play video (about 33 minutes); the rest are stills (about 49 minutes). `docs/festival-video-clips.md` lists every clip with its timecode.
-- Made in HappyWan so far: the roadside inn's dialogue, scene 6, Vera at the hotel (50:29 to 50:51 and 54:13 to 54:50), the whole Bad Guy song with Mara's message and the call to her mother (58:28 to 59:40), scene 10's photographs and most of scene 1. The other clips are from older models.
-- **To film every still that's left:** about 1.7 million credits at 720p, or 1.95 million with 15% for remakes. The shots with speech alone: about 1 million. The user had about 1,100 credits on 26 Dec 2026, by our count.
+- 82 minutes. 358 clips play (about 34 minutes); the rest are stills (about 48 minutes). `docs/festival-video-clips.md` lists every clip with its timecode.
+- Made in HappyWan so far: the roadside inn's dialogue, scene 6, Vera at the hotel (50:39 to 51:01 and 54:23 to 55:00), the whole Bad Guy song with Mara's message and the call to her mother (58:38 to 59:50), most of scene 10 (Vera and Jack's first meeting, all video since 26 Dec) and most of scene 1. The other clips are from older models.
+- **To film every still that's left:** about 1.7 million credits at 720p, or 1.95 million with 15% for remakes. The shots with speech alone: about 1 million. The balance can't be read: ask the user.
 
 ## Open work, in order
 
@@ -15,8 +15,7 @@ Everything here is merged to `main`. What was done from 12 to 23 Dec 2026, in fu
 
    | What | Credits, about |
    |---|---|
-   | Scene 10, Vera and Jack's first meeting: only its stills (73 s). The 48 s of video already there were checked on 24 Dec and stay. The office, the staircase outside (`sets/jack-office-night/wide-stairs.jpg`) and the cast are ready | 43,900 |
-   | The inn raid (39:12 to 40:44) | 57,400 |
+   | **Next: the inn raid** (39:22 to 40:54). The 3D set and its stills are ready | 57,400 |
    | Scene 27, Vera and Okada. Needs the empty bar by day first | 71,000 |
 3. **Okada's bar** (same file, "Okada's bar"): remake the two scene 2 clips that hide Mara by the door (`nw_b57`, `nw_b60`). Make the empty bar by day (`small-bar-day`, GPT Image 2.5 Sunburst, from the 3D views V1 and V2), then the 14 mirrored day pictures of scenes 8, 27a and 81 (`takes/greybox-guides/bar-audit.jpg`).
 4. **Scene 1** (same file, "Scene 1 redo"): `b26` to `b33` and `b38` are still old clips and boards, and T6's shots 4 and 5 need their lips fixed.
@@ -28,6 +27,7 @@ Everything here is merged to `main`. What was done from 12 to 23 Dec 2026, in fu
 
 - **Permission.** In the session of 12 to 23 Dec 2026 the user allowed generations and merges without asking. That was for that session: ask again unless they say so.
 - **GitHub:** `gh pr` and GraphQL fail here. Use REST: `gh api repos/sigooding/scarlet-keyframe/pulls -X POST -f title=… -f head=<branch> -f base=main -F body=@file`, then `gh api repos/sigooding/scarlet-keyframe/pulls/<n>/merge -X PUT -f merge_method=merge` once its check has passed.
+- **Voices** (ElevenLabs, `eleven_v4`): Jack is "Narrator Lead", `MZhx7pKflsc0sAwciDEy`; Vera is `4Rn2L1CRjYh93G56jNXI`; Kaneko is `vUzt8mUMt5vwWOoJ6szl`.
 - **New stills don't need a depth map** (the user: "forget depth maps").
 - **The inn in 3D** is `inn-set.js` and `inn-raid.js`. `boso.js` and the sheets `takes/greybox-guides/inn-*.jpg` still show its first layout.
 - **Editor limits:** dragging a shot out of the middle of a clip that runs over several shots makes the later ones start the clip again. V2 Fill clips have no camera move of their own.

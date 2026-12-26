@@ -159,7 +159,7 @@ else:
 
 name = f"lipsync-{slug}"
 out = f"{ROOT}/public/film/video/festival/{name}.mp4"
-vf = (f"trim=start={start_s:.3f},setpts=PTS-STARTPTS,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,"
+vf = (f"trim=start={C.seek(start_s)},setpts=PTS-STARTPTS,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,"
       f"crop=1920:1080,fps=24"
       + (f",tpad=start_mode=clone:start_duration={pad_start:.3f}" if pad_start > 0 else "")
       + (f",tpad=stop_mode=clone:stop_duration={pad_stop:.3f}" if pad_stop > 0 else ""))

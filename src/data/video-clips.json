@@ -587,6 +587,24 @@
   "frames": 121,
   "lastMoving": 120
  },
+ "/film/video/festival/jack-and-the-lighter.mp4": {
+  "bytes": 2194754,
+  "fps": 24,
+  "frames": 121,
+  "lastMoving": 120
+ },
+ "/film/video/festival/jack-lifts-the-photograph-1.mp4": {
+  "bytes": 1246062,
+  "fps": 24,
+  "frames": 71,
+  "lastMoving": 70
+ },
+ "/film/video/festival/jack-lifts-the-photograph-2.mp4": {
+  "bytes": 2081992,
+  "fps": 24,
+  "frames": 126,
+  "lastMoving": 125
+ },
  "/film/video/festival/kling-raid-flashlights.mp4": {
   "bytes": 1400624,
   "fps": 24,
@@ -1643,14 +1661,38 @@
   "frames": 241,
   "lastMoving": 240
  },
+ "/film/video/festival/lipsync-vera-and-jack-she-was-in-that-bar-1.mp4": {
+  "bytes": 9462439,
+  "fps": 24,
+  "frames": 574,
+  "lastMoving": 573
+ },
  "/film/video/festival/lipsync-vera-and-jack-somewhere-like-this.mp4": {
   "bytes": 6476446,
   "fps": 24,
   "frames": 290,
   "lastMoving": 289
  },
+ "/film/video/festival/lipsync-vera-and-jack-ten-thousand-yen-a-day-1.mp4": {
+  "bytes": 5428617,
+  "fps": 24,
+  "frames": 393,
+  "lastMoving": 392
+ },
+ "/film/video/festival/lipsync-vera-and-jack-ten-thousand-yen-a-day-2.mp4": {
+  "bytes": 3546979,
+  "fps": 24,
+  "frames": 202,
+  "lastMoving": 201
+ },
+ "/film/video/festival/lipsync-vera-and-jack-ten-thousand-yen-a-day-3.mp4": {
+  "bytes": 7279476,
+  "fps": 24,
+  "frames": 481,
+  "lastMoving": 480
+ },
  "/film/video/festival/lipsync-vera-and-jack-thats-us.mp4": {
-  "bytes": 6534852,
+  "bytes": 8544174,
   "fps": 24,
   "frames": 344,
   "lastMoving": 336
@@ -1870,12 +1912,6 @@
   "fps": 24,
   "frames": 157,
   "lastMoving": 156
- },
- "/film/video/festival/lipsync-vera-so-you-ll-look.mp4": {
-  "bytes": 501273,
-  "fps": 25,
-  "frames": 37,
-  "lastMoving": 36
  },
  "/film/video/festival/lipsync-vera-that-s-me.mp4": {
   "bytes": 591832,
@@ -2098,6 +2134,12 @@
   "fps": 24,
   "frames": 121,
   "lastMoving": 120
+ },
+ "/film/video/festival/vera-leaves-jacks-office.mp4": {
+  "bytes": 1803443,
+  "fps": 24,
+  "frames": 132,
+  "lastMoving": 131
  },
  "/film/video/scarlet-reel-logo.mp4": {
   "bytes": 3635574,

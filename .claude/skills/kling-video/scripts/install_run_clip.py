@@ -141,7 +141,7 @@ for n, (beat, fr) in enumerate(zip(beats, frames), 1):
     else:
         spare = min(12, max(0, tail_frames - fr))
         pad = 0.0 if tail_frames >= fr else 0.2  # the take ends inside the piece (only when --frames or --fit-cuts overreached)
-    vf = (f"trim=start={off:.4f},setpts=PTS-STARTPTS,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,"
+    vf = (f"trim=start={C.seek(off)},setpts=PTS-STARTPTS,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,"
           f"crop=1920:1080,fps=24" + (f",tpad=stop_mode=clone:stop_duration={pad:.3f}" if pad > 0 else ""))
     audio = (["-af", f"atrim=start={off:.4f},asetpts=PTS-STARTPTS,apad,atrim=0:{(fr + spare) / FPS:.4f}", "-c:a", "aac", "-b:a", "160k"]
              if sound else ["-an"])

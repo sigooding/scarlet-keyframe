@@ -74,7 +74,7 @@ for beat, part, s0, length, frames in halves:
     else:
         spare = min(12, max(0, tail_frames - frames))
         pad = 0.0 if tail_frames >= frames else 0.2
-    vf = (f"trim=start={s0:.3f}:duration={length:.3f},setpts=(PTS-STARTPTS)" + (f"/{speed:.5f}" if abs(speed - 1) > 1e-6 else "")
+    vf = (f"trim=start={C.seek(s0)}:duration={length:.3f},setpts=(PTS-STARTPTS)" + (f"/{speed:.5f}" if abs(speed - 1) > 1e-6 else "")
           + ",scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,fps=24"
           + (f",tpad=stop_mode=clone:stop_duration={pad:.3f}" if pad > 0 else ""))
     audio = (["-af", f"atrim=start={s0:.3f}:duration={length:.3f},asetpts=PTS-STARTPTS,atempo={speed:.5f},apad,"
