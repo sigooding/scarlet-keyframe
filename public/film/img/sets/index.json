@@ -643,6 +643,32 @@
     "prompt": "Drawn 2-panel 1:1 architectural floor plan (not generated, 1968x1381) from standalone flagship scripts/festival/greybox/inn.js, pairing north-up 1F + wet gravel front lot + muddy back yard (left, y = 0.00 m) with 2F + sloping 1F tin kitchen roof (right, y = 2.75 m). Locked to public/film/img/roadside/style-sheets/continuity.md and loc-*.jpg (main block 10.8 x 9.6 m, H1 = 2.75 m, H2 = 2.55 m; rear 1F kitchen extension 6.8 x 3.2 m to z = +10.8 m). 1F: front gravel lot (single-pole half-dead vertical sign at NE/east lot edge, screen-left looking south; unbranded cool white/blue vending machine immediately W/right of centered sliding-glass entrance; 4 black sedans + Jack silver-grey sedan west), lobby (reception counter + keyring case + drink cooler E/left; pink rotary payphone + baseball CRT W/right; steep stairs center-back rising south; west front parlour), dark-plank 1F corridor (pantry door E/left where the Nodas hide; wide-open stainless kitchen W/right; bolted back door south onto wooden porch step), and muddy fenced back yard (cold-blue yard lamp, crooked pale mud-spattered pickup w/ wooden-slat bed, toggleable intact/smashed double slatted farm gate onto looping track). 2F: Jack front room (NW, north window over gravel lot), spare NE/SW rooms, stair landing, corridor (dark wood doors E/left, shoji screens W/right), and cream-tiled 2F bathroom at south end (deep square wooden tub & high swollen frosted window directly above the sloping 1F tin kitchen roof and gutter for the s42-s43 escape). Documents continuity drifts vs older shipped stills (s33/206 placed bath 1F; s32/32-00 flipped lobby L/R; s31/31-00 put vending left; s37/49 pickup darker; nw_s39 text says 5 men vs 8 locked). Shows red s39-s49 escape ribbon, cyan raid path, cameras I1-I12, scale bars, compass, and 6-step escape legend. Covers all six inn-* empty-set folders (lobby, stairs, corridor, bath, room, back porch). For planning; not given to video models as a shot."
   },
   {
+    "file": "inn-lobby-night/counter.jpg",
+    "place": "inn-lobby-night",
+    "slugline": "INT. ROADSIDE INN, LOBBY - NIGHT",
+    "view": "counter",
+    "scenes": [
+      "nw_cut_inn-raid_06"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-1-ref-places.jpg"
+    ],
+    "prompt": "takes/plans-and-sketches/inn-raid/sheet-1-prompt.txt, picture 7 of the sheet; the ball game on the television is from wide.jpg"
+  },
+  {
+    "file": "inn-lobby-night/key-case.jpg",
+    "place": "inn-lobby-night",
+    "slugline": "INT. ROADSIDE INN, LOBBY - NIGHT",
+    "view": "key case",
+    "scenes": [
+      "nw_cut_inn-raid_08"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-1-ref-places.jpg"
+    ],
+    "prompt": "takes/plans-and-sketches/inn-raid/sheet-1-prompt.txt, picture 8 of the sheet"
+  },
+  {
     "file": "sakai-house-day/plan.jpg",
     "place": "sakai-house-day",
     "slugline": "EXT. BOSO FISHING TOWN & INT. MRS. SAKAI HOUSE - DAY (RAIN)",

@@ -52,6 +52,16 @@ describe("cutting a lip-synced clip into a shot", () => {
     expect(pieces[2].background).toBe("/film/img/x/b.jpg");
   });
 
+  it("keeps a subtitle that comes straight from the script (the shot has no captions of its own)", () => {
+    const plain = story();
+    const shot = beats(plain)[1];
+    delete shot.captions;
+    shot.text = "We're closed.";
+    const pieces = beats(insertClipIntoShot(plain, "b", 240, { from: 100, to: 160, picture: "video:/one.mp4", text: "" })!).slice(1);
+    expect(pieces.map((p) => p.captions?.map((c) => c.text))).toEqual([["We're closed."], ["We're closed."], ["We're closed."]]);
+    expect(pieces[1].captions?.[0]).toMatchObject({ inFrame: 0, outFrame: 60 });
+  });
+
   it("never reuses an id, so a shot can take a second clip; the input story is not changed", () => {
     const original = story();
     const once = insertClipIntoShot(original, "b", 240, { from: 0, to: 60, picture: "video:/one.mp4", text: "one" })!;

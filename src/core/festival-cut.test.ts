@@ -27,6 +27,8 @@ import {
 } from "./festivalCut";
 import { applyStudioMusicSync, buildKeyframes, createProjectState, parseImportPayload, type BeatLike, type StoryLike } from "./model";
 import { playedFrames } from "./timing";
+import { effectiveCaptionsForBeat } from "./captions";
+import { buildTimelineClips } from "../sequence/animate";
 import { extractKnownMusicDurations } from "./previewAudio";
 
 const voiceMap = new Map(Object.entries(bundledAudioDurations as Record<string, number>));
@@ -851,6 +853,21 @@ describe("The Festival Cut", () => {
         expect(piece.background, piece.id as string).toBeTruthy();
       }
     }
+  });
+
+  it("shows a line's subtitle while the line is spoken", () => {
+    // Dec 2026: Ishida's speech at 27:45 had none since its shot was cut into pieces, and four more came seconds late.
+    // A line moved to where its take says it takes its subtitle along: `captions` for its shot in `textPatches`.
+    const { clips } = buildTimelineClips(buildKeyframes(festival.story), voiceMap);
+    const start = new Map(clips.map((c) => [String(c.keyframe.beat.id), c.startFrame]));
+    const shown = clips.flatMap((c) => effectiveCaptionsForBeat(c.keyframe.beat, c.durationFrames).map((s) => [c.startFrame + s.inFrame, c.startFrame + s.outFrame]));
+    const bare = (festival.audioClips ?? []).filter((c) => {
+      if (c.lane !== "voice" || !start.has(c.anchorId)) return false;
+      const from = start.get(c.anchorId)! + (c.offsetMs / 1000) * 24;
+      const to = from + (c.durationMs / 1000) * 24;
+      return shown.reduce((sum, [a, b]) => sum + Math.max(0, Math.min(b, to) - Math.max(a, from)), 0) < 0.4 * (to - from);
+    });
+    expect(bare.map((c) => `${c.id} on ${c.anchorId}: ${c.src}`)).toEqual([]);
   });
 
   describe("retiming a shot and moving a cut (docs/timeline-fits-video-plan.md)", () => {

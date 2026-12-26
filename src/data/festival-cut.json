@@ -4582,7 +4582,12 @@
   "nw_b266": "/film/video/festival/lipsync-vera-and-jack-ten-thousand-yen-a-day-2.mp4",
   "nw_b270": "/film/video/festival/lipsync-vera-and-jack-ten-thousand-yen-a-day-3.mp4",
   "nw_b277": "/film/video/festival/vera-leaves-jacks-office.mp4",
-  "nw_b229": "/film/video/festival/jack-and-the-lighter.mp4"
+  "nw_b229": "/film/video/festival/jack-and-the-lighter.mp4",
+  "nw_cut_inn-raid_b5": "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-1.mp4",
+  "nw_b802": "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-2.mp4",
+  "nw_cut_inn-raid_b7": "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-3.mp4",
+  "nw_cut_inn-raid_b8": "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-4.mp4",
+  "nw_cut_inn-raid_b9": "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-5.mp4"
  },
  "sfx": [
   {
@@ -5228,6 +5233,18 @@
    "fadeInMs": 0,
    "fadeOutMs": 0,
    "loop": false
+  },
+  {
+   "id": "fc_sfx_56",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/raid-lobby.mp3",
+   "anchorId": "nw_cut_inn-raid_b5",
+   "gain": 1,
+   "fileMs": 12053,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
   }
  ],
  "ambience": [
@@ -5292,7 +5309,9 @@
   "ac_sfx_589",
   "ac_amb_842",
   "ac_vox_132",
-  "ac_sfx_112"
+  "ac_sfx_112",
+  "ac_sfx_416",
+  "ac_sfx_417"
  ],
  "clipPatches": {
   "ac_sfx_562": {
@@ -5770,6 +5789,9 @@
   },
   "ac_vox_141": {
    "offsetMs": 16750
+  },
+  "ac_vox_415": {
+   "offsetMs": 1618
   }
  },
  "voiceGainDb": {
@@ -8449,6 +8471,36 @@
    "shot": "nw_song_b45",
    "lines": []
   },
+  "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-1.mp4": {
+   "shot": "nw_cut_inn-raid_b5",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-2.mp4": {
+   "shot": "nw_b802",
+   "lines": [
+    {
+     "voice": "/film/voice/s40/178-mrnoda-we-re-closed.mp3",
+     "atMs": 1618
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-3.mp4": {
+   "shot": "nw_cut_inn-raid_b7",
+   "lines": [
+    {
+     "voice": "/film/voice/s40/178-mrnoda-we-re-closed.mp3",
+     "atMs": -1007
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-4.mp4": {
+   "shot": "nw_cut_inn-raid_b8",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-5.mp4": {
+   "shot": "nw_cut_inn-raid_b9",
+   "lines": []
+  },
   "/film/video/festival/lipsync-mrs-noda-my-husband.mp4": {
    "shot": "nw_b818",
    "lines": [
@@ -10563,6 +10615,241 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b802": {
+   "captions": [
+    {
+     "text": "We're closed —",
+     "inFrame": 39,
+     "outFrame": 63,
+     "speaker": "MR. NODA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b579": {
+   "captions": [
+    {
+     "text": "You already know what he was.",
+     "inFrame": 0,
+     "outFrame": 48,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    },
+    {
+     "text": "In the bubble years he cleared land.",
+     "inFrame": 52,
+     "outFrame": 105,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    },
+    {
+     "text": "Old tenants who wouldn't sell.",
+     "inFrame": 110,
+     "outFrame": 151,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    },
+    {
+     "text": "First he'd bring flowers. Then he'd bring men.",
+     "inFrame": 161,
+     "outFrame": 241,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    },
+    {
+     "text": "Then something would happen.",
+     "inFrame": 246,
+     "outFrame": 296,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    },
+    {
+     "text": "A fire, sometimes.",
+     "inFrame": 309,
+     "outFrame": 358,
+     "speaker": "ISHIDA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b1019": {
+   "captions": [
+    {
+     "text": "Tomorrow night.",
+     "inFrame": 52,
+     "outFrame": 86,
+     "speaker": "JACK",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b1020": {
+   "captions": [
+    {
+     "text": "Will you have dinner with me?",
+     "inFrame": 0,
+     "outFrame": 42,
+     "speaker": "JACK",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b315": {
+   "captions": [
+    {
+     "text": "Police again?",
+     "inFrame": 39,
+     "outFrame": 96,
+     "speaker": "BARBER",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_s12_edit_df6f508c": {
+   "captions": [
+    {
+     "text": "Not for a long time.",
+     "inFrame": 22,
+     "outFrame": 72,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "I told them. I was asleep. I heard the shot. Then a car.",
+     "inFrame": 98,
+     "outFrame": 228,
+     "speaker": "BARBER",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b523": {
+   "captions": [
+    {
+     "text": "They have my purse. My passport. They know my name.",
+     "inFrame": 0,
+     "outFrame": 79,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "They know where I live, where she lives, all of it.",
+     "inFrame": 79,
+     "outFrame": 150,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "If she knows where I am, she'll come here.",
+     "inFrame": 152,
+     "outFrame": 210,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "She won't be able to help it. And they'll follow her.",
+     "inFrame": 210,
+     "outFrame": 281,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "They'll use her to get to me. And then they'll kill her too.",
+     "inFrame": 287,
+     "outFrame": 382,
+     "speaker": "MARA",
+     "isNarration": false
+    },
+    {
+     "text": "You don't know that.",
+     "inFrame": 401,
+     "outFrame": 434,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "I watched them shoot two men like they were switching off lights.",
+     "inFrame": 449,
+     "outFrame": 541,
+     "speaker": "MARA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b1": {
+   "captions": [
+    {
+     "text": "This is how I remember it.",
+     "inFrame": 0,
+     "outFrame": 56,
+     "speaker": "KANEKO",
+     "isNarration": false
+    },
+    {
+     "text": "After the war they raised a block beside the railway, to house the factories.",
+     "inFrame": 173,
+     "outFrame": 347,
+     "speaker": "KANEKO",
+     "isNarration": false
+    },
+    {
+     "text": "The factories closed. We stayed.",
+     "inFrame": 347,
+     "outFrame": 426,
+     "speaker": "KANEKO",
+     "isNarration": false
+    },
+    {
+     "text": "We built upward. A room for a daughter. A shop for a brother.",
+     "inFrame": 426,
+     "outFrame": 558,
+     "speaker": "KANEKO",
+     "isNarration": false
+    },
+    {
+     "text": "A stair, a pipe, a balcony bolted onto a balcony.",
+     "inFrame": 558,
+     "outFrame": 666,
+     "speaker": "KANEKO",
+     "isNarration": false
+    },
+    {
+     "text": "Sixty years, until nobody could say where the factory ended and we began.",
+     "inFrame": 666,
+     "outFrame": 821,
+     "speaker": "KANEKO",
+     "isNarration": false
+    },
+    {
+     "text": "The city grew up around us, and forgot we were here.",
+     "inFrame": 821,
+     "outFrame": 912,
+     "speaker": "KANEKO",
+     "isNarration": false
+    },
+    {
+     "text": "That was all right. We were busy.",
+     "inFrame": 912,
+     "outFrame": 974,
+     "speaker": "KANEKO",
+     "isNarration": false
+    },
+    {
+     "text": "Now the land is worth more than we are. Everything is going.",
+     "inFrame": 974,
+     "outFrame": 1095,
+     "speaker": "KANEKO",
+     "isNarration": false
+    },
+    {
+     "text": "We are just slower.",
+     "inFrame": 1095,
+     "outFrame": 1141,
+     "speaker": "KANEKO",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
@@ -10680,12 +10967,17 @@
   "nw_b266": 190,
   "nw_b270": 469,
   "nw_b277": 132,
-  "nw_b229": 121
+  "nw_b229": 121,
+  "nw_cut_inn-raid_b5": 78,
+  "nw_b802": 63,
+  "nw_cut_inn-raid_b7": 57,
+  "nw_cut_inn-raid_b9": 48
  },
  "lCuts": [
   "ac_vox_133",
   "ac_vox_55",
-  "ac_vox_656"
+  "ac_vox_656",
+  "ac_vox_415"
  ],
  "clipShotFrames": {
   "nw_b10": 4,
@@ -10957,6 +11249,7 @@
   "nw_b783": 361,
   "nw_b787": 135,
   "nw_b8": 74,
+  "nw_b802": 63,
   "nw_b818": 77,
   "nw_b847": 97,
   "nw_b865": 95,
@@ -10981,6 +11274,10 @@
   "nw_b991~fc1": 242,
   "nw_b996": 259,
   "nw_b996~fc1": 149,
+  "nw_cut_inn-raid_b5": 78,
+  "nw_cut_inn-raid_b7": 57,
+  "nw_cut_inn-raid_b8": 43,
+  "nw_cut_inn-raid_b9": 48,
   "nw_dc_intro_1": 190,
   "nw_dc_logo_1": 238,
   "nw_song_b1": 62,
@@ -11053,11 +11350,6 @@
   "nw_cut_inn-raid_b2": "/film/img/festival/inn-raid/03-two-masked-men.jpg",
   "nw_cut_inn-raid_b3": "/film/img/festival/inn-raid/04-they-split.jpg",
   "nw_cut_inn-raid_b4": "/film/img/festival/inn-raid/05-the-receipts.jpg",
-  "nw_cut_inn-raid_b5": "/film/img/festival/inn-raid/06-two-walk-in.jpg",
-  "nw_b802": "/film/img/festival/inn-raid/07-were-closed.jpg",
-  "nw_cut_inn-raid_b7": "/film/img/festival/inn-raid/08-into-the-ceiling.jpg",
-  "nw_cut_inn-raid_b8": "/film/img/festival/inn-raid/09-key-case-shatters.jpg",
-  "nw_cut_inn-raid_b9": "/film/img/festival/inn-raid/10-boots-on-the-stairs.jpg",
   "nw_cut_inn-raid_b10": "/film/img/festival/inn-raid/11-toward-the-bath.jpg",
   "nw_cut_inn-raid_b11": "/film/img/festival/inn-raid/12-the-screens-burst.jpg",
   "nw_cut_inn-raid_b12": "/film/img/festival/inn-raid/13-bathroom-door.jpg",

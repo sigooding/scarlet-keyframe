@@ -5,7 +5,8 @@
 // The shot's total length never changes, and piece 0 keeps the shot's own id, so every sound anchored to the shot plays
 // exactly where it did. Captions are split at the cuts; the route to the next scene moves to the last piece.
 
-import type { AnyRecord, BeatLike, StoryLike } from "./model";
+import { effectiveCaptionsForBeat, isNarrationBeat } from "./captions";
+import { speakerLabel, type AnyRecord, type BeatLike, type StoryLike } from "./model";
 
 export interface ShotCut {
   /** Frames from the shot's start. */
@@ -32,9 +33,9 @@ export function cutawayPieceId(beatId: string, piece: number): string {
 /**
  * The pieces a shot of `total` frames becomes with these cuts: [shot][cut][shot]...[shot], empty pieces dropped.
  * `idFor(n)` names piece n (piece 0 must keep the shot's id). `fresh(part)` is called for every piece after the first,
- * to give it its own camera (the shot's move is not repeated).
+ * to give it its own camera (the shot's move is not repeated). `speaker` is who the shot's own subtitle belongs to.
  */
-export function splitShot(beat: BeatLike, total: number, cuts: ShotCut[], idFor: (n: number) => string, fresh?: (part: BeatLike) => void): BeatLike[] {
+export function splitShot(beat: BeatLike, total: number, cuts: ShotCut[], idFor: (n: number) => string, fresh?: (part: BeatLike) => void, speaker?: string): BeatLike[] {
   const sorted = [...cuts].sort((a, b) => a.from - b.from);
   const pieces: { from: number; to: number; picture?: string; text?: string }[] = [];
   let at = 0;
@@ -47,7 +48,13 @@ export function splitShot(beat: BeatLike, total: number, cuts: ShotCut[], idFor:
   }
   if (at < total) pieces.push({ from: at, to: total });
   const original = clone(beat);
-  const captions = Array.isArray(original.captions) ? original.captions : [];
+  // a subtitle that comes straight from the script has no times of its own: the pieces take the ones the shot shows
+  const who = speaker && !isNarrationBeat(beat) ? { speaker, isNarration: false } : {};
+  const captions = Array.isArray(original.captions)
+    ? original.captions
+    : original.audioUrl
+      ? effectiveCaptionsForBeat(beat, total).map((c) => ({ ...c, ...who }))
+      : [];
   return pieces.map((piece, n) => {
     const part: BeatLike = n === 0 ? beat : clone(original);
     part.id = idFor(n);
@@ -100,7 +107,7 @@ export function insertClipIntoShot(story: StoryLike, beatId: string, totalFrames
       }
       return ids.get(n)!;
     };
-    const pieces = splitShot(beats[index], total, [cut], idFor);
+    const pieces = splitShot(beats[index], total, [cut], idFor, undefined, speakerLabel(next, beats[index].characterId));
     scene.dialogueBeats = [...beats.slice(0, index), ...pieces, ...beats.slice(index + 1)];
     return next;
   }

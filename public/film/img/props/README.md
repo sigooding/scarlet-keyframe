@@ -14,3 +14,4 @@ One picture for each thing a camera reads: send it with the take, so it always l
 - `jack-investigations-card.jpg` — Jack's business card
 - `sakai-altar-portrait.jpg`, `sakai-letter.jpg` — the portrait on Sakai's altar, and his letter
 - `shiohama-cassette-label.jpg`, `service-road-852.jpg`, `kaneko-sign-board.jpg`, `locker-room-sign.jpg` — a cassette's label and three signs
+- `black-saloon.jpg` — one of the raid's black saloons, about 1990, at night in the rain on gravel, lights on, blank plate (26 Dec 2026, from the raid's picture sheet 1)

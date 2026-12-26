@@ -43,7 +43,7 @@ import festivalData from "../data/festival-cut.json";
 import type { AudioClip } from "./audioClips";
 import { handheldAnimation } from "./cameraDrive";
 import { cutawayPieceId, splitShot } from "./cutaways";
-import { buildKeyframes, type AnyRecord, type BeatAnimation, type BeatLike, type Key, type Keyframe, type ProjectState, type StoryLike } from "./model";
+import { buildKeyframes, speakerLabel, type AnyRecord, type BeatAnimation, type BeatLike, type Key, type Keyframe, type ProjectState, type StoryLike } from "./model";
 import { FPS, MIN_CLIP_FRAMES, playedFrames } from "./timing";
 
 export interface FestivalCutout {
@@ -501,7 +501,7 @@ function insertCutaways(story: StoryLike): number {
       }
       // the first piece keeps the shot's move up to its cut (keys past its end are never reached); each other piece
       // gets a fresh camera from the festival's own pass
-      const pieces = splitShot(beat, total, cuts, (n) => cutawayPieceId(String(beat.id), n));
+      const pieces = splitShot(beat, total, cuts, (n) => cutawayPieceId(String(beat.id), n), undefined, speakerLabel(story, beat.characterId));
       added += pieces.filter((p) => cuts.some((c) => c.picture === p.background)).length;
       out.push(...pieces);
     }

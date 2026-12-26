@@ -45,6 +45,7 @@ HappyWan's own sound moves words by 0 to 3 s, by different amounts within one ta
 4. `python3 $F/repace.py <work> <name>`, then `python3 $F/slide.py <take> <work>/plan-out/<name>-voices.wav`: every window within 40 ms.
 5. **Lips, frame by frame:** `<venv>/bin/python -I $F/lip_rows.py <face_landmarker.task> <take> <work> <name> <cut>...` prints lips and voice one character a frame. Shut lips (m, b, p, v) must sit on the dips in the voice: slide a line with `"lags": {clip id: [ms per phrase]}` in `plan.json` and run `repace.py` again.
 6. `python3 $F/merge.py <work> <name>`, then `npx vitest run src/core/festival-cut.test.ts -t "never makes a shot shorter"`. It names any shot length that was refused because a line runs past the cut: put that line in `lCuts` before installing, or every later piece lands late.
+6. The subtitle moves with its line. Look at it in `scene_preview.py`; the festival test fails if a line plays without one, and `captions` in `textPatches` (frames on the shot's clock) puts it right.
 
 Several takes in a row: join them into one file first (`ffmpeg` concat), so their lines fit on one clock. If every line is late by the same amount, trim that many whole frames off the take's head instead. Trust the lips over the sound match: set a phrase's `lag` in the align file by hand when they disagree. A line that opens on a hum ("Mmm…") fools the match; lips can lead HappyWan's sound by 0.15 s; and lips sometimes follow the prompt's times instead of the track.
 
