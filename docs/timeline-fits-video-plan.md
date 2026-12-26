@@ -122,13 +122,12 @@ Kaneko's "fifty years" (nw_b1497) was in this group on the first run. On screen 
 | nw_b818 | 39:48.4 | `lipsync-mrs-noda-my-husband` | 1.42 s | The next shot (nw_b819) is a still of the same picture, so moving the cut leaves her just as still. Shortening the shot would put Jack's "I'll get him" over her line. | One take across nw_b818 and nw_b819 (8.6 s, made as 9 s): her line, then she clings to him while he answers. About 3,300 credits. |
 | nw_b847 | 40:20.8 | `lipsync-jack-come-on-come-on` | 1.33 s | Stills of the same picture come before and after it (nw_cut_inn-raid_b30 and nw_cut_inn-raid_b31 before, nw_cut_inn-raid_b33 after). | One take across all four (9.8 s, made as 10 s): the engine coughs and dies, a round through the windscreen, "Come on. Come on.", the engine catches and roars. About 3,650 credits. |
 
-**E. A clip that runs out a few frames before its cut (10, under 0.25 s each). Free.** Found by the phase 1 test, which also fails on any piece that runs past its clip's end. End each cut on its clip's last frame (`to` in `inserts`, or `moveCuts`):
+**E. A clip that runs out a few frames before its cut (9 left, under 0.25 s each). Free.** Found by the phase 1 test, which also fails on any piece that runs past its clip's end. End each cut on its clip's last frame (`to` in `inserts`, or `moveCuts`):
 
 | Piece | At | Clip | Past the clip's end |
 | --- | --- | --- | --- |
 | nw_b1469~fc1 | 69:04.7 | `lipsync-vera-i-m-not-going-to-tell-you-it-wasn-t-your` | 0.25 s |
 | nw_b1456~fc1 | 68:17.5 | `lipsync-vera-that-s-me` | 0.24 s |
-| nw_b266 | 13:16.0 | `lipsync-vera-so-you-ll-look` | 0.23 s |
 | nw_b625~fc1 | 30:43.3 | `lipsync-mara-is-she-eating` | 0.22 s |
 | nw_b200~fc1 | 10:48.8 | `lipsync-okada-no` | 0.21 s |
 | nw_b157~fc3 | 8:44.0 | `lipsync-vera-that-s-not-the-same-as-saying-she-isn-t` | 0.15 s |
