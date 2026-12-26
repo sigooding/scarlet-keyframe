@@ -40,7 +40,7 @@
 
 import bundledAudioDurations from "../data/audio-durations.json";
 import festivalData from "../data/festival-cut.json";
-import type { AudioClip } from "./audioClips";
+import { volumeScaleAtMs, type AudioClip } from "./audioClips";
 import { handheldAnimation } from "./cameraDrive";
 import { cutawayPieceId, splitShot } from "./cutaways";
 import { buildKeyframes, speakerLabel, type AnyRecord, type BeatAnimation, type BeatLike, type Key, type Keyframe, type ProjectState, type StoryLike } from "./model";
@@ -81,6 +81,24 @@ export interface FestivalMusicHandoff {
   fadeMs: number;
   /** how long it takes to go, ending on the film's last frame */
   fadeOutMs: number;
+}
+
+/** A song drawn back while a sound of the scene carries it (Jack starting the truck), then let up again. It hangs on
+ *  shots, not on the song's clock, so it stays on its pictures when a shot before it changes length. */
+export interface FestivalMusicDip {
+  /** the export's music clip */
+  clipId: string;
+  /** the shot it starts to draw back in, and when: ms from that shot's start */
+  fromAnchorId: string;
+  fromMs?: number;
+  /** the shot it starts to come up again in, and when */
+  toAnchorId: string;
+  toMs?: number;
+  /** its level in between, as a share of its own (0.5 is 6 dB down) */
+  gain: number;
+  /** how long it takes to draw back, and to come up again, ms */
+  downMs: number;
+  upMs: number;
 }
 
 export interface FestivalSound {
@@ -149,6 +167,8 @@ export interface FestivalData {
   clipShotFrames?: Record<string, number>;
   /** a song the export plays low that comes up to full for the credits, and fades out with the last frame */
   musicHandoffs?: FestivalMusicHandoff[];
+  /** where a song draws back under a sound of the scene, shot by shot */
+  musicDips?: FestivalMusicDip[];
   /** cards the festival adds to the credits (more of the closing montage, and the film's own credit lines) */
   creditCards?: { sceneId: string; cards: FestivalCreditCard[] };
   /** picture path -> the practical light in it (x, y in % of the frame; its colour). Not used since 21 Dec 2026: the
@@ -1011,6 +1031,36 @@ function finish(
       loop: false,
     });
     report.soundsAdded += 1;
+  }
+
+  // Music that draws back under a sound of the scene: points on the song's own volume curve, so the editor shows them.
+  for (const dip of DATA.musicDips ?? []) {
+    const index = audioClips.findIndex((c) => c.id === dip.clipId);
+    const [from, to] = [startMs.get(dip.fromAnchorId), startMs.get(dip.toAnchorId)];
+    if (index < 0 || from === undefined || to === undefined) continue;
+    const clip = audioClips[index];
+    const clipStart = (startMs.get(clip.anchorId) ?? 0) + clip.offsetMs;
+    const down = Math.round(from + (dip.fromMs ?? 0) - clipStart);
+    const up = Math.round(to + (dip.toMs ?? 0) - clipStart);
+    const [low, back] = [down + dip.downMs, up + dip.upMs];
+    if (!(down >= 0 && low <= up && back <= clip.durationMs)) {
+      report.warnings.push(`${clip.id}: its dip from ${dip.fromAnchorId} to ${dip.toAnchorId} doesn't fit inside it`);
+      continue;
+    }
+    const level = (ms: number) => volumeScaleAtMs(clip, ms);
+    const keys = clip.volumeKeys?.length ? clip.volumeKeys : [{ atMs: 0, gain: 1 }];
+    audioClips[index] = {
+      ...clip,
+      volumeKeys: [
+        ...keys.filter((k) => k.atMs < down),
+        { atMs: down, gain: level(down) },
+        { atMs: low, gain: level(low) * dip.gain },
+        ...keys.filter((k) => k.atMs > low && k.atMs < up).map((k) => ({ ...k, gain: k.gain * dip.gain })),
+        { atMs: up, gain: level(up) * dip.gain },
+        { atMs: back, gain: level(back) },
+        ...keys.filter((k) => k.atMs > back),
+      ],
+    };
   }
 
   return { project: { ...exportProject, story, audioClips, updatedAt: Date.now() }, report };

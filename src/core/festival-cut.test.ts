@@ -7,6 +7,7 @@ import directorExport from "../data/director-export.json";
 import festivalData from "../data/festival-cut.json";
 import mediaIndex from "../data/media-index.json";
 import videoClips from "../data/video-clips.json";
+import { volumeScaleAtMs } from "./audioClips";
 import { buildDirectorsCutById, DIRECTORS_CUT_OPTIONS, refreshStaleBuiltInCuts, switchDirectorsCutWithState } from "./directorsCut";
 import {
   applyFestivalFinish,
@@ -234,6 +235,8 @@ describe("The Festival Cut", () => {
         continue;
       }
       const got = mine.get(clip.id);
+      // a song that draws back under a sound of the scene has a volume curve of its own (checked below)
+      if (got && (data.musicDips ?? []).some((d) => d.clipId === clip.id)) want.volumeKeys = got.volumeKeys;
       const shiftMs = ((startShift.get(clip.anchorId) ?? 0) / 24) * 1000;
       if (got && shiftMs) {
         // its shot starts later or sooner (a moved cut): it keeps its time on the film's clock
@@ -442,6 +445,27 @@ describe("The Festival Cut", () => {
     expect(cards.filter((c) => c?.kicker === "CAST").length).toBe(2);
   });
 
+  it("draws a song back under a sound of the scene, on its own shots, whatever the shots before them run", () => {
+    // the user, 26 Dec 2026, on Jack starting the truck: "the ignition sounds arnt there"
+    const levels = (project: typeof festival) => {
+      const t = timeline(project);
+      return (data.musicDips ?? []).map((dip) => {
+        const song = (project.audioClips ?? []).find((c) => c.id === dip.clipId)!;
+        const from = (t.start.get(dip.fromAnchorId)! / 24) * 1000 + (dip.fromMs ?? 0) - msAt(t, song);
+        const to = (t.start.get(dip.toAnchorId)! / 24) * 1000 + (dip.toMs ?? 0) - msAt(t, song);
+        const at = [from - 200, from + dip.downMs, (from + to) / 2, to, to + dip.upMs + 1].map((ms) => volumeScaleAtMs(song, ms));
+        return at.map((v) => Math.round(v * 100) / 100);
+      });
+    };
+    const want = (data.musicDips ?? []).map((d) => [1, d.gain, d.gain, d.gain, 1]);
+    expect(want.length).toBeGreaterThan(0);
+    expect(levels(festival)).toEqual(want);
+    // a shot earlier in the raid runs a second longer: the song dips a second later, on the same pictures
+    const earlier = "nw_cut_inn-raid_b29";
+    const frames = timeline(festival).length.get(earlier)! + 24;
+    expect(levels(applyFestivalFinish(exportCut, voiceMap, musicMap, { retimeShots: { ...data.retimeShots, [earlier]: frames } }).project)).toEqual(want);
+  });
+
   it("plays the whole closing song: the credits run until its last note, the cards keep their pace", () => {
     const handoff = (data.musicHandoffs ?? [])[0];
     const up = (festival.audioClips ?? []).find((c) => c.id === `${handoff.clipId}~up`)!;
@@ -635,7 +659,7 @@ describe("The Festival Cut", () => {
     const still = new Set([
       "nw_b1008~fc1", "nw_b1099~fc1", "nw_b1131~fc1", "nw_b1131~fc3", "nw_b1301~fc1",
       "nw_b1444", "nw_b1465~fc1", "nw_b157~fc1", "nw_b1632~fc1", "nw_b298", "nw_b346", "nw_b386~fc1", "nw_b523~fc2",
-      "nw_b605", "nw_b622~fc1", "nw_b629~fc1", "nw_b818", "nw_b847",
+      "nw_b605", "nw_b622~fc1", "nw_b629~fc1", "nw_b818",
     ]);
     const facts = videoClips as Record<string, { bytes: number; fps: number; frames: number; lastMoving: number }>;
     const runsOut: string[] = [];

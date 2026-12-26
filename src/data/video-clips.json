@@ -1109,12 +1109,6 @@
   "frames": 240,
   "lastMoving": 225
  },
- "/film/video/festival/lipsync-jack-come-on-come-on.mp4": {
-  "bytes": 1778108,
-  "fps": 24,
-  "frames": 109,
-  "lastMoving": 64
- },
  "/film/video/festival/lipsync-jack-i-promised-her.mp4": {
   "bytes": 7503591,
   "fps": 24,
@@ -1138,6 +1132,30 @@
   "fps": 25,
   "frames": 61,
   "lastMoving": 58
+ },
+ "/film/video/festival/lipsync-jack-in-the-truck-1.mp4": {
+  "bytes": 1523815,
+  "fps": 24,
+  "frames": 79,
+  "lastMoving": 78
+ },
+ "/film/video/festival/lipsync-jack-in-the-truck-2.mp4": {
+  "bytes": 980091,
+  "fps": 24,
+  "frames": 36,
+  "lastMoving": 35
+ },
+ "/film/video/festival/lipsync-jack-in-the-truck-3.mp4": {
+  "bytes": 2548351,
+  "fps": 24,
+  "frames": 92,
+  "lastMoving": 91
+ },
+ "/film/video/festival/lipsync-jack-in-the-truck-4.mp4": {
+  "bytes": 2384710,
+  "fps": 24,
+  "frames": 67,
+  "lastMoving": 66
  },
  "/film/video/festival/lipsync-jack-last-night-she-had-noodles.mp4": {
   "bytes": 614992,

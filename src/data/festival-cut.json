@@ -4379,7 +4379,6 @@
   "nw_b1558": "/film/video/festival/alive-s93-wipers.mp4",
   "nw_b1648": "/film/video/festival/alive-s98-they-watch-it-pass.mp4",
   "nw_b818": "/film/video/festival/lipsync-mrs-noda-my-husband.mp4",
-  "nw_b847": "/film/video/festival/lipsync-jack-come-on-come-on.mp4",
   "nw_b1226": "/film/video/festival/lipsync-vera-dont-you-knew-7.mp4",
   "nw_b725": "/film/video/festival/lipsync-jack-a-man-a-debt.mp4",
   "nw_b641": "/film/video/festival/lipsync-vera-reporting-on-me.mp4",
@@ -4589,7 +4588,11 @@
   "nw_cut_inn-raid_b8": "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-4.mp4",
   "nw_cut_inn-raid_b9": "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-5.mp4",
   "nw_cut_inn-raid_b1": "/film/video/festival/alive-inn-raid-jack-wakes.mp4",
-  "nw_cut_inn-raid_b4": "/film/video/festival/alive-inn-raid-the-receipts.mp4"
+  "nw_cut_inn-raid_b4": "/film/video/festival/alive-inn-raid-the-receipts.mp4",
+  "nw_cut_inn-raid_b30": "/film/video/festival/lipsync-jack-in-the-truck-1.mp4",
+  "nw_cut_inn-raid_b31": "/film/video/festival/lipsync-jack-in-the-truck-2.mp4",
+  "nw_b847": "/film/video/festival/lipsync-jack-in-the-truck-3.mp4",
+  "nw_cut_inn-raid_b33": "/film/video/festival/lipsync-jack-in-the-truck-4.mp4"
  },
  "sfx": [
   {
@@ -5259,6 +5262,18 @@
    "fadeInMs": 0,
    "fadeOutMs": 0,
    "loop": false
+  },
+  {
+   "id": "fc_sfx_58",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/raid-truck.mp3",
+   "anchorId": "nw_cut_inn-raid_b30",
+   "gain": 1,
+   "fileMs": 15168,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
   }
  ],
  "ambience": [
@@ -5325,7 +5340,10 @@
   "ac_vox_132",
   "ac_sfx_112",
   "ac_sfx_416",
-  "ac_sfx_417"
+  "ac_sfx_417",
+  "ac_sfx_433",
+  "ac_sfx_434",
+  "ac_sfx_436"
  ],
  "clipPatches": {
   "ac_sfx_562": {
@@ -5806,6 +5824,9 @@
   },
   "ac_vox_415": {
    "offsetMs": 1618
+  },
+  "ac_vox_435": {
+   "offsetMs": 983
   }
  },
  "voiceGainDb": {
@@ -7230,6 +7251,18 @@
    }
   }
  ],
+ "musicDips": [
+  {
+   "clipId": "ac_mus_767",
+   "fromAnchorId": "nw_cut_inn-raid_b30",
+   "fromMs": 0,
+   "toAnchorId": "nw_cut_inn-raid_b33",
+   "toMs": 225,
+   "gain": 0.4,
+   "downMs": 400,
+   "upMs": 600
+  }
+ ],
  "lipSyncTimings": {
   "/film/video/festival/lipsync-bartender-and-vera-for-you-1.mp4": {
    "shot": "nw_b1085",
@@ -8032,15 +8065,6 @@
     }
    ]
   },
-  "/film/video/festival/lipsync-jack-come-on-come-on.mp4": {
-   "shot": "nw_b847",
-   "lines": [
-    {
-     "voice": "/film/voice/s48/216-jack-come-on-come-on.mp3",
-     "atMs": -200
-    }
-   ]
-  },
   "/film/video/festival/lipsync-jack-i-promised-her.mp4": {
    "shot": "nw_b1635",
    "lines": [
@@ -8074,6 +8098,32 @@
     {
      "voice": "/film/voice/s68/nw_b1710-jack-in-the-car.mp3",
      "atMs": -16
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-in-the-truck-1.mp4": {
+   "shot": "nw_cut_inn-raid_b30",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-jack-in-the-truck-2.mp4": {
+   "shot": "nw_cut_inn-raid_b31",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-jack-in-the-truck-3.mp4": {
+   "shot": "nw_b847",
+   "lines": [
+    {
+     "voice": "/film/voice/s48/216-jack-come-on-come-on.mp3",
+     "atMs": 983
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-in-the-truck-4.mp4": {
+   "shot": "nw_cut_inn-raid_b33",
+   "lines": [
+    {
+     "voice": "/film/voice/s48/216-jack-come-on-come-on.mp3",
+     "atMs": -2350
     }
    ]
   },
@@ -10864,6 +10914,17 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b847": {
+   "captions": [
+    {
+     "text": "Come on. Come on.",
+     "inFrame": 38,
+     "outFrame": 80,
+     "speaker": "JACK",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
@@ -10986,13 +11047,18 @@
   "nw_b802": 63,
   "nw_cut_inn-raid_b7": 57,
   "nw_cut_inn-raid_b9": 48,
-  "nw_cut_inn-raid_b4": 48
+  "nw_cut_inn-raid_b4": 48,
+  "nw_cut_inn-raid_b30": 67,
+  "nw_cut_inn-raid_b31": 24,
+  "nw_b847": 80,
+  "nw_cut_inn-raid_b33": 67
  },
  "lCuts": [
   "ac_vox_133",
   "ac_vox_55",
   "ac_vox_656",
-  "ac_vox_415"
+  "ac_vox_415",
+  "ac_vox_435"
  ],
  "clipShotFrames": {
   "nw_b10": 4,
@@ -11266,7 +11332,7 @@
   "nw_b8": 74,
   "nw_b802": 63,
   "nw_b818": 77,
-  "nw_b847": 97,
+  "nw_b847": 80,
   "nw_b865": 95,
   "nw_b876": 352,
   "nw_b883": 61,
@@ -11290,6 +11356,9 @@
   "nw_b996": 259,
   "nw_b996~fc1": 149,
   "nw_cut_inn-raid_b1": 67,
+  "nw_cut_inn-raid_b30": 67,
+  "nw_cut_inn-raid_b31": 24,
+  "nw_cut_inn-raid_b33": 67,
   "nw_cut_inn-raid_b4": 48,
   "nw_cut_inn-raid_b5": 78,
   "nw_cut_inn-raid_b7": 57,
@@ -11384,9 +11453,6 @@
   "nw_b837": "/film/img/festival/inn-raid/27-im-sorry.jpg",
   "nw_cut_inn-raid_b28": "/film/img/festival/inn-raid/28-through-the-mud.jpg",
   "nw_cut_inn-raid_b29": "/film/img/festival/inn-raid/29-behind-the-truck.jpg",
-  "nw_cut_inn-raid_b30": "/film/img/festival/inn-raid/30-the-key.jpg",
-  "nw_cut_inn-raid_b31": "/film/img/festival/inn-raid/31-through-the-windscreen.jpg",
-  "nw_cut_inn-raid_b33": "/film/img/festival/inn-raid/32-it-catches.jpg",
   "nw_cut_inn-raid_b34": "/film/img/festival/inn-raid/33-through-the-gate.jpg",
   "nw_cut_inn-raid_b35": "/film/img/festival/inn-raid/34-they-dont-chase.jpg",
   "nw_b854": "/film/img/festival/inn-raid/35-hes-gone.jpg",

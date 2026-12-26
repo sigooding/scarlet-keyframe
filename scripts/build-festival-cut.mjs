@@ -34,7 +34,7 @@ const VIDEO_CLIPS = join(ROOT, "src/data/video-clips.json");
 const exported = JSON.parse(readFileSync(join(ROOT, "src/data/director-export.json"), "utf8"));
 const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
 const pictureReplacements = previous.pictureReplacements ?? {};
-const KEPT = ["practicalByPicture", "videoShots", "sfx", "ambience", "music", "voices", "removeClips", "clipPatches", "voiceGainDb", "dialogueLufs", "inserts", "dry", "creditCards", "titleCards", "dropScenes", "musicHandoffs", "lipSyncTimings", "removeCaptions", "textPatches", "retimeScenes", "retimeShots", "lCuts", "moveCuts", "clipShotFrames", "shotPictures"];
+const KEPT = ["practicalByPicture", "videoShots", "sfx", "ambience", "music", "voices", "removeClips", "clipPatches", "voiceGainDb", "dialogueLufs", "inserts", "dry", "creditCards", "titleCards", "dropScenes", "musicHandoffs", "musicDips", "lipSyncTimings", "removeCaptions", "textPatches", "retimeScenes", "retimeShots", "lCuts", "moveCuts", "clipShotFrames", "shotPictures"];
 
 const pictures = new Set();
 for (const scene of exported.story.scenes) {
@@ -91,6 +91,9 @@ for (const picture of [...pictures].sort()) {
 
 const out = { depthByPicture, pictureReplacements, cutoutsByPicture };
 for (const k of KEPT) if (previous[k] !== undefined) out[k] = previous[k];
+// A setting this script has never heard of would be lost here without a word (musicDips was, 26 Dec 2026).
+const unknown = Object.keys(previous).filter((k) => !(k in out));
+if (unknown.length) throw new Error(`festival-cut.json holds ${unknown.join(", ")}, which this build would drop: add it to KEPT`);
 writeFileSync(OUT, `${JSON.stringify(out, null, 1)}\n`);
 
 const index = new Set(JSON.parse(readFileSync(MEDIA_INDEX, "utf8")));
