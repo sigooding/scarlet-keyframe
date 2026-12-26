@@ -5210,7 +5210,8 @@
   "ac_sfx_587",
   "ac_sfx_588",
   "ac_sfx_589",
-  "ac_amb_842"
+  "ac_amb_842",
+  "ac_vox_132"
  ],
  "clipPatches": {
   "ac_sfx_562": {
@@ -5624,6 +5625,10 @@
   },
   "ac_vox_535": {
    "offsetMs": 4378
+  },
+  "ac_vox_130": {
+   "src": "/film/voice/s10/168-jack-i-m-sorry-even.mp3",
+   "durationMs": 970
   }
  },
  "voiceGainDb": {
@@ -9213,6 +9218,9 @@
  "removeCaptions": {
   "nw_b1617": [
    "I was."
+  ],
+  "nw_b261": [
+   "Yes."
   ]
  },
  "textPatches": {
