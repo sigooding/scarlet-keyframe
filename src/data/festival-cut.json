@@ -4582,7 +4582,12 @@
   "nw_b266": "/film/video/festival/lipsync-vera-and-jack-ten-thousand-yen-a-day-2.mp4",
   "nw_b270": "/film/video/festival/lipsync-vera-and-jack-ten-thousand-yen-a-day-3.mp4",
   "nw_b277": "/film/video/festival/vera-leaves-jacks-office.mp4",
-  "nw_b229": "/film/video/festival/jack-and-the-lighter.mp4"
+  "nw_b229": "/film/video/festival/jack-and-the-lighter.mp4",
+  "nw_cut_inn-raid_b5": "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-1.mp4",
+  "nw_b802": "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-2.mp4",
+  "nw_cut_inn-raid_b7": "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-3.mp4",
+  "nw_cut_inn-raid_b8": "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-4.mp4",
+  "nw_cut_inn-raid_b9": "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-5.mp4"
  },
  "sfx": [
   {
@@ -5228,6 +5233,18 @@
    "fadeInMs": 0,
    "fadeOutMs": 0,
    "loop": false
+  },
+  {
+   "id": "fc_sfx_56",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/raid-lobby.mp3",
+   "anchorId": "nw_cut_inn-raid_b5",
+   "gain": 1,
+   "fileMs": 12053,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
   }
  ],
  "ambience": [
@@ -5292,7 +5309,9 @@
   "ac_sfx_589",
   "ac_amb_842",
   "ac_vox_132",
-  "ac_sfx_112"
+  "ac_sfx_112",
+  "ac_sfx_416",
+  "ac_sfx_417"
  ],
  "clipPatches": {
   "ac_sfx_562": {
@@ -5770,6 +5789,9 @@
   },
   "ac_vox_141": {
    "offsetMs": 16750
+  },
+  "ac_vox_415": {
+   "offsetMs": 1618
   }
  },
  "voiceGainDb": {
@@ -8449,6 +8471,36 @@
    "shot": "nw_song_b45",
    "lines": []
   },
+  "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-1.mp4": {
+   "shot": "nw_cut_inn-raid_b5",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-2.mp4": {
+   "shot": "nw_b802",
+   "lines": [
+    {
+     "voice": "/film/voice/s40/178-mrnoda-we-re-closed.mp3",
+     "atMs": 1618
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-3.mp4": {
+   "shot": "nw_cut_inn-raid_b7",
+   "lines": [
+    {
+     "voice": "/film/voice/s40/178-mrnoda-we-re-closed.mp3",
+     "atMs": -1007
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-4.mp4": {
+   "shot": "nw_cut_inn-raid_b8",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-5.mp4": {
+   "shot": "nw_cut_inn-raid_b9",
+   "lines": []
+  },
   "/film/video/festival/lipsync-mrs-noda-my-husband.mp4": {
    "shot": "nw_b818",
    "lines": [
@@ -10563,6 +10615,17 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b802": {
+   "captions": [
+    {
+     "text": "We're closed —",
+     "inFrame": 39,
+     "outFrame": 63,
+     "speaker": "MR. NODA",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
@@ -10680,12 +10743,17 @@
   "nw_b266": 190,
   "nw_b270": 469,
   "nw_b277": 132,
-  "nw_b229": 121
+  "nw_b229": 121,
+  "nw_cut_inn-raid_b5": 78,
+  "nw_b802": 63,
+  "nw_cut_inn-raid_b7": 57,
+  "nw_cut_inn-raid_b9": 48
  },
  "lCuts": [
   "ac_vox_133",
   "ac_vox_55",
-  "ac_vox_656"
+  "ac_vox_656",
+  "ac_vox_415"
  ],
  "clipShotFrames": {
   "nw_b10": 4,
@@ -10957,6 +11025,7 @@
   "nw_b783": 361,
   "nw_b787": 135,
   "nw_b8": 74,
+  "nw_b802": 63,
   "nw_b818": 77,
   "nw_b847": 97,
   "nw_b865": 95,
@@ -10981,6 +11050,10 @@
   "nw_b991~fc1": 242,
   "nw_b996": 259,
   "nw_b996~fc1": 149,
+  "nw_cut_inn-raid_b5": 78,
+  "nw_cut_inn-raid_b7": 57,
+  "nw_cut_inn-raid_b8": 43,
+  "nw_cut_inn-raid_b9": 48,
   "nw_dc_intro_1": 190,
   "nw_dc_logo_1": 238,
   "nw_song_b1": 62,
@@ -11053,11 +11126,6 @@
   "nw_cut_inn-raid_b2": "/film/img/festival/inn-raid/03-two-masked-men.jpg",
   "nw_cut_inn-raid_b3": "/film/img/festival/inn-raid/04-they-split.jpg",
   "nw_cut_inn-raid_b4": "/film/img/festival/inn-raid/05-the-receipts.jpg",
-  "nw_cut_inn-raid_b5": "/film/img/festival/inn-raid/06-two-walk-in.jpg",
-  "nw_b802": "/film/img/festival/inn-raid/07-were-closed.jpg",
-  "nw_cut_inn-raid_b7": "/film/img/festival/inn-raid/08-into-the-ceiling.jpg",
-  "nw_cut_inn-raid_b8": "/film/img/festival/inn-raid/09-key-case-shatters.jpg",
-  "nw_cut_inn-raid_b9": "/film/img/festival/inn-raid/10-boots-on-the-stairs.jpg",
   "nw_cut_inn-raid_b10": "/film/img/festival/inn-raid/11-toward-the-bath.jpg",
   "nw_cut_inn-raid_b11": "/film/img/festival/inn-raid/12-the-screens-burst.jpg",
   "nw_cut_inn-raid_b12": "/film/img/festival/inn-raid/13-bathroom-door.jpg",
