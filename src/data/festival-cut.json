@@ -4587,7 +4587,9 @@
   "nw_b802": "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-2.mp4",
   "nw_cut_inn-raid_b7": "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-3.mp4",
   "nw_cut_inn-raid_b8": "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-4.mp4",
-  "nw_cut_inn-raid_b9": "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-5.mp4"
+  "nw_cut_inn-raid_b9": "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-5.mp4",
+  "nw_cut_inn-raid_b1": "/film/video/festival/alive-inn-raid-jack-wakes.mp4",
+  "nw_cut_inn-raid_b4": "/film/video/festival/alive-inn-raid-the-receipts.mp4"
  },
  "sfx": [
   {
@@ -5241,6 +5243,18 @@
    "anchorId": "nw_cut_inn-raid_b5",
    "gain": 1,
    "fileMs": 12053,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
+  },
+  {
+   "id": "fc_sfx_57",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/raid-receipts.mp3",
+   "anchorId": "nw_cut_inn-raid_b4",
+   "gain": 1,
+   "fileMs": 2000,
    "offsetMs": 0,
    "fadeInMs": 0,
    "fadeOutMs": 0,
@@ -10971,7 +10985,8 @@
   "nw_cut_inn-raid_b5": 78,
   "nw_b802": 63,
   "nw_cut_inn-raid_b7": 57,
-  "nw_cut_inn-raid_b9": 48
+  "nw_cut_inn-raid_b9": 48,
+  "nw_cut_inn-raid_b4": 48
  },
  "lCuts": [
   "ac_vox_133",
@@ -11274,6 +11289,8 @@
   "nw_b991~fc1": 242,
   "nw_b996": 259,
   "nw_b996~fc1": 149,
+  "nw_cut_inn-raid_b1": 67,
+  "nw_cut_inn-raid_b4": 48,
   "nw_cut_inn-raid_b5": 78,
   "nw_cut_inn-raid_b7": 57,
   "nw_cut_inn-raid_b8": 43,
@@ -11346,10 +11363,8 @@
  },
  "shotPictures": {
   "nw_b789": "/film/img/festival/inn-raid/01-three-black-cars.jpg",
-  "nw_cut_inn-raid_b1": "/film/img/festival/inn-raid/02-eyes-open.jpg",
   "nw_cut_inn-raid_b2": "/film/img/festival/inn-raid/03-two-masked-men.jpg",
   "nw_cut_inn-raid_b3": "/film/img/festival/inn-raid/04-they-split.jpg",
-  "nw_cut_inn-raid_b4": "/film/img/festival/inn-raid/05-the-receipts.jpg",
   "nw_cut_inn-raid_b10": "/film/img/festival/inn-raid/11-toward-the-bath.jpg",
   "nw_cut_inn-raid_b11": "/film/img/festival/inn-raid/12-the-screens-burst.jpg",
   "nw_cut_inn-raid_b12": "/film/img/festival/inn-raid/13-bathroom-door.jpg",

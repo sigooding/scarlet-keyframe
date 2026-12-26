@@ -1,6 +1,6 @@
 # The inn raid: the plan (26 Dec 2026)
 
-**State:** picture sheet 1 (1,031 credits) and take 2, the lobby (7,271), are made, and the lobby is in the film (26 Dec 2026, the user: "Install lobby take"). The masks hold in every shot; their tiny mouth holes were painted out. Five takes and sheets 2 and 3 are left, about 45,000: ask before starting them. `plan-1.jpg` and `plan-2.jpg` show all 39 shots (made by `plan-page.py`); `take-2-sheet.jpg` is the first take's sheet.
+**State:** picture sheet 1 (1,031 credits) and take 2, the lobby (7,271), are made, and the lobby is in the film (26 Dec 2026, the user: "Install lobby take"). The masks hold in every shot; their tiny mouth holes were painted out. The two paid-for room shots, 2 and 5, are in too, without their take's sound (it had music in it). **Next: take 7, Jack in the truck** (12 s, 7,271): its pictures (859 credits), track, prompt and sheet are ready (`take-7-*`), and it waits for the user's go-ahead. After it, five takes and sheets 2 and 3 are left, about 45,000: ask before starting them. `plan-1.jpg` and `plan-2.jpg` show all 39 shots (made by `plan-page.py`).
 
 About **53,000 credits**: 84 s of new video in six takes (50,900) and three 4K picture sheets (687 each plus about 172 for every picture sent: sheet 1 came to 1,031 with its references joined into two collages). HappyWan, 720p, Route 2. **First: picture sheet 1 (1,031) and take 2, the lobby (7,271), as the test of the masks.** Each take installs on its own, so the user can stop after any of them.
 
@@ -35,10 +35,10 @@ Three cars at most. Two go in first, because at 41:23 he says "Two that I saw. M
 | 4, kitchen and pantry | 18 `b16`, 19 `nw_b817`, 20 `nw_b818`, 21 `nw_b819`, 28 `b26`, 29 `nw_b837` | 18 s, 10,907 | "Stay. Whatever you hear." / "My husband" / "I'll get him." / "I'm sorry." |
 | 5, the lobby, dark | 22 `b20`, 23 `b21`, 24 `b22`, 25 `nw_b830`, 26 `b24`, 27 `b25`, 39 `b37` | 16 s, 9,695 | the drinks machine, "Thank you very much." |
 | 6, the yard | 30 `b28`, 31 `b29`, 36 `b34`, 37 `b35`, 38 `nw_b854` | 14 s, 8,483 | the leader, "He's gone. He has what she gave him." (the mask hides his lips) |
-| paid for | 2 `b1`, 5 `b4` | `takes/happywan-inn/inn-take-E-...21s.mp4`, frames 97-163 and 308-355 | none |
-| paid for, needs the user's OK | 32-35 `b30`, `b31`, `nw_b847`, `b33` | `takes/minimax-batch-5/2-raid-b847-jack-truck-no-cars.mp4`, frames 0-231 | "Come on. Come on.": the film's own line falls where it is now |
+| paid for | 2 `b1`, 5 `b4` | **in the film**, from `takes/happywan-inn/inn-take-E-...21s.mp4`, frames 97-163 and 308-355 | none |
+| 7, the truck | 32-35 `b30`, `b31`, `nw_b847`, `b33` | 12 s, 7,271; cuts at 2.8, 4.6, 5.9, 9.2 and 10.5 s | "Come on. Come on.", 6.6-7.3 and 7.7-8.5 s in the take |
 
-If the user turns the truck clip down, the three stills round the present "Come on" clip are 5.6 s new, about 3,400 credits. That clip has the same two cars behind him, so paint them out of it too.
+**Take 7, the truck.** The user turned the paid-for truck clip down: "the ignition sounds arnt there", "maybe redo in the car not using the original image", "cos his foot is not on the gas". So the new take is filmed inside the cab and doesn't get the old picture of the hand on the key. The key: the starter grinds. The pedals: he pumps the gas, the engine coughs and dies. The windscreen is hit. His face: "Come on. Come on." The pedals: the gas flat to the floor, the engine catches. Over the wheel: the truck leaps at the gate. `take-7-track.py` builds its track from the film's own starter, engine, rain and voice files, on the prompt's times: put those same sounds under the take, whatever its own sound is like. Shots `b30` = 1 and 2, `b31` = 3, `nw_b847` = 4, `b33` = 5 and 6. When it is in, take `lipsync-jack-come-on-come-on.mp4` out (it has two cars behind him).
 
 **Changed on purpose:** 7 and 19 were over-the-shoulder shots. 8, 12, 24 and 31 show what the gunfire does, not a gun fired at someone. 17 is new (it goes inside `b15`'s clip): it tells us why nobody follows him to the kitchen. 20 was an old clip with another kitchen. 36: a gate plank breaks the windscreen, which explains the cut on his head in the next scene.
 
@@ -49,7 +49,8 @@ If the user turns the truck clip down, the three stills round the present "Come 
 - **There already:** `sets/inn-lobby-night/wide.jpg`, `sets/inn-stairs-night/up.jpg`, `sets/inn-corridor-night/wide.jpg` (ground floor), `s31/31-00-the-inn-before-he-arrives.jpg` (the front), stills 25 and 36 (nobody in them), the cast heads of Jack (coat) and Mrs. Noda (apron). Not `sets/inn-bath-night/wide.jpg` (it has the kitchen outside its door), nor `sets/inn-lobby-night/plan.jpg` (the first layout).
 - **Sheet 1, made:** the masked man close up, from the front, the side and behind (`cast/nw_masked_men/`); Mr. Noda (`cast/nw_mr_noda/cardigan-*.jpg`); the counter and the key case (`sets/inn-lobby-night/`); a black saloon (`props/black-saloon.jpg`).
 - **ElevenLabs blocked the masked man's picture with the gun in his hand.** Send `costume-sheet.jpg`, where his hands are empty, and name the prop guns in words, as `take-2-prompt.txt` does. The references are already in the ElevenLabs flow "Inn raid: people, places and the lobby take".
-- **Still to make, for takes 1 and 6:** Jack's cream saloon and the dark pickup.
+- **The truck, made:** the cab, the pedals and the view ahead (`sets/truck-cab-night/`). `sheet-truck-raw.jpg` also has the pickup from outside, for take 6: use the truck only, its fence and lit window are wrong.
+- **Still to make, for take 1:** Jack's cream saloon.
 - **Sheets 2 and 3, eighteen empty places,** made from the stills with everyone taken out: 01, 03, 11, 12, 13, 14, 16, the back wall from the yard, 17, 19, 26 (dark), 23, 21, 25 (case broken), 28 and 29 (ground floor dark), 33, 34.
 - Wording that passed for the pictures is in `prompt-A.txt`: "a fictional Japanese crime film, played by actors with prop guns. Nobody is hurt and there is no blood", "a black knitted balaclava that shows only his eyes, a long wet black raincoat, black trousers, black boots".
 

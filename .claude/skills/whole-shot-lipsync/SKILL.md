@@ -34,6 +34,7 @@ npx vite-node $W/shot-voice-track.ts <first beat> <speaker[+speaker]> <out.mp3> 
    - It follows the biggest face. In a two-shot, crop and enlarge each face to measure it.
    - It can't tell whose voice it hears. Where someone speaks off screen, check that the face on screen stays shut.
 3. **Sound against the track:** `python3 $W/sync_check.py <take> <track.mp3> [--range 1.5]`. 0 ms in every window is in step.
+   **Music in it?** `python3 scripts/festival/music_check.py <take>`: some takes come with music though the prompt says "No music" (the user: "one has music on"). Tell the user, and never put that sound in the film.
 4. **Gestures** frame by frame, every 0.4 s, before describing the take. Then send the raw take to the user, before installing.
 
 ## Fit the film's lines to the take
