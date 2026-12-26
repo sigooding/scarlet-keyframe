@@ -349,7 +349,7 @@ slab(RX0 - 0.012, RX0 + 0.012, 1.16, 1.3, DOOR.z1 - 0.24, DOOR.z1 - 0.1, 0xdcdcd
 }
 
 // ---------------------------------------------------------------- the grey steel cupboard under the window
-const CUP = { x0: -1.72, x1: 1.05, z0: RZ0 + 0.1, z1: -1.98, h: 0.78 };
+const CUP = { x0: -0.92, x1: 1.05, z0: RZ0 + 0.1, z1: -1.98, h: 0.78 };
 const cupboard = new THREE.Group(); scene.add(cupboard);
 {
   const steel = 0x878c8d, steelTop = 0x9aa0a1;
@@ -359,10 +359,10 @@ const cupboard = new THREE.Group(); scene.add(cupboard);
   // the west door, hinged at its west edge, swings out into the room (scene 11: "pulls its door open")
   const cdoor = new THREE.Group(); cdoor.position.set(CUP.x0 + 0.05, 0, CUP.z1 + 0.01); cupboard.add(cdoor);
   window.__cdoor = cdoor;
-  slab(0, 1.2, 0.07, CUP.h - 0.06, -0.02, 0.02, 0x8d9294, { parent: cdoor, cast: true });
-  box(0.14, 0.03, 0.03, 1.0, (CUP.h - 0.06) / 2 + 0.07, 0.03, 0x5f6466, { parent: cdoor });           // the handle
-  slab(-0.47, CUP.x1 - 0.05, 0.07, CUP.h - 0.06, CUP.z1 - 0.01, CUP.z1 + 0.03, 0x8d9294, { parent: cupboard }); // the east door, flush with the west leaf
-  box(0.04, 0.16, 0.03, -0.53, 0.39, CUP.z1 + 0.04, 0x5f6466, { parent: cupboard });                       // its pull, at the seam
+  slab(0, 0.93, 0.07, CUP.h - 0.06, -0.02, 0.02, 0x8d9294, { parent: cdoor, cast: true });
+  box(0.14, 0.03, 0.03, 0.8, (CUP.h - 0.06) / 2 + 0.07, 0.03, 0x5f6466, { parent: cdoor });           // the handle
+  slab(0.08, CUP.x1 - 0.05, 0.07, CUP.h - 0.06, CUP.z1 - 0.01, CUP.z1 + 0.03, 0x8d9294, { parent: cupboard }); // the east door, flush with the west leaf
+  box(0.04, 0.16, 0.03, 0.14, 0.39, CUP.z1 + 0.04, 0x5f6466, { parent: cupboard });                       // its pull, at the seam
   // inside: the cardboard box he has kept behind the files (scene 11)
   slab(CUP.x0 + 0.1, CUP.x0 + 0.6, 0.07, 0.4, CUP.z0 + 0.04, CUP.z0 + 0.42, 0xa38b62, { parent: cupboard, cast: true });
   slab(CUP.x0 + 0.09, CUP.x0 + 0.61, 0.4, 0.43, CUP.z0 + 0.03, CUP.z0 + 0.43, 0x8d7752, { parent: cupboard });
@@ -382,7 +382,7 @@ const cupboard = new THREE.Group(); scene.add(cupboard);
   });
   slab(0.78, 0.98, top, top + 0.16, -2.34, -2.12, 0x4d545a, { cast: true });                           // the card tray
   for (let i = 0; i < 5; i++) slab(0.79, 0.97, top + 0.03 + i * 0.026, top + 0.045 + i * 0.026, -2.33, -2.13, 0xb0a58a);
-  box(0.2, 0.1, 0.15, -1.35, top + 0.05, -2.24, 0x6d675c, { cast: true });                            // a box file at the west end
+  box(0.2, 0.1, 0.15, -0.72, top + 0.05, -2.24, 0x6d675c, { cast: true });                            // a box file at the west end
 }
 
 // ---------------------------------------------------------------- the filing cabinet and the CRT
@@ -735,7 +735,7 @@ function setTV(on) {
 
 // ---------------------------------------------------------------- state of the room
 function setState(s) {
-  doorPivot.rotation.y = 1.15 * (s.doorOpen || 0);
+  doorPivot.rotation.y = 1.15 * (s.doorOpen || 0);                                  // 1.35 = flat against the north wall, as in wide-stairs.jpg
   window.__cdoor.rotation.y = -0.95 * (s.cupboard ? 1 : 0);
   setTV(s.tv || 'off');
   for (const k of ['riceball', 'cup', 'clip', 'photos', 'sketchbook', 'letter', 'cups', 'box']) P[k].visible = !!(s.props || []).includes(k);
@@ -857,7 +857,7 @@ function planLabels() {
   tag("3-drawer pedestal", [DESK.x1 - 0.08, DESK.z0 + 0.24], 54, -26, '#e8d9a8');
   tag("banker's lamp (Jack's LEFT)", [LAMP.x, LAMP.z], -260, 48, '#c8f0a8');
   tag("rotary phone (Jack's RIGHT)", [PHONE.x, PHONE.z], -270, -34, '#e8e8e0');
-  tag('grey steel cupboard', [-1.1, -2.2], -120, 34, '#e8e8e0');
+  tag('grey steel cupboard', [-0.6, -2.2], -120, 34, '#e8e8e0');
   tag('filing cabinet + muted CRT', [1.43, -2.1], 40, -58, '#b9e6ff');
   tag('sofa — he has slept on it', [1.72, 0.8], 34, 44, '#e8ded0');
   tag('the elevated railway, along this side', [-5.95, 1.2], 24, 20, '#e8d9a8');
@@ -882,13 +882,13 @@ const BLOCKS = [
   { id: 's11', title: 'Scene 11 — night, past midnight: the cupboard under the window, the box, then the long dial to Ishida',
     state: { doorOpen: 0, cupboard: 1, tv: 'static', props: ['box'] },
     figures: [
-      ['jack', 'crouch', -0.95, -1.5, HD.N],
+      ['jack', 'crouch', -0.45, -1.5, HD.N],
     ],
     paths: [
-      { who: 'jack', color: '#7bdff2', pts: [[0.66, 0.10], [0.76, -1.25], [-0.15, -1.45], [-0.95, -1.5]], label: '1 around desk to cupboard, box behind files' },
-      { who: 'jack', color: '#7bdff2', pts: [[-0.95, -1.5], [-0.15, -1.35], [0.64, -1.15], [0.66, 0.10]], label: '2 back to the desk: he dials', dashed: true },
+      { who: 'jack', color: '#7bdff2', pts: [[0.66, 0.10], [0.76, -1.25], [0.15, -1.45], [-0.45, -1.5]], label: '1 around desk to cupboard, box behind files' },
+      { who: 'jack', color: '#7bdff2', pts: [[-0.45, -1.5], [0.05, -1.35], [0.64, -1.15], [0.66, 0.10]], label: '2 back to the desk: he dials', dashed: true },
     ],
-    notes: [[-0.95, -1.5, 'JACK crouches at the cupboard'], [-1.2, -2.1, 'the box he has kept for years'], [1.43, -2.1, 'static']],
+    notes: [[-0.45, -1.5, 'JACK crouches at the cupboard'], [-0.6, -2.1, 'the box he has kept for years'], [1.43, -2.1, 'static']],
   },
   { id: 's18', title: 'Scene 18 — night, after the last train: the sketchbook, the letter, the phone rings',
     state: { doorOpen: 0, cupboard: 0, tv: 'static', props: ['sketchbook', 'letter'] },
@@ -941,6 +941,25 @@ const SHOTS = [
   { id: 's21-main', title: 'THE MAIN ARRANGEMENT (N-S desk): day, Vera W & Jack E, two coffees and the sketchbook',
     cam: 'V3', light: 'day', state: { doorOpen: 0, cupboard: 0, tv: 'film', props: ['cups', 'sketchbook'] },
     figures: [['vera', 'sit', SEAT1[0], SEAT1[1], HD.E], ['jack', 'sit', SEAT2[0], SEAT2[1], HD.W]] },
+  // The Dec 2026 HappyWan takes over scene 10's stills. The camera stays south of the desk's centre line; the door stands open.
+  ...[
+    ['A1-clip', 'her hand sets the clip down, his hand and the lighter stop', { mm: 40, pos: [-0.16, 0.98, 0.98], target: [-0.08, 0.76, -0.05] }, ['riceball', 'clip'], 'sit'],
+    ['AB-vera', "VERA's close-up: lamp at the left edge, sidelight and the open doorway behind", { mm: 55, pos: [0.50, 1.14, 0.24], target: [-0.84, 1.10, 0.16] }, ['clip'], 'sit'],
+    ['AB-jack', "JACK's close-up: lamp at the right edge, blinds and TV behind", { mm: 50, pos: [-0.86, 1.20, 0.46], target: [0.62, 1.12, 0.12] }, ['clip'], 'sit'],
+    ['AB-desk', 'the desk from above: envelope, photograph', { mm: 35, pos: [-0.06, 1.75, 0.35], target: [-0.08, 0.75, 0.02] }, ['photos', 'clip'], 'sit'],
+    ['C1-door', 'she stops in the open doorway and turns back', { mm: 40, pos: [0.50, 1.30, 0.75], target: [-1.75, 1.35, -1.45] }, [], 'door'],
+    ['C2-jack', 'JACK alone at the desk, looking to her at the door', { mm: 40, pos: [-1.05, 1.25, 0.10], target: [0.62, 1.08, 0.12] }, [], 'door'],
+    ['C3-goes', 'the wide: her shape behind the frosted sidelight going down, JACK still', { mm: 26, pos: [1.15, 1.35, 1.75], target: [-1.15, 1.05, -0.75] }, [], 'stairs'],
+    ['D1-alone', 'JACK alone before the knock', { mm: 40, pos: [-0.45, 1.10, 1.25], target: [0.50, 1.02, -0.05] }, ['riceball', 'cup'], 'none'],
+    ['W-empty', 'the empty room looking west, for the set picture', { mm: 26, pos: [1.05, 1.30, 0.95], target: [-1.75, 1.15, -0.95] }, [], 'empty'],
+  ].map(([id, title, c, props, v]) => ({ id: 's10-' + id, title: 'Scene 10: ' + title, camera: { id, name: id, what: title, ...c }, light: 'night',
+    state: { doorOpen: 1.35, cupboard: 0, tv: 'film', props },
+    figures: v === 'empty' ? [] : [
+      ['jack', 'sit', SEAT2[0], SEAT2[1], HD.W, v === 'door' || v === 'stairs' ? { turnHead: -0.7 } : {}],
+      ...(v === 'sit' ? [['vera', 'sit', SEAT1[0], SEAT1[1], HD.E]] : []),
+      ...(v === 'door' ? [['vera', 'stand', -1.72, -1.78, head([-1.72, -1.78], [0.66, 0.1])]] : []),
+      ...(v === 'stairs' ? [['vera', 'walk', stepX(4) + 0.12, -1.95, HD.W, { y: stepY(4) }]] : []),
+    ] })),
 ];
 function drawShot(s) {
   setLight(s.light);
@@ -948,9 +967,10 @@ function drawShot(s) {
   for (const [who, kind, x, z, hd, extra] of s.figures) pose(CAST[who], kind, x, z, hd, extra || {});
   roof.visible = true; southWall.visible = true; outside.visible = true; tall.visible = true;
   annot.visible = false;
-  aimCam(CAMS.find((v) => v.id === s.cam));
+  const c = s.camera || CAMS.find((v) => v.id === s.cam);
+  aimCam(c);
   renderer.render(scene, cam);
-  current = { kind: 'shot', name: s.id, light: s.light, cam: CAMS.find((v) => v.id === s.cam), camera: cam };
+  current = { kind: 'shot', name: s.id, light: s.light, cam: c, camera: cam };
 }
 
 // ---------------------------------------------------------------- the stairs: Vera on the flight, 0 = 242 (night, down), 1 = 193 (day, up)
