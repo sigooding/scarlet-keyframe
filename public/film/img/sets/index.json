@@ -297,6 +297,45 @@
     "prompt": "Drawn plan (not generated), north up: where everything is, where each person moves in scene 1, and the four camera positions. For planning; not given to video models as a shot."
   },
   {
+    "file": "truck-cab-night/cab.jpg",
+    "place": "truck-cab-night",
+    "slugline": "INT. THE INN'S PICKUP TRUCK - NIGHT",
+    "view": "the empty cab from the passenger's side, the front of the truck to the right",
+    "scenes": [
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "public/film/img/sets/inn-back-porch-night/wide.jpg"
+    ],
+    "prompt": "Nano Banana 3, 26 Dec 2026, 859 credits for a sheet of four: takes/plans-and-sketches/inn-raid/sheet-truck-prompt.txt; the inn's lights behind the glass darkened by hand"
+  },
+  {
+    "file": "truck-cab-night/ahead.jpg",
+    "place": "truck-cab-night",
+    "slugline": "INT. THE INN'S PICKUP TRUCK - NIGHT",
+    "view": "from the driver's place, over the wheel and through the wet windscreen, at the closed gate",
+    "scenes": [
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "public/film/img/sets/inn-back-porch-night/wide.jpg"
+    ],
+    "prompt": "Nano Banana 3, 26 Dec 2026, 859 credits for a sheet of four: takes/plans-and-sketches/inn-raid/sheet-truck-prompt.txt"
+  },
+  {
+    "file": "truck-cab-night/pedals.jpg",
+    "place": "truck-cab-night",
+    "slugline": "INT. THE INN'S PICKUP TRUCK - NIGHT",
+    "view": "the driver's floor from the passenger's side: gas pedal on the right, brake to its left",
+    "scenes": [
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "public/film/img/sets/inn-back-porch-night/wide.jpg"
+    ],
+    "prompt": "Nano Banana 3, 26 Dec 2026, 859 credits for a sheet of four: takes/plans-and-sketches/inn-raid/sheet-truck-prompt.txt; cropped, a second pair of pedals put into the dark"
+  },
+  {
     "file": "small-bar-night/in.jpg",
     "place": "small-bar-night",
     "slugline": "INT. SMALL BAR, KANDA - NIGHT",
