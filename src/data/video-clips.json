@@ -545,6 +545,18 @@
   "frames": 481,
   "lastMoving": 480
  },
+ "/film/video/festival/hotel-clock-1152.mp4": {
+  "bytes": 820877,
+  "fps": 24,
+  "frames": 99,
+  "lastMoving": 98
+ },
+ "/film/video/festival/hotel-clock-ten.mp4": {
+  "bytes": 745790,
+  "fps": 24,
+  "frames": 81,
+  "lastMoving": 80
+ },
  "/film/video/festival/incense.mp4": {
   "bytes": 1677695,
   "fps": 24,
@@ -592,6 +604,24 @@
   "fps": 24,
   "frames": 87,
   "lastMoving": 73
+ },
+ "/film/video/festival/lipsync-bartender-and-vera-for-you-1.mp4": {
+  "bytes": 2435495,
+  "fps": 24,
+  "frames": 121,
+  "lastMoving": 120
+ },
+ "/film/video/festival/lipsync-bartender-and-vera-for-you-2.mp4": {
+  "bytes": 2428320,
+  "fps": 24,
+  "frames": 120,
+  "lastMoving": 119
+ },
+ "/film/video/festival/lipsync-bartender-and-vera-for-you-3.mp4": {
+  "bytes": 3644918,
+  "fps": 24,
+  "frames": 240,
+  "lastMoving": 239
  },
  "/film/video/festival/lipsync-driver-and-jack-run-1.mp4": {
   "bytes": 2132005,
