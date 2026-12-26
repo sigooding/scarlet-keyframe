@@ -19,5 +19,7 @@ To make the missing ones, `docs/agent-prompt-empty-sets-and-cast.md` is the brie
 - `hotel_bartender/sheet.jpg` — the hotel lounge's barman: white shawl-collar dinner jacket, black bow tie, short brown hair, in his forties; close-up and full length (s66, the Bad Guy song's hotel shots; 24 Dec 2026)
 - `hotel_couple/seated.jpg` — the couple in the lounge who look up when Vera walks in: a man in a dark suit with a whisky, a woman with short black hair (cropped from the user's pick, `festival/s66/492`)
 - `nw_mrs_noda/apron-head.jpg` — Mrs. Noda, the inn's owner: dark green work jacket, grey top, beige apron, grey hair in a low bun (s32, s33, s37, the inn raid); full-length not made
+- `nw_masked_men/raid-sheet.jpg`, `raid-head.jpg` — **the men of the inn raid, all dressed alike:** one black ribbed wool balaclava with one opening, for the eyes; a long wet black raincoat, gloves, lace-up boots, a short black prop gun low in the right hand. Close up, front, right side, back (26 Dec 2026, Nano Banana 3). Send it with every take that shows them: in words alone the masks came out as plastic faces
+- `nw_mr_noda/cardigan-sheet.jpg`, `cardigan-head.jpg` — Mr. Noda, awake: grey hair, brown cable-knit cardigan, cream shirt, brown slippers (s32, s35, the inn raid; the same picture sheet)
 
-Turned-down pictures are in `rejected/`. Missing looks (Vera home sweater, chairman bun, rooftop fleece; Kaneko, Harada, Kurose; Mr. Noda, seen only from behind or asleep; all other minor cast) are still to make.
+Turned-down pictures are in `rejected/`. Missing looks (Vera home sweater, chairman bun, rooftop fleece; Kaneko, Harada, Kurose; all other minor cast) are still to make.
