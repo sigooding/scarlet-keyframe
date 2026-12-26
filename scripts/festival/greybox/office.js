@@ -738,6 +738,7 @@ function setState(s) {
   doorPivot.rotation.y = 1.15 * (s.doorOpen || 0);                                  // 1.35 = flat against the north wall, as in wide-stairs.jpg
   window.__cdoor.rotation.y = -0.95 * (s.cupboard ? 1 : 0);
   setTV(s.tv || 'off');
+  Object.assign(window.__sideM, { transparent: (s.frost || 1) < 1, opacity: s.frost || 1 }); window.__sideM.needsUpdate = true;
   for (const k of ['riceball', 'cup', 'clip', 'photos', 'sketchbook', 'letter', 'cups', 'box']) P[k].visible = !!(s.props || []).includes(k);
   for (const r of Object.values(CAST)) r.root.visible = false;
 }
@@ -949,16 +950,16 @@ const SHOTS = [
     ['AB-desk', 'the desk from above: envelope, photograph', { mm: 35, pos: [-0.06, 1.75, 0.35], target: [-0.08, 0.75, 0.02] }, ['photos', 'clip'], 'sit'],
     ['C1-door', 'she stops in the open doorway and turns back', { mm: 40, pos: [0.50, 1.30, 0.75], target: [-1.75, 1.35, -1.45] }, [], 'door'],
     ['C2-jack', 'JACK alone at the desk, looking to her at the door', { mm: 40, pos: [-1.05, 1.25, 0.10], target: [0.62, 1.08, 0.12] }, [], 'door'],
-    ['C3-goes', 'the wide: her shape behind the frosted sidelight going down, JACK still', { mm: 26, pos: [1.15, 1.35, 1.75], target: [-1.15, 1.05, -0.75] }, [], 'stairs'],
-    ['D1-alone', 'JACK alone before the knock', { mm: 40, pos: [-0.45, 1.10, 1.25], target: [0.50, 1.02, -0.05] }, ['riceball', 'cup'], 'none'],
+    ['C3-goes', 'the wide: her shape behind the frosted sidelight going down, JACK still', { mm: 21, pos: [0.42, 1.32, 1.98], target: [-0.86, 1.05, -0.9] }, [], 'stairs'],
+    ['D1-alone', 'JACK alone before the knock', { mm: 40, pos: [-0.45, 1.10, 1.25], target: [0.42, 1.02, -0.05] }, ['riceball', 'cup'], 'none'],
     ['W-empty', 'the empty room looking west, for the set picture', { mm: 26, pos: [1.05, 1.30, 0.95], target: [-1.75, 1.15, -0.95] }, [], 'empty'],
   ].map(([id, title, c, props, v]) => ({ id: 's10-' + id, title: 'Scene 10: ' + title, camera: { id, name: id, what: title, ...c }, light: 'night',
-    state: { doorOpen: 1.35, cupboard: 0, tv: 'film', props },
+    state: { doorOpen: 1.35, cupboard: 0, tv: 'film', props, frost: v === 'stairs' ? 0.55 : 1 },
     figures: v === 'empty' ? [] : [
       ['jack', 'sit', SEAT2[0], SEAT2[1], HD.W, v === 'door' || v === 'stairs' ? { turnHead: -0.7 } : {}],
       ...(v === 'sit' ? [['vera', 'sit', SEAT1[0], SEAT1[1], HD.E]] : []),
       ...(v === 'door' ? [['vera', 'stand', -1.72, -1.78, head([-1.72, -1.78], [0.66, 0.1])]] : []),
-      ...(v === 'stairs' ? [['vera', 'walk', stepX(4) + 0.12, -1.95, HD.W, { y: stepY(4) }]] : []),
+      ...(v === 'stairs' ? [['vera', 'walk', stepX(3) + 0.12, -1.75, HD.W, { y: stepY(3) }]] : []),
     ] })),
 ];
 function drawShot(s) {
