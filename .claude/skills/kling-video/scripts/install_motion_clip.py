@@ -67,7 +67,7 @@ else:
         print(f"  the take ends on {m['held']:.2f}s of held frames: dropped (the shot ends on its last moving frame)")
 
 out = f"{ROOT}/public/film/video/festival/{slug}.mp4"
-vf = (f"trim=start={start:.3f},setpts=PTS-STARTPTS,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,"
+vf = (f"trim=start={C.seek(start)},setpts=PTS-STARTPTS,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,"
       f"crop=1920:1080,fps=24" + (f",tpad=stop_mode=clone:stop_duration={pad:.3f}" if pad > 0 else ""))
 total = (frames + spare) / FPS
 audio = (["-af", f"atrim=start={start:.3f},asetpts=PTS-STARTPTS,apad,atrim=0:{total:.4f}", "-c:a", "aac", "-b:a", "160k"]

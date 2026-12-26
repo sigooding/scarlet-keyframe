@@ -92,6 +92,11 @@ def detect_cuts(raw, want, start=0.0, end=None, min_gap=0.4):
     return sorted(picked) if len(picked) == want else []
 
 
+def seek(seconds):
+    """A trim start 4 ms before the frame asked for: a rounded start can land just past the frame and drop it."""
+    return f"{max(0.0, seconds - 0.004):.4f}"
+
+
 def film_frames(seconds):
     return max(1, int(round(seconds * 24)))
 

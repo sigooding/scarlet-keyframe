@@ -23,6 +23,9 @@ The ElevenLabs connector would not show the credit balance (Dec 2026: "This conn
 - **Scene 6, take 2a's two-shots:** Ishida listens with his lips softly parted.
 - **Scene 69 (`nw_b1109`, `nw_b1112`),** Jack and Mara walking through the Hive: the test take was left out because its last shot moves to a wet street and they stop walking. A redo needs a character picture set in the passage. The raw take is `takes/minimax-route-2-tests/A-s69-hive-passage.mp4`.
 - **Mara's hair clip has one look:** the flat red enamel songbird in `public/film/img/props/red-bird-clip.jpg`. In `nw_b213` (scene 9, Vera and Okada, `lipsync-vera-and-okada-the-hair-clip.mp4`) it is a plain orange plastic bird in her moving fingers; send the picture if that clip is ever remade. The photographs on Jack's desk (`nw_b251`) had a wrong one too: corrected on 26 Dec 2026 without a new take (`takes/plans-and-sketches/fix-scripts/office-red-bird.py`).
+- **Mara's passport photo stays with Jack** after scene 10 (the user, 26 Dec 2026: "he wouldn't recognise her"): it lies on his desk from the end of `nw_b241`, and Vera leaves it when she gathers the rest. If a later scene in his office is filmed, or he shows someone her picture, use `public/film/img/props/mara-passport-photo.jpg`.
+- **Scene 10, `nw_b232`** (an older clip): the lighter Jack has just put down in `nw_b229` isn't on the desk as Vera comes in. Only worth fixing if that clip is ever remade.
+- **Times:** scene 10 grew by 10 seconds on 26 Dec 2026, so a time below that comes after 13:57 now plays 10 seconds later. `docs/festival-video-clips.md` has the exact ones.
 
 How the letter, the room's window and these takes were fixed: `docs/archive/festival-fixes-done-2026-12-23.md`.
 
@@ -45,7 +48,7 @@ How the letter, the room's window and these takes were fixed: `docs/archive/fest
 - **Faces drift in wide shots.** The sheets gave Jack another man's face in seven small shots. Enlarge every small face before using a picture. One "recast" sheet (all the small faces enlarged on one page, with his own close-ups as the reference) put them right for 611 credits.
 - **Masks elsewhere:** scene 2's men wear balaclavas, scene 1's are hooded, the Hive raid's (69:55) only cover the lower face. Decide on one look when those scenes are filmed.
 
-**The family photo is one print.** `public/film/img/festival/props/vera-family-photo-print.jpg`: her father in a grey suit holds both girls' hands under the noodle shop's sign, Mara small in pink on the left, Vera in beige on the right. Give it to every take that shows the photo out of its frame. It now shows in scene 10 (`lipsync-vera-and-jack-thats-us.mp4`, its first 49 frames; the old version is in git history), at 43:56 and at 44:13.
+**The family photo is one print.** `public/film/img/festival/props/vera-family-photo-print.jpg`: her father in a grey suit holds both girls' hands under the noodle shop's sign, Mara small in pink on the left, Vera in beige on the right. Give it to every take that shows the photo out of its frame. It now shows in scene 10 (`lipsync-vera-and-jack-thats-us.mp4`, its first 49 frames, and the shots after it up to `nw_b266`), at 43:56 and at 44:13.
 - Once she has taken it out, **the frame at home must be empty or gone**. It still holds a photo at 50:24 and in the later apartment pictures (60:53, 61:01, 61:08, 61:36, 62:37). The takes of 58:43 to 59:40 show no photo.
 
 **Vera at home (58:43 to 59:40) is video since 24 Dec 2026:** `takes/plans-and-sketches/vera-home-prompts.md`. MOM is only on the lit screen of her phone: the back is plain (the user: "one problem with phone it says mom on the back", of still `s76/315`).

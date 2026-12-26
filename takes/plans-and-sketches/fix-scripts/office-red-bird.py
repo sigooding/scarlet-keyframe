@@ -2,7 +2,7 @@
 # a round red fish on a pin for Mara's hair clip. This paints it out with wood from beside it, lays the film's own
 # red bird (public/film/img/props/red-bird-clip.jpg) in its place with a shadow, follows the camera's small drift, and
 # writes only the difference onto the clip's own planes. No credits. Dec 2026.
-#   <venv with cv2>/bin/python -I office-red-bird.py <clip.mp4> <red-bird-clip.jpg> <work folder> <out.mp4>
+#   <venv with cv2>/bin/python -I office-red-bird.py <clip.mp4> <red-bird-clip.jpg> <work folder> <out.mp4> [crf, 15]
 import subprocess,numpy as np,cv2,sys
 V,B,O,OUT=sys.argv[1:5]; W,H=1920,1080; N=49
 p=subprocess.run(['ffmpeg','-nostdin','-v','error','-i',V,'-frames:v',str(N),'-f','rawvideo','-pix_fmt','bgr24','-'],capture_output=True).stdout
@@ -69,7 +69,7 @@ n=W*H*3//2; new=np.array(out)
 d=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-i',V,'-f','rawvideo','-pix_fmt','yuv420p','-'],stdout=subprocess.PIPE)
 o=subprocess.run(['ffmpeg','-nostdin','-v','error','-i',V,'-frames:v',str(N),'-f','rawvideo','-pix_fmt','bgr24','-'],capture_output=True).stdout
 o=np.frombuffer(o,np.uint8).reshape(-1,H,W,3)
-e=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','yuv420p','-s',f'{W}x{H}','-r','24','-color_range','tv','-colorspace','bt709','-i','-','-c:v','libx264','-preset','slow','-crf','15','-pix_fmt','yuv420p','-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-force_key_frames','0,2.041667,6.375,8.416667','-movflags','+faststart',OUT],stdin=subprocess.PIPE)
+e=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','yuv420p','-s',f'{W}x{H}','-r','24','-color_range','tv','-colorspace','bt709','-i','-','-c:v','libx264','-preset','slow','-crf',sys.argv[5] if len(sys.argv)>5 else '15','-pix_fmt','yuv420p','-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-force_key_frames','0,2.041667,6.375,8.416667','-movflags','+faststart',OUT],stdin=subprocess.PIPE)
 M=np.array([[0.0722,0.7152,0.2126],[0.5,-0.3854,-0.1146],[-0.0458,-0.4542,0.5]])   # bgr -> y,cb,cr (bt709)
 i=0
 while True:

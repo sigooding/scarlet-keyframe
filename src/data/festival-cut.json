@@ -4574,7 +4574,15 @@
   "nw_b1175": "/film/video/festival/hotel-wait-1.mp4",
   "nw_b1176": "/film/video/festival/hotel-wait-2.mp4",
   "nw_b1177": "/film/video/festival/hotel-wait-3.mp4",
-  "nw_b1187": "/film/video/festival/hotel-news-1.mp4"
+  "nw_b1187": "/film/video/festival/hotel-news-1.mp4",
+  "nw_b241": "/film/video/festival/lipsync-vera-and-jack-she-was-in-that-bar-1.mp4",
+  "nw_b259": "/film/video/festival/jack-lifts-the-photograph-1.mp4",
+  "nw_b260": "/film/video/festival/jack-lifts-the-photograph-2.mp4",
+  "nw_b261": "/film/video/festival/lipsync-vera-and-jack-ten-thousand-yen-a-day-1.mp4",
+  "nw_b266": "/film/video/festival/lipsync-vera-and-jack-ten-thousand-yen-a-day-2.mp4",
+  "nw_b270": "/film/video/festival/lipsync-vera-and-jack-ten-thousand-yen-a-day-3.mp4",
+  "nw_b277": "/film/video/festival/vera-leaves-jacks-office.mp4",
+  "nw_b229": "/film/video/festival/jack-and-the-lighter.mp4"
  },
  "sfx": [
   {
@@ -5148,6 +5156,78 @@
    "fadeInMs": 0,
    "fadeOutMs": 0,
    "loop": false
+  },
+  {
+   "id": "fc_sfx_50",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/bird-clip-and-lighter.mp3",
+   "anchorId": "nw_b241",
+   "gain": 0.55,
+   "fileMs": 1896,
+   "offsetMs": 300,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
+  },
+  {
+   "id": "fc_sfx_51",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/envelope-on-the-desk.mp3",
+   "anchorId": "nw_b241",
+   "gain": 0.8,
+   "fileMs": 2928,
+   "offsetMs": 20500,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
+  },
+  {
+   "id": "fc_sfx_52",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/jack-and-the-lighter.mp3",
+   "anchorId": "nw_b229",
+   "gain": 1,
+   "fileMs": 5056,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
+  },
+  {
+   "id": "fc_sfx_53",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/photograph-lifted-and-squared.mp3",
+   "anchorId": "nw_b259",
+   "gain": 1,
+   "fileMs": 7200,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
+  },
+  {
+   "id": "fc_sfx_54",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/vera-gathers-her-photographs.mp3",
+   "anchorId": "nw_b266",
+   "gain": 1,
+   "fileMs": 4450,
+   "offsetMs": 3417,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
+  },
+  {
+   "id": "fc_sfx_55",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/vera-down-jacks-stairs.mp3",
+   "anchorId": "nw_b277",
+   "gain": 1,
+   "fileMs": 3680,
+   "offsetMs": 1798,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
   }
  ],
  "ambience": [
@@ -5211,7 +5291,8 @@
   "ac_sfx_588",
   "ac_sfx_589",
   "ac_amb_842",
-  "ac_vox_132"
+  "ac_vox_132",
+  "ac_sfx_112"
  ],
  "clipPatches": {
   "ac_sfx_562": {
@@ -5628,7 +5709,67 @@
   },
   "ac_vox_130": {
    "src": "/film/voice/s10/168-jack-i-m-sorry-even.mp3",
-   "durationMs": 970
+   "durationMs": 970,
+   "offsetMs": 1872
+  },
+  "ac_vox_120": {
+   "offsetMs": 2045,
+   "src": "/film/voice/s10/166-vera-steadily-she-was-in-that-bar-repaced.mp3",
+   "durationMs": 4310
+  },
+  "ac_vox_121": {
+   "offsetMs": 7608
+  },
+  "ac_vox_122": {
+   "offsetMs": 9453
+  },
+  "ac_vox_123": {
+   "offsetMs": 11538
+  },
+  "ac_vox_124": {
+   "offsetMs": 14287
+  },
+  "ac_vox_126": {
+   "offsetMs": 18705
+  },
+  "ac_sfx_125": {
+   "offsetMs": 10600
+  },
+  "ac_vox_131": {
+   "offsetMs": 3142
+  },
+  "ac_vox_133": {
+   "offsetMs": 7250,
+   "src": "/film/voice/s10/168-jack-businesslike-ten-thousand-yen-a-day-repaced.mp3",
+   "durationMs": 8657
+  },
+  "ac_vox_134": {
+   "offsetMs": 705
+  },
+  "ac_vox_135": {
+   "offsetMs": 2305
+  },
+  "ac_vox_136": {
+   "offsetMs": 1290
+  },
+  "ac_vox_137": {
+   "offsetMs": 4200
+  },
+  "ac_vox_138": {
+   "offsetMs": 5910
+  },
+  "ac_vox_139": {
+   "offsetMs": 9360,
+   "src": "/film/voice/s10/244-jack-long-pause-her-japanese-your-sister-repaced.mp3",
+   "durationMs": 4240
+  },
+  "ac_vox_140": {
+   "offsetMs": 14050,
+   "src": "/film/voice/s10/244-vera-some-badly-repaced.mp3",
+   "durationMs": 2120
+  },
+  "ac_vox_141": {
+   "offsetMs": 16750
   }
  },
  "voiceGainDb": {
@@ -6279,17 +6420,6 @@
      "to": 307,
      "picture": "video:/film/video/festival/lipsync-vera-that-s-not-the-same-as-saying-she-isn-t.mp4",
      "text": "Vera: That's not the same as saying she isn't."
-    }
-   ]
-  },
-  {
-   "beatId": "nw_b266",
-   "cuts": [
-    {
-     "from": 0,
-     "to": 41,
-     "picture": "video:/film/video/festival/lipsync-vera-so-you-ll-look.mp4",
-     "text": "Vera: So you'll look."
     }
    ]
   },
@@ -8745,6 +8875,39 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-vera-and-jack-she-was-in-that-bar-1.mp4": {
+   "shot": "nw_b241",
+   "lines": [
+    {
+     "voice": "/film/voice/s10/166-jack-flatly-i-don-t-do-missing-repaced.mp3",
+     "atMs": -5281
+    },
+    {
+     "voice": "/film/voice/s10/166-vera-steadily-she-was-in-that-bar-repaced.mp3",
+     "atMs": 2045
+    },
+    {
+     "voice": "/film/voice/s10/166-jack-what-did-the-police-tell-you.mp3",
+     "atMs": 7608
+    },
+    {
+     "voice": "/film/voice/s10/167-vera-to-go-home.mp3",
+     "atMs": 9453
+    },
+    {
+     "voice": "/film/voice/s10/167-jack-wearily-it-s-good-advice.mp3",
+     "atMs": 11538
+    },
+    {
+     "voice": "/film/voice/s10/167-vera-is-it-yours-too.mp3",
+     "atMs": 14287
+    },
+    {
+     "voice": "/film/voice/s10/167-jack-do-you-have-photographs-of-her.mp3",
+     "atMs": 18705
+    }
+   ]
+  },
   "/film/video/festival/lipsync-vera-and-jack-somewhere-like-this.mp4": {
    "shot": "nw_b548",
    "lines": [
@@ -8755,6 +8918,65 @@
     {
      "voice": "/film/voice/s22/197-jack-and-you.mp3",
      "atMs": 10375
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-jack-ten-thousand-yen-a-day-1.mp4": {
+   "shot": "nw_b261",
+   "lines": [
+    {
+     "voice": "/film/voice/s10/168-jack-i-m-sorry-even.mp3",
+     "atMs": 1872
+    },
+    {
+     "voice": "/film/voice/s10/168-vera-it-was-a-long-time-ago.mp3",
+     "atMs": 3142
+    },
+    {
+     "voice": "/film/voice/s10/168-jack-businesslike-ten-thousand-yen-a-day-repaced.mp3",
+     "atMs": 7250
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-jack-ten-thousand-yen-a-day-2.mp4": {
+   "shot": "nw_b266",
+   "lines": [
+    {
+     "voice": "/film/voice/s10/168-vera-so-you-ll-look.mp3",
+     "atMs": 705
+    },
+    {
+     "voice": "/film/voice/s10/168-jack-i-ll-look.mp3",
+     "atMs": 2305
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-jack-ten-thousand-yen-a-day-3.mp4": {
+   "shot": "nw_b270",
+   "lines": [
+    {
+     "voice": "/film/voice/s10/244-vera-mr-okada-said-you-found-his.mp3",
+     "atMs": 1290
+    },
+    {
+     "voice": "/film/voice/s10/244-jack-i-found-her.mp3",
+     "atMs": 4200
+    },
+    {
+     "voice": "/film/voice/s10/244-vera-was-she-alive.mp3",
+     "atMs": 5910
+    },
+    {
+     "voice": "/film/voice/s10/244-jack-long-pause-her-japanese-your-sister-repaced.mp3",
+     "atMs": 9360
+    },
+    {
+     "voice": "/film/voice/s10/244-vera-some-badly-repaced.mp3",
+     "atMs": 14050
+    },
+    {
+     "voice": "/film/voice/s10/244-jack-then-she-stands-out-that-helps.mp3",
+     "atMs": 16750
     }
    ]
   },
@@ -9122,15 +9344,6 @@
     {
      "voice": "/film/voice/s6/324-vera-she-gave-me-two-when-she.mp3",
      "atMs": 321
-    }
-   ]
-  },
-  "/film/video/festival/lipsync-vera-so-you-ll-look.mp4": {
-   "shot": "nw_b266",
-   "lines": [
-    {
-     "voice": "/film/voice/s10/168-vera-so-you-ll-look.mp3",
-     "atMs": 0
     }
    ]
   },
@@ -10201,6 +10414,155 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b241": {
+   "captions": [
+    {
+     "text": "She was in that bar. The night two men were shot there.",
+     "inFrame": 49,
+     "outFrame": 163,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "What did the police tell you?",
+     "inFrame": 187,
+     "outFrame": 227,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "To go home.",
+     "inFrame": 227,
+     "outFrame": 263,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "It's good advice.",
+     "inFrame": 277,
+     "outFrame": 343,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "Is it yours, too?",
+     "inFrame": 343,
+     "outFrame": 387,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "Do you have photographs of her?",
+     "inFrame": 449,
+     "outFrame": 503,
+     "speaker": "JACK",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b261": {
+   "captions": [
+    {
+     "text": "I'm sorry.",
+     "inFrame": 50,
+     "outFrame": 75,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "It was a long time ago.",
+     "inFrame": 75,
+     "outFrame": 133,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "Ten thousand yen a day. Plus expenses.",
+     "inFrame": 174,
+     "outFrame": 245,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "I'll need a key to her apartment, her phone number,",
+     "inFrame": 245,
+     "outFrame": 319,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "her friends, where she worked, where she drank.",
+     "inFrame": 319,
+     "outFrame": 381,
+     "speaker": "JACK",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b266": {
+   "captions": [
+    {
+     "text": "So you'll look.",
+     "inFrame": 17,
+     "outFrame": 55,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "I'll look.",
+     "inFrame": 55,
+     "outFrame": 89,
+     "speaker": "JACK",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b270": {
+   "captions": [
+    {
+     "text": "Mr. Okada said you found his daughter.",
+     "inFrame": 36,
+     "outFrame": 101,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "I found her.",
+     "inFrame": 101,
+     "outFrame": 142,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "Was she alive?",
+     "inFrame": 142,
+     "outFrame": 182,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "Her Japanese. Your sister's. Is it good?",
+     "inFrame": 225,
+     "outFrame": 337,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "Some. Badly.",
+     "inFrame": 337,
+     "outFrame": 402,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "Then she stands out. That helps.",
+     "inFrame": 402,
+     "outFrame": 469,
+     "speaker": "JACK",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
@@ -10310,9 +10672,18 @@
   "nw_b1175": 64,
   "nw_b1176": 72,
   "nw_b1177": 81,
-  "nw_b1187": 217
+  "nw_b1187": 217,
+  "nw_b241": 562,
+  "nw_b259": 59,
+  "nw_b260": 114,
+  "nw_b261": 381,
+  "nw_b266": 190,
+  "nw_b270": 469,
+  "nw_b277": 132,
+  "nw_b229": 121
  },
  "lCuts": [
+  "ac_vox_133",
   "ac_vox_55",
   "ac_vox_656"
  ],
@@ -10448,14 +10819,21 @@
   "nw_b200~fc3": 65,
   "nw_b213": 360,
   "nw_b224": 144,
+  "nw_b229": 121,
   "nw_b23": 67,
   "nw_b232": 332,
   "nw_b239": 293,
   "nw_b24": 48,
+  "nw_b241": 562,
   "nw_b25": 48,
   "nw_b251": 332,
+  "nw_b259": 59,
   "nw_b26": 65,
-  "nw_b266": 41,
+  "nw_b260": 114,
+  "nw_b261": 381,
+  "nw_b266": 190,
+  "nw_b270": 469,
+  "nw_b277": 132,
   "nw_b298": 67,
   "nw_b31": 71,
   "nw_b324": 120,

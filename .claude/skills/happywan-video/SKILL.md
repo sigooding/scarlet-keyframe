@@ -45,7 +45,7 @@ The method is HappyWan's own guide (the `happywan-pe-en` skill; the user: "only 
 - **A phone call cuts to both ends:** both rooms and both heads, each speaker on their own lines.
 - **Pace:** "natural, real-time speed", and a pace for each walk. "Walks fast" and "hurries" became a rush and a jog; "barely" became nothing.
 - **Gestures** plainly, with their time: "at 9.5 s he turns his head slowly to his left, then to his right, once: no". A refusal too: "his hands stay in his coat pockets".
-- **Props:** who holds each, from which shot on. A prop that arrives must arrive on screen. The light in a prop's picture carries into the take, so match it to the room first.
+- **Props:** who holds each, from which shot on. A prop that arrives must arrive on screen. The light in a prop's picture carries into the take, so match it to the room first. A prop that a neighbouring take shows too needs its picture in both: in words, a sheet of six photographs came out as a row of five.
 - **Feet:** one shoe on, one bare? Say which in every shot where feet show, as "the foot nearer the camera", not left or right.
 - **No over-the-shoulder shot,** and never one person's back and face in the same frame: it drew two Jacks.
 - **Guns:** in plain, honest words (a scene from a film, actors with prop guns, nobody hurt, no blood). A raised or fired gun is often blocked: cut away to a face or the rain on the sound of it. Don't disguise words to get past a filter; if it refuses, tell the user.
