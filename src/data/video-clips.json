@@ -557,6 +557,30 @@
   "frames": 81,
   "lastMoving": 80
  },
+ "/film/video/festival/hotel-news-1.mp4": {
+  "bytes": 2827122,
+  "fps": 24,
+  "frames": 217,
+  "lastMoving": 216
+ },
+ "/film/video/festival/hotel-wait-1.mp4": {
+  "bytes": 1077290,
+  "fps": 24,
+  "frames": 76,
+  "lastMoving": 75
+ },
+ "/film/video/festival/hotel-wait-2.mp4": {
+  "bytes": 1437085,
+  "fps": 24,
+  "frames": 84,
+  "lastMoving": 83
+ },
+ "/film/video/festival/hotel-wait-3.mp4": {
+  "bytes": 1173289,
+  "fps": 24,
+  "frames": 81,
+  "lastMoving": 80
+ },
  "/film/video/festival/incense.mp4": {
   "bytes": 1677695,
   "fps": 24,
@@ -1866,7 +1890,7 @@
   "lastMoving": 64
  },
  "/film/video/festival/lipsync-vera-the-call-from-ishida-1.mp4": {
-  "bytes": 3917566,
+  "bytes": 5976368,
   "fps": 24,
   "frames": 173,
   "lastMoving": 172
