@@ -166,6 +166,11 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   `sets/jack-office-night/wide-stairs.jpg`, which has it; (2) the stairs' pictures are the mirror image of the room's (rail and sidelight on the left from below
   in 242, on the right in the set): a take on the stairs follows the picture, and no shot shows room and stairs together; (3)
   412 has a dark third floor, while the map has scene 98's roof on the second, so that the trains pass at the roof's eye level.
+  **Used to plan scene 10's five takes (26 Dec 2026**, the user: "can you use the 3d for this one as its accurate"): `shots`
+  frames 4 to 12 are those takes' cameras (`A1-clip` to `D1-alone`; the sheet is `takes/greybox-guides/office-s10-takes.jpg`),
+  each checked clear of the lamp. The cupboard now starts right of the open door and the door leaf lies flat against the north
+  wall, as in the film's clips. Frame 12 (`W-empty`) gave the layout for the empty view west
+  (`office-west-layout.jpg`).
 - `kaneko.js` + `kaneko.html`: **Kaneko's noodle bar and storeroom, The Hive (ground floor)** (scenes 16, 17, 19,
   20, 25, 55, 56, 57, 58, 60, 68, 69, 84 and the raid in s86 / `nw_song_raid_03`–`09`; excludes the s100 new
   brick-arch epilogue). Built on 17 Dec 2026 from `public/film/img/sheets/hive-counter.jpg`, `hive-storeroom.jpg`,
