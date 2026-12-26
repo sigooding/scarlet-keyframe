@@ -2,7 +2,7 @@
 
 **State:** sent to the user on 26 Dec 2026, waiting for their answer. Nothing generated. `plan-1.jpg` and `plan-2.jpg` show all 39 shots (made by `plan-page.py`); `take-2-sheet.jpg` is the first take's sheet.
 
-About **53,000 credits**: 84 s of new video in six takes (50,900) and three 4K picture sheets (3 x 687). HappyWan, 720p, Route 2. **First: picture sheet 1 (687) and take 2, the lobby (7,271), as the test of the masks.** Each take installs on its own, so the user can stop after any of them.
+About **53,000 credits**: 84 s of new video in six takes (50,900) and three 4K picture sheets (687 each plus about 172 for every picture sent: sheet 1 came to 1,031 with its references joined into two collages). HappyWan, 720p, Route 2. **First: picture sheet 1 (1,031) and take 2, the lobby (7,271), as the test of the masks.** Each take installs on its own, so the user can stop after any of them.
 
 ## What the user asked for
 

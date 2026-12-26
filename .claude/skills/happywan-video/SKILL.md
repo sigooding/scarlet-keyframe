@@ -32,7 +32,7 @@ This is the working page. The tests, the reasons and the user's words are in `re
 
 ### Character sheets
 
-A look with no cast picture gets a sheet before its take, from the film's best pictures of that look, which the user picks. Nano Banana 3 (`gemini-nano-banana-3`, 16:9, 4K, thinking high, about 1,400 credits), plain mid-grey: a face close-up in the left third, then the same person full length from the front, from the side the cameras see and from behind; hands empty, no text, the scene's make-up. Save `<look>-sheet.jpg` and the close-up as `<look>-head.jpg`, and index both.
+A look with no cast picture gets a sheet before its take, from the film's best pictures of that look, which the user picks. Nano Banana 3 (`gemini-nano-banana-3`, 16:9, 4K: 687 credits plus about 172 for each picture sent, so join those into one or two collages), plain mid-grey: a face close-up in the left third, then the same person full length from the front, from the side the cameras see and from behind; hands empty, no text, the scene's make-up. Save `<look>-sheet.jpg` and the close-up as `<look>-head.jpg`, and index both.
 
 ## Writing the prompt
 
@@ -48,7 +48,7 @@ The method is HappyWan's own guide (the `happywan-pe-en` skill; the user: "only 
 - **Props:** who holds each, from which shot on. A prop that arrives must arrive on screen. The light in a prop's picture carries into the take, so match it to the room first. A prop that a neighbouring take shows too needs its picture in both: in words, a sheet of six photographs came out as a row of five.
 - **Feet:** one shoe on, one bare? Say which in every shot where feet show, as "the foot nearer the camera", not left or right.
 - **No over-the-shoulder shot,** and never one person's back and face in the same frame: it drew two Jacks.
-- **Guns:** in plain, honest words (a scene from a film, actors with prop guns, nobody hurt, no blood). A raised or fired gun is often blocked: cut away to a face or the rain on the sound of it. Don't disguise words to get past a filter; if it refuses, tell the user.
+- **Guns:** in plain, honest words (a scene from a film, actors with prop guns, nobody hurt, no blood). A raised or fired gun is often blocked: cut away to a face or the rain on the sound of it. A picture of a man holding one was blocked at upload (26 Dec 2026): send his costume with empty hands and name the prop gun in words. Don't disguise words or files to get past a filter; if it refuses, tell the user.
 - **Masks:** a picture, and the mask named for each man in every shot.
 - **Exclusions say what stays:** "No music. Keep the rain and her heels." Words on screen are named separately.
 - **Several pictures of one person** are bound together: "all four show one woman".
