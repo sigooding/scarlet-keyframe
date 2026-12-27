@@ -28,6 +28,7 @@ This is the working page. The tests, the reasons and the user's words are in `re
 - **Anything seen close:** a photograph, a document, a screen, a mask. In words alone, Mara's passport photo came out as a child and the raid's masks changed in every shot. Keep them in `public/film/img/props/`.
 - **A frame from a take** goes through Nano Banana 3 first (`gemini-nano-banana-3-upscale`, or an edit: "Recreate reference 1 as a sharp, high-resolution photograph…").
 - **Never** a board of a shot, nor a still of the grey 3D set. The user's own reference shots are in `public/film/img/vid_references/`.
+- **A 3D view as the layout for Nano Banana** gives several empty views on one sheet (the raid's yard: four for 1,031 credits). Render it without its rain, which is copied as hard white dashes, and say which views show no lamp.
 - **Route 1** (the shots' own boards) only when the sets don't exist or the user picks it: boards leak wrong sides, extra people and built-in props into the take.
 
 ### Character sheets
