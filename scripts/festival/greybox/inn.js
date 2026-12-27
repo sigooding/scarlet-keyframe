@@ -3,7 +3,7 @@
 // take already in the film fits ONE building, and Jack has one clear way out of it. See README, "The Roadside Inn".
 //
 // Shots:  plan 0 (ground floor and yard) / 1 (upstairs), views 0-12 (each camera with its people),
-//         empty 0-12 (the same cameras, nobody there), raid 0-7 (the escape, step by step), board 0-35 (every shot of the
+//         empty 0-12 (the same cameras, nobody there), raid 0-7 (the escape, step by step), board 0-48 (every shot of the
 //         raid, inn-raid.js: the layout guide its pictures and takes are made from).
 import { createKit } from './_gb.js';
 import { INN, buildInn, buildTruck } from './inn-set.js';
@@ -92,7 +92,7 @@ const sky = new THREE.DirectionalLight(0xa8c4dc, 0.9); sky.position.set(-9, 16, 
 const pt = (hex, k, x, y, z, d = 9) => { const l = new THREE.PointLight(hex, k, d, 1.6); l.position.set(x, y, z); scene.add(l); return l; };
 const warm = [pt(0xffd89a, 9, -0.9, 2.3, -3.3), pt(0xffd89a, 5, -0.25, 2.1, 1.8, 6), pt(0xdcefe6, 7, -3.2, 2.1, 3.6, 7)];
 const upstairs = [pt(0xffcf8a, 5, -1.7, F2 + 1.1, -3.3, 6), pt(0xffd89a, 4, 1.2, F2 + 1.9, -0.92, 8), pt(0xe8e0c8, 5, -4.0, F2 + 1.9, 0.6, 6)];
-const yardLight = pt(0xbfe4ff, 26, 7.2, 5.1, 15, 26), frontLight = pt(0xffcf8a, 12, 0.2, 2.1, -6.0, 10);
+const yardLight = pt(0xbfe4ff, 26, 8.1, 5.1, 12.8, 26), frontLight = pt(0xffcf8a, 12, 0.2, 2.1, -6.0, 10);
 const state = { light: 'night', backDoor: true, pantry: false, bathWindow: false, screens: false, keys: false, gate: false, ringing: false, route: false, rain: true };
 function setLight(m = 'night') {
   state.light = m; const flat = m === 'plan';
@@ -154,11 +154,12 @@ function placeShot(s) {
     if (o.gun) { const h = o.gun === 'up' ? [0.22, 2.05, 0.3, -1.2] : o.gun === 'aim' ? [0.18, 1.38, 0.62, 0] : [0.18, 0.98, 0.42, 0.6]; const g = box(0.06, 0.12, 0.5, h[0], h[1], h[2], 0x050607, { rx: h[3], parent: c }); g.castShadow = false; }
   }
   if (s.burst) for (let i = 0; i < 26; i++) { const r = 0.1 + (i * 37 % 11) * 0.055, a = i * 2.4, q = 0.05 + (i % 4) * 0.02; box(q, q, 0.02, s.burst[0] + Math.cos(a) * r, s.burst[1] + Math.sin(a * 1.7) * r, s.burst[2] + Math.sin(a) * r, 0xe8e2cc, { rx: i, ry: i * 2, parent: acts }); }
+  for (const [w, h, d, x, y, z] of s.black || []) box(w, h, d, x, y, z, 0x05070a, { parent: acts });   // a dark room behind an opening
   fire.intensity = s.flash ? 14 : 0; if (s.flash) { fire.position.set(...s.flash); K.sph(0.13, ...s.flash, glow(0xffe08a), { parent: acts }); }
-  raiders.forEach((r, i) => { const [x, z, ry] = (s.cars || PARKED)[i]; r.visible = true; r.position.set(x, 0, z); r.rotation.y = ry; });
-  if (s.truck) { truck.position.set(s.truck[0], 0, s.truck[1]); truck.rotation.y = Math.PI / 2; } truck.userData.setLights(!!s.lights);
+  raiders.forEach((r, i) => { const at = (s.cars || PARKED)[i]; r.visible = !!at; if (at) { r.position.set(at[0], 0, at[1]); r.rotation.y = at[2]; } });   // cars: [] = none
+  if (s.truck) { truck.position.set(s.truck[0], 0, s.truck[1]); truck.rotation.y = s.truck[2] ?? Math.PI / 2; } truck.userData.setLights(!!s.lights);
 }
-function clearShot() { acts.clear(); fire.intensity = 0; raiders.forEach((r, i) => { r.position.set(PARKED[i][0], 0, PARKED[i][1]); r.rotation.y = PARKED[i][2]; }); }
+function clearShot() { acts.clear(); fire.intensity = 0; raiders.forEach((r, i) => { r.visible = true; r.position.set(PARKED[i][0], 0, PARKED[i][1]); r.rotation.y = PARKED[i][2]; }); }
 
 let shot = 'plan', lastMeta = {};
 function renderFrame(f = 0) {
@@ -169,16 +170,16 @@ function renderFrame(f = 0) {
     applyVis(two ? { showRoof: false } : { floor: 1 }); active = ortho; const q = (x, z) => proj(ortho, x, 0, z);
     lastMeta = {
       labels: (two ? [["JACK'S ROOM", -1.1, -3.9], ['SPARE ROOM', -4.2, -3.2], ['LINEN', 0.95, -4.2], ['STAIRHEAD', 4.8, -2.4], ['CORRIDOR', 1.6, -0.92], ['SPARE ROOMS (SHOJI)', 1.3, 1.1], ['BATH', -4.6, 0.3], ['TUB', -4.2, 1.95], ['TIN ROOF', -1.2, 5.0], ['GUTTER', -1.2, 7.5]]
-        : [['PHONE', -2.65, -5.15], ['KEYS', -1.75, -5.15], ['FRONT DOORS', -0.3, -5.5], ['DRINKS', 0.8, -5.15], ['COUNTER', -1.75, -2.65], ['LOBBY', -3.9, -2.4], ['STAIRS UP', 2.8, -3.25], ['CORRIDOR', -0.25, 3.9], ['KITCHEN', -3.7, 2.6], ['PANTRY', -2.1, 6.95], ["THE NODAS' ROOMS", 2.9, 0.6], ['BACK DOOR', -4.6, 6.95], ['TRUCK', 2.8, 11.9], ['FARM GATE', 10.3, 7.2], ['SHED', -6.2, 6.8], ['YARD LAMP', 7.6, 15.9], ["JACK'S CAR", -7.6, -9.6], ['GRAVEL LOT', 1.0, -9.4], ['TRACK, NORTH TO THE HIGHWAY', 11.6, 12.0]]).map(([t, x, z]) => [t, ...q(x, z)]),
+        : [['PHONE', -2.65, -5.15], ['KEYS', -1.75, -5.15], ['FRONT DOORS', -0.3, -5.5], ['DRINKS', 0.8, -5.15], ['COUNTER', -1.75, -2.65], ['LOBBY', -3.9, -2.4], ['STAIRS UP', 2.8, -3.25], ['CORRIDOR', -0.25, 3.9], ['KITCHEN', -3.7, 2.6], ['PANTRY', -2.1, 6.95], ["THE NODAS' ROOMS", 2.9, 0.6], ['BACK DOOR', -4.6, 6.95], ['TRUCK', 2.8, 11.9], ['FARM GATE', 10.3, 7.2], ['SHED', -6.2, 6.8], ['YARD LAMP', 7.4, 13.5], ["JACK'S CAR", -7.6, -9.6], ['GRAVEL LOT', 1.0, -9.4], ['TRACK, NORTH TO THE HIGHWAY', 11.6, 12.0]]).map(([t, x, z]) => [t, ...q(x, z)]),
       route: ROUTE.map(([fl, x, z, n]) => ({ f: fl, p: q(x, z), n: n || 0 })), cams: CAMS.map((c) => ({ id: c.id, up: c.pos[1] > 3.5 && c.pos[2] < 3, p: q(c.pos[0], c.pos[2]), t: q(c.target[0], c.target[2]) })), m1: [q(0, 0), q(1, 0)],
     };
   } else if (shot === 'views' || shot === 'empty') {
     const c = CAMS[f % CAMS.length]; setLight('night'); placeBlock(shot === 'empty' ? BLOCKS[0] : BLOCKS[c.blk]); applyVis(); setCam(c); renderer.render(scene, cam);
     lastMeta = { id: c.id, name: c.name, film: c.film, mm: c.mm, people: people(cam) };
-  } else if (shot === 'board') {
-    const s = RAID_SHOTS[f % RAID_SHOTS.length]; placeShot(s); applyVis(); setCam(s); hemi.intensity = 1.35;
+  } else if (shot === 'board' || shot === 'boardempty') {
+    let s = RAID_SHOTS[f % RAID_SHOTS.length]; if (shot === 'boardempty') s = { ...s, who: [] }; placeShot(s); truck.visible = !(shot === 'boardempty' && s.truck && s.truck[0] > 20); applyVis(); setCam(s); hemi.intensity = 1.35;
     lastMeta = { id: s.id, name: s.name, mm: s.mm, film: s.film, people: s.who.map(([n, x, y, z]) => [n, ...proj(cam, x, y + 1.0, z)]) };
-    renderer.render(scene, cam); const url = renderer.domElement.toDataURL('image/png'); clearShot(); return url;
+    renderer.render(scene, cam); const url = renderer.domElement.toDataURL('image/png'); clearShot(); truck.visible = true; return url;
   } else if (shot === 'raid') {
     const b = RAID[f % RAID.length], c = RCAM[b.id]; setLight('night'); placeBlock(b); setState({ route: false, rain: false }); applyVis(c.vis); if (c.vis.floor === 1) Object.values(P).forEach((o) => { if (o.position.y > 2.5) o.visible = false; }); setCam(c); hemi.intensity = 1.7; renderer.render(scene, cam);
     lastMeta = { id: b.id, name: b.name, people: people(cam) };

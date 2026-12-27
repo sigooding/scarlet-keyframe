@@ -16,7 +16,7 @@ This is the working page. The tests, the reasons and the user's words are in `re
    ```bash
    npx vite-node scripts/festival/take-sheet.ts <out.jpg> <shot>... --title "..." --plan "..." --alt-ref "<picture>::<job>" [--ref "<picture>::<job>"] [--map <picture>] [--not-sent "<shot>::<why>"]
    ```
-   `--alt-ref` is Route 2 (green; `make:<picture>` marks one still to be made from it), `--ref` an extra picture for Route 1 (blue), `--map` a plan or 3D view only the user sees (grey). One `--plan` line each for length, track, cuts, cameras, action, weather and price.
+   `--alt-ref` is Route 2 (green; `make:<picture>` marks one still to be made from it), `--ref` an extra picture for Route 1 (blue), `--map` a plan or 3D view only the user sees (grey). One `--plan` line each for length, track, cuts, cameras, action, weather and price. Where the shots change, add `--shot "<shot>::<3D view>::<heading>::<what happens>"` for each: a storyboard, new view beside the old still (example: `takes/plans-and-sketches/inn-raid/take-6-sheet.sh`).
 3. **Track:** `shot-voice-track.ts` (`whole-shot-lipsync`), always with room tone or weather under it. A near-silent track failed twice and was charged twice.
 4. **References, prompt, generate:** below. One take, once.
 5. **Check it, send the raw take, fit, install:** `whole-shot-lipsync`.

@@ -15,7 +15,7 @@ export const INN = {
   X0: -5.4, X1: 5.4, Z0: -4.8, Z1: 2.6, H1: 2.75, H2: 2.55, KX1: 0.52, KZ1: 6.6, LS: -1.3,
   roofTop: 3.12, roofLow: 2.36, eaveZ: 7.35,
   hall: { x0: -0.9, x1: 0.4 }, up: { z0: -1.55, z1: -0.3 }, stairs: { x0: 1.2, x1: 4.26, z0: -3.75, z1: -2.75 },
-  truck: { at: [2.8, 0, 11.9], ry: Math.PI / 2 - 0.12 }, truckOut: { at: [12.4, 0, 9.5], ry: Math.PI / 2 },
+  truck: { at: [2.8, 0, 11.9], ry: Math.PI / 2 + 0.37 }, truckOut: { at: [12.4, 0, 9.5], ry: Math.PI / 2 },
 };
 
 export function buildInn(K, { ox = 0, oz = 0, parent } = {}) {
@@ -183,8 +183,11 @@ export function buildInn(K, { ox = 0, oz = 0, parent } = {}) {
   for (const [x, z, s] of [[-1.5, 10.2, 2.6], [5.8, 9.8, 3.2], [1.2, 15.2, 2.4], [14, 9.4, 2.2]]) plane(s, s * 0.55, glow(0x5c8896, { transparent: true, opacity: 0.35 }), x, 0.02, z, -Math.PI / 2, 0, G.yard);
   const fence = (x0, z0, x1, z1) => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(L / 2.4)); for (let i = 0; i <= n; i++) box(0.13, 1.25, 0.13, x0 + (x1 - x0) * i / n, 0.62, z0 + (z1 - z0) * i / n, 0x5c4a38, { parent: G.yard }); for (const y of [0.45, 0.82, 1.14]) box(0.06, 0.1, L, (x0 + x1) / 2, y, (z0 + z1) / 2, 0x6c5842, { ry: Math.atan2(x1 - x0, z1 - z0), parent: G.yard }); };
   fence(X1, 2.6, 9, 2.6); fence(9, 2.6, 9, 7.7); fence(9, 11.3, 9, 20); fence(9, 20, -9.4, 20); fence(-9.4, 20, -9.4, 5.6);                  // open between the fence and the shed: the way round from the front
-  cyl(0.06, 0.09, 5.4, 7.6, 2.7, 15.2, 0x4a5256, { seg: 6, parent: G.yard }); const yardLamp = box(0.5, 0.1, 0.24, 7.4, 5.4, 15.2, glow(0xd4f4ff), { parent: G.yard });
-  for (const y of [0.35, 0.75, 1.15]) box(0.07, 0.12, 3.6, 9, y, 9.5, 0x8a7052, { parent: G.gateOk }); box(0.06, 0.1, 3.7, 9, 0.75, 9.5, 0x7e664a, { rx: 0.22, parent: G.gateOk });
+  // 27 Dec 2026, from the truck take and the porch clip: the truck points at the gate, the lamp stands one bay south of the gate,
+  // inside the fence, and the gate is two leaves with crossed braces
+  cyl(0.06, 0.09, 5.4, 8.5, 2.7, 12.8, 0x4a5256, { seg: 6, parent: G.yard }); const yardLamp = box(0.5, 0.1, 0.24, 8.3, 5.4, 12.8, glow(0xd4f4ff), { parent: G.yard });
+  for (const z of [7.7, 11.3]) box(0.18, 1.45, 0.18, 9, 0.72, z, 0x7a6248, { parent: G.yard });
+  for (const c of [8.6, 10.4]) { for (const y of [0.3, 0.55, 0.8, 1.05, 1.25]) box(0.06, 0.09, 1.72, 9, y, c, 0x9a8060, { parent: G.gateOk }); for (const e of [-0.84, 0.84]) box(0.07, 1.1, 0.09, 9, 0.76, c + e, 0x9a8060, { parent: G.gateOk }); for (const r of [0.5, -0.5]) box(0.05, 0.08, 1.9, 8.96, 0.77, c, 0xa88c68, { rx: r, parent: G.gateOk }); }
   for (const [x, y, z, ry, rz] of [[10.6, 0.7, 7.6, 0.6, 0.5], [10.9, 0.5, 11.6, -0.7, -0.5], [12.6, 0.12, 8.4, 0.3, 0], [9.4, 0.8, 7.9, 1.2, 0.8]]) box(1.7, 0.12, 0.08, x, y, z, 0x8e7456, { ry, rz, parent: G.gateBroken });
 
   // ---- what changes in the story
