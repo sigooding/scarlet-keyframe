@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """The sound beds sent with the raid's last takes: 1, 3a, 3b, 4a, 4b, 5a and 5b.
 
-    python3 take-last-tracks.py            writes take-<name>-track.mp3 for all seven, beside this file
+    python3 take-last-tracks.py [<name>...]   writes take-<name>-track.mp3 beside this file, all seven if none is named
 
 Every sound is one the film already has, on the times of the prompts (take-<name>-prompt.txt). No credits.
 """
-import subprocess
+import subprocess, sys
 from pathlib import Path
 import numpy as np
 from scipy.signal import butter, sosfilt
@@ -34,7 +34,7 @@ TAKES = {
     "3a": (8, [(S + "loop-inn-night.mp3", 0, 8, 9), (S + "loop-window-rain.mp3", 0, 8, -6, 1800)],
            [(S + "jack-running.mp3", 0, 0, 0, 4.2), (S + "smg-burst-suppressed.mp3", 2.4, -5, 0, .9), (S + "door-bolt.mp3", 4.75, 4), (S + "festival/window-stuck.mp3", 5.95, 4, 0, 2.05)]),
     "3b": (7, [(S + "loop-window-rain.mp3", 0, 7, 3), (S + "rain-tin-roof.mp3", 0, 7, -4)],
-           [(S + "window-forced.mp3", .1, 2, 2.0, 2.9), (S + "glass-case-shatter.mp3", .5, -8, 0, 1.4), (S + "tin-roof-slide.mp3", 2.0, 8, 0, 2.8), (S + "footsteps-wet.mp3", 4.3, -4, 0, .5)]),
+           [(S + "window-forced.mp3", .1, 2, 2.0, 2.9), (S + "glass-case-shatter.mp3", .5, -8, 0, 1.4), (S + "tin-roof-slide.mp3", 1.6, 8, 0, 2.5), (S + "footsteps-wet.mp3", 4.1, -4, 0, .5)]),
     "4a": (12, [(S + "loop-inn-night.mp3", 0, 12, 4), (S + "loop-window-rain.mp3", 0, 1.5, -2), (S + "loop-window-rain.mp3", 1.5, 12, -6, 1800)],
            [(V + "s44/214-jack-stay-whatever-you-hear.mp3", 2.9, 0), (V + "s44/214-mrsnoda-my-husband.mp3", 6.3, -2), (V + "s44/214-jack-i-ll-get-him.mp3", 8.3, 0), (S + "doors-close-softly.mp3", 11.2, -6, 0, .7)]),
     "4b": (6, [(S + "loop-window-rain.mp3", 0, 6, -8, 1800), (S + "amb-room-tone.mp3", 0, 6, 4)],
@@ -48,6 +48,7 @@ TAKES = {
 
 if __name__ == "__main__":
     for name, (sec, beds, sounds) in TAKES.items():
+        if sys.argv[1:] and name not in sys.argv[1:]: continue
         mix = np.zeros(sec * SR)
         for src, a, b, db, *hz in beds:
             y = read(src); n = int((b - a) * SR); y = np.tile(y, n // len(y) + 2)[SR // 2: SR // 2 + n]
