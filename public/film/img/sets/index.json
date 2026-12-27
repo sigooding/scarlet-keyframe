@@ -1267,5 +1267,65 @@
       "public/film/video/festival/alive-inn-jack-arrives-1.mp4"
     ],
     "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of nine: takes/plans-and-sketches/inn-raid/sheet-2-prompt.txt; the film's own inn and Jack's own car put in by hand (fix-scripts/car-park-set.py)"
+  },
+  {
+    "file": "inn-upstairs-night/corridor-to-the-bathroom.jpg",
+    "place": "inn-upstairs-night",
+    "slugline": "INT. ROADSIDE INN, UPSTAIRS CORRIDOR - NIGHT",
+    "view": "looking west to the lit bathroom: paper screens left, wooden doors right",
+    "scenes": [
+      "nw_s34",
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-2-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-2-ref-places.jpg"
+    ],
+    "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of nine: takes/plans-and-sketches/inn-raid/sheet-2-prompt.txt; the bathroom's own dark door, opening inwards, put in by hand (fix-scripts/upstairs-set.py)"
+  },
+  {
+    "file": "inn-upstairs-night/corridor-to-the-stairs.jpg",
+    "place": "inn-upstairs-night",
+    "slugline": "INT. ROADSIDE INN, UPSTAIRS CORRIDOR - NIGHT",
+    "view": "looking east to the top of the stairs: wooden doors left, paper screens right",
+    "scenes": [
+      "nw_s34",
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-2-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-2-ref-places.jpg"
+    ],
+    "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of nine: takes/plans-and-sketches/inn-raid/sheet-2-prompt.txt; as it came"
+  },
+  {
+    "file": "inn-upstairs-night/bathroom-door.jpg",
+    "place": "inn-upstairs-night",
+    "slugline": "INT. ROADSIDE INN, UPSTAIRS BATHROOM - NIGHT",
+    "view": "from the corner by the tub, back at the open door and the corridor",
+    "scenes": [
+      "nw_s34",
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-2-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-2-ref-places.jpg"
+    ],
+    "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of nine: takes/plans-and-sketches/inn-raid/sheet-2-prompt.txt; the corridor seen through the door turned round by hand (fix-scripts/upstairs-set.py)"
+  },
+  {
+    "file": "inn-upstairs-night/bathroom-tub-and-window.jpg",
+    "place": "inn-upstairs-night",
+    "slugline": "INT. ROADSIDE INN, UPSTAIRS BATHROOM - NIGHT",
+    "view": "the empty tub under the small frosted window, the door out of frame",
+    "scenes": [
+      "nw_s34",
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-2-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-2-ref-places.jpg"
+    ],
+    "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of nine: takes/plans-and-sketches/inn-raid/sheet-2-prompt.txt; night put behind the window by hand (fix-scripts/upstairs-set.py)"
   }
 ]
