@@ -336,6 +336,90 @@
     "prompt": "Nano Banana 3, 26 Dec 2026, 859 credits for a sheet of four: takes/plans-and-sketches/inn-raid/sheet-truck-prompt.txt; cropped, a second pair of pedals put into the dark"
   },
   {
+    "file": "inn-yard-night/back-of-the-inn.jpg",
+    "place": "inn-yard-night",
+    "slugline": "EXT. ROADSIDE INN, THE YARD - NIGHT",
+    "view": "from low behind the pickup across the mud to the dark back of the inn",
+    "scenes": [
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-yard-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-yard-ref-places.jpg"
+    ],
+    "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of four: takes/plans-and-sketches/inn-raid/sheet-yard-prompt.txt; hard rain dashes softened by hand, a second lamp post taken out"
+  },
+  {
+    "file": "inn-yard-night/along-the-pickup.jpg",
+    "place": "inn-yard-night",
+    "slugline": "EXT. ROADSIDE INN, THE YARD - NIGHT",
+    "view": "along the pickup's sheltered side to the closed gate and the lamp",
+    "scenes": [
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-yard-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-yard-ref-places.jpg"
+    ],
+    "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of four: takes/plans-and-sketches/inn-raid/sheet-yard-prompt.txt; hard rain dashes softened by hand"
+  },
+  {
+    "file": "inn-yard-night/along-the-pickup-near.jpg",
+    "place": "inn-yard-night",
+    "slugline": "EXT. ROADSIDE INN, THE YARD - NIGHT",
+    "view": "the same, nearer: the rear wheel, the cab door, the gate",
+    "scenes": [
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-yard-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-yard-ref-places.jpg"
+    ],
+    "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of four: takes/plans-and-sketches/inn-raid/sheet-yard-prompt.txt; hard rain dashes softened by hand; a crop of along-the-pickup.jpg"
+  },
+  {
+    "file": "inn-yard-night/gate-from-outside.jpg",
+    "place": "inn-yard-night",
+    "slugline": "EXT. ROADSIDE INN, THE YARD - NIGHT",
+    "view": "the closed gate from the track, the pickup behind it with its headlights on, the inn at the right",
+    "scenes": [
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-yard-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-yard-ref-places.jpg"
+    ],
+    "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of four: takes/plans-and-sketches/inn-raid/sheet-yard-prompt.txt; hard rain dashes softened by hand"
+  },
+  {
+    "file": "inn-yard-night/broken-gate.jpg",
+    "place": "inn-yard-night",
+    "slugline": "EXT. ROADSIDE INN, THE YARD - NIGHT",
+    "view": "the smashed gateway from inside the yard, the empty track going away",
+    "scenes": [
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-yard-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-yard-ref-places.jpg"
+    ],
+    "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of four: takes/plans-and-sketches/inn-raid/sheet-yard-prompt.txt; hard rain dashes softened by hand, a leaf hanging the wrong way taken out"
+  },
+  {
+    "file": "inn-yard-night/broken-gate-near.jpg",
+    "place": "inn-yard-night",
+    "slugline": "EXT. ROADSIDE INN, THE YARD - NIGHT",
+    "view": "the same, nearer",
+    "scenes": [
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-yard-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-yard-ref-places.jpg"
+    ],
+    "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of four: takes/plans-and-sketches/inn-raid/sheet-yard-prompt.txt; hard rain dashes softened by hand; a crop of broken-gate.jpg"
+  },
+  {
     "file": "small-bar-night/in.jpg",
     "place": "small-bar-night",
     "slugline": "INT. SMALL BAR, KANDA - NIGHT",

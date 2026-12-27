@@ -605,6 +605,18 @@
   "frames": 121,
   "lastMoving": 120
  },
+ "/film/video/festival/jack-crosses-the-yard-1.mp4": {
+  "bytes": 2529080,
+  "fps": 24,
+  "frames": 66,
+  "lastMoving": 65
+ },
+ "/film/video/festival/jack-crosses-the-yard-2.mp4": {
+  "bytes": 2537007,
+  "fps": 24,
+  "frames": 67,
+  "lastMoving": 66
+ },
  "/film/video/festival/jack-lifts-the-photograph-1.mp4": {
   "bytes": 1246062,
   "fps": 24,
@@ -1408,6 +1420,24 @@
   "fps": 25,
   "frames": 37,
   "lastMoving": 36
+ },
+ "/film/video/festival/lipsync-maskedleader-hes-gone-1.mp4": {
+  "bytes": 2484667,
+  "fps": 24,
+  "frames": 68,
+  "lastMoving": 67
+ },
+ "/film/video/festival/lipsync-maskedleader-hes-gone-2.mp4": {
+  "bytes": 1825283,
+  "fps": 24,
+  "frames": 77,
+  "lastMoving": 76
+ },
+ "/film/video/festival/lipsync-maskedleader-hes-gone-3.mp4": {
+  "bytes": 1769358,
+  "fps": 24,
+  "frames": 96,
+  "lastMoving": 95
  },
  "/film/video/festival/lipsync-maskedman-first-position-done-1.mp4": {
   "bytes": 3047955,

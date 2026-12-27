@@ -16,7 +16,7 @@ This is the working page. The tests, the reasons and the user's words are in `re
    ```bash
    npx vite-node scripts/festival/take-sheet.ts <out.jpg> <shot>... --title "..." --plan "..." --alt-ref "<picture>::<job>" [--ref "<picture>::<job>"] [--map <picture>] [--not-sent "<shot>::<why>"]
    ```
-   `--alt-ref` is Route 2 (green; `make:<picture>` marks one still to be made from it), `--ref` an extra picture for Route 1 (blue), `--map` a plan or 3D view only the user sees (grey). One `--plan` line each for length, track, cuts, cameras, action, weather and price.
+   `--alt-ref` is Route 2 (green; `make:<picture>` marks one still to be made from it), `--ref` an extra picture for Route 1 (blue), `--map` a plan or 3D view only the user sees (grey). One `--plan` line each for length, track, cuts, cameras, action, weather and price. Where the shots change, add `--shot "<shot>::<3D view>::<heading>::<what happens>"` for each: a storyboard, new view beside the old still (example: `takes/plans-and-sketches/inn-raid/take-6-sheet.sh`).
 3. **Track:** `shot-voice-track.ts` (`whole-shot-lipsync`), always with room tone or weather under it. A near-silent track failed twice and was charged twice.
 4. **References, prompt, generate:** below. One take, once.
 5. **Check it, send the raw take, fit, install:** `whole-shot-lipsync`.
@@ -26,8 +26,10 @@ This is the working page. The tests, the reasons and the user's words are in `re
 - **The place, empty:** one wide picture for each direction a camera looks; outside, an aerial of the whole place plus the two directions. Index: `public/film/img/sets/README.md`. A missing room is an edit of the scene's best picture: Nano Banana 3, or GPT Image 2.5 Sunburst where the layout must hold.
 - **The people:** a cast head each, in the look the scene has (`public/film/img/cast/README.md`).
 - **Anything seen close:** a photograph, a document, a screen, a mask. In words alone, Mara's passport photo came out as a child and the raid's masks changed in every shot. Keep them in `public/film/img/props/`.
+- **Anything that moves into the open** needs its own clear, whole picture. The raid's pickup was half hidden by a gate in its reference, and drove out a newer model; the porch behind it came out lit. Say what is dark in the shot's own words too.
 - **A frame from a take** goes through Nano Banana 3 first (`gemini-nano-banana-3-upscale`, or an edit: "Recreate reference 1 as a sharp, high-resolution photograph…").
 - **Never** a board of a shot, nor a still of the grey 3D set. The user's own reference shots are in `public/film/img/vid_references/`.
+- **A 3D view as the layout for Nano Banana** gives several empty views on one sheet (the raid's yard: four for 1,031 credits). Render it without its rain, which is copied as hard white dashes, and say which views show no lamp.
 - **Route 1** (the shots' own boards) only when the sets don't exist or the user picks it: boards leak wrong sides, extra people and built-in props into the take.
 
 ### Character sheets

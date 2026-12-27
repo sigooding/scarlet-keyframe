@@ -8,6 +8,7 @@
 const E = Math.PI / 2, WST = -Math.PI / 2, S = 0, N = Math.PI, F2 = 2.87;
 const wreck = { keys: true, roomDoor: true, coat: false, screens: true, bathWindow: true, asleep: true };
 const dark = { ...wreck, lit: false };
+const DARKROOM = [[5.6, 2.2, 0.05, -2.4, 1.25, 6.3]];                                     // the unlit kitchen, seen from the yard
 
 export const RAID_SHOTS = [
   // sheet A: they arrive
@@ -59,4 +60,11 @@ export const RAID_SHOTS = [
   { id: 'nw_b818 (plan 20)', name: 'My husband: Mrs. Noda on the pantry floor', pos: [-2.62, 1.02, 4.72], target: [-2.62, 0.78, 6.1], mm: 32, who: [['MRS NODA', -2.62, 0.17, 6.02, N, { pose: 'kneel' }]], set: { ...wreck, pantry: true } },
   { id: 'b20 (plan 22)', name: 'One gunman at the doors', pos: [-4.1, 1.5, -1.75], target: [-0.7, 1.0, -3.3], mm: 26, who: [['G1', 0.05, 0.17, -4.1, N, { gun: 'low' }], ['JACK', -0.7, 0.17, -3.05, -1.2, { lean: 0.12 }], ['MR NODA', -1.75, 0.17, -1.95, N, { pose: 'sit' }]], set: wreck },
   { id: 'b22 (plan 24)', name: 'Jack low at the corridor mouth, the flashes', pos: [-0.55, 1.05, -3.0], target: [-0.35, 0.95, -1.2], mm: 35, who: [['JACK', -0.35, 0.17, -1.35, N, { pose: 'crouch' }]], flash: [-0.9, 1.6, -3.4], set: dark },
+  // the yard take, planned 27 Dec 2026 (takes/plans-and-sketches/inn-raid/take-6a-prompt.txt and take-6b-prompt.txt): its five cameras (board 44-48; shot "boardempty" renders
+  // the same places with nobody there, the layout for their pictures)
+  { id: 'b28 (yard take 1)', name: 'Out of the dark door, at us; the third man at the corner', pos: [0.15, 0.62, 15.9], target: [-2.35, 1.75, 8.0], mm: 24, ext: true, cars: [], who: [['JACK', -1.35, 0, 11.3, 0.5, { pose: 'walk', lean: 0.32 }], ['G2', -5.35, 0, 8.7, 1.0, { pose: 'walk', gun: 'low' }]], set: dark, black: DARKROOM },
+  { id: 'b29 (yard take 2)', name: 'Down behind the truck; holes come through its side', pos: [0.2, 0.55, 16.3], target: [3.1, 0.95, 12.9], mm: 26, ext: true, cars: [], who: [['JACK', 2.88, -0.3, 13.08, 0.37, { pose: 'sit', arm: -0.9, armL: -0.9 }]], set: dark, black: DARKROOM },
+  { id: 'b34 (yard take 3)', name: 'The gate, from the track, the moment before', pos: [14.0, 0.72, 11.7], target: [9.0, 1.3, 9.45], mm: 26, ext: true, cars: [], lights: true, truck: [5.9, 10.1, Math.PI / 2 + 0.22], who: [], set: dark, black: DARKROOM },
+  { id: 'b35 (yard take 4)', name: 'Three still men; the tail lights between them', pos: [3.2, 1.5, 9.2], target: [14, 1.05, 9.75], mm: 28, ext: true, cars: [], truck: [23.0, 9.5], who: [['G2', 7.5, 0, 7.75, E, { gun: 'low' }], ['L', 7.6, 0, 10.55, E, { gun: 'low' }], ['G1', 7.0, 0, 11.35, E, { armL: -1.0 }]], set: { ...dark, gate: true }, black: DARKROOM },
+  { id: 'nw_b854 (yard take 5)', name: 'The leader on the phone, the dark inn behind', pos: [9.0, 1.67, 11.2], target: [7.62, 1.69, 10.58], mm: 62, ext: true, cars: [], truck: [23.7, 0], who: [['L', 7.6, 0, 10.6, 1.05, { arm: -2.35 }], ['G1', 4.3, 0, 9.95, 1.1, { arm: -1.0 }]], set: { ...dark, gate: true }, black: [...DARKROOM, [0.04, 0.15, 0.07, 7.7, 1.67, 10.46], [0.09, 0.34, 0.09, 7.72, 1.44, 10.43]] },
 ];

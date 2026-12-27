@@ -4592,7 +4592,12 @@
   "nw_cut_inn-raid_b30": "/film/video/festival/lipsync-jack-in-the-truck-1.mp4",
   "nw_cut_inn-raid_b31": "/film/video/festival/lipsync-jack-in-the-truck-2.mp4",
   "nw_b847": "/film/video/festival/lipsync-jack-in-the-truck-3.mp4",
-  "nw_cut_inn-raid_b33": "/film/video/festival/lipsync-jack-in-the-truck-4.mp4"
+  "nw_cut_inn-raid_b33": "/film/video/festival/lipsync-jack-in-the-truck-4.mp4",
+  "nw_cut_inn-raid_b28": "/film/video/festival/jack-crosses-the-yard-1.mp4",
+  "nw_cut_inn-raid_b29": "/film/video/festival/jack-crosses-the-yard-2.mp4",
+  "nw_cut_inn-raid_b34": "/film/video/festival/lipsync-maskedleader-hes-gone-1.mp4",
+  "nw_cut_inn-raid_b35": "/film/video/festival/lipsync-maskedleader-hes-gone-2.mp4",
+  "nw_b854": "/film/video/festival/lipsync-maskedleader-hes-gone-3.mp4"
  },
  "sfx": [
   {
@@ -5269,7 +5274,31 @@
    "src": "/film/sfx/festival/raid-truck.mp3",
    "anchorId": "nw_cut_inn-raid_b30",
    "gain": 1,
-   "fileMs": 15168,
+   "fileMs": 14640,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
+  },
+  {
+   "id": "fc_sfx_59",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/raid-yard-1.mp3",
+   "anchorId": "nw_cut_inn-raid_b28",
+   "gain": 1,
+   "fileMs": 5496,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
+  },
+  {
+   "id": "fc_sfx_60",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/raid-yard-2.mp3",
+   "anchorId": "nw_cut_inn-raid_b34",
+   "gain": 1,
+   "fileMs": 9480,
    "offsetMs": 0,
    "fadeInMs": 0,
    "fadeOutMs": 0,
@@ -5343,7 +5372,10 @@
   "ac_sfx_417",
   "ac_sfx_433",
   "ac_sfx_434",
-  "ac_sfx_436"
+  "ac_sfx_436",
+  "ac_sfx_431",
+  "ac_sfx_432",
+  "ac_sfx_437"
  ],
  "clipPatches": {
   "ac_sfx_562": {
@@ -5827,6 +5859,11 @@
   },
   "ac_vox_435": {
    "offsetMs": 983
+  },
+  "ac_vox_438": {
+   "offsetMs": 898,
+   "src": "/film/voice/s49/217-maskedleader-he-s-gone-he-has-what-repaced.mp3",
+   "durationMs": 3057
   }
  },
  "voiceGainDb": {
@@ -8492,6 +8529,23 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-maskedleader-hes-gone-1.mp4": {
+   "shot": "nw_cut_inn-raid_b34",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-maskedleader-hes-gone-2.mp4": {
+   "shot": "nw_cut_inn-raid_b35",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-maskedleader-hes-gone-3.mp4": {
+   "shot": "nw_b854",
+   "lines": [
+    {
+     "voice": "/film/voice/s49/217-maskedleader-he-s-gone-he-has-what-repaced.mp3",
+     "atMs": 898
+    }
+   ]
+  },
   "/film/video/festival/lipsync-maskedman-first-position-done-1.mp4": {
    "shot": "nw_b35",
    "lines": [
@@ -10925,6 +10979,17 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b854": {
+   "captions": [
+    {
+     "text": "He's gone. He has what she gave him.",
+     "inFrame": 22,
+     "outFrame": 96,
+     "speaker": "MASKED LEADER",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
@@ -11051,14 +11116,19 @@
   "nw_cut_inn-raid_b30": 67,
   "nw_cut_inn-raid_b31": 24,
   "nw_b847": 80,
-  "nw_cut_inn-raid_b33": 67
+  "nw_cut_inn-raid_b33": 67,
+  "nw_cut_inn-raid_b28": 54,
+  "nw_cut_inn-raid_b29": 67,
+  "nw_cut_inn-raid_b34": 56,
+  "nw_cut_inn-raid_b35": 65,
+  "nw_b854": 96
  },
  "lCuts": [
   "ac_vox_133",
-  "ac_vox_55",
-  "ac_vox_656",
   "ac_vox_415",
-  "ac_vox_435"
+  "ac_vox_435",
+  "ac_vox_55",
+  "ac_vox_656"
  ],
  "clipShotFrames": {
   "nw_b10": 4,
@@ -11333,6 +11403,7 @@
   "nw_b802": 63,
   "nw_b818": 77,
   "nw_b847": 80,
+  "nw_b854": 96,
   "nw_b865": 95,
   "nw_b876": 352,
   "nw_b883": 61,
@@ -11356,9 +11427,13 @@
   "nw_b996": 259,
   "nw_b996~fc1": 149,
   "nw_cut_inn-raid_b1": 67,
+  "nw_cut_inn-raid_b28": 54,
+  "nw_cut_inn-raid_b29": 67,
   "nw_cut_inn-raid_b30": 67,
   "nw_cut_inn-raid_b31": 24,
   "nw_cut_inn-raid_b33": 67,
+  "nw_cut_inn-raid_b34": 56,
+  "nw_cut_inn-raid_b35": 65,
   "nw_cut_inn-raid_b4": 48,
   "nw_cut_inn-raid_b5": 78,
   "nw_cut_inn-raid_b7": 57,
@@ -11451,11 +11526,6 @@
   "nw_cut_inn-raid_b25": "/film/img/festival/inn-raid/25-payphone-rings.jpg",
   "nw_cut_inn-raid_b26": "/film/img/festival/inn-raid/26-together-in-the-dark.jpg",
   "nw_b837": "/film/img/festival/inn-raid/27-im-sorry.jpg",
-  "nw_cut_inn-raid_b28": "/film/img/festival/inn-raid/28-through-the-mud.jpg",
-  "nw_cut_inn-raid_b29": "/film/img/festival/inn-raid/29-behind-the-truck.jpg",
-  "nw_cut_inn-raid_b34": "/film/img/festival/inn-raid/33-through-the-gate.jpg",
-  "nw_cut_inn-raid_b35": "/film/img/festival/inn-raid/34-they-dont-chase.jpg",
-  "nw_b854": "/film/img/festival/inn-raid/35-hes-gone.jpg",
   "nw_cut_inn-raid_b37": "/film/img/festival/inn-raid/36-still-ringing.jpg"
  }
 }
