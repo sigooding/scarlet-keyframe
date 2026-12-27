@@ -9,10 +9,11 @@
 Every sound is one the film already has. The starter is the grinding part of engine-cough-die.mp3, made longer and a
 little tired. Times are seconds on the sound's own clock: key1=from-to, cough, glass, key2=from-to, catch (the engine
 fires), end (the cut to the next shot: the rain stops there), away (the engine has faded out), words=from-to (the
-starter gives way to his line there). No credits.
+starter gives way to his line there), under (how many dB the engine drops at that cut, 4 if not given). No credits.
 
-In the film (26 Dec 2026):  python3 take-7-track.py public/film/sfx/festival/raid-truck.mp3 --film key1=0.5-2.45 \
-    cough=2.5 glass=3.333 key2=4.2-7.35 words=5.4-7.25 catch=7.35 end=9.917 away=15.125
+In the film (27 Dec 2026):  python3 take-7-track.py public/film/sfx/festival/raid-truck.mp3 --film key1=0.5-2.45 \
+    cough=2.5 glass=3.333 key2=4.2-7.35 words=5.4-7.25 catch=7.35 end=9.917 away=14.6 under=10
+(from the cut on, take 6b's own engine, crash and rain play: raid-yard-2.mp3. Before that take: away=15.125, no under)
 """
 import subprocess, sys
 from pathlib import Path
@@ -79,9 +80,10 @@ if FILM:                                                                        
         long = np.concatenate([long[:-n], long[-n:] * f[::-1] + body[:n] * f, body[n:]])
     t = np.arange(int(left * SR)) / SR; off = T["end"] - T["catch"]
     far = np.clip((t - off) / max(.01, left - off), 0, 1)                              # 0 in the cab, 1 gone
+    drop = 10 ** (-(T.get("under", 4) * np.clip((t - off) / .3, 0, 1)) / 20)
     thin = sosfilt(butter(1, 500, "lowpass", fs=SR, output="sos"), long[: len(t)])
-    put((long[: len(t)] * (1 - far) + thin * far) * np.cos(far * np.pi / 2) ** 1.3 * 10 ** (-(4 * np.clip((t - off) / .3, 0, 1)) / 20), T["catch"] - .08)
-    put(fades(low[: len(t)], .8, .8) * np.cos(far * np.pi / 2), T["catch"], 6)
+    put((long[: len(t)] * (1 - far) + thin * far) * np.cos(far * np.pi / 2) ** 1.3 * drop, T["catch"] - .08)
+    put(fades(low[: len(t)], .8, .8) * np.cos(far * np.pi / 2) * (drop if "under" in T else 1), T["catch"], 6)
 else: put(fades(fires, .02, .1), T["catch"] - .08)
 mix = np.tanh(mix * .95) / np.tanh(.95) if np.abs(mix).max() > .95 else mix
 mix *= 10 ** (-1.5 / 20) / np.abs(mix).max()
