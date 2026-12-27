@@ -69,6 +69,8 @@ Each sheet gets two pictures: `sheet-N-ref-layout.jpg` ([[layout]]) and `sheet-N
 
 **Changed on purpose:** 7 and 19 were over-the-shoulder shots. 8, 12, 24 and 31 show what the gunfire does, not a gun fired at someone. 17 is new (it goes inside `b15`'s clip): it tells us why nobody follows him to the kitchen. 20 was an old clip with another kitchen. 36: a gate plank breaks the windscreen, which explains the cut on his head in the next scene.
 
+**Sheet 2, made (27 Dec):** `sheet-2-raw.jpg`, 1,031 credits. Cells 1 to 3 are in `sets/inn-car-park-night/`, with the film's own inn and Jack's own car put in by hand. **Before take 3:** cells 8 and 9 show another house than the filmed yard (plaster walls and a tiled roof; the film has pale metal sheets, a tin roof and a dark back door, `sets/inn-yard-night/back-of-the-inn.jpg`), and the bathroom door is pale in cell 4 but dark in 6 and 7. **Next time** send the film's own frame of a place that has been filmed, not a drawing of it.
+
 **When installing:** `hounds.mp3` (`ac_mus_767`) hangs on `nw_b789` +3916.67 ms and must still start on the cut to `b1`. Take a shot's stand-in out of `shotPictures` when it is filmed.
 
 ## Pictures
@@ -78,7 +80,7 @@ Each sheet gets two pictures: `sheet-N-ref-layout.jpg` ([[layout]]) and `sheet-N
 - **ElevenLabs blocked the masked man's picture with the gun in his hand.** Send `costume-sheet.jpg`, where his hands are empty, and name the prop guns in words, as `take-2-prompt.txt` does. The references are already in the ElevenLabs flow "Inn raid: people, places and the lobby take".
 - **The yard, made (27 Dec):** four empty places (`sets/inn-yard-night/`), from one sheet (`sheet-yard-raw.jpg`, 1,031 credits). Three things came out wrong and were put right by hand, without credits (`fix-scripts/yard-set.py`): a second lamp post, a gate leaf that hung against the way the truck went, and hard white rain dashes copied from the 3D layout. **Next time** render the layout without its rain, and say which pictures show no lamp.
 - **The truck, made:** the cab, the pedals and the view ahead (`sets/truck-cab-night/`). `sheet-truck-raw.jpg` also has the pickup from outside, for take 6: use the truck only, its fence and lit window are wrong.
-- **Still to make: sheets 2 and 3, eighteen empty places** ("The last takes", above).
+- **Still to make: sheet 3, nine empty places** ("The last takes", above).
 - Wording that passed for the pictures is in `prompt-A.txt`: "a fictional Japanese crime film, played by actors with prop guns. Nobody is hurt and there is no blood", "a black knitted balaclava that shows only his eyes, a long wet black raincoat, black trousers, black boots".
 
 **Later, outside the raid:** the drive-away stills `nw_b856` and `nw_b859` (he has no coat there, and the cab is modern): 12.25 s, about 7,400 credits.
