@@ -83,8 +83,13 @@ RAID_SHOTS.push(
   T(3, 1, at('b10', {})), T(3, 2, at('b11', { before: { set: { screens: false } }, who: [['JACK', -0.35, F2, -1.2, WST, { pose: 'walk', lean: 0.4 }]], flash: null })), T(3, 3, at('b12', {})), T(3, 4, at('b13', {})), T(3, 5, at('b14', { before: { set: { bathWindow: false } } })),
   T(3, 6, { name: 'Down the wet tin to the gutter', pos: [0.1, 3.2, 12.6], target: [-2.9, 2.6, 5.0], mm: 28, ext: true, cars: [], who: [['JACK', -3.3, 2.5, 6.6, 0, { lie: 0.2, arm: -0.9 }]], set: { ...hurt, backDoor: false } }),
   T(3, 7, { name: 'Under the eave; the leader above (the same view, closer)', pos: [-0.6, 2.9, 11.9], target: [-3.0, 2.55, 5.0], mm: 38, ext: true, cars: [], who: [['JACK', -2.45, 0.1, 6.82, S, {}], ['L', -3.55, F2 + 0.55, 2.62, S, { lean: 0.35 }]], set: { ...hurt, backDoor: false } }),
-  // take 4, the kitchen and the pantry (59-64); shots 5 and 6 play after take 5
-  T(4, 1, at('b16', {})), T(4, 2, at('nw_b817 (plan 19)', {})), T(4, 3, at('nw_b818 (plan 20)', {})), T(4, 4, at('nw_b819', {})), T(4, 5, at('b26', {})), T(4, 6, at('nw_b837', {})),
+  // take 4, the kitchen and the pantry (59-64); shots 5 and 6 play after take 5. 27 Dec 2026: the pantry is in the corner to the right of the back door
+  T(4, 1, { name: 'A shape behind the glass; Jack slips in', pos: [-1.75, 1.45, 1.75], target: [-3.42, 1.0, 6.5], mm: 24, who: [['MRS NODA', -1.95, 0.17, 4.75, WST, { pose: 'crouch' }], ['JACK', -3.55, 0.17, 6.1, N, { lean: 0.15 }]], set: { ...hurt, backDoor: false } }),
+  T(4, 2, { name: 'Stay. Whatever you hear: Jack alone', pos: [-4.84, 0.92, 6.3], target: [-4.88, 0.98, 4.9], mm: 26, who: [['JACK', -4.86, 0.17, 5.0, S, { pose: 'crouch', arm: -0.8 }]], set: { ...hurt, pantry: true, backDoor: false } }),
+  T(4, 3, { name: 'My husband: Mrs. Noda on the pantry floor', pos: [-4.72, 1.05, 4.55], target: [-4.78, 0.8, 6.1], mm: 30, who: [['MRS NODA', -4.88, 0.17, 6.02, N, { pose: 'kneel' }]], set: { ...hurt, pantry: true, backDoor: false } }),
+  T(4, 4, { name: "I'll get him", pos: [-4.8, 0.72, 6.35], target: [-4.88, 1.32, 4.9], mm: 26, who: [['JACK', -4.86, 0.17, 5.02, S, { arm: -1.0 }]], set: { ...hurt, pantry: true, backDoor: false } }),
+  T(4, 5, { name: 'The old couple, together in the dark', pos: [-4.72, 1.05, 4.55], target: [-4.78, 0.8, 6.1], mm: 30, who: [['MR NODA', -5.04, 0.17, 6.05, N, { pose: 'kneel' }], ['MRS NODA', -4.72, 0.17, 6.05, N, { pose: 'kneel' }]], set: { ...dark, pantry: true, backDoor: false, ringing: true } }),
+  T(4, 6, { name: "I'm sorry", pos: [-4.8, 0.85, 6.35], target: [-4.88, 1.32, 4.9], mm: 30, who: [['JACK', -4.86, 0.17, 5.0, S, { arm: -0.9, lean: 0.12 }]], set: { ...dark, pantry: true, backDoor: false, ringing: true } }),
   // take 5, the lobby goes dark (65-71)
   T(5, 1, { name: 'One gunman; Jack at the corner', pos: [-4.95, 1.5, -3.75], target: [1.8, 1.2, -3.25], mm: 24, who: [['G1', -0.35, 0.17, -4.05, N, { gun: 'low' }], ['JACK', -0.62, 0.17, -1.5, -0.6, { lean: 0.1 }], ['MR NODA', -1.75, 0.17, -1.95, N, { pose: 'crouch', arm: -2.4 }]], set: hurt }),
   T(5, 2, at('b21', {})), T(5, 3, at('b22 (plan 24)', {})),
