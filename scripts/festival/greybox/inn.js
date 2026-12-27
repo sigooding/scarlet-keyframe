@@ -147,7 +147,7 @@ const LOOK = {
   L: { coat: 0x14161a, top: 0x14161a, hair: 0x0b0c0e, skin: 0x0b0c0e, pants: 0x101215, h: 1.8 }, G1: { top: 0x1a1d22, hair: 0x0b0c0e, skin: 0x0b0c0e, pants: 0x101215, h: 1.78 },
 }; LOOK.G2 = LOOK.G1;
 function placeShot(s) {
-  placeBlock(BLOCKS[0]); acts.clear(); setState({ ...DEFAULT, ...s.set, ringing: false, rain: !!s.ext }); setLight(s.set.lit === false ? 'dark' : 'night');
+  placeBlock(BLOCKS[0]); acts.clear(); setState({ ...DEFAULT, ...s.set, ringing: false, rain: !!s.ext && !s.noRain }); setLight(s.set.lit === false ? 'dark' : 'night');
   for (const [n, x, y, z, ry, o] of s.who) {
     const c = makeChar({ ...LOOK[n], pose: o.pose || 'stand', armRRx: o.arm || { aim: -1.45, up: -2.75, low: -0.7 }[o.gun] || 0, armLRx: o.armL || (o.gun === 'aim' ? -1.3 : 0) }); acts.add(c);
     c.position.set(x, y, z); c.rotation.order = 'YXZ'; c.rotation.y = ry; c.rotation.x = 'lie' in o ? -Math.PI / 2 + o.lie : o.lean || 0;
@@ -177,7 +177,7 @@ function renderFrame(f = 0) {
     const c = CAMS[f % CAMS.length]; setLight('night'); placeBlock(shot === 'empty' ? BLOCKS[0] : BLOCKS[c.blk]); applyVis(); setCam(c); renderer.render(scene, cam);
     lastMeta = { id: c.id, name: c.name, film: c.film, mm: c.mm, people: people(cam) };
   } else if (shot === 'board' || shot === 'boardempty') {
-    let s = RAID_SHOTS[f % RAID_SHOTS.length]; if (shot === 'boardempty') s = { ...s, who: [] }; placeShot(s); truck.visible = !(shot === 'boardempty' && s.truck && s.truck[0] > 20); applyVis(); setCam(s); hemi.intensity = 1.35;
+    let s = RAID_SHOTS[f % RAID_SHOTS.length]; if (shot === 'boardempty') s = { ...s, who: [], burst: null, flash: null, noRain: true, ...s.before, set: { ...s.set, ...s.before?.set } }; /* before: how the place is before the shot's action */ placeShot(s); truck.visible = !(shot === 'boardempty' && s.truck && s.truck[0] > 20); applyVis(); setCam(s); hemi.intensity = 1.35;
     lastMeta = { id: s.id, name: s.name, mm: s.mm, film: s.film, people: s.who.map(([n, x, y, z]) => [n, ...proj(cam, x, y + 1.0, z)]) };
     renderer.render(scene, cam); const url = renderer.domElement.toDataURL('image/png'); clearShot(); truck.visible = true; return url;
   } else if (shot === 'raid') {

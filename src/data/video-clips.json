@@ -2213,6 +2213,24 @@
   "frames": 173,
   "lastMoving": 170
  },
+ "/film/video/festival/the-men-arrive-1.mp4": {
+  "bytes": 2489448,
+  "fps": 24,
+  "frames": 93,
+  "lastMoving": 92
+ },
+ "/film/video/festival/the-men-arrive-2.mp4": {
+  "bytes": 1454935,
+  "fps": 24,
+  "frames": 66,
+  "lastMoving": 65
+ },
+ "/film/video/festival/the-men-arrive-3.mp4": {
+  "bytes": 1287068,
+  "fps": 24,
+  "frames": 57,
+  "lastMoving": 56
+ },
  "/film/video/festival/train-loop-alive.mp4": {
   "bytes": 2686646,
   "fps": 24,

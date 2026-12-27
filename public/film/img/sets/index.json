@@ -1218,5 +1218,54 @@
       "public/film/img/vera_run_new/76-05-vera-honey.jpg"
     ],
     "prompt": "Nano Banana 3 edit, 23 Dec 2026; what it shows is in README.md"
+  },
+  {
+    "file": "inn-car-park-night/from-the-road.jpg",
+    "place": "inn-car-park-night",
+    "slugline": "EXT. ROADSIDE INN, THE CAR PARK - NIGHT",
+    "view": "from the roadside: the road and the sign at the left, the empty car park, the inn at the right, Jack's cream car before its right-hand end",
+    "scenes": [
+      "nw_s38",
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-2-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-2-ref-places.jpg",
+      "public/film/img/festival/inn-raid/01-three-black-cars.jpg",
+      "public/film/video/festival/alive-inn-jack-arrives-1.mp4"
+    ],
+    "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of nine: takes/plans-and-sketches/inn-raid/sheet-2-prompt.txt; the film's own inn and Jack's own car put in by hand (fix-scripts/car-park-set.py)"
+  },
+  {
+    "file": "inn-car-park-night/from-jacks-window.jpg",
+    "place": "inn-car-park-night",
+    "slugline": "INT. ROADSIDE INN, JACK'S ROOM, LOOKING DOWN - NIGHT",
+    "view": "down from Jack's dark room past the curtain: three black cars, noses to the inn, the back of his cream car at the left edge",
+    "scenes": [
+      "nw_s38",
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-2-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-2-ref-places.jpg"
+    ],
+    "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of nine: takes/plans-and-sketches/inn-raid/sheet-2-prompt.txt; his car's wing mirror taken out by hand"
+  },
+  {
+    "file": "inn-car-park-night/between-the-cars.jpg",
+    "place": "inn-car-park-night",
+    "slugline": "EXT. ROADSIDE INN, THE CAR PARK - NIGHT",
+    "view": "the front of the inn from the car park, a black car at the left, Jack's cream car, nose out, at the right",
+    "scenes": [
+      "nw_s38",
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-2-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-2-ref-places.jpg",
+      "public/film/video/festival/alive-s31-the-inn.mp4",
+      "public/film/video/festival/alive-inn-jack-arrives-1.mp4"
+    ],
+    "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of nine: takes/plans-and-sketches/inn-raid/sheet-2-prompt.txt; the film's own inn and Jack's own car put in by hand (fix-scripts/car-park-set.py)"
   }
 ]

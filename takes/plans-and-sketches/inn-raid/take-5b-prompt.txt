@@ -1,0 +1,17 @@
+[Overview]
+A cinematic, still, uneasy, realistic night scene: one take with one hard cut, at 2.2 seconds. In the dark, wrecked and empty lobby of a small roadside inn a pink telephone rings and rings. There is nobody in the whole take.
+
+[Reference assets]
+[[phone]] is the wall with the pink telephone and the broken key case, in the dark: use it for shot 1.
+[[lobby]] is the whole lobby in the dark, seen from the telephone's end, with only the drinks machine lit: use it for shot 2.
+[[track]] is the take's whole sound: rain on the glass, the telephone ringing, the hum of the drinks machine. Play it exactly as it is, from 0 seconds. Nobody speaks.
+
+[Overall direction]
+The lobby of an old roadside inn on the coast of Chiba, Japan, late at night, in the rain. Every lamp and both televisions are off. It is really dark: the only light is the cold white front of the drinks machine and a little grey night light through the wet glass of the doors. The glass of the key case is broken, its keys still hang, and splinters and plaster dust lie on the chairs, the counter and the floor. Nobody is there: no person, no shadow and no hand.
+Cinematic and photorealistic, like an ordinary, honest photograph of a real place: real plaster, glass, worn wood and an old plastic telephone, natural muted colours, detail in the shadows; not stylised, no glowing outlines round people, no mist, no beams of light, no lens flare. The full 16:9 frame, no letterbox bars; no added colour grade. No subtitles or captions. The camera moves only as each shot says. All movement is at natural, real-time speed, never in slow motion.
+Sound: only what is in the track. No voices. There is no music: no score, no drums, no drone and no bass note at any time.
+
+[Shot plan]
+Shot 1 [0-2.2s]: A close shot of the wall, framed like the first picture: the camera at eye level, a natural lens, moving in very slowly on the telephone until the cut. The pink telephone rings: with every ring its receiver trembles on the hook, its cord shivers, and the loose keys in the broken case beside it swing and tick against the wood. Rain runs down the dark glass, and its faint, moving pattern crawls over the wall. The receiver stays on its hook.
+
+Shot 2 [2.2-5s]: Hard cut. The whole lobby from the telephone's end, framed like the second picture: the camera at chest height, a natural lens, moving backwards very slowly and evenly until the end. The telephone is close to us at the left, ringing. Beyond it the empty chairs, the counter with nobody behind it, the dark stairs, and at the back the drinks machine, whose cold light flickers once and steadies. A little plaster dust still sinks through its light. Rain runs down the glass doors. Nobody comes.

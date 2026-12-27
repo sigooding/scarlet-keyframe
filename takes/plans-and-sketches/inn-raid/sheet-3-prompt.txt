@@ -1,0 +1,29 @@
+Make one contact sheet of nine separate pictures: a 3 by 3 grid of nine 16:9 photographs, all exactly the same size, divided by thin plain black lines. No text, no numbers, no captions, and no people in any of them.
+
+They are location photographs for a feature film, all inside one small, old roadside inn on the coast of Chiba, Japan, on one night of rain. One cinematographer took all nine, by the light that is really there. They are ordinary, honest photographs of a real place: worn wood, stained plaster, scratched steel, detail in the shadows. They must not look like a comic book, a video game, concept art or a poster: no teal and orange colouring, no glowing outlines, no beams of light, no smoke and no mist.
+
+[[layout]] gives the nine cameras, in the same order. Pictures 1, 2, 3, 5, 6 and 7 are a rough 3D layout made of plain boxes: follow it closely for the place and the height of the camera and for where the walls, doors and furniture are, and take nothing else from it. Pictures 4, 8 and 9 are photographs of the real lobby: keep the camera, the room and every object in them exactly as they are, and change only what is said below.
+
+[[places]] shows what the real things look like, in the same order. Leave out every person. Pictures 4, 7 and 8 of it are the lobby as it really is: its cream walls, its white drinks machine whose lit front faces into the room, its small wooden counter, its television on the corner shelf, its pink telephone and its wooden key case. Where another picture shows the lobby differently, follow these three.
+
+The first five pictures have their lights on. In the last four every lamp and every television is off: the room is really dark, and the only light in it is the cold white light of the drinks machine and a little grey night light through the wet glass doors.
+
+The nine pictures, left to right, top to bottom:
+
+1. The inn's kitchen, from the corridor at its left-hand side, at eye level. At the left the steel stove with its hood and the hanging pans; beyond it a narrow wooden cupboard door, the pantry, closed; next to that, at the far end, the steel back door, closed. Along the right-hand wall a long steel worktop and a shelf of white plates. A tube light on the ceiling, a bare, scuffed floor.
+
+2. From inside the small, dark pantry, sitting on its floor, looking out through its open doorway into the lit kitchen: at both sides, close to us, shelves with tins and jars; the wooden doorway in the middle, its door open; beyond it the kitchen with its tube light. Nobody in the doorway.
+
+3. The other way round: from the kitchen, at the height of someone crouching, straight into the open pantry. It is no wider than a cupboard: a clear bit of floor, wooden shelves with tins and jars at the back, its open door at the right. At the left the white-tiled kitchen wall and the end of the worktop. Lit by the kitchen's tube light.
+
+4. The lobby, the camera and everything in it exactly as in [[layout]], lights and televisions on, but after a burst of shots: the glass of the key case is broken and lies in splinters on its ledge, on the chairs and on the floor below it, while the keys still hang; there is a hole with cracks in the ceiling beside the round lamp, and white plaster dust and small chips lie on the counter and the floor.
+
+5. The doorway from the lobby into the ground-floor corridor, straight on, at eye level: at the left the lobby's cream plaster wall, then the dark wooden door frame; just inside it, on the left-hand wood panelling, at chest height, one old light switch. The corridor runs away from us: dark wooden walls, a small lamp on the ceiling, and at its right, further back, the opening to the kitchen.
+
+6. In the dark: the wall with the glass doors, seen from the corridor's doorway across the room, at eye level. From left to right: the key case, its glass broken; the glass doors, rain running down them, black night outside; the white drinks machine, standing against the same wall just right of the doors, its lit front full of cans and bottles turned to us, the small television on top of it off; and at the right edge the foot of the wooden stairs. The machine is the only light, cold and white, on the floor in front of it.
+
+7. In the dark, the other way round: from right in front of the drinks machine, looking back into the room, at eye level. At the left, a few steps away, the black open doorway of the corridor; right of it the end of the wall that carries the big television, which is off; at the right the wooden counter and the window behind it. Everything near us is lit from our side by the cold white light of the machine; the far corners are black.
+
+8. In the dark: the pink telephone and the key case, the camera and everything exactly as in [[layout]], the glass of the case broken and its keys still hanging, its splinters on the ledge and on the chairs. Only a faint, cold light from the right. The telephone's receiver is on its hook.
+
+9. In the dark: the same whole lobby as picture 4, the same camera, the same broken glass and plaster, every lamp and both televisions off. The cold white light of the drinks machine at the back falls on the floor, the foot of the stairs and one side of the counter; the pink telephone near us at the left is only just visible.

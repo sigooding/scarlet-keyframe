@@ -4597,7 +4597,10 @@
   "nw_cut_inn-raid_b29": "/film/video/festival/jack-crosses-the-yard-2.mp4",
   "nw_cut_inn-raid_b34": "/film/video/festival/lipsync-maskedleader-hes-gone-1.mp4",
   "nw_cut_inn-raid_b35": "/film/video/festival/lipsync-maskedleader-hes-gone-2.mp4",
-  "nw_b854": "/film/video/festival/lipsync-maskedleader-hes-gone-3.mp4"
+  "nw_b854": "/film/video/festival/lipsync-maskedleader-hes-gone-3.mp4",
+  "nw_b789": "/film/video/festival/the-men-arrive-1.mp4",
+  "nw_cut_inn-raid_b2": "/film/video/festival/the-men-arrive-2.mp4",
+  "nw_cut_inn-raid_b3": "/film/video/festival/the-men-arrive-3.mp4"
  },
  "sfx": [
   {
@@ -5303,6 +5306,18 @@
    "fadeInMs": 0,
    "fadeOutMs": 0,
    "loop": false
+  },
+  {
+   "id": "fc_sfx_61",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/raid-arrive.mp3",
+   "anchorId": "nw_b789",
+   "gain": 1,
+   "fileMs": 11691,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
   }
  ],
  "ambience": [
@@ -5375,7 +5390,10 @@
   "ac_sfx_436",
   "ac_sfx_431",
   "ac_sfx_432",
-  "ac_sfx_437"
+  "ac_sfx_437",
+  "ac_sfx_411",
+  "ac_sfx_412",
+  "ac_sfx_413"
  ],
  "clipPatches": {
   "ac_sfx_562": {
@@ -5864,6 +5882,13 @@
    "offsetMs": 898,
    "src": "/film/voice/s49/217-maskedleader-he-s-gone-he-has-what-repaced.mp3",
    "durationMs": 3057
+  },
+  "ac_amb_811": {
+   "durationMs": 6925,
+   "fadeOutMs": 1200
+  },
+  "ac_mus_767": {
+   "offsetMs": 3875
   }
  },
  "voiceGainDb": {
@@ -11121,7 +11146,10 @@
   "nw_cut_inn-raid_b29": 67,
   "nw_cut_inn-raid_b34": 56,
   "nw_cut_inn-raid_b35": 65,
-  "nw_b854": 96
+  "nw_b854": 96,
+  "nw_b789": 93,
+  "nw_cut_inn-raid_b2": 54,
+  "nw_cut_inn-raid_b3": 57
  },
  "lCuts": [
   "ac_vox_133",
@@ -11399,6 +11427,7 @@
   "nw_b780~fc1": 141,
   "nw_b783": 361,
   "nw_b787": 135,
+  "nw_b789": 93,
   "nw_b8": 74,
   "nw_b802": 63,
   "nw_b818": 77,
@@ -11427,8 +11456,10 @@
   "nw_b996": 259,
   "nw_b996~fc1": 149,
   "nw_cut_inn-raid_b1": 67,
+  "nw_cut_inn-raid_b2": 54,
   "nw_cut_inn-raid_b28": 54,
   "nw_cut_inn-raid_b29": 67,
+  "nw_cut_inn-raid_b3": 57,
   "nw_cut_inn-raid_b30": 67,
   "nw_cut_inn-raid_b31": 24,
   "nw_cut_inn-raid_b33": 67,
@@ -11506,9 +11537,6 @@
   "nw_song_service_35:nw_song_b35": 113
  },
  "shotPictures": {
-  "nw_b789": "/film/img/festival/inn-raid/01-three-black-cars.jpg",
-  "nw_cut_inn-raid_b2": "/film/img/festival/inn-raid/03-two-masked-men.jpg",
-  "nw_cut_inn-raid_b3": "/film/img/festival/inn-raid/04-they-split.jpg",
   "nw_cut_inn-raid_b10": "/film/img/festival/inn-raid/11-toward-the-bath.jpg",
   "nw_cut_inn-raid_b11": "/film/img/festival/inn-raid/12-the-screens-burst.jpg",
   "nw_cut_inn-raid_b12": "/film/img/festival/inn-raid/13-bathroom-door.jpg",

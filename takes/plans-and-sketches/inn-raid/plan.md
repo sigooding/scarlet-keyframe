@@ -1,6 +1,6 @@
 # The inn raid: the plan (26 Dec 2026)
 
-**State:** picture sheet 1 (1,031 credits) and take 2, the lobby (7,271), are made, and the lobby is in the film (26 Dec 2026, the user: "Install lobby take"). The masks hold in every shot; their tiny mouth holes were painted out. The two paid-for room shots, 2 and 5, are in too, without their take's sound (it had music in it). **Take 7, Jack in the truck** (12 s, 7,271, and 859 for its pictures), is in too, since 26 Dec 2026, and **take 6, the yard** (two takes, 3,030 and 5,453, and 1,031 for its pictures) since 27 Dec 2026. Four takes (1, 3, 4 and 5) and sheets 2 and 3 are left, about 37,000: ask before starting them, one take at a time. `plan-1.jpg` and `plan-2.jpg` show all 39 shots (made by `plan-page.py`).
+**State:** picture sheet 1 (1,031 credits) and take 2, the lobby (7,271), are made, and the lobby is in the film (26 Dec 2026, the user: "Install lobby take"). The masks hold in every shot; their tiny mouth holes were painted out. The two paid-for room shots, 2 and 5, are in too, without their take's sound (it had music in it). **Take 7, Jack in the truck** (12 s, 7,271, and 859 for its pictures), is in too, since 26 Dec 2026, and **take 6, the yard** (two takes, 3,030 and 5,453, and 1,031 for its pictures) since 27 Dec 2026. Four takes (1, 3, 4 and 5) and sheets 2 and 3 are left, about 37,200, **planned in full on 27 Dec 2026 ("The last takes", below), nothing made yet**: ask before starting them, one take at a time. `plan-1.jpg` and `plan-2.jpg` show all 39 shots (made by `plan-page.py`).
 
 About **53,000 credits**: 84 s of new video in six takes (50,900) and three 4K picture sheets (687 each plus about 172 for every picture sent: sheet 1 came to 1,031 with its references joined into two collages). HappyWan, 720p, Route 2. **First: picture sheet 1 (1,031) and take 2, the lobby (7,271), as the test of the masks.** Each take installs on its own, so the user can stop after any of them.
 
@@ -10,9 +10,9 @@ Three cars at most. Two go in first, because at 41:23 he says "Two that I saw. M
 
 ## Who is where
 
-- **L**, the leader (the man from the Kanda rain), and **G1** go in by the front: the two Jack sees. L runs upstairs, leans out of the broken window, comes down again. G1 stays in the lobby; Jack takes him, and at the gate he holds his sore shoulder. **G2** passes Jack's cream saloon, goes round the west side and comes round the corner behind Jack as he crosses the mud. All three are at the broken gate.
+- **L**, the leader (the man from the Kanda rain), and **G1** go in by the front: the two Jack sees. L runs upstairs, leans out of the broken window, comes down again. G1 stays in the lobby; Jack takes him, and at the gate he holds his sore shoulder. **G2** stops at Jack's cream saloon and looks into it (else he would be in the yard a minute too early); later he goes round the west side and comes round the corner behind Jack as he crosses the mud. All three are at the broken gate.
 - **Mr. Noda** dozes behind the counter, drops at the burst, and is in the pantry with his wife from shot 28. **Mrs. Noda** is by the stove, then in the pantry.
-- The building is `inn-set.js`; every camera is in `inn-raid.js` (`board` 0-35, 36-43 for the ones changed here, 44-48 for the yard take). Views: `takes/greybox-guides/inn-raid/layout-A` to `-E.jpg`, `take-2-cameras.jpg` (the yard in `layout-D` is from before 27 Dec: the pickup, the lamp and the gate have moved since).
+- The building is `inn-set.js`; every camera is in `inn-raid.js` (`board` 0-35, 36-43 for the ones changed here, 44-48 for the yard take, 49-71 for the last takes). Views: `takes/greybox-guides/inn-raid/layout-A` to `-E.jpg`, `take-2-cameras.jpg` (the yard in `layout-D` is from before 27 Dec: the pickup, the lamp and the gate have moved since).
 
 ## Carried from shot to shot
 
@@ -47,9 +47,31 @@ Three cars at most. Two go in first, because at 41:23 he says "Two that I saw. M
 
 **How it came out.** 6a needed nothing. 6b: right in its action, its cameras, its masks and its men; five colours and lights were put right by hand (`fix-scripts/raid-gate-fix.py`). **Its pickup is the wrong model** (late 1990s, longer cab): place 3 showed the truck half hidden behind the gate, and nothing else showed it whole. HappyWan Edit with a clear picture of the truck could change it, about 2,830 credits: the user's choice. **For take 5:** the third man holds his LEFT shoulder in 6b, so that is the one that must be hurt. The film's sounds from the gate on: `raid-yard-2.mp3`, with the truck's own engine (`raid-truck.mp3`) dropping away under it.
 
+## The last takes, planned 27 Dec 2026
+
+The user: "plan the next takes". Seven short generations instead of four long ones: the same price, and a mistake costs only its part. Sheets: `take-1-`, `take-3-`, `take-4-`, `take-5-sheet.jpg` (`take-last-sheets.sh`; maps `take-last-maps.py`). Prompts `take-<name>-prompt.txt`, tracks `take-<name>-track.mp3` (`take-last-tracks.py`, the film's own sounds, no music). Cameras: `inn-raid.js` `board` 49 to 71 (`takes/greybox-guides/inn-raid/take-1-1.jpg` and on).
+
+| Order | What | Film shots | Seconds, credits | Places it is sent |
+|---|---|---|---|---|
+| made | Picture sheet 2, `sheet-2-prompt.txt` | | 1,031 | |
+| **in the film** | Take 1 | `nw_b789`, `b2`, `b3` | 9 s, 5,453 | 2: cells 1-3, mended by hand |
+| 3 | Take 3a, inside | `b10`, `b11`, `b12`, `b13` | 8 s, 4,848 | 2: cells 4-7 |
+| 4 | Take 3b, outside | `b14`, `b15` (two shots in it) | 7 s, 4,242 | 2: cells 8, 9 and a closer crop of 9 |
+| 5 | Picture sheet 3, `sheet-3-prompt.txt` | | about 1,031 | |
+| 6 | Take 4a | `b16`, `nw_b817`, `nw_b818`, `nw_b819` | 12 s, 7,272 | 3: cells 1-3 |
+| 7 | Take 4b | `b26`, `nw_b837` | 6 s, 3,636 | 3: cells 3 and 2, darkened by hand |
+| 8 | Take 5b, nobody there | `b25`, `b37` | 5 s, 3,030 | 3: cells 8, 9 |
+| 9 | Take 5a, the hardest | `b20`, `b21`, `b22`, `nw_b830`, `b24` | 11 s, 6,666 | 3: cells 4-7 |
+
+Each sheet gets two pictures: `sheet-N-ref-layout.jpg` ([[layout]]) and `sheet-N-ref-places.jpg` ([[places]]). In a take's prompt a name in [[ ]] is a picture or the track to wire in.
+
+**What the old stills have wrong,** put right in the plan: 01 without Jack's car; 04 with Jack's window lit while he sleeps (it is the third from the left; only the two left-hand ones are lit); 11 with a window where the bathroom door is; 16 with a lamp post west of the house; 17 to 27 with Jack dry; 20, 23, 36 another lobby. In the lobby take the key case kept its keys: the glass is broken and lies on its ledge, the case hangs straight. The drinks machine's front faces into the room, away from the phone's end (`inn-set.js` had it wrong until 27 Dec).
+
 **Changed on purpose:** 7 and 19 were over-the-shoulder shots. 8, 12, 24 and 31 show what the gunfire does, not a gun fired at someone. 17 is new (it goes inside `b15`'s clip): it tells us why nobody follows him to the kitchen. 20 was an old clip with another kitchen. 36: a gate plank breaks the windscreen, which explains the cut on his head in the next scene.
 
-**When installing:** `hounds.mp3` (`ac_mus_767`) hangs on `nw_b789` +3916.67 ms and must still start on the cut to `b1`. Take a shot's stand-in out of `shotPictures` when it is filmed.
+**Sheet 2, made (27 Dec):** `sheet-2-raw.jpg`, 1,031 credits. Cells 1 to 3 are in `sets/inn-car-park-night/`, with the film's own inn and Jack's own car put in by hand. **Before take 3:** cells 8 and 9 show another house than the filmed yard (plaster walls and a tiled roof; the film has pale metal sheets, a tin roof and a dark back door, `sets/inn-yard-night/back-of-the-inn.jpg`), and the bathroom door is pale in cell 4 but dark in 6 and 7. **Next time** send the film's own frame of a place that has been filmed, not a drawing of it.
+
+**When installing:** `hounds.mp3` (`ac_mus_767`) starts on the cut to `b1` (`clipPatches`, +3875 ms from `nw_b789`): it must stay there. Take a shot's stand-in out of `shotPictures` when it is filmed.
 
 ## Pictures
 
@@ -58,8 +80,7 @@ Three cars at most. Two go in first, because at 41:23 he says "Two that I saw. M
 - **ElevenLabs blocked the masked man's picture with the gun in his hand.** Send `costume-sheet.jpg`, where his hands are empty, and name the prop guns in words, as `take-2-prompt.txt` does. The references are already in the ElevenLabs flow "Inn raid: people, places and the lobby take".
 - **The yard, made (27 Dec):** four empty places (`sets/inn-yard-night/`), from one sheet (`sheet-yard-raw.jpg`, 1,031 credits). Three things came out wrong and were put right by hand, without credits (`fix-scripts/yard-set.py`): a second lamp post, a gate leaf that hung against the way the truck went, and hard white rain dashes copied from the 3D layout. **Next time** render the layout without its rain, and say which pictures show no lamp.
 - **The truck, made:** the cab, the pedals and the view ahead (`sets/truck-cab-night/`). `sheet-truck-raw.jpg` also has the pickup from outside, for take 6: use the truck only, its fence and lit window are wrong.
-- **Still to make, for take 1:** Jack's cream saloon.
-- **Sheets 2 and 3, eighteen empty places,** made from the stills with everyone taken out: 01, 03, 11, 12, 13, 14, 16, the back wall from the yard, 17, 19, 26 (dark), 23, 21, 25 (case broken), 28 and 29 (ground floor dark), 33, 34.
+- **Still to make: sheet 3, nine empty places** ("The last takes", above).
 - Wording that passed for the pictures is in `prompt-A.txt`: "a fictional Japanese crime film, played by actors with prop guns. Nobody is hurt and there is no blood", "a black knitted balaclava that shows only his eyes, a long wet black raincoat, black trousers, black boots".
 
 **Later, outside the raid:** the drive-away stills `nw_b856` and `nw_b859` (he has no coat there, and the cab is modern): 12.25 s, about 7,400 credits.

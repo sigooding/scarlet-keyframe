@@ -15,7 +15,7 @@ Everything here is merged to `main`. What was done from 12 to 23 Dec 2026, in fu
 
    | What | Credits, about |
    |---|---|
-   | **Next: the inn raid** (39:22 to 40:58). Planned shot by shot: `takes/plans-and-sketches/inn-raid/plan.md`. The lobby (39:36 to 39:48), two room shots, Jack in the truck and the whole yard (40:31 to 40:55) are in the film, and the masks hold. Four takes and two picture sheets are left: ask which first, and send its sheet | 37,000 |
+   | **Next: the inn raid** (39:22 to 40:58). Planned shot by shot: `takes/plans-and-sketches/inn-raid/plan.md`. The arrival, the lobby, two room shots, Jack in the truck and the whole yard are in the film, and the masks hold. Takes 3 to 5 and picture sheet 3 are left, planned in full on 27 Dec ("The last takes" there: sheets, prompts and tracks are ready) | 30,700 |
    | Scene 27, Vera and Okada. Needs the empty bar by day first | 71,000 |
 3. **Okada's bar** (same file, "Okada's bar"): remake the two scene 2 clips that hide Mara by the door (`nw_b57`, `nw_b60`). Make the empty bar by day (`small-bar-day`, GPT Image 2.5 Sunburst, from the 3D views V1 and V2), then the 14 mirrored day pictures of scenes 8, 27a and 81 (`takes/greybox-guides/bar-audit.jpg`).
 4. **Scene 1** (same file, "Scene 1 redo"): `b26` to `b33` and `b38` are still old clips and boards, and T6's shots 4 and 5 need their lips fixed.

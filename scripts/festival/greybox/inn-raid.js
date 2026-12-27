@@ -68,3 +68,28 @@ export const RAID_SHOTS = [
   { id: 'b35 (yard take 4)', name: 'Three still men; the tail lights between them', pos: [3.2, 1.5, 9.2], target: [14, 1.05, 9.75], mm: 28, ext: true, cars: [], truck: [23.0, 9.5], who: [['G2', 7.5, 0, 7.75, E, { gun: 'low' }], ['L', 7.6, 0, 10.55, E, { gun: 'low' }], ['G1', 7.0, 0, 11.35, E, { armL: -1.0 }]], set: { ...dark, gate: true }, black: DARKROOM },
   { id: 'nw_b854 (yard take 5)', name: 'The leader on the phone, the dark inn behind', pos: [9.0, 1.67, 11.2], target: [7.62, 1.69, 10.58], mm: 62, ext: true, cars: [], truck: [23.7, 0], who: [['L', 7.6, 0, 10.6, 1.05, { arm: -2.35 }], ['G1', 4.3, 0, 9.95, 1.1, { arm: -1.0 }]], set: { ...dark, gate: true }, black: [...DARKROOM, [0.04, 0.15, 0.07, 7.7, 1.67, 10.46], [0.09, 0.34, 0.09, 7.72, 1.44, 10.43]] },
 ];
+
+// The last four takes, planned 27 Dec 2026 (takes/plans-and-sketches/inn-raid/take-1, -3, -4, -5): one camera per shot, in take order, board 49-71.
+// `boardempty` renders them with nobody there and without the rain: the layouts for picture sheets 2 and 3.
+const at = (id, o) => ({ ...RAID_SHOTS.find((s) => s.id === id), ...o });
+const T = (take, n, o) => ({ ...o, id: `take ${take} shot ${n}` });
+const hurt = { ...wreck, asleep: true };
+RAID_SHOTS.push(
+  // take 1, they arrive (49-51). The third man stops at Jack's car: he has a minute to fill before he comes round the shed (40:31)
+  T(1, 1, { name: 'Three black cars turn in', before: { cars: [] }, pos: [-10.4, 0.8, -18.6], target: [1.2, 2.0, -8.6], mm: 24, ext: true, cars: [[0.4, -11.2, 0.05], [4.8, -14.0, -0.55], [10.6, -18.0, -1.25]], who: [], set: { asleep: true, lit: true } }),
+  T(1, 2, at('b2', { name: 'From his window: three cars, two men' })),
+  T(1, 3, at('b3', { name: "Two go in, the third stops at Jack's car", who: [['L', -0.35, 0, -5.9, S, { pose: 'walk', gun: 'low' }], ['G1', 0.6, 0, -6.6, S, { pose: 'walk', gun: 'low' }], ['G2', -6.15, 0, -9.0, WST, { lean: 0.12, gun: 'low' }]] })),
+  // take 3, upstairs and out (52-58)
+  T(3, 1, at('b10', {})), T(3, 2, at('b11', { before: { set: { screens: false } }, who: [['JACK', -0.35, F2, -1.2, WST, { pose: 'walk', lean: 0.4 }]], flash: null })), T(3, 3, at('b12', {})), T(3, 4, at('b13', {})), T(3, 5, at('b14', { before: { set: { bathWindow: false } } })),
+  T(3, 6, { name: 'Down the wet tin to the gutter', pos: [0.1, 3.2, 12.6], target: [-2.9, 2.6, 5.0], mm: 28, ext: true, cars: [], who: [['JACK', -3.3, 2.5, 6.6, 0, { lie: 0.2, arm: -0.9 }]], set: { ...hurt, backDoor: false } }),
+  T(3, 7, { name: 'Under the eave; the leader above (the same view, closer)', pos: [-0.6, 2.9, 11.9], target: [-3.0, 2.55, 5.0], mm: 38, ext: true, cars: [], who: [['JACK', -2.45, 0.1, 6.82, S, {}], ['L', -3.55, F2 + 0.55, 2.62, S, { lean: 0.35 }]], set: { ...hurt, backDoor: false } }),
+  // take 4, the kitchen and the pantry (59-64); shots 5 and 6 play after take 5
+  T(4, 1, at('b16', {})), T(4, 2, at('nw_b817 (plan 19)', {})), T(4, 3, at('nw_b818 (plan 20)', {})), T(4, 4, at('nw_b819', {})), T(4, 5, at('b26', {})), T(4, 6, at('nw_b837', {})),
+  // take 5, the lobby goes dark (65-71)
+  T(5, 1, { name: 'One gunman; Jack at the corner', pos: [-4.95, 1.5, -3.75], target: [1.8, 1.2, -3.25], mm: 24, who: [['G1', -0.35, 0.17, -4.05, N, { gun: 'low' }], ['JACK', -0.62, 0.17, -1.5, -0.6, { lean: 0.1 }], ['MR NODA', -1.75, 0.17, -1.95, N, { pose: 'crouch', arm: -2.4 }]], set: hurt }),
+  T(5, 2, at('b21', {})), T(5, 3, at('b22 (plan 24)', {})),
+  T(5, 4, { name: 'The drinks machine wakes up', pos: [-1.0, 1.4, -2.05], target: [0.45, 1.25, -4.4], mm: 26, who: [['G1', -0.4, 0.17, -3.45, 2.2, { gun: 'low' }]], set: dark }),
+  T(5, 5, { name: 'Jack out of the dark behind him', pos: [0.72, 1.5, -3.92], target: [-0.35, 1.42, -2.3], mm: 30, who: [['G1', 0.12, 0.17, -3.05, 2.6, { lean: -0.08 }], ['JACK', 0.16, 0.17, -2.62, 2.7, { arm: -1.3 }]], set: dark }),
+  T(5, 6, at('b25', { name: 'The pink payphone starts to ring' })),
+  T(5, 7, { name: 'Still ringing', pos: [-4.95, 1.5, -3.75], target: [1.8, 1.2, -3.25], mm: 24, who: [], set: { ...dark, ringing: true } }),
+);

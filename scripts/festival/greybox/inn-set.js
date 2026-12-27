@@ -89,7 +89,7 @@ export function buildInn(K, { ox = 0, oz = 0, parent } = {}) {
   const keysBroken = new THREE.Group(); G.f1.add(keysBroken);
   for (let i = 0; i < 9; i++) box(0.12, 0.01, 0.09, -2.1 + (i * 37 % 100) / 90, 0.18, -4.35 + (i * 53 % 100) / 160, 0xcfe0e4, { ry: i, parent: keysBroken });
   box(0.6, 1.72, 0.62, 0.8, 1.03, -4.33, 0xd2d6ce, { parent: G.f1 });                       // the indoor drinks machine: "Thank you very much"
-  const drinksGlow = plane(0.5, 1.2, glow(0x9ef0c0), 0.49, 1.12, -4.33, 0, -Math.PI / 2, G.f1);
+  const drinksGlow = plane(0.5, 1.2, glow(0x9ef0c0), 0.8, 1.12, -4.01, 0, 0, G.f1);   // its front faces south, into the room, as in the lobby take (27 Dec 2026)
   box(0.42, 0.34, 0.36, 0.8, 2.08, -4.33, 0x2a3034, { parent: G.f1 }); plane(0.3, 0.24, glow(0x9cc8ea), 0.585, 2.08, -4.33, 0, -Math.PI / 2, G.f1);
   slab(-2.25, -1.15, 0.17, 1.02, -2.95, -2.4, wood, { parent: G.f1 }); slab(-2.3, -1.12, 1.02, 1.07, -3.0, -2.35, 0x7a5232, { parent: G.f1 }); // the counter
   slab(-1.75, -1.05, 0.17, 0.95, LS - 0.4, LS, dark, { parent: G.f1 }); box(0.5, 0.32, 0.32, -1.4, 1.11, LS - 0.2, 0xc4c2b8, { parent: G.f1 });
