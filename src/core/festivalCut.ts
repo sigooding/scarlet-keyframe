@@ -937,7 +937,9 @@ function finish(
     if (clip.lane !== "music" && clip.lane !== "ambience") return 0;
     const from = (startMs.get(clip.anchorId) ?? NaN) + clip.offsetMs;
     let delta = 0;
-    for (const id of order) {
+    // A shot before the clip's own has moved the clip already, start and end: one that starts on the cut after a
+    // shortened shot loses nothing (the inn's hum once lost the frame the arriving cars' shot gave up before it).
+    for (const id of order.slice(Math.max(0, order.indexOf(clip.anchorId)))) {
       const shot = retimedMs.get(id);
       if (!shot || !(from >= 0)) continue;
       const wasEnd = (startMs.get(id) ?? 0) + shot.wasMs - from;

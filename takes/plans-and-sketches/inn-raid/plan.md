@@ -53,8 +53,8 @@ The user: "plan the next takes". Seven short generations instead of four long on
 
 | Order | What | Film shots | Seconds, credits | Places it is sent |
 |---|---|---|---|---|
-| 1 | Picture sheet 2, `sheet-2-prompt.txt` | | about 1,031 | |
-| 2 | Take 1 | `nw_b789`, `b2`, `b3` | 9 s, 5,454 | 2: cells 1-3 |
+| made | Picture sheet 2, `sheet-2-prompt.txt` | | 1,031 | |
+| **in the film** | Take 1 | `nw_b789`, `b2`, `b3` | 9 s, 5,453 | 2: cells 1-3, mended by hand |
 | 3 | Take 3a, inside | `b10`, `b11`, `b12`, `b13` | 8 s, 4,848 | 2: cells 4-7 |
 | 4 | Take 3b, outside | `b14`, `b15` (two shots in it) | 7 s, 4,242 | 2: cells 8, 9 and a closer crop of 9 |
 | 5 | Picture sheet 3, `sheet-3-prompt.txt` | | about 1,031 | |
@@ -71,7 +71,7 @@ Each sheet gets two pictures: `sheet-N-ref-layout.jpg` ([[layout]]) and `sheet-N
 
 **Sheet 2, made (27 Dec):** `sheet-2-raw.jpg`, 1,031 credits. Cells 1 to 3 are in `sets/inn-car-park-night/`, with the film's own inn and Jack's own car put in by hand. **Before take 3:** cells 8 and 9 show another house than the filmed yard (plaster walls and a tiled roof; the film has pale metal sheets, a tin roof and a dark back door, `sets/inn-yard-night/back-of-the-inn.jpg`), and the bathroom door is pale in cell 4 but dark in 6 and 7. **Next time** send the film's own frame of a place that has been filmed, not a drawing of it.
 
-**When installing:** `hounds.mp3` (`ac_mus_767`) hangs on `nw_b789` +3916.67 ms and must still start on the cut to `b1`. Take a shot's stand-in out of `shotPictures` when it is filmed.
+**When installing:** `hounds.mp3` (`ac_mus_767`) starts on the cut to `b1` (`clipPatches`, +3875 ms from `nw_b789`): it must stay there. Take a shot's stand-in out of `shotPictures` when it is filmed.
 
 ## Pictures
 
