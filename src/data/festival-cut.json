@@ -4592,7 +4592,9 @@
   "nw_cut_inn-raid_b30": "/film/video/festival/lipsync-jack-in-the-truck-1.mp4",
   "nw_cut_inn-raid_b31": "/film/video/festival/lipsync-jack-in-the-truck-2.mp4",
   "nw_b847": "/film/video/festival/lipsync-jack-in-the-truck-3.mp4",
-  "nw_cut_inn-raid_b33": "/film/video/festival/lipsync-jack-in-the-truck-4.mp4"
+  "nw_cut_inn-raid_b33": "/film/video/festival/lipsync-jack-in-the-truck-4.mp4",
+  "nw_cut_inn-raid_b28": "/film/video/festival/jack-crosses-the-yard-1.mp4",
+  "nw_cut_inn-raid_b29": "/film/video/festival/jack-crosses-the-yard-2.mp4"
  },
  "sfx": [
   {
@@ -5274,6 +5276,18 @@
    "fadeInMs": 0,
    "fadeOutMs": 0,
    "loop": false
+  },
+  {
+   "id": "fc_sfx_59",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/raid-yard-1.mp3",
+   "anchorId": "nw_cut_inn-raid_b28",
+   "gain": 1,
+   "fileMs": 5496,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
   }
  ],
  "ambience": [
@@ -5343,7 +5357,9 @@
   "ac_sfx_417",
   "ac_sfx_433",
   "ac_sfx_434",
-  "ac_sfx_436"
+  "ac_sfx_436",
+  "ac_sfx_431",
+  "ac_sfx_432"
  ],
  "clipPatches": {
   "ac_sfx_562": {
@@ -11051,7 +11067,9 @@
   "nw_cut_inn-raid_b30": 67,
   "nw_cut_inn-raid_b31": 24,
   "nw_b847": 80,
-  "nw_cut_inn-raid_b33": 67
+  "nw_cut_inn-raid_b33": 67,
+  "nw_cut_inn-raid_b28": 54,
+  "nw_cut_inn-raid_b29": 67
  },
  "lCuts": [
   "ac_vox_133",
@@ -11356,6 +11374,8 @@
   "nw_b996": 259,
   "nw_b996~fc1": 149,
   "nw_cut_inn-raid_b1": 67,
+  "nw_cut_inn-raid_b28": 54,
+  "nw_cut_inn-raid_b29": 67,
   "nw_cut_inn-raid_b30": 67,
   "nw_cut_inn-raid_b31": 24,
   "nw_cut_inn-raid_b33": 67,
@@ -11451,8 +11471,6 @@
   "nw_cut_inn-raid_b25": "/film/img/festival/inn-raid/25-payphone-rings.jpg",
   "nw_cut_inn-raid_b26": "/film/img/festival/inn-raid/26-together-in-the-dark.jpg",
   "nw_b837": "/film/img/festival/inn-raid/27-im-sorry.jpg",
-  "nw_cut_inn-raid_b28": "/film/img/festival/inn-raid/28-through-the-mud.jpg",
-  "nw_cut_inn-raid_b29": "/film/img/festival/inn-raid/29-behind-the-truck.jpg",
   "nw_cut_inn-raid_b34": "/film/img/festival/inn-raid/33-through-the-gate.jpg",
   "nw_cut_inn-raid_b35": "/film/img/festival/inn-raid/34-they-dont-chase.jpg",
   "nw_b854": "/film/img/festival/inn-raid/35-hes-gone.jpg",

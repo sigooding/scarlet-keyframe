@@ -34,7 +34,7 @@ Three cars at most. Two go in first, because at 41:23 he says "Two that I saw. M
 | 3, upstairs and out | 11 `b10`, 12 `b11`, 13 `b12`, 14 `b13`, 15 `b14`, 16 `b15`, 17 new | 15 s, 9,089 | none |
 | 4, kitchen and pantry | 18 `b16`, 19 `nw_b817`, 20 `nw_b818`, 21 `nw_b819`, 28 `b26`, 29 `nw_b837` | 18 s, 10,907 | "Stay. Whatever you hear." / "My husband" / "I'll get him." / "I'm sorry." |
 | 5, the lobby, dark | 22 `b20`, 23 `b21`, 24 `b22`, 25 `nw_b830`, 26 `b24`, 27 `b25`, 39 `b37` | 16 s, 9,695 | the drinks machine, "Thank you very much." |
-| 6a, the yard, before the truck | 30 `b28`, 31 `b29` | 5 s, 3,030, planned | none |
+| 6a, the yard, before the truck | 30 `b28`, 31 `b29` | 5 s, 3,030, **in the film**; the second shot starts on frame 54 | none |
 | 6b, the yard, after the truck | 36 `b34`, 37 `b35`, 38 `nw_b854` | 9 s, 5,454, planned | the leader, "He's gone. He has what she gave him." (the mask hides his lips) |
 | paid for | 2 `b1`, 5 `b4` | **in the film**, from `takes/happywan-inn/inn-take-E-...21s.mp4`, frames 97-163 and 308-355 | none |
 | 7, the truck | 32-35 `b30`, `b31`, `nw_b847`, `b33` | 12 s, 7,271, **in the film**; new shots start on frames 67, 112, 142, 222, 252 | "Come on. Come on.", from 6.90 s in the take |
