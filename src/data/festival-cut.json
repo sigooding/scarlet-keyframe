@@ -4378,7 +4378,7 @@
   "nw_b1444": "/film/video/festival/alive-s84-the-bulb.mp4",
   "nw_b1558": "/film/video/festival/alive-s93-wipers.mp4",
   "nw_b1648": "/film/video/festival/alive-s98-they-watch-it-pass.mp4",
-  "nw_b818": "/film/video/festival/lipsync-mrs-noda-my-husband.mp4",
+  "nw_b818": "/film/video/festival/lipsync-jack-and-mrsnoda-ill-get-him-3.mp4",
   "nw_b1226": "/film/video/festival/lipsync-vera-dont-you-knew-7.mp4",
   "nw_b725": "/film/video/festival/lipsync-jack-a-man-a-debt.mp4",
   "nw_b641": "/film/video/festival/lipsync-vera-reporting-on-me.mp4",
@@ -4600,7 +4600,16 @@
   "nw_b854": "/film/video/festival/lipsync-maskedleader-hes-gone-3.mp4",
   "nw_b789": "/film/video/festival/the-men-arrive-1.mp4",
   "nw_cut_inn-raid_b2": "/film/video/festival/the-men-arrive-2.mp4",
-  "nw_cut_inn-raid_b3": "/film/video/festival/the-men-arrive-3.mp4"
+  "nw_cut_inn-raid_b3": "/film/video/festival/the-men-arrive-3.mp4",
+  "nw_cut_inn-raid_b10": "/film/video/festival/raid-to-the-bath-1.mp4",
+  "nw_cut_inn-raid_b11": "/film/video/festival/raid-to-the-bath-2.mp4",
+  "nw_cut_inn-raid_b12": "/film/video/festival/raid-to-the-bath-3.mp4",
+  "nw_cut_inn-raid_b13": "/film/video/festival/raid-to-the-bath-4.mp4",
+  "nw_cut_inn-raid_b14": "/film/video/festival/raid-out-of-the-window-1.mp4",
+  "nw_cut_inn-raid_b15": "/film/video/festival/raid-out-of-the-window-2.mp4",
+  "nw_cut_inn-raid_b16": "/film/video/festival/lipsync-jack-and-mrsnoda-ill-get-him-1.mp4",
+  "nw_b817": "/film/video/festival/lipsync-jack-and-mrsnoda-ill-get-him-2.mp4",
+  "nw_b819": "/film/video/festival/lipsync-jack-and-mrsnoda-ill-get-him-4.mp4"
  },
  "sfx": [
   {
@@ -4715,18 +4724,6 @@
    "fadeOutMs": 1000,
    "loop": false,
    "maxMs": 9000
-  },
-  {
-   "id": "fc_sfx_10",
-   "lane": "sfx",
-   "src": "/film/sfx/festival/window-stuck.mp3",
-   "anchorId": "nw_cut_inn-raid_b13",
-   "gain": 0.8,
-   "fileMs": 6034,
-   "offsetMs": 0,
-   "fadeInMs": 0,
-   "fadeOutMs": 0,
-   "loop": false
   },
   {
    "id": "fc_sfx_11",
@@ -5318,6 +5315,42 @@
    "fadeInMs": 0,
    "fadeOutMs": 0,
    "loop": false
+  },
+  {
+   "id": "fc_sfx_62",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/raid-to-the-bath.mp3",
+   "anchorId": "nw_cut_inn-raid_b10",
+   "gain": 1,
+   "fileMs": 8064,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
+  },
+  {
+   "id": "fc_sfx_63",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/raid-out-of-the-window.mp3",
+   "anchorId": "nw_cut_inn-raid_b14",
+   "gain": 1,
+   "fileMs": 7080,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
+  },
+  {
+   "id": "fc_sfx_64",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/raid-kitchen.mp3",
+   "anchorId": "nw_cut_inn-raid_b16",
+   "gain": 1,
+   "fileMs": 12072,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
   }
  ],
  "ambience": [
@@ -5393,7 +5426,11 @@
   "ac_sfx_437",
   "ac_sfx_411",
   "ac_sfx_412",
-  "ac_sfx_413"
+  "ac_sfx_413",
+  "ac_sfx_418",
+  "ac_sfx_419",
+  "ac_sfx_420",
+  "ac_sfx_421"
  ],
  "clipPatches": {
   "ac_sfx_562": {
@@ -5889,6 +5926,15 @@
   },
   "ac_mus_767": {
    "offsetMs": 3875
+  },
+  "ac_vox_422": {
+   "offsetMs": 222
+  },
+  "ac_vox_423": {
+   "offsetMs": 285
+  },
+  "ac_vox_424": {
+   "offsetMs": -317
   }
  },
  "voiceGainDb": {
@@ -7879,6 +7925,41 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-jack-and-mrsnoda-ill-get-him-1.mp4": {
+   "shot": "nw_cut_inn-raid_b16",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-jack-and-mrsnoda-ill-get-him-2.mp4": {
+   "shot": "nw_b817",
+   "lines": [
+    {
+     "voice": "/film/voice/s44/214-jack-stay-whatever-you-hear.mp3",
+     "atMs": 222
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-mrsnoda-ill-get-him-3.mp4": {
+   "shot": "nw_b818",
+   "lines": [
+    {
+     "voice": "/film/voice/s44/214-mrsnoda-my-husband.mp3",
+     "atMs": 285
+    },
+    {
+     "voice": "/film/voice/s44/214-jack-i-ll-get-him.mp3",
+     "atMs": 1933
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-mrsnoda-ill-get-him-4.mp4": {
+   "shot": "nw_b819",
+   "lines": [
+    {
+     "voice": "/film/voice/s44/214-jack-i-ll-get-him.mp3",
+     "atMs": -317
+    }
+   ]
+  },
   "/film/video/festival/lipsync-jack-and-mrssakai-every-january.mp4": {
    "shot": "nw_b728",
    "lines": [
@@ -8643,15 +8724,6 @@
   "/film/video/festival/lipsync-mrnoda-the-raid-in-the-lobby-5.mp4": {
    "shot": "nw_cut_inn-raid_b9",
    "lines": []
-  },
-  "/film/video/festival/lipsync-mrs-noda-my-husband.mp4": {
-   "shot": "nw_b818",
-   "lines": [
-    {
-     "voice": "/film/voice/s44/214-mrsnoda-my-husband.mp3",
-     "atMs": 0
-    }
-   ]
   },
   "/film/video/festival/lipsync-mrsnoda-and-jack-just-one-night-1.mp4": {
    "shot": "nw_b743",
@@ -11015,6 +11087,39 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b817": {
+   "captions": [
+    {
+     "text": "Stay. Whatever you hear.",
+     "inFrame": 10,
+     "outFrame": 79,
+     "speaker": "JACK",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b818": {
+   "captions": [
+    {
+     "text": "My husband —",
+     "inFrame": 7,
+     "outFrame": 54,
+     "speaker": "MRS. NODA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b819": {
+   "captions": [
+    {
+     "text": "I'll get him.",
+     "inFrame": 0,
+     "outFrame": 66,
+     "speaker": "JACK",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
@@ -11149,7 +11254,17 @@
   "nw_b854": 96,
   "nw_b789": 93,
   "nw_cut_inn-raid_b2": 54,
-  "nw_cut_inn-raid_b3": 57
+  "nw_cut_inn-raid_b3": 57,
+  "nw_cut_inn-raid_b10": 49,
+  "nw_cut_inn-raid_b11": 47,
+  "nw_cut_inn-raid_b12": 34,
+  "nw_cut_inn-raid_b13": 63,
+  "nw_cut_inn-raid_b14": 63,
+  "nw_cut_inn-raid_b15": 106,
+  "nw_cut_inn-raid_b16": 81,
+  "nw_b817": 79,
+  "nw_b818": 54,
+  "nw_b819": 75
  },
  "lCuts": [
   "ac_vox_133",
@@ -11430,7 +11545,9 @@
   "nw_b789": 93,
   "nw_b8": 74,
   "nw_b802": 63,
-  "nw_b818": 77,
+  "nw_b817": 79,
+  "nw_b818": 54,
+  "nw_b819": 75,
   "nw_b847": 80,
   "nw_b854": 96,
   "nw_b865": 95,
@@ -11456,6 +11573,13 @@
   "nw_b996": 259,
   "nw_b996~fc1": 149,
   "nw_cut_inn-raid_b1": 67,
+  "nw_cut_inn-raid_b10": 49,
+  "nw_cut_inn-raid_b11": 47,
+  "nw_cut_inn-raid_b12": 34,
+  "nw_cut_inn-raid_b13": 63,
+  "nw_cut_inn-raid_b14": 63,
+  "nw_cut_inn-raid_b15": 106,
+  "nw_cut_inn-raid_b16": 81,
   "nw_cut_inn-raid_b2": 54,
   "nw_cut_inn-raid_b28": 54,
   "nw_cut_inn-raid_b29": 67,
@@ -11537,15 +11661,6 @@
   "nw_song_service_35:nw_song_b35": 113
  },
  "shotPictures": {
-  "nw_cut_inn-raid_b10": "/film/img/festival/inn-raid/11-toward-the-bath.jpg",
-  "nw_cut_inn-raid_b11": "/film/img/festival/inn-raid/12-the-screens-burst.jpg",
-  "nw_cut_inn-raid_b12": "/film/img/festival/inn-raid/13-bathroom-door.jpg",
-  "nw_cut_inn-raid_b13": "/film/img/festival/inn-raid/14-wont-move.jpg",
-  "nw_cut_inn-raid_b14": "/film/img/festival/inn-raid/15-window-gives.jpg",
-  "nw_cut_inn-raid_b15": "/film/img/festival/inn-raid/16-wet-tin.jpg",
-  "nw_cut_inn-raid_b16": "/film/img/festival/inn-raid/17-kitchen-back-door.jpg",
-  "nw_b817": "/film/img/festival/inn-raid/18-whatever-you-hear.jpg",
-  "nw_b819": "/film/img/festival/inn-raid/19-ill-get-him.jpg",
   "nw_cut_inn-raid_b20": "/film/img/festival/inn-raid/20-one-gunman-in-the-lobby.jpg",
   "nw_cut_inn-raid_b21": "/film/img/festival/inn-raid/21-kills-the-lights.jpg",
   "nw_cut_inn-raid_b22": "/film/img/festival/inn-raid/22-fires-blind.jpg",

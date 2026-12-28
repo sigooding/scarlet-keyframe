@@ -55,10 +55,10 @@ The user: "plan the next takes". Seven short generations instead of four long on
 |---|---|---|---|---|
 | made | Picture sheet 2, `sheet-2-prompt.txt` | | 1,031 | |
 | **in the film** | Take 1 | `nw_b789`, `b2`, `b3` | 9 s, 5,453 | 2: cells 1-3, mended by hand |
-| 3 | Take 3a, inside | `b10`, `b11`, `b12`, `b13` | 8 s, 4,848 | 2: cells 4-7 |
-| 4 | Take 3b, outside | `b14`, `b15` (two shots in it) | 7 s, 4,242 | 2: cells 8, 9 and a closer crop of 9 |
-| 5 | Picture sheet 3, `sheet-3-prompt.txt` | | about 1,031 | |
-| 6 | Take 4a | `b16`, `nw_b817`, `nw_b818`, `nw_b819` | 12 s, 7,272 | 3: cells 1-3 |
+| **in the film** | Take 3a, inside | `b10`, `b11`, `b12`, `b13` | 8 s, 4,848 | 2: cells 4-7 |
+| **in the film** | Take 3b, outside | `b14`, `b15` (two shots in it) | 7 s, 4,242 | 2: cells 8, 9 and a closer crop of 9 |
+| made | Picture sheet 3, `sheet-3-prompt.txt` | | 1,031 | |
+| **in the film** | Take 4a | `b16`, `nw_b817`, `nw_b818`, `nw_b819` | 12 s, 7,272 | 3: cells 1-3 |
 | 7 | Take 4b | `b26`, `nw_b837` | 6 s, 3,636 | 3: cells 3 and 2, darkened by hand |
 | 8 | Take 5b, nobody there | `b25`, `b37` | 5 s, 3,030 | 3: cells 8, 9 |
 | 9 | Take 5a, the hardest | `b20`, `b21`, `b22`, `nw_b830`, `b24` | 11 s, 6,666 | 3: cells 4-7 |
@@ -71,6 +71,11 @@ Each sheet gets two pictures: `sheet-N-ref-layout.jpg` ([[layout]]) and `sheet-N
 
 **Sheet 2, made (27 Dec):** `sheet-2-raw.jpg`, 1,031 credits. Cells 1 to 3 are in `sets/inn-car-park-night/`, with the film's own inn and Jack's own car put in by hand. **Before take 3:** cells 8 and 9 show another house than the filmed yard (plaster walls and a tiled roof; the film has pale metal sheets, a tin roof and a dark back door, `sets/inn-yard-night/back-of-the-inn.jpg`), and the bathroom door is pale in cell 4 but dark in 6 and 7. **Next time** send the film's own frame of a place that has been filmed, not a drawing of it.
 
+**Takes 3a, 3b and 4a (28 Dec).** All three ran once and are in the film; what each got right and wrong is in `takes/README.md`. New shots start: 3a on frames 49, 96, 130; 3b on 63, 140; 4a on 81, 160, 214. **Sheet 3** (`sheet-3-raw.jpg`): cells 1 to 3 are the kitchen (`sets/inn-kitchen-night/`), 4 to 9 the lobby. **The pantry moved:** it is the brown door in the corner to the right of the back door, not across the room as the maps of take 4 draw it, because he has to reach it in two steps. Learned:
+- **The film shows only the middle of the picture** (black bars over the top and bottom 88 of 720 rows). 3b's masked man and Jack's head and hand in 4a were cut off, and were put right by moving the picture inside the clip (`scripts/festival/fit-to-take/reframe.py`). Say it in the prompt: everything that matters in the middle three quarters of the height.
+- **Look at every scene already filmed before drawing a place again.** The back door had no window in the picture sent with 3b; the film had shown one twice.
+- **"Nobody else is in the frame" doesn't stop a second Jack** in a close shot of the person he talks to. In 4b no shot has one person alone while the other stands just out of it.
+
 **When installing:** `hounds.mp3` (`ac_mus_767`) starts on the cut to `b1` (`clipPatches`, +3875 ms from `nw_b789`): it must stay there. Take a shot's stand-in out of `shotPictures` when it is filmed.
 
 ## Pictures
@@ -80,7 +85,7 @@ Each sheet gets two pictures: `sheet-N-ref-layout.jpg` ([[layout]]) and `sheet-N
 - **ElevenLabs blocked the masked man's picture with the gun in his hand.** Send `costume-sheet.jpg`, where his hands are empty, and name the prop guns in words, as `take-2-prompt.txt` does. The references are already in the ElevenLabs flow "Inn raid: people, places and the lobby take".
 - **The yard, made (27 Dec):** four empty places (`sets/inn-yard-night/`), from one sheet (`sheet-yard-raw.jpg`, 1,031 credits). Three things came out wrong and were put right by hand, without credits (`fix-scripts/yard-set.py`): a second lamp post, a gate leaf that hung against the way the truck went, and hard white rain dashes copied from the 3D layout. **Next time** render the layout without its rain, and say which pictures show no lamp.
 - **The truck, made:** the cab, the pedals and the view ahead (`sets/truck-cab-night/`). `sheet-truck-raw.jpg` also has the pickup from outside, for take 6: use the truck only, its fence and lit window are wrong.
-- **Still to make: sheet 3, nine empty places** ("The last takes", above).
+- **The kitchen and the lobby, made (sheet 3):** the kitchen's in `sets/inn-kitchen-night/`, the lobby's, lit and dark, in `sets/inn-lobby-night/`.
 - Wording that passed for the pictures is in `prompt-A.txt`: "a fictional Japanese crime film, played by actors with prop guns. Nobody is hurt and there is no blood", "a black knitted balaclava that shows only his eyes, a long wet black raincoat, black trousers, black boots".
 
 **Later, outside the raid:** the drive-away stills `nw_b856` and `nw_b859` (he has no coat there, and the cab is modern): 12.25 s, about 7,400 credits.

@@ -54,7 +54,7 @@ export function buildInn(K, { ox = 0, oz = 0, parent } = {}) {
   wall(G.f1, -4.0, -3.1, KZ1 - T, KZ1, clad, 2.18, KH); wall(G.f1, -0.7, 0.2, KZ1 - T, KZ1, clad, 0.14, 0.95); wall(G.f1, -0.7, 0.2, KZ1 - T, KZ1, clad, 2.1, KH);
   const hallWindow = plane(0.9, 1.15, glow(0x8a7a52, { transparent: true, opacity: 0.55 }), -0.25, 1.52, KZ1 - 0.05, 0, 0, G.f1, { double: true });
   const backDoor = new THREE.Group(); backDoor.position.set(-3.1, 0.17, KZ1 - 0.02); G.f1.add(backDoor);
-  box(0.88, 1.98, 0.05, -0.44, 0.99, 0, 0x8b979c, { parent: backDoor }); plane(0.6, 0.75, glow(0x1a242a), -0.44, 1.4, -0.03, 0, Math.PI, backDoor);
+  box(0.88, 1.98, 0.05, -0.44, 0.99, 0, 0x8b979c, { parent: backDoor }); plane(0.7, 0.85, glow(0x1a242a), -0.44, 1.45, -0.03, 0, Math.PI, backDoor); plane(0.7, 0.85, glow(0x8f9a90), -0.44, 1.45, 0.03, 0, 0, backDoor);
   // north wall: from the road, the red drinks machine (east), the glass front with its sliding doors, a barred window (west).
   // Inside, the west part of that glass is backed by the wall the pink phone and the keyring case hang on.
   wall(G.f1N, X0, -4.95, Z0, Z0 + T, clad); wall(G.f1N, -3.95, -3.0, Z0, Z0 + T, clad); wall(G.f1N, 2.85, X1, Z0, Z0 + T, clad);
@@ -103,15 +103,17 @@ export function buildInn(K, { ox = 0, oz = 0, parent } = {}) {
   for (let i = 0; i < 13; i++) slab(1.2 + i * 0.235, 1.2 + (i + 1) * 0.235, 0.14 + i * 0.2, 0.14 + (i + 1) * 0.206, ST.z0, ST.z1, i % 2 ? 0x54381f : 0x462e1a, { parent: G.f1 });
   box(3.6, 0.05, 0.05, 2.75, 2.35, ST.z1 - 0.07, 0xa8773e, { rz: 0.72, parent: G.f1 });
 
-  // ---- kitchen: the counter along the corridor wall, pans, the pantry, then the back door
-  slab(-1.62, hall.x0 - T, 0.17, 1.02, 3.95, KZ1 - T, steel, { parent: G.f1 }); box(0.42, 0.04, 0.5, -1.32, 1.04, 4.7, 0x3a4246, { parent: G.f1 });
-  slab(-2.2, -1.62, 0.17, 1.0, 5.95, KZ1 - T, 0x4a5256, { parent: G.f1 });
-  for (let i = 0; i < 4; i++) cyl(0.13, 0.13, 0.04, -2.05 + i * 0.24, 1.72, KZ1 - 0.2, 0x24282a, { rx: Math.PI / 2, parent: G.f1 });
-  slab(X0 + T, -4.75, 0.17, 1.0, 1.0, 5.2, steel, { parent: G.f1 }); box(0.35, 0.05, 3.6, -5.05, 1.7, 3.0, wood, { parent: G.f1 });
-  wall(G.f1, -3.0, -2.95, 5.75, KZ1 - T, wood, 0.14, KH); wall(G.f1, -2.28, -2.23, 5.75, KZ1 - T, wood, 0.14, KH); wall(G.f1, -3.0, -2.23, 5.75, KZ1 - T, wood, 2.1, KH);
-  for (const y of [0.6, 1.1, 1.6]) { box(0.66, 0.04, 0.24, -2.61, y, 6.34, wood, { parent: G.f1 }); for (let i = 0; i < 4; i++) cyl(0.055, 0.055, 0.15, -2.84 + i * 0.16, y + 0.1, 6.33, i % 2 ? 0xb8b0a0 : 0xa04030, { seg: 8, parent: G.f1 }); }
-  const pantryDoor = new THREE.Group(); pantryDoor.position.set(-2.98, 0.17, 5.75); G.f1.add(pantryDoor);
-  box(0.74, 1.93, 0.05, 0.37, 0.97, 0, wood, { parent: pantryDoor });
+  // ---- kitchen, 27 Dec 2026, from the corridor clip (scene 33): the sink along the corridor wall; on the back wall the stove under
+  // its steel hood with the pans, right beside it the grey back door with frosted glass in its upper half, and in the corner the pantry
+  slab(-1.62, hall.x0 - T, 0.17, 1.02, 3.95, KZ1 - T, steel, { parent: G.f1 }); box(0.42, 0.04, 0.7, -1.32, 1.03, 4.6, 0x3a4246, { parent: G.f1 });
+  slab(-2.95, -1.62, 0.17, 1.0, 5.88, KZ1 - T, 0x4a5256, { parent: G.f1 }); for (const x of [-2.6, -2.05]) cyl(0.17, 0.17, 0.04, x, 1.02, 6.15, 0x22282a, { parent: G.f1 });
+  slab(-3.0, -1.62, 1.02, 1.95, KZ1 - T - 0.02, KZ1 - T, steel, { parent: G.f1 }); slab(-3.0, -1.62, 1.95, 2.38, 5.8, KZ1 - T, 0xb4bcbe, { parent: G.f1 });
+  for (let i = 0; i < 3; i++) cyl(0.15, 0.15, 0.05, -2.75 + i * 0.36, 1.55, KZ1 - 0.19, 0x24282a, { rx: Math.PI / 2, parent: G.f1 });
+  slab(X0 + T, -4.75, 0.17, 1.0, 1.0, 4.2, steel, { parent: G.f1 }); box(0.35, 0.05, 3.0, -5.05, 1.7, 2.6, wood, { parent: G.f1 });
+  wall(G.f1, -4.5, -4.44, 5.75, KZ1 - T, wood, 0.14, KH); wall(G.f1, X0 + T, -5.22, 5.72, 5.78, wood, 0.14, KH); wall(G.f1, X0 + T, -4.44, 5.72, 5.78, wood, 2.1, KH);
+  for (const y of [0.6, 1.1, 1.6]) { box(0.74, 0.04, 0.24, -4.88, y, 6.34, wood, { parent: G.f1 }); for (let i = 0; i < 4; i++) cyl(0.055, 0.055, 0.15, -5.13 + i * 0.17, y + 0.1, 6.33, i % 2 ? 0xb8b0a0 : 0xa04030, { seg: 8, parent: G.f1 }); }
+  const pantryDoor = new THREE.Group(); pantryDoor.position.set(-5.22, 0.17, 5.75); G.f1.add(pantryDoor);
+  box(0.72, 1.93, 0.05, 0.36, 0.97, 0, wood, { parent: pantryDoor });
   const spilt = cyl(0.16, 0.15, 0.16, -2.2, 0.27, 4.6, 0x8a9094, { rz: Math.PI / 2, ry: 0.5, parent: G.f1 });
 
   // ---- ceilings (hidden in the cutaways)
