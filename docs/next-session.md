@@ -1,10 +1,10 @@
-# Next session: start here (27 Dec 2026)
+# Next session: start here (28 Dec 2026)
 
 Everything here is merged to `main`. What was done from 12 to 23 Dec 2026, in full: `docs/archive/next-session-2026-12-23.md` (search it, don't read it whole).
 
 ## Where the film stands
 
-- 82 minutes. 373 clips play (about 35 minutes); the rest are stills (about 47 minutes). `docs/festival-video-clips.md` lists every clip with its timecode.
+- 82 minutes. 389 clips play (about 36 minutes); the rest are stills (about 46 minutes). `docs/festival-video-clips.md` lists every clip with its timecode.
 - Made in HappyWan so far: the roadside inn's dialogue, scene 6, Vera at the hotel (50:39 to 51:01 and 54:23 to 55:00), the whole Bad Guy song with Mara's message and the call to her mother (58:38 to 59:50), most of scene 10 (Vera and Jack's first meeting, all video since 26 Dec) and most of scene 1. The other clips are from older models.
 - **To film every still that's left:** about 1.7 million credits at 720p, or 1.95 million with 15% for remakes. The shots with speech alone: about 1 million. The balance can't be read: ask the user.
 
@@ -15,7 +15,7 @@ Everything here is merged to `main`. What was done from 12 to 23 Dec 2026, in fu
 
    | What | Credits, about |
    |---|---|
-   | **Next: the inn raid** (39:22 to 40:58). Planned shot by shot: `takes/plans-and-sketches/inn-raid/plan.md`. Filmed from the arrival to "I'll get him.", then the truck and the yard. Left: takes 5a and 5b (the dark lobby) and 4b ("I'm sorry."), planned in full ("The last takes" there) | 13,300 |
+   | **Next: the inn raid** (39:22 to 41:00). Planned shot by shot: `takes/plans-and-sketches/inn-raid/plan.md`. All filmed but the fight in the dark lobby, take 5a (five shots, 11 s). Its node is ready in ElevenLabs and only needs credits ("Take 5a is ready to run" there). They ran out on 28 Dec | 6,666 |
    | Scene 27, Vera and Okada. Needs the empty bar by day first | 71,000 |
 3. **Okada's bar** (same file, "Okada's bar"): remake the two scene 2 clips that hide Mara by the door (`nw_b57`, `nw_b60`). Make the empty bar by day (`small-bar-day`, GPT Image 2.5 Sunburst, from the 3D views V1 and V2), then the 14 mirrored day pictures of scenes 8, 27a and 81 (`takes/greybox-guides/bar-audit.jpg`).
 4. **Scene 1** (same file, "Scene 1 redo"): `b26` to `b33` and `b38` are still old clips and boards, and T6's shots 4 and 5 need their lips fixed.

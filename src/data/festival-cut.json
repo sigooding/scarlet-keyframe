@@ -4609,7 +4609,11 @@
   "nw_cut_inn-raid_b15": "/film/video/festival/raid-out-of-the-window-2.mp4",
   "nw_cut_inn-raid_b16": "/film/video/festival/lipsync-jack-and-mrsnoda-ill-get-him-1.mp4",
   "nw_b817": "/film/video/festival/lipsync-jack-and-mrsnoda-ill-get-him-2.mp4",
-  "nw_b819": "/film/video/festival/lipsync-jack-and-mrsnoda-ill-get-him-4.mp4"
+  "nw_b819": "/film/video/festival/lipsync-jack-and-mrsnoda-ill-get-him-4.mp4",
+  "nw_cut_inn-raid_b26": "/film/video/festival/lipsync-jack-im-sorry-in-the-pantry-1.mp4",
+  "nw_b837": "/film/video/festival/lipsync-jack-im-sorry-in-the-pantry-2.mp4",
+  "nw_cut_inn-raid_b25": "/film/video/festival/raid-the-phone-rings-1.mp4",
+  "nw_cut_inn-raid_b37": "/film/video/festival/raid-the-phone-rings-2.mp4"
  },
  "sfx": [
   {
@@ -5351,6 +5355,30 @@
    "fadeInMs": 0,
    "fadeOutMs": 0,
    "loop": false
+  },
+  {
+   "id": "fc_sfx_65",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/raid-phone-and-pantry.mp3",
+   "anchorId": "nw_cut_inn-raid_b25",
+   "gain": 1,
+   "fileMs": 8280,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
+  },
+  {
+   "id": "fc_sfx_66",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/raid-still-ringing.mp3",
+   "anchorId": "nw_cut_inn-raid_b37",
+   "gain": 1,
+   "fileMs": 3696,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
   }
  ],
  "ambience": [
@@ -5430,7 +5458,9 @@
   "ac_sfx_418",
   "ac_sfx_419",
   "ac_sfx_420",
-  "ac_sfx_421"
+  "ac_sfx_421",
+  "ac_sfx_429",
+  "ac_sfx_439"
  ],
  "clipPatches": {
   "ac_sfx_562": {
@@ -5935,6 +5965,12 @@
   },
   "ac_vox_424": {
    "offsetMs": -317
+  },
+  "ac_vox_430": {
+   "offsetMs": 948
+  },
+  "ac_amb_815": {
+   "durationMs": 31125
   }
  },
  "voiceGainDb": {
@@ -8232,6 +8268,19 @@
     {
      "voice": "/film/voice/s84/119-jack-sadly-i-trusted-him-i-m-so-sorry.mp3",
      "atMs": 0
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-im-sorry-in-the-pantry-1.mp4": {
+   "shot": "nw_cut_inn-raid_b26",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-jack-im-sorry-in-the-pantry-2.mp4": {
+   "shot": "nw_b837",
+   "lines": [
+    {
+     "voice": "/film/voice/s46/215-jack-i-m-sorry.mp3",
+     "atMs": 948
     }
    ]
   },
@@ -11120,6 +11169,17 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b837": {
+   "captions": [
+    {
+     "text": "I'm sorry.",
+     "inFrame": 23,
+     "outFrame": 67,
+     "speaker": "JACK",
+     "isNarration": false
+    }
+   ]
   }
  },
  "retimeScenes": {
@@ -11264,7 +11324,11 @@
   "nw_cut_inn-raid_b16": 81,
   "nw_b817": 79,
   "nw_b818": 54,
-  "nw_b819": 75
+  "nw_b819": 75,
+  "nw_cut_inn-raid_b26": 61,
+  "nw_b837": 84,
+  "nw_cut_inn-raid_b25": 53,
+  "nw_cut_inn-raid_b37": 68
  },
  "lCuts": [
   "ac_vox_133",
@@ -11548,6 +11612,7 @@
   "nw_b817": 79,
   "nw_b818": 54,
   "nw_b819": 75,
+  "nw_b837": 84,
   "nw_b847": 80,
   "nw_b854": 96,
   "nw_b865": 95,
@@ -11581,6 +11646,8 @@
   "nw_cut_inn-raid_b15": 106,
   "nw_cut_inn-raid_b16": 81,
   "nw_cut_inn-raid_b2": 54,
+  "nw_cut_inn-raid_b25": 53,
+  "nw_cut_inn-raid_b26": 61,
   "nw_cut_inn-raid_b28": 54,
   "nw_cut_inn-raid_b29": 67,
   "nw_cut_inn-raid_b3": 57,
@@ -11589,6 +11656,7 @@
   "nw_cut_inn-raid_b33": 67,
   "nw_cut_inn-raid_b34": 56,
   "nw_cut_inn-raid_b35": 65,
+  "nw_cut_inn-raid_b37": 68,
   "nw_cut_inn-raid_b4": 48,
   "nw_cut_inn-raid_b5": 78,
   "nw_cut_inn-raid_b7": 57,
@@ -11665,10 +11733,6 @@
   "nw_cut_inn-raid_b21": "/film/img/festival/inn-raid/21-kills-the-lights.jpg",
   "nw_cut_inn-raid_b22": "/film/img/festival/inn-raid/22-fires-blind.jpg",
   "nw_b830": "/film/img/festival/inn-raid/23-thank-you-very-much.jpg",
-  "nw_cut_inn-raid_b24": "/film/img/festival/inn-raid/24-has-him.jpg",
-  "nw_cut_inn-raid_b25": "/film/img/festival/inn-raid/25-payphone-rings.jpg",
-  "nw_cut_inn-raid_b26": "/film/img/festival/inn-raid/26-together-in-the-dark.jpg",
-  "nw_b837": "/film/img/festival/inn-raid/27-im-sorry.jpg",
-  "nw_cut_inn-raid_b37": "/film/img/festival/inn-raid/36-still-ringing.jpg"
+  "nw_cut_inn-raid_b24": "/film/img/festival/inn-raid/24-has-him.jpg"
  }
 }
