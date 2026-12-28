@@ -1438,5 +1438,31 @@
       "takes/plans-and-sketches/inn-raid/sheet-3-ref-places.jpg"
     ],
     "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of nine: takes/plans-and-sketches/inn-raid/sheet-3-prompt.txt; a crop of pantry-open.jpg (fix-scripts/kitchen-set.py)"
+  },
+  {
+    "file": "inn-kitchen-night/pantry-open-near-dark.jpg",
+    "place": "inn-kitchen-night",
+    "slugline": "INT. ROADSIDE INN, KITCHEN - NIGHT, THE POWER CUT",
+    "view": "from the kitchen into the open pantry, every lamp off",
+    "scenes": [
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "public/film/img/sets/inn-kitchen-night/pantry-open-near.jpg"
+    ],
+    "prompt": "28 Dec 2026, no credits: the lit picture with its lamp taken out and the night laid in by hand (takes/plans-and-sketches/fix-scripts/kitchen-dark.py)"
+  },
+  {
+    "file": "inn-kitchen-night/from-the-pantry-near-dark.jpg",
+    "place": "inn-kitchen-night",
+    "slugline": "INT. ROADSIDE INN, KITCHEN - NIGHT, THE POWER CUT",
+    "view": "from inside the pantry out into the kitchen, every lamp off",
+    "scenes": [
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "public/film/img/sets/inn-kitchen-night/from-the-pantry-near.jpg"
+    ],
+    "prompt": "28 Dec 2026, no credits: the lit picture with its lamp taken out and the night laid in by hand (takes/plans-and-sketches/fix-scripts/kitchen-dark.py)"
   }
 ]

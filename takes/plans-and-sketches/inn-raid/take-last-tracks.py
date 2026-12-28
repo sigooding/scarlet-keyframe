@@ -38,7 +38,7 @@ TAKES = {
     "4a": (12, [(S + "loop-inn-night.mp3", 0, 12, 4), (S + "loop-window-rain.mp3", 0, .9, -6, 1800), (S + "loop-window-rain.mp3", .9, 1.8, 2), (S + "loop-window-rain.mp3", 1.8, 12, -6, 1800)],
            [(S + "doors-close-softly.mp3", 1.7, -12, 2.95, 3.6), (V + "s44/214-jack-stay-whatever-you-hear.mp3", 3.6, 0), (V + "s44/214-mrsnoda-my-husband.mp3", 6.95, -2), (V + "s44/214-jack-i-ll-get-him.mp3", 8.6, 0), (S + "doors-close-softly.mp3", 11.55, -8, 2.9, 3.35)]),
     "4b": (6, [(S + "loop-window-rain.mp3", 0, 6, -8, 1800), (S + "amb-room-tone.mp3", 0, 6, 4)],
-           [(S + "phone-distant.mp3", 0, -14), (S + "phone-distant.mp3", 3.0, -14), (V + "s46/215-jack-i-m-sorry.mp3", 3.6, 0)]),
+           [(S + "phone-distant.mp3", 0, -4, 0, 3.1), (S + "phone-distant.mp3", 3.2, -4, 0, 2.8), (V + "s46/215-jack-i-m-sorry.mp3", 3.6, 0)]),
     "5a": (11, [(S + "loop-inn-night.mp3", 0, 3.3, 9), (S + "loop-window-rain.mp3", 0, 11, -2, 2500), (S + "amb-room-tone.mp3", 3.3, 11, 4)],
            [(S + "main-switch-blackout.mp3", 3.25, 0, 0, 1.0), (S + "smg-burst-suppressed.mp3", 4.5, -2, 0, 1.2), (S + "vending-machine-buzz.mp3", 6.5, -16), (S + "vending-machine-buzz.mp3", 8.4, -18), (V + "s45/180-vendingmachine-thank-you-very-much.mp3", 6.9, 0),
             (S + "festival/struggle-gun-drop.mp3", 8.85, 10, 1.1, 3.2)]),
