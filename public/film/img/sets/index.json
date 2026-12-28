@@ -1354,5 +1354,89 @@
       "takes/plans-and-sketches/inn-raid/sheet-2-ref-places.jpg"
     ],
     "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of nine: takes/plans-and-sketches/inn-raid/sheet-2-prompt.txt; night put behind the window by hand (fix-scripts/upstairs-set.py)"
+  },
+  {
+    "file": "inn-kitchen-night/wide.jpg",
+    "place": "inn-kitchen-night",
+    "slugline": "INT. ROADSIDE INN, KITCHEN - NIGHT",
+    "view": "the whole kitchen from the corridor's side: sink and stove left, back door, the pantry's shut door in the right-hand corner, worktop right",
+    "scenes": [
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-places.jpg"
+    ],
+    "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of nine: takes/plans-and-sketches/inn-raid/sheet-3-prompt.txt; a stray hole in the ceiling painted out by hand (fix-scripts/kitchen-set.py)"
+  },
+  {
+    "file": "inn-kitchen-night/stove-and-back-door.jpg",
+    "place": "inn-kitchen-night",
+    "slugline": "INT. ROADSIDE INN, KITCHEN - NIGHT",
+    "view": "the far end, closer: stove, back door, pantry door",
+    "scenes": [
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-places.jpg"
+    ],
+    "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of nine: takes/plans-and-sketches/inn-raid/sheet-3-prompt.txt; a crop of wide.jpg (fix-scripts/kitchen-set.py)"
+  },
+  {
+    "file": "inn-kitchen-night/from-the-pantry.jpg",
+    "place": "inn-kitchen-night",
+    "slugline": "INT. ROADSIDE INN, KITCHEN - NIGHT",
+    "view": "from inside the pantry out into the lit kitchen, its door open at the left",
+    "scenes": [
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-places.jpg"
+    ],
+    "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of nine: takes/plans-and-sketches/inn-raid/sheet-3-prompt.txt; made-up words on the tins taken off by hand (fix-scripts/kitchen-set.py)"
+  },
+  {
+    "file": "inn-kitchen-night/from-the-pantry-near.jpg",
+    "place": "inn-kitchen-night",
+    "slugline": "INT. ROADSIDE INN, KITCHEN - NIGHT",
+    "view": "the same, closer",
+    "scenes": [
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-places.jpg"
+    ],
+    "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of nine: takes/plans-and-sketches/inn-raid/sheet-3-prompt.txt; a crop of from-the-pantry.jpg (fix-scripts/kitchen-set.py)"
+  },
+  {
+    "file": "inn-kitchen-night/pantry-open.jpg",
+    "place": "inn-kitchen-night",
+    "slugline": "INT. ROADSIDE INN, KITCHEN - NIGHT",
+    "view": "the open pantry from the kitchen, low, the back door at the left",
+    "scenes": [
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-places.jpg"
+    ],
+    "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of nine: takes/plans-and-sketches/inn-raid/sheet-3-prompt.txt; made-up words on the tins taken off by hand (fix-scripts/kitchen-set.py)"
+  },
+  {
+    "file": "inn-kitchen-night/pantry-open-near.jpg",
+    "place": "inn-kitchen-night",
+    "slugline": "INT. ROADSIDE INN, KITCHEN - NIGHT",
+    "view": "the same, closer",
+    "scenes": [
+      "nw_cut_inn-raid"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-places.jpg"
+    ],
+    "prompt": "Nano Banana 3, 27 Dec 2026, 1,031 credits for a sheet of nine: takes/plans-and-sketches/inn-raid/sheet-3-prompt.txt; a crop of pantry-open.jpg (fix-scripts/kitchen-set.py)"
   }
 ]
