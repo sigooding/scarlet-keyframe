@@ -223,10 +223,10 @@ Every video clip the Festival Cut plays, in film order. **Timecode** is what the
 | 38:53:07 | 37 — The keys are always in it | `nw_b780` | 2.25 s | `festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-3.mp4` | 2.75 s |
 | 38:55:13 | 37 — The keys are always in it | `nw_b780~fc1` | 5.88 s | `festival/lipsync-mrsnoda-and-jack-the-keys-are-always-in-it-4.mp4` | 6.38 s |
 | 39:01:10 | 37 — The keys are always in it | `nw_b783` | 15.04 s | `festival/lipsync-mrsnoda-sorry-about-the-truck-1.mp4` | 15.54 s |
-| 39:16:11 | 38 — Four black sedans | `nw_b787` | 5.63 s | `festival/alive-s38-2am-headlights.mp4` | 6.13 s |
-| 39:22:02 | 38 — Four black sedans | `nw_b789` | 3.88 s | `festival/the-men-arrive-1.mp4` | 3.88 s |
+| 39:16:11 | 38 — Three black sedans | `nw_b787` | 5.63 s | `festival/alive-s38-2am-headlights.mp4` | 6.13 s |
+| 39:22:02 | 38 — Three black sedans | `nw_b789` | 3.88 s | `festival/the-men-arrive-1.mp4` | 3.88 s |
 | 39:25:23 | The raid on the inn: Jack's eyes open. Tyres on gravel. | `nw_cut_inn-raid_b1` | 2.79 s | `festival/alive-inn-raid-jack-wakes.mp4` | 2.96 s |
-| 39:28:18 | The raid on the inn: Four black cars. Five masked men. | `nw_cut_inn-raid_b2` | 2.25 s | `festival/the-men-arrive-2.mp4` | 2.75 s |
+| 39:28:18 | The raid on the inn: Three black cars. Two masked men. | `nw_cut_inn-raid_b2` | 2.25 s | `festival/the-men-arrive-2.mp4` | 2.75 s |
 | 39:31:00 | The raid on the inn: They split up without a word. | `nw_cut_inn-raid_b3` | 2.38 s | `festival/the-men-arrive-3.mp4` | 2.38 s |
 | 39:33:09 | The raid on the inn: He takes the receipts. Nothing else. | `nw_cut_inn-raid_b4` | 2.00 s | `festival/alive-inn-raid-the-receipts.mp4` | 2.00 s |
 | 39:35:09 | The raid on the inn: Two masked men walk in. The first is the | `nw_cut_inn-raid_b5` | 3.25 s | `festival/lipsync-mrnoda-the-raid-in-the-lobby-1.mp4` | 3.75 s |
@@ -257,7 +257,7 @@ Every video clip the Festival Cut plays, in film order. **Timecode** is what the
 | 40:50:22 | The raid on the inn: They don't chase him. They don't need to | `nw_cut_inn-raid_b35` | 2.71 s | `festival/lipsync-maskedleader-hes-gone-2.mp4` | 3.21 s |
 | 40:53:15 | The raid on the inn: He's gone. He has what she gave him. | `nw_b854` | 4.00 s | `festival/lipsync-maskedleader-hes-gone-3.mp4` | 4.00 s |
 | 40:57:15 | The raid on the inn: Inside, the payphone is still ringing. | `nw_cut_inn-raid_b37` | 2.83 s | `festival/raid-the-phone-rings-2.mp4` | 2.83 s |
-| 41:12:17 | 50 — Hand starts to shake | `nw_b865` | 3.96 s | `festival/alive-s50-pickup-drives-on.mp4` | 4.46 s |
+| 41:12:17 | 50 — Hand starts to shake | `nw_b865` | 3.96 s | `festival/s50-pickup-keeps-left.mp4` | 4.46 s |
 | 41:36:18 | 53 — Pink water | `nw_b876` | 14.67 s | `festival/lipsync-jack-and-vera-pink-water.mp4` | 15.17 s |
 | 41:51:10 | 53 — Pink water | `nw_b883` | 2.54 s | `festival/alive-s53-she-wrings-the-cloth.mp4` | 3.04 s |
 | 41:53:23 | 53 — Pink water | `nw_b884` | 6.25 s | `festival/lipsync-jack-and-vera-on-the-floor.mp4` | 6.75 s |
