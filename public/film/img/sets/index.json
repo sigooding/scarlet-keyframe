@@ -32,6 +32,38 @@
     "prompt": "Reference 1 provides the reverse view of Vera's apartment exactly. Take out every person. Keep window, curtains, television, low table. Add nothing new."
   },
   {
+    "file": "vera-apartment-day/wide-empty-frame.jpg",
+    "place": "vera-apartment-day",
+    "slugline": "INT. VERA'S APARTMENT - CONTINUOUS",
+    "view": "wide, the photo frame empty",
+    "scenes": [
+      "nw_s65",
+      "nw_s65_b",
+      "nw_s78",
+      "nw_s79"
+    ],
+    "sources": [
+      "public/film/img/sets/vera-apartment-day/wide.jpg"
+    ],
+    "prompt": "Not generated: wide.jpg with the family photo taken out of the frame on the cabinet by hand (takes/plans-and-sketches/fix-scripts/empty-frame.py, 28 Dec 2026). For every scene after scene 10, where Vera takes the photo with her."
+  },
+  {
+    "file": "vera-apartment-day/reverse-empty-frame.jpg",
+    "place": "vera-apartment-day",
+    "slugline": "INT. VERA'S APARTMENT - CONTINUOUS",
+    "view": "reverse, the photo frame empty",
+    "scenes": [
+      "nw_s65",
+      "nw_s65_b",
+      "nw_s78",
+      "nw_s79"
+    ],
+    "sources": [
+      "public/film/img/sets/vera-apartment-day/reverse.jpg"
+    ],
+    "prompt": "Not generated: reverse.jpg with the family photo taken out of the frame on the cabinet by hand (takes/plans-and-sketches/fix-scripts/empty-frame.py, 28 Dec 2026). For every scene after scene 10, where Vera takes the photo with her."
+  },
+  {
     "file": "jack-office-night/wide-stairs.jpg",
     "place": "jack-office-night",
     "slugline": "INT. JACK'S OFFICE - NIGHT",

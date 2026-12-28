@@ -24,8 +24,16 @@
   "/film/img/festival/s53/275-the-kiss-close.jpg": "/film/depth/festival/s53/275-the-kiss-close/depth.png",
   "/film/img/festival/s54/220-everything-is-still-there-r1.jpg": "/film/depth/festival/s54/220-everything-is-still-there-r1/depth.png",
   "/film/img/festival/s6/325-squared-to-the-corner-r1.jpg": "/film/depth/festival/s6/325-squared-to-the-corner-r1/depth.png",
+  "/film/img/festival/s65/489-out-of-practice-empty-frame.jpg": "/film/depth/festival/s65/489-out-of-practice-empty-frame/depth.png",
+  "/film/img/festival/s65/490-the-old-steel-lighter-empty-frame.jpg": "/film/depth/festival/s65/490-the-old-steel-lighter-empty-frame/depth.png",
+  "/film/img/festival/s78/1309-vera-opens-door-dawn-empty-frame.jpg": "/film/depth/festival/s78/1309-vera-opens-door-dawn-empty-frame-depth.jpg",
+  "/film/img/festival/s78/90-daniel-voss-empty-frame.jpg": "/film/depth/festival/s78/90-daniel-voss-empty-frame/depth.png",
+  "/film/img/festival/s79/1316-vera-reads-letter-empty-frame.jpg": "/film/depth/festival/s79/1316-vera-reads-letter-empty-frame-depth.jpg",
   "/film/img/festival/s79/505-neat-slanted-careful-r1.jpg": "/film/depth/festival/s79/505-neat-slanted-careful-r1/depth.png",
+  "/film/img/festival/s79/506-faster-empty-frame.jpg": "/film/depth/festival/s79/506-faster-empty-frame/depth.png",
+  "/film/img/festival/s79/91-grey-light-empty-frame.jpg": "/film/depth/festival/s79/91-grey-light-empty-frame/depth.png",
   "/film/img/festival/s79/92-underlined-twice-r1.jpg": "/film/depth/festival/s79/92-underlined-twice-r1/depth.png",
+  "/film/img/festival/s79/93-against-her-chest-empty-frame.jpg": "/film/depth/festival/s79/93-against-her-chest-empty-frame/depth.png",
   "/film/img/festival/s97a/563-the-saved-drawing-r1.jpg": "/film/depth/festival/s97a/563-the-saved-drawing-r1/depth.png",
   "/film/img/hive_raid_takes/119-single-file-v1.jpg": "/film/depth/hive_raid_takes/119-single-file-v1/depth.png",
   "/film/img/hive_raid_takes/123-fifty-years-playframe.jpg": "/film/depth/hive_raid_takes/123-fifty-years-playframe/depth.png",
@@ -699,13 +707,20 @@
   "/film/img/s79/505-neat-slanted-careful.jpg": "/film/img/festival/s79/505-neat-slanted-careful-r1.jpg",
   "/film/img/s53/275-the-kiss-r1.jpg": "/film/img/festival/s53/275-the-kiss-close.jpg",
   "/film/img/s97a/563-the-saved-drawing.jpg": "/film/img/festival/s97a/563-the-saved-drawing-r1.jpg",
-  "/film/img/s65/277-borrowing-it.jpg": "/film/img/festival/s65/277-borrowing-it-lipstick.jpg",
+  "/film/img/s65/277-borrowing-it.jpg": "/film/img/festival/s65/277-borrowing-it-lipstick-empty-frame.jpg",
   "/film/img/s66/492-shaking-the-rain.jpg": "/film/img/festival/s66/492-shaking-the-rain-lipstick.jpg",
   "/film/img/s66/233-waiting-for-someone.jpg": "/film/img/festival/s66/233-waiting-for-someone-lipstick.jpg",
   "/film/img/s72/69-the-wait.jpg": "/film/img/festival/s72/69-the-wait-lipstick.jpg",
   "/film/img/s72/70-the-call.jpg": "/film/img/festival/s72/70-the-call-lipstick.jpg",
   "/film/img/s55/221-they-match.jpg": "/film/img/festival/s55/221-they-match-print.jpg",
-  "/film/img/s56/473-she-freezes.jpg": "/film/img/festival/s56/473-she-freezes-print.jpg"
+  "/film/img/s56/473-she-freezes.jpg": "/film/img/festival/s56/473-she-freezes-print.jpg",
+  "/film/img/s65/489-out-of-practice.jpg": "/film/img/festival/s65/489-out-of-practice-empty-frame.jpg",
+  "/film/img/s65/490-the-old-steel-lighter.jpg": "/film/img/festival/s65/490-the-old-steel-lighter-empty-frame.jpg",
+  "/film/img/s78/1309-vera-opens-door-dawn.jpg": "/film/img/festival/s78/1309-vera-opens-door-dawn-empty-frame.jpg",
+  "/film/img/s79/91-grey-light.jpg": "/film/img/festival/s79/91-grey-light-empty-frame.jpg",
+  "/film/img/s79/506-faster.jpg": "/film/img/festival/s79/506-faster-empty-frame.jpg",
+  "/film/img/s79/93-against-her-chest.jpg": "/film/img/festival/s79/93-against-her-chest-empty-frame.jpg",
+  "/film/img/s78/90-daniel-voss.jpg": "/film/img/festival/s78/90-daniel-voss-empty-frame.jpg"
  },
  "cutoutsByPicture": {
   "/film/img/festival/cutaways/ishida-on-the-phone.jpg": {
@@ -11733,6 +11748,8 @@
   "nw_cut_inn-raid_b21": "/film/img/festival/inn-raid/21-kills-the-lights.jpg",
   "nw_cut_inn-raid_b22": "/film/img/festival/inn-raid/22-fires-blind.jpg",
   "nw_b830": "/film/img/festival/inn-raid/23-thank-you-very-much.jpg",
-  "nw_cut_inn-raid_b24": "/film/img/festival/inn-raid/24-has-him.jpg"
+  "nw_cut_inn-raid_b24": "/film/img/festival/inn-raid/24-has-him.jpg",
+  "nw_b1316": "/film/img/festival/s79/1316-vera-reads-letter-empty-frame.jpg",
+  "nw_b1332": "/film/img/festival/s79/1332-reading-notebook-empty-frame.jpg"
  }
 }
