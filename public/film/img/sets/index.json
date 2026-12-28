@@ -819,6 +819,91 @@
     "prompt": "takes/plans-and-sketches/inn-raid/sheet-1-prompt.txt, picture 8 of the sheet"
   },
   {
+    "file": "inn-lobby-night/wide-after-the-shots.jpg",
+    "place": "inn-lobby-night",
+    "slugline": "INT. ROADSIDE INN, LOBBY - NIGHT, DURING THE RAID",
+    "view": "from the phone's end, lamps on, after the first shots: no pane in the key case, dust and splinters",
+    "scenes": [
+      "nw_cut_inn-raid_20"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-places.jpg"
+    ],
+    "prompt": "takes/plans-and-sketches/inn-raid/sheet-3-prompt.txt, picture 4 of the sheet; then mended by hand (takes/plans-and-sketches/fix-scripts/lobby-dark.py)"
+  },
+  {
+    "file": "inn-lobby-night/corridor-door.jpg",
+    "place": "inn-lobby-night",
+    "slugline": "INT. ROADSIDE INN, LOBBY - NIGHT, DURING THE RAID",
+    "view": "from the lobby into the ground-floor corridor, lamps on, the light switch at the left",
+    "scenes": [
+      "nw_cut_inn-raid_21",
+      "nw_cut_inn-raid_22"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-places.jpg"
+    ],
+    "prompt": "takes/plans-and-sketches/inn-raid/sheet-3-prompt.txt, picture 5 of the sheet; then mended by hand (takes/plans-and-sketches/fix-scripts/lobby-dark.py)"
+  },
+  {
+    "file": "inn-lobby-night/dark-machine.jpg",
+    "place": "inn-lobby-night",
+    "slugline": "INT. ROADSIDE INN, LOBBY - NIGHT, DURING THE RAID",
+    "view": "the glass doors, the drinks machine and the stairs, every lamp off, only the machine lit",
+    "scenes": [
+      "nw_cut_inn-raid_23"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-places.jpg"
+    ],
+    "prompt": "takes/plans-and-sketches/inn-raid/sheet-3-prompt.txt, picture 6 of the sheet; then mended by hand (takes/plans-and-sketches/fix-scripts/lobby-dark.py)"
+  },
+  {
+    "file": "inn-lobby-night/dark-from-the-machine.jpg",
+    "place": "inn-lobby-night",
+    "slugline": "INT. ROADSIDE INN, LOBBY - NIGHT, DURING THE RAID",
+    "view": "from in front of the drinks machine to the corridor's doorway and the counter, every lamp off",
+    "scenes": [
+      "nw_cut_inn-raid_24"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-places.jpg"
+    ],
+    "prompt": "takes/plans-and-sketches/inn-raid/sheet-3-prompt.txt, picture 7 of the sheet; then mended by hand (takes/plans-and-sketches/fix-scripts/lobby-dark.py)"
+  },
+  {
+    "file": "inn-lobby-night/dark-phone.jpg",
+    "place": "inn-lobby-night",
+    "slugline": "INT. ROADSIDE INN, LOBBY - NIGHT, DURING THE RAID",
+    "view": "the wall with the pink phone and the broken key case, every lamp off",
+    "scenes": [
+      "nw_cut_inn-raid_25"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-places.jpg"
+    ],
+    "prompt": "takes/plans-and-sketches/inn-raid/sheet-3-prompt.txt, picture 8 of the sheet; then mended by hand (takes/plans-and-sketches/fix-scripts/lobby-dark.py)"
+  },
+  {
+    "file": "inn-lobby-night/dark-wide.jpg",
+    "place": "inn-lobby-night",
+    "slugline": "INT. ROADSIDE INN, LOBBY - NIGHT, DURING THE RAID",
+    "view": "from the phone's end, every lamp off, only the drinks machine lit",
+    "scenes": [
+      "nw_cut_inn-raid_36"
+    ],
+    "sources": [
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-layout.jpg",
+      "takes/plans-and-sketches/inn-raid/sheet-3-ref-places.jpg"
+    ],
+    "prompt": "takes/plans-and-sketches/inn-raid/sheet-3-prompt.txt, picture 9 of the sheet; then mended by hand (takes/plans-and-sketches/fix-scripts/lobby-dark.py)"
+  },
+  {
     "file": "sakai-house-day/plan.jpg",
     "place": "sakai-house-day",
     "slugline": "EXT. BOSO FISHING TOWN & INT. MRS. SAKAI HOUSE - DAY (RAIN)",
