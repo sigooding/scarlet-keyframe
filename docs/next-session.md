@@ -16,6 +16,7 @@ Everything here is merged to `main`. What was done from 12 to 23 Dec 2026, in fu
    | What | Credits, about |
    |---|---|
    | **Next: the inn raid** (39:22 to 41:00). Planned shot by shot: `takes/plans-and-sketches/inn-raid/plan.md`. All filmed but the fight in the dark lobby, take 5a (five shots, 11 s). Its node is ready in ElevenLabs and only needs credits ("Take 5a is ready to run" there). They ran out on 28 Dec | 6,666 |
+   | **Then: the drive away** (41:00 to 41:12), one 12 s take over the two stills after the raid. Planned and ready in the same ElevenLabs flow: `takes/plans-and-sketches/drive-away/plan.md` | 7,272 |
    | Scene 27, Vera and Okada. Needs the empty bar by day first | 71,000 |
 3. **Okada's bar** (same file, "Okada's bar"): remake the two scene 2 clips that hide Mara by the door (`nw_b57`, `nw_b60`). Make the empty bar by day (`small-bar-day`, GPT Image 2.5 Sunburst, from the 3D views V1 and V2), then the 14 mirrored day pictures of scenes 8, 27a and 81 (`takes/greybox-guides/bar-audit.jpg`).
 4. **Scene 1** (same file, "Scene 1 redo"): `b26` to `b33` and `b38` are still old clips and boards, and T6's shots 4 and 5 need their lips fixed.
