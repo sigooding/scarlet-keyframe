@@ -659,7 +659,7 @@ describe("The Festival Cut", () => {
     const still = new Set([
       "nw_b1008~fc1", "nw_b1099~fc1", "nw_b1131~fc1", "nw_b1131~fc3", "nw_b1301~fc1",
       "nw_b1444", "nw_b1465~fc1", "nw_b157~fc1", "nw_b1632~fc1", "nw_b298", "nw_b346", "nw_b386~fc1", "nw_b523~fc2",
-      "nw_b605", "nw_b622~fc1", "nw_b629~fc1", "nw_b818",
+      "nw_b605", "nw_b622~fc1", "nw_b629~fc1",
     ]);
     const facts = videoClips as Record<string, { bytes: number; fps: number; frames: number; lastMoving: number }>;
     const runsOut: string[] = [];

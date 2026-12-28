@@ -1301,7 +1301,7 @@
     "slugline": "INT. ROADSIDE INN, UPSTAIRS CORRIDOR - NIGHT",
     "view": "looking west to the lit bathroom: paper screens left, wooden doors right",
     "scenes": [
-      "nw_s34",
+      "nw_s33",
       "nw_cut_inn-raid"
     ],
     "sources": [
@@ -1316,7 +1316,7 @@
     "slugline": "INT. ROADSIDE INN, UPSTAIRS CORRIDOR - NIGHT",
     "view": "looking east to the top of the stairs: wooden doors left, paper screens right",
     "scenes": [
-      "nw_s34",
+      "nw_s33",
       "nw_cut_inn-raid"
     ],
     "sources": [
@@ -1331,7 +1331,7 @@
     "slugline": "INT. ROADSIDE INN, UPSTAIRS BATHROOM - NIGHT",
     "view": "from the corner by the tub, back at the open door and the corridor",
     "scenes": [
-      "nw_s34",
+      "nw_s33",
       "nw_cut_inn-raid"
     ],
     "sources": [
@@ -1346,7 +1346,7 @@
     "slugline": "INT. ROADSIDE INN, UPSTAIRS BATHROOM - NIGHT",
     "view": "the empty tub under the small frosted window, the door out of frame",
     "scenes": [
-      "nw_s34",
+      "nw_s33",
       "nw_cut_inn-raid"
     ],
     "sources": [

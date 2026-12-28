@@ -28,7 +28,7 @@ npx vite-node $W/shot-voice-track.ts <first beat> <speaker[+speaker]> <out.mp3> 
 
 ## Check a take, in this order
 
-1. **Look:** `python3 $F/review.py <take> <sheet.jpg> <seconds>...`. Rooms against the empty sets, each face enlarged against its cast picture, people, props, sides, rain. `python3 $F/cuts.py <take> <expected s>...` gives each cut's frame. Look at the first two frames too: one take opened on a flash of a reference picture.
+1. **Look:** `python3 $F/review.py <take> <sheet.jpg> <seconds>...`. Rooms against the empty sets, each face enlarged against its cast picture, people, props, sides, rain. `python3 $F/cuts.py <take> <expected s>...` gives each cut's frame. Look at the first two frames too: one take opened on a flash of a reference picture. Look once more as the film shows it, rows 88 to 632 of 720: heads and hands cut off by the bars are moved in with `$F/reframe.py`, shot by shot, before installing.
 2. **Lips, shot by shot:** `<venv>/bin/python -I $W/lips_by_shot.py <face_landmarker.task> <take> <cut>...`. The setup is in `$W/mouth_check.py`'s header.
    - "Unclear", or "early" before a line, is often just parted lips: look with `--show A-B`.
    - When it says "late" or "early", find the true offset on the frames where the lips are shut: they match an m, b or p in the voice.
