@@ -49,7 +49,7 @@ How the letter, the room's window and these takes were fixed: `docs/archive/fest
 - **Masks elsewhere:** scene 2's men wear balaclavas, scene 1's are hooded, the Hive raid's (69:55) only cover the lower face. Decide on one look when those scenes are filmed.
 
 **The family photo is one print.** `public/film/img/festival/props/vera-family-photo-print.jpg`: her father in a grey suit holds both girls' hands under the noodle shop's sign, Mara small in pink on the left, Vera in beige on the right. Give it to every take that shows the photo out of its frame. It now shows in scene 10 (`lipsync-vera-and-jack-thats-us.mp4`, its first 49 frames, and the shots after it up to `nw_b266`), at 43:56 and at 44:13.
-- Once she has taken it out, **the frame at home must be empty or gone**. It still holds a photo at 50:24 and in the later apartment pictures (60:53, 61:01, 61:08, 61:36, 62:37). The takes of 58:43 to 59:40 show no photo.
+- Once she has taken it out, **the frame at home is empty**: a plain grey-brown card behind the glass. Done by hand on 28 Dec 2026 in the ten pictures that showed it (50:28 to 50:37 and 61:08 to 62:52, all ending `-empty-frame`, `fix-scripts/empty-frame.py`). The takes of 58:43 to 59:40 don't show the frame. For a take in her flat after scene 10, send `sets/vera-apartment-day/wide-empty-frame.jpg` or `reverse-empty-frame.jpg` and say the frame on the cabinet is empty; before scene 10 it holds the photo, as in `wide.jpg`.
 
 **Vera at home (58:43 to 59:40) is video since 24 Dec 2026:** `takes/plans-and-sketches/vera-home-prompts.md`. MOM is only on the lit screen of her phone: the back is plain (the user: "one problem with phone it says mom on the back", of still `s76/315`).
 

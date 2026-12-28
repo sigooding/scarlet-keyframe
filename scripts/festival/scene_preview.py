@@ -7,8 +7,7 @@ The sound follows the app's offline mix (src/core/offlineAudioMix.ts): voice 0.9
 and music and ambience dip to 0.65 under a line. Stills are shown without their camera move. 1280x720, for checking and for
 sending to the user, never for the film.
 """
-import glob
-import json, os, subprocess, sys, tempfile
+import json, os, re, subprocess, sys, tempfile
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -22,9 +21,11 @@ film = json.loads(subprocess.run(["npx", "vite-node", "scripts/festival/scene-pr
 
 
 def path(src):
-    if src.startswith("asset:duplicate-uncut-"):  # a recreated still, stored in the film file: its copy among the pictures
-        found = glob.glob(f"{ROOT}/public/film/img/*/duplicate-{src.rsplit('-', 1)[1]}-*")
-        return found[0] if found else sys.exit(f"no picture for {src}")
+    if src.startswith("asset:"):  # a recreated still: recreatedUncut.ts says which file it is
+        code = open(f"{ROOT}/src/core/recreatedUncut.ts").read()
+        name = re.search(rf'id: "{re.escape(src[6:])}".*?data: (\w+)', code)
+        file = name and re.search(rf'import {name[1]} from "\.\./assets/([^"?]+)', code)
+        return f"{ROOT}/src/assets/{file[1]}" if file else sys.exit(f"no picture for {src}")
     return f"{ROOT}/public{src}"
 
 
