@@ -40,7 +40,7 @@ TAKES = {
     "4b": (6, [(S + "loop-window-rain.mp3", 0, 6, -8, 1800), (S + "amb-room-tone.mp3", 0, 6, 4)],
            [(S + "phone-distant.mp3", 0, -4, 0, 3.1), (S + "phone-distant.mp3", 3.2, -4, 0, 2.8), (V + "s46/215-jack-i-m-sorry.mp3", 3.6, 0)]),
     "5a": (11, [(S + "loop-inn-night.mp3", 0, 3.3, 9), (S + "loop-window-rain.mp3", 0, 11, -2, 2500), (S + "amb-room-tone.mp3", 3.3, 11, 4)],
-           [(S + "main-switch-blackout.mp3", 3.05, 0, 0, 1.0), (S + "smg-burst-suppressed.mp3", 4.5, -2, 0, 1.2), (S + "vending-machine-buzz.mp3", 6.5, -16), (S + "vending-machine-buzz.mp3", 8.4, -18), (V + "s45/180-vendingmachine-thank-you-very-much.mp3", 6.9, 0),
+           [(S + "main-switch-blackout.mp3", 3.05, 0, 0, 1.0), (S + "vending-machine-buzz.mp3", 6.5, -16), (S + "vending-machine-buzz.mp3", 8.4, -18), (V + "s45/180-vendingmachine-thank-you-very-much.mp3", 6.9, 0),
             (S + "festival/struggle-gun-drop.mp3", 8.85, 10, 1.1, 3.2)]),
     "5b": (5, [(S + "loop-window-rain.mp3", 0, 5, -8, 2500), (S + "amb-room-tone.mp3", 0, 5, 4), (S + "vending-hum.mp3", 2.3, 5, -16)],
            [(S + "phone.mp3", .2, -3, 0, 3.0), (S + "phone.mp3", 3.4, -5, 0, 1.55)]),
