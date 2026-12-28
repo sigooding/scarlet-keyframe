@@ -59,9 +59,9 @@ The user: "plan the next takes". Seven short generations instead of four long on
 | **in the film** | Take 3b, outside | `b14`, `b15` (two shots in it) | 7 s, 4,242 | 2: cells 8, 9 and a closer crop of 9 |
 | made | Picture sheet 3, `sheet-3-prompt.txt` | | 1,031 | |
 | **in the film** | Take 4a | `b16`, `nw_b817`, `nw_b818`, `nw_b819` | 12 s, 7,272 | 3: cells 1-3 |
-| 7 | Take 4b | `b26`, `nw_b837` | 6 s, 3,636 | 3: cells 3 and 2, darkened by hand |
-| 8 | Take 5b, nobody there | `b25`, `b37` | 5 s, 3,030 | 3: cells 8, 9 |
-| 9 | Take 5a, the hardest | `b20`, `b21`, `b22`, `nw_b830`, `b24` | 11 s, 6,666 | 3: cells 4-7 |
+| **in the film** | Take 4b | `b26`, `nw_b837` | 6 s, 3,636 | 3: cells 3 and 2, darkened by hand |
+| **in the film** | Take 5b, nobody there | `b25`, `b37` | 5 s, 3,030 | 3: cells 8, 9 |
+| **the only one left** | Take 5a, the hardest | `b20`, `b21`, `b22`, `nw_b830`, `b24` | 11 s, 6,666 | 3: cells 4-7, two of them darkened by hand |
 
 Each sheet gets two pictures: `sheet-N-ref-layout.jpg` ([[layout]]) and `sheet-N-ref-places.jpg` ([[places]]). In a take's prompt a name in [[ ]] is a picture or the track to wire in.
 
@@ -71,10 +71,16 @@ Each sheet gets two pictures: `sheet-N-ref-layout.jpg` ([[layout]]) and `sheet-N
 
 **Sheet 2, made (27 Dec):** `sheet-2-raw.jpg`, 1,031 credits. Cells 1 to 3 are in `sets/inn-car-park-night/`, with the film's own inn and Jack's own car put in by hand. **Before take 3:** cells 8 and 9 show another house than the filmed yard (plaster walls and a tiled roof; the film has pale metal sheets, a tin roof and a dark back door, `sets/inn-yard-night/back-of-the-inn.jpg`), and the bathroom door is pale in cell 4 but dark in 6 and 7. **Next time** send the film's own frame of a place that has been filmed, not a drawing of it.
 
-**Takes 3a, 3b and 4a (28 Dec).** All three ran once and are in the film; what each got right and wrong is in `takes/README.md`. New shots start: 3a on frames 49, 96, 130; 3b on 63, 140; 4a on 81, 160, 214. **Sheet 3** (`sheet-3-raw.jpg`): cells 1 to 3 are the kitchen (`sets/inn-kitchen-night/`), 4 to 9 the lobby. **The pantry moved:** it is the brown door in the corner to the right of the back door, not across the room as the maps of take 4 draw it, because he has to reach it in two steps. Learned:
+**Takes 3a, 3b and 4a (28 Dec).** All three ran once and are in the film; what each got right and wrong is in `takes/README.md`. New shots start: 3a on frames 49, 96, 130; 3b on 63, 140; 4a on 81, 160, 214. **Sheet 3** (`sheet-3-raw.jpg`): cells 1 to 3 are the kitchen (`sets/inn-kitchen-night/`), 4 to 9 the lobby (`sets/inn-lobby-night/`; the dark ones by `fix-scripts/lobby-dark.py` and `kitchen-dark.py`). **The pantry moved:** it is the brown door in the corner to the right of the back door, not across the room as the maps of take 4 draw it, because he has to reach it in two steps. Learned:
 - **The film shows only the middle of the picture** (black bars over the top and bottom 88 of 720 rows). 3b's masked man and Jack's head and hand in 4a were cut off, and were put right by moving the picture inside the clip (`scripts/festival/fit-to-take/reframe.py`). Say it in the prompt: everything that matters in the middle three quarters of the height.
 - **Look at every scene already filmed before drawing a place again.** The back door had no window in the picture sent with 3b; the film had shown one twice.
 - **"Nobody else is in the frame" doesn't stop a second Jack** in a close shot of the person he talks to. In 4b no shot has one person alone while the other stands just out of it.
+
+**Takes 4b and 5b (28 Dec).** Both ran once and are in the film (`takes/README.md`). New shots start: 4b on frame 61, 5b on 53. Neither kept to its track: 4b's line came a second late, and 5b rang a bell of its own. For a short take whose sound matters, count on building the bed again from the film's recordings (`fix-scripts/raid-phone-sound.py`).
+
+**Take 5a is ready to run, and waits for credits** (28 Dec: the connector refused it, "out of credits"; nothing was charged). It is the node "Raid take 5a, the lobby goes dark (11 s)" in the ElevenLabs flow "Inn raid: people, places and the lobby take", with its eight pictures, track and prompt wired and read back. When the user says there are credits: `estimate_only` (6,665), then run it once.
+- **Its track has no gunfire:** ElevenLabs' upload filter refused the first one, most likely for the burst of shots in it. The burst is described in the prompt, in plain words, and the film lays its own (`ac_sfx_426`) on the flashes, at about 4.5 s.
+- **When it is in:** take the stand-ins of `b20`, `b21`, `b22`, `nw_b830` and `b24` out of `shotPictures`; put the machine's voice (`ac_vox_427`) where the machine lights up; and end `struggle-gun-drop.mp3` (`fc_sfx_11`) with his fall, before the phone rings at `b25`.
 
 **When installing:** `hounds.mp3` (`ac_mus_767`) starts on the cut to `b1` (`clipPatches`, +3875 ms from `nw_b789`): it must stay there. Take a shot's stand-in out of `shotPictures` when it is filmed.
 
