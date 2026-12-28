@@ -143,6 +143,8 @@ export interface FestivalData {
   removeCaptions?: Record<string, string[]>;
   /** a rewritten line (the user's words): the shot's new text and subtitles; its new voice file goes in clipPatches */
   textPatches?: Record<string, { text?: string; captions?: AnyRecord[] }>;
+  /** scene id -> its new title (the editor's scene list, an exported film's chapters), for a scene whose words changed */
+  sceneTitles?: Record<string, string>;
   /** scenes played longer or shorter (scene id -> total frames): every shot keeps its share, the last takes the rounding */
   retimeScenes?: Record<string, number>;
   /** single shots played longer or shorter (beat id -> frames), e.g. to fit a video take: the take decides the shot's
@@ -647,6 +649,8 @@ function finish(
   }
   // A line taken out of the mix takes its subtitle with it; a rewritten line brings its new words.
   for (const scene of story.scenes) {
+    const title = DATA.sceneTitles?.[String(scene.id)];
+    if (title) scene.title = title;
     for (const beat of scene.dialogueBeats ?? []) {
       const patch = DATA.textPatches?.[String(beat.id)];
       if (patch?.text !== undefined) beat.text = patch.text;

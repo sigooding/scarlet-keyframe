@@ -34,7 +34,7 @@ const VIDEO_CLIPS = join(ROOT, "src/data/video-clips.json");
 const exported = JSON.parse(readFileSync(join(ROOT, "src/data/director-export.json"), "utf8"));
 const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
 const pictureReplacements = previous.pictureReplacements ?? {};
-const KEPT = ["practicalByPicture", "videoShots", "sfx", "ambience", "music", "voices", "removeClips", "clipPatches", "voiceGainDb", "dialogueLufs", "inserts", "dry", "creditCards", "titleCards", "dropScenes", "musicHandoffs", "musicDips", "lipSyncTimings", "removeCaptions", "textPatches", "retimeScenes", "retimeShots", "lCuts", "moveCuts", "clipShotFrames", "shotPictures"];
+const KEPT = ["practicalByPicture", "videoShots", "sfx", "ambience", "music", "voices", "removeClips", "clipPatches", "voiceGainDb", "dialogueLufs", "inserts", "dry", "creditCards", "titleCards", "dropScenes", "musicHandoffs", "musicDips", "lipSyncTimings", "removeCaptions", "textPatches", "sceneTitles", "retimeScenes", "retimeShots", "lCuts", "moveCuts", "clipShotFrames", "shotPictures"];
 
 const pictures = new Set();
 for (const scene of exported.story.scenes) {
