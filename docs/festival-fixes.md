@@ -54,7 +54,7 @@ How the letter, the room's window and these takes were fixed: `docs/archive/fest
 
 **The drive away and Jack's wound (41:00 to 42:20).** One 12 s take is ready to run and waits for credits: `takes/plans-and-sketches/drive-away/plan.md` (28 Dec 2026).
 - **The wound:** one cut at the hairline above his **left** eyebrow (the right of the picture when he faces us), blood down that side to his collar, as the bathroom clips from 41:36 show it. For every take from the gate on, send `cast/nw_jack/coat-head-cut.jpg`.
-- **Two stills at Vera's door have it elsewhere:** 41:28 (`nw_b872`) on his right temple, 41:33 (`nw_b875`) on both sides. Mend them by hand once the drive is in, or film them.
+- **Two stills at Vera's door have it elsewhere.** 41:28 (`nw_b872`) shows his right side, where there should be no wound, and Vera's "Oh my God." needs it seen: film him from his left. 41:33 (`nw_b875`) has it on both sides: take away the one at the left of the picture, or film it. Mirroring them doesn't work (the door number, the walkway).
 - In the bathroom clips his shirt is dark, not cream. For a later remake only.
 - **Cars keep to the left.** At 41:12 the pickup drove on the right: since 28 Dec 2026 its clip is mirrored (`s50-pickup-keeps-left.mp4`). Two stills to put right when they are filmed: 60:22 (`nw_b1293`), where the sedan faces us while the man walks away from us, so it can't be keeping pace with him, and 60:51 (`nw_b1304`), where it is on the right half of the road.
 
