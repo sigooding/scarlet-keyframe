@@ -15,6 +15,11 @@
   "/film/img/festival/cutaways/the-letter-in-the-back-cover.jpg": "/film/depth/festival/cutaways/the-letter-in-the-back-cover/depth.png",
   "/film/img/festival/cutaways/vera-at-the-counter.jpg": "/film/depth/festival/cutaways/vera-at-the-counter/depth.png",
   "/film/img/festival/s1/386-the-puddle-leaking-blood-r1.jpg": "/film/depth/festival/s1/386-the-puddle-leaking-blood-r1/depth.png",
+  "/film/img/festival/s16/248-exactly-the-drawing-sign.jpg": "/film/depth/festival/s16/248-exactly-the-drawing-sign/depth.png",
+  "/film/img/festival/s17/187-you-got-old-sign.jpg": "/film/depth/festival/s17/187-you-got-old-sign/depth.png",
+  "/film/img/festival/s17/359-eat-then-go-sign.jpg": "/film/depth/festival/s17/359-eat-then-go-sign/depth.png",
+  "/film/img/festival/s17/434-i-was-already-old-sign.jpg": "/film/depth/festival/s17/434-i-was-already-old-sign/depth.png",
+  "/film/img/festival/s17/465-kaneko-at-counter-sign.jpg": "/film/depth/festival/s17/465-kaneko-at-counter-sign/depth.png",
   "/film/img/festival/s26/537-in-his-palm-r1.jpg": "/film/depth/festival/s26/537-in-his-palm-r1/depth.png",
   "/film/img/festival/s34/173-no-114-r1.jpg": "/film/depth/festival/s34/173-no-114-r1/depth.png",
   "/film/img/festival/s4/35-the-photograph-print.jpg": "/film/depth/festival/s4/35-the-photograph-print/depth.png",
@@ -25,7 +30,12 @@
   "/film/img/festival/s53/275-the-kiss-close.jpg": "/film/depth/festival/s53/275-the-kiss-close/depth.png",
   "/film/img/festival/s54/220-everything-is-still-there-print.jpg": "/film/depth/festival/s54/220-everything-is-still-there-print/depth.png",
   "/film/img/festival/s54/470-wedged-into-the-corner-print.jpg": "/film/depth/festival/s54/470-wedged-into-the-corner-print/depth.png",
+  "/film/img/festival/s55/221-they-match-sign.jpg": "/film/depth/festival/s55/221-they-match-sign/depth.png",
   "/film/img/festival/s55/471-where-a-childs-hand-would-reach-print.jpg": "/film/depth/festival/s55/471-where-a-childs-hand-would-reach-print/depth.png",
+  "/film/img/festival/s56/223-the-third-stool-sign.jpg": "/film/depth/festival/s56/223-the-third-stool-sign/depth.png",
+  "/film/img/festival/s56/224-stool-three-sign.jpg": "/film/depth/festival/s56/224-stool-three-sign/depth.png",
+  "/film/img/festival/s58/225-bring-her-sign.jpg": "/film/depth/festival/s58/225-bring-her-sign/depth.png",
+  "/film/img/festival/s58/476-too-much-sign.jpg": "/film/depth/festival/s58/476-too-much-sign/depth.png",
   "/film/img/festival/s6/325-squared-to-the-corner-r1.jpg": "/film/depth/festival/s6/325-squared-to-the-corner-r1/depth.png",
   "/film/img/festival/s65/489-out-of-practice-empty-frame.jpg": "/film/depth/festival/s65/489-out-of-practice-empty-frame/depth.png",
   "/film/img/festival/s65/490-the-old-steel-lighter-empty-frame.jpg": "/film/depth/festival/s65/490-the-old-steel-lighter-empty-frame/depth.png",
@@ -38,6 +48,7 @@
   "/film/img/festival/s79/92-underlined-twice-r1.jpg": "/film/depth/festival/s79/92-underlined-twice-r1/depth.png",
   "/film/img/festival/s79/93-against-her-chest-empty-frame.jpg": "/film/depth/festival/s79/93-against-her-chest-empty-frame/depth.png",
   "/film/img/festival/s97a/563-the-saved-drawing-r1.jpg": "/film/depth/festival/s97a/563-the-saved-drawing-r1/depth.png",
+  "/film/img/festival/s99/157-the-sign-held.jpg": "/film/depth/festival/s99/157-the-sign-held/depth.png",
   "/film/img/hive_raid_takes/119-single-file-v1.jpg": "/film/depth/hive_raid_takes/119-single-file-v1/depth.png",
   "/film/img/hive_raid_takes/123-fifty-years-playframe.jpg": "/film/depth/hive_raid_takes/123-fifty-years-playframe/depth.png",
   "/film/img/hive_raid_takes/124-the-repairman-v1.jpg": "/film/depth/hive_raid_takes/124-the-repairman-v1/depth.png",
@@ -697,36 +708,45 @@
   "/film/img/vera_run_takes/75-03-the-hive-shut--79-the-hive-shut-v1.jpg": "/film/depth/vera_run_takes/75-03-the-hive-shut--79-the-hive-shut-v1/depth.png"
  },
  "pictureReplacements": {
-  "/film/img/s4/35-the-photograph.jpg": "/film/img/festival/s4/35-the-photograph-print.jpg",
-  "/film/img/s5/45-the-young-officer.jpg": "/film/img/festival/s5/45-the-young-officer-r1.jpg",
-  "/film/img/s5/48-the-quiet-phone-call.jpg": "/film/img/festival/s5/48-the-quiet-phone-call-r1.jpg",
-  "/film/img/s5/46-mara-voss-on-screen.jpg": "/film/img/festival/s5/46-mara-voss-on-screen-r1.jpg",
-  "/film/img/s5/43-the-front-counter.jpg": "/film/img/festival/s5/43-the-front-counter-r1.jpg",
-  "/film/img/s26/537-in-his-palm.jpg": "/film/img/festival/s26/537-in-his-palm-r1.jpg",
-  "/film/img/s6/325-squared-to-the-corner.jpg": "/film/img/festival/s6/325-squared-to-the-corner-r1.jpg",
   "/film/img/s1/386-the-puddle-leaking-blood.jpg": "/film/img/festival/s1/386-the-puddle-leaking-blood-r1.jpg",
+  "/film/img/s16/248-exactly-the-drawing.jpg": "/film/img/festival/s16/248-exactly-the-drawing-sign.jpg",
+  "/film/img/s17/187-you-got-old.jpg": "/film/img/festival/s17/187-you-got-old-sign.jpg",
+  "/film/img/s17/359-eat-then-go.jpg": "/film/img/festival/s17/359-eat-then-go-sign.jpg",
+  "/film/img/s17/434-i-was-already-old.jpg": "/film/img/festival/s17/434-i-was-already-old-sign.jpg",
+  "/film/img/s26/537-in-his-palm.jpg": "/film/img/festival/s26/537-in-his-palm-r1.jpg",
   "/film/img/s34/173-no-114.jpg": "/film/img/festival/s34/173-no-114-r1.jpg",
-  "/film/img/s54/220-everything-is-still-there.jpg": "/film/img/festival/s54/220-everything-is-still-there-print.jpg",
-  "/film/img/s79/92-underlined-twice.jpg": "/film/img/festival/s79/92-underlined-twice-r1.jpg",
-  "/film/img/s79/505-neat-slanted-careful.jpg": "/film/img/festival/s79/505-neat-slanted-careful-r1.jpg",
+  "/film/img/s4/35-the-photograph.jpg": "/film/img/festival/s4/35-the-photograph-print.jpg",
+  "/film/img/s5/43-the-front-counter.jpg": "/film/img/festival/s5/43-the-front-counter-r1.jpg",
+  "/film/img/s5/45-the-young-officer.jpg": "/film/img/festival/s5/45-the-young-officer-r1.jpg",
+  "/film/img/s5/46-mara-voss-on-screen.jpg": "/film/img/festival/s5/46-mara-voss-on-screen-r1.jpg",
+  "/film/img/s5/48-the-quiet-phone-call.jpg": "/film/img/festival/s5/48-the-quiet-phone-call-r1.jpg",
   "/film/img/s53/275-the-kiss-r1.jpg": "/film/img/festival/s53/275-the-kiss-close.jpg",
-  "/film/img/s97a/563-the-saved-drawing.jpg": "/film/img/festival/s97a/563-the-saved-drawing-r1.jpg",
-  "/film/img/s65/277-borrowing-it.jpg": "/film/img/festival/s65/277-borrowing-it-lipstick-empty-frame.jpg",
-  "/film/img/s66/492-shaking-the-rain.jpg": "/film/img/festival/s66/492-shaking-the-rain-lipstick.jpg",
-  "/film/img/s66/233-waiting-for-someone.jpg": "/film/img/festival/s66/233-waiting-for-someone-lipstick.jpg",
-  "/film/img/s72/69-the-wait.jpg": "/film/img/festival/s72/69-the-wait-lipstick.jpg",
-  "/film/img/s72/70-the-call.jpg": "/film/img/festival/s72/70-the-call-lipstick.jpg",
-  "/film/img/s55/221-they-match.jpg": "/film/img/festival/s55/221-they-match-print.jpg",
+  "/film/img/s54/220-everything-is-still-there.jpg": "/film/img/festival/s54/220-everything-is-still-there-print.jpg",
+  "/film/img/s54/470-wedged-into-the-corner.jpg": "/film/img/festival/s54/470-wedged-into-the-corner-print.jpg",
+  "/film/img/s55/221-they-match.jpg": "/film/img/festival/s55/221-they-match-sign.jpg",
+  "/film/img/s55/471-where-a-childs-hand-would-reach.jpg": "/film/img/festival/s55/471-where-a-childs-hand-would-reach-print.jpg",
+  "/film/img/s56/223-the-third-stool.jpg": "/film/img/festival/s56/223-the-third-stool-sign.jpg",
+  "/film/img/s56/224-stool-three.jpg": "/film/img/festival/s56/224-stool-three-sign.jpg",
   "/film/img/s56/473-she-freezes.jpg": "/film/img/festival/s56/473-she-freezes-print.jpg",
+  "/film/img/s58/225-bring-her-r1.jpg": "/film/img/festival/s58/225-bring-her-sign.jpg",
+  "/film/img/s58/476-too-much.jpg": "/film/img/festival/s58/476-too-much-sign.jpg",
+  "/film/img/s6/325-squared-to-the-corner.jpg": "/film/img/festival/s6/325-squared-to-the-corner-r1.jpg",
+  "/film/img/s65/277-borrowing-it.jpg": "/film/img/festival/s65/277-borrowing-it-lipstick-empty-frame.jpg",
   "/film/img/s65/489-out-of-practice.jpg": "/film/img/festival/s65/489-out-of-practice-empty-frame.jpg",
   "/film/img/s65/490-the-old-steel-lighter.jpg": "/film/img/festival/s65/490-the-old-steel-lighter-empty-frame.jpg",
+  "/film/img/s66/233-waiting-for-someone.jpg": "/film/img/festival/s66/233-waiting-for-someone-lipstick.jpg",
+  "/film/img/s66/492-shaking-the-rain.jpg": "/film/img/festival/s66/492-shaking-the-rain-lipstick.jpg",
+  "/film/img/s72/69-the-wait.jpg": "/film/img/festival/s72/69-the-wait-lipstick.jpg",
+  "/film/img/s72/70-the-call.jpg": "/film/img/festival/s72/70-the-call-lipstick.jpg",
   "/film/img/s78/1309-vera-opens-door-dawn.jpg": "/film/img/festival/s78/1309-vera-opens-door-dawn-empty-frame.jpg",
-  "/film/img/s79/91-grey-light.jpg": "/film/img/festival/s79/91-grey-light-empty-frame.jpg",
-  "/film/img/s79/506-faster.jpg": "/film/img/festival/s79/506-faster-empty-frame.jpg",
-  "/film/img/s79/93-against-her-chest.jpg": "/film/img/festival/s79/93-against-her-chest-empty-frame.jpg",
   "/film/img/s78/90-daniel-voss.jpg": "/film/img/festival/s78/90-daniel-voss-empty-frame.jpg",
-  "/film/img/s54/470-wedged-into-the-corner.jpg": "/film/img/festival/s54/470-wedged-into-the-corner-print.jpg",
-  "/film/img/s55/471-where-a-childs-hand-would-reach.jpg": "/film/img/festival/s55/471-where-a-childs-hand-would-reach-print.jpg"
+  "/film/img/s79/505-neat-slanted-careful.jpg": "/film/img/festival/s79/505-neat-slanted-careful-r1.jpg",
+  "/film/img/s79/506-faster.jpg": "/film/img/festival/s79/506-faster-empty-frame.jpg",
+  "/film/img/s79/91-grey-light.jpg": "/film/img/festival/s79/91-grey-light-empty-frame.jpg",
+  "/film/img/s79/92-underlined-twice.jpg": "/film/img/festival/s79/92-underlined-twice-r1.jpg",
+  "/film/img/s79/93-against-her-chest.jpg": "/film/img/festival/s79/93-against-her-chest-empty-frame.jpg",
+  "/film/img/s97a/563-the-saved-drawing.jpg": "/film/img/festival/s97a/563-the-saved-drawing-r1.jpg",
+  "/film/img/s99/157-the-sign.jpg": "/film/img/festival/s99/157-the-sign-held.jpg"
  },
  "cutoutsByPicture": {
   "/film/img/festival/cutaways/ishida-on-the-phone.jpg": {
@@ -759,6 +779,20 @@
     }
    ]
   },
+  "/film/img/festival/s17/434-i-was-already-old-sign.jpg": {
+   "depthMap": "/film/depth/festival/s17/434-i-was-already-old-sign/people-1/depth.png",
+   "depthPlate": "/film/depth/festival/s17/434-i-was-already-old-sign/people-1/plate.jpg",
+   "depthCutouts": [
+    {
+     "image": "/film/depth/s17/434-i-was-already-old/people-1/cutout-1.png",
+     "depth": 0.862
+    },
+    {
+     "image": "/film/depth/s17/434-i-was-already-old/people-1/cutout-2.png",
+     "depth": 0.152
+    }
+   ]
+  },
   "/film/img/festival/s53/275-the-kiss-close.jpg": {
    "depthMap": "/film/depth/festival/s53/275-the-kiss-close/people-1/depth.png",
    "depthPlate": "/film/depth/festival/s53/275-the-kiss-close/people-1/plate.jpg",
@@ -770,6 +804,42 @@
     {
      "image": "/film/depth/festival/s53/275-the-kiss-close/people-1/cutout-2.png",
      "depth": 0.654
+    }
+   ]
+  },
+  "/film/img/festival/s56/223-the-third-stool-sign.jpg": {
+   "depthMap": "/film/depth/festival/s56/223-the-third-stool-sign/people-1/depth.png",
+   "depthPlate": "/film/depth/festival/s56/223-the-third-stool-sign/people-1/plate.jpg",
+   "depthCutouts": [
+    {
+     "image": "/film/depth/s56/223-the-third-stool/people-1/cutout-1.png",
+     "depth": 0.925
+    },
+    {
+     "image": "/film/depth/s56/223-the-third-stool/people-1/cutout-2.png",
+     "depth": 0.267
+    },
+    {
+     "image": "/film/depth/s56/223-the-third-stool/people-1/cutout-3.png",
+     "depth": 0.858
+    },
+    {
+     "image": "/film/depth/s56/223-the-third-stool/people-1/cutout-4.png",
+     "depth": 0.602
+    }
+   ]
+  },
+  "/film/img/festival/s58/225-bring-her-sign.jpg": {
+   "depthMap": "/film/depth/festival/s58/225-bring-her-sign/people-1/depth.png",
+   "depthPlate": "/film/depth/festival/s58/225-bring-her-sign/people-1/plate.jpg",
+   "depthCutouts": [
+    {
+     "image": "/film/depth/s58/225-bring-her-r1/people-1/cutout-1.png",
+     "depth": 0.372
+    },
+    {
+     "image": "/film/depth/s58/225-bring-her-r1/people-1/cutout-2.png",
+     "depth": 0.222
     }
    ]
   },
@@ -11760,6 +11830,7 @@
   "nw_b830": "/film/img/festival/inn-raid/23-thank-you-very-much.jpg",
   "nw_cut_inn-raid_b24": "/film/img/festival/inn-raid/24-has-him.jpg",
   "nw_b1316": "/film/img/festival/s79/1316-vera-reads-letter-empty-frame.jpg",
-  "nw_b1332": "/film/img/festival/s79/1332-reading-notebook-empty-frame.jpg"
+  "nw_b1332": "/film/img/festival/s79/1332-reading-notebook-empty-frame.jpg",
+  "nw_b465": "/film/img/festival/s17/465-kaneko-at-counter-sign.jpg"
  }
 }
