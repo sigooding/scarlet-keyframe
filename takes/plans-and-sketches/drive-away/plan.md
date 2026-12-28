@@ -3,7 +3,7 @@
 **Status, 28 Dec 2026: ready to run, waits for credits.** One HappyWan take, 12 s, 720p, 7,272 credits. It replaces the two stills after the raid, `nw_b856` and `nw_b859`. Everything here was made without credits.
 
 - `sheet.jpg` (drawn by `sheet.sh`, its two pictures by `sheet-views.py`), `prompt.txt`, `track.mp3` (made by `track.py`).
-- The node is "The drive away (12 s)" in the ElevenLabs flow "Inn raid: people, places and the lobby take".
+- The node is "The drive away (12 s)", `nOdO6jUFCy2VOtdFPCIU`, in the ElevenLabs flow "Inn raid: people, places and the lobby take", beside the raid's take 5a. Its four pictures, track and prompt are wired and read back. Both takes together: 13,937 credits.
 - **When there are credits:** `estimate_only`, run it once, check it, send it raw, install it.
 
 ## Why not the old stills

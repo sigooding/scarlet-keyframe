@@ -221,12 +221,6 @@
   "frames": 138,
   "lastMoving": 137
  },
- "/film/video/festival/alive-s50-pickup-drives-on.mp4": {
-  "bytes": 2243878,
-  "fps": 24,
-  "frames": 107,
-  "lastMoving": 95
- },
  "/film/video/festival/alive-s53-she-wrings-the-cloth.mp4": {
   "bytes": 1171343,
   "fps": 24,
@@ -2272,6 +2266,12 @@
   "fps": 24,
   "frames": 99,
   "lastMoving": 98
+ },
+ "/film/video/festival/s50-pickup-keeps-left.mp4": {
+  "bytes": 4623606,
+  "fps": 24,
+  "frames": 107,
+  "lastMoving": 95
  },
  "/film/video/festival/s6-passport-photo-mara.mp4": {
   "bytes": 1313926,
