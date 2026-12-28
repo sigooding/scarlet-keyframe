@@ -22,7 +22,9 @@
   "/film/img/festival/s5/46-mara-voss-on-screen-r1.jpg": "/film/depth/festival/s5/46-mara-voss-on-screen-r1/depth.png",
   "/film/img/festival/s5/48-the-quiet-phone-call-r1.jpg": "/film/depth/festival/s5/48-the-quiet-phone-call-r1/depth.png",
   "/film/img/festival/s53/275-the-kiss-close.jpg": "/film/depth/festival/s53/275-the-kiss-close/depth.png",
-  "/film/img/festival/s54/220-everything-is-still-there-r1.jpg": "/film/depth/festival/s54/220-everything-is-still-there-r1/depth.png",
+  "/film/img/festival/s54/220-everything-is-still-there-print.jpg": "/film/depth/festival/s54/220-everything-is-still-there-print/depth.png",
+  "/film/img/festival/s54/470-wedged-into-the-corner-print.jpg": "/film/depth/festival/s54/470-wedged-into-the-corner-print/depth.png",
+  "/film/img/festival/s55/471-where-a-childs-hand-would-reach-print.jpg": "/film/depth/festival/s55/471-where-a-childs-hand-would-reach-print/depth.png",
   "/film/img/festival/s6/325-squared-to-the-corner-r1.jpg": "/film/depth/festival/s6/325-squared-to-the-corner-r1/depth.png",
   "/film/img/festival/s65/489-out-of-practice-empty-frame.jpg": "/film/depth/festival/s65/489-out-of-practice-empty-frame/depth.png",
   "/film/img/festival/s65/490-the-old-steel-lighter-empty-frame.jpg": "/film/depth/festival/s65/490-the-old-steel-lighter-empty-frame/depth.png",
@@ -702,7 +704,7 @@
   "/film/img/s6/325-squared-to-the-corner.jpg": "/film/img/festival/s6/325-squared-to-the-corner-r1.jpg",
   "/film/img/s1/386-the-puddle-leaking-blood.jpg": "/film/img/festival/s1/386-the-puddle-leaking-blood-r1.jpg",
   "/film/img/s34/173-no-114.jpg": "/film/img/festival/s34/173-no-114-r1.jpg",
-  "/film/img/s54/220-everything-is-still-there.jpg": "/film/img/festival/s54/220-everything-is-still-there-r1.jpg",
+  "/film/img/s54/220-everything-is-still-there.jpg": "/film/img/festival/s54/220-everything-is-still-there-print.jpg",
   "/film/img/s79/92-underlined-twice.jpg": "/film/img/festival/s79/92-underlined-twice-r1.jpg",
   "/film/img/s79/505-neat-slanted-careful.jpg": "/film/img/festival/s79/505-neat-slanted-careful-r1.jpg",
   "/film/img/s53/275-the-kiss-r1.jpg": "/film/img/festival/s53/275-the-kiss-close.jpg",
@@ -720,7 +722,9 @@
   "/film/img/s79/91-grey-light.jpg": "/film/img/festival/s79/91-grey-light-empty-frame.jpg",
   "/film/img/s79/506-faster.jpg": "/film/img/festival/s79/506-faster-empty-frame.jpg",
   "/film/img/s79/93-against-her-chest.jpg": "/film/img/festival/s79/93-against-her-chest-empty-frame.jpg",
-  "/film/img/s78/90-daniel-voss.jpg": "/film/img/festival/s78/90-daniel-voss-empty-frame.jpg"
+  "/film/img/s78/90-daniel-voss.jpg": "/film/img/festival/s78/90-daniel-voss-empty-frame.jpg",
+  "/film/img/s54/470-wedged-into-the-corner.jpg": "/film/img/festival/s54/470-wedged-into-the-corner-print.jpg",
+  "/film/img/s55/471-where-a-childs-hand-would-reach.jpg": "/film/img/festival/s55/471-where-a-childs-hand-would-reach-print.jpg"
  },
  "cutoutsByPicture": {
   "/film/img/festival/cutaways/ishida-on-the-phone.jpg": {
