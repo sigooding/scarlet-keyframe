@@ -17,6 +17,7 @@
   "/film/img/festival/s1/386-the-puddle-leaking-blood-r1.jpg": "/film/depth/festival/s1/386-the-puddle-leaking-blood-r1/depth.png",
   "/film/img/festival/s26/537-in-his-palm-r1.jpg": "/film/depth/festival/s26/537-in-his-palm-r1/depth.png",
   "/film/img/festival/s34/173-no-114-r1.jpg": "/film/depth/festival/s34/173-no-114-r1/depth.png",
+  "/film/img/festival/s4/35-the-photograph-print.jpg": "/film/depth/festival/s4/35-the-photograph-print/depth.png",
   "/film/img/festival/s5/43-the-front-counter-r1.jpg": "/film/depth/festival/s5/43-the-front-counter-r1/depth.png",
   "/film/img/festival/s5/45-the-young-officer-r1.jpg": "/film/depth/festival/s5/45-the-young-officer-r1/depth.png",
   "/film/img/festival/s5/46-mara-voss-on-screen-r1.jpg": "/film/depth/festival/s5/46-mara-voss-on-screen-r1/depth.png",
@@ -696,6 +697,7 @@
   "/film/img/vera_run_takes/75-03-the-hive-shut--79-the-hive-shut-v1.jpg": "/film/depth/vera_run_takes/75-03-the-hive-shut--79-the-hive-shut-v1/depth.png"
  },
  "pictureReplacements": {
+  "/film/img/s4/35-the-photograph.jpg": "/film/img/festival/s4/35-the-photograph-print.jpg",
   "/film/img/s5/45-the-young-officer.jpg": "/film/img/festival/s5/45-the-young-officer-r1.jpg",
   "/film/img/s5/48-the-quiet-phone-call.jpg": "/film/img/festival/s5/48-the-quiet-phone-call-r1.jpg",
   "/film/img/s5/46-mara-voss-on-screen.jpg": "/film/img/festival/s5/46-mara-voss-on-screen-r1.jpg",

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""The one family photo in Vera's hand in the arcade, at the kiosk and in the corridor (scenes 54 and 55).
+"""The one family photo: in its frame at 4:52 (scene 4), and in Vera's hand in the arcade, at the kiosk and in the corridor
+(scenes 54 and 55).
 
 She holds the print she took out of its frame in scene 10 (props/vera-family-photo-print.jpg). These three pictures still
 showed other photos: upright ones, one on torn paper, one of a woman in blue. Each job lays the print over the old photo,
 in the light its white border had there, and passes it under the fingers. By hand, no credits. Each picture's depth map
-gets the print as one flat sheet too, so that it doesn't bend as the camera moves in.
+gets the print as one flat sheet too, so that it doesn't bend as the camera moves in. In its frame the photo had no shop
+sign, though the next shot goes in on it: there the print fills the frame's opening, without its border.
 
   python3 one-print.py <repository> <folder for the result> [name ...]      (needs numpy and opencv)
 
@@ -42,7 +44,49 @@ JOBS = {
               (1110, 738.5), (1101.5, 745), (1096.5, 752), (1095.2, 757.5), (1098.5, 763.5), (1108, 768), (1118, 770.8), (1117.2, 775), (1115.6, 781.7), (1116.6, 790),
               (1123, 797), (1136.7, 800), (1300, 860), (1300, 704)],
         paper=None, near=86, edge=0.8, soft=0.6, black=0.03, shadow=(0.45, 5, -2, 5)),
+    # in its frame: the opening's corners; the room's light on it (B, G, R: times, plus), measured on the suit, the
+    # sweater, the road and the door in both pictures; the shadow the frame's lip throws on it, in pixels
+    's4/35-the-photograph': dict(
+        src='s4/35-the-photograph.jpg', opening=[(497.0, 233.0), (1364.2, 217.4), (1416.6, 841.2), (531.4, 888.0)],
+        gain=(0.47, 0.65, 0.66), lift=(2.5, 4.0, 8.0), lip=dict(top=(11, 0.78), left=(3.5, 0.6), right=(2.5, 0.5), bottom=(1.5, 0.35))),
 }
+
+
+def framed(name, j):
+    """The photo behind the lip of its frame."""
+    im = cv2.imread(IMG + j['src']).astype(np.float32)
+    b = 47                                                           # the print's white border is under the lip
+    inner = PRINT[b:PH - b, b:PW - b]
+    h, w = inner.shape[:2]
+    quad = np.float32(j['opening'])
+    k = 3
+    m = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), quad * k + (k - 1) / 2)
+    big = cv2.warpPerspective(inner, m, (im.shape[1] * k, im.shape[0] * k), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    y = cv2.GaussianBlur(cv2.resize(big, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_AREA), (0, 0), 0.75)
+    y = y * np.float32(j['gain']) + np.float32(j['lift'])
+    yy, xx = np.mgrid[0:im.shape[0], 0:im.shape[1]].astype(np.float32)
+    for side, (p, q) in dict(top=(0, 1), right=(1, 2), bottom=(2, 3), left=(3, 0)).items():
+        reach, dark = j['lip'][side]
+        d = quad[q] - quad[p]
+        off = (d[0] * (yy - quad[p][1]) - d[1] * (xx - quad[p][0])) / np.hypot(*d)      # how far inside this edge
+        y = y * (1 - dark * np.clip(1 - (off - reach * 0.55) / (reach * 0.75), 0, 1))[..., None]
+    n = cv2.GaussianBlur(np.random.default_rng(5).normal(0, 1, im.shape[:2]).astype(np.float32), (0, 0), 0.9)[..., None]
+    y = y + n / n.std() * 1.9
+    k = poly(j['opening'], im.shape, 0.7)
+    y = im * (1 - k) + y * k
+    d = cv2.imread(f"{ROOT}/public/film/depth/{j['src'][:-4]}/depth.png", cv2.IMREAD_GRAYSCALE).astype(np.float32)
+    edge = (poly(j['opening'], im.shape, 6)[..., 0] > 0.3) & (poly(j['opening'], im.shape, 6)[..., 0] < 0.7)      # a flat sheet between the lips
+    f = np.stack([np.ones(edge.sum()), xx[edge], yy[edge]], 1)
+    c = np.linalg.lstsq(f, d[edge], rcond=None)[0]
+    k = poly(j['opening'], im.shape, 8)[..., 0]
+    save(name, y, d * (1 - k) + (c[0] + c[1] * xx + c[2] * yy) * k)
+
+
+def save(name, picture, depth):
+    for to, what, extra in ((f'{OUT}/img/{name}-print.jpg', picture, [cv2.IMWRITE_JPEG_QUALITY, 94]), (f'{OUT}/depth/{name}-print/depth.png', depth, [])):
+        os.makedirs(os.path.dirname(to), exist_ok=True)
+        cv2.imwrite(to, np.clip(np.round(what), 0, 255).astype(np.uint8), extra)
+    print(name, 'done')
 
 
 def stall(im, hole):
@@ -94,6 +138,9 @@ def warp(quad, shape, soft):
 for name, j in JOBS.items():
     if NAMES and not any(n in name for n in NAMES):
         continue
+    if 'opening' in j:
+        framed(name, j)
+        continue
     im = cv2.imread(IMG + j['src']).astype(np.float32)
     y = im.copy()
     if j.get('old'):                                                 # what the old photo hid and the print doesn't
@@ -138,9 +185,6 @@ for name, j in JOBS.items():
         y = y * (1 - 0.3 * np.roll(poly(j['quad'], im.shape, 3), (3, 3), (0, 1)) * poly(j['palm'], im.shape, 1.5))
     y = y * (1 - m) + layer * m
     y = y * (1 - h) + hand * h
-    to = f'{OUT}/img/{name}-print.jpg'
-    os.makedirs(os.path.dirname(to), exist_ok=True)
-    cv2.imwrite(to, np.clip(np.round(y), 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 94])
     # the depth map: light is near
     d = cv2.imread(f"{ROOT}/public/film/depth/{j['src'][:-4]}/depth.png", cv2.IMREAD_GRAYSCALE).astype(np.float32)[..., None]
     if j.get('old'):
@@ -152,7 +196,4 @@ for name, j in JOBS.items():
         d = d * (1 - k) + back * k
     k = np.clip(poly(j['quad'], im.shape, 5) * 1.35, 0, 1)            # with the fingers that hold it
     d = d * (1 - k) + j['near'] * k
-    to = f'{OUT}/depth/{name}-print/depth.png'
-    os.makedirs(os.path.dirname(to), exist_ok=True)
-    cv2.imwrite(to, np.clip(np.round(d), 0, 255).astype(np.uint8))
-    print(name, 'done')
+    save(name, y, d)
