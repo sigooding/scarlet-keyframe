@@ -24,7 +24,7 @@ They show another truck (a blue-lit dashboard, a badge on the wheel), another wi
 `nw_b856` gets shots 1 to 3 (about 127 frames), `nw_b859` shots 4 to 6 (about 161).
 
 - **The camera never leaves the cab,** so he has the road to himself. The outside view comes right after, at 41:12.
-- **Nothing is explained.** The story: "Only two people knew where he was going tonight", Ishida and Vera. It has to be in his face. If it isn't, two short looks back would say it without credits: Ishida giving the address (`lipsync-ishida-the-address.mp4`, 29:17) and Vera on the phone (38:33). Not decided: the user's call.
+- **Nothing is explained.** The story: "Only two people knew where he was going tonight", Ishida and Vera. It has to be in his face. If it isn't, two short looks back would say it without credits: Ishida's hand writing down the address (`nw_b592`, 29:17, `lipsync-ishida-the-address.mp4`) and Vera on the phone, "Come back safe anyway." (`nw_b774`, 38:37, `lipsync-jack-and-vera-come-back-safe-anyway-2.mp4`). Not decided: the user's call.
 
 ## What must match
 
