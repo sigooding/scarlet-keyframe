@@ -259,6 +259,16 @@ describe("The Festival Cut", () => {
     expect(festival.originalStory).toEqual(base.originalStory);
   });
 
+  it("names a scene whose words changed for what it shows now, and leaves every other title and the Director's Export alone", () => {
+    const was = new Map(exportCut.story.scenes.map((s) => [String(s.id), s.title]));
+    const now = new Map(festival.story.scenes.map((s) => [String(s.id), s.title]));
+    for (const [id, title] of Object.entries(data.sceneTitles ?? {})) {
+      expect(was.has(id), id).toBe(true);
+      expect(was.get(id), id).not.toBe(title);
+    }
+    for (const [id, title] of now) expect(title, id).toBe(data.sceneTitles?.[id] ?? was.get(id));
+  });
+
   it("plays a retimed shot for its new length, and the music and ambience across it still end on the same picture", () => {
     const festivalBeats = new Map(beats(festival.story).map((b) => [String(b.id), b]));
     for (const [id, frames] of Object.entries(data.retimeShots ?? {})) {
