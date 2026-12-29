@@ -61,7 +61,7 @@ The user: "plan the next takes". Seven short generations instead of four long on
 | **in the film** | Take 4a | `b16`, `nw_b817`, `nw_b818`, `nw_b819` | 12 s, 7,272 | 3: cells 1-3 |
 | **in the film** | Take 4b | `b26`, `nw_b837` | 6 s, 3,636 | 3: cells 3 and 2, darkened by hand |
 | **in the film** | Take 5b, nobody there | `b25`, `b37` | 5 s, 3,030 | 3: cells 8, 9 |
-| **the only one left** | Take 5a, the hardest | `b20`, `b21`, `b22`, `nw_b830`, `b24` | 11 s, 6,666 | 3: cells 4-7, two of them darkened by hand |
+| **in the film** | Take 5a, the hardest | `b20`, `b21`, `b22`, `nw_b830`, `b24` | 11 s, 6,666 | 3: cells 4-7, two of them darkened by hand |
 
 Each sheet gets two pictures: `sheet-N-ref-layout.jpg` ([[layout]]) and `sheet-N-ref-places.jpg` ([[places]]). In a take's prompt a name in [[ ]] is a picture or the track to wire in.
 
@@ -78,9 +78,10 @@ Each sheet gets two pictures: `sheet-N-ref-layout.jpg` ([[layout]]) and `sheet-N
 
 **Takes 4b and 5b (28 Dec).** Both ran once and are in the film (`takes/README.md`). New shots start: 4b on frame 61, 5b on 53. Neither kept to its track: 4b's line came a second late, and 5b rang a bell of its own. For a short take whose sound matters, count on building the bed again from the film's recordings (`fix-scripts/raid-phone-sound.py`).
 
-**Take 5a is ready to run, and waits for credits** (28 Dec: the connector refused it, "out of credits"; nothing was charged). It is the node "Raid take 5a, the lobby goes dark (11 s)" in the ElevenLabs flow "Inn raid: people, places and the lobby take", with its eight pictures, track and prompt wired and read back. When the user says there are credits: `estimate_only` (6,665), then run it once.
-- **Its track has no gunfire:** ElevenLabs' upload filter refused the first one, most likely for the burst of shots in it. The burst is described in the prompt, in plain words, and the film lays its own (`ac_sfx_426`) on the flashes, at about 4.5 s.
-- **When it is in:** take the stand-ins of `b20`, `b21`, `b22`, `nw_b830` and `b24` out of `shotPictures`; put the machine's voice (`ac_vox_427`) where the machine lights up; and end `struggle-gun-drop.mp3` (`fc_sfx_11`) with his fall, before the phone rings at `b25`.
+**Take 5a (29 Dec).** It ran once, for 6,665 credits, and is in the film: the raid is all video. What it got right and wrong is in `takes/README.md`; new shots start on frames 61, 100, 145 and 209. Learned:
+- **A light that goes out must be named in every room we can see.** The prompt had the lights go out in the lobby, and the corridor behind Jack stayed lit. Say it: "every lamp goes out, in the corridor and the kitchen behind him too".
+- **Say what he doesn't wear** when his arm is in the picture: "no wristwatch". He has none anywhere in the film.
+- **Its track has no gunfire:** ElevenLabs' upload filter refused the first one, most likely for the burst of shots in it. The burst stood in the prompt, in plain words, and the take made its own shots, on its flashes but for one that came early.
 
 **When installing:** `hounds.mp3` (`ac_mus_767`) starts on the cut to `b1` (`clipPatches`, +3875 ms from `nw_b789`): it must stay there. Take a shot's stand-in out of `shotPictures` when it is filmed.
 
@@ -93,5 +94,3 @@ Each sheet gets two pictures: `sheet-N-ref-layout.jpg` ([[layout]]) and `sheet-N
 - **The truck, made:** the cab, the pedals and the view ahead (`sets/truck-cab-night/`). `sheet-truck-raw.jpg` also has the pickup from outside, for take 6: use the truck only, its fence and lit window are wrong.
 - **The kitchen and the lobby, made (sheet 3):** the kitchen's in `sets/inn-kitchen-night/`, the lobby's, lit and dark, in `sets/inn-lobby-night/`.
 - Wording that passed for the pictures is in `prompt-A.txt`: "a fictional Japanese crime film, played by actors with prop guns. Nobody is hurt and there is no blood", "a black knitted balaclava that shows only his eyes, a long wet black raincoat, black trousers, black boots".
-
-**Later, outside the raid:** the drive-away stills `nw_b856` and `nw_b859` (he has no coat there, and the cab is modern): 12.25 s, about 7,400 credits.

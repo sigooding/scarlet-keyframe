@@ -244,19 +244,26 @@ Every video clip the Festival Cut plays, in film order. **Timecode** is what the
 | 40:05:21 | The raid on the inn: Stay. Whatever you hear. | `nw_b817` | 3.29 s | `festival/lipsync-jack-and-mrsnoda-ill-get-him-2.mp4` | 3.79 s |
 | 40:09:04 | The raid on the inn: My husband — | `nw_b818` | 2.25 s | `festival/lipsync-jack-and-mrsnoda-ill-get-him-3.mp4` | 2.75 s |
 | 40:11:10 | The raid on the inn: I'll get him. | `nw_b819` | 3.13 s | `festival/lipsync-jack-and-mrsnoda-ill-get-him-4.mp4` | 3.13 s |
-| 40:25:09 | The raid on the inn: The pink payphone starts to ring. | `nw_cut_inn-raid_b25` | 2.21 s | `festival/raid-the-phone-rings-1.mp4` | 2.21 s |
-| 40:27:14 | The raid on the inn: The old couple, together in the dark. | `nw_cut_inn-raid_b26` | 2.54 s | `festival/lipsync-jack-im-sorry-in-the-pantry-1.mp4` | 3.04 s |
-| 40:30:03 | The raid on the inn: I'm sorry. | `nw_b837` | 3.50 s | `festival/lipsync-jack-im-sorry-in-the-pantry-2.mp4` | 3.50 s |
-| 40:33:15 | The raid on the inn: Gunfire chases him through the mud. | `nw_cut_inn-raid_b28` | 2.25 s | `festival/jack-crosses-the-yard-1.mp4` | 2.75 s |
-| 40:35:21 | The raid on the inn: He dives behind the truck. Rounds punch  | `nw_cut_inn-raid_b29` | 2.79 s | `festival/jack-crosses-the-yard-2.mp4` | 2.79 s |
-| 40:38:16 | The raid on the inn: The keys are in it. The engine coughs. D | `nw_cut_inn-raid_b30` | 2.79 s | `festival/lipsync-jack-in-the-truck-1.mp4` | 3.29 s |
-| 40:41:11 | The raid on the inn: A round through the windscreen. | `nw_cut_inn-raid_b31` | 1.00 s | `festival/lipsync-jack-in-the-truck-2.mp4` | 1.50 s |
-| 40:42:11 | The raid on the inn: Come on. Come on. | `nw_b847` | 3.33 s | `festival/lipsync-jack-in-the-truck-3.mp4` | 3.83 s |
-| 40:45:19 | The raid on the inn: It catches. Roars. | `nw_cut_inn-raid_b33` | 2.79 s | `festival/lipsync-jack-in-the-truck-4.mp4` | 2.79 s |
-| 40:48:14 | The raid on the inn: Through the farm gate. | `nw_cut_inn-raid_b34` | 2.33 s | `festival/lipsync-maskedleader-hes-gone-1.mp4` | 2.83 s |
-| 40:50:22 | The raid on the inn: They don't chase him. They don't need to | `nw_cut_inn-raid_b35` | 2.71 s | `festival/lipsync-maskedleader-hes-gone-2.mp4` | 3.21 s |
-| 40:53:15 | The raid on the inn: He's gone. He has what she gave him. | `nw_b854` | 4.00 s | `festival/lipsync-maskedleader-hes-gone-3.mp4` | 4.00 s |
-| 40:57:15 | The raid on the inn: Inside, the payphone is still ringing. | `nw_cut_inn-raid_b37` | 2.83 s | `festival/raid-the-phone-rings-2.mp4` | 2.83 s |
+| 40:14:13 | The raid on the inn: One gunman in the lobby. Mr. Noda behind | `nw_cut_inn-raid_b20` | 2.54 s | `festival/raid-the-fight-1.mp4` | 3.04 s |
+| 40:17:02 | The raid on the inn: Jack kills the lights. | `nw_cut_inn-raid_b21` | 1.63 s | `festival/raid-the-fight-2.mp4` | 2.13 s |
+| 40:18:17 | The raid on the inn: The gunman fires blind into the dark. | `nw_cut_inn-raid_b22` | 1.88 s | `festival/raid-the-fight-3.mp4` | 2.38 s |
+| 40:20:14 | The raid on the inn: Thank you very much. | `nw_b830` | 2.67 s | `festival/raid-the-fight-4.mp4` | 3.17 s |
+| 40:23:06 | The raid on the inn: In that half-second, Jack has him. | `nw_cut_inn-raid_b24` | 2.33 s | `festival/raid-the-fight-5.mp4` | 2.33 s |
+| 40:25:14 | The raid on the inn: The pink payphone starts to ring. | `nw_cut_inn-raid_b25` | 2.21 s | `festival/raid-the-phone-rings-1.mp4` | 2.21 s |
+| 40:27:19 | The raid on the inn: The old couple, together in the dark. | `nw_cut_inn-raid_b26` | 2.54 s | `festival/lipsync-jack-im-sorry-in-the-pantry-1.mp4` | 3.04 s |
+| 40:30:08 | The raid on the inn: I'm sorry. | `nw_b837` | 3.50 s | `festival/lipsync-jack-im-sorry-in-the-pantry-2.mp4` | 3.50 s |
+| 40:33:20 | The raid on the inn: Gunfire chases him through the mud. | `nw_cut_inn-raid_b28` | 2.25 s | `festival/jack-crosses-the-yard-1.mp4` | 2.75 s |
+| 40:36:02 | The raid on the inn: He dives behind the truck. Rounds punch  | `nw_cut_inn-raid_b29` | 2.79 s | `festival/jack-crosses-the-yard-2.mp4` | 2.79 s |
+| 40:38:21 | The raid on the inn: The keys are in it. The engine coughs. D | `nw_cut_inn-raid_b30` | 2.79 s | `festival/lipsync-jack-in-the-truck-1.mp4` | 3.29 s |
+| 40:41:16 | The raid on the inn: A round through the windscreen. | `nw_cut_inn-raid_b31` | 1.00 s | `festival/lipsync-jack-in-the-truck-2.mp4` | 1.50 s |
+| 40:42:16 | The raid on the inn: Come on. Come on. | `nw_b847` | 3.33 s | `festival/lipsync-jack-in-the-truck-3.mp4` | 3.83 s |
+| 40:46:00 | The raid on the inn: It catches. Roars. | `nw_cut_inn-raid_b33` | 2.79 s | `festival/lipsync-jack-in-the-truck-4.mp4` | 2.79 s |
+| 40:48:19 | The raid on the inn: Through the farm gate. | `nw_cut_inn-raid_b34` | 2.33 s | `festival/lipsync-maskedleader-hes-gone-1.mp4` | 2.83 s |
+| 40:51:03 | The raid on the inn: They don't chase him. They don't need to | `nw_cut_inn-raid_b35` | 2.71 s | `festival/lipsync-maskedleader-hes-gone-2.mp4` | 3.21 s |
+| 40:53:20 | The raid on the inn: He's gone. He has what she gave him. | `nw_b854` | 4.00 s | `festival/lipsync-maskedleader-hes-gone-3.mp4` | 4.00 s |
+| 40:57:20 | The raid on the inn: Inside, the payphone is still ringing. | `nw_cut_inn-raid_b37` | 2.83 s | `festival/raid-the-phone-rings-2.mp4` | 2.83 s |
+| 41:00:16 | 50 — Hand starts to shake | `nw_b856` | 5.33 s | `festival/raid-the-drive-away-1.mp4` | 5.83 s |
+| 41:06:00 | 50 — Hand starts to shake | `nw_b859` | 6.71 s | `festival/raid-the-drive-away-2.mp4` | 6.71 s |
 | 41:12:17 | 50 — Hand starts to shake | `nw_b865` | 3.96 s | `festival/s50-pickup-keeps-left.mp4` | 4.46 s |
 | 41:36:18 | 53 — Pink water | `nw_b876` | 14.67 s | `festival/lipsync-jack-and-vera-pink-water.mp4` | 15.17 s |
 | 41:51:10 | 53 — Pink water | `nw_b883` | 2.54 s | `festival/alive-s53-she-wrings-the-cloth.mp4` | 3.04 s |
@@ -419,7 +426,7 @@ Every video clip the Festival Cut plays, in film order. **Timecode** is what the
 | 78:38:22 | 100 — The city goes on | `nw_b1675` | 6.54 s | `festival/alive-s100-kaneko-steam.mp4` | 7.04 s |
 | 79:13:21 | 100 — The city goes on | `nw_b1687` | 12.67 s | `festival/ltx-final-three-in-the-steam.mp4` | 13.17 s |
 
-389 pieces on screen, from 389 clips.
+396 pieces on screen, from 396 clips.
 
 ## In the folder but not in the film
 
