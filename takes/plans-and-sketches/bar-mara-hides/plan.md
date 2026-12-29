@@ -1,13 +1,11 @@
 # Mara in the bar (scene 2, 2:12 to 2:32)
 
-Planned 29 Dec 2026 without credits. **Nothing is made yet:** the user picks one of the two versions first. The sheet is `sheet.jpg` (`sheet.sh` draws it).
+Planned 29 Dec 2026 without credits; the sheet is `sheet.jpg` (`sheet.sh` draws it). **The user picked all of it.** The prompt (`prompt.txt`, a picture or the track where it has `[[name]]`) and the track (`track.mp3`, made by `track.py`) are wired in the ElevenLabs flow "Bar: Mara hides (scene 2)", node "Bar take 19 s". The run was refused: the account was out of credits, and nothing was charged. After a top-up, run that node **once**.
 
 | Version | Shots | Length | Credits, about |
 |---|---|---|---|
 | **All of it, in her coat** (my pick) | 1 to 7: `nw_b53`, `nw_b53~fc1`, `nw_b55`, `nw_b57`; then `nw_b60`, `nw_b61` | 19 s | 11,513 |
 | Only what is wrong, in the denim jacket | 4 to 6: `nw_b57`; then `nw_b60` | 8 s | 4,848 |
-
-Still to write after the pick: the prompt (from the `happywan-video` template) and the track.
 
 ## What is wrong today
 - 2:12: she runs in from a neon street that isn't scene 1's, past a door that breaks apart. 2:15: a denim jacket with collar, pockets and buttons in plain view, so it can't be darkened by hand.
@@ -26,7 +24,7 @@ The journalist sits on the last stool, beside the way behind the counter. The 3D
 | 3 | 3.8 to 7.7 | two-shot looking in, 35 mm | He left, sitting; she right, standing, in profile, the clip on the side we see. "Are you okay? Where's Sakai?" at 4.6 to 7.06. Her lips stay closed |
 | 4 | 7.7 to 10.5 | her face large on the left, 50 mm, looking out | 8.2 the door far behind her starts to open: cold light and rain noise. 8.6 she drops out of frame to the right. **Only then,** from 9.1, two dark figures step into the empty aisle: they must not see her |
 | 5 | 10.5 to 12.2 | low behind the counter, looking in | She comes round the counter's end and folds down between the crates and the ice bin |
-| | | | (`nw_b59`, the two pairs of shoes, stays here) |
+| | | | (`nw_b59`, the two pairs of shoes, is here now. Its men wear no raincoats and its door is at the side, so if shot 6 can carry both beats, let it) |
 | 6 | 12.2 to 15.4 | on the floor at the counter's end, looking out, 28 mm | His legs and brown shoes on the stool, right, not moving. The two men come up the aisle: black lace-up shoes, hands low, no gun seen |
 | 7 | 15.4 to 19 | close, low, 50 mm | Her face in the dark. Two shots off screen, she flinches twice, a stool falls, her hand goes over her mouth |
 
@@ -38,3 +36,6 @@ The journalist sits on the last stool, beside the way behind the counter. The 3D
 
 ## Pictures (no credits)
 `in.jpg` exists. `out.jpg` is `in.jpg` turned round, its lettering turned back, with a plain wall and the street door (`view-looking-out.py`). `behind-counter.jpg` is the old still 23 with Mara taken out (`view-behind-counter.py`). The journalist's face is the still his clips were made from, `vid_references/s2-01.jpg`, on grey (`head-on-grey.py`); his full length is in `public/film/img/sheets/journalist.jpg`.
+
+## After the take
+`nw_b63` (2:32, her hand on the crate, the clip on the floor) gets `b63-navy-sleeve.mp4` in place of its clip: the denim sleeve turned into the coat by hand (`sleeve-navy.py`), no credits. It waits for the take, because the denim jacket of 2:15 is still in the film until then.
