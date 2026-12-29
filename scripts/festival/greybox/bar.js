@@ -913,13 +913,31 @@ const SHOTS = [
   { id: 's2-waits', title: 'Scene 2 (nw_b49): the journalist waits on the far stool, his notebook and a flat beer in front of him',
     cam: 'V1', light: 'night', state: { tv: true, flapUp: true, gateOpen: true, props: ['notebook', 'beer'] },
     figures: [['journalist', 'sit', STOOL_X, STOOLS[5], HD.W]] },
+  // The remake of Mara's part (planned 29 Dec 2026, takes/plans-and-sketches/bar-mara-hides/): one camera per shot of the take.
+  ...[
+    ['1-bursts-in', 'nw_b53: she bursts in from the rain, the key in her fist', 28, [0.42, 1.4, -3.75], [1.0, 1.2, -0.2],
+      [['mara', 'walk', 0.98, -1.25, Math.PI + 0.08]], { doorOpen: 1 }],
+    ['2-miss-voss', 'nw_b53~fc1: the journalist turns on the far stool: "Miss Voss?"', 50, [0.72, 1.32, -3.95], [0.36, 1.22, -5.7],
+      [['journalist', 'sit', STOOL_X, STOOLS[5], 0.35]]],
+    ['3-where-is-sakai', "nw_b55: she has come up beside him: \"Are you okay? Where's Sakai?\"", 35, [0.72, 1.36, -3.45], [0.66, 1.16, -6.0],
+      [['journalist', 'sit', STOOL_X, STOOLS[5], 1.25], ['mara', 'stand', 1.1, -5.72, -Math.PI / 2 + 0.12]]],
+    ['4-the-door', 'nw_b57, first half: her face, and far behind her the street door opens', 50, [0.5, 1.46, -6.9], [0.86, 1.36, -5.0],
+      [['mara', 'stand', 1.02, -5.78, Math.PI + 0.75], ['man1', 'stand', 1.05, -0.55, Math.PI], ['man2', 'stand', 1.25, 0.35, Math.PI]], { doorOpen: 1 }],
+    ['5-the-gap', 'nw_b57, second half: behind the counter, she folds into the gap between the crates and the ice bin', 28, [-1.12, 0.92, -5.0], [-0.92, 0.42, -6.9],
+      [['mara', 'crouch', -0.95, -6.8, -0.1]]],
+    ['6-from-the-floor', "nw_b60: from the floor by the counter's end: the men come up the aisle, the journalist does not get up", 28, [0.62, 0.34, -7.55], [0.72, 0.92, -3.4],
+      [['journalist', 'sit', STOOL_X, STOOLS[5], 0.25], ['man1', 'walk', 1.05, -3.9, Math.PI], ['man2', 'stand', 1.22, -1.2, Math.PI]], { doorOpen: 0.6 }],
+    ['7-two-shots', 'nw_b61: close on her in the gap while two shots are fired on the other side of the counter', 50, [-1.2, 0.84, -5.55], [-0.95, 0.76, -6.75],
+      [['mara', 'crouch', -0.95, -6.8, -0.1]]],
+  ].map(([id, title, mm, pos, target, figures, extra = {}]) => ({ id: `s2-hides-${id}`, title: `Scene 2 (${title})`, light: 'night',
+    cam: { id, name: id, mm, pos, target, what: title }, state: { tv: true, flapUp: true, gateOpen: true, props: ['notebook', 'beer'], ...extra }, figures })),
 ];
 function drawShot(s) {
   setLight(s.light);
   setState(s.state);
   for (const [who, kind, x, z, hd, extra] of s.figures) pose(CAST[who], kind, x, z, hd, extra || {});
   roof.visible = true; outside.visible = true; rain.visible = true; tall.visible = true;
-  const c = CAMS.find((v) => v.id === s.cam);
+  const c = typeof s.cam === 'string' ? CAMS.find((v) => v.id === s.cam) : s.cam;
   aimCam(c);
   renderer.render(scene, cam);
   current = { kind: 'shot', name: s.id, light: s.light, cam: c, camera: cam };
