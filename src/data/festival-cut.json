@@ -4704,7 +4704,14 @@
   "nw_cut_inn-raid_b26": "/film/video/festival/lipsync-jack-im-sorry-in-the-pantry-1.mp4",
   "nw_b837": "/film/video/festival/lipsync-jack-im-sorry-in-the-pantry-2.mp4",
   "nw_cut_inn-raid_b25": "/film/video/festival/raid-the-phone-rings-1.mp4",
-  "nw_cut_inn-raid_b37": "/film/video/festival/raid-the-phone-rings-2.mp4"
+  "nw_cut_inn-raid_b37": "/film/video/festival/raid-the-phone-rings-2.mp4",
+  "nw_cut_inn-raid_b20": "/film/video/festival/raid-the-fight-1.mp4",
+  "nw_cut_inn-raid_b21": "/film/video/festival/raid-the-fight-2.mp4",
+  "nw_cut_inn-raid_b22": "/film/video/festival/raid-the-fight-3.mp4",
+  "nw_b830": "/film/video/festival/raid-the-fight-4.mp4",
+  "nw_cut_inn-raid_b24": "/film/video/festival/raid-the-fight-5.mp4",
+  "nw_b856": "/film/video/festival/raid-the-drive-away-1.mp4",
+  "nw_b859": "/film/video/festival/raid-the-drive-away-2.mp4"
  },
  "sfx": [
   {
@@ -4819,18 +4826,6 @@
    "fadeOutMs": 1000,
    "loop": false,
    "maxMs": 9000
-  },
-  {
-   "id": "fc_sfx_11",
-   "lane": "sfx",
-   "src": "/film/sfx/festival/struggle-gun-drop.mp3",
-   "anchorId": "nw_cut_inn-raid_b24",
-   "gain": 0.8,
-   "fileMs": 5042,
-   "offsetMs": 0,
-   "fadeInMs": 0,
-   "fadeOutMs": 0,
-   "loop": false
   },
   {
    "id": "fc_sfx_15",
@@ -5470,6 +5465,30 @@
    "fadeInMs": 0,
    "fadeOutMs": 0,
    "loop": false
+  },
+  {
+   "id": "fc_sfx_67",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/raid-fight.mp3",
+   "anchorId": "nw_cut_inn-raid_b20",
+   "gain": 1,
+   "fileMs": 11088,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
+  },
+  {
+   "id": "fc_sfx_68",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/raid-drive-away.mp3",
+   "anchorId": "nw_b856",
+   "gain": 1,
+   "fileMs": 16632,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
   }
  ],
  "ambience": [
@@ -5551,7 +5570,11 @@
   "ac_sfx_420",
   "ac_sfx_421",
   "ac_sfx_429",
-  "ac_sfx_439"
+  "ac_sfx_439",
+  "ac_sfx_425",
+  "ac_sfx_426",
+  "ac_sfx_428",
+  "ac_amb_818"
  ],
  "clipPatches": {
   "ac_sfx_562": {
@@ -6062,6 +6085,9 @@
   },
   "ac_amb_815": {
    "durationMs": 31125
+  },
+  "ac_vox_427": {
+   "offsetMs": 540
   }
  },
  "voiceGainDb": {
@@ -11271,6 +11297,17 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b830": {
+   "captions": [
+    {
+     "text": "Thank you very much.",
+     "inFrame": 13,
+     "outFrame": 62,
+     "speaker": "VENDING MACHINE",
+     "isNarration": false
+    }
+   ]
   }
  },
  "sceneTitles": {
@@ -11423,7 +11460,14 @@
   "nw_cut_inn-raid_b26": 61,
   "nw_b837": 84,
   "nw_cut_inn-raid_b25": 53,
-  "nw_cut_inn-raid_b37": 68
+  "nw_cut_inn-raid_b37": 68,
+  "nw_cut_inn-raid_b20": 61,
+  "nw_cut_inn-raid_b21": 39,
+  "nw_cut_inn-raid_b22": 45,
+  "nw_b830": 64,
+  "nw_cut_inn-raid_b24": 56,
+  "nw_b856": 128,
+  "nw_b859": 161
  },
  "lCuts": [
   "ac_vox_133",
@@ -11707,9 +11751,12 @@
   "nw_b817": 79,
   "nw_b818": 54,
   "nw_b819": 75,
+  "nw_b830": 64,
   "nw_b837": 84,
   "nw_b847": 80,
   "nw_b854": 96,
+  "nw_b856": 128,
+  "nw_b859": 161,
   "nw_b865": 95,
   "nw_b876": 352,
   "nw_b883": 61,
@@ -11741,6 +11788,10 @@
   "nw_cut_inn-raid_b15": 106,
   "nw_cut_inn-raid_b16": 81,
   "nw_cut_inn-raid_b2": 54,
+  "nw_cut_inn-raid_b20": 61,
+  "nw_cut_inn-raid_b21": 39,
+  "nw_cut_inn-raid_b22": 45,
+  "nw_cut_inn-raid_b24": 56,
   "nw_cut_inn-raid_b25": 53,
   "nw_cut_inn-raid_b26": 61,
   "nw_cut_inn-raid_b28": 54,
@@ -11824,11 +11875,6 @@
   "nw_song_service_35:nw_song_b35": 113
  },
  "shotPictures": {
-  "nw_cut_inn-raid_b20": "/film/img/festival/inn-raid/20-one-gunman-in-the-lobby.jpg",
-  "nw_cut_inn-raid_b21": "/film/img/festival/inn-raid/21-kills-the-lights.jpg",
-  "nw_cut_inn-raid_b22": "/film/img/festival/inn-raid/22-fires-blind.jpg",
-  "nw_b830": "/film/img/festival/inn-raid/23-thank-you-very-much.jpg",
-  "nw_cut_inn-raid_b24": "/film/img/festival/inn-raid/24-has-him.jpg",
   "nw_b1316": "/film/img/festival/s79/1316-vera-reads-letter-empty-frame.jpg",
   "nw_b1332": "/film/img/festival/s79/1332-reading-notebook-empty-frame.jpg",
   "nw_b465": "/film/img/festival/s17/465-kaneko-at-counter-sign.jpg"

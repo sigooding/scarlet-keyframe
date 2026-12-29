@@ -1,10 +1,10 @@
 # The drive away from the inn (41:00 to 41:12)
 
-**Status, 28 Dec 2026: ready to run, waits for credits.** One HappyWan take, 12 s, 720p, 7,272 credits. It replaces the two stills after the raid, `nw_b856` and `nw_b859`. Everything here was made without credits.
+**Status, 29 Dec 2026: in the film.** One HappyWan take, 12 s, 720p, 7,271 credits, run once. It replaces the two stills after the raid, `nw_b856` and `nw_b859`. What it got right and wrong is in `takes/README.md` (`raid-take-8-drive-away-12s.mp4`).
 
 - `sheet.jpg` (drawn by `sheet.sh`, its two pictures by `sheet-views.py`), `prompt.txt`, `track.mp3` (made by `track.py`).
-- The node is "The drive away (12 s)", `nOdO6jUFCy2VOtdFPCIU`, in the ElevenLabs flow "Inn raid: people, places and the lobby take", beside the raid's take 5a. Its four pictures, track and prompt are wired and read back. Both takes together: 13,937 credits.
-- **When there are credits:** `estimate_only`, run it once, check it, send it raw, install it.
+- Its cuts came within a frame or two of the times asked: new shots start on frames 54, 102, 128, 190 and 224.
+- **Learned:** a mirror comes out as a plain picture of the road, not turned round. Say which side the centre line is on inside the mirror, or turn the glass by hand (`fix-scripts/drive-mirror.py`).
 
 ## Why not the old stills
 
@@ -24,7 +24,7 @@ They show another truck (a blue-lit dashboard, a badge on the wheel), another wi
 `nw_b856` gets shots 1 to 3 (about 127 frames), `nw_b859` shots 4 to 6 (about 161).
 
 - **The camera never leaves the cab,** so he has the road to himself. The outside view comes right after, at 41:12.
-- **Nothing is explained.** The story: "Only two people knew where he was going tonight", Ishida and Vera. It has to be in his face. If it isn't, two short looks back would say it without credits: Ishida's hand writing down the address (`nw_b592`, 29:17, `lipsync-ishida-the-address.mp4`) and Vera on the phone, "Come back safe anyway." (`nw_b774`, 38:37, `lipsync-jack-and-vera-come-back-safe-anyway-2.mp4`). Not decided: the user's call.
+- **Nothing is explained.** The story: "Only two people knew where he was going tonight", Ishida and Vera. It has to be in his face. It is: his eyes come up, his brows draw together and he stares ahead. If the user wants it said more plainly, two short looks back would do it without credits: Ishida's hand writing down the address (`nw_b592`, 29:17, `lipsync-ishida-the-address.mp4`) and Vera on the phone, "Come back safe anyway." (`nw_b774`, 38:37, `lipsync-jack-and-vera-come-back-safe-anyway-2.mp4`).
 
 ## What must match
 
@@ -34,8 +34,7 @@ They show another truck (a blue-lit dashboard, a badge on the wheel), another wi
 - **The receipts:** the top one is the locker receipt he read at the inn (37:57), "KATO RENTAL LOCKERS UENO, No. 114", soaked, in his **right** hand. The left stays on the wheel.
 - **No seat belt.** It hangs on the pillar in the cab picture.
 
-## Installing it
+## In the film
 
-- `python3 scripts/festival/fit-to-take/cuts.py <take> 2.2 4.2 5.3 7.9 9.3`, then `install_run_clip.py <take> raid-the-drive-away nw_b856 nw_b859 --any --frames f1,f2`. The cut between the two shots is the one at 5.3.
-- **Sound:** `track.py <out.mp3> --film coat=a-b paper=t end=t` makes the same bed on the take's own times (it leaves the breath out). The film's breath, `ac_sfx_440`, goes where he breathes out. The film's truck loop, `ac_amb_818`, already runs under it, so take one of the two out. Next free sound: `fc_sfx_67`.
-- Then `music_check.py` on the take before using any of its own sound.
+- The mended take is `raid-the-drive-away-1.mp4` (128 frames, shots 1 to 3) and `-2.mp4` (161 frames, shots 4 to 6).
+- **Sound:** `track.py <out.mp3> --film coat=5.45-6.45 paper=6.5 end=12.042 on=3.958` made `raid-drive-away.mp3` (`fc_sfx_68`): the same bed on the take's own times, carried on over the next shot, the truck from outside, which had no rain in its sound. It took the place of the film's truck loop (`ac_amb_818`), which also ran on for three seconds into the office at 41:16. The film's own breath (`ac_sfx_440`) falls where he breathes out.
