@@ -494,6 +494,33 @@
     "prompt": "GPT Image 2.5 Sunburst, 1K, high, 675 credits (15 Dec 2026). Reference 1, the 3D model of this bar from this camera, gives the camera, perspective and where everything is; Reference 2, the bar as it looks in the film, gives the materials, colours, light and film grain. The empty bar at 12:45 at night in the rain, from just inside the street door looking in: the counter of dark polished wood on the left with a brass foot rail, the back bar's three lit shelves of whisky, shochu and sake bottles, the handwritten menu tags along the top, a small radio; six oxblood-red stools; the window wall on the right with rain running down, two small tables with chairs, a coat on a hook; at the far end a small CRT television high in the left corner, switched on, the end of the counter with its lifting flap, beer crates behind it, and the noren doorway to the back room right of centre; beams, a duct and three pendant lamps; damp dark boards. Only the room's own lamps and the blue rain light; nobody in the bar. Colours then matched to the film's scene 2 frames (scripts/festival/greybox/colour_match.py)."
   },
   {
+    "file": "small-bar-night/out.jpg",
+    "place": "small-bar-night",
+    "slugline": "INT. SMALL BAR, KANDA - NIGHT",
+    "view": "out",
+    "scenes": [
+      "nw_s2",
+      "nw_s64"
+    ],
+    "sources": [
+      "public/film/img/sets/small-bar-night/in.jpg"
+    ],
+    "prompt": "Made by hand, no credits (29 Dec 2026): in.jpg turned round, its lettering turned back, with a plain timber wall and the street door at the far end (takes/plans-and-sketches/bar-mara-hides/view-looking-out.py)."
+  },
+  {
+    "file": "small-bar-night/behind-counter.jpg",
+    "place": "small-bar-night",
+    "slugline": "INT. SMALL BAR, KANDA - NIGHT",
+    "view": "behind-counter",
+    "scenes": [
+      "nw_s2"
+    ],
+    "sources": [
+      "public/film/img/s2/23-behind-the-counter.jpg"
+    ],
+    "prompt": "Made by hand, no credits (29 Dec 2026): the old still of her hiding place with Mara taken out (takes/plans-and-sketches/bar-mara-hides/view-behind-counter.py)."
+  },
+  {
     "file": "small-bar-night/plan.jpg",
     "place": "small-bar-night",
     "slugline": "INT. SMALL BAR, KANDA",

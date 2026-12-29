@@ -127,7 +127,7 @@ Two scene 2 clips stage it wrongly and need remaking, from the bar's 3D views (`
 | `alive-s2-door-opens-behind-her.mp4` | nw_b57 | Mara hides on the customer side, by the street door |
 | `alive-s2-from-the-floor.mp4` | nw_b60 | the man comes from the far end; he comes in by the street door (south) |
 
-**Her clothes change on the way in** (found 29 Dec 2026, `takes/plans-and-sketches/bar-mara-clothes.jpg`). In scene 1 she wears a long dark wool coat over a brown cardigan and a grey T-shirt, with the red bird clip. In the bar, seconds later, it is a denim jacket and a clip like a bow: 2:12 (`nw_b53`, a blur), 2:15 (`nw_b55`), 2:19 (`nw_b57`) and her sleeve at 2:32 (`nw_b63`). Remake the two clips above in the coat, and put the other three right with them.
+**Her clothes change on the way in** (found 29 Dec 2026, `takes/plans-and-sketches/bar-mara-clothes.jpg`). In scene 1 she wears a long dark wool coat over a brown cardigan and a grey T-shirt, with the red bird clip. In the bar, seconds later, it is a denim jacket and a clip like a bow: 2:12 (`nw_b53`, a blur), 2:15 (`nw_b55`), 2:19 (`nw_b57`) and her sleeve at 2:32 (`nw_b63`). The plan for both, with its sheet: `takes/plans-and-sketches/bar-mara-hides/plan.md`. The men must not see her go down: she is out of sight before they step in.
 
 The 14 mirrored day pictures (scenes 8, 27a and 81) are listed in `takes/greybox-guides/bar-audit.jpg`.
 

@@ -13,6 +13,7 @@ To make the missing ones, `docs/agent-prompt-empty-sets-and-cast.md` is the brie
 - `nw_jack/coat-head-cut.jpg` — the same head after the raid (41:00 on): one small cut at the hairline above his **left** eyebrow (the right of the picture), a thin line of blood down that side to his collar, as in the bathroom clips from 41:36. By hand, no credits (`fix-scripts/drive-props.py`).
 - `nw_mara/coat-head.jpg` — Mara, dark coat (s1, s68, s69, s70, s71); full-length pending (vote skipped)
 - `nw_mara/cardigan-head.jpg` — Mara, brown cardigan + grey t-shirt (s20, s20_b, s20_c, s25, s60); full-length pending (vote skipped)
+- `nw_journalist/bar-head.jpg` — the journalist in the bar (s2), from the still his clips were made from, on plain grey (29 Dec 2026, no credits). Full length: `public/film/img/sheets/journalist.jpg`.
 - `nw_ishida/suit-head.jpg`, `suit-full.jpg` — Ishida, grey suit (s6, s11, s23, s61, s80)
 - `nw_okada/apron-head.jpg` — Okada, white shirt + dark apron (s8, s9, s27a, s64, s81); full-length pending (vote skipped)
 

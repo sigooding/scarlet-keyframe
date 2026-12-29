@@ -19,7 +19,7 @@ from it. How to use the map for a take, and how to refine a set, is at the top o
 |---|---|---|---|---|
 | `nw_prologue` | The Hive, remembered | `hive.js` (the outside) | Tokyo | `hive-escape-night/plan.jpg` |
 | `nw_s1` | The backstreet | `lane.js` | Tokyo | `backstreet-kanda-night/` (north, south, aerial, plan) |
-| `nw_s2` | The small bar | `bar.js` | Tokyo | `small-bar-night/` (in, plan) |
+| `nw_s2` | The small bar | `bar.js` | Tokyo | `small-bar-night/` (in, out, behind-counter, plan) |
 | `nw_s3`, `nw_s4` | Three days later; Vera's apartment | `vera.js` | Tokyo | `vera-apartment-day/` (wide, reverse, plan) |
 | `nw_s5` | The front counter | `s5.js` | Tokyo | `police-reception-night/plan.jpg` |
 | `nw_s6` | The interview room | `s6.js` | Tokyo | `police-interview-night/` (wide, reverse, east, west, plan) |
