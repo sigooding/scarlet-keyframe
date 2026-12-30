@@ -10,6 +10,7 @@
 //   - the same bytes are already in public/          -> the reference becomes that public path;
 //   - the same bytes are a recreated Uncut plate the app ships (src/assets/recreated-uncut/) -> the `asset:` id
 //     stays, and the cut supplies the app's own copy (recreatedUncutAssets in src/core/recreatedUncut.ts);
+//   - a file the director has since replaced (REPLACED, below) -> the reference becomes the new file;
 //   - anything else is written to public/film/{img,audio,video}/export/ and the reference points there.
 //
 // Writes:
@@ -28,6 +29,12 @@ const OUT_DATA = join(ROOT, "src/data/director-export.json");
 const MEDIA_INDEX = join(ROOT, "src/data/media-index.json");
 
 const sha1 = (buf) => createHash("sha1").update(buf).digest("hex");
+
+/** Embedded files the director has since replaced (sha1 -> the file to use instead): never written back to public/. */
+const REPLACED = {
+  // the first Glimmering Haze (60 s): replaced by the full song and deleted, 30 Dec 2026
+  "5c54160a795913812cb87f0ab4532312179d888c": "/film/audio/glimmering-haze.mp3",
+};
 
 /** Every file under `dir` (skipping generated thumbnails), grouped by byte size so only same-size files are hashed. */
 function filesBySize(dir, skip = () => false) {
@@ -78,6 +85,10 @@ function main() {
     const comma = asset.dataUrl.indexOf(",");
     const buf = Buffer.from(asset.dataUrl.slice(comma + 1), "base64");
     const digest = sha1(buf);
+    if (REPLACED[digest]) {
+      rewrite.set(asset.id, REPLACED[digest]);
+      continue;
+    }
     const inPublic = findSame(publicIndex, buf, digest);
     if (inPublic) {
       rewrite.set(asset.id, `/${relative(PUBLIC, inPublic).split("\\").join("/")}`);

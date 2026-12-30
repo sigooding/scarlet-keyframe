@@ -1,6 +1,29 @@
-# Mara in the bar (scene 2, 2:12 to 2:32)
+# Mara in the bar (scene 2, 2:06 to 2:45)
 
-**Second version, 30 Dec 2026: run (5,756 credits at 480p).** The user: "mara in bar she needs reason to hide? as its confusing", "maybe she sees the car coming back around and tells the reporter there here". So the black car of scene 1 comes back: its headlights slide over the wet windows, she looks out, sees it stop, whispers **"They're here."** and hides *before* the street door opens. `prompt.txt` and `track.mp3` (`track.py`) are this version; `first-version/` holds the one below, never run.
+**The whole scene as one take, 30 Dec 2026: `whole-scene/whole-480p.mp4`** (39 s, 480p, 11,816 credits, own sound). The user, after the redo below: "best do the whole scene again this time". `whole-scene/` also holds its prompt, track, 3D views and shot sheet. **Sent to the user raw; not in the film until they have watched it.** Cuts at frames 116, 158, 200, 284, 328, 428, 528, 601, 683, 745, end 937.
+
+| | Shot | Seconds | What came out |
+|---|---|---|---|
+| 1 | `nw_b49` | 0 to 4.83 | Crane down along the counter to the journalist; he hears the back room, then the street door |
+| 2 | `nw_b53` | 4.83 to 6.58 | She throws the door open and runs in, key in hand |
+| 3 | `nw_b53~fc1` | 6.58 to 8.33 | "Miss Voss?", 0.4 s later than in the track: about 7.35 to 8.1 |
+| 4 | `nw_b55` | 8.33 to 11.83 | Both, the car's lights passing behind her; "Are you okay?" 8.8 to 9.5, "Where's Sakai?" 10.0 to 10.7 |
+| 5 | `nw_b57` | 11.83 to 13.67 | The black car comes back and stops |
+| 6 | `nw_b59` | 13.67 to 17.83 | "They're here." 14.5 to 15.1; she runs behind his back, he looks after her |
+| 7 | `nw_b60` | 17.83 to 22 | Down the passage and into the gap by the crates; the journalist beyond the counter all the time |
+| 8 | `nw_b61` | 22 to 25.04 | From the floor: the two masked men come in from the street and stop, hands empty |
+| 9 | `nw_b63` | 25.04 to 28.46 | Her face; she flinches at the shots (25.8 and 27.3), hand over her mouth |
+| 10 | `nw_b66` | 28.46 to 31.04 | The red bird clip falls and lies by the crate |
+| 11 | `nw_b67` | 31.04 to 39.04 | The camera rises from her to the counter: beer, glasses, the television |
+
+**To mend by hand when it goes in, no credits:**
+- **Shot 11:** the prompt wanted only his shadow, but one masked man is seen from behind at 32.6, and walks out through the lit back door (36.6 to 38.3) while the car drives off. Okada is in that back room ("I heard all of it", 34:31). End the shot by 35.3, before he gets there, and let the car be heard over the titles.
+- **Shot 7:** a dark figure walks into the same doorway from 21.25: end the shot on frame 509. The wide frame cuts her head off until 18.6: move those frames down (`reframe.py`).
+- **Shot 8:** the masks show a small mouth: close it as in the lobby (`fix-scripts/raid-lobby-masks.py`).
+
+## How it got here
+
+**Second version, 30 Dec 2026: `bar-480p.mp4` (19 s, 5,756 credits at 480p).** The user: "mara in bar she needs reason to hide? as its confusing", "maybe she sees the car coming back around and tells the reporter there here". So the black car of scene 1 comes back: its headlights slide over the wet windows, she looks out, sees it stop, whispers **"They're here."** and hides *before* the street door opens. `prompt.txt` and `track.mp3` (`track.py`) are this version; `first-version/` holds the one below, never run.
 
 | | Time | What happens |
 |---|---|---|
@@ -13,13 +36,26 @@
 | 7 | 12.3 to 15.5 | From the floor: his brown shoes, the two men up the aisle, stopping at 14.5 |
 | 8 | 15.5 to 19 | Her face in the dark: shots off screen at 16.6 and 17.6, hand over her mouth at 18.0 |
 
-Her line is new: `public/film/voice/s2/22-mara-whispering-they-re-here.mp3` (her own voice, `2NE3noNVoL0UyxXHLs7w`, `eleven_v4`, 19 credits). In the film it goes in `voices` + a caption (`textPatches`). "Shitsurei shimasu." plays over the start of shot 7.
+The user watched it on 30 Dec: in shot 6 she comes through the counter. Shots 5 and 6 were made again (below).
 
-**Installing it, once the user has watched it:** shots 1 to 6 over `nw_b53`, `nw_b53~fc1`, `nw_b55` and `nw_b57`; shots 7 and 8 over `nw_b59`, `nw_b60` and `nw_b61`; then `b63-navy-sleeve.mp4` on `nw_b63`, never without the take. Her line's voice and caption go in at the same time. The lines, "Second position done." and "Shitsurei shimasu." stay.
+## The redo of shots 5 and 6 (30 Dec 2026, 8 s, 2,424 credits)
+The user: "she runs through the bar better make note to fix", "and the whisper "there here" is not the best sounding voice", "try a redo take".
+
+| | Time | What happens |
+|---|---|---|
+| 5 | 0 to 3.2 | Her face in the car's white light; at 0.5 she turns to him; "They're here." 1.1 to 1.8; at 2.0 a car door slams and she runs past the camera's left side, gone by 2.5; the empty aisle, the second car door at 2.7 |
+| 6 | 3.2 to 8 | The passage as in `behind-counter.jpg`: she runs towards us from its far end, down by the crates at 5.4; the street door opens (heard) at 6.0. The journalist sits on the last stool beyond the counter and looks at the street door |
+
+**Shot 5 failed:** the journalist sits by the street door behind her and fades out at 2.3 s, because the prompt called him "out of the picture, close by on the right". Shot 6 came out right.
+
+- **Files:** `redo-prompt.txt`, `redo-track.mp3` (`redo-track.py`). The path is checked in 3D: shots 8 and 9 of `bar.js`.
+- **Her line** is reading 1 of the six in `voices/`, the user's pick: `public/film/voice/s2/22-mara-low-they-re-here.mp3` (`2NE3noNVoL0UyxXHLs7w`, `eleven_v4`). The words were read after "[out of breath, scared, keeping her voice down] That's their car. They came back." and cut out: a line of two words sounds truer with a run-up. A true whisper sounds poor. In the film it goes in `voices` + a caption (`textPatches`).
+
+**Installing the whole take:** all eleven shots, so `b63-navy-sleeve.mp4` isn't needed. "Shitsurei shimasu." goes over the start of shot 8, "Second position done." and the earpiece over the start of shot 11, and her line's voice and caption go in at the same time. `install.py` is a draft for the two older takes: rework it for these cuts.
 
 ## The first version (29 Dec, not run)
 
-Planned 29 Dec 2026 without credits; the sheet is `sheet.jpg` (`sheet.sh` draws it). **The user picked all of it.** The prompt (`prompt.txt`, a picture or the track where it has `[[name]]`) and the track (`track.mp3`, made by `track.py`) are wired in the ElevenLabs flow "Bar: Mara hides (scene 2)", node "Bar take 19 s". The run was refused: the account was out of credits, and nothing was charged. After a top-up, run that node **once**.
+Planned 29 Dec 2026 without credits; the sheet is `sheet.jpg` (`sheet.sh` draws it). **The user picked all of it.** The prompt (`first-version/prompt.txt`, a picture or the track where it has `[[name]]`) and the track (`track.mp3`, made by `track.py`) are wired in the ElevenLabs flow "Bar: Mara hides (scene 2)", node "Bar take 19 s". The run was refused: the account was out of credits, and nothing was charged. After a top-up, run that node **once**.
 
 | Version | Shots | Length | Credits, about |
 |---|---|---|---|

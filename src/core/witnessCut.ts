@@ -840,13 +840,13 @@ function applyPacing(
   return retimed;
 }
 
-/** The part of a looped song with a steady beat (seconds): after it the grid is not trusted. */
-const STEADY_BEAT_SECONDS = 45;
+/** How far into the song its beat keeps to the scene's grid, within one film frame (seconds): later it runs faster. */
+const STEADY_BEAT_SECONDS = 72;
 /**
  * The length of a song that carries a tempo, where the project has no record of it (the editor learns a file's
  * length only when it plays it, and a cut must come out the same every time): measured from the file.
  */
-const SONG_SECONDS: Readonly<Record<string, number>> = { "/film/audio/glimmering-haze.mp3": 60.43 };
+const SONG_SECONDS: Readonly<Record<string, number>> = { "/film/audio/glimmering-haze.mp3": 189.62 };
 
 /**
  * Pass 3b: cuts on the beat. A scene can carry the tempo of its song (`scene.musicSync`: the director measured

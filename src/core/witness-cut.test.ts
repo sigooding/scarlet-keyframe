@@ -416,7 +416,7 @@ describe("The Witness Cut", () => {
       const sync = kf.scene.musicSync as { bpm: number; firstBeat: number } | undefined;
       if (!sync || kf.sceneId !== clips[k - 1].keyframe.sceneId || kf.picture === clips[k - 1].keyframe.picture) continue;
       const seconds = (clips[k].startFrame - span.startFrame) / 24;
-      if (seconds <= 0 || seconds > 45) continue; // the first pass of the song, where its beat is steady
+      if (seconds <= 0 || seconds > 72) continue; // where the song keeps to the grid (STEADY_BEAT_SECONDS)
       const beats = (seconds - sync.firstBeat) / (60 / sync.bpm);
       expect(Math.abs(beats - Math.round(beats)) * (60 / sync.bpm), `${kf.id} at ${seconds.toFixed(2)} s`).toBeLessThan(0.03);
       onBeat += 1;

@@ -131,7 +131,22 @@ Two scene 2 clips stage it wrongly and need remaking, from the bar's 3D views (`
 
 **Her clothes change on the way in** (found 29 Dec 2026, `takes/plans-and-sketches/bar-mara-clothes.jpg`). In scene 1 she wears a long dark wool coat over a brown cardigan and a grey T-shirt, with the red bird clip. In the bar, seconds later, it is a denim jacket and a clip like a bow: 2:12 (`nw_b53`, a blur), 2:15 (`nw_b55`), 2:19 (`nw_b57`) and her sleeve at 2:32 (`nw_b63`). The plan for both, with its sheet: `takes/plans-and-sketches/bar-mara-hides/plan.md`. The men must not see her go down: she is out of sight before they step in.
 
+**She came through the counter in the first take** (the user, 30 Dec 2026: "she runs through the bar better make note to fix"). In `bar-480p.mp4`, 10.47 to 10.95 s, her arm, body and legs pass through the solid wood. The prompt had her come round the counter's end "from the right"; HappyWan kept the reference picture's camera (`behind-counter.jpg`), and there the right side is all counter: the way in is at the far end, by the lit doorway. The journalist's stool was empty behind her as well. A cut that hides the fault without credits is in `takes/plans-and-sketches/bar-mara-hides/plan.md`.
+
+**The redo of those two shots failed too** (the user, 30 Dec 2026: "the there here cut won't work. best do the whole scene again this time"). In `redo-480p.mp4` the journalist sits by the street door behind her while she says "They're here.", and fades out at 2.3 s. The prompt had said he was "out of the picture, close by on the right": HappyWan draws whoever is named, so put everyone who is near inside the frame. Her run down the passage behind the counter came out right. The whole scene is now one take, `whole-scene/whole-480p.mp4` in the same folder, and it works; three small things to mend by hand are in `plan.md` there. The biggest: a masked man leaves by the back door, where Okada is.
+
 The 14 mirrored day pictures (scenes 8, 27a and 81) are listed in `takes/greybox-guides/bar-audit.jpg`.
+
+## A new opening for scene 1 (the user's idea, 30 Dec 2026: for later)
+
+"use crane camera technique somewhere maybe before at beginning of street scene could start helicopter view of city and a crane shot to mara? just some ideas to be a bit more creative. but must match the overall look and feel".
+- **The shot:** one take of about 12 s, about 3,640 credits at 480p, in place of `nw_b6` (4 s: the lane from above, still). From a helicopter, slowly forward over Tokyo's wet roofs at night; the camera sinks to the view that opens the film now, over the crossing and up the dark lane (`aerial.jpg`); then it cranes down to the corner by the vending machine as Mara comes along the crossing street from the right, small, then at her height. After it `nw_b8` (the machine's light, up to the lit window) and `nw_b9` (she comes round that corner, seen from inside the lane) play as they are.
+- **It must match:** a dark blue night, small amber and white lights, heavy rain on asphalt; no big neon signs, no blue haze over the city. The same lane, coat and red bird clip.
+- **Pictures:** `sets/backstreet-kanda-night/` (`aerial.jpg`, `north.jpg`, `south.jpg`), `cast/nw_mara/coat-head.jpg`, `props/red-bird-clip.jpg`. The city from the air has no picture yet: make one first (Nano Banana 3, about 610 at 2K) in the lane's colours.
+- **The song** keeps its place against the shooting (below), so the city plays over rain alone, and the first hit comes 1.4 s after this shot, on the vending machine's light, as it does now.
+- The new take of the bar has the first two crane moves: down to the journalist at its start, up over the counter at its end.
+
+**The song over scenes 1 and 2** is the full Glimmering Haze since 30 Dec 2026 (3 min 10 s, `public/film/audio/glimmering-haze.mp3`; the 60 s version is deleted). It starts 2.63 s into scene 1 (`clipPatches`, `ac_mus_760`), so that its silence at 60.0 to 61.6 s falls just before Sakai is shot (`nw_b32`) and it comes back in on the shot. Its quiet part, 130 to 141.5 s, covers the murder in the bar. If scene 1 changes length before `nw_b32`, move the start by as much.
 
 ## Scene 1 redo (HappyWan, 13 Dec 2026)
 
