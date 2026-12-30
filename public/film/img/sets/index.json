@@ -1622,5 +1622,18 @@
       "public/film/img/s53/275-the-kiss.jpg"
     ],
     "prompt": "Nano Banana 3, 2K, 611 credits (30 Dec 2026): still 219 without Vera, Jack and the cloth, half a step wider; the bowl of pink water stays on the floor and her phone lies face up on the rim of the bathtub."
+  },
+  {
+    "file": "kurose-office-dawn/wide.jpg",
+    "place": "kurose-office-dawn",
+    "slugline": "INT. CHAIRMAN'S OFFICE, FORTIETH FLOOR - DAWN",
+    "view": "from the door side towards the window corner: the model on its plinth at the left, the desk with the tea at the right",
+    "scenes": [
+      "nw_s51"
+    ],
+    "sources": [
+      "public/film/img/retakes_2026_10_20/310-the-model-at-dawn-r1.jpg"
+    ],
+    "prompt": "No credits (30 Dec 2026): still 310-r1 with the model's glass case painted out by hand (takes/plans-and-sketches/fix-scripts/unglass.py), so that a hand can reach in."
   }
 ]

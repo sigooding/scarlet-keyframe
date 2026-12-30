@@ -16,3 +16,4 @@ One picture for each thing a camera reads: send it with the take, so it always l
 - `shiohama-cassette-label.jpg`, `service-road-852.jpg`, `kaneko-sign-board.jpg`, `locker-room-sign.jpg` — a cassette's label and three signs; the board is Kaneko's sign everywhere in her shop, and the one in Vera's family photo
 - `black-saloon.jpg` — one of the raid's black saloons, about 1990, at night in the rain on gravel, lights on, blank plate (26 Dec 2026, from the raid's picture sheet 1)
 - `receipts-soaked.jpg` — the receipts Jack saves, soaked, in his right hand: on top the locker receipt he reads at 37:57 ("KATO RENTAL LOCKERS UENO, No. 114"), the others handwritten (28 Dec 2026, by hand, no credits, `fix-scripts/drive-props.py`)
+- `hive-model.jpg` — the little Hive on the chairman's model, close (30 Dec 2026, from still `310-r1`, no credits): a copy of the real building at 20:38
