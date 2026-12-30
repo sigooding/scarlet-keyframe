@@ -131,6 +131,8 @@ Two scene 2 clips stage it wrongly and need remaking, from the bar's 3D views (`
 
 **Her clothes change on the way in** (found 29 Dec 2026, `takes/plans-and-sketches/bar-mara-clothes.jpg`). In scene 1 she wears a long dark wool coat over a brown cardigan and a grey T-shirt, with the red bird clip. In the bar, seconds later, it is a denim jacket and a clip like a bow: 2:12 (`nw_b53`, a blur), 2:15 (`nw_b55`), 2:19 (`nw_b57`) and her sleeve at 2:32 (`nw_b63`). The plan for both, with its sheet: `takes/plans-and-sketches/bar-mara-hides/plan.md`. The men must not see her go down: she is out of sight before they step in.
 
+**She came through the counter in the first take** (the user, 30 Dec 2026: "she runs through the bar better make note to fix"). In `bar-480p.mp4`, 10.47 to 10.95 s, her arm, body and legs pass through the solid wood. The prompt had her come round the counter's end "from the right"; HappyWan kept the reference picture's camera (`behind-counter.jpg`), and there the right side is all counter: the way in is at the far end, by the lit doorway. The journalist's stool was empty behind her as well. The redo of those two shots, and a cut that hides the fault without credits, are in `takes/plans-and-sketches/bar-mara-hides/plan.md`.
+
 The 14 mirrored day pictures (scenes 8, 27a and 81) are listed in `takes/greybox-guides/bar-audit.jpg`.
 
 ## Scene 1 redo (HappyWan, 13 Dec 2026)

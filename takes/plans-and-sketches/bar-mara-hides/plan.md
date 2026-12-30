@@ -13,13 +13,27 @@
 | 7 | 12.3 to 15.5 | From the floor: his brown shoes, the two men up the aisle, stopping at 14.5 |
 | 8 | 15.5 to 19 | Her face in the dark: shots off screen at 16.6 and 17.6, hand over her mouth at 18.0 |
 
-Her line is new: `public/film/voice/s2/22-mara-whispering-they-re-here.mp3` (her own voice, `2NE3noNVoL0UyxXHLs7w`, `eleven_v4`, 19 credits). In the film it goes in `voices` + a caption (`textPatches`). "Shitsurei shimasu." plays over the start of shot 7.
+The user watched it on 30 Dec. Shots 1 to 4, 7 and 8 stay; 5 and 6 are made again (below). The shots fall at 15.9 and 17.7 s in the take.
+
+## The redo of shots 5 and 6 (30 Dec 2026, 8 s, 2,424 credits)
+The user: "she runs through the bar better make note to fix", "and the whisper "there here" is not the best sounding voice", "try a redo take".
+
+| | Time | What happens |
+|---|---|---|
+| 5 | 0 to 3.2 | Her face in the car's white light; at 0.5 she turns to him; "They're here." 1.1 to 1.8; at 2.0 a car door slams and she runs past the camera's left side, gone by 2.5; the empty aisle, the second car door at 2.7 |
+| 6 | 3.2 to 8 | The passage as in `behind-counter.jpg`: she runs towards us from its far end, down by the crates at 5.4; the street door opens (heard) at 6.0. The journalist sits on the last stool beyond the counter and looks at the street door |
+
+- **Files:** `redo-prompt.txt`, `redo-track.mp3` (`redo-track.py`). The path is checked in 3D: shots 8 and 9 of `bar.js`.
+- **Her line** is reading 1 of the six in `voices/`, the user's pick: `public/film/voice/s2/22-mara-low-they-re-here.mp3` (`2NE3noNVoL0UyxXHLs7w`, `eleven_v4`). The words were read after "[out of breath, scared, keeping her voice down] That's their car. They came back." and cut out: a line of two words sounds truer with a run-up. A true whisper sounds poor. In the film it goes in `voices` + a caption (`textPatches`).
+- **If the redo fails,** a cut hides the fault for free: leave shot 5 after frame 243 of `bar-480p.mp4` and start shot 6 on frame 264.
+
+"Shitsurei shimasu." plays over the start of shot 7.
 
 **Installing it, once the user has watched it:** shots 1 to 6 over `nw_b53`, `nw_b53~fc1`, `nw_b55` and `nw_b57`; shots 7 and 8 over `nw_b59`, `nw_b60` and `nw_b61`; then `b63-navy-sleeve.mp4` on `nw_b63`, never without the take. Her line's voice and caption go in at the same time. The lines, "Second position done." and "Shitsurei shimasu." stay.
 
 ## The first version (29 Dec, not run)
 
-Planned 29 Dec 2026 without credits; the sheet is `sheet.jpg` (`sheet.sh` draws it). **The user picked all of it.** The prompt (`prompt.txt`, a picture or the track where it has `[[name]]`) and the track (`track.mp3`, made by `track.py`) are wired in the ElevenLabs flow "Bar: Mara hides (scene 2)", node "Bar take 19 s". The run was refused: the account was out of credits, and nothing was charged. After a top-up, run that node **once**.
+Planned 29 Dec 2026 without credits; the sheet is `sheet.jpg` (`sheet.sh` draws it). **The user picked all of it.** The prompt (`first-version/prompt.txt`, a picture or the track where it has `[[name]]`) and the track (`track.mp3`, made by `track.py`) are wired in the ElevenLabs flow "Bar: Mara hides (scene 2)", node "Bar take 19 s". The run was refused: the account was out of credits, and nothing was charged. After a top-up, run that node **once**.
 
 | Version | Shots | Length | Credits, about |
 |---|---|---|---|
