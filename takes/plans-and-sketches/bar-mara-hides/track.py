@@ -40,7 +40,7 @@ put(read("sfx/car-stop-wet.mp3")[:int(3.2 * SR)] * np.interp(np.arange(int(3.2 *
 put(read("sfx/door-open-rain.mp3"), 11.3, -9)                          # 11.5 s: the street door opens again
 put(loud(read("voice/s2/21-journalist-startled-miss-voss.mp3"), -18), 1.9)                  # Miss Voss?  2.05 to 2.8
 put(loud(read("voice/s2/21-journalist-concerned-are-you-okay-where.mp3"), -18), 3.65)       # Are you okay? 3.75 to 4.55  Where's Sakai? 5.0 to 5.85
-put(loud(read("voice/s2/22-mara-whispering-they-re-here.mp3"), -20), 8.8)                   # They're here. 9.1 to 9.95
+put(loud(read("../../takes/plans-and-sketches/bar-mara-hides/voices/first-take-whisper.mp3"), -20), 8.8)                   # They're here. 9.1 to 9.95
 f = int(.05 * SR); mix[:f] *= np.linspace(0, 1, f); mix[-f:] *= np.linspace(1, 0, f)
 mix *= min(1, .89 / np.abs(mix).max())
 subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "libmp3lame", "-b:a", "192k", sys.argv[1]], input=mix.astype(np.float32).tobytes(), check=True)

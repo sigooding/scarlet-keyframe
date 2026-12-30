@@ -929,6 +929,11 @@ const SHOTS = [
       [['journalist', 'sit', STOOL_X, STOOLS[5], 0.25], ['man1', 'walk', 1.05, -3.9, Math.PI], ['man2', 'stand', 1.22, -1.2, Math.PI]], { doorOpen: 0.6 }],
     ['7-two-shots', 'nw_b61: close on her in the gap while two shots are fired on the other side of the counter', 50, [-1.2, 0.84, -5.55], [-0.95, 0.76, -6.75],
       [['mara', 'crouch', -0.95, -6.8, -0.1]]],
+    // The redo of 30 Dec 2026: in the first take she came THROUGH the counter, so now she runs down the serving aisle from its far end.
+    ['8-down-the-passage', 'redo, shot 2: she has come round the far end and runs towards us behind the counter; the journalist sits on beyond it', 28, [-0.98, 1.08, -1.35], [-0.86, 0.94, -7.0],
+      [['journalist', 'sit', STOOL_X, STOOLS[5], HD.W], ['mara', 'walk', -0.75, -6.75, 0]]],
+    ['9-by-the-crates', 'redo, the end of shot 2: down on the floor by the near crates, two steps from us', 28, [-0.98, 1.08, -1.35], [-0.86, 0.94, -7.0],
+      [['journalist', 'sit', STOOL_X, STOOLS[5], HD.W], ['mara', 'crouch', -1.0, -3.35, 0]]],
   ].map(([id, title, mm, pos, target, figures, extra = {}]) => ({ id: `s2-hides-${id}`, title: `Scene 2 (${title})`, light: 'night',
     cam: { id, name: id, mm, pos, target, what: title }, state: { tv: true, flapUp: true, gateOpen: true, props: ['notebook', 'beer'], ...extra }, figures })),
 ];
