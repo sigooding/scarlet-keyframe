@@ -22,6 +22,7 @@ Everything here is merged to `main`. What was done from 12 to 23 Dec 2026, in fu
 5. **Scene 6's last stills:** `nw_b157` (with `~fc2` and `~fc4`), `nw_b173`, `nw_b179`, `nw_b184`, `nw_b185`.
 6. **Empty sets** for the 12 most-talked places: `public/film/img/sets/README.md` lists what exists and what is still to make.
 7. **When the film is finished:** Vera carries her shoe and walks home barefoot (same file).
+8. **To try before scene 27: 480p drafts** (the user, 30 Dec 2026). Film at 480p, half the price, and upscale the take we like with Topaz Proteus: a third less than 720p, about 24,000 saved on scene 27. Don't send the draft back in as a reference video: 2.5 times the price. The test and the prices: grep "480p first" in the `happywan-video` skill's `references/full-notes.md`.
 
 ## Things to know
 
