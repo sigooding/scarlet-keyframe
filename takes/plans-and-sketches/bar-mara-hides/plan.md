@@ -51,7 +51,11 @@ The user: "she runs through the bar better make note to fix", "and the whisper "
 - **Files:** `redo-prompt.txt`, `redo-track.mp3` (`redo-track.py`). The path is checked in 3D: shots 8 and 9 of `bar.js`.
 - **Her line** is reading 1 of the six in `voices/`, the user's pick: `public/film/voice/s2/22-mara-low-they-re-here.mp3` (`2NE3noNVoL0UyxXHLs7w`, `eleven_v4`). The words were read after "[out of breath, scared, keeping her voice down] That's their car. They came back." and cut out: a line of two words sounds truer with a run-up. A true whisper sounds poor. In the film it goes in `voices` + a caption (`textPatches`).
 
-**Installing the whole take:** all eleven shots, so `b63-navy-sleeve.mp4` isn't needed. "Shitsurei shimasu." goes over the start of shot 8, "Second position done." and the earpiece over the start of shot 11, and her line's voice and caption go in at the same time. `install.py` is a draft for the two older takes: rework it for these cuts.
+**Installing the whole take:** all eleven shots, so `b63-navy-sleeve.mp4` isn't needed. With shots 7 and 11 ended early the scene is 828 frames (865 today), and:
+- **The song** comes back with a hit at 141.55 s, which would then fall 0.8 s into the titles, over the title song: end `ac_mus_760` just before it, at about 141.4 s.
+- **Sounds:** the take has its own crates, doors, car, shots and steps, so `ac_sfx_17`, `18`, `21` and `23` go out; its sound after 35.3 s (the door, the car leaving) plays on over the title card. The television's murmur and its two laughs stay.
+- **Lines:** the film's own files, started where the take says them: "Miss Voss?" at 7.20 s of the take, "Are you okay? Where's Sakai?" at 8.65, "They're here." (the user's pick, not the take's reading) at 14.40. "Shitsurei shimasu." starts with shot 8. "Second position done." plays over the clip on the floor (0.8 s into shot 10), as it does today. The earpiece comes 2.2 s into shot 11, just before the man moves off.
+- `install.py` does all of this. It is a draft, not run yet: the user's word on the raw take comes first.
 
 ## The first version (29 Dec, not run)
 
