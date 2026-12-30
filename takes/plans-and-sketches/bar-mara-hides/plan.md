@@ -1,6 +1,6 @@
-# Mara in the bar (scene 2, 2:06 to 2:45)
+# Mara in the bar (scene 2, 2:06 to 2:41)
 
-**The whole scene as one take, 30 Dec 2026: `whole-scene/whole-480p.mp4`** (39 s, 480p, 11,816 credits, own sound). The user, after the redo below: "best do the whole scene again this time". `whole-scene/` also holds its prompt, track, 3D views and shot sheet. **Sent to the user raw; not in the film until they have watched it.** Cuts at frames 116, 158, 200, 284, 328, 428, 528, 601, 683, 745, end 937.
+**The whole scene as one take, 30 Dec 2026: `whole-scene/whole-480p.mp4`** (39 s, 480p, 11,816 credits, own sound). The user, after the redo below: "best do the whole scene again this time". `whole-scene/` also holds its prompt, track, 3D views and shot sheet. **In the film since 30 Dec 2026**, after the user watched it ("Add bar scene"). Cuts at frames 116, 158, 200, 284, 328, 428, 528, 601, 683, 745, end 937.
 
 | | Shot | Seconds | What came out |
 |---|---|---|---|
@@ -16,10 +16,11 @@
 | 10 | `nw_b66` | 28.46 to 31.04 | The red bird clip falls and lies by the crate |
 | 11 | `nw_b67` | 31.04 to 39.04 | The camera rises from her to the counter: beer, glasses, the television |
 
-**To mend by hand when it goes in, no credits:**
-- **Shot 11:** the prompt wanted only his shadow, but one masked man is seen from behind at 32.6, and walks out through the lit back door (36.6 to 38.3) while the car drives off. Okada is in that back room ("I heard all of it", 34:31). End the shot by 35.3, before he gets there, and let the car be heard over the titles.
-- **Shot 7:** a dark figure walks into the same doorway from 21.25: end the shot on frame 509. The wide frame cuts her head off until 18.6: move those frames down (`reframe.py`).
-- **Shot 8:** the masks show a small mouth: close it as in the lobby (`fix-scripts/raid-lobby-masks.py`).
+**Mended by hand, no credits (`install.py` does all of it):**
+- **Shot 11** ends at 35.3 s: in the raw take the man walks out through the lit back door (36.6 to 38.3), where Okada is ("I heard all of it", 34:31). The street door and the car leaving are heard over the title card instead, 7 dB down, under the title song.
+- **Shot 7** ends on frame 509: a dark figure walks into the same doorway from 510. The picture sits 60 of 720 rows lower. Her head still leaves the top for half a second as she runs: the raw take cuts it off too.
+- **Shot 8:** the masks showed small mouths, now closed. Both are followed frame by frame and painted with the dark knit round them only (the first try took the lit window behind the second man's chin). The picture sits 70 rows lower.
+- **Sound:** a false start of "Miss" at 6.9 s is out. The film's own shots and fall lie on the take's shots, which were softer.
 
 ## How it got here
 
@@ -51,7 +52,11 @@ The user: "she runs through the bar better make note to fix", "and the whisper "
 - **Files:** `redo-prompt.txt`, `redo-track.mp3` (`redo-track.py`). The path is checked in 3D: shots 8 and 9 of `bar.js`.
 - **Her line** is reading 1 of the six in `voices/`, the user's pick: `public/film/voice/s2/22-mara-low-they-re-here.mp3` (`2NE3noNVoL0UyxXHLs7w`, `eleven_v4`). The words were read after "[out of breath, scared, keeping her voice down] That's their car. They came back." and cut out: a line of two words sounds truer with a run-up. A true whisper sounds poor. In the film it goes in `voices` + a caption (`textPatches`).
 
-**Installing the whole take:** all eleven shots, so `b63-navy-sleeve.mp4` isn't needed. "Shitsurei shimasu." goes over the start of shot 8, "Second position done." and the earpiece over the start of shot 11, and her line's voice and caption go in at the same time. `install.py` is a draft for the two older takes: rework it for these cuts.
+**How the whole take went in, 30 Dec 2026:** all eleven shots (so `b63-navy-sleeve.mp4` isn't needed), 828 frames where the old scene had 865, and:
+- **The song** comes back with a hit at 141.55 s, which would now fall 0.8 s into the titles, over the title song, so `ac_mus_760` ends just before it.
+- **Sounds:** the take has its own crates, doors, car, shots and steps, so `ac_sfx_17`, `18`, `21` and `23` go out; its sound after 35.3 s (the door, the car leaving) plays on over the title card. The television's murmur and its two laughs stay.
+- **Lines:** the film's own files, started where the take says them: "Miss Voss?" at 7.20 s of the take, "Are you okay? Where's Sakai?" at 8.65, "They're here." (the user's pick, not the take's reading) at 14.40. "Shitsurei shimasu." starts with shot 8. "Second position done." plays over the clip on the floor (0.8 s into shot 10), as it does today. The earpiece comes 2.2 s into shot 11, just before the man moves off.
+- `python3 install.py <work folder> [pictures | sound | data]` does all of this, then prints the installer's line. The ten clips it replaced are in `takes/scene-2-previous/`.
 
 ## The first version (29 Dec, not run)
 

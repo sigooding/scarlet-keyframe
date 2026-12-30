@@ -122,18 +122,10 @@ The user passed these.
 
 The user: "mara hides behind bar by the crates. because okada says he found clip there." Scene 27a has Okada in the back moving crates ("That is why I gave you the clip"), and scene 64 says "Behind the counter. Like the girl's clip." So Mara hides **behind the counter, in the gap between the beer crates and the ice bin** at the far (north) end, as the bar plan has it (`takes/greybox-guides/bar-plan.jpg`, camera V5).
 
-Two scene 2 clips stage it wrongly and need remaking, from the bar's 3D views (`scripts/festival/greybox/bar.js`) and the empty bar at night (`public/film/img/sets/small-bar-night/`):
-
-| Clip | Shot | What is wrong |
-| --- | --- | --- |
-| `alive-s2-door-opens-behind-her.mp4` | nw_b57 | Mara hides on the customer side, by the street door |
-| `alive-s2-from-the-floor.mp4` | nw_b60 | the man comes from the far end; he comes in by the street door (south) |
-
-**Her clothes change on the way in** (found 29 Dec 2026, `takes/plans-and-sketches/bar-mara-clothes.jpg`). In scene 1 she wears a long dark wool coat over a brown cardigan and a grey T-shirt, with the red bird clip. In the bar, seconds later, it is a denim jacket and a clip like a bow: 2:12 (`nw_b53`, a blur), 2:15 (`nw_b55`), 2:19 (`nw_b57`) and her sleeve at 2:32 (`nw_b63`). The plan for both, with its sheet: `takes/plans-and-sketches/bar-mara-hides/plan.md`. The men must not see her go down: she is out of sight before they step in.
-
-**She came through the counter in the first take** (the user, 30 Dec 2026: "she runs through the bar better make note to fix"). In `bar-480p.mp4`, 10.47 to 10.95 s, her arm, body and legs pass through the solid wood. The prompt had her come round the counter's end "from the right"; HappyWan kept the reference picture's camera (`behind-counter.jpg`), and there the right side is all counter: the way in is at the far end, by the lit doorway. The journalist's stool was empty behind her as well. A cut that hides the fault without credits is in `takes/plans-and-sketches/bar-mara-hides/plan.md`.
-
-**The redo of those two shots failed too** (the user, 30 Dec 2026: "the there here cut won't work. best do the whole scene again this time"). In `redo-480p.mp4` the journalist sits by the street door behind her while she says "They're here.", and fades out at 2.3 s. The prompt had said he was "out of the picture, close by on the right": HappyWan draws whoever is named, so put everyone who is near inside the frame. Her run down the passage behind the counter came out right. The whole scene is now one take, `whole-scene/whole-480p.mp4` in the same folder, and it works; three small things to mend by hand are in `plan.md` there. The biggest: a masked man leaves by the back door, where Okada is.
+**Done, 30 Dec 2026: scene 2 is one new take** (2:06 to 2:41, HappyWan at 480p, `takes/plans-and-sketches/bar-mara-hides/plan.md`). The car comes back, she says "They're here." and hides behind the counter by the crates, the two masked men come in by the street door, and she wears scene 1's coat, cardigan and bird clip all through. The old clips are in `takes/scene-2-previous/`. What went wrong on the way:
+- **She came through the counter** (the user: "she runs through the bar better make note to fix"). The prompt had her come "from the right", but HappyWan kept the reference picture's camera, and there the right side is all counter. Say where a person comes in by what the picture shows.
+- **The redo put the journalist by the street door** and faded him out, because the prompt called him "out of the picture, close by on the right". HappyWan draws whoever is named: put everyone who is near inside the frame, at a named place.
+- **Two shots remade alone never matched the rest** (the user: "best do the whole scene again this time"). The whole scene as one take worked at once.
 
 The 14 mirrored day pictures (scenes 8, 27a and 81) are listed in `takes/greybox-guides/bar-audit.jpg`.
 
