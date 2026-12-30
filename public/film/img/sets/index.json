@@ -1608,5 +1608,19 @@
       "public/film/img/sets/inn-kitchen-night/from-the-pantry-near.jpg"
     ],
     "prompt": "28 Dec 2026, no credits: the lit picture with its lamp taken out and the night laid in by hand (takes/plans-and-sketches/fix-scripts/kitchen-dark.py)"
+  },
+  {
+    "file": "vera-bathroom-dawn/wide.jpg",
+    "place": "vera-bathroom-dawn",
+    "slugline": "INT. VERA'S APARTMENT, BATHROOM - DAWN",
+    "view": "from the open door towards the window",
+    "scenes": [
+      "nw_s53"
+    ],
+    "sources": [
+      "public/film/img/s53/219-pink-water.jpg",
+      "public/film/img/s53/275-the-kiss.jpg"
+    ],
+    "prompt": "Nano Banana 3, 2K, 611 credits (30 Dec 2026): still 219 without Vera, Jack and the cloth, half a step wider; the bowl of pink water stays on the floor and her phone lies face up on the rim of the bathtub."
   }
 ]

@@ -15,16 +15,18 @@ Everything here is merged to `main`. What was done from 12 to 23 Dec 2026, in fu
 
    | What | Credits, about |
    |---|---|
-   | **Next: Mara in the bar** (scene 2, 2:12 to 2:32). The user picked all of it, in her coat (29 Dec 2026). Wired and priced; the run was refused because the account was out of credits, nothing charged. **On hold until the user has judged the 480p look** (item 8): then run it once, at 480p with an upscale if they like it | 7,574 (480p and Proteus), or 11,513 (720p) |
-   | Scene 27, Vera and Okada. Needs the empty bar by day first | 71,000 |
+   | **Next: Mara in the bar** (scene 2, 2:12 to 2:32). The user picked all of it, in her coat (29 Dec 2026). Wired and priced; the run was refused because the account was out of credits, nothing charged. Next after scene 52/53 (item 8): set the node to 480p and run it once | 5,756 at 480p |
+   | Scene 27, Vera and Okada. Needs the empty bar by day first | 35,500 at 480p |
 3. **Okada's bar** (same file, "Okada's bar"): scene 2 first: `takes/plans-and-sketches/bar-mara-hides/plan.md` has the shots, the pictures and the rules, with the prompt and the track beside it. The ElevenLabs flow "Bar: Mara hides (scene 2)" holds the take, ready to run. Then make the empty bar by day (`small-bar-day`, GPT Image 2.5 Sunburst, from the 3D views V1 and V2), then the 14 mirrored day pictures of scenes 8, 27a and 81 (`takes/greybox-guides/bar-audit.jpg`).
 4. **Scene 1** (same file, "Scene 1 redo"): `b26` to `b33` and `b38` are still old clips and boards, and T6's shots 4 and 5 need their lips fixed.
 5. **Scene 6's last stills:** `nw_b157` (with `~fc2` and `~fc4`), `nw_b173`, `nw_b179`, `nw_b184`, `nw_b185`.
 6. **Empty sets** for the 12 most-talked places: `public/film/img/sets/README.md` lists what exists and what is still to make.
 7. **When the film is finished:** Vera carries her shoe and walks home barefoot (same file).
-8. **480p drafts** (the user's idea, 30 Dec 2026; "one test at a time", "only upscale once we confirm its look"). Film at 480p, half the price, and upscale the take we like with Topaz Proteus: a third less than 720p, about 24,000 saved on scene 27. All in `takes/plans-and-sketches/480p-idea/`; prices and results: grep "480p first" in the `happywan-video` skill's `references/full-notes.md`. Don't send the draft back in as a reference video: 2.5 times the price.
-   - **Test 1, made and sent:** the night after the bathroom, she puts out the kitchenette light and he stays (`kitchenette-480p.mp4`, for after the kiss, 42:31). **It waits for the user's word on the look.** Then Proteus (about 575 credits) and `kitchenette-install.py`.
-   - **Test 2, planned, not run:** "She pulls him in" at the door (41:28), 1,818 credits: `door-plan.md`.
+8. **480p is how takes are made now** (the user, 30 Dec 2026: "480 is good"). They go in the film at 480p. **No upscaling** until the end of the film or the user's word ("we'll upscale at end of film or when i can afford to but ill view it"): then Topaz Proteus on the raw takes in `takes/`, about 90 credits a second. Prices and results: grep "480p first" in the `happywan-video` skill's `references/full-notes.md`.
+   - **Scene 52/53** (41:28 to the newsroom), all in `takes/plans-and-sketches/scene-53-happywan/`:
+     - **The door:** in the film, already upscaled. His first shot is at the wrong door; the fix is noted in `docs/festival-fixes.md` ("he knocks on the wrong door"), about 909 credits, when the user says.
+     - **The bathroom** (45 s, one take) and **the light going out, seen from outside** (8 s): the raw clips wait for the user to watch them. Then: take the switch click out of the outside clip's sound (2.94 to 3.09 s; "no lightswitch sound needed"), fit the lines, install both at 480p.
+   - The kitchenette test (`480p-idea/`) stays out of the film: they want the light to go out seen from outside.
 
 ## Things to know
 

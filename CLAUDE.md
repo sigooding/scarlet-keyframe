@@ -17,7 +17,7 @@ The user, 23 Dec 2026, on the rules and references: "skim them down as they eat 
 ## Spending credits
 
 - Generations spend the user's ElevenLabs credits, and the balance can't be read (ask). Price with `estimate_only`, make one take per exchange or shot, and never call a generation again to retry: it charges again.
-- **Show the shots first.** Before any video, send a take sheet (`scripts/festival/take-sheet.ts`): the shots, the pictures each route sends, cuts, cameras, length and price. Ask about anything in a picture that needs the user's call, and wait for their suggestions. Raw takes go to them before installing.
+- **Show the shots first.** Before any video, send a take sheet (`scripts/festival/take-sheet.ts`): the shots, the pictures each route sends, cuts, cameras, length and price. Ask about anything in a picture that needs the user's call, and wait for their suggestions. Raw takes go to them first: **no edit to a downloaded clip** (trim, fix, reframe, upscale, install) until they have watched it.
 - **Double-check every shot.** Read each picture and line against the story's order: who is there (people vanish between the stills), one face per person, masks, hands, props, sides. Leave out any shot you aren't sure of.
 - The work is video, not stills. Make a still only where it keeps a video coherent: an empty room, a character sheet, a start frame.
 - When testing models, give each a different scene, so every clip can go into the film.
@@ -38,7 +38,8 @@ The user, 23 Dec 2026, on the rules and references: "skim them down as they eat 
 ## Video: HappyWan only
 
 Load the `happywan-video` skill before any video work. In every take:
-- **Model:** `happy-wan` at 720p, up to 45 s a take, about 606 credits a second, through the ElevenLabs connector, for dialogue, action and empty shots alike. No other model unless the user names one. Ask before using 1080p: it costs twice as much.
+- **Model:** `happy-wan` **at 480p** (the user, 30 Dec 2026: "480 is good - cos i can redo the videos at cheaper costs"), about 303 credits a second, through the ElevenLabs connector, for dialogue, action and empty shots alike. No other model unless the user names one. **No upscaling for now:** takes go in the film at 480p, and Topaz Proteus (about 90 a second) waits for the end of the film or the user's word. 720p costs double and 1080p four times as much: only if they ask.
+- **One long take, up to 45 s,** for a whole scene in one place, not several short ones: it "keeps more consistent".
 - **Route 2 is the default:** the only references are the empty sets and the cast heads, never a board of a shot. Every shot, cut, camera move, phrase, prop and gesture is written in words. Show both routes on the sheet and let the user pick. A character with no cast picture in the scene's look gets a character sheet first.
 - **Spatial awareness:** map the room in the prompt: who is where (left or right of frame, near or far), which way they face, whom they look at, who holds each prop, where each camera stands, where people come in and leave. Keep the 180° line. Cars keep left (Japan).
 - **Lips follow the sound exactly:** give every line its speaker, words and times, at least 0.4 s after a cut, with the lips closed outside it. Check with `lips_by_shot.py` before the user sees the take.
