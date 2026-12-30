@@ -19,7 +19,7 @@ This is the working page. The tests, the reasons and the user's words are in `re
    `--alt-ref` is Route 2 (green; `make:<picture>` marks one still to be made from it), `--ref` an extra picture for Route 1 (blue), `--map` a plan or 3D view only the user sees (grey). One `--plan` line each for length, track, cuts, cameras, action, weather and price. Where the shots change, add `--shot "<shot>::<3D view>::<heading>::<what happens>"` for each: a storyboard, new view beside the old still (example: `takes/plans-and-sketches/inn-raid/take-6-sheet.sh`).
 3. **Track:** `shot-voice-track.ts` (`whole-shot-lipsync`), always with room tone or weather under it. A near-silent track failed twice and was charged twice.
 4. **References, prompt, generate:** below. One take, once.
-5. **Check it, send the raw take, fit, install:** `whole-shot-lipsync`.
+5. **Check it, send the raw take, then wait:** no edit to a downloaded clip (trim, fix, reframe, upscale) before the user has watched it. Then upscale, fit, install: `whole-shot-lipsync`.
 
 ## References (Route 2)
 
@@ -53,7 +53,7 @@ The method is HappyWan's own guide (the `happywan-pe-en` skill; the user: "only 
 - **No over-the-shoulder shot,** and never one person's back and face in the same frame: it drew two Jacks.
 - **Guns:** in plain, honest words (a scene from a film, actors with prop guns, nobody hurt, no blood). A raised or fired gun is often blocked: cut away to a face or the rain on the sound of it. A picture of a man holding one was blocked at upload (26 Dec 2026): send his costume with empty hands and name the prop gun in words. Don't disguise words or files to get past a filter; if it refuses, tell the user.
 - **Masks:** a picture, and the mask named for each man in every shot. With both they held through five shots (`takes/happywan-inn/raid-take-2-lobby-12s.mp4`). Say "no hole at the mouth" as well: it cut a tiny one.
-- **Exclusions say what stays:** "No music. Keep the rain and her heels." Words on screen are named separately.
+- **Exclusions say what stays:** "No music. Keep the rain and her heels." A light that goes out makes no sound ("no lightswitch sound needed"): "no click, no switch sound". Words on screen are named separately.
 - **Several pictures of one person** are bound together: "all four show one woman".
 
 **The film's wide frame:** black bars hide the top and bottom 88 of the clip's 720 rows. Ask for every head, hand and action in the middle three quarters of the height (it is in the template); a cut-off head is mended free by moving the picture inside the clip, `scripts/festival/fit-to-take/reframe.py`.
@@ -63,12 +63,12 @@ The method is HappyWan's own guide (the `happywan-pe-en` skill; the user: "only 
 ## Generate
 
 1. Commit the pictures and the track (in `lipsync-audio/`, removed before the PR) and push. `creative_create_flow`; `creative_attach_reference_file` for each, from `https://raw.githubusercontent.com/sigooding/scarlet-keyframe/<sha>/...`.
-2. `creative_add_flow_node`: `node_type: "video-generation"`, `model_id: "happy-wan"`, `model_parameters: {"resolution": "720p", "aspect_ratio": "16:9", "duration_secs": N, "generate_audio": true}`.
+2. `creative_add_flow_node`: `node_type: "video-generation"`, `model_id: "happy-wan"`, `model_parameters: {"resolution": "480p", "aspect_ratio": "16:9", "duration_secs": N, "generate_audio": true}`.
 3. `creative_connect_flow_nodes`: pictures to `target_port: "reference_images"`, the track to `"reference_audios"`. **Not `connect_from`,** which wires them as start and end frames. Read the node back with `creative_get_flow_node`.
 4. `creative_update_node`: the prompt as a parts list, `text` parts with an `image_reference` / `audio_reference` part (the node's id) where the template has `[picture: …]` / `[track: …]`.
 5. `creative_run_flow_nodes` with `estimate_only`, then once for real. Poll `creative_get_flow_run_status`; the master is `full_res_url` in `creative_get_generations`.
 
-- **Price:** about 606 credits a second: 14 s = 8,483, 30 s = 18,178, 45 s = about 27,300. A reference video is billed for its own length as well.
+- **Price:** 480p, the default since 30 Dec 2026, about 303 credits a second: 14 s = 4,242, 45 s = 13,634. 720p costs double. A reference video is billed for its own length as well. A liked take is upscaled with `topaz-video-upscale-v2`, Proteus, factor 2.25, about 96 a second (set both with `creative_update_node` after adding the node).
 - **Length:** 2 to 45 whole seconds. 21 s or less has always finished (8 to 20 minutes) and 35 s has worked. Of the eight takes of 38 s or more, six timed out, and whether those were charged isn't known: plan up to 35 s. Split a longer exchange where one speaker hands over to the other; carry a run without dialogue on with Extend. Where two takes meet, change the framing: the same close-up on both sides makes the face jump.
 - Cuts land within about 0.1 s of the times asked, unless an action runs long.
 - A blocked prompt isn't charged. "Error from model provider" is. Never run it again to retry.
