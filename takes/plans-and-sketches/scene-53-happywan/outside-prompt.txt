@@ -1,0 +1,20 @@
+[Overview]
+A quiet, cinematic shot from a feature film: night in an old Tokyo neighbourhood, rain falling hard. In a dark apartment house a single window is lit. A train goes by behind the house, and the light in the window goes out.
+
+[Opening frame]
+The video opens exactly on the start frame and stays in that one shot to the end: one continuous take, the same framing, no cut.
+
+[Overall direction]
+The map: an old grey concrete apartment house stands in the middle, four floors high, with iron stairs down its left side and open walkways along its right side. Its one lit window, warm orange, is on the third floor, a little left of the centre of the picture. Every other window is dark and stays dark. Behind the house an elevated railway runs across the picture, level with the upper floors: it is seen in the open stretch to the right of the house, under the masts and wires. Pale blocks of flats stand at the left and right edges. In front lies a narrow wet road with three parked bicycles against the house, and pale street light glows at the far left and the far right.
+The rain: it falls hard and steadily from start to end. The road is wet and shining, the street lights tremble in it, drops strike the puddles, and water runs off the tin awnings.
+The train: a commuter train is already passing when the shot opens. It rolls steadily from left to right at a normal city speed, its row of lit carriage windows sliding along behind the house, behind the masts and the wires. It never stands still.
+Nobody is in the road, on the stairs or on the walkways, and nobody is seen in any window.
+Cinematic and photorealistic, in the place's own light: the full 16:9 frame, no letterbox bars; no added colour grade. No subtitles or captions. The camera is completely still, looking across the road, with a natural 35mm lens and everything in focus. All movement is at natural, real-time speed.
+Sound: the rain on the road and on the tin awnings, and the train rolling over the rail joints, close at first, then fainter as it leaves. No music, no voices.
+
+[Shot plan]
+One shot, 0 to 8 seconds.
+0 to 3 seconds: rain falls. The one window glows warm in the dark house. Behind the house the train rolls past to the right, its lit windows moving without a stop.
+At 3 seconds the light in the window goes out, all at once, as when a lamp is switched off. The window is now as dark as the others and stays dark to the end. Nothing else in the picture changes.
+3 to 6 seconds: the train is still rolling past behind the dark house. At about 6 seconds its last carriage slides away to the right and is gone behind the flats; the railway is empty and dark.
+6 to 8 seconds: only the rain, the shining road and the dark house. The sound of the train fades away and the rain stays.
