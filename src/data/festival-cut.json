@@ -6217,6 +6217,10 @@
    "durationMs": 720,
    "offsetMs": 5322,
    "gain": 1.047
+  },
+  "ac_mus_760": {
+   "offsetMs": 2630,
+   "durationMs": 140161.667
   }
  },
  "voiceGainDb": {

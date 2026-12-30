@@ -6523,9 +6523,9 @@
     "nw_s2"
    ],
    "track": "/film/audio/glimmering-haze.mp3",
-   "bpm": 89.27,
-   "firstBeat": 0.645,
-   "note": "21 October 2026, the director: the cuts in scenes 1 and 2 change with the beat of the song, but not every beat (that felt mechanical), so only cuts to a new picture wait for the beat. Tempo and first beat measured from the file's onsets (spectral flux, best fit over the whole 60.4 s loop); the grid fits well for the first 45 s and the last 15 s have no steady beat."
+   "bpm": 89.72,
+   "firstBeat": 0.15,
+   "note": "21 October 2026, the director: the cuts in scenes 1 and 2 change with the beat of the song, but not every beat (that felt mechanical), so only cuts to a new picture wait for the beat. Measured again on 30 December 2026, when the director replaced the song with a longer version (189.6 s): tempo and first beat from the file's low onsets (spectral flux, best fit). The grid holds within one film frame for the first 72 s; later the song runs a little faster (about 90.0)."
   }
  ]
 }
