@@ -29,7 +29,9 @@ Everything here is merged to `main`. What was done from 12 to 23 Dec 2026, in fu
      - **The bathroom** (`bath-480p.mp4`, 45 s, one take) and **the light going out, seen from outside** (8 s): the raw clips wait for the user to watch them. Then install both at 480p, together, nothing upscaled:
        - The bathroom over all its shots at once, with its own sound and voices (as the door has): `--any --frames`, `nw_b876` 302, `nw_b883` 40, `nw_b884` 108, `nw_b887` 35, `nw_b888` 30, `nw_b888~fc1` 48, `nw_b891` 49, `nw_b892` + `nw_b893` 46, `nw_b894` 103, `nw_b899` 259, `nw_b899~fc1` 61. Each line goes into its film voice clip (`take_sound.py`). Then drop "In the bathroom clips his shirt is dark" from `docs/festival-fixes.md`.
        - The outside shot after it, before the newsroom (`nw_b906`), as `480p-idea/kitchenette-install.py` does it, without the switch click ("no lightswitch sound needed"): `fix-scripts/unclick.py`, its command is in its header.
-   - **Scene 51** (41:17, `nw_b866` and `nw_b871`, two stills): one 8 s take in `takes/plans-and-sketches/scene-51-model/`: the empty fortieth floor at dawn, the chairman's hand lifts the little Hive out of the model and sets it beside his tea. In `s83` (66:57) the same model stands without it.
+   - **Scene 51** (41:17, `nw_b866` and `nw_b871`, two stills): `takes/plans-and-sketches/scene-51-model/model-480p.mp4`, 8 s in one take, sent raw, waits for the user to watch it. The hand lifts the little Hive out of the model and sets it beside the tea; in `s83` (66:57) the same model stands without it. Cuts at frames 68 and 142 of 193. When it goes in:
+     - Rings run over the steel tray from 6.8 to 7.5 s, as if it held water (the prompt wanted them in the tea). The camera is still: lay the clean tray of 7.9 s over them, behind the hand and the Hive.
+     - Its sound is very quiet (-39.5 LUFS): raise it, and keep the knock at 4.0 and 4.6 s and the tap at 6.8 s.
    - The kitchenette test (`480p-idea/`) stays out of the film: they want the light to go out seen from outside.
 
 ## Things to know
