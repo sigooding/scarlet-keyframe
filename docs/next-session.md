@@ -15,7 +15,7 @@ Everything here is merged to `main`. What was done from 12 to 23 Dec 2026, in fu
 
    | What | Credits, about |
    |---|---|
-   | **Next: Mara in the bar** (scene 2, 2:12 to 2:32). The user picked all of it, in her coat (29 Dec 2026). Wired and priced; the run was refused because the account was out of credits, nothing charged. Next after scene 52/53 (item 8): set the node to 480p and run it once | 5,756 at 480p |
+   | **Next: Mara in the bar** (scene 2, 2:12 to 2:32). The user picked all of it, in her coat (29 Dec 2026). Wired and priced; the run was refused because the account was out of credits, nothing charged. The node is set to 480p and priced again (30 Dec): run it once | 5,756 at 480p |
    | Scene 27, Vera and Okada. Needs the empty bar by day first | 35,500 at 480p |
 3. **Okada's bar** (same file, "Okada's bar"): scene 2 first: `takes/plans-and-sketches/bar-mara-hides/plan.md` has the shots, the pictures and the rules, with the prompt and the track beside it. The ElevenLabs flow "Bar: Mara hides (scene 2)" holds the take, ready to run. Then make the empty bar by day (`small-bar-day`, GPT Image 2.5 Sunburst, from the 3D views V1 and V2), then the 14 mirrored day pictures of scenes 8, 27a and 81 (`takes/greybox-guides/bar-audit.jpg`).
 4. **Scene 1** (same file, "Scene 1 redo"): `b26` to `b33` and `b38` are still old clips and boards, and T6's shots 4 and 5 need their lips fixed.
