@@ -19,7 +19,7 @@ This is the working page. The tests, the reasons and the user's words are in `re
    `--alt-ref` is Route 2 (green; `make:<picture>` marks one still to be made from it), `--ref` an extra picture for Route 1 (blue), `--map` a plan or 3D view only the user sees (grey). One `--plan` line each for length, track, cuts, cameras, action, weather and price. Where the shots change, add `--shot "<shot>::<3D view>::<heading>::<what happens>"` for each: a storyboard, new view beside the old still (example: `takes/plans-and-sketches/inn-raid/take-6-sheet.sh`).
 3. **Track:** `shot-voice-track.ts` (`whole-shot-lipsync`), always with room tone or weather under it. A near-silent track failed twice and was charged twice.
 4. **References, prompt, generate:** below. One take, once.
-5. **Check it, send the raw take, then wait:** no edit to a downloaded clip (trim, fix, reframe, upscale) before the user has watched it. Then upscale, fit, install: `whole-shot-lipsync`.
+5. **Check it, send the raw take, then wait:** no edit to a downloaded clip (trim, fix, reframe, upscale) before the user has watched it. Then fit and install, at 480p: `whole-shot-lipsync`.
 
 ## References (Route 2)
 
@@ -41,7 +41,7 @@ A look with no cast picture gets a sheet before its take, from the film's best p
 The method is HappyWan's own guide (the `happywan-pe-en` skill; the user: "only use the skills prompting and use with elevenlabs"). The template below is that guide with our rules in it, so write from the template. Don't load that skill for a take: grep `.agents/skills/happywan-pe-en/SKILL.md` for what the template doesn't cover, and skip its update check, settings and limits.
 
 **The prompt is the storyboard:** every shot, cut, camera, action, prop and time is in words.
-- **Room map first:** the fixed points; who is where (left or right of frame, near or far), facing and looking where; where people enter and leave; where each camera stands. Keep the 180° line. List everyone who is there for the whole take, and say no one else is.
+- **Room map first:** the fixed points; which door, in every shot, if there are two ("the grey door" got the wrong one knocked on); who is where (left or right of frame, near or far), facing and looking where; where people enter and leave; where each camera stands. Keep the 180° line. List everyone who is there for the whole take, and say no one else is.
 - **Lines:** speaker, words and times for each, at least 0.4 s after a cut, no more than five words a second. "Her lips form every word from A to B; closed before and after." The speaking face is turned slightly to the camera, never full profile. A listener held for long gets one small timed reaction (a glance down, a nod).
 - **A shot of one face:** take the off-screen voice out of the track (fill with room tone) and say it is unheard. HappyWan puts any voice it hears on the face it shows.
 - **A phone call cuts to both ends:** both rooms and both heads, each speaker on their own lines.
@@ -68,7 +68,7 @@ The method is HappyWan's own guide (the `happywan-pe-en` skill; the user: "only 
 4. `creative_update_node`: the prompt as a parts list, `text` parts with an `image_reference` / `audio_reference` part (the node's id) where the template has `[picture: …]` / `[track: …]`.
 5. `creative_run_flow_nodes` with `estimate_only`, then once for real. Poll `creative_get_flow_run_status`; the master is `full_res_url` in `creative_get_generations`.
 
-- **Price:** 480p, the default since 30 Dec 2026, about 303 credits a second: 14 s = 4,242, 45 s = 13,634. 720p costs double. A reference video is billed for its own length as well. A liked take is upscaled with `topaz-video-upscale-v2`, Proteus, factor 2.25, about 96 a second (set both with `creative_update_node` after adding the node).
+- **Price:** 480p, the default since 30 Dec 2026, about 303 credits a second: 14 s = 4,242, 45 s = 13,634. 720p costs double. A reference video is billed for its own length as well. Upscaling waits for the end of the film or the user's word: `topaz-video-upscale-v2`, Proteus, factor 2.25, about 90 a second (set both with `creative_update_node` after adding the node).
 - **Length:** 2 to 45 whole seconds. 21 s or less has always finished (8 to 20 minutes) and 35 s has worked. Of the eight takes of 38 s or more, six timed out, and whether those were charged isn't known: plan up to 35 s. Split a longer exchange where one speaker hands over to the other; carry a run without dialogue on with Extend. Where two takes meet, change the framing: the same close-up on both sides makes the face jump.
 - Cuts land within about 0.1 s of the times asked, unless an action runs long.
 - A blocked prompt isn't charged. "Error from model provider" is. Never run it again to retry.

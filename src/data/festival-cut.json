@@ -4711,7 +4711,9 @@
   "nw_b830": "/film/video/festival/raid-the-fight-4.mp4",
   "nw_cut_inn-raid_b24": "/film/video/festival/raid-the-fight-5.mp4",
   "nw_b856": "/film/video/festival/raid-the-drive-away-1.mp4",
-  "nw_b859": "/film/video/festival/raid-the-drive-away-2.mp4"
+  "nw_b859": "/film/video/festival/raid-the-drive-away-2.mp4",
+  "nw_b872": "/film/video/festival/lipsync-vera-oh-my-god-1.mp4",
+  "nw_b875": "/film/video/festival/lipsync-vera-oh-my-god-2.mp4"
  },
  "sfx": [
   {
@@ -5489,6 +5491,18 @@
    "fadeInMs": 0,
    "fadeOutMs": 0,
    "loop": false
+  },
+  {
+   "id": "fc_sfx_69",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/s52-the-door.mp3",
+   "anchorId": "nw_b872",
+   "gain": 1,
+   "fileMs": 7042,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
   }
  ],
  "ambience": [
@@ -5574,7 +5588,9 @@
   "ac_sfx_425",
   "ac_sfx_426",
   "ac_sfx_428",
-  "ac_amb_818"
+  "ac_amb_818",
+  "ac_sfx_441",
+  "ac_amb_820"
  ],
  "clipPatches": {
   "ac_sfx_562": {
@@ -6088,6 +6104,12 @@
   },
   "ac_vox_427": {
    "offsetMs": 540
+  },
+  "ac_vox_442": {
+   "src": "/film/voice/s52/220-vera-oh-my-god-take.mp3",
+   "durationMs": 970,
+   "offsetMs": 3120,
+   "gain": 0.676
   }
  },
  "voiceGainDb": {
@@ -9732,6 +9754,19 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-vera-oh-my-god-1.mp4": {
+   "shot": "nw_b872",
+   "lines": [
+    {
+     "voice": "/film/voice/s52/220-vera-oh-my-god-take.mp3",
+     "atMs": 3120
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-oh-my-god-2.mp4": {
+   "shot": "nw_b875",
+   "lines": []
+  },
   "/film/video/festival/lipsync-vera-reporting-on-me.mp4": {
    "shot": "nw_b641",
    "lines": [
@@ -11467,7 +11502,9 @@
   "nw_b830": 64,
   "nw_cut_inn-raid_b24": 56,
   "nw_b856": 128,
-  "nw_b859": 161
+  "nw_b859": 161,
+  "nw_b872": 102,
+  "nw_b875": 67
  },
  "lCuts": [
   "ac_vox_133",
@@ -11758,6 +11795,8 @@
   "nw_b856": 128,
   "nw_b859": 161,
   "nw_b865": 95,
+  "nw_b872": 102,
+  "nw_b875": 67,
   "nw_b876": 352,
   "nw_b883": 61,
   "nw_b884": 150,
