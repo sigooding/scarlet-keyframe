@@ -2,7 +2,7 @@
 
 **Search this file, don't read it whole** (33,000 tokens): grep for the scene, the shot (`nw_b…`) or the folder. "Folders" below says what is where.
 
-Every video take made for the Festival Cut that isn't wholly in the film, with the plans and sketches: 878 files, 1,904.2 MB. They're kept so none is lost (the user, Dec 2026: "don't lose any clips they still maybe useable - make sure all are saved"). The app never loads them: the film plays only what's in `public/`.
+Every video take made for the Festival Cut that isn't wholly in the film, with the plans and sketches: 888 files, 1,923.7 MB. They're kept so none is lost (the user, Dec 2026: "don't lose any clips they still maybe useable - make sure all are saved"). The app never loads them: the film plays only what's in `public/`.
 
 - **Kept here:** takes left out, other takes of the same shot, tests, takes still waiting for a verdict, and raw takes longer than the film's copy (the extra frames help when a shot is fitted to its take).
 - **Not kept twice:** a take the film holds whole, in `public/film/video/festival/` or `public/yunas-revenge/video/`. They're listed at the bottom.
@@ -46,6 +46,7 @@ Matching was done by comparing frames with the film's clips, so a take marked "n
 | [`motion-clips/`](#motion-clips) | 51 | 153.9 MB | 22 Nov to 21 Dec 2026 | Motion clips for shots without dialogue, mostly from November 2026, as the model returned them: alternates, and raw takes longer than the film's copy. |
 | [`lip-sync/`](#lip-sync) | 44 | 49.6 MB | 23 Nov to 12 Dec 2026 | Lip-sync takes from November and December 2026 that aren't wholly in the film: other takes of the same line, tests, and short takes that might be the film's own. |
 | [`scene-2/`](#scene-2) | 5 | 13.5 MB | 29 Nov 2026 | Takes made for scene 2. |
+| [`scene-2-previous/`](#scene-2-previous) | 10 | 19.5 MB | Nov 2026 | The bar's earlier clips, taken out of the film when the one HappyWan take of 30 Dec 2026 replaced them (Mara in a denim jacket, the wrong hiding place, the men from the wrong side). |
 | [`scene-4/`](#scene-4) | 1 | 7.1 MB | 3 Dec 2026 | Scene 4: Vera's voicemail, the first MiniMax H3 test. |
 | [`scene-14a/`](#scene-14a) | 2 | 33.3 MB | 29 Nov 2026 | Takes made for scene 14a. |
 | [`scene-53/`](#scene-53) | 5 | 8.6 MB | 29 Nov 2026 | Takes made for scene 53. |
@@ -526,6 +527,21 @@ Takes made for scene 2.
 | [`b63.mp4`](scene-2/b63.mp4) | 5.0 s | 2.0 MB | 1280×720 | yes | may be the film's own take; small, so kept anyway | `alive-s2-clip-under-the-shelf` |
 | [`b66.mp4`](scene-2/b66.mp4) | 3.0 s | 1.9 MB | 1280×720 | yes | not found in the film |  |
 
+## scene-2-previous
+
+| File | Length | Size | Picture | Sound | Why kept | Looks like |
+|---|---:|---:|---|---|---|---|
+| [`alive-s2-journalist-waits.mp4`](scene-2-previous/alive-s2-journalist-waits.mp4) | 6.0 s | 2.0 MB | 1920×1080 | yes | replaced (`nw_b49`), 30 Dec 2026 | The journalist checks his watch, drinks and sets the beer down; his notebook lies on the counter |
+| [`alive-s2-mara-bursts-in.mp4`](scene-2-previous/alive-s2-mara-bursts-in.mp4) | 2.0 s | 1.5 MB | 1920×1080 | no | replaced (`nw_b53`), 30 Dec 2026 | Mara runs in, in a denim jacket, past a door that breaks apart |
+| [`lipsync-journalist-at-the-door.mp4`](scene-2-previous/lipsync-journalist-at-the-door.mp4) | 2.5 s | 2.5 MB | 1920×1080 | no | replaced (`nw_b53~fc1`), 30 Dec 2026 | "Miss Voss?" |
+| [`lipsync-journalist-knows-her-name.mp4`](scene-2-previous/lipsync-journalist-knows-her-name.mp4) | 4.6 s | 4.8 MB | 1920×1080 | no | replaced (`nw_b55`), 30 Dec 2026 | "Are you okay? Where's Sakai?", Mara in a denim jacket |
+| [`alive-s2-door-opens-behind-her.mp4`](scene-2-previous/alive-s2-door-opens-behind-her.mp4) | 4.0 s | 2.1 MB | 1920×1080 | yes | replaced (`nw_b57`), 30 Dec 2026 | She hides on the customers' side, by the street door |
+| [`alive-s2-two-pairs-of-shoes.mp4`](scene-2-previous/alive-s2-two-pairs-of-shoes.mp4) | 2.5 s | 1.6 MB | 1920×1080 | no | replaced (`nw_b59`), 30 Dec 2026 | Two pairs of shoes on the wet floor |
+| [`alive-s2-from-the-floor.mp4`](scene-2-previous/alive-s2-from-the-floor.mp4) | 3.8 s | 1.3 MB | 1920×1080 | yes | replaced (`nw_b60`), 30 Dec 2026 | The man comes from the back of the bar; the street door is at the front |
+| [`alive-s2-clip-under-the-shelf.mp4`](scene-2-previous/alive-s2-clip-under-the-shelf.mp4) | 5.2 s | 1.3 MB | 1920×1080 | yes | replaced (`nw_b63`), 30 Dec 2026 | Her hand on the crate, the clip on the floor, in a denim sleeve |
+| [`alive-s2-the-notebook.mp4`](scene-2-previous/alive-s2-the-notebook.mp4) | 3.2 s | 1.3 MB | 1920×1080 | yes | replaced (`nw_b66`), 30 Dec 2026 | From the floor: a gloved hand picks the journalist's notebook up |
+| [`alive-s2-blue-glow.mp4`](scene-2-previous/alive-s2-blue-glow.mp4) | 3.6 s | 1.1 MB | 1920×1080 | no | replaced (`nw_b67`), 30 Dec 2026 | The empty bar in the blue light, the journalist lying by the stools |
+
 ## scene-4
 
 Scene 4: Vera's voicemail, the first MiniMax H3 test.
@@ -660,8 +676,8 @@ Short test renders.
 | `ls5-raw-nw_b1497.mp4` | `film/video/festival/lipsync-kaneko-fifty-years.mp4` |
 | `ls5-raw-nw_b1635.mp4` | `film/video/festival/lipsync-jack-i-promised-her.mp4` |
 | `ls5-raw-nw_b355.mp4` | `film/video/festival/lipsync-vera-a-story-i-used-to-tell-her.mp4` |
-| `ls53/clip.mp4` | `film/video/festival/lipsync-journalist-at-the-door.mp4` |
-| `ls55/clip.mp4` | `film/video/festival/lipsync-journalist-knows-her-name.mp4` |
+| `ls53/clip.mp4` | `takes/scene-2-previous/lipsync-journalist-at-the-door.mp4` (left the film 30 Dec 2026) |
+| `ls55/clip.mp4` | `takes/scene-2-previous/lipsync-journalist-knows-her-name.mp4` (left the film 30 Dec 2026) |
 | `mm/dl/s14a-b390.mp4` | `film/video/festival/lipsync-vera-and-jack-a-lifestyle.mp4` |
 | `mm/dl/s14a-b407.mp4` | `film/video/festival/lipsync-vera-and-jack-she-always-runs.mp4` |
 | `mm/dl/s14a-b430.mp4` | `film/video/festival/lipsync-jack-and-vera-thats-a-lie.mp4` |
@@ -696,8 +712,8 @@ Short test renders.
 | `mm4/takes/s60-b996-A.mp4` | `film/video/festival/lipsync-jack-moving-you-out-of-here.mp4` |
 | `models/heygen-std-b1412.mp4` | `film/video/festival/lipsync-vera-it-isnt-yours-either.mp4` |
 | `models/omnihuman-b1434.mp4` | `film/video/festival/lipsync-vera-its-just-a-face.mp4` |
-| `s2c/b49/clip.mp4` | `film/video/festival/alive-s2-journalist-waits.mp4` |
-| `s2c/b60/clip.mp4` | `film/video/festival/alive-s2-from-the-floor.mp4` |
+| `s2c/b49/clip.mp4` | `takes/scene-2-previous/alive-s2-journalist-waits.mp4` (left the film 30 Dec 2026) |
+| `s2c/b60/clip.mp4` | `takes/scene-2-previous/alive-s2-from-the-floor.mp4` (left the film 30 Dec 2026) |
 | `s6-passport-shot-with-vera-cut.mp4` | `film/video/festival/ltx-passport-photo.mp4`, `film/video/festival/lipsync-vera-she-gave-me-two.mp4`; both left the film on 20 Dec 2026 and are in `takes/scene-6-previous/` |
 | `sakai/clip.mp4` | `takes/scene-1-previous/lipsync-sakai-listening-shakes-his-head.mp4` (left the film 15 Dec 2026) |
 | `skilltest/public/film/video/festival/lipsync-split-test.mp4` | `film/video/festival/lipsync-jack-i-told-him.mp4` |
@@ -878,7 +894,7 @@ Plans, stylesheets and take sheets kept so later takes start from them (the user
 - `inn-set-lobby-sheet.jpg`, `inn-set-bath-sheet.jpg`, `inn-set-misc-sheet.jpg`: the inn's empty-room sheets.
 - `s6-take1-sheet.jpg` to `s6-take4-sheet.jpg`, `s6-take1-prompt.md` to `s6-take4-prompt.md`, `s6-take1-track.mp3` to `s6-take4-track.mp3`: the scene 6 remake (20 Dec 2026, HappyWan, Route 2: the empty room, its bare west and east walls and the two cast heads; walls and words, no guide video). Each take's sheet, its prompt as sent (with the flow's node and the price) and its voice track. Takes 1, 3 and 4 are in the film (flow `MMuM5HN80aDthhroxRJP`): take 1 (nw_b118–nw_b128, 38 s, 23,026 credits), take 3 (nw_b151, 12 s, 7,271) and take 4 (nw_b168, 20 s, 12,119). Take 2 (nw_b129–nw_b141~fc1, 39 s) timed out, so it was made in two halves:
 - `bar-mara-clothes.jpg`: Mara in scene 1 (a long wool coat) and in the bar (a denim jacket), side by side (29 Dec 2026).
-- `bar-mara-hides/`: Mara in the bar (2:06 to 2:45, 30 Dec 2026), the plan and results in `plan.md`. `whole-scene/whole-480p.mp4` is the whole scene as one raw take (39 s, 854×480, own sound), with its prompt, track (`track.py`), 3D views and shot sheet. Before it: `bar-480p.mp4` (19 s; she comes through the counter at 10.5 s) and `redo-480p.mp4` (8 s, those two shots again; the journalist is in the wrong place in the first), with `prompt.txt`, `redo-prompt.txt`, their tracks and scripts. Six readings of "They're here." (`voices/`, the user picked 1), and the scripts that made the empty bar's two new views and the journalist's face. `b63-navy-sleeve.mp4` (`sleeve-navy.py`) is the clip-on-the-floor shot (2:32) with her sleeve in the coat's navy.
+- `bar-mara-hides/`: Mara in the bar (2:06 to 2:41, 30 Dec 2026), the plan and results in `plan.md`. `whole-scene/whole-480p.mp4` is the whole scene as one raw take (39 s, 854×480, own sound), in the film since 30 Dec 2026 by `install.py`, with its prompt, track (`track.py`), 3D views and shot sheet. Before it: `bar-480p.mp4` (19 s; she comes through the counter at 10.5 s) and `redo-480p.mp4` (8 s, those two shots again; the journalist is in the wrong place in the first), with `prompt.txt`, `redo-prompt.txt`, their tracks and scripts. Six readings of "They're here." (`voices/`, the user picked 1), and the scripts that made the empty bar's two new views and the journalist's face. `b63-navy-sleeve.mp4` (`sleeve-navy.py`) is the clip-on-the-floor shot (2:32) with her sleeve in the coat's navy.
 - `480p-idea/`: the user's idea of filming at 480p and upscaling (30 Dec 2026). The test, `kitchenette-480p.mp4` (6 s, 1,818 credits), settled it ("480 is good - cos i can redo the videos at cheaper costs"), but it stays out of the film: "i would prefer the light out to be seen outside not indoors". With its opening picture, prompt and installer, the hotel arrival shrunk to 480p and the two side by side at film size. `door-plan.md` is replaced by `scene-53-happywan/`.
 - `scene-51-model/`: the fortieth floor at dawn (41:17, 30 Dec 2026) as one HappyWan take instead of two stills. `model-480p.mp4` (8 s, 2,424 credits), raw, with its prompt; the film plays it at 480p with the rings painted off the tray (`fix-scripts/dry-tray.py`); the references are `sets/kurose-office-dawn/wide.jpg` and `props/hive-model.jpg`.
 - `scene-53-happywan/`: scenes 52 and 53 again in HappyWan at 480p (41:28 to 42:31, 30 Dec 2026), with the prompts, the voice tracks and the script that builds them. `door-480p.mp4` (7 s, 2,121 credits) and its Proteus upscale `door-1080p.mp4` (606): in the film. `bath-480p.mp4` (45 s in one take, 13,634): the whole bathroom, from the cloth to the phone laid face down. `outside-480p.mp4` (8 s, 2,424): the light goes out as a train passes. Both are in the film at 480p since 30 Dec 2026, laid in by `install.py` (heads moved into the wide frame, the lines and the room's sound apart, no switch click). `door-shot-1-fix.md`: the fix for the wrong door, ready to run when the user says.

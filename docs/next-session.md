@@ -4,8 +4,8 @@ Everything here is merged to `main`. What was done from 12 to 23 Dec 2026, in fu
 
 ## Where the film stands
 
-- 82 minutes. 396 clips play (about 36 minutes); the rest are stills (about 46 minutes). `docs/festival-video-clips.md` lists every clip with its timecode.
-- Made in HappyWan so far: the roadside inn's dialogue, the whole raid on the inn and the drive away (39:22 to 41:16, finished 29 Dec 2026), scene 6, Vera at the hotel (50:39 to 51:01 and 54:23 to 55:00), the whole Bad Guy song with Mara's message and the call to her mother (58:38 to 59:50), most of scene 10 (Vera and Jack's first meeting, all video since 26 Dec) and most of scene 1. The other clips are from older models.
+- 82 minutes. 405 clips play (about 37 minutes); the rest are stills (about 45 minutes). `docs/festival-video-clips.md` lists every clip with its timecode.
+- Made in HappyWan so far: the bar where Mara hides (2:06 to 2:41, one take at 480p, 30 Dec 2026), the roadside inn's dialogue, the whole raid on the inn and the drive away (39:22 to 41:16, finished 29 Dec 2026), scene 6, Vera at the hotel (50:39 to 51:01 and 54:23 to 55:00), the whole Bad Guy song with Mara's message and the call to her mother (58:38 to 59:50), most of scene 10 (Vera and Jack's first meeting, all video since 26 Dec) and most of scene 1. The other clips are from older models.
 - **To film every still that's left:** about 1.7 million credits at 720p, or 1.95 million with 15% for remakes. The shots with speech alone: about 1 million. The balance can't be read: ask the user.
 
 ## Open work, in order
@@ -15,10 +15,9 @@ Everything here is merged to `main`. What was done from 12 to 23 Dec 2026, in fu
 
    | What | Credits, about |
    |---|---|
-   | **The bar** (scene 2, 2:06 to 2:42), the whole scene again as one 39 s take (the user, 30 Dec 2026: "best do the whole scene again this time"): run once on 30 Dec at 480p and sent to the user raw; nothing goes in the film before they have watched it. All of it: `takes/plans-and-sketches/bar-mara-hides/whole-scene/` and `plan.md` | 11,816, paid |
    | Scene 27, Vera and Okada. Needs the empty bar by day first | 35,500 at 480p |
    | The newsroom, Vera and Harada (42:31 to 43:34, `nw_b906` to `nw_b924`): four stills among three clips, best remade whole as two takes (about 45 s and 17 s). Kondo's framed photo shows another man in `s53a/468` than in `298` and `299`: use the bar journalist's cast head for it. Needs the empty glass office first | 18,800 at 480p |
-3. **Okada's bar** (same file, "Okada's bar"): scene 2 first: `takes/plans-and-sketches/bar-mara-hides/plan.md` has the shots, the pictures and the rules, with the prompt and the track beside it. Then make the empty bar by day (`small-bar-day`, GPT Image 2.5 Sunburst, from the 3D views V1 and V2), then the 14 mirrored day pictures of scenes 8, 27a and 81 (`takes/greybox-guides/bar-audit.jpg`).
+3. **Okada's bar** (same file, "Okada's bar"): scene 2 is done, one 480p take in the film since 30 Dec 2026 (`takes/plans-and-sketches/bar-mara-hides/plan.md`). Next make the empty bar by day (`small-bar-day`, GPT Image 2.5 Sunburst, from the 3D views V1 and V2), then the 14 mirrored day pictures of scenes 8, 27a and 81 (`takes/greybox-guides/bar-audit.jpg`).
 4. **Scene 1** (same file, "Scene 1 redo"; and the user's idea for a new opening from a helicopter, with a crane down to Mara: "A new opening for scene 1", about 4,250 credits): `b26` to `b33` and `b38` are still old clips and boards, and T6's shots 4 and 5 need their lips fixed.
 5. **Scene 6's last stills:** `nw_b157` (with `~fc2` and `~fc4`), `nw_b173`, `nw_b179`, `nw_b184`, `nw_b185`.
 6. **Empty sets** for the 12 most-talked places: `public/film/img/sets/README.md` lists what exists and what is still to make.
