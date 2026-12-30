@@ -69,13 +69,13 @@ The method is HappyWan's own guide (the `happywan-pe-en` skill; the user: "only 
 5. `creative_run_flow_nodes` with `estimate_only`, then once for real. Poll `creative_get_flow_run_status`; the master is `full_res_url` in `creative_get_generations`.
 
 - **Price:** 480p, the default since 30 Dec 2026, about 303 credits a second: 14 s = 4,242, 45 s = 13,634. 720p costs double. A reference video is billed for its own length as well. Upscaling waits for the end of the film or the user's word: `topaz-video-upscale-v2`, Proteus, factor 2.25, about 90 a second (set both with `creative_update_node` after adding the node).
-- **Length:** 2 to 45 whole seconds. 21 s or less has always finished (8 to 20 minutes) and 35 s has worked. Of the eight takes of 38 s or more, six timed out, and whether those were charged isn't known: plan up to 35 s. Split a longer exchange where one speaker hands over to the other; carry a run without dialogue on with Extend. Where two takes meet, change the framing: the same close-up on both sides makes the face jump.
+- **Length:** 2 to 45 whole seconds. At 480p, 45 s with 16 lines and 14 shots came back whole in 13 minutes (30 Dec 2026): plan a whole scene as one take. At 720p, six of eight takes of 38 s or more timed out: stay under 35 s there. Split a longer exchange where one speaker hands over to the other; carry a run without dialogue on with Extend. Where two takes meet, change the framing: the same close-up on both sides makes the face jump.
 - Cuts land within about 0.1 s of the times asked, unless an action runs long.
 - A blocked prompt isn't charged. "Error from model provider" is. Never run it again to retry.
 
 ## HappyWan Extend, and HappyWan Edit for mistakes
 
-Both bill the source clip as well as the output, default to 1080p (set 720p) and need `estimate_only` first.
+Both bill the source clip as well as the output, default to 1080p (set the take's own) and need `estimate_only` first.
 - **Extend** (`happy-wan-extend-video`), for the second part of a long take: the source goes to `reference_videos`; send only its last 2.5 s or so (2 s is the least), from its last cut. `duration_secs` is the new part. Face, clothes, place and light carry on. It takes no pictures and no track, so it is best without dialogue. It gives 16 frames a second, so motion steps slightly.
 - **Edit** (`happy-wan-edit-video`), for a wrong prop, face, colour or mask, before any remake: cut out only the stretch that's wrong (2 s or more, on its cuts) and wire it to `video`; write `@Video1` as plain text (video parts are refused); the right pictures go to `reference_images`. Name the change first, then everything that stays. About 1,212 credits a second (5 s = 6,009). It can come back 2 frames short, so install it on its own frames, and check it like a new take.
 - **Edit doesn't dry** wet cloth or hair (6,059 credits lost).

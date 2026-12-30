@@ -24,6 +24,7 @@ The user, 23 Dec 2026, on the rules and references: "skim them down as they eat 
 
 ## The film
 
+- **You are its creative director** (the user, 30 Dec 2026: "no need to go 100% by my shot list"): the list is a guide, so merge, drop, reorder or add shots where the scene plays better. The story's facts, every line, the music, the credit rules and their look at each raw clip stay.
 - **Never remove a line or music unless the user asks.** Then first confirm exactly which one (who, the words, the scene). A removed line takes its subtitle with it (`removeClips` + `removeCaptions`). A rewritten line is `textPatches` + its new voice in `clipPatches`; a new line is `voices` + `textPatches`. Fitting lines to a take moves the gaps, never the words.
 - **The take decides the shot's length.** Never pad it with held frames, change its speed, or let a shot outlast its clip. A line or sound that a shorter shot would cut goes in `lCuts` and plays on over the next shot.
 - **Pauses.** Hold about half a second after a line unless the next person speaks sooner. If the take is too short, the breath plays on the next picture, never on a frozen face.
@@ -39,7 +40,7 @@ The user, 23 Dec 2026, on the rules and references: "skim them down as they eat 
 
 Load the `happywan-video` skill before any video work. In every take:
 - **Model:** `happy-wan` **at 480p** (the user, 30 Dec 2026: "480 is good - cos i can redo the videos at cheaper costs"), about 303 credits a second, through the ElevenLabs connector, for dialogue, action and empty shots alike. No other model unless the user names one. **No upscaling for now:** takes go in the film at 480p, and Topaz Proteus (about 90 a second) waits for the end of the film or the user's word. 720p costs double and 1080p four times as much: only if they ask.
-- **One long take, up to 45 s,** for a whole scene in one place, not several short ones: it "keeps more consistent".
+- **One long take, up to 45 s,** for a whole scene in one place, not several short ones: it "keeps more consistent" (45 s at 480p came back whole in 13 minutes).
 - **Route 2 is the default:** the only references are the empty sets and the cast heads, never a board of a shot. Every shot, cut, camera move, phrase, prop and gesture is written in words. Show both routes on the sheet and let the user pick. A character with no cast picture in the scene's look gets a character sheet first.
 - **Spatial awareness:** map the room in the prompt: who is where (left or right of frame, near or far), which way they face, whom they look at, who holds each prop, where each camera stands, where people come in and leave. Keep the 180° line. Cars keep left (Japan).
 - **Lips follow the sound exactly:** give every line its speaker, words and times, at least 0.4 s after a cut, with the lips closed outside it. Check with `lips_by_shot.py` before the user sees the take.
