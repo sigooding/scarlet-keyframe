@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The sound track sent with the bar take (19 s): the journalist's two lines over rain and the room's quiet.
+"""The sound track sent with the bar take (19 s): the journalist's two lines, the car that comes back, and Mara's "They're here."
 
     python3 track.py <out.mp3>
 
@@ -33,12 +33,14 @@ def put(y, at, db=0.):
 rain = read("sfx/loop-window-rain.mp3"); room = read("sfx/amb-room-tone.mp3")
 put(rms(long(room, 1), -38), 0)
 put(rms(band(long(rain, 2), 120, 3200), -34), 0)                       # rain on the windows, from inside
-door = np.interp(t, [0, .25, .5, 1.4, 2.0, 8.0, 8.4, 11.2, 12.6], [0, 0, 1, .7, 0, 0, 1, .7, 0])      # the open door lets it in
+door = np.interp(t, [0, .25, .5, 1.3, 1.9, 11.4, 11.8, 14.0, 15.2], [0, 0, 1, .7, 0, 0, 1, .7, 0])      # the open door lets it in
 put(rms(long(rain, 7), -27) * door, 0)
 put(read("sfx/door-burst-bell.mp3"), 0, -9)                            # 0.4 s: the door is thrown open, its bell
-put(read("sfx/door-open-rain.mp3"), 8.0, -9)                           # 8.2 s: it opens again
-put(loud(read("voice/s2/21-journalist-startled-miss-voss.mp3"), -18), 2.2)                  # Miss Voss?
-put(loud(read("voice/s2/21-journalist-concerned-are-you-okay-where.mp3"), -18), 4.6)        # Are you okay? Where's Sakai?
+put(read("sfx/car-stop-wet.mp3")[:int(3.2 * SR)] * np.interp(np.arange(int(3.2 * SR)) / SR, [0, .3, 2.6, 3.2], [0, 1, 1, 0]), 5.7, -12)   # 5.8 to 8.3 s: the car comes back and stops outside
+put(read("sfx/door-open-rain.mp3"), 11.3, -9)                          # 11.5 s: the street door opens again
+put(loud(read("voice/s2/21-journalist-startled-miss-voss.mp3"), -18), 1.9)                  # Miss Voss?  2.05 to 2.8
+put(loud(read("voice/s2/21-journalist-concerned-are-you-okay-where.mp3"), -18), 3.65)       # Are you okay? 3.75 to 4.55  Where's Sakai? 5.0 to 5.85
+put(loud(read("voice/s2/22-mara-whispering-they-re-here.mp3"), -20), 8.8)                   # They're here. 9.1 to 9.95
 f = int(.05 * SR); mix[:f] *= np.linspace(0, 1, f); mix[-f:] *= np.linspace(1, 0, f)
 mix *= min(1, .89 / np.abs(mix).max())
 subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "libmp3lame", "-b:a", "192k", sys.argv[1]], input=mix.astype(np.float32).tobytes(), check=True)

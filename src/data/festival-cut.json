@@ -4509,13 +4509,13 @@
   "nw_b190": "/film/video/festival/lipsync-ishida-listening-the-photograph.mp4",
   "nw_b114": "/film/video/festival/lipsync-youngofficer-whispers-on-the-phone.mp4",
   "nw_song_service_15:nw_song_b15": "/film/video/festival/lipsync-jack-listening-grieving.mp4",
-  "nw_b876": "/film/video/festival/lipsync-jack-and-vera-pink-water.mp4",
-  "nw_b884": "/film/video/festival/lipsync-jack-and-vera-on-the-floor.mp4",
-  "nw_b893": "/film/video/festival/lipsync-vera-jack-what.mp4",
-  "nw_b894": "/film/video/festival/lipsync-jack-careful-steady.mp4",
-  "nw_b887": "/film/video/festival/lipsync-jack-listening-eyes-to-the-phone.mp4",
-  "nw_b891": "/film/video/festival/lipsync-vera-listening-glances-back.mp4",
-  "nw_b883": "/film/video/festival/alive-s53-she-wrings-the-cloth.mp4",
+  "nw_b876": "/film/video/festival/lipsync-jack-and-vera-the-bathroom-1.mp4",
+  "nw_b884": "/film/video/festival/lipsync-jack-and-vera-the-bathroom-3.mp4",
+  "nw_b893": "/film/video/festival/lipsync-jack-and-vera-the-bathroom-9.mp4",
+  "nw_b894": "/film/video/festival/lipsync-jack-and-vera-the-bathroom-10.mp4",
+  "nw_b887": "/film/video/festival/lipsync-jack-and-vera-the-bathroom-4.mp4",
+  "nw_b891": "/film/video/festival/lipsync-jack-and-vera-the-bathroom-7.mp4",
+  "nw_b883": "/film/video/festival/lipsync-jack-and-vera-the-bathroom-2.mp4",
   "nw_b1106": "/film/video/festival/lipsync-kaneko-come-back-with-your-sister.mp4",
   "nw_b1714": "/film/video/festival/lipsync-jack-no.mp4",
   "nw_b1716": "/film/video/festival/lipsync-jack-tells-her.mp4",
@@ -4713,7 +4713,10 @@
   "nw_b856": "/film/video/festival/raid-the-drive-away-1.mp4",
   "nw_b859": "/film/video/festival/raid-the-drive-away-2.mp4",
   "nw_b872": "/film/video/festival/lipsync-vera-oh-my-god-1.mp4",
-  "nw_b875": "/film/video/festival/lipsync-vera-oh-my-god-2.mp4"
+  "nw_b875": "/film/video/festival/lipsync-vera-oh-my-god-2.mp4",
+  "nw_b892": "/film/video/festival/lipsync-jack-and-vera-the-bathroom-8.mp4",
+  "nw_b866": "/film/video/festival/alive-s51-the-model-1.mp4",
+  "nw_b871": "/film/video/festival/alive-s51-the-model-2.mp4"
  },
  "sfx": [
   {
@@ -5503,6 +5506,42 @@
    "fadeInMs": 0,
    "fadeOutMs": 0,
    "loop": false
+  },
+  {
+   "id": "fc_sfx_70",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/s51-the-model.mp3",
+   "anchorId": "nw_b866",
+   "gain": 1,
+   "fileMs": 8088,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
+  },
+  {
+   "id": "fc_sfx_71",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/s53-the-bathroom.mp3",
+   "anchorId": "nw_b876",
+   "gain": 1,
+   "fileMs": 45072,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
+  },
+  {
+   "id": "fc_sfx_72",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/s53-the-light-goes-out.mp3",
+   "anchorId": "nw_b899",
+   "gain": 1,
+   "fileMs": 7824,
+   "offsetMs": 13333.3,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
   }
  ],
  "ambience": [
@@ -5590,7 +5629,9 @@
   "ac_sfx_428",
   "ac_amb_818",
   "ac_sfx_441",
-  "ac_amb_820"
+  "ac_amb_820",
+  "ac_sfx_447",
+  "ac_amb_821"
  ],
  "clipPatches": {
   "ac_sfx_562": {
@@ -6110,6 +6151,72 @@
    "durationMs": 970,
    "offsetMs": 3120,
    "gain": 0.676
+  },
+  "ac_vox_443": {
+   "src": "/film/voice/s53/221-vera-who-did-this-take.mp3",
+   "durationMs": 820,
+   "offsetMs": 2520,
+   "gain": 1
+  },
+  "ac_vox_444": {
+   "src": "/film/voice/s53/221-jack-i-don-t-know-take.mp3",
+   "durationMs": 1080,
+   "offsetMs": 4970,
+   "gain": 0.501
+  },
+  "ac_vox_445": {
+   "src": "/film/voice/s53/221-vera-you-don-t-know-take.mp3",
+   "durationMs": 880,
+   "offsetMs": 6520,
+   "gain": 0.716
+  },
+  "ac_vox_446": {
+   "src": "/film/voice/s53/221-jack-two-that-i-saw-masks-they-take.mp3",
+   "durationMs": 4410,
+   "offsetMs": 8150,
+   "gain": 0.832
+  },
+  "ac_vox_448": {
+   "src": "/film/voice/s53/221-vera-you-told-me-it-was-just-take.mp3",
+   "durationMs": 1670,
+   "offsetMs": 1630,
+   "gain": 1.189
+  },
+  "ac_vox_449": {
+   "src": "/film/voice/s53/221-jack-it-was-just-an-inn-take.mp3",
+   "durationMs": 1140,
+   "offsetMs": 3530,
+   "gain": 0.733
+  },
+  "ac_vox_450": {
+   "src": "/film/voice/s53/221-vera-what-take.mp3",
+   "durationMs": 880,
+   "offsetMs": 2192,
+   "gain": 0.432
+  },
+  "ac_vox_451": {
+   "src": "/film/voice/s53/221-vera-jack-what-take.mp3",
+   "durationMs": 1567,
+   "offsetMs": 0,
+   "gain": 0.841
+  },
+  "ac_vox_452": {
+   "src": "/film/voice/s53/221-jack-nothing-i-m-sorry-nothing-take.mp3",
+   "durationMs": 3650,
+   "offsetMs": 183,
+   "gain": 0.452
+  },
+  "ac_vox_453": {
+   "src": "/film/voice/s53/275-vera-don-t-go-anywhere-else-without-take.mp3",
+   "durationMs": 2050,
+   "offsetMs": 2892,
+   "gain": 1.161
+  },
+  "ac_vox_454": {
+   "src": "/film/voice/s53/275-jack-i-won-t-take.mp3",
+   "durationMs": 720,
+   "offsetMs": 5322,
+   "gain": 1.047
   }
  },
  "voiceGainDb": {
@@ -7039,28 +7146,6 @@
    ]
   },
   {
-   "beatId": "nw_b888",
-   "cuts": [
-    {
-     "from": 40,
-     "to": 93,
-     "picture": "video:/film/video/festival/lipsync-vera-wrings-the-cloth.mp4",
-     "text": "Vera: lip sync"
-    }
-   ]
-  },
-  {
-   "beatId": "nw_b899",
-   "cuts": [
-    {
-     "from": 0,
-     "to": 178,
-     "picture": "video:/film/video/festival/lipsync-jack-and-vera-before-the-kiss.mp4",
-     "text": "Vera and Jack: lip sync"
-    }
-   ]
-  },
-  {
    "beatId": "nw_b1352",
    "cuts": [
     {
@@ -7334,6 +7419,46 @@
      "to": 234,
      "picture": "/film/img/festival/cutaways/mara-gives-the-letter-back.jpg",
      "text": "Mara slides the letter back across the sack to him."
+    }
+   ]
+  },
+  {
+   "beatId": "nw_b888",
+   "cuts": [
+    {
+     "from": 0,
+     "to": 30,
+     "picture": "video:/film/video/festival/lipsync-jack-and-vera-the-bathroom-5.mp4",
+     "text": "where it has sat all night in case Mara calls. He stops."
+    },
+    {
+     "from": 30,
+     "to": 78,
+     "picture": "video:/film/video/festival/lipsync-jack-and-vera-the-bathroom-6.mp4",
+     "text": "Vera: \"What is it?\""
+    }
+   ]
+  },
+  {
+   "beatId": "nw_b899",
+   "cuts": [
+    {
+     "from": 0,
+     "to": 259,
+     "picture": "video:/film/video/festival/lipsync-jack-and-vera-the-bathroom-11.mp4",
+     "text": "And then, without either of them deciding, she kisses him. Or he kisses her. It doesn't matter which."
+    },
+    {
+     "from": 259,
+     "to": 320,
+     "picture": "video:/film/video/festival/lipsync-jack-and-vera-the-bathroom-12.mp4",
+     "text": "The kiss over, he lays the phone face down."
+    },
+    {
+     "from": 320,
+     "to": 507,
+     "picture": "video:/film/video/festival/alive-s53-the-light-goes-out-1.mp4",
+     "text": "Outside, rain. Vera's window goes dark. He stays."
     }
    ]
   }
@@ -8148,19 +8273,6 @@
     }
    ]
   },
-  "/film/video/festival/lipsync-jack-and-vera-before-the-kiss.mp4": {
-   "shot": "nw_b899",
-   "lines": [
-    {
-     "voice": "/film/voice/s53/275-vera-don-t-go-anywhere-else-without.mp3",
-     "atMs": 2383
-    },
-    {
-     "voice": "/film/voice/s53/275-jack-i-won-t.mp3",
-     "atMs": 5458
-    }
-   ]
-  },
   "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-1.mp4": {
    "shot": "nw_b773",
    "lines": [
@@ -8235,40 +8347,6 @@
     }
    ]
   },
-  "/film/video/festival/lipsync-jack-and-vera-on-the-floor.mp4": {
-   "shot": "nw_b884",
-   "lines": [
-    {
-     "voice": "/film/voice/s53/221-vera-you-told-me-it-was-just.mp3",
-     "atMs": 1258
-    },
-    {
-     "voice": "/film/voice/s53/221-jack-it-was-just-an-inn.mp3",
-     "atMs": 4000
-    }
-   ]
-  },
-  "/film/video/festival/lipsync-jack-and-vera-pink-water.mp4": {
-   "shot": "nw_b876",
-   "lines": [
-    {
-     "voice": "/film/voice/s53/221-vera-who-did-this.mp3",
-     "atMs": 3250
-    },
-    {
-     "voice": "/film/voice/s53/221-jack-i-don-t-know.mp3",
-     "atMs": 5000
-    },
-    {
-     "voice": "/film/voice/s53/221-vera-you-don-t-know.mp3",
-     "atMs": 7458
-    },
-    {
-     "voice": "/film/voice/s53/221-jack-two-that-i-saw-masks-they.mp3",
-     "atMs": 8958
-    }
-   ]
-  },
   "/film/video/festival/lipsync-jack-and-vera-she-sounds-like-she-was-right.mp4": {
    "shot": "nw_b644~fc1",
    "lines": [
@@ -8304,6 +8382,109 @@
     {
      "voice": "/film/voice/s14a/343-vera-flatly-yes.mp3",
      "atMs": 9292
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-vera-the-bathroom-1.mp4": {
+   "shot": "nw_b876",
+   "lines": [
+    {
+     "voice": "/film/voice/s53/221-vera-who-did-this-take.mp3",
+     "atMs": 2520
+    },
+    {
+     "voice": "/film/voice/s53/221-jack-i-don-t-know-take.mp3",
+     "atMs": 4970
+    },
+    {
+     "voice": "/film/voice/s53/221-vera-you-don-t-know-take.mp3",
+     "atMs": 6520
+    },
+    {
+     "voice": "/film/voice/s53/221-jack-two-that-i-saw-masks-they-take.mp3",
+     "atMs": 8150
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-vera-the-bathroom-10.mp4": {
+   "shot": "nw_b894",
+   "lines": [
+    {
+     "voice": "/film/voice/s53/221-jack-nothing-i-m-sorry-nothing-take.mp3",
+     "atMs": 183
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-vera-the-bathroom-11.mp4": {
+   "shot": "nw_b899",
+   "lines": [
+    {
+     "voice": "/film/voice/s53/275-vera-don-t-go-anywhere-else-without-take.mp3",
+     "atMs": 2892
+    },
+    {
+     "voice": "/film/voice/s53/275-jack-i-won-t-take.mp3",
+     "atMs": 5322
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-vera-the-bathroom-12.mp4": {
+   "shot": "nw_b899~fc1",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-jack-and-vera-the-bathroom-2.mp4": {
+   "shot": "nw_b883",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-jack-and-vera-the-bathroom-3.mp4": {
+   "shot": "nw_b884",
+   "lines": [
+    {
+     "voice": "/film/voice/s53/221-vera-you-told-me-it-was-just-take.mp3",
+     "atMs": 1630
+    },
+    {
+     "voice": "/film/voice/s53/221-jack-it-was-just-an-inn-take.mp3",
+     "atMs": 3530
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-vera-the-bathroom-4.mp4": {
+   "shot": "nw_b887",
+   "lines": [
+    {
+     "voice": "/film/voice/s53/221-jack-it-was-just-an-inn-take.mp3",
+     "atMs": -970
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-vera-the-bathroom-5.mp4": {
+   "shot": "nw_b888",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-jack-and-vera-the-bathroom-6.mp4": {
+   "shot": "nw_b888~fc1",
+   "lines": [
+    {
+     "voice": "/film/voice/s53/221-vera-what-take.mp3",
+     "atMs": 942
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-jack-and-vera-the-bathroom-7.mp4": {
+   "shot": "nw_b891",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-jack-and-vera-the-bathroom-8.mp4": {
+   "shot": "nw_b892",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-jack-and-vera-the-bathroom-9.mp4": {
+   "shot": "nw_b893",
+   "lines": [
+    {
+     "voice": "/film/voice/s53/221-vera-jack-what-take.mp3",
+     "atMs": 0
     }
    ]
   },
@@ -8371,15 +8552,6 @@
     {
      "voice": "/film/voice/s25/258-jack-because-nobody-knows-where-you-are.mp3",
      "atMs": 0
-    }
-   ]
-  },
-  "/film/video/festival/lipsync-jack-careful-steady.mp4": {
-   "shot": "nw_b894",
-   "lines": [
-    {
-     "voice": "/film/voice/s53/221-jack-nothing-i-m-sorry-nothing.mp3",
-     "atMs": 2250
     }
    ]
   },
@@ -8466,10 +8638,6 @@
      "atMs": 8
     }
    ]
-  },
-  "/film/video/festival/lipsync-jack-listening-eyes-to-the-phone.mp4": {
-   "shot": "nw_b887",
-   "lines": []
   },
   "/film/video/festival/lipsync-jack-listening-grieving.mp4": {
    "shot": "nw_song_service_15:nw_song_b15",
@@ -9719,15 +9887,6 @@
     }
    ]
   },
-  "/film/video/festival/lipsync-vera-jack-what.mp4": {
-   "shot": "nw_b893",
-   "lines": [
-    {
-     "voice": "/film/voice/s53/221-vera-jack-what.mp3",
-     "atMs": -200
-    }
-   ]
-  },
   "/film/video/festival/lipsync-vera-liar-it-was-mine.mp4": {
    "shot": "nw_b1632~fc1",
    "lines": [
@@ -9736,10 +9895,6 @@
      "atMs": 0
     }
    ]
-  },
-  "/film/video/festival/lipsync-vera-listening-glances-back.mp4": {
-   "shot": "nw_b891",
-   "lines": []
   },
   "/film/video/festival/lipsync-vera-listening-watches-the-officer.mp4": {
    "shot": "nw_b117",
@@ -9874,15 +10029,6 @@
     {
      "voice": "/film/voice/s4/39-vera-pleading-just-call-me-you-don.mp3",
      "atMs": 3917
-    }
-   ]
-  },
-  "/film/video/festival/lipsync-vera-wrings-the-cloth.mp4": {
-   "shot": "nw_b888~fc1",
-   "lines": [
-    {
-     "voice": "/film/voice/s53/221-vera-what.mp3",
-     "atMs": 375
     }
    ]
   },
@@ -11343,6 +11489,107 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b876": {
+   "captions": [
+    {
+     "text": "Who did this?",
+     "inFrame": 60,
+     "outFrame": 108,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "I don't know.",
+     "inFrame": 119,
+     "outFrame": 154,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "You don't know?",
+     "inFrame": 156,
+     "outFrame": 192,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "Two that I saw. Masks. They didn't introduce themselves.",
+     "inFrame": 195,
+     "outFrame": 318,
+     "speaker": "JACK",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b884": {
+   "captions": [
+    {
+     "text": "You told me it was just an inn.",
+     "inFrame": 39,
+     "outFrame": 83,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "It was just an inn.",
+     "inFrame": 85,
+     "outFrame": 126,
+     "speaker": "JACK",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b888": {
+   "captions": [
+    {
+     "text": "What is it?",
+     "inFrame": 52,
+     "outFrame": 90,
+     "speaker": "VERA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b893": {
+   "captions": [
+    {
+     "text": "Jack. What!",
+     "inFrame": 0,
+     "outFrame": 38,
+     "speaker": "VERA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b894": {
+   "captions": [
+    {
+     "text": "Nothing. I'm sorry. Nothing.",
+     "inFrame": 4,
+     "outFrame": 101,
+     "speaker": "JACK",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b899": {
+   "captions": [
+    {
+     "text": "Don't go anywhere else without telling me.",
+     "inFrame": 69,
+     "outFrame": 125,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "I won't.",
+     "inFrame": 128,
+     "outFrame": 164,
+     "speaker": "JACK",
+     "isNarration": false
+    }
+   ]
   }
  },
  "sceneTitles": {
@@ -11504,14 +11751,27 @@
   "nw_b856": 128,
   "nw_b859": 161,
   "nw_b872": 102,
-  "nw_b875": 67
+  "nw_b875": 67,
+  "nw_b876": 302,
+  "nw_b883": 40,
+  "nw_b884": 108,
+  "nw_b887": 35,
+  "nw_b888": 78,
+  "nw_b891": 49,
+  "nw_b892": 8,
+  "nw_b893": 38,
+  "nw_b894": 103,
+  "nw_b899": 507,
+  "nw_b866": 68,
+  "nw_b871": 125
  },
  "lCuts": [
   "ac_vox_133",
   "ac_vox_415",
   "ac_vox_435",
   "ac_vox_55",
-  "ac_vox_656"
+  "ac_vox_656",
+  "ac_vox_449"
  ],
  "clipShotFrames": {
   "nw_b10": 4,
@@ -11795,17 +12055,23 @@
   "nw_b856": 128,
   "nw_b859": 161,
   "nw_b865": 95,
+  "nw_b866": 68,
+  "nw_b871": 125,
   "nw_b872": 102,
   "nw_b875": 67,
-  "nw_b876": 352,
-  "nw_b883": 61,
-  "nw_b884": 150,
-  "nw_b887": 68,
-  "nw_b888~fc1": 53,
-  "nw_b891": 63,
-  "nw_b893": 50,
-  "nw_b894": 228,
-  "nw_b899": 178,
+  "nw_b876": 302,
+  "nw_b883": 40,
+  "nw_b884": 108,
+  "nw_b887": 35,
+  "nw_b888": 30,
+  "nw_b888~fc1": 48,
+  "nw_b891": 49,
+  "nw_b892": 8,
+  "nw_b893": 38,
+  "nw_b894": 103,
+  "nw_b899": 259,
+  "nw_b899~fc1": 61,
+  "nw_b899~fc2": 187,
   "nw_b9": 111,
   "nw_b90": 64,
   "nw_b91": 242,

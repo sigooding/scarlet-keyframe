@@ -1,5 +1,24 @@
 # Mara in the bar (scene 2, 2:12 to 2:32)
 
+**Second version, 30 Dec 2026: run (5,756 credits at 480p).** The user: "mara in bar she needs reason to hide? as its confusing", "maybe she sees the car coming back around and tells the reporter there here". So the black car of scene 1 comes back: its headlights slide over the wet windows, she looks out, sees it stop, whispers **"They're here."** and hides *before* the street door opens. `prompt.txt` and `track.mp3` (`track.py`) are this version; `first-version/` holds the one below, never run.
+
+| | Time | What happens |
+|---|---|---|
+| 1 | 0 to 1.6 | She runs in from the rain, the key in her fist |
+| 2 | 1.6 to 3.3 | "Miss Voss?" 2.05 to 2.8 |
+| 3 | 3.3 to 6.7 | "Are you okay?" 3.75 to 4.55, "Where's Sakai?" 5.0 to 5.85; headlights on the windows from 5.9, she turns to them |
+| 4 | 6.7 to 8.4 | Through the wet window: the black car comes from the right along the kerb and stops at 7.6 |
+| 5 | 8.4 to 10.5 | Her face, then "They're here." 9.1 to 9.9; she drops out bottom right at 10.0; the street door is still shut |
+| 6 | 10.5 to 12.3 | Behind the counter, into the gap between crates and ice bin; the door opens (heard) at 11.5 |
+| 7 | 12.3 to 15.5 | From the floor: his brown shoes, the two men up the aisle, stopping at 14.5 |
+| 8 | 15.5 to 19 | Her face in the dark: shots off screen at 16.6 and 17.6, hand over her mouth at 18.0 |
+
+Her line is new: `public/film/voice/s2/22-mara-whispering-they-re-here.mp3` (her own voice, `2NE3noNVoL0UyxXHLs7w`, `eleven_v4`, 19 credits). In the film it goes in `voices` + a caption (`textPatches`). "Shitsurei shimasu." plays over the start of shot 7.
+
+**Installing it, once the user has watched it:** shots 1 to 6 over `nw_b53`, `nw_b53~fc1`, `nw_b55` and `nw_b57`; shots 7 and 8 over `nw_b59`, `nw_b60` and `nw_b61`; then `b63-navy-sleeve.mp4` on `nw_b63`, never without the take. Her line's voice and caption go in at the same time. The lines, "Second position done." and "Shitsurei shimasu." stay.
+
+## The first version (29 Dec, not run)
+
 Planned 29 Dec 2026 without credits; the sheet is `sheet.jpg` (`sheet.sh` draws it). **The user picked all of it.** The prompt (`prompt.txt`, a picture or the track where it has `[[name]]`) and the track (`track.mp3`, made by `track.py`) are wired in the ElevenLabs flow "Bar: Mara hides (scene 2)", node "Bar take 19 s". The run was refused: the account was out of credits, and nothing was charged. After a top-up, run that node **once**.
 
 | Version | Shots | Length | Credits, about |

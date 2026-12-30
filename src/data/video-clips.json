@@ -221,11 +221,23 @@
   "frames": 138,
   "lastMoving": 137
  },
- "/film/video/festival/alive-s53-she-wrings-the-cloth.mp4": {
-  "bytes": 1171343,
+ "/film/video/festival/alive-s51-the-model-1.mp4": {
+  "bytes": 1338942,
   "fps": 24,
-  "frames": 73,
-  "lastMoving": 72
+  "frames": 80,
+  "lastMoving": 79
+ },
+ "/film/video/festival/alive-s51-the-model-2.mp4": {
+  "bytes": 1897043,
+  "fps": 24,
+  "frames": 125,
+  "lastMoving": 124
+ },
+ "/film/video/festival/alive-s53-the-light-goes-out-1.mp4": {
+  "bytes": 2287045,
+  "fps": 24,
+  "frames": 190,
+  "lastMoving": 185
  },
  "/film/video/festival/alive-s61-under-the-expressway.mp4": {
   "bytes": 2153720,
@@ -1013,12 +1025,6 @@
   "frames": 286,
   "lastMoving": 285
  },
- "/film/video/festival/lipsync-jack-and-vera-before-the-kiss.mp4": {
-  "bytes": 4907113,
-  "fps": 24,
-  "frames": 190,
-  "lastMoving": 174
- },
  "/film/video/festival/lipsync-jack-and-vera-come-back-safe-anyway-1.mp4": {
   "bytes": 2049022,
   "fps": 24,
@@ -1067,18 +1073,6 @@
   "frames": 215,
   "lastMoving": 202
  },
- "/film/video/festival/lipsync-jack-and-vera-on-the-floor.mp4": {
-  "bytes": 4292372,
-  "fps": 24,
-  "frames": 162,
-  "lastMoving": 146
- },
- "/film/video/festival/lipsync-jack-and-vera-pink-water.mp4": {
-  "bytes": 8872723,
-  "fps": 24,
-  "frames": 364,
-  "lastMoving": 348
- },
  "/film/video/festival/lipsync-jack-and-vera-she-sounds-like-she-was-right.mp4": {
   "bytes": 3884890,
   "fps": 24,
@@ -1090,6 +1084,78 @@
   "fps": 24,
   "frames": 294,
   "lastMoving": 288
+ },
+ "/film/video/festival/lipsync-jack-and-vera-the-bathroom-1.mp4": {
+  "bytes": 3958812,
+  "fps": 24,
+  "frames": 314,
+  "lastMoving": 313
+ },
+ "/film/video/festival/lipsync-jack-and-vera-the-bathroom-10.mp4": {
+  "bytes": 1710749,
+  "fps": 24,
+  "frames": 115,
+  "lastMoving": 114
+ },
+ "/film/video/festival/lipsync-jack-and-vera-the-bathroom-11.mp4": {
+  "bytes": 4436087,
+  "fps": 24,
+  "frames": 271,
+  "lastMoving": 270
+ },
+ "/film/video/festival/lipsync-jack-and-vera-the-bathroom-12.mp4": {
+  "bytes": 1131894,
+  "fps": 24,
+  "frames": 61,
+  "lastMoving": 60
+ },
+ "/film/video/festival/lipsync-jack-and-vera-the-bathroom-2.mp4": {
+  "bytes": 988990,
+  "fps": 24,
+  "frames": 52,
+  "lastMoving": 51
+ },
+ "/film/video/festival/lipsync-jack-and-vera-the-bathroom-3.mp4": {
+  "bytes": 1509434,
+  "fps": 24,
+  "frames": 120,
+  "lastMoving": 119
+ },
+ "/film/video/festival/lipsync-jack-and-vera-the-bathroom-4.mp4": {
+  "bytes": 661501,
+  "fps": 24,
+  "frames": 47,
+  "lastMoving": 46
+ },
+ "/film/video/festival/lipsync-jack-and-vera-the-bathroom-5.mp4": {
+  "bytes": 477497,
+  "fps": 24,
+  "frames": 42,
+  "lastMoving": 41
+ },
+ "/film/video/festival/lipsync-jack-and-vera-the-bathroom-6.mp4": {
+  "bytes": 848447,
+  "fps": 24,
+  "frames": 60,
+  "lastMoving": 59
+ },
+ "/film/video/festival/lipsync-jack-and-vera-the-bathroom-7.mp4": {
+  "bytes": 815847,
+  "fps": 24,
+  "frames": 61,
+  "lastMoving": 60
+ },
+ "/film/video/festival/lipsync-jack-and-vera-the-bathroom-8.mp4": {
+  "bytes": 298559,
+  "fps": 24,
+  "frames": 20,
+  "lastMoving": 19
+ },
+ "/film/video/festival/lipsync-jack-and-vera-the-bathroom-9.mp4": {
+  "bytes": 819026,
+  "fps": 24,
+  "frames": 50,
+  "lastMoving": 49
  },
  "/film/video/festival/lipsync-jack-answers.mp4": {
   "bytes": 764320,
@@ -1132,12 +1198,6 @@
   "fps": 25,
   "frames": 57,
   "lastMoving": 56
- },
- "/film/video/festival/lipsync-jack-careful-steady.mp4": {
-  "bytes": 6526116,
-  "fps": 24,
-  "frames": 240,
-  "lastMoving": 225
  },
  "/film/video/festival/lipsync-jack-i-promised-her.mp4": {
   "bytes": 7503591,
@@ -1204,12 +1264,6 @@
   "fps": 25,
   "frames": 53,
   "lastMoving": 50
- },
- "/film/video/festival/lipsync-jack-listening-eyes-to-the-phone.mp4": {
-  "bytes": 897330,
-  "fps": 24,
-  "frames": 80,
-  "lastMoving": 64
  },
  "/film/video/festival/lipsync-jack-listening-grieving.mp4": {
   "bytes": 3542628,
@@ -1961,23 +2015,11 @@
   "frames": 118,
   "lastMoving": 107
  },
- "/film/video/festival/lipsync-vera-jack-what.mp4": {
-  "bytes": 1478952,
-  "fps": 24,
-  "frames": 62,
-  "lastMoving": 46
- },
  "/film/video/festival/lipsync-vera-liar-it-was-mine.mp4": {
   "bytes": 1497860,
   "fps": 25,
   "frames": 93,
   "lastMoving": 92
- },
- "/film/video/festival/lipsync-vera-listening-glances-back.mp4": {
-  "bytes": 1274712,
-  "fps": 24,
-  "frames": 75,
-  "lastMoving": 59
  },
  "/film/video/festival/lipsync-vera-listening-watches-the-officer.mp4": {
   "bytes": 1398992,
@@ -2080,12 +2122,6 @@
   "fps": 24,
   "frames": 264,
   "lastMoving": 263
- },
- "/film/video/festival/lipsync-vera-wrings-the-cloth.mp4": {
-  "bytes": 1334223,
-  "fps": 24,
-  "frames": 65,
-  "lastMoving": 49
  },
  "/film/video/festival/lipsync-youngofficer-whispers-on-the-phone.mp4": {
   "bytes": 3219907,
