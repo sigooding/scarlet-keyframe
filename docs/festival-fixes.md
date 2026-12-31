@@ -129,12 +129,10 @@ The user: "mara hides behind bar by the crates. because okada says he found clip
 
 The 14 mirrored day pictures (scenes 8, 27a and 81) are listed in `takes/greybox-guides/bar-audit.jpg`.
 
-## A new opening for scene 1 (the user's idea, 30 Dec 2026: for later)
+## A new opening for scene 1 (the user's idea; the take is made, 31 Dec 2026)
 
-"use crane camera technique somewhere maybe before at beginning of street scene could start helicopter view of city and a crane shot to mara? just some ideas to be a bit more creative. but must match the overall look and feel".
-- **The shot:** one take of about 12 s, about 3,640 credits at 480p, in place of `nw_b6` (4 s: the lane from above, still). From a helicopter, slowly forward over Tokyo's wet roofs at night; the camera sinks to the view that opens the film now, over the crossing and up the dark lane (`aerial.jpg`); then it cranes down to the corner by the vending machine as Mara comes along the crossing street from the right, small, then at her height. After it `nw_b8` (the machine's light, up to the lit window) and `nw_b9` (she comes round that corner, seen from inside the lane) play as they are.
-- **It must match:** a dark blue night, small amber and white lights, heavy rain on asphalt; no big neon signs, no blue haze over the city. The same lane, coat and red bird clip.
-- **Pictures:** `sets/backstreet-kanda-night/` (`aerial.jpg`, `north.jpg`, `south.jpg`), `cast/nw_mara/coat-head.jpg`, `props/red-bird-clip.jpg`. The city from the air has no picture yet: make one first (Nano Banana 3, about 610 at 2K) in the lane's colours.
+"use crane camera technique somewhere maybe before at beginning of street scene could start helicopter view of city and a crane shot to mara? just some ideas to be a bit more creative. but must match the overall look and feel", then "Make the crane opening".
+- **The take:** `takes/plans-and-sketches/opening-crane/opening-480p.mp4` (13 s, 480p, 4,244 credits with its city picture), right first time. It waits for the user's yes. What it shows, and every step for putting it in over `nw_b6`, are in `plan.md` there.
 - **The song** keeps its place against the shooting (below), so the city plays over rain alone, and the first hit comes 1.4 s after this shot, on the vending machine's light, as it does now.
 - The new take of the bar has the first two crane moves: down to the journalist at its start, up over the counter at its end.
 
