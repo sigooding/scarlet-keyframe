@@ -318,6 +318,19 @@
     "prompt": "Nano Banana 3, made 13 Dec 2026 as the picture map of the lane for HappyWan: a high angle from a third-floor window on the east side down the whole empty lane. The road and crossing along the bottom, the barbershop (blue awning, pole, scooter, yellow crates) on the left near the road, the vending machine on the right-hand corner, the bar's amber glow at the far end. Rain, wet street."
   },
   {
+    "file": "backstreet-kanda-night/city.jpg",
+    "place": "backstreet-kanda-night",
+    "slugline": "EXT. KANDA FROM THE AIR - NIGHT",
+    "view": "from the air, looking north",
+    "scenes": [
+      "nw_s1"
+    ],
+    "sources": [
+      "public/film/img/sets/backstreet-kanda-night/aerial.jpg"
+    ],
+    "prompt": "Nano Banana 3, 1K, thinking high, 305 credits, made 30 Dec 2026 for the film's new opening; the words are in takes/plans-and-sketches/opening-crane/city-prompt.txt. The old quarter's wet roofs at night. Scene 1's lane runs away in the lower centre, with the crossing, the vending machine's small white light on its right-hand corner and the bar's amber door at the far end. Behind it the elevated railway with a lit train; beyond that, right of the centre, Kurose's dark glass tower. As dark as the film's own street shots (mean brightness 32; theirs are 31 to 41)."
+  },
+  {
     "file": "backstreet-kanda-night/plan.jpg",
     "place": "backstreet-kanda-night",
     "slugline": "EXT. BACKSTREET, KANDA - NIGHT",

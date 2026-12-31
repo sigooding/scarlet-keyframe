@@ -107,7 +107,8 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   the cameras, one per shot; `GB.animCams()` lists them. Later, a frame per shot can go to image generation as
   the composition for its board.
 - Camera setups (`SHOTS`): `anim` (the animatic), `t6` (the T6 guide, 432 frames), `plan6` (its labelled plan), `cu` (close-up b24–b25, the guide), `plan` (top-down,
-  labelled), and `oblique` (3D view with his eyeline to her). In the plan and oblique
+  labelled), `crane` (173 frames: from 11 m over the crossing down to Mara on the pavement east of the vending machine, for the new
+  opening, 30 Dec 2026; the machine faces the road there) and `oblique` (3D view with his eyeline to her). In the plan and oblique
   views, buildings are cut down to 2.3 m so the lane shows.
 - `bar.js` + `bar.html`: **Okada's small bar, Kanda** (scenes 2, 8, 27a, 64, 81). One room 3.7 x 8 m with
   the street door south, the counter and bottle wall west, the rain windows east, and at the north end the lifting
