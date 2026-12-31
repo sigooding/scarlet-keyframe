@@ -4424,7 +4424,7 @@
   "nw_b355": "/film/video/festival/lipsync-vera-a-story-i-used-to-tell-her.mp4",
   "nw_b659": "/film/video/festival/train-loop-alive.mp4",
   "nw_b6": "/film/video/festival/s1-over-the-city-down-to-mara.mp4",
-  "nw_b26": "/film/video/festival/alive-s1-sedan-headlights.mp4",
+  "nw_b26": "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-1.mp4",
   "nw_b73": "/film/video/festival/alive-s3-laundry-rain.mp4",
   "nw_b74": "/film/video/festival/alive-s3-elevated-line.mp4",
   "nw_b102": "/film/video/festival/alive-s5-flickering-tube.mp4",
@@ -4451,7 +4451,7 @@
   "nw_b1096": "/film/video/festival/alive-s67-steam-street.mp4",
   "nw_b8": "/film/video/festival/lipsync-mara-opening-not-tonight-2.mp4",
   "nw_b15": "/film/video/festival/s1-scrap-watch-doorway-3.mp4",
-  "nw_b1724": "/film/video/festival/s1-the-key-she-runs-2.mp4",
+  "nw_b1724": "/film/video/festival/s1-the-puddle.mp4",
   "nw_b48": "/film/video/festival/s1-the-key-she-runs-4.mp4",
   "nw_b67": "/film/video/festival/lipsync-journalist-and-mara-theyre-here-11.mp4",
   "nw_b75": "/film/video/festival/alive-s3-lit-window.mp4",
@@ -4495,7 +4495,7 @@
   "nw_b9": "/film/video/festival/lipsync-mara-opening-not-tonight-3.mp4",
   "nw_b18": "/film/video/festival/s1-scrap-watch-doorway-5.mp4",
   "nw_b20": "/film/video/festival/s1-the-old-man-refuses-1.mp4",
-  "nw_b31": "/film/video/festival/lipsync-oldman-after-twenty-years.mp4",
+  "nw_b31": "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-5.mp4",
   "nw_b55": "/film/video/festival/lipsync-journalist-and-mara-theyre-here-4.mp4",
   "nw_b49": "/film/video/festival/lipsync-journalist-and-mara-theyre-here-1.mp4",
   "nw_b57": "/film/video/festival/lipsync-journalist-and-mara-theyre-here-5.mp4",
@@ -4594,8 +4594,8 @@
   "nw_b13": "/film/video/festival/s1-scrap-watch-doorway-1.mp4",
   "nw_b14": "/film/video/festival/s1-scrap-watch-doorway-2.mp4",
   "nw_b17": "/film/video/festival/s1-scrap-watch-doorway-4.mp4",
-  "nw_b35": "/film/video/festival/lipsync-maskedman-first-position-done-1.mp4",
-  "nw_b37": "/film/video/festival/lipsync-maskedman-first-position-done-2.mp4",
+  "nw_b35": "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-8.mp4",
+  "nw_b37": "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-9.mp4",
   "nw_b46": "/film/video/festival/s1-the-key-she-runs-1.mp4",
   "nw_b47": "/film/video/festival/s1-the-key-she-runs-3.mp4",
   "nw_b23": "/film/video/festival/s1-the-old-man-refuses-2.mp4",
@@ -4717,7 +4717,13 @@
   "nw_b892": "/film/video/festival/lipsync-jack-and-vera-the-bathroom-8.mp4",
   "nw_b866": "/film/video/festival/alive-s51-the-model-1.mp4",
   "nw_b871": "/film/video/festival/alive-s51-the-model-2.mp4",
-  "nw_b61": "/film/video/festival/lipsync-journalist-and-mara-theyre-here-8.mp4"
+  "nw_b61": "/film/video/festival/lipsync-journalist-and-mara-theyre-here-8.mp4",
+  "nw_b27": "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-2.mp4",
+  "nw_b28": "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-3.mp4",
+  "nw_b29": "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-4.mp4",
+  "nw_b32": "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-6.mp4",
+  "nw_b33": "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-7.mp4",
+  "nw_b38": "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-10.mp4"
  },
  "sfx": [
   {
@@ -5567,6 +5573,18 @@
    "fadeInMs": 0,
    "fadeOutMs": 0,
    "loop": false
+  },
+  {
+   "id": "fc_sfx_75",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/s1-the-shooting.mp3",
+   "anchorId": "nw_b26",
+   "gain": 1,
+   "fileMs": 30144,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
   }
  ],
  "ambience": [
@@ -5671,7 +5689,11 @@
   "ac_sfx_17",
   "ac_sfx_18",
   "ac_sfx_21",
-  "ac_sfx_23"
+  "ac_sfx_23",
+  "ac_sfx_5",
+  "ac_sfx_6",
+  "ac_sfx_10",
+  "ac_sfx_11"
  ],
  "clipPatches": {
   "ac_sfx_562": {
@@ -5941,21 +5963,29 @@
    "offsetMs": 4690
   },
   "ac_vox_9": {
-   "offsetMs": 2405,
+   "offsetMs": 983,
    "src": "/film/voice/s1/12-maskedman-first-position-done-moving-to-second-repaced.mp3",
    "durationMs": 2390
   },
   "ac_vox_13": {
-   "offsetMs": 4650
+   "offsetMs": 4287,
+   "src": "/film/voice/s1/14-mara-trembling-voice-mr-sakai-on-the-lips.mp3",
+   "durationMs": 2153
   },
   "ac_vox_14": {
-   "offsetMs": 6727
+   "offsetMs": 6950,
+   "src": "/film/voice/s1/14-mara-breathless-hold-on-i-ll-call-on-the-lips.mp3",
+   "durationMs": 2283
   },
   "ac_vox_15": {
-   "offsetMs": 1607
+   "offsetMs": 1515,
+   "src": "/film/voice/s1/15-oldman-strained-don-t-let-them-have-on-the-lips.mp3",
+   "durationMs": 2583
   },
   "ac_vox_16": {
-   "offsetMs": 3769
+   "offsetMs": 5126,
+   "src": "/film/voice/s1/15-mara-bewildered-have-what-i-don-t-on-the-lips.mp3",
+   "durationMs": 2210
   },
   "ac_vox_73": {
    "offsetMs": 6625
@@ -6293,6 +6323,15 @@
    "offsetMs": 508,
    "src": "/film/voice/s22/197-vera-i-believe-he-was-sad-i-repaced.mp3",
    "durationMs": 12237
+  },
+  "ac_vox_7": {
+   "offsetMs": 438
+  },
+  "ac_sfx_8": {
+   "offsetMs": 1112
+  },
+  "ac_sfx_12": {
+   "offsetMs": 2960
   }
  },
  "voiceGainDb": {
@@ -8979,18 +9018,23 @@
   },
   "/film/video/festival/lipsync-mara-mr-sakai-hold-on-t6-1.mp4": {
    "shot": "nw_b39",
-   "lines": []
+   "lines": [
+    {
+     "voice": "/film/voice/s1/14-mara-trembling-voice-mr-sakai-on-the-lips.mp3",
+     "atMs": 4287
+    }
+   ]
   },
   "/film/video/festival/lipsync-mara-mr-sakai-hold-on-t6-2.mp4": {
    "shot": "nw_b39~fc1",
    "lines": [
     {
-     "voice": "/film/voice/s1/14-mara-trembling-voice-mr-sakai.mp3",
-     "atMs": 25
+     "voice": "/film/voice/s1/14-mara-trembling-voice-mr-sakai-on-the-lips.mp3",
+     "atMs": -338
     },
     {
-     "voice": "/film/voice/s1/14-mara-breathless-hold-on-i-ll-call.mp3",
-     "atMs": 2102
+     "voice": "/film/voice/s1/14-mara-breathless-hold-on-i-ll-call-on-the-lips.mp3",
+     "atMs": 2325
     }
    ]
   },
@@ -9120,19 +9164,6 @@
      "atMs": 898
     }
    ]
-  },
-  "/film/video/festival/lipsync-maskedman-first-position-done-1.mp4": {
-   "shot": "nw_b35",
-   "lines": [
-    {
-     "voice": "/film/voice/s1/12-maskedman-first-position-done-moving-to-second-repaced.mp3",
-     "atMs": 2405
-    }
-   ]
-  },
-  "/film/video/festival/lipsync-maskedman-first-position-done-2.mp4": {
-   "shot": "nw_b37",
-   "lines": []
   },
   "/film/video/festival/lipsync-mother-vera-honey-1.mp4": {
    "shot": "nw_song_b43",
@@ -9369,27 +9400,68 @@
     }
    ]
   },
-  "/film/video/festival/lipsync-oldman-after-twenty-years.mp4": {
-   "shot": "nw_b31",
-   "lines": [
-    {
-     "voice": "/film/voice/s1/09-oldman-twenty-years.mp3",
-     "atMs": 0
-    }
-   ]
-  },
   "/film/video/festival/lipsync-oldman-and-mara-dont-let-them-have-t6-1.mp4": {
    "shot": "nw_b42~fc1",
    "lines": [
     {
-     "voice": "/film/voice/s1/15-oldman-strained-don-t-let-them-have.mp3",
-     "atMs": 149
+     "voice": "/film/voice/s1/15-oldman-strained-don-t-let-them-have-on-the-lips.mp3",
+     "atMs": 57
     },
     {
-     "voice": "/film/voice/s1/15-mara-bewildered-have-what-i-don-t.mp3",
-     "atMs": 2311
+     "voice": "/film/voice/s1/15-mara-bewildered-have-what-i-don-t-on-the-lips.mp3",
+     "atMs": 3668
     }
    ]
+  },
+  "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-1.mp4": {
+   "shot": "nw_b26",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-10.mp4": {
+   "shot": "nw_b38",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-2.mp4": {
+   "shot": "nw_b27",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-3.mp4": {
+   "shot": "nw_b28",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-4.mp4": {
+   "shot": "nw_b29",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-5.mp4": {
+   "shot": "nw_b31",
+   "lines": [
+    {
+     "voice": "/film/voice/s1/09-oldman-twenty-years.mp3",
+     "atMs": 438
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-6.mp4": {
+   "shot": "nw_b32",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-7.mp4": {
+   "shot": "nw_b33",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-8.mp4": {
+   "shot": "nw_b35",
+   "lines": [
+    {
+     "voice": "/film/voice/s1/12-maskedman-first-position-done-moving-to-second-repaced.mp3",
+     "atMs": 983
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-9.mp4": {
+   "shot": "nw_b37",
+   "lines": []
   },
   "/film/video/festival/lipsync-vera-a-story-i-used-to-tell-her.mp4": {
    "shot": "nw_b355",
@@ -10824,8 +10896,8 @@
    "captions": [
     {
      "text": "First position done. Moving to second.",
-     "inFrame": 58,
-     "outFrame": 118,
+     "inFrame": 24,
+     "outFrame": 86,
      "speaker": "MASKED MAN",
      "isNarration": false
     }
@@ -10835,14 +10907,14 @@
    "captions": [
     {
      "text": "Mr. Sakai?",
-     "inFrame": 116,
-     "outFrame": 161,
+     "inFrame": 107,
+     "outFrame": 160,
      "speaker": "MARA",
      "isNarration": false
     },
     {
      "text": "Hold on, I'll call an ambulance.",
-     "inFrame": 161,
+     "inFrame": 168,
      "outFrame": 233,
      "speaker": "MARA",
      "isNarration": false
@@ -10853,15 +10925,15 @@
    "captions": [
     {
      "text": "Don't let them have it.",
-     "inFrame": 43,
-     "outFrame": 90,
+     "inFrame": 36,
+     "outFrame": 98,
      "speaker": "OLD MAN",
      "isNarration": false
     },
     {
      "text": "Have what? I don't —",
-     "inFrame": 90,
-     "outFrame": 157,
+     "inFrame": 122,
+     "outFrame": 184,
      "speaker": "MARA",
      "isNarration": false
     }
@@ -11835,6 +11907,29 @@
      "isNarration": false
     }
    ]
+  },
+  "nw_b32": {
+   "text": "Behind the crates, Mara. A suppressed SHOT lights her face.",
+   "captions": []
+  },
+  "nw_b33": {
+   "text": "Flat and ordinary, like a door closing. The old man lies in the rain.",
+   "captions": []
+  },
+  "nw_b31": {
+   "captions": [
+    {
+     "text": "After twenty years.",
+     "inFrame": 13,
+     "outFrame": 63,
+     "speaker": "OLD MAN",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b38": {
+   "text": "They get in, and the sedan pulls away.",
+   "captions": []
   }
  },
  "sceneTitles": {
@@ -11882,10 +11977,10 @@
   "nw_b15": 71,
   "nw_b17": 72,
   "nw_b18": 52,
-  "nw_b35": 118,
-  "nw_b37": 70,
-  "nw_b46": 68,
-  "nw_b1724": 45,
+  "nw_b35": 111,
+  "nw_b37": 32,
+  "nw_b46": 67,
+  "nw_b1724": 24,
   "nw_b47": 73,
   "nw_b48": 55,
   "nw_b20": 97,
@@ -12018,7 +12113,15 @@
   "nw_b61": 73,
   "nw_b59": 100,
   "nw_b55": 84,
-  "nw_b60": 81
+  "nw_b60": 81,
+  "nw_b26": 58,
+  "nw_b27": 28,
+  "nw_b28": 59,
+  "nw_b29": 96,
+  "nw_b31": 64,
+  "nw_b32": 96,
+  "nw_b33": 65,
+  "nw_b38": 32
  },
  "lCuts": [
   "ac_vox_133",
@@ -12150,7 +12253,7 @@
   "nw_b1719~fc2": 56,
   "nw_b1722": 50,
   "nw_b1723": 51,
-  "nw_b1724": 45,
+  "nw_b1724": 24,
   "nw_b176": 204,
   "nw_b18": 52,
   "nw_b187": 117,
@@ -12169,26 +12272,32 @@
   "nw_b25": 48,
   "nw_b251": 332,
   "nw_b259": 59,
-  "nw_b26": 65,
+  "nw_b26": 58,
   "nw_b260": 114,
   "nw_b261": 381,
   "nw_b266": 190,
+  "nw_b27": 28,
   "nw_b270": 469,
   "nw_b277": 132,
+  "nw_b28": 59,
+  "nw_b29": 96,
   "nw_b298": 67,
-  "nw_b31": 71,
+  "nw_b31": 64,
+  "nw_b32": 96,
   "nw_b324": 120,
+  "nw_b33": 65,
   "nw_b346": 280,
-  "nw_b35": 118,
+  "nw_b35": 111,
   "nw_b355": 321,
   "nw_b365": 128,
-  "nw_b37": 70,
+  "nw_b37": 32,
   "nw_b370": 178,
   "nw_b379": 128,
   "nw_b379~fc1": 159,
   "nw_b379~fc2": 67,
   "nw_b379~fc3": 126,
   "nw_b379~fc4": 75,
+  "nw_b38": 32,
   "nw_b386~fc1": 50,
   "nw_b39": 111,
   "nw_b390": 346,
@@ -12204,7 +12313,7 @@
   "nw_b439": 157,
   "nw_b442": 172,
   "nw_b449": 106,
-  "nw_b46": 68,
+  "nw_b46": 67,
   "nw_b47": 73,
   "nw_b48": 55,
   "nw_b49": 116,
