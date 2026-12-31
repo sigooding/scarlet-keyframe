@@ -432,16 +432,23 @@ Every video clip the Festival Cut plays, in film order. **Timecode** is what the
 | 74:40:15 | Mara's service: The incense goes straight up. | `nw_song_service_19:nw_song_b19` | 4.71 s | `festival/incense.mp4` | 5.04 s |
 | 74:59:11 | Mara's service: Rain on the window. The light going. | `nw_song_service_23:nw_song_b23` | 4.71 s | `festival/alive-service-rain-on-window.mp4` | 5.21 s |
 | 75:55:23 | Mara's service: It rains all night. | `nw_song_service_35:nw_song_b35` | 4.71 s | `festival/rains-all-night.mp4` | 5.04 s |
-| 76:55:07 | 98 — The rain has stopped | `nw_b1632~fc1` | 4.08 s | `festival/lipsync-vera-liar-it-was-mine.mp4` | 3.72 s |
-| 77:00:01 | 98 — The rain has stopped | `nw_b1635` | 11.00 s | `festival/lipsync-jack-i-promised-her.mp4` | 11.50 s |
-| 77:32:22 | 98 — The rain has stopped | `nw_b1648` | 10.25 s | `festival/alive-s98-they-watch-it-pass.mp4` | 10.75 s |
-| 77:56:06 | 98 — The rain has stopped | `nw_b1659` | 4.42 s | `festival/alive-s98-train-passes.mp4` | 4.92 s |
-| 78:00:16 | 99 — The Hive coming down, then the plaza | `nw_b1661` | 4.00 s | `festival/ltx-hive-cut-open-a.mp4` | 4.50 s |
-| 78:04:16 | 99 — The Hive coming down, then the plaza | `nw_b1662` | 1.92 s | `festival/ltx-hive-cut-open-b.mp4` | 2.42 s |
-| 78:34:16 | 100 — The city goes on | `nw_b1675` | 6.54 s | `festival/alive-s100-kaneko-steam.mp4` | 7.04 s |
-| 79:09:15 | 100 — The city goes on | `nw_b1687` | 12.67 s | `festival/ltx-final-three-in-the-steam.mp4` | 13.17 s |
+| 76:10:17 | 98 — The rain has stopped | `nw_b1617` | 11.96 s | `festival/lipsync-vera-and-jack-on-the-roof-1.mp4` | 12.46 s |
+| 76:22:16 | 98 — The rain has stopped | `nw_b1622` | 21.21 s | `festival/lipsync-vera-and-jack-on-the-roof-2.mp4` | 21.71 s |
+| 76:43:21 | 98 — The rain has stopped | `nw_b1627` | 9.88 s | `festival/lipsync-vera-and-jack-on-the-roof-3.mp4` | 10.33 s |
+| 76:53:18 | 98 — The rain has stopped | `nw_b1632` | 0.46 s | `festival/lipsync-vera-and-jack-on-the-roof-4.mp4` | 0.46 s |
+| 76:54:05 | 98 — The rain has stopped | `nw_b1632~fc1` | 3.71 s | `festival/lipsync-vera-liar-it-was-mine.mp4` | 3.72 s |
+| 76:57:22 | 98 — The rain has stopped | `nw_b1635` | 11.00 s | `festival/lipsync-jack-i-promised-her.mp4` | 11.50 s |
+| 77:08:22 | 98 — The rain has stopped | `nw_b1637` | 2.88 s | `festival/lipsync-vera-and-jack-the-train-passes-1.mp4` | 3.38 s |
+| 77:11:19 | 98 — The rain has stopped | `nw_b1638` | 4.25 s | `festival/lipsync-vera-and-jack-the-train-passes-2.mp4` | 4.75 s |
+| 77:16:01 | 98 — The rain has stopped | `nw_b1640` | 14.75 s | `festival/lipsync-vera-and-jack-the-train-passes-3.mp4` | 15.25 s |
+| 77:30:19 | 98 — The rain has stopped | `nw_b1648` | 10.25 s | `festival/lipsync-vera-and-jack-the-train-passes-4.mp4` | 10.25 s |
+| 77:54:03 | 98 — The rain has stopped | `nw_b1659` | 4.42 s | `festival/alive-s98-train-passes.mp4` | 4.92 s |
+| 77:58:13 | 99 — The Hive coming down, then the plaza | `nw_b1661` | 4.00 s | `festival/ltx-hive-cut-open-a.mp4` | 4.50 s |
+| 78:02:13 | 99 — The Hive coming down, then the plaza | `nw_b1662` | 1.92 s | `festival/ltx-hive-cut-open-b.mp4` | 2.42 s |
+| 78:32:13 | 100 — The city goes on | `nw_b1675` | 6.54 s | `festival/alive-s100-kaneko-steam.mp4` | 7.04 s |
+| 79:07:12 | 100 — The city goes on | `nw_b1687` | 12.67 s | `festival/ltx-final-three-in-the-steam.mp4` | 13.17 s |
 
-411 pieces on screen, from 411 clips.
+418 pieces on screen, from 418 clips.
 
 ## In the folder but not in the film
 
