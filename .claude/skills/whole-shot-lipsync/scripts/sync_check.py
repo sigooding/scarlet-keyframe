@@ -30,7 +30,7 @@ def pcm(path):
 
 clip, voice = pcm(take), pcm(track)
 W, H, L = int(win * SR), int(win * SR / 2), int(reach * SR)
-pad = np.concatenate([np.zeros(L, np.float32), clip, np.zeros(L + W, np.float32)])
+pad = np.concatenate([np.zeros(L, np.float32), clip, np.zeros(L + W + max(0, len(voice) - len(clip)), np.float32)])   # the track may run past the take
 rows = []
 for s in range(0, len(voice) - W, H):
     seg = voice[s:s + W]

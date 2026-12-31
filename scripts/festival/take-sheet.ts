@@ -230,11 +230,14 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const filmClock = (f: number) => { const s = f / FPS; return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`; };
 const title = flag("--title")[0] ?? shots.join(" + ");
 const rows = cards.filter((c) => c.role === "take" && planned.has(c.id));
-const rest = cards.filter((c) => !rows.includes(c)).sort((a, b) => (planned.size ? Number(b.role === "map") - Number(a.role === "map") : 0));
+/** With --shot texts: a shot of the take without one of its own is played inside the shot before it. It is replaced too. */
+const inside = (c: (typeof cards)[number]) => planned.size > 0 && c.role === "take" && !planned.has(c.id);
+const rest = cards.filter((c) => !rows.includes(c) && !inside(c)).sort((a, b) => (planned.size ? Number(b.role === "map") - Number(a.role === "map") : 0));
 const storyboard = rows.map((c, i) => {
   const plan = planned.get(c.id)!;
   const view = src(plan.view), now = src(c.picture);
-  const before = rows[i - 1], from = before ? before.startF + before.frames : c.startF;
+  const before = rows[i - 1];
+  const from = before ? cards.filter((x) => inside(x) && x.startF > before.startF && x.startF < c.startF).reduce((f, x) => Math.max(f, x.startF + x.frames), before.startF + before.frames) : c.startF;
   const between = c.startF > from ? `<div class="between">The film between these two shots (${filmClock(from)} to ${filmClock(c.startF)}) stays as it is.</div>` : "";
   return `${between}<div class="shot">${view ? `<img class="view" src="${view}">` : `<div class="noimg view">${esc(plan.view || "no view")}</div>`}<div class="words"><h2>${i + 1}. ${esc(plan.heading)}</h2>${esc(plan.words)}</div>
 <div class="now">${now ? `<img src="${now}">` : ""}<div>In the film now, at ${filmClock(c.startF)}, ${(c.frames / FPS).toFixed(1)} s</div></div></div>`;
