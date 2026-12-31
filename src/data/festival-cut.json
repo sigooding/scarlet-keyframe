@@ -5938,7 +5938,7 @@
    "offsetMs": 488
   },
   "ac_vox_2": {
-   "offsetMs": 50
+   "offsetMs": 4690
   },
   "ac_vox_9": {
    "offsetMs": 2405,
@@ -6259,8 +6259,10 @@
    "gain": 1.047
   },
   "ac_mus_760": {
-   "offsetMs": 11713,
-   "durationMs": 138828
+   "offsetMs": 0,
+   "inMs": 2423,
+   "durationMs": 126572,
+   "fadeInMs": 100
   },
   "ac_vox_19": {
    "anchorId": "nw_b53",
@@ -9001,25 +9003,25 @@
   },
   "/film/video/festival/lipsync-mara-opening-not-tonight-4.mp4": {
    "shot": "nw_b10",
-   "lines": [
-    {
-     "voice": "/film/voice/s1/05-mara-tired-not-tonight.mp3",
-     "atMs": 50
-    }
-   ]
+   "lines": []
   },
   "/film/video/festival/lipsync-mara-opening-not-tonight-5.mp4": {
    "shot": "nw_b10~fc1",
    "lines": [
     {
      "voice": "/film/voice/s1/05-mara-tired-not-tonight.mp3",
-     "atMs": -117
+     "atMs": 4523
     }
    ]
   },
   "/film/video/festival/lipsync-mara-opening-not-tonight-6.mp4": {
    "shot": "nw_b10~fc2",
-   "lines": []
+   "lines": [
+    {
+     "voice": "/film/voice/s1/05-mara-tired-not-tonight.mp3",
+     "atMs": -935
+    }
+   ]
   },
   "/film/video/festival/lipsync-mara-opening-not-tonight-7.mp4": {
    "shot": "nw_b12",
@@ -10806,8 +10808,8 @@
    "captions": [
     {
      "text": "Not tonight.",
-     "inFrame": 6,
-     "outFrame": 54,
+     "inFrame": 116,
+     "outFrame": 148,
      "speaker": "MARA",
      "isNarration": false
     }

@@ -22,5 +22,5 @@ Sent to the user raw; they said yes, and it is **in the film since 31 Dec 2026**
 
 - **Framing** (`framing.jpg`, on stills): the picture moves down inside the bars, in rows of 720. Shot 1: `45 * (1 - n/134)`. Shot 2: 0 to frame 236, then an even move to 70 at frame 304, and 70 to the end. Both go the way the take's own camera goes, so nothing looks added.
 - **Sound:** the take's own, whole (`fc_sfx_74`, `s1-over-the-city.mp3`, -24 LUFS at gain 0.62), its rain at the level of the film's. The scene's own rain with the vending machine's hum (`ac_amb_776`) comes in from 8 s, over 4 s, so no machine hums over the city.
-- **The song** (`ac_mus_760`) starts at 11.71 s, 218 frames later than before, as the crane reaches Mara. Its silence still falls just before Sakai is shot, and its first hit on the vending machine's light.
+- **The song** (`ac_mus_760`) starts with the first picture (the user, 31 Dec 2026: "start music straight away at the start"), 2.42 s into the file, its first hit a third of a second in. It first went in at 11.71 s, as the crane reaches Mara. Where its silences fall now: `docs/festival-fixes.md`, "The song".
 - `nw_b6` runs 313 frames (it was 95), so every later scene plays 9.08 s later. Its old clip, take 1's first shot, is in `takes/scene-1-previous/`.

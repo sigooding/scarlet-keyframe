@@ -7,7 +7,7 @@
    lamps (shot 1) and the top of Mara's hair (the end of shot 2). Both moves go the way the take's own camera goes.
 2. Its own sound (rain over the roofs, a far train, her steps): public/film/sfx/festival/s1-over-the-city.mp3, at -24 LUFS.
 3. The film: the clip over nw_b6 at its full length; the scene's rain and vending machine come in under it as the camera
-   reaches the street; the song starts later by as much as the shot grew, so it still falls silent just before Sakai is shot.
+   reaches the street; the song starts with the first picture.
 Run it once, from main as it was before (nw_b6 at 95 frames)."""
 import json, os, subprocess, sys
 import numpy as np
@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(f"{HER
 TAKE, SLUG = f"{HERE}/opening-480p.mp4", "s1-over-the-city-down-to-mara"
 W, H, SW, SH, CUT, LAST = 1920, 1080, 854, 480, 135, 312
 OLD = "lipsync-mara-opening-not-tonight-1.mp4"
-SONG_MS, RAIN_MS = 138828, 107334
+SONG_MS, RAIN_MS = 126572, 107334
 
 
 def down(n):
@@ -70,8 +70,8 @@ def film(work):
     ms = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{ROOT}/public/film/sfx/festival/s1-over-the-city.mp3"], capture_output=True, text=True).stdout) * 1000
     # gain: her steps' rain at the level of the film's own rain (-36 dB in the mix), the city and its train a little over it
     d["sfx"].append({"id": "fc_sfx_74", "lane": "sfx", "src": "/film/sfx/festival/s1-over-the-city.mp3", "anchorId": "nw_b6", "gain": 0.62, "fileMs": round(ms), "offsetMs": 0, "fadeInMs": 0, "fadeOutMs": 0, "loop": False})
-    # both end on the same pictures as before (found with the film's own clock: song to frame 4102, rain to frame 3294)
-    d["clipPatches"]["ac_mus_760"] = {"offsetMs": 11713, "durationMs": SONG_MS}
+    # found with the film's own clock: the song ends at frame 3762.7, as the masked men come into the bar; the rain at 3294, as before
+    d["clipPatches"]["ac_mus_760"] = {"offsetMs": 0, "inMs": 2423, "durationMs": SONG_MS, "fadeInMs": 100}
     d["clipPatches"]["ac_amb_776"] = {"offsetMs": 8000, "durationMs": RAIN_MS, "fadeInMs": 4000}
     del d["lipSyncTimings"][f"/film/video/festival/{OLD}"]
     open(path, "w", encoding="utf-8").write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
