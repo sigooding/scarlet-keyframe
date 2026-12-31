@@ -47,7 +47,7 @@ Load the `happywan-video` skill before any video work. In every take:
 - **Rain** in every outside prompt: falling, the street wet and shining, and in the sound line. Scene 98 has none.
 - **Cinematic:** say the word, and give each shot its camera in film words (angle, height, lens, a move where it helps). The camera choices are ours. Leave film grain out of the prompt altogether, and don't ask for a grade.
 - **3D sets** (`scripts/festival/greybox/`; `scenes.md` says which): use one when positions are hard to hold in words, not before every take.
-- **A mistake in a take:** try HappyWan Edit before a remake. **Too long for one take:** split an exchange where the speaker changes; carry a run without dialogue on with HappyWan Extend.
+- **A mistake in a take:** use a part of a take we have (`docs/spare-takes.md`), then HappyWan Edit, before a remake. **Too long for one take:** split an exchange where the speaker changes; carry a run without dialogue on with HappyWan Extend.
 
 ## Keeping things, and finishing
 

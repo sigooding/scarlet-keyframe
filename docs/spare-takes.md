@@ -19,15 +19,15 @@ The user, 31 Dec 2026: "make note of scenes already recorded for future use for 
 
 | Part | Take |
 |---|---|
-| The Hive's passage, about 10 s of it, empty and with people | the `A-s69` take (its last shot is in a wet street: leave that) |
-| Vera's run: the car, the red signal, the crossing | Vera's run, take B |
+| The Hive's passage, about 10 s of it, empty and with people | `minimax-route-2-tests/A-s69-hive-passage` (its last shot is in a wet street: leave that) |
+| Vera's run: the car, the red signal, the crossing | Vera's run, take B, in `happywan-run/` |
 | The masked men, the street and the cars, shots 8 to 12 | the shooting's 45 s take (`plans-and-sketches/shooting-one-take/plan.md`) |
-| The raid: masked men outside, the porch, the lobby | the inn raid's take 1 and take C; B2b's first shot has two Jacks, so not that one |
+| The raid: masked men outside, the porch, the lobby | `happywan-inn/raid-take-1-arrive-9s`, `raid-take-3b-outside-7s`, `raid-take-2-lobby-12s`, and the inn's take C (the porch). `inn-take-B2b`'s first shot has two Jacks: leave it |
 | Jack's truck on the road at night | `minimax-batch-5/2-raid-b847-jack-truck`, and `-no-cars` |
 | The song's meeting: "You knew.", waiting | `minimax-batch-5/3-song-b1226-you-knew`, `4-song-b1237-waiting` |
 | The kitchenette at night, the two of them | the 480p test (`plans-and-sketches/480p-idea/`) |
-| Vera and Jack in black against red, seven shots; the two running hand in hand through the Hive; the bird clip falling | `plans-and-sketches/opening-titles/silhouettes-480p` |
-| Older single shots | `s29-b728-A`, `s10-b224`, `s22-b551-B`, `s23-b593`, `s23-b580-C` |
+| Vera and Jack in black against red, seven shots; the two running hand in hand through the Hive; the bird clip falling | `plans-and-sketches/opening-titles/` |
+| Older single shots | `minimax-batch-4/s29-b728-A`, `minimax-batch-3/s10-b224`, `s22-b551-B`, `s23-b593`, `minimax-batch-2/s23-b580-C` |
 
 ## How to use a part
 
