@@ -26,7 +26,7 @@ The user, 31 Dec 2026: "make note of scenes already recorded for future use for 
 | Jack's truck on the road at night | `minimax-batch-5/2-raid-b847-jack-truck`, and `-no-cars` |
 | The song's meeting: "You knew.", waiting | `minimax-batch-5/3-song-b1226-you-knew`, `4-song-b1237-waiting` |
 | The kitchenette at night, the two of them | the 480p test (`plans-and-sketches/480p-idea/`) |
-| Vera and Jack in black against red, seven shots; the two running hand in hand through the Hive; the bird clip falling | `plans-and-sketches/opening-titles/` |
+| The title sequence's eight silhouette takes (`build.py` there lists the shots it uses). Spare: the car's headlights, a hand closing on the bird clip, a red shoe hitting water, the walk away under one umbrella, the iron stairs, the joined hands. The silver take 6 (tunnel, bullets, smoke face, heels) is out at the user's word | `plans-and-sketches/opening-titles/` |
 | Older single shots | `minimax-batch-4/s29-b728-A`, `minimax-batch-3/s10-b224`, `s22-b551-B`, `s23-b593`, `minimax-batch-2/s23-b580-C` |
 
 ## How to use a part

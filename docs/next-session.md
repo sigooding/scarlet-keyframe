@@ -4,7 +4,7 @@ Everything here is merged to `main`. **Times in notes from before 31 Dec 2026 ar
 
 ## Where the film stands
 
-- 82 minutes. 418 clips play (about 37 minutes); the rest are stills (about 45 minutes). `docs/festival-video-clips.md` lists every clip with its timecode.
+- 82 minutes. 426 clips play (about 38 minutes); the rest are stills (about 44 minutes). `docs/festival-video-clips.md` lists every clip with its timecode.
 - Made in HappyWan so far: the bar where Mara hides (2:06 to 2:41, one take at 480p, 30 Dec 2026), the roadside inn's dialogue, the whole raid on the inn and the drive away (39:22 to 41:16, finished 29 Dec 2026), scene 6, Vera at the hotel (50:39 to 51:01 and 54:23 to 55:00), the whole Bad Guy song with Mara's message and the call to her mother (58:38 to 59:50), most of scene 10 (Vera and Jack's first meeting, all video since 26 Dec) and most of scene 1. The other clips are from older models.
 - **To film every still that's left:** about 1.7 million credits at 720p, or 1.95 million with 15% for remakes. The shots with speech alone: about 1 million. The balance can't be read: ask the user.
 
@@ -19,6 +19,7 @@ Everything here is merged to `main`. **Times in notes from before 31 Dec 2026 ar
    | The newsroom, Vera and Harada (42:31 to 43:34, `nw_b906` to `nw_b924`): four stills among three clips, best remade whole as two takes (about 45 s and 17 s). Kondo's framed photo shows another man in `s53a/468` than in `298` and `299`: use the bar journalist's cast head for it. Needs the empty glass office first | 18,800 at 480p |
 3. **Okada's bar** (same file, "Okada's bar"): scene 2 is done, one 480p take in the film since 30 Dec 2026 (`takes/plans-and-sketches/bar-mara-hides/plan.md`). Next make the empty bar by day (`small-bar-day`, GPT Image 2.5 Sunburst, from the 3D views V1 and V2), then the 14 mirrored day pictures of scenes 8, 27a and 81 (`takes/greybox-guides/bar-audit.jpg`).
 4. **Scene 1** (same file, "Scene 1 redo"). It opens over the city since 31 Dec 2026, then cranes down to Mara (`takes/plans-and-sketches/opening-crane/`). The shooting (`b26` to `b42~fc1`) is done (31 Dec 2026): the new take up to the men in the car, then T6 with its words moved onto the lips (`takes/plans-and-sketches/shooting-one-take/plan.md`).
+   - **The opening titles** (2:45 to 3:43) are video since 31 Dec 2026: silhouettes cut to the song (`takes/plans-and-sketches/opening-titles/build.py`). No gun-barrel circles ("too much like bond").
    - **The rooftop** (scene 98) is all video since 31 Dec 2026. In the older "Liar" clip Vera's coat has wide lapels and she smiles; a 4 s remake to match is about 1,200 credits at 480p.
    - **Takes to cut parts from,** before paying for a new one: `docs/spare-takes.md`.
 5. **Scene 6's last stills:** `nw_b157` (with `~fc2` and `~fc4`), `nw_b173`, `nw_b179`, `nw_b184`, `nw_b185`.

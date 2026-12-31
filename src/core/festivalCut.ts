@@ -135,8 +135,9 @@ export interface FestivalData {
   /** beat ids of indoor shots (a room, inside a car; a split shot's pieces follow it). Not used since 21 Dec 2026: the
    *  Festival Cut draws no rain anywhere (see FESTIVAL_REMOVED_LIGHT_KEYS). Kept in case the drawn rain comes back. */
   dry?: string[];
-  /** beat id -> the title card it shows instead (the credits) */
-  titleCards?: Record<string, FestivalTitleCard>;
+  /** beat id -> the title card it shows instead (the credits), or null: no card, and a hard cut into the shot (the
+   *  opening titles are one video with its own lettering, so its pieces must not dissolve into each other) */
+  titleCards?: Record<string, FestivalTitleCard | null>;
   /** scenes the festival leaves out of the running order (the end card after the credits) */
   dropScenes?: string[];
   /** subtitles to take off a shot (beat id -> caption texts), for a line whose voice clip `removeClips` takes out */
@@ -788,6 +789,10 @@ function finish(
     for (const beat of scene.dialogueBeats ?? []) {
       // Credits: a card can say something else (the cast's maker; no tagline on the title).
       const card = DATA.titleCards?.[String(beat.id)];
+      if (card === null) {
+        delete beat.titleCard;
+        if (beat !== scene.dialogueBeats?.[0]) for (const k of ["backgroundTransition", "backgroundTransitionSpeed", "transitionAlignment"]) delete (beat as AnyRecord)[k];
+      }
       if (card) {
         beat.titleCard = { ...card };
         beat.text = card.kicker ? `${card.kicker}: ${card.title}` : card.title;

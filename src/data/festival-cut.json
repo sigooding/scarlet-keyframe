@@ -4729,7 +4729,15 @@
   "nw_b1627": "/film/video/festival/lipsync-vera-and-jack-on-the-roof-3.mp4",
   "nw_b1637": "/film/video/festival/lipsync-vera-and-jack-the-train-passes-1.mp4",
   "nw_b1638": "/film/video/festival/lipsync-vera-and-jack-the-train-passes-2.mp4",
-  "nw_b1640": "/film/video/festival/lipsync-vera-and-jack-the-train-passes-3.mp4"
+  "nw_b1640": "/film/video/festival/lipsync-vera-and-jack-the-train-passes-3.mp4",
+  "nw_dc_title_1": "/film/video/festival/opening-titles-1.mp4",
+  "nw_dc_title_2": "/film/video/festival/opening-titles-2.mp4",
+  "nw_dc_title_3": "/film/video/festival/opening-titles-3.mp4",
+  "nw_dc_title_4": "/film/video/festival/opening-titles-4.mp4",
+  "nw_dc_title_5": "/film/video/festival/opening-titles-5.mp4",
+  "nw_dc_title_6": "/film/video/festival/opening-titles-6.mp4",
+  "nw_dc_title_7": "/film/video/festival/opening-titles-7.mp4",
+  "nw_dc_title_8": "/film/video/festival/opening-titles-8.mp4"
  },
  "sfx": [
   {
@@ -7755,6 +7763,14 @@
   ]
  },
  "titleCards": {
+  "nw_dc_title_1": null,
+  "nw_dc_title_2": null,
+  "nw_dc_title_3": null,
+  "nw_dc_title_4": null,
+  "nw_dc_title_5": null,
+  "nw_dc_title_6": null,
+  "nw_dc_title_7": null,
+  "nw_dc_title_8": null,
   "nw_dc_credits_1": {
    "title": "NOBODY’S WITNESS"
   },
@@ -12293,7 +12309,15 @@
   "nw_b32": 96,
   "nw_b33": 65,
   "nw_b38": 32,
-  "nw_b1632": 100
+  "nw_b1632": 100,
+  "nw_dc_title_1": 146,
+  "nw_dc_title_2": 119,
+  "nw_dc_title_3": 134,
+  "nw_dc_title_4": 216,
+  "nw_dc_title_5": 211,
+  "nw_dc_title_6": 216,
+  "nw_dc_title_7": 163,
+  "nw_dc_title_8": 171
  },
  "lCuts": [
   "ac_vox_133",
@@ -12659,6 +12683,14 @@
   "nw_cut_inn-raid_b9": 48,
   "nw_dc_intro_1": 190,
   "nw_dc_logo_1": 238,
+  "nw_dc_title_1": 146,
+  "nw_dc_title_2": 119,
+  "nw_dc_title_3": 134,
+  "nw_dc_title_4": 216,
+  "nw_dc_title_5": 211,
+  "nw_dc_title_6": 216,
+  "nw_dc_title_7": 163,
+  "nw_dc_title_8": 171,
   "nw_song_b1": 62,
   "nw_song_b10": 118,
   "nw_song_b11": 119,
