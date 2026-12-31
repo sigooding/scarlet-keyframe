@@ -70,3 +70,22 @@ def lines(rows, x, y, align="left", gap=26):
 def lay(out, mask, amount=1.0, behind=None, colour=IVORY):
     """lay lettering over the picture; `behind` (0-1, the lit backdrop) lets the black figures pass in front of it"""
     m = mask * amount * (behind if behind is not None else 1); return out * (1 - m[..., None]) + m[..., None] * colour
+
+
+# ---- the palette (the user, 31 Dec 2026: "think we have too much use of red?") ----
+# Night blue for the city, silver for Vera and the title, amber for the Hive. Red only for the film's name, the bird
+# (its own colours) and one or two key moments. See palette.jpg.
+C = lambda *a: np.array(a, np.float32)
+SILVER, NIGHT = (C(20, 24, 30), C(196, 202, 204)), (C(3, 8, 14), C(62, 104, 122))
+AMBER, REDS = (C(14, 7, 2), C(214, 140, 58)), (C(10, 0, 1), C(206, 16, 26))
+INK = C(12, 12, 14)                                                                # lettering on silver
+
+
+def light(f, lo=70, hi=130):
+    """a red-lit take's frame -> (how bright the backdrop is, where the backdrop is); figures are 0 in both"""
+    r = up(f[..., 0].astype(np.float32)); k = step(r, lo, hi); return k * np.clip(r / 205, 0, 1.12), k
+
+
+def tone(t, pal):
+    """that light in one of the palette's colours; black stays pure black"""
+    a, b = pal; t = np.clip(t, 0, 1.1)[..., None]; return np.clip(t * b * (.55 + .45 * t) + a * np.clip(t * 4, 0, 1) * (1 - t), 0, 255)
