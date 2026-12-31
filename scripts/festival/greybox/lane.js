@@ -109,8 +109,8 @@ box(0.36, 0.55, 1.3, -1.55, 0.5, -9.2, 0x6b6e73, { cast: true });
 for (const zc of [-9.75, -8.65]) { const wh = cyl(0.21, 0.21, 0.1, -1.55, 0.21, zc, 0x3b3e42); wh.rotation.z = Math.PI / 2; }
 
 // The vending machine on the east corner at the road end, lit, facing into the lane.
-box(0.75, 1.83, 1.0, HW - 0.38, 0.915, -1.8, 0xa7aaae, { cast: true });
-box(0.02, 1.35, 0.82, HW - 0.765, 1.05, -1.8, glow(0xf2f6ff));
+const machine = [box(0.75, 1.83, 1.0, HW - 0.38, 0.915, -1.8, 0xa7aaae, { cast: true }),
+  box(0.02, 1.35, 0.82, HW - 0.765, 1.05, -1.8, glow(0xf2f6ff))];
 cyl(0.2, 0.18, 0.6, HW - 0.3, 0.3, -0.95, 0x74777b);                             // wire bin
 box(0.05, 1.1, 1.0, HW - 0.06, 6.6, -1.4, glow(0xffd28f));                       // b8: high up, one lit window, a radio behind it
 
@@ -744,6 +744,31 @@ function frameAnim(F) {
   cam.updateProjectionMatrix();
 }
 
+// ---------------------------------------------------------------- the crane down to Mara (the new opening, 30 Dec 2026)
+// 7.2 s = 173 frames: from 11 m over the crossing, looking north up the lane, down to her height on the pavement east
+// of the vending machine. She walks west along the north pavement and stops short of the machine at the end.
+// The machine stands on the corner facing the road here, as in aerial.jpg and north.jpg.
+const CRANE = [ // [s, camera, target]: she comes in at the right edge, small, at about 2 s
+  [0.0, [0.4, 11.0, 12.8], [0.8, 2.0, -5.0]],
+  [3.0, [0.9, 6.2, 9.4], [5.6, 1.2, -1.6]],
+  [6.2, [1.5, 1.6, 4.4], [4.6, 1.25, 1.2]],
+  [7.2, [1.45, 1.55, 4.3], [4.5, 1.25, 1.2]],
+];
+const CRANE_WALK = [[0, 14.8, 1.25], [7.2, 5.4, 1.25]];
+function poseCrane(f) {
+  const t = f / 24; let i = 1; while (i < CRANE.length - 1 && t > CRANE[i][0]) i++;
+  const [t0, p0, q0] = CRANE[i - 1], [t1, p1, q1] = CRANE[i], u = clamp01((t - t0) / (t1 - t0)), e = i === 1 ? ease(u, 'i') * 0.5 + u * 0.5 : ease(u, 'o');
+  cam.position.set(...p0.map((v, k) => mixv(v, p1[k], e))); cam.lookAt(...q0.map((v, k) => mixv(v, q1[k], e)));
+  const m = mara; rest(m); path(m, CRANE_WALK, t, { swing: 0.05, turn: 0.01 }); m.root.visible = true;
+  m.shoulderL.rotation.set(-0.45, 0, -0.3); m.shoulderR.rotation.set(-0.45, 0, 0.3); m.elbowL.rotation.set(-1.9, 0, 0); m.elbowR.rotation.set(-1.9, 0, 0);
+  m.spine.rotation.x = 0.1; m.head.rotation.x = 0.15;
+}
+function turnMachine(on) {
+  const [body, front] = machine;
+  body.position.set(on ? 2.95 : HW - 0.38, 0.915, on ? 0.45 : -1.8); body.rotation.y = on ? Math.PI / 2 : 0;
+  front.position.set(on ? 2.95 : HW - 0.765, 1.05, on ? 0.835 : -1.8); front.rotation.y = on ? Math.PI / 2 : 0;
+}
+
 // ---------------------------------------------------------------- jobs
 const labels = new THREE.Group(); annot.add(labels);
 const film = (on) => { scene.fog = on ? new THREE.Fog(BG, 22, 80) : null; renderer.localClippingEnabled = !on; CLIP.constant = on ? 1000 : 2.3; annot.visible = !on; };
@@ -754,15 +779,18 @@ const SHOTS = {
   t6: () => { film(true); seq6(true); camT6(0); },
   plan6: () => { film(false); seq6(true); annot24.forEach((o) => { o.visible = false; }); withLabels(planLabels6); cam.fov = lensFov(28); cam.position.set(-0.3, 17, -11.0); cam.up.set(0, 0, -1); cam.lookAt(-0.3, 0, -11.0); },
   anim: () => { film(true); setAnim(true); },
+  crane: () => { film(true); turnMachine(true); sakai.root.visible = false; cam.fov = lensFov(28); crane = true; },
   oblique: () => { film(false); withLabels(obliqueLabels); cam.fov = lensFov(28); cam.position.set(5.8, 6.4, -8.0); cam.lookAt(-1.3, 0.7, -10.6); },
 };
 let shot = 'cu', t6on = false;
+var crane = false;
 function seq6(on) { t6on = on; T6.visible = on; sakai.root.visible = mara.root.visible = !on; }
 window.GB = {
   ready: false,
-  setShot(name) { shot = name; cam.up.set(0, 1, 0); seq6(false); setAnim(false); for (const c of [...labels.children]) labels.remove(c); SHOTS[name](); cam.updateProjectionMatrix(); },
+  setShot(name) { shot = name; cam.up.set(0, 1, 0); seq6(false); setAnim(false); crane = false; turnMachine(false); for (const c of [...labels.children]) labels.remove(c); SHOTS[name](); cam.updateProjectionMatrix(); },
   frame(f) {
-    if (anim) frameAnim(f);
+    if (crane) poseCrane(f);
+    else if (anim) frameAnim(f);
     else if (t6on) { poseT6(f); if (shot === 't6') camT6(f); } else poseSakai(f);
     renderer.render(scene, cam); return renderer.domElement.toDataURL('image/png');
   },
