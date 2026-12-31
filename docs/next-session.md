@@ -4,7 +4,7 @@ Everything here is merged to `main`. **Times in notes from before 31 Dec 2026 ar
 
 ## Where the film stands
 
-- 82 minutes. 418 clips play (about 37 minutes); the rest are stills (about 45 minutes). `docs/festival-video-clips.md` lists every clip with its timecode.
+- 82 minutes. 426 clips play (about 38 minutes); the rest are stills (about 44 minutes). `docs/festival-video-clips.md` lists every clip with its timecode.
 - Made in HappyWan so far: the bar where Mara hides (2:06 to 2:41, one take at 480p, 30 Dec 2026), the roadside inn's dialogue, the whole raid on the inn and the drive away (39:22 to 41:16, finished 29 Dec 2026), scene 6, Vera at the hotel (50:39 to 51:01 and 54:23 to 55:00), the whole Bad Guy song with Mara's message and the call to her mother (58:38 to 59:50), most of scene 10 (Vera and Jack's first meeting, all video since 26 Dec) and most of scene 1. The other clips are from older models.
 - **To film every still that's left:** about 1.7 million credits at 720p, or 1.95 million with 15% for remakes. The shots with speech alone: about 1 million. The balance can't be read: ask the user.
 

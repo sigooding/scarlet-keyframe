@@ -78,6 +78,14 @@ Every video clip the Festival Cut plays, in film order. **Timecode** is what the
 | 02:35:03 | 2 — The small bar | `nw_b63` | 3.42 s | `festival/lipsync-journalist-and-mara-theyre-here-9.mp4` | 3.92 s |
 | 02:38:13 | 2 — The small bar | `nw_b66` | 2.58 s | `festival/lipsync-journalist-and-mara-theyre-here-10.mp4` | 3.08 s |
 | 02:41:03 | 2 — The small bar | `nw_b67` | 4.25 s | `festival/lipsync-journalist-and-mara-theyre-here-11.mp4` | 4.25 s |
+| 02:45:09 | Opening titles | `nw_dc_title_1` | 6.08 s | `festival/opening-titles-1.mp4` | 6.58 s |
+| 02:51:11 | Opening titles | `nw_dc_title_2` | 4.96 s | `festival/opening-titles-2.mp4` | 5.46 s |
+| 02:56:10 | Opening titles | `nw_dc_title_3` | 5.58 s | `festival/opening-titles-3.mp4` | 6.08 s |
+| 03:02:00 | Opening titles | `nw_dc_title_4` | 9.00 s | `festival/opening-titles-4.mp4` | 9.50 s |
+| 03:11:00 | Opening titles | `nw_dc_title_5` | 8.79 s | `festival/opening-titles-5.mp4` | 9.29 s |
+| 03:19:19 | Opening titles | `nw_dc_title_6` | 9.00 s | `festival/opening-titles-6.mp4` | 9.50 s |
+| 03:28:19 | Opening titles | `nw_dc_title_7` | 6.79 s | `festival/opening-titles-7.mp4` | 7.29 s |
+| 03:35:14 | Opening titles | `nw_dc_title_8` | 7.13 s | `festival/opening-titles-8.mp4` | 7.13 s |
 | 04:37:06 | 3 — Three days later | `nw_b73` | 3.13 s | `festival/alive-s3-laundry-rain.mp4` | 3.63 s |
 | 04:40:09 | 3 — Three days later | `nw_b74` | 3.58 s | `festival/alive-s3-elevated-line.mp4` | 4.08 s |
 | 04:43:23 | 3 — Three days later | `nw_b75` | 3.54 s | `festival/alive-s3-lit-window.mp4` | 4.04 s |
@@ -448,7 +456,7 @@ Every video clip the Festival Cut plays, in film order. **Timecode** is what the
 | 78:32:13 | 100 — The city goes on | `nw_b1675` | 6.54 s | `festival/alive-s100-kaneko-steam.mp4` | 7.04 s |
 | 79:07:12 | 100 — The city goes on | `nw_b1687` | 12.67 s | `festival/ltx-final-three-in-the-steam.mp4` | 13.17 s |
 
-418 pieces on screen, from 418 clips.
+426 pieces on screen, from 426 clips.
 
 ## In the folder but not in the film
 
