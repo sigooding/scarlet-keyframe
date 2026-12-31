@@ -28,7 +28,7 @@ EDL = [
     (19.62, 2, 205, "night", dict(dy=60, lo=75, hi=135)),                                                           # three men
     (20.91, 2, 253, "red", dict(lo=70, hi=130)),                                                             # the gun, on the hit
     (24.27, 2, 346, "night", dict(dy=60, lo=60, hi=130)),                                                           # Vera hides
-    (25.64, 2, 408, "silver", dict(lo=70, hi=190, zoom=1.07)),                                               # the glass, on the hit
+    (25.64, 2, 415, "silver", dict(lo=70, hi=190, zoom=1.07)),                                               # the glass, on the hit
     (28.38, 7, 0, "amber", dict(lo=22, hi=130)),                                                             # the Hive, through the keyhole
     (30.92, 1, 97, "amber", dict(dy=90, lo=70, hi=130)),                                                            # they run
     (34.42, 7, 61, "amber", dict(dy=30, lo=70, hi=190)),                                                            # shadows on the sheets
