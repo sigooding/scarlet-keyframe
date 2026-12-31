@@ -72,6 +72,8 @@ About half a second after a line, unless the next person speaks sooner. `npx vit
 
 `lipSyncTimings` in `src/data/festival-cut.json` records where each clip's lines fall, and the festival test fails if one moves by more than a frame. `npx vite-node $W/lipsync-timings.ts --check` lists drift; `--write <clip>` records a clip. Put the line back or remake the take: never re-record the timing just to pass.
 
+**The guard only proves a line hasn't moved, not that it is on the lips.** After fitting a take, run `<venv>/bin/python -I $W/lips_vs_voice.py <face_landmarker.task> --film <clip name>`: it lists a mouth that talks in silence, and a line on shut lips. Then lay the voice over the mouth with the same script (its header says how): the lips must be shut on every b, p and m. Merely parted lips are not a line.
+
 ## A take's own sound
 
 The user likes it where it's good ("keep the sounds in the video as they are realistic and then just have music over top"): offer it.

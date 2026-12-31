@@ -6288,6 +6288,11 @@
    "offsetMs": 8000,
    "durationMs": 107334,
    "fadeInMs": 4000
+  },
+  "ac_vox_282": {
+   "offsetMs": 508,
+   "src": "/film/voice/s22/197-vera-i-believe-he-was-sad-i-repaced.mp3",
+   "durationMs": 12237
   }
  },
  "voiceGainDb": {
@@ -9923,8 +9928,8 @@
    "shot": "nw_b555",
    "lines": [
     {
-     "voice": "/film/voice/s22/197-vera-i-believe-he-was-sad-i.mp3",
-     "atMs": 2425
+     "voice": "/film/voice/s22/197-vera-i-believe-he-was-sad-i-repaced.mp3",
+     "atMs": 508
     }
    ]
   },
@@ -11770,6 +11775,66 @@
   },
   "nw_b67": {
    "text": "He takes one step toward the counter. A voice in his earpiece: one word. He turns and goes."
+  },
+  "nw_b555": {
+   "captions": [
+    {
+     "text": "I believe he was sad. I don't know if I believe the rest.",
+     "inFrame": 14,
+     "outFrame": 122,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "A man wrote to me last week. He said Dad didn't do it.",
+     "inFrame": 174,
+     "outFrame": 270,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "He said the police knew.",
+     "inFrame": 270,
+     "outFrame": 321,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "What did you do?",
+     "inFrame": 341,
+     "outFrame": 395,
+     "speaker": "JACK",
+     "isNarration": false
+    },
+    {
+     "text": "I threw it in the bin.",
+     "inFrame": 395,
+     "outFrame": 444,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "A stranger, after twenty years, saying he can prove it?",
+     "inFrame": 444,
+     "outFrame": 550,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "I thought he wanted money. And if he didn't… then nobody looked.",
+     "inFrame": 550,
+     "outFrame": 671,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "Twenty years, and nobody even looked. I couldn't.",
+     "inFrame": 671,
+     "outFrame": 767,
+     "speaker": "VERA",
+     "isNarration": false
+    }
+   ]
   }
  },
  "sceneTitles": {

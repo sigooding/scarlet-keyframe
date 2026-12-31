@@ -96,6 +96,8 @@ The user kept these as the reasons for building scenes in grey boxes, and the wa
   as jointed figures (body, head and eyes move separately), the blocking (Sakai stops
   3 m from Mara), and his keyframed b24–b25 performance: he walks in looking back,
   sees her, stops, shakes his head, and raises his hand (stay there).
+- Job `shoot` (31 Dec 2026): the first 30 s of the shooting as one 45 s take, one camera a shot (`SHOOT_CAMS`), to check who
+  is where. It moved two cameras: Mara stood in plain sight behind Sakai, and he lay under the film's lower black bar.
 - The T6 scene (b39–b42, 18 s): the sedan leaves, Mara waits, leans out, steps out and
   hurries to the dying Sakai, kneels, the phone, the key, his last line, his death. Six
   cameras (`T6CAMS`), all east of the line between them, no over-the-shoulder shots.

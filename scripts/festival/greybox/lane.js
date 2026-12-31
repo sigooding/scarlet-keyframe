@@ -744,6 +744,30 @@ function frameAnim(F) {
   cam.updateProjectionMatrix();
 }
 
+// ---------------------------------------------------------------- the shooting as one 45 s take (31 Dec 2026)
+// [take s, animatic s]: the animatic's own moves, paced for the take. Its shot falls at 14.0 s, where the song's beat returns.
+const SHOOT_T = [[0, 50.1], [2.6, 52.7], [3.6, 55.6], [9.6, 61.6], [12.6, 64.2], [14.0, 64.55], [15.4, 66.0], [19.4, 70.6], [20.3, 71.5], [23.0, 74.9], [24.0, 76.2], [26.0, 78.0], [26.7, 78.3], [30.2, 80.7], [45, 80.7]];
+const SHOOT_CAMS = [ // [take s, camera, target, lens mm]
+  [0.0, [-0.1, 1.2, -12.3], [-0.15, 1.15, 0.0], 40],     // 1 behind him: the car comes in and stops, two men get out
+  [6.0, [-0.3, 0.55, -1.75], [-0.4, 1.05, -9.0], 28],    // 2 from the bumper: their backs, him small beyond them
+  [10.0, [-1.25, 1.35, -8.2], [-0.72, 1.42, -9.65], 55],  // 3 him, close, the empty lane behind him (from the other side Mara shows): "After twenty years."
+  [12.7, [-1.15, 0.95, -10.75], [-2.4, 0.9, -12.15], 45], // 4 her, behind the crates; the shot at 14.0
+  [16.7, [-0.1, 0.28, -11.6], [-0.2, 0.5, -6.0], 32],    // 5 the street: he lies across the lane, their shoes beyond
+  [19.4, [-0.3, 0.95, -8.95], [-0.3, 1.45, -6.7], 32],   // 6 the two men: "First position done."
+  [24.0, [-1.9, 1.3, -12.9], [-0.6, 0.7, -4.5], 35],     // 7 her view over the crates: they get in (the take is framed like s1-scrap-watch-doorway-5.mp4)
+  [26.7, [-0.2, 4.6, -16.8], [-0.2, 0.2, -5.2], 28],     // 8 high and wide: the car backs out and leaves; he is alone
+];
+let shoot = false;
+function frameShoot(F) {
+  const t = F / 24; let i = 1; while (i < SHOOT_T.length - 1 && t > SHOOT_T[i][0]) i++;
+  const [t0, a0] = SHOOT_T[i - 1], [t1, a1] = SHOOT_T[i], a = mixv(a0, a1, clamp01((t - t0) / (t1 - t0)));
+  A.visible = true; puddle.visible = false; poseCarA(a); poseMen(a); poseSakaiA(a); poseMaraA(a); gun.visible = flash.visible = false;
+  man1.shoulderR.rotation.set(0, 0, 0.07); man1.elbowR.rotation.x = -0.15;                     // hands low: the shot is only heard
+  const m = mara; m.hips.position.y = m.legLen * 0.3; m.legL.rotation.x = m.legR.rotation.x = -1.9; m.kneeL.rotation.x = m.kneeR.rotation.x = 2.5;  // crouched
+  let c = SHOOT_CAMS[0]; for (const x of SHOOT_CAMS) if (t >= x[0]) c = x;
+  cam.fov = lensFov(c[3]); cam.position.set(...c[1]); cam.lookAt(...c[2]); cam.updateProjectionMatrix();
+}
+
 // ---------------------------------------------------------------- the crane down to Mara (the new opening, 30 Dec 2026)
 // 7.2 s = 173 frames: from 11 m over the crossing, looking north up the lane, down to her height on the pavement east
 // of the vending machine. She walks west along the north pavement and stops short of the machine at the end.
@@ -779,6 +803,7 @@ const SHOTS = {
   t6: () => { film(true); seq6(true); camT6(0); },
   plan6: () => { film(false); seq6(true); annot24.forEach((o) => { o.visible = false; }); withLabels(planLabels6); cam.fov = lensFov(28); cam.position.set(-0.3, 17, -11.0); cam.up.set(0, 0, -1); cam.lookAt(-0.3, 0, -11.0); },
   anim: () => { film(true); setAnim(true); },
+  shoot: () => { film(true); setAnim(true); shoot = true; },
   crane: () => { film(true); turnMachine(true); sakai.root.visible = false; cam.fov = lensFov(28); crane = true; },
   oblique: () => { film(false); withLabels(obliqueLabels); cam.fov = lensFov(28); cam.position.set(5.8, 6.4, -8.0); cam.lookAt(-1.3, 0.7, -10.6); },
 };
@@ -787,9 +812,10 @@ var crane = false;
 function seq6(on) { t6on = on; T6.visible = on; sakai.root.visible = mara.root.visible = !on; }
 window.GB = {
   ready: false,
-  setShot(name) { shot = name; cam.up.set(0, 1, 0); seq6(false); setAnim(false); crane = false; turnMachine(false); for (const c of [...labels.children]) labels.remove(c); SHOTS[name](); cam.updateProjectionMatrix(); },
+  setShot(name) { shot = name; cam.up.set(0, 1, 0); seq6(false); setAnim(false); crane = false; shoot = false; turnMachine(false); for (const c of [...labels.children]) labels.remove(c); SHOTS[name](); cam.updateProjectionMatrix(); },
   frame(f) {
     if (crane) poseCrane(f);
+    else if (shoot) frameShoot(f);
     else if (anim) frameAnim(f);
     else if (t6on) { poseT6(f); if (shot === 't6') camT6(f); } else poseSakai(f);
     renderer.render(scene, cam); return renderer.domElement.toDataURL('image/png');
