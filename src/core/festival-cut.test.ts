@@ -444,6 +444,18 @@ describe("The Festival Cut", () => {
     expect(exportCut.story.scenes.filter((sc) => sc.particles && sc.particles !== "none").length).toBeGreaterThan(200);
   });
 
+  it("opens on the silhouette titles: one video cut hard from piece to piece, its own lettering, as long as the song", () => {
+    // the user, 31 Dec 2026: "create a stylish intro-credits video with silohettes", then "get it in"
+    const shots = festival.story.scenes.find((sc) => sc.id === "nw_title")!.dialogueBeats! as Array<Record<string, unknown>>;
+    expect(shots.length).toBe(8);
+    for (const [i, b] of shots.entries()) {
+      expect(String(b.background)).toBe(`video:/film/video/festival/opening-titles-${i + 1}.mp4`);
+      expect(b.titleCard).toBeUndefined();
+      if (i) expect(b.backgroundTransition).toBeUndefined();
+    }
+    expect(shots.reduce((t, b) => t + Number(b.durationFrames), 0)).toBe(1376);
+  });
+
   it("credits the cast to ElevenLabs and ends on the credits, without the tagline", () => {
     const order = buildKeyframes(festival.story);
     const last = order[order.length - 1];
