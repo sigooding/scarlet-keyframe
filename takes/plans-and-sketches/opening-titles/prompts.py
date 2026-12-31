@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The four 20 s silhouette takes of 31 Dec 2026 (HappyWan, 480p, no sound): python3 prompts.py <1-4> <node id of each picture, in order>  -> the prompt as the node's parts list.
+"""The silhouette takes of 31 Dec 2026 (HappyWan, 480p, no sound): 1-4 are 20 s and red; 5-7 are 12 s, in the palette (blue, silver, amber), after the user's "too much use of red?": python3 prompts.py <1-7> <node id of each picture, in order>  -> the prompt as the node's parts list.
 The first take (silhouettes-480p.mp4) sent colour pictures of the cast, and faces, a shirt and a shoulder bag showed. These send only black-and-red pictures (refs/)."""
 import json, sys
 
@@ -70,6 +70,57 @@ Shot 4 [9.5-13s]: Hard cut. A wide shot, full length, a low camera, still, again
 Shot 5 [13-16.5s]: Hard cut. A medium-wide shot from the knees up, side on, eye level, the camera pushing in very slowly. Jack on the left, facing right, and Vera on the right, facing left, stand close together, solid black, under one open black umbrella that he holds up between them. Rain runs off its edge in bright drops. She slowly lifts one hand and lays it flat on the front of his coat. They look at each other, lips closed; their faces stay a hand's width apart.
 Shot 6 [16.5-20s]: Hard cut. A wide shot, a low camera, still, on the mirror-wet floor. Seen from behind, Jack on the left and Vera on the right walk slowly away from the camera, close together under the one umbrella, into the glowing red mist, growing smaller and smaller, their long reflections reaching back towards the camera."""),
 }
+
+def look(colour, name, who, extra=""):
+    """LOOK in another of the palette's colours"""
+    t = LOOK.replace("one deep, saturated blood red", "one " + colour).replace("black, blood red, and", f"black, {name}, and").replace("No grey, blue, green or brown.", "No red and no other colour." if not extra else extra)
+    return t.format(who=who)
+
+
+def style(colour): return f" sets the style: this exact {colour} light, these exact solid black shapes with nothing visible inside them."
+
+
+BLUE, SILVER, AMBER = "deep, cold night blue, like moonlight through mist", "cool, pale silver white, like an old black-and-white film", "warm, deep amber, like old lamps in smoke"
+MEN = "The masked man is tall and broad, in a long dark coat, with a knitted mask that makes his head smooth, round and featureless; his hands are empty."
+
+TAKES.update({
+5: ("The city at night", ["blue-vera", "blue-jack-bridge"], """[Overview]
+A stylish main-title sequence in silhouette: one take with hard cuts between four shots, at 3, 6 and 9 seconds. Tokyo at night in cold blue light: a woman under a giant moon, a giant shadow on a wall, a staircase seen from above, and a man in a telephone box in the rain.
+
+[Reference assets]
+{0} is Vera, and it""" + style("cold blue") + """ Use her outline in shots 1 and 2, without the umbrella.
+{1} is Jack from behind in his long overcoat, with Tokyo's skyline: use it for his outline in shot 4 and for the shapes of the skyline in shot 1, without the umbrella.
+
+""" + look(BLUE, "night blue", VERA.format(v="a knee-length slip dress and heels") + " " + JACK + " " + MEN + " Nobody else ever appears."), """[Shot plan]
+Shot 1 [0-3s]: A wide shot, full length, a low camera, rising very slowly. An enormous, pale full moon stands low over the city and fills the middle of the frame. In front of it, on a broad, flat rooftop, Vera stands small and solid black in exact profile, facing left, one hand holding her hair back in the wind, her dress blowing gently to the right. Beside her on the roof stands a round water tank on legs; behind and below, the skyline of Tokyo is solid black. Thin mist drifts across the moon.
+Shot 2 [3-6s]: Hard cut. A wide shot, side on, the camera still. One tall, bare wall fills the whole background, lit by a single cold blue lamp from the left. Vera, small, full length and solid black, walks along the foot of the wall from left to right with quick, even steps. Behind her, on the wall, slides a gigantic, sharp black shadow of the masked man's head and shoulders in his long coat, four times her height, moving the same way and slowly gaining on her. Only his shadow is ever seen, never the man himself.
+Shot 3 [6-9s]: Hard cut. Looking straight down, exactly from above, into the middle of a deep, round stairwell: the black railings and steps wind down in one perfect spiral, ring inside ring, to a small bright blue circle of light at the bottom. The camera turns slowly clockwise. Two tiny black figures, Vera and Jack, run down the steps one behind the other, round the spiral, towards the light.
+Shot 4 [9-12s]: Hard cut. A medium-wide shot from the street, eye level, the camera pushing in very slowly. An old glass telephone box stands in the centre in heavy rain, its frame solid black, its glass glowing blue from inside, water running down the panes. Inside, from the knees up, solid black, Jack stands in profile, facing right, the telephone receiver at his ear. He listens; he slowly lowers the receiver and lets his head sink. His lips stay closed."""),
+6: ("The gun and the smoke", ["silver-two", "silver-mara"], """[Overview]
+A stylish main-title sequence in silhouette: one take with hard cuts between four shots, at 3.5, 6.5 and 9.5 seconds. Pale silver light, like an old black-and-white film: a man with an umbrella at the end of a tunnel, a row of bullets that looks like a city, smoke that becomes a woman's face, and a woman walking with one shoe. It is all shadow play with actors and props, and nothing is fired.
+
+[Reference assets]
+{0} is Vera on the left and Jack on the right, in front of a round light, and it""" + style("silver-white") + """ Use Jack's outline in shot 1.
+{1} is Mara's head in profile: use this exact outline, the long straight hair with loose wet strands, for the face in the smoke in shot 3.
+
+""" + look(SILVER, "silver white", JACK + " Vera is a slim woman, seen only from the knees down. Mara is a woman in her twenties, seen only as smoke. Nobody else ever appears."), """[Shot plan]
+Shot 1 [0-3.5s]: A wide shot, full length, eye level, the camera still, looking straight through a dark, round concrete tunnel at its far mouth: one big, perfectly round circle of silver-white light in the centre, everything around it pure black. Jack, solid black, in his long overcoat, a closed umbrella in his hand like a walking stick, walks into the circle from the right in profile and stops exactly in the middle. He turns to face the camera, raises the umbrella and points it straight at the lens, and it springs open: its round black canopy grows until it fills the whole circle and the whole frame is black.
+Shot 2 [3.5-6.5s]: Hard cut. Extreme close-up at table height, the camera gliding slowly from left to right. A row of upright prop cartridges of different heights stands on a wet, black, mirror-smooth surface, solid black against glowing silver mist, so that they look exactly like the skyline of a city at night, with their reflections below them. At 5.5 seconds the tallest one in the middle tips over and falls slowly on its side, and a ring of ripples runs out through the reflection. Nobody is seen.
+Shot 3 [6.5-9.5s]: Hard cut. Close-up, eye level, the camera still, against plain silver white. A thick ribbon of black smoke rises from below the frame, curls and gathers, and for one moment forms Mara's head in exact profile, facing left, with her long hair flowing down out of soft smoke. She lowers her head a little. Then the face loosens, thins out and drifts away to the right, until only plain silver light is left.
+Shot 4 [9.5-12s]: Hard cut. A low camera at floor level, still. Only a woman's legs from the knees down, solid black, the hem of her dress above them: she walks slowly from left to right across a mirror-wet street in fine rain, in front of plain silver light. The foot nearer the camera wears a high-heeled shoe; the foot further from the camera is bare and walks on its toes. Her walk is uneven because of it, but calm. Every step sends a ring of ripples through her reflection."""),
+7: ("Lamplight", ["amber-two-running", "amber-passage"], """[Overview]
+A stylish main-title sequence in silhouette: one take with hard cuts between four shots, at 2.5, 6.5 and 9 seconds. Old Tokyo in warm amber lamplight: a woman seen through a giant keyhole, shadows on hanging sheets, a telephone left hanging, and a bird that leaves its cage.
+
+[Reference assets]
+{0} is Vera and Jack running hand in hand, and it""" + style("amber") + """ Use their outlines in shot 2.
+{1} is the Hive's passage, a narrow, wet corridor with pipes, cables and hanging bulbs: use it for the place in shot 1.
+
+""" + look(AMBER, "deep amber", VERA.format(v="a long, loose coat over a knee-length dress") + " " + JACK + " " + MEN + " Nobody else ever appears.", "No other colour, except the small red bird in shot 4."), """[Shot plan]
+Shot 1 [0-2.5s]: The whole frame is pure black except for one huge opening in the shape of an old keyhole, a circle with a flared slot below it, upright in the centre. Through it glows the Hive's passage in amber mist, in one-point perspective. In the passage, seen through the keyhole, Vera, full length and solid black, runs away from the camera towards the light, her coat streaming behind her, growing smaller. The camera pushes slowly towards the keyhole.
+Shot 2 [2.5-6.5s]: Hard cut. A wide shot, side on, the camera still. Three big white bed sheets hang side by side on washing lines and fill the frame, glowing amber from lamps behind them, moving gently in the wind. On the sheets fall the sharp, solid black shadows of people behind them: first Vera and Jack, full length, run hand in hand from left to right, Jack in front, and leave the frame at the right. A moment later the tall shadow of the masked man walks in slowly from the left, stops in the middle sheet and turns his head from side to side, searching. Only shadows are seen, never the people themselves.
+Shot 3 [6.5-9s]: Hard cut. Close-up, eye level, the camera still. A window with a horizontal slatted blind glows amber in the background. In front of it an old telephone receiver, solid black, hangs upside down from its curly black cord, which comes in from the top of the frame, and swings slowly from left to right and back, turning a little. Nobody is seen.
+Shot 4 [9-12s]: Hard cut. A medium shot, eye level, the camera still, against plain, glowing amber. An old, round-topped wire birdcage hangs in the centre from a chain, a delicate, solid black outline, its little door open. A small bird, solid black, sits on the perch inside. It hops to the open door, spreads its wings and flies out to the upper right, and as it leaves the cage it turns a bright, glossy red. The empty cage swings gently."""),
+})
 
 if __name__ == "__main__":
     name, refs, head, shots = TAKES[int(sys.argv[1])]; nodes = sys.argv[2:]; text = head + "\n\n" + shots
