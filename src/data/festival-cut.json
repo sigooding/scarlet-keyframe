@@ -4468,7 +4468,7 @@
   "nw_b1306": "/film/video/festival/alive-s78-walkway.mp4",
   "nw_b1444": "/film/video/festival/alive-s84-the-bulb.mp4",
   "nw_b1558": "/film/video/festival/alive-s93-wipers.mp4",
-  "nw_b1648": "/film/video/festival/alive-s98-they-watch-it-pass.mp4",
+  "nw_b1648": "/film/video/festival/lipsync-vera-and-jack-the-train-passes-4.mp4",
   "nw_b818": "/film/video/festival/lipsync-jack-and-mrsnoda-ill-get-him-3.mp4",
   "nw_b1226": "/film/video/festival/lipsync-vera-dont-you-knew-7.mp4",
   "nw_b725": "/film/video/festival/lipsync-jack-a-man-a-debt.mp4",
@@ -4723,7 +4723,13 @@
   "nw_b29": "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-4.mp4",
   "nw_b32": "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-6.mp4",
   "nw_b33": "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-7.mp4",
-  "nw_b38": "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-10.mp4"
+  "nw_b38": "/film/video/festival/lipsync-oldman-and-maskedman-the-shooting-10.mp4",
+  "nw_b1617": "/film/video/festival/lipsync-vera-and-jack-on-the-roof-1.mp4",
+  "nw_b1622": "/film/video/festival/lipsync-vera-and-jack-on-the-roof-2.mp4",
+  "nw_b1627": "/film/video/festival/lipsync-vera-and-jack-on-the-roof-3.mp4",
+  "nw_b1637": "/film/video/festival/lipsync-vera-and-jack-the-train-passes-1.mp4",
+  "nw_b1638": "/film/video/festival/lipsync-vera-and-jack-the-train-passes-2.mp4",
+  "nw_b1640": "/film/video/festival/lipsync-vera-and-jack-the-train-passes-3.mp4"
  },
  "sfx": [
   {
@@ -6332,6 +6338,24 @@
   },
   "ac_sfx_12": {
    "offsetMs": 2960
+  },
+  "ac_vox_729": {
+   "src": "/film/voice/s98/155-vera-steadily-mom-flies-home-tonight-on-the-lips.mp3",
+   "offsetMs": 898,
+   "durationMs": 3922
+  },
+  "ac_vox_730": {
+   "src": "/film/voice/s98/155-vera-gently-i-told-her-you-were-on-the-lips.mp3",
+   "offsetMs": 6943,
+   "durationMs": 2207
+  },
+  "ac_vox_732": {
+   "src": "/film/voice/s98/155-vera-gently-and-you-on-the-lips.mp3",
+   "offsetMs": 10475,
+   "durationMs": 890
+  },
+  "ac_vox_740": {
+   "offsetMs": 458
   }
  },
  "voiceGainDb": {
@@ -6961,8 +6985,14 @@
    "beatId": "nw_b1632",
    "cuts": [
     {
-     "from": 37,
-     "to": 135,
+     "from": 0,
+     "to": 11,
+     "picture": "video:/film/video/festival/lipsync-vera-and-jack-on-the-roof-4.mp4",
+     "text": "She takes the bird clip."
+    },
+    {
+     "from": 11,
+     "to": 100,
      "picture": "video:/film/video/festival/lipsync-vera-liar-it-was-mine.mp4",
      "text": "Vera: Liar. It was mine."
     }
@@ -9635,6 +9665,61 @@
     }
    ]
   },
+  "/film/video/festival/lipsync-vera-and-jack-on-the-roof-1.mp4": {
+   "shot": "nw_b1617",
+   "lines": [
+    {
+     "voice": "/film/voice/s98/155-vera-steadily-mom-flies-home-tonight-on-the-lips.mp3",
+     "atMs": 898
+    },
+    {
+     "voice": "/film/voice/s98/155-vera-gently-i-told-her-you-were-on-the-lips.mp3",
+     "atMs": 6943
+    },
+    {
+     "voice": "/film/voice/s98/155-vera-gently-and-you-on-the-lips.mp3",
+     "atMs": 10475
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-jack-on-the-roof-2.mp4": {
+   "shot": "nw_b1622",
+   "lines": [
+    {
+     "voice": "/film/voice/s98/155-jack-dryly-i-give-my-statement-to.mp3",
+     "atMs": 0
+    },
+    {
+     "voice": "/film/voice/s98/155-vera-evenly-ishida-left-a-note-in.mp3",
+     "atMs": 8792
+    },
+    {
+     "voice": "/film/voice/s98/155-jack-dryly-is-that-what-it-says.mp3",
+     "atMs": 14667
+    },
+    {
+     "voice": "/film/voice/s98/155-vera-dryly-that-s-what-the-police.mp3",
+     "atMs": 16833
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-jack-on-the-roof-3.mp4": {
+   "shot": "nw_b1627",
+   "lines": [
+    {
+     "voice": "/film/voice/s98/156-jack-gently-this-is-yours.mp3",
+     "atMs": 1800
+    },
+    {
+     "voice": "/film/voice/s98/156-jack-gently-she-told-me-your-dad.mp3",
+     "atMs": 4750
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-jack-on-the-roof-4.mp4": {
+   "shot": "nw_b1632",
+   "lines": []
+  },
   "/film/video/festival/lipsync-vera-and-jack-paid-to-listen-1.mp4": {
    "shot": "nw_b560",
    "lines": [
@@ -9865,6 +9950,56 @@
     {
      "voice": "/film/voice/s62/231-vera-ten-oclock.mp3",
      "atMs": 9155
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-jack-the-train-passes-1.mp4": {
+   "shot": "nw_b1637",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-vera-and-jack-the-train-passes-2.mp4": {
+   "shot": "nw_b1638",
+   "lines": []
+  },
+  "/film/video/festival/lipsync-vera-and-jack-the-train-passes-3.mp4": {
+   "shot": "nw_b1640",
+   "lines": [
+    {
+     "voice": "/film/voice/s98/157-vera-unsteadily-i-m-not-flying-home.mp3",
+     "atMs": 2958
+    },
+    {
+     "voice": "/film/voice/s98/157-vera-earnestly-somebody-from-mara-s-family.mp3",
+     "atMs": 7050
+    },
+    {
+     "voice": "/film/voice/s98/157-jack-gently-you-don-t-have-to.mp3",
+     "atMs": 11333
+    },
+    {
+     "voice": "/film/voice/s98/157-vera-simply-i-know.mp3",
+     "atMs": 13333
+    }
+   ]
+  },
+  "/film/video/festival/lipsync-vera-and-jack-the-train-passes-4.mp4": {
+   "shot": "nw_b1648",
+   "lines": [
+    {
+     "voice": "/film/voice/s98/157-vera-wistfully-i-don-t-know-what.mp3",
+     "atMs": 1342
+    },
+    {
+     "voice": "/film/voice/s98/157-jack-earnestly-neither-do-i.mp3",
+     "atMs": 4250
+    },
+    {
+     "voice": "/film/voice/s98/157-vera-dryly-i-still-have-your-lighter.mp3",
+     "atMs": 6167
+    },
+    {
+     "voice": "/film/voice/s98/157-jack-gently-i-know.mp3",
+     "atMs": 8500
     }
    ]
   },
@@ -10228,11 +10363,11 @@
   }
  },
  "removeCaptions": {
-  "nw_b1617": [
-   "I was."
-  ],
   "nw_b261": [
    "Yes."
+  ],
+  "nw_b1617": [
+   "I was."
   ]
  },
  "textPatches": {
@@ -11930,6 +12065,42 @@
   "nw_b38": {
    "text": "They get in, and the sedan pulls away.",
    "captions": []
+  },
+  "nw_b1617": {
+   "captions": [
+    {
+     "text": "Mom flies home tonight. She's taking Mara with her.",
+     "inFrame": 20,
+     "outFrame": 130,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "I told her you were with her at the end.",
+     "inFrame": 165,
+     "outFrame": 232,
+     "speaker": "VERA",
+     "isNarration": false
+    },
+    {
+     "text": "And you?",
+     "inFrame": 247,
+     "outFrame": 287,
+     "speaker": "VERA",
+     "isNarration": false
+    }
+   ]
+  },
+  "nw_b1632": {
+   "captions": [
+    {
+     "text": "Liar. It was mine.",
+     "inFrame": 11,
+     "outFrame": 100,
+     "speaker": "VERA",
+     "isNarration": false
+    }
+   ]
   }
  },
  "sceneTitles": {
@@ -12121,7 +12292,8 @@
   "nw_b31": 64,
   "nw_b32": 96,
   "nw_b33": 65,
-  "nw_b38": 32
+  "nw_b38": 32,
+  "nw_b1632": 100
  },
  "lCuts": [
   "ac_vox_133",
@@ -12225,9 +12397,16 @@
   "nw_b1567": 161,
   "nw_b157~fc1": 44,
   "nw_b157~fc3": 66,
+  "nw_b1617": 287,
+  "nw_b1622": 509,
+  "nw_b1627": 237,
   "nw_b163": 289,
-  "nw_b1632~fc1": 98,
+  "nw_b1632": 11,
+  "nw_b1632~fc1": 89,
   "nw_b1635": 264,
+  "nw_b1637": 69,
+  "nw_b1638": 102,
+  "nw_b1640": 354,
   "nw_b1648": 246,
   "nw_b1659": 106,
   "nw_b1661": 96,

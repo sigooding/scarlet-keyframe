@@ -239,12 +239,6 @@
   "frames": 106,
   "lastMoving": 95
  },
- "/film/video/festival/alive-s98-they-watch-it-pass.mp4": {
-  "bytes": 2586912,
-  "fps": 24,
-  "frames": 258,
-  "lastMoving": 257
- },
  "/film/video/festival/alive-s98-train-passes.mp4": {
   "bytes": 2216605,
   "fps": 24,
@@ -1841,6 +1835,30 @@
   "frames": 297,
   "lastMoving": 293
  },
+ "/film/video/festival/lipsync-vera-and-jack-on-the-roof-1.mp4": {
+  "bytes": 4926214,
+  "fps": 24,
+  "frames": 299,
+  "lastMoving": 298
+ },
+ "/film/video/festival/lipsync-vera-and-jack-on-the-roof-2.mp4": {
+  "bytes": 9134078,
+  "fps": 24,
+  "frames": 521,
+  "lastMoving": 520
+ },
+ "/film/video/festival/lipsync-vera-and-jack-on-the-roof-3.mp4": {
+  "bytes": 4002279,
+  "fps": 24,
+  "frames": 248,
+  "lastMoving": 247
+ },
+ "/film/video/festival/lipsync-vera-and-jack-on-the-roof-4.mp4": {
+  "bytes": 286071,
+  "fps": 24,
+  "frames": 11,
+  "lastMoving": 10
+ },
  "/film/video/festival/lipsync-vera-and-jack-paid-to-listen-1.mp4": {
   "bytes": 1919472,
   "fps": 24,
@@ -1918,6 +1936,30 @@
   "fps": 24,
   "frames": 261,
   "lastMoving": 248
+ },
+ "/film/video/festival/lipsync-vera-and-jack-the-train-passes-1.mp4": {
+  "bytes": 1296414,
+  "fps": 24,
+  "frames": 81,
+  "lastMoving": 80
+ },
+ "/film/video/festival/lipsync-vera-and-jack-the-train-passes-2.mp4": {
+  "bytes": 2057454,
+  "fps": 24,
+  "frames": 114,
+  "lastMoving": 113
+ },
+ "/film/video/festival/lipsync-vera-and-jack-the-train-passes-3.mp4": {
+  "bytes": 5792394,
+  "fps": 24,
+  "frames": 366,
+  "lastMoving": 365
+ },
+ "/film/video/festival/lipsync-vera-and-jack-the-train-passes-4.mp4": {
+  "bytes": 5017546,
+  "fps": 24,
+  "frames": 246,
+  "lastMoving": 245
  },
  "/film/video/festival/lipsync-vera-and-jack-whats-this.mp4": {
   "bytes": 5109227,
