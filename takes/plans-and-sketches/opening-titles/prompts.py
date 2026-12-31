@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The silhouette takes of 31 Dec 2026 (HappyWan, 480p, no sound): 1-4 are 20 s and red; 5-7 are 12 s, in the palette (blue, silver, amber), after the user's "too much use of red?": python3 prompts.py <1-7> <node id of each picture, in order>  -> the prompt as the node's parts list.
+"""The silhouette takes of 31 Dec 2026 (HappyWan, 480p, no sound): 1-4 are 20 s and red; 5-7 are 12 s, in the palette (blue, silver, amber), after the user's "too much use of red?": python3 prompts.py <1-8> <node id of each picture, in order>  -> the prompt as the node's parts list.
 The first take (silhouettes-480p.mp4) sent colour pictures of the cast, and faces, a shirt and a shoulder bag showed. These send only black-and-red pictures (refs/)."""
 import json, sys
 
@@ -121,6 +121,21 @@ Shot 1 [0-2.5s]: The whole frame is pure black except for one huge opening in th
 Shot 2 [2.5-6.5s]: Hard cut. A wide shot, side on, the camera still. Three big white bed sheets hang side by side on washing lines and fill the frame, glowing amber from lamps behind them, moving gently in the wind. On the sheets fall the sharp, solid black shadows of people behind them: first Vera and Jack, full length, run hand in hand from left to right, Jack in front, and leave the frame at the right. A moment later the tall shadow of the masked man walks in slowly from the left, stops in the middle sheet and turns his head from side to side, searching. Only shadows are seen, never the people themselves.
 Shot 3 [6.5-9s]: Hard cut. Close-up, eye level, the camera still. A window with a horizontal slatted blind glows amber in the background. In front of it an old telephone receiver, solid black, hangs upside down from its curly black cord, which comes in from the top of the frame, and swings slowly from left to right and back, turning a little. Nobody is seen.
 Shot 4 [9-12s]: Hard cut. A medium shot, eye level, the camera still, against plain, glowing amber. An old, round-topped wire birdcage hangs in the centre from a chain, a delicate, solid black outline, its little door open. A small bird, solid black, sits on the perch inside. It hops to the open door, spreads its wings and flies out to the upper right, and as it leaves the cage it turns a bright, glossy red. The empty cage swings gently."""),
+})
+
+TAKES.update({
+8: ("The long night", ["blue-vera", "blue-jack-bridge"], """[Overview]
+A stylish main-title sequence in silhouette: one take with hard cuts between four shots, at 2.5, 5.5 and 8 seconds. Tokyo at night in cold blue light: two men wait in a car in the rain, a lit window goes dark, an old woman strikes a pipe as a warning, and a man and a woman leap between two rooftops.
+
+[Reference assets]
+{0} is Vera, and it""" + style("cold blue") + """ Use her outline in shots 2 and 4, without the umbrella.
+{1} is Jack from behind in his long overcoat, with Tokyo's skyline: use it for his outline in shots 2 and 4, without the umbrella, and for the shapes of the skyline in shot 4.
+
+""" + look(BLUE, "night blue", VERA.format(v="a long, loose coat over a knee-length dress") + " " + JACK + " The two men in shot 1 are broad, in dark coats. Kaneko, in shot 3, is a small, slightly stooped old woman with her hair in a bun, in a long apron. Nobody else ever appears."), """[Shot plan]
+Shot 1 [0-2.5s]: Inside a parked car at night, the camera still on the back seat, looking forward through the windscreen. The seats, the steering wheel and the heads and shoulders of two men in the front seats, seen from behind, are solid black. Beyond the windscreen there is only a soft blue glow from the street; heavy rain runs down the glass in shining streams, and one wiper sweeps slowly across and clears it. The men sit still; the one on the left turns his head a little to the right.
+Shot 2 [2.5-5.5s]: Hard cut. A wide shot from across the street, the camera still. The flat front of an old block of flats fills the whole frame, solid black, all its windows dark but one: a single tall window a little right of the centre, glowing pale blue-white. In it, small and solid black, Jack on the left and Vera on the right stand close, face to face in profile, and hardly move. Rain falls through the light. At 4.7 seconds the light goes out, and the whole front is dark.
+Shot 3 [5.5-8s]: Hard cut. A medium shot from the waist up, side on, the camera still, against plain blue mist. A thick vertical pipe, solid black, stands at the right. Kaneko, solid black in exact profile, facing right, holds a long, heavy spanner in both hands, draws it back and strikes the pipe once, firmly, at 6.7 seconds. The pipe trembles, drops of water jump off it, and a thin jet of pale steam bursts out to the left above her.
+Shot 4 [8-11s]: Hard cut. A very wide shot, side on, a low camera travelling slowly to the right. Two flat rooftops, solid black, with water tanks and aerials, and a narrow gap between them; behind them the skyline of Tokyo and a big, glowing blue sky. Vera and Jack, small, full length and solid black, run hand in hand from left to right along the first roof, Jack in front, reach the edge, leap over the gap together at 9.5 seconds, their coats spread out like wings, land on the second roof and run on."""),
 })
 
 if __name__ == "__main__":

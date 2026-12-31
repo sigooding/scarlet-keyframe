@@ -1,4 +1,4 @@
-"""The title sequence: 57.33 s (1,376 frames) at 1920x1080, cut to the song.
+"""The title sequence: 112 s (2,688 frames) at 1920x1080, cut to the song (song.py makes it: the song to 1:10, then its own ending).
   python3 build.py <out.mp4>            the whole thing, with the song
   ... --wide                            with the film's bars, to watch on its own
   python3 build.py <sheet.jpg> --sheet  the middle frame of every shot
@@ -9,8 +9,8 @@ from concurrent.futures import ProcessPoolExecutor
 from scipy.ndimage import label, gaussian_filter
 from key import *
 HERE = Path(__file__).parent; ROOT = HERE.parents[2]
-FPS, N = 24, 1376
-TAKE = {0: "silhouettes", 1: "1-the-run", 2: "2-the-hunters", 3: "3-the-sisters-and-the-bird", 4: "4-jack-and-vera", 5: "5-the-city-at-night", 6: "6-the-gun-and-the-smoke", 7: "7-lamplight"}
+FPS, N = 24, 2688
+TAKE = {0: "silhouettes", 1: "1-the-run", 2: "2-the-hunters", 3: "3-the-sisters-and-the-bird", 4: "4-jack-and-vera", 5: "5-the-city-at-night", 6: "6-the-gun-and-the-smoke", 7: "7-lamplight", 8: "8-the-long-night"}
 PAL = dict(silver=SILVER, night=NIGHT, amber=AMBER, red=REDS)
 S, L = 118, 38                                                     # size of a name, of the small line over it
 small = lambda t: (t, L, 400, .34)
@@ -35,9 +35,29 @@ EDL = [
     (38.42, 5, 133, "amber", dict(ch=2, lo=18, hi=120, gain=1.35)),                                                     # the stairs from above
     (40.92, 7, 157, "amber", dict(lo=80, hi=170)),                                                           # the phone left hanging
     (43.42, 7, 222, "amber", dict(lo=70, hi=170, redbird=True, ink=True, text=([small("ORIGINAL SCORE"), name("SCOTT GOODING", 68)], 116, 590, "left"))),
-    (46.17, 3, 168, "silver", dict(lo=70, hi=130, soft=True, own=(.56, .15, .68, .29))),                     # Mara goes to smoke
-    (50.21, 3, 270, "silver", dict(dy=50, lo=70, hi=130)),                                                          # the umbrella becomes birds
-    (53.34, 5, 193, "night", dict(ch=2, lo=58, hi=150, gain=1.45, dy=112, fade_out=16, text=([small("WRITTEN & DIRECTED BY"), name("SCOTT GOODING", 84)], 960, 748, "center"))),   # face to face by the train
+    (46.17, 1, 0, "amber", dict(lo=70, hi=130)),                                                             # the Hive, a train passing
+    (49.66, 2, 85, "night", dict(lo=60, hi=140)),                                                            # the hunters' car
+    (52.30, 0, 205, "amber", dict(lo=95, hi=140)),                                                           # they run at us
+    (54.34, 3, 0, "night", dict(lo=30, hi=120, soft=True)),                                                  # ink in water
+    (57.78, 1, 181, "amber", dict(lo=70, hi=130)),                                                           # the iron stairs
+    (60.92, 1, 265, "amber", dict(lo=145, hi=178)),                                                          # joined hands
+    (62.52, 8, 0, "night", dict(ch=2, lo=60, hi=170)),                                                       # two men wait in the rain
+    (64.52, 8, 132, "night", dict(ch=2, lo=60, hi=170)),                                                     # Kaneko strikes the pipe
+    (66.64, 0, 265, "night", dict(lo=95, hi=140)),                                                           # they run through the dark
+    (68.54, 8, 192, "night", dict(ch=2, lo=60, hi=170)),                                                     # the leap
+    (71.54, 1, 325, "amber", dict(lo=70, hi=130)),                                                           # down the passage
+    (74.60, 0, 336, "silver", dict(lo=95, hi=140)),                                                          # face to face
+    (76.60, 0, 384, "silver", dict(asis=True)),                                      # the bird clip falls
+    (78.58, 3, 349, "silver", dict(lo=70, hi=130, own=(.3, .2, .75, .7))),                                   # a hand closes on it
+    (80.56, 3, 408, "night", dict(asis=True)),                                                           # the lost shoe
+    (83.50, 8, 60, "night", dict(ch=2, lo=60, hi=170)),                                                      # the lit window: dark before the hit
+    (85.94, 3, 168, "silver", dict(lo=70, hi=130, soft=True, own=(.56, .15, .68, .29))),                     # Mara goes to smoke
+    (89.92, 3, 265, "silver", dict(lo=70, hi=130, dy=50)),                                                   # the umbrella becomes birds
+    (93.40, 4, 229, "silver", dict(dy=80, lo=70, hi=130)),                                                          # Vera turns, alone
+    (96.84, 4, 312, "night", dict(dy=80, lo=70, hi=130)),                                                           # under one umbrella
+    (100.36, 4, 397, "night", dict(lo=70, hi=130)),                                                          # they walk away
+    (103.86, 5, 193, "night", dict(ch=2, lo=58, hi=150, gain=1.45, dy=112, fade_out=16)),                    # face to face by the train, on the last hit
+    (107.84, None, 0, "night", dict(fade_out=14, text=([small("WRITTEN & DIRECTED BY"), name("SCOTT GOODING", 84)], 960, 500, "center"))),   # on black
 ]
 at = lambda t: round(t * FPS)
 ease = lambda x: float(np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1)))
@@ -55,6 +75,7 @@ def bird(f, box):
 
 def picture(f, pal, o):
     if "dy" in o: d = round(o["dy"] / 1.5); f = np.concatenate([np.repeat(f[:1] * 0, d, 0), f[:-d]])          # lower the picture: heads clear of the film's top bar
+    if o.get("asis"): q = np.stack([up(f[..., i].astype(np.float32)) for i in range(3)], -1); return np.clip((q - 10) * 1.12, 0, 255), None   # its own colours
     raw = f; ch = o.get("ch", 0)
     if ch: f = np.repeat(f[..., ch:ch + 1], 3, -1).copy(); f[..., 1:] = np.minimum(raw[..., 0], raw[..., 1])[..., None]      # read the light from the take's own colour; what is near white stays white
     lo, hi = o.get("lo", 70), o.get("hi", 130); t, k = light(f, lo, hi)
@@ -77,7 +98,7 @@ def picture(f, pal, o):
 
 def shot(i, only=None):
     t0, take, first, pal, o = EDL[i]; a, b = at(t0), (at(EDL[i + 1][0]) if i + 1 < len(EDL) else N); n = b - a
-    fs = frames(HERE / f"{TAKE[take]}-480p.mp4", max(first - .5, 0) / FPS, (n + 1) / FPS)[:n]
+    black = take is None; fs = [np.zeros((720, 1280, 3), np.uint8)] * n if black else frames(HERE / f"{TAKE[take]}-480p.mp4", max(first - .5, 0) / FPS, (n + 1) / FPS)[:n]
     if len(fs) < n: raise SystemExit(f"shot {i}: {len(fs)} of {n} frames")
     if "zoom" in o: z = o["zoom"]; x, y = int(640 * (1 - 1 / z)), int(360 * (1 - 1 / z)); fs = [np.asarray(Image.fromarray(q[y:720 - y, x:1280 - x]).resize((1280, 720), Image.LANCZOS)) for q in fs]
     dark = pal != "silver" and not o.get("ink"); out = []; masks = []
@@ -86,7 +107,7 @@ def shot(i, only=None):
         r, x, y, al = o["text"]; ys = [y, y + (72 if len(r) > 1 else 0)]
         masks = [lines([q], x, yy, al) for q, yy in zip(r, ys)]
     for j in ([only if only is not None else n // 2] if only is not None else range(n)):
-        p, k = picture(fs[j], pal, o)
+        p, k = (np.zeros((H, W, 3), np.float32), None) if black else picture(fs[j], pal, o)
         if "title" in o:
             p = lay(p, rows[0], ease((j + 1) / 2), k, RED); p = lay(p, rows[1], ease((j - at(.62)) / 3), k, RED); p = lay(p, rows[2], ease((j - 30) / 12), k, INK)
         for q, m in enumerate(masks):
@@ -115,4 +136,4 @@ if __name__ == "__main__":
             s.save(out, quality=88); sys.exit()
         parts = list(ex.map(render, range(len(EDL))))
     lst = Path(os.environ["TITLES_TMP"]) / "list.txt"; lst.write_text("".join(f"file '{p}'\n" for p in parts))
-    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(ROOT / "public/film/audio/title-song.mp3"), "-map", "0:v", "-map", "1:a", "-map_metadata", "-1", "-t", f"{N / FPS:.4f}", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(ROOT / "public/film/audio/title-song-intro.mp3"), "-map", "0:v", "-map", "1:a", "-map_metadata", "-1", "-t", f"{N / FPS:.4f}", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
