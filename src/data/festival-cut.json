@@ -4423,7 +4423,7 @@
   "nw_b605": "/film/video/festival/lipsync-mara-he-knew-me.mp4",
   "nw_b355": "/film/video/festival/lipsync-vera-a-story-i-used-to-tell-her.mp4",
   "nw_b659": "/film/video/festival/train-loop-alive.mp4",
-  "nw_b6": "/film/video/festival/lipsync-mara-opening-not-tonight-1.mp4",
+  "nw_b6": "/film/video/festival/s1-over-the-city-down-to-mara.mp4",
   "nw_b26": "/film/video/festival/alive-s1-sedan-headlights.mp4",
   "nw_b73": "/film/video/festival/alive-s3-laundry-rain.mp4",
   "nw_b74": "/film/video/festival/alive-s3-elevated-line.mp4",
@@ -5555,6 +5555,18 @@
    "fadeInMs": 0,
    "fadeOutMs": 0,
    "loop": false
+  },
+  {
+   "id": "fc_sfx_74",
+   "lane": "sfx",
+   "src": "/film/sfx/festival/s1-over-the-city.mp3",
+   "anchorId": "nw_b6",
+   "gain": 0.62,
+   "fileMs": 13080,
+   "offsetMs": 0,
+   "fadeInMs": 0,
+   "fadeOutMs": 0,
+   "loop": false
   }
  ],
  "ambience": [
@@ -6247,8 +6259,8 @@
    "gain": 1.047
   },
   "ac_mus_760": {
-   "offsetMs": 2630,
-   "durationMs": 138870
+   "offsetMs": 11713,
+   "durationMs": 138828
   },
   "ac_vox_19": {
    "anchorId": "nw_b53",
@@ -6269,6 +6281,11 @@
   "ac_sfx_26": {
    "anchorId": "nw_b67",
    "offsetMs": 2198
+  },
+  "ac_amb_776": {
+   "offsetMs": 8000,
+   "durationMs": 107334,
+   "fadeInMs": 4000
   }
  },
  "voiceGainDb": {
@@ -8972,10 +8989,6 @@
   },
   "/film/video/festival/lipsync-mara-mr-sakai-hold-on-t6-3.mp4": {
    "shot": "nw_b42",
-   "lines": []
-  },
-  "/film/video/festival/lipsync-mara-opening-not-tonight-1.mp4": {
-   "shot": "nw_b6",
    "lines": []
   },
   "/film/video/festival/lipsync-mara-opening-not-tonight-2.mp4": {
@@ -11793,7 +11806,7 @@
   "nw_b773": 105,
   "nw_b774": 80,
   "nw_b776": 128,
-  "nw_b6": 95,
+  "nw_b6": 313,
   "nw_b8": 74,
   "nw_b10": 148,
   "nw_b12": 52,
@@ -12165,7 +12178,7 @@
   "nw_b59": 100,
   "nw_b592": 81,
   "nw_b593": 77,
-  "nw_b6": 95,
+  "nw_b6": 313,
   "nw_b60": 81,
   "nw_b605": 252,
   "nw_b61": 73,

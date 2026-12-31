@@ -1421,12 +1421,6 @@
   "frames": 47,
   "lastMoving": 46
  },
- "/film/video/festival/lipsync-mara-opening-not-tonight-1.mp4": {
-  "bytes": 1560527,
-  "fps": 24,
-  "frames": 107,
-  "lastMoving": 106
- },
  "/film/video/festival/lipsync-mara-opening-not-tonight-2.mp4": {
   "bytes": 1927355,
   "fps": 24,
@@ -2254,6 +2248,12 @@
   "fps": 24,
   "frames": 121,
   "lastMoving": 120
+ },
+ "/film/video/festival/s1-over-the-city-down-to-mara.mp4": {
+  "bytes": 6338670,
+  "fps": 24,
+  "frames": 313,
+  "lastMoving": 312
  },
  "/film/video/festival/s1-sakai-no-stay-there-1.mp4": {
   "bytes": 1387111,
