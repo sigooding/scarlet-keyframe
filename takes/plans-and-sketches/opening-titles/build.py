@@ -1,7 +1,9 @@
 """The title sequence: 57.33 s (1,376 frames) at 1920x1080, cut to the song.
   python3 build.py <out.mp4>            the whole thing, with the song
+  ... --wide                            with the film's bars, to watch on its own
   python3 build.py <sheet.jpg> --sheet  the middle frame of every shot
-EDL: a shot = (seconds in the song where it starts, take, first frame, palette, settings). Its length is the next one's start."""
+EDL: a shot = (seconds in the song where it starts, take, first frame, palette, settings). Its length is the next one's start.
+Not used, at the user's word (31 Dec 2026): the whole of take 6, the silver one ("the circle one is too much like bond")."""
 import sys, os
 from concurrent.futures import ProcessPoolExecutor
 from scipy.ndimage import label, gaussian_filter
@@ -14,29 +16,28 @@ S, L = 118, 38                                                     # size of a n
 small = lambda t: (t, L, 400, .34)
 name = lambda t, s=S: (t, s, 600, .10)
 EDL = [
-    # t, take, first frame, palette, {lo, hi: what counts as light; own: box whose own colours stay; flame; text...}
-    (0.00, 3, 2, "night", dict(lo=30, hi=150, fade=14)),                                                    # ink in water
-    (3.42, 2, 12, "night", dict(lo=60, hi=140)),                                                             # the train
-    (6.16, 4, 4, "night", dict(lo=60, hi=140)),                                                              # the man on the bridge
+    # t, take, first frame, palette, {lo, hi: what counts as light; ch: the colour to read it from (0 red, 1 green, 2 blue); own: box whose own colours stay; flame; text...}
+    (0.00, 5, 0, "night", dict(ch=2, lo=70, hi=190, fade=14)),                                               # Vera before the moon
+    (2.54, 2, 0, "night", dict(lo=60, hi=140)),                                                              # the train
+    (6.08, 4, 4, "night", dict(lo=60, hi=140)),                                                              # the man on the bridge
     (9.20, 4, 86, "night", dict(lo=95, hi=150, flame=True)),                                                 # the lighter: its flame on 10.21
-    (11.04, 4, 160, "night", dict(lo=95, hi=160, text=([small("STARRING"), name("JACK")], 1240, 690, "left"))),
+    (11.04, 4, 160, "night", dict(dy=120, lo=95, hi=160, text=([small("STARRING"), name("JACK")], 1240, 690, "left"))),
     (13.00, 0, 4, "silver", dict(lo=95, hi=140, text=([name("VERA")], 200, 760, "left"))),
     (14.92, 3, 92, "silver", dict(lo=80, hi=135, own=(.55, .10, .76, .38), text=([name("MARA")], 200, 760, "left"))),
     (16.62, 0, 72, "silver", dict(title=True)),                                                              # the title, on the big hit
-    (19.62, 2, 205, "night", dict(lo=75, hi=135)),                                                           # three men
+    (19.62, 2, 205, "night", dict(dy=60, lo=75, hi=135)),                                                           # three men
     (20.91, 2, 253, "red", dict(lo=70, hi=130)),                                                             # the gun, on the hit
-    (24.27, 2, 346, "night", dict(lo=60, hi=130)),                                                           # Vera hides
-    (25.64, 2, 408, "silver", dict(lo=70, hi=190)),                                                          # the glass, on the hit
-    (28.46, 0, 206, "amber", dict(lo=100, hi=150)),                                                          # the Hive: they run
-    (30.92, 1, 97, "amber", dict(lo=70, hi=130)),
-    (34.40, 1, 185, "amber", dict(lo=70, hi=130, text=([small("ORIGINAL SCORE"), name("SCOTT GOODING", 84)], 1180, 480, "right-side"))),
-    (37.40, 1, 268, "amber", dict(lo=110, hi=160)),                                                          # hands
-    (39.36, 1, 338, "amber", dict(lo=45, hi=110)),                                                           # away down the passage
-    (42.20, 1, 416, "amber", dict(lo=105, hi=160)),                                                          # by the round light
-    (44.80, 3, 170, "silver", dict(lo=70, hi=130, soft=True, own=(.56, .15, .68, .29))),                     # Mara turns to smoke
-    (48.78, 3, 266, "silver", dict(lo=70, hi=130)),                                                          # the umbrella becomes birds
-    (52.28, 0, 336, "silver", dict(lo=80, hi=140)),                                                          # face to face
-    (54.28, 4, 400, "night", dict(lo=70, hi=130, fade_out=20, text=([small("WRITTEN & DIRECTED BY"), name("SCOTT GOODING", 84)], 1130, 470, "left"))),
+    (24.27, 2, 346, "night", dict(dy=60, lo=60, hi=130)),                                                           # Vera hides
+    (25.64, 2, 408, "silver", dict(lo=70, hi=190, zoom=1.07)),                                               # the glass, on the hit
+    (28.38, 7, 0, "amber", dict(lo=22, hi=130)),                                                             # the Hive, through the keyhole
+    (30.92, 1, 97, "amber", dict(dy=90, lo=70, hi=130)),                                                            # they run
+    (34.42, 7, 61, "amber", dict(dy=30, lo=70, hi=190)),                                                            # shadows on the sheets
+    (38.42, 5, 133, "amber", dict(ch=2, lo=18, hi=120, gain=1.35)),                                                     # the stairs from above
+    (40.92, 7, 157, "amber", dict(lo=80, hi=170)),                                                           # the phone left hanging
+    (43.42, 7, 222, "amber", dict(lo=70, hi=170, redbird=True, ink=True, text=([small("ORIGINAL SCORE"), name("SCOTT GOODING", 68)], 116, 590, "left"))),
+    (46.17, 3, 168, "silver", dict(lo=70, hi=130, soft=True, own=(.56, .15, .68, .29))),                     # Mara goes to smoke
+    (50.21, 3, 270, "silver", dict(dy=50, lo=70, hi=130)),                                                          # the umbrella becomes birds
+    (53.34, 5, 193, "night", dict(ch=2, lo=58, hi=150, gain=1.45, dy=112, fade_out=16, text=([small("WRITTEN & DIRECTED BY"), name("SCOTT GOODING", 84)], 960, 748, "center"))),   # face to face by the train
 ]
 at = lambda t: round(t * FPS)
 ease = lambda x: float(np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1)))
@@ -53,13 +54,20 @@ def bird(f, box):
 
 
 def picture(f, pal, o):
+    if "dy" in o: d = round(o["dy"] / 1.5); f = np.concatenate([np.repeat(f[:1] * 0, d, 0), f[:-d]])          # lower the picture: heads clear of the film's top bar
+    raw = f; ch = o.get("ch", 0)
+    if ch: f = np.repeat(f[..., ch:ch + 1], 3, -1).copy(); f[..., 1:] = np.minimum(raw[..., 0], raw[..., 1])[..., None]      # read the light from the take's own colour; what is near white stays white
     lo, hi = o.get("lo", 70), o.get("hi", 130); t, k = light(f, lo, hi)
+    t = t * o.get("gain", 1)
     if o.get("soft"):                                              # smoke: keep its greys
         r = up(f[..., 0].astype(np.float32)); t = np.where(r > lo, np.clip((r - 30) / 175, 0, 1.12), t) * k
+    if o.get("plain"): t = np.clip(up(f[..., 0].astype(np.float32)) / 185, 0, 1.12) * k                                    # a grey picture: keep its greys
     own = bird(f, o["own"]) if "own" in o else None
     if own is not None: t, k = t * (1 - np.clip(own * 2, 0, 1)), k * (1 - np.clip(own * 2, 0, 1))
     out = tone(t, PAL[pal]); a = f.astype(np.float32)
-    white = step(up(np.minimum(a[..., 1], a[..., 2])), 80, 215)
+    if o.get("redbird"):                                           # only the bird is red: much more red than green in it
+        rb = gaussian_filter(step(a[..., 0], 26, 52) * step(a[..., 0] / (a[..., 1] + 8), 1.9, 2.8), .8); rb = up(rb)[..., None]; return np.clip(out * (1 - rb) + rb * np.clip(up(a[..., 0]) / 85, .3, 1.1)[..., None] * RED, 0, 255), k * (1 - rb[..., 0])
+    white = step(up(np.minimum(a[..., 1], a[..., 2])), *((42, 120) if pal == "red" else (80, 215)))
     if o.get("flame"):
         fl = step(up(a[..., 1]), 95, 190); return np.clip(out * (1 - fl[..., None]) + fl[..., None] * np.stack([up(a[..., i]) for i in range(3)], -1), 0, 255), k
     out = out + (white * (.55 if pal == "red" else .75))[..., None] * (C(236, 238, 236) - out)
@@ -69,12 +77,13 @@ def picture(f, pal, o):
 
 def shot(i, only=None):
     t0, take, first, pal, o = EDL[i]; a, b = at(t0), (at(EDL[i + 1][0]) if i + 1 < len(EDL) else N); n = b - a
-    fs = frames(HERE / f"{TAKE[take]}-480p.mp4", (first + .01) / FPS, (n + 1) / FPS)[:n]
+    fs = frames(HERE / f"{TAKE[take]}-480p.mp4", max(first - .5, 0) / FPS, (n + 1) / FPS)[:n]
     if len(fs) < n: raise SystemExit(f"shot {i}: {len(fs)} of {n} frames")
-    dark = pal != "silver"; out = []; masks = []
-    if "title" in o: rows = [lines([("NOBODY'S", 250, 700, .05)], 960, 236, "center"), lines([("WITNESS", 250, 700, .05)], 960, 560, "center"), lines([small("TOKYO IN THE RAIN")], 960, 880, "center")]
+    if "zoom" in o: z = o["zoom"]; x, y = int(640 * (1 - 1 / z)), int(360 * (1 - 1 / z)); fs = [np.asarray(Image.fromarray(q[y:720 - y, x:1280 - x]).resize((1280, 720), Image.LANCZOS)) for q in fs]
+    dark = pal != "silver" and not o.get("ink"); out = []; masks = []
+    if "title" in o: rows = [lines([("NOBODY'S", 250, 700, .05)], 960, 200, "center"), lines([("WITNESS", 250, 700, .05)], 960, 520, "center"), lines([small("TOKYO IN THE RAIN")], 960, 775, "center")]
     elif "text" in o:
-        r, x, y, al = o["text"]; al = "left" if al == "right-side" else al; ys = [y, y + (72 if len(r) > 1 else 0)]
+        r, x, y, al = o["text"]; ys = [y, y + (72 if len(r) > 1 else 0)]
         masks = [lines([q], x, yy, al) for q, yy in zip(r, ys)]
     for j in ([only if only is not None else n // 2] if only is not None else range(n)):
         p, k = picture(fs[j], pal, o)
@@ -84,6 +93,7 @@ def shot(i, only=None):
             on = ease((j - 5 - 7 * q) / 9); p = lay(p, m, on, None if dark else k, IVORY if dark else INK)
         if "fade" in o: p = p * ease((j + 1) / o["fade"])
         if "fade_out" in o: p = p * ease((n - 1 - j) / o["fade_out"])
+        if "--wide" in sys.argv: p[:132] = 0; p[948:] = 0          # as the film shows it (the app adds its own bars, so not in the file for the film)
         out.append(p.astype(np.uint8))
     return out
 
