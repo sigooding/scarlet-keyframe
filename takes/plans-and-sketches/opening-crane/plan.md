@@ -13,15 +13,14 @@ The user: "could start helicopter view of city and a crane shot to mara? just so
 
 ## Result (31 Dec 2026): `opening-480p.mp4`, the raw take, right first time
 
-Sent to the user raw. **Not in the film until they have watched it and said yes.**
+Sent to the user raw; they said yes, and it is **in the film since 31 Dec 2026** (`install.py`).
 - **As asked:** the cut at frame 135 (5.63 s); the train left to right; the lane's mouth in the middle; no neon, mist, cars or other people. The crane starts on almost exactly the view that opens the film now. Mara comes in at 7.9 s with an even step (one every 0.55 s); her face, wet hair, clothes and the one red bird on the camera's side are right. Rain, a far train, the machine's hum, nine steps; no music, no voices.
 - **Other than asked:** she walks on the road beside the pavement, and ends nearer the camera (cut at the shins), already past the machine's right side. `nw_b8` (the machine alone) comes between, so `nw_b9`, where she comes round it, still follows.
-- **The film's black bars** hide the top of her hair from about frame 285, and the tower's red lamps from the first frame. Both can be put right when it goes in, without credits: see below.
+- **The film's black bars** would have hidden the top of her hair from about frame 285, and the tower's red lamps from the first frame. `install.py` moves the picture down there.
 
-## Putting it in
+## In the film
 
-- **Framing, first** (`framing.jpg` shows it in the film's frame, on stills): move the picture down inside the bars, in rows of 720. Shot 1: `45 * (1 - n/134)`, which only adds to its own sinking. Shot 2: 0 to frame 236, then an even move (`x*x*(3-2*x)`) to 70 at frame 290, and 70 to the end. Her whole head then stays in the picture, and the film opens on the tower's red lamps.
-- Over `nw_b6`, with its own sound (rain, a far train, the machine's hum, her steps); the old piece `lipsync-mara-opening-not-tonight-1.mp4` goes to `takes/scene-1-previous/`.
-- **The song's start** (`clipPatches`, `ac_mus_760`) moves later by exactly as much as the shot grows, so its silence still falls just before Sakai is shot.
-- The vending hum of the scene's rain (`ac_amb_776`) must not play over the city.
-- Every later scene plays later by as much.
+- **Framing** (`framing.jpg`, on stills): the picture moves down inside the bars, in rows of 720. Shot 1: `45 * (1 - n/134)`. Shot 2: 0 to frame 236, then an even move to 70 at frame 304, and 70 to the end. Both go the way the take's own camera goes, so nothing looks added.
+- **Sound:** the take's own, whole (`fc_sfx_74`, `s1-over-the-city.mp3`, -24 LUFS at gain 0.62), its rain at the level of the film's. The scene's own rain with the vending machine's hum (`ac_amb_776`) comes in from 8 s, over 4 s, so no machine hums over the city.
+- **The song** (`ac_mus_760`) starts with the first picture (the user, 31 Dec 2026: "start music straight away at the start"), 2.42 s into the file, its first hit a third of a second in. It first went in at 11.71 s, as the crane reaches Mara. Where its silences fall now: `docs/festival-fixes.md`, "The song".
+- `nw_b6` runs 313 frames (it was 95), so every later scene plays 9.08 s later. Its old clip, take 1's first shot, is in `takes/scene-1-previous/`.
