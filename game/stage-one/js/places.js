@@ -5,7 +5,7 @@ export const PLACES = [
   ['mara', 'Mara’s flat', [-9, -36.5, -Math.PI / 2, .1], 7, 'Vera and Jack', 'The wall of drawings. One of them is Kaneko’s counter.'],
   ['vera', 'Vera’s flat', [-18, -46.7, 1.89, .16], 7, 'Vera', 'Home between nights, with the answering machine and her father’s papers.'],
   ['office', 'Jack’s office', [27, -47, -2.05, .12], 8, 'Jack and Vera', 'Pressed against the railway. People climb these stairs when nobody else will look.'],
-  ['hotel', 'The old hotel', [3.9, -2, Math.PI], 6, 'Vera', 'Ten o’clock, the red dress, and a phone that is about to ring.'],
+  ['hotel', 'The old hotel', [5.1, -1.9, Math.PI], 6, 'Vera', 'Ten o’clock, the red dress, and a phone that is about to ring.'],
   ['run', 'Station Avenue', [36, 0.6, Math.PI / 2], 8, 'Vera', 'She runs, past the crossing that chimes for nobody.'],
   ['police', 'The police station', [-46, 68.5, 0], 6, 'Vera and Jack', 'Detective Ishida is kind here, and hides what he knows.'],
   ['toto', 'Toto Shimbun', [-15, 57.6, Math.PI / 2], 6, 'Vera and Jack', 'The newspaper. Harada can print the truth on the front page.'],

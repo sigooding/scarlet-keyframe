@@ -17,7 +17,18 @@ class World:
         rd = lambda f, t, k: np.fromfile(f'{R}/{f}', t).reshape(-1, k) if k > 1 else np.fromfile(f'{R}/{f}', t)
         s.P, s.N, s.U = rd('pos.f32', 'f4', 3), rd('nrm.f32', 'f4', 3), rd('uv.f32', 'f4', 2)
         s.M, s.O, s.I = rd('mat.u16', 'u2', 1).astype('i4'), rd('obj.u16', 'u2', 1).astype('i4'), rd('idx.u32', 'u4', 3).astype('i4')
-        s.img = [np.asarray(Image.open(f'{R}/tex/{i}.png').convert('RGBA'), 'f4') / 255 for i in range(len(m['tex']))]; s.derive()
+        s.img = [np.asarray(Image.open(f'{R}/tex/{i}.png').convert('RGBA'), 'f4') / 255 for i in range(len(m['tex']))]; s.windows(); s.derive()
+
+    def windows(s):
+        """The Hive's window picture: dark windows kept a glowing cross from the lit one before them, and lit ones lost their bars."""
+        for t in {x['emap'] for x in s.meta['mats'] if x['emap'] >= 0}:
+            im = s.img[t]; W = [(r * 128 + 24, c * 128 + 22) for r in range(4) for c in range(4)]
+            if im.shape[:2] != (512, 512): continue
+            cross = [(y, x) for y, x in W if im[y + 4:y + 40, x + 41:x + 43, :3].max() > .3 and im[y + 4:y + 40, x + 52:x + 80, :3].max() < .02]
+            if not cross: continue
+            for y, x in W: im[y:y + 84, x + 40:x + 44, :3] *= .1; im[y + 46:y + 50, x:x + 84, :3] *= .1
+            for y, x in cross: im[y:y + 84, x:x + 84, :3] = 0
+            log('window picture', t, 'cleaned:', len(cross), 'crosses')
 
     def derive(s):
         """Everything worked out from the shapes: call again after adding to them."""

@@ -32,6 +32,10 @@ Everything here is merged to `main`. **Times in notes from before 31 Dec 2026 ar
    - **Scene 51** (41:17, `nw_b866` and `nw_b871`): the model at dawn, in the film at 480p by the same script, with the rings painted off the tray (`fix-scripts/dry-tray.py`).
    - The kitchenette test (`480p-idea/`) stays out of the film: they want the light to go out seen from outside.
 
+## The game (separate from the film, and it changes nothing in it)
+
+Stage one, a walk around Kanda in the browser, is built: `game/README.md`. The plan, its six stages and what the user decided: `docs/game/plan.md`. Next are their notes on the walk, then stage two (about 2,325 credits, only on their word).
+
 ## Things to know
 
 - **Permission.** In the session of 12 to 23 Dec 2026 the user allowed generations and merges without asking. That was for that session: ask again unless they say so.

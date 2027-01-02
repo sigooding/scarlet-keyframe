@@ -32,6 +32,8 @@ Credits, adding up to 27,000: 25 lines + 15 sounds 2,325; 95 lines 5,700; 45 sou
 - Not tried yet: opening it in Unreal.
 
 ## Tools, with their terms (read at the source unless marked)
-three.js, three-mesh-bvh, recast-navigation-js, glTF-Transform, ink, TRELLIS.2 (needs Linux and a 24 GB card), PLATEAU SDK for Unreal: MIT. MakeHuman's people: CC0. Carnegie Mellon's motion recordings: free to use in products, not to resell as data.
+three.js, three-mesh-bvh, recast-navigation-js, glTF-Transform, ink, TRELLIS.2 (needs Linux and a 24 GB card), PLATEAU SDK for Unreal: MIT. MakeHuman's people: CC0. Carnegie Mellon's motion recordings: free for use in research and commercial projects worldwide, with their credit line (`game/README.md`).
+Stage one uses only the last two: it draws the city and stops you at the walls with its own small code, so it loads 9 MB and no library.
 From search results, so check before selling: Unreal 5.9 (free until a product has earned $1 million, then 5%), MetaHuman (included), PLATEAU city data (CC BY 4.0), Poly Haven, ambientCG, Kenney, Quaternius (CC0).
 Left out: Hunyuan3D 2.1, whose licence excludes the EU, the UK and South Korea.
+NVIDIA's SimReady assets and Omniverse downloadable packs (the user asked, 2 Jan 2027): of no use to stage one. Maybe props for stage four in Unreal, after reading their licence. Don't download them yet.

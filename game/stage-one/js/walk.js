@@ -20,7 +20,10 @@ export class Walk {
   camera(dt, tall = 1.8) {
     const cp = Math.cos(this.pitch), fwd = [Math.sin(this.view) * cp, Math.sin(this.pitch), Math.cos(this.view) * cp], right = [-Math.cos(this.view), 0, Math.sin(this.view)], head = [this.x, this.sy + tall * .87, this.z]; const run = clamp((this.speed - 1.9) / 1.4);
     const probe = (o, d, far) => { let r = far; const u = norm(cross(d, [.01, 1, .02])), v = cross(u, d); for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) { const p = add(add(o, u, a * .13), v, b * .13); r = Math.min(r, this.w.cast(p, d, far + .12) - .12); } return Math.max(r, 0); };
-    const wide = probe(head, right, this.side), pivot = add(head, right, wide), want = mix(2.95, 3.45, run) * mix(1, .72, clamp(this.pitch * 2)), got = probe(pivot, mul(fwd, -1), want); this.dist = got < this.dist ? mix(this.dist, got, follow(30, dt)) : mix(this.dist, got, follow(3.2, dt)); this.dist = Math.min(this.dist, got);
-    const eye = add(pivot, fwd, -this.dist), f = this.w.floor(eye[0], eye[2]); if (f !== null && f > -.6) eye[1] = Math.max(eye[1], f + .22); this.fov = mix(this.fov ?? 52, mix(52, 57, run), follow(4, dt)); return { eye, fwd, fov: this.fov * Math.PI / 180, near: this.dist + Math.abs(wide - this.side) < .62 };
+    this.out = mix(this.out ?? 0, this.meeting ? 1 : 0, follow(2.4, dt)); const wide = probe(head, right, this.side * (1 + 1.6 * this.out * clamp(((this.dist ?? 2.95) - 1.2) / 1.6))),   // it slides out to the side when you meet someone, so you can see them
+      pivot = add(head, right, wide), want = mix(2.95, 3.45, run) * mix(1, .72, clamp(this.pitch * 2)), got = probe(pivot, mul(fwd, -1), want); this.dist = got < this.dist ? mix(this.dist, got, follow(30, dt)) : mix(this.dist, got, follow(3.2, dt)); this.dist = Math.min(this.dist, got);
+    let eye = add(pivot, fwd, -this.dist); const f = this.w.floor(eye[0], eye[2]); if (f !== null && f > -.6) eye[1] = Math.max(eye[1], f + .22);
+    const arm = eye.map((v, i) => v - head[i]), long = Math.hypot(...arm), clear = long > .05 ? Math.min(1, probe(head, norm(arm), long) / long) : 1;   // and nothing on the slant between the head and the lens, such as a corner or a post
+    this.pull = Math.min(clear, mix(this.pull ?? 1, 1, follow(3.2, dt))); eye = head.map((v, i) => v + arm[i] * this.pull); this.fov = mix(this.fov ?? 52, mix(52, 57, run), follow(4, dt)); return { eye, fwd, fov: this.fov * Math.PI / 180, arm: long * this.pull };
   }
 }

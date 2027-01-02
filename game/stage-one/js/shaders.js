@@ -20,10 +20,11 @@ float clouds(vec2 p) { return noise(p) * .5 + noise(p * 2.03 + 7.1) * .25 + nois
 // ---- where the rain can reach
 float roof(vec2 p) { float s = textureLod(uTop, (p - vec2(${f(G.x)}, ${f(G.z)})) / vec2(${f(G.w * G.cell)}, ${f(G.h * G.cell)}), 0.).r; return s * s * 80.; }
 float ground(vec2 p) { float s = textureLod(uFloor, (p - vec2(${f(G.x)}, ${f(G.z)})) / vec2(${f(G.w * G.cell)}, ${f(G.h * G.cell)}), 0.).r * 255.; return s < .5 ? -9. : (s - 1.) * .006 - .7; }
-float openSky(vec3 P, vec3 N) {
-  if (N.y > .7) { vec2 t = (P.xz - vec2(${f(G.x)}, ${f(G.z)})) / ${f(G.cell * 2)}; vec2 b = floor(t), q = t - b - .5; vec3 wx = vec3(.5 * (.5 - q.x) * (.5 - q.x), .75 - q.x * q.x, .5 * (.5 + q.x) * (.5 + q.x)), wy = vec3(.5 * (.5 - q.y) * (.5 - q.y), .75 - q.y * q.y, .5 * (.5 + q.y) * (.5 + q.y)); float a = 0.;
-    for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) { float s = texelFetch(uTop, clamp(ivec2(b) + ivec2(x, y), ivec2(0), ivec2(${G.w / 2 - 1}, ${G.h / 2 - 1})), 0).r; a += wx[x + 1] * wy[y + 1] * step(s * s * 80., P.y + .4); } return a; }
-  vec2 c = P.xz + N.xz * .35; float a = 0.; for (int i = 0; i < 4; i++) a += step(roof(c + vec2(i & 1, i >> 1) * .34 - .17), P.y + .4); return a * .25; }
+float openSky(vec3 P, vec3 N) { float a = 0.;
+  if (N.y > .7) { vec2 t = (P.xz - vec2(${f(G.x)}, ${f(G.z)})) / ${f(G.cell * 2)}; vec2 b = floor(t), q = t - b - .5; vec3 wx = vec3(.5 * (.5 - q.x) * (.5 - q.x), .75 - q.x * q.x, .5 * (.5 + q.x) * (.5 + q.x)), wy = vec3(.5 * (.5 - q.y) * (.5 - q.y), .75 - q.y * q.y, .5 * (.5 + q.y) * (.5 + q.y));
+    for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) { float s = texelFetch(uTop, clamp(ivec2(b) + ivec2(x, y), ivec2(0), ivec2(${G.w / 2 - 1}, ${G.h / 2 - 1})), 0).r; a += wx[x + 1] * wy[y + 1] * step(s * s * 80., P.y + .4); } }
+  else { vec2 c = P.xz + N.xz * .35; for (int i = 0; i < 4; i++) a += .25 * step(roof(c + vec2(i & 1, i >> 1) * .34 - .17), P.y + .4); }
+  return a; }
 // ---- light that has bounced around the street, stored in a grid of points
 float level(float y) { float s = 0.; for (int i = 0; i < ${PY - 1}; i++) s += clamp((y - uPY[i]) / (uPY[i + 1] - uPY[i]), 0., 1.); return s; }
 vec3 spot(vec3 P) { return vec3((P.x - ${f(PX0)} + .5) / ${f(PX)}, (P.z - ${f(PZ0)} + .5) / ${f(PZ)}, (level(P.y) + .5) / ${f(PY)}); }
