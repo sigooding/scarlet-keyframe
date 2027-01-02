@@ -2,6 +2,7 @@
 Run: python sounds.py <repo>/public/film <repo>/game/stage-one/audio"""
 import json, os, subprocess, sys
 import numpy as np
+from scipy import signal
 from concurrent.futures import ThreadPoolExecutor
 FILM, OUT = sys.argv[1:3]; SR = 44100; os.makedirs(OUT, exist_ok=True)
 def load(f, ch=1, start=0, secs=None):
@@ -25,7 +26,13 @@ def steps(f, secs, n, rise=9):
             p = d[j:j + 50]; j += int(np.argmax(p > p.max() - 9)); hit.append(max(0, j * w - int(.010 * SR))); k += int(.2 * 200)      # start where it is nearly at its loudest, so the sound and the foot land together
         else: k += 1
     m = int(secs * SR); cut = [fades(a[h:h + m], .002, .10) for h in hit if h + m <= len(a)]; mid = np.median([loud(x) for x in cut]); cut.sort(key=lambda c: abs(loud(c) - mid)); return [level(c, -23) for c in cut[:n]]
-sets = {'jack.walk': steps('sfx/footsteps-wet.mp3', .40, 6), 'jack.run': steps('sfx/jack-running.mp3', .30, 9), 'vera.walk': steps('sfx/heels-running-wet.mp3', .24, 10, 7), 'vera.run': steps('sfx/vera-running-heels.mp3', .30, 9), 'mara.run': steps('sfx/vera-running.mp3', .28, 10)}
+# the film's running sounds smear into a dull thud (the user: "don't like running sound on jack"), so a run is the crisp walking step, quicker, shorter and with some weight under it
+def running(L, rate, body, secs):
+    t = np.arange(int(secs * SR)); out = []
+    for c in L:
+        a = c[:, 0]; quick = np.interp(t * rate, np.arange(len(a)), a, right=0); deep = signal.sosfilt(signal.butter(2, 420, 'low', fs=SR, output='sos'), np.interp(t * rate * .6, np.arange(len(a)), a, right=0)); x = (quick + body * deep) * np.exp(-np.maximum(0, t / SR - .09) / .055); out.append(level(fades(x[:, None], .001, .05), -23))
+    return out
+walk, heel = steps('sfx/footsteps-wet.mp3', .40, 6), steps('sfx/heels-running-wet.mp3', .24, 10, 7); sets = {'jack.walk': walk, 'jack.run': running(walk, 1.05, .9, .28), 'vera.walk': heel, 'vera.run': running(heel, 1.03, .5, .22), 'mara.run': running(walk, 1.22, .3, .25)}
 gap = np.zeros((int(.05 * SR), 1)); tick = np.zeros((int(.12 * SR), 1)); tick[int(.06 * SR):int(.06 * SR) + 40] = .7; parts, at, info = [tick], len(tick), {'tick': .06, 'sets': {}}      # a tick at the start tells the page how far the decoder moved everything
 for k, L in sets.items():
     info['sets'][k] = []

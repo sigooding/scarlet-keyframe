@@ -9,6 +9,9 @@ The plan as a page, with the map, the missions and the budget: `docs/game/plan-p
 - The songs are theirs, so the game can use them.
 - Their PC has an RTX 3080 with 10 GB. Still to ask, before stage four: how much memory (Unreal's makers recommend 32 GB).
 - They have 27,000 ElevenLabs credits (their figure; the balance can't be read). Stage one spends none.
+- Stage two, mission one, is a yes, for about 2,325 credits. "I can add credits later if need more": still say so before going over.
+- Missions needn't follow the film exactly: "dosen't have to be exactly the same as the film if its easier to create missions that way".
+- Their notes on the walk: they didn't like Jack's running sound (rebuilt from the crisp walking steps) and the rain was a bit too loud (5 dB lower).
 
 ## The idea
 In the film Jack tells the wrong man (Ishida) and Mara dies. In the game you decide who hears what. The goal: both sisters on Kaneko's stools, alive.
