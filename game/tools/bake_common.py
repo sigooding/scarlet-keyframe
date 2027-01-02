@@ -17,7 +17,11 @@ class World:
         rd = lambda f, t, k: np.fromfile(f'{R}/{f}', t).reshape(-1, k) if k > 1 else np.fromfile(f'{R}/{f}', t)
         s.P, s.N, s.U = rd('pos.f32', 'f4', 3), rd('nrm.f32', 'f4', 3), rd('uv.f32', 'f4', 2)
         s.M, s.O, s.I = rd('mat.u16', 'u2', 1).astype('i4'), rd('obj.u16', 'u2', 1).astype('i4'), rd('idx.u32', 'u4', 3).astype('i4')
-        s.tm, s.to = s.M[s.I[:, 0]], s.O[s.I[:, 0]]
+        s.img = [np.asarray(Image.open(f'{R}/tex/{i}.png').convert('RGBA'), 'f4') / 255 for i in range(len(m['tex']))]; s.derive()
+
+    def derive(s):
+        """Everything worked out from the shapes: call again after adding to them."""
+        m = s.meta; s.tm, s.to = s.M[s.I[:, 0]], s.O[s.I[:, 0]]
         s.place = np.array([o[0] for o in m['objs']]); s.tplace = s.place[s.to]
         a, b, c = (s.P[s.I[:, k]] for k in range(3)); cr = np.cross(b - a, c - a); L = np.linalg.norm(cr, axis=1)
         s.area = L / 2; s.G = cr / np.maximum(L, 1e-12)[:, None]
@@ -26,7 +30,6 @@ class World:
         s.marea = np.bincount(s.tm, s.area, n)
         k = len(m['objs']); s.olo = np.full((k, 3), 1e9); s.ohi = -s.olo
         np.minimum.at(s.olo, s.O, s.P); np.maximum.at(s.ohi, s.O, s.P); s.oarea = np.bincount(s.to, s.area, k)
-        s.img = [np.asarray(Image.open(f'{R}/tex/{i}.png').convert('RGBA'), 'f4') / 255 for i in range(len(m['tex']))]
         s.alpha = [im[..., 3].min() < 0.98 for im in s.img]
         s.sort()
 
@@ -35,7 +38,9 @@ class World:
         ms = s.meta['mats']; n = len(ms); s.kind = np.zeros(n, 'i4')  # 0 solid 1 glass 2 decal 9 drop
         s.paint = np.zeros((n, 3), 'f4'); s.glow = np.zeros((n, 3), 'f4'); s.gain = np.zeros(n, 'f4'); s.rough = np.zeros(n, 'f4'); s.metal = np.zeros(n, 'f4'); s.opac = np.ones(n, 'f4')
         s.map = np.array([x['map'] for x in ms]); s.emap = np.array([x['emap'] for x in ms]); s.basic = np.array([x['type'] == 'MeshBasicMaterial' for x in ms])
+        s.air = np.array([x.get('own', {}).get('air', False) for x in ms]); s.tiles = np.array([x.get('own', {}).get('tiles', False) for x in ms])   # air: too thin to matter for light or rain
         for i, x in enumerate(ms):
+            if 'own' in x: q = x['own']; s.paint[i], s.glow[i], s.gain[i], s.rough[i], s.metal[i] = q['paint'], q['glow'], q['gain'], q['rough'], q['metal']; continue
             c = hexc(x['c']); flat = s.hi[i, 1] - s.lo[i, 1] < 0.06; lum = float(lin(c) @ [.2126, .7152, .0722])
             s.rough[i] = x['r'] if x['type'] == 'MeshStandardMaterial' else 0.4 if 'Phong' in x['type'] else 0.86
             s.metal[i] = x['k']; s.opac[i] = x['op'] if x['tr'] else 1
@@ -51,6 +56,7 @@ class World:
                 s.paint[i] = c ** LIFT
                 if max(hexc(x['e'])) > 0 and x['ei'] > 0: s.glow[i] = hexc(x['e']); s.gain[i] = x['ei'] * (1.5 if x['facade'] else 1.0)
         s.keep = (s.kind[s.tm] != 9) & (s.area > 1e-9)
+        if getattr(s, 'dropped', None): s.keep &= ~np.isin(s.to, list(s.dropped))
         s.train = np.char.startswith(s.tplace.astype(str), 'train')
 
     def small(s, t, uv, glow=False):

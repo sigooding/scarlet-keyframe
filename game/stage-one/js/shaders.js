@@ -8,6 +8,7 @@ export function shaders(w, q) {   // w: the map's description, q: quality
 precision highp float; precision highp int; precision highp sampler2D; precision highp sampler3D; precision highp sampler2DArray; precision highp usampler2D;
 #define PI 3.14159265
 #define LAMPS ${Math.min(LN, q.lamps)}
+${q.soft ? '#define SOFT' : ''}
 const float TILE = ${f(L.tile)}; const int COLS = ${L.cols}; const vec3 FOG = vec3(.030, .031, .033);
 uniform vec3 uCam; uniform float uTime, uExpo, uPlane, uRain; uniform vec2 uRes; uniform vec3 uRight, uUp, uFwd;
 uniform sampler2D uLamps, uVis, uTop, uFloor, uContact, uMirror; uniform usampler2D uGrid; uniform sampler3D uPr0, uPr1; uniform float uPY[${PY}];
@@ -29,8 +30,14 @@ float fall(float d, float reach) { float x = d / reach; x *= x; x = clamp(1. - x
 float seen(int id, vec3 v, float d, float reach) {
   vec3 n = v / (abs(v.x) + abs(v.y) + abs(v.z)); vec2 o = n.y <= 0. ? n.xz : (1. - abs(n.zx)) * vec2(n.x >= 0. ? 1. : -1., n.z >= 0. ? 1. : -1.);
   vec2 t = (o * .5 + .5) * TILE - .5, b = floor(t), e = t - b; ivec2 at = ivec2(id % COLS, id / COLS) * int(TILE), i = ivec2(b), hi = ivec2(int(TILE) - 1), z = ivec2(0);
+#ifdef SOFT
+  i = ivec2(floor(t + .5)); vec2 q = t - vec2(i); vec3 wx = vec3(.5 * (.5 - q.x) * (.5 - q.x), .75 - q.x * q.x, .5 * (.5 + q.x) * (.5 + q.x)), wy = vec3(.5 * (.5 - q.y) * (.5 - q.y), .75 - q.y * q.y, .5 * (.5 + q.y) * (.5 + q.y)); float r = 0., k = 1. / (.06 + .02 * d);
+  for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) r += wx[x + 1] * wy[y + 1] * clamp((texelFetch(uVis, at + clamp(i + ivec2(x, y), z, hi), 0).r * reach - d + .1) * k + .5, 0., 1.); return r;
+#else
   vec4 s = vec4(texelFetch(uVis, at + clamp(i, z, hi), 0).r, texelFetch(uVis, at + clamp(i + ivec2(1, 0), z, hi), 0).r, texelFetch(uVis, at + clamp(i + ivec2(0, 1), z, hi), 0).r, texelFetch(uVis, at + clamp(i + 1, z, hi), 0).r) * reach;
   s = clamp((s - d + .1) / (.06 + .02 * d) + .5, 0., 1.); return mix(mix(s.x, s.y, e.x), mix(s.z, s.w, e.x), e.y);
+
+#endif
 }
 float capShade(vec3 o, vec3 r, vec3 a, vec3 b, float w, float far) {   // soft shadow of one rounded limb
   vec3 ba = b - a, oa = o - a; float od = dot(oa, r), db = dot(r, ba), bb = dot(ba, ba), ob = dot(oa, ba); vec2 t = vec2(-od * bb + db * ob, ob - od * db) / max(bb - db * db, 1e-4); t.x = clamp(t.x, .0001, far); t.y = clamp(t.y, 0., 1.);
@@ -86,7 +93,7 @@ void main() {
   if (uTrain > .5 && (vP.x < -120. || vP.z < -120. || vP.z > 148.)) discard;
   if ((fl & 32u) != 0u && dot(N, V) < 0.) N = -N;
   vec2 ux = dFdx(vU), uy = dFdy(vU); vec3 px = dFdx(vP), py = dFdy(vP);
-  vec3 alb = lin(vC.rgb), glow = lin(vE.rgb); float rough = max(vC.a, .1), gain = vE.a * 8., metal = (fl & 16u) != 0u ? 1. : 0., own = 1., mirrorAmt = 0.; vec2 tilt = vec2(0); bool house = (fl & 4u) != 0u;
+  vec3 alb = lin(vC.rgb), glow = lin(vE.rgb); float rough = max(vC.a, .1), gain = vE.a * 8., metal = (fl & 16u) != 0u ? 1. : 0., own = 1., mirrorAmt = 0., pane0 = 0.; vec2 tilt = vec2(0); bool house = (fl & 4u) != 0u;
   if (vT.x > 0u) { vec3 t = vec3(vU, float(vT.x) - 1.); vec4 c = (fl & 1u) != 0u ? textureGrad(uAtl, t, ux, uy) : textureGrad(uRep, t, ux, uy); if (c.a < .4) discard; alb *= lin(c.rgb); }
   if (vT.y > 0u && !house) { vec3 t = vec3(vU, float(vT.y) - 1.); glow *= lin(((fl & 2u) != 0u ? textureGrad(uAtl, t, ux, uy) : textureGrad(uRep, t, ux, uy)).rgb); }
   float fine = length(fwidth(vP)), open = openSky(vP, N), night = 1.;
@@ -97,7 +104,7 @@ void main() {
     float pane = band(c.x, .16, .84, aa.x) * band(c.y, .24, .76, aa.y); vec2 wc = (c - vec2(.16, .24)) / vec2(.68, .52), fr = .045 / (cell * vec2(.68, .52)), wa = aa / vec2(.68, .52); float hs = h12(id + floor(vP.xz * .05) * 3.7 + vec2(vT.y, vT.x));
     float mull = 1. - band(fract(wc.x * (cell.x > 2.2 ? 3. : 2.)) , fr.x, 1. - fr.x, wa.x * 2.) * band(wc.y, fr.y, 1. - fr.y, wa.y); float frame = mull * pane; float glass = pane * (1. - mull);
     alb *= 1. - .25 * band(c.y, .76, .80, aa.y) * band(c.x, .12, .88, aa.x);                                          // the sill's shadow line
-    alb = mix(alb, vec3(.018, .02, .022), pane); alb = mix(alb, vec3(.05), frame); rough = mix(rough, .09, glass);
+    alb = mix(alb, vec3(.018, .02, .022), pane); alb = mix(alb, vec3(.05), frame); rough = mix(rough, .09, glass); pane0 = pane;
 #ifndef MIRROR
     vec3 r = vec3(dot(-V, normalize(Tu)), dot(-V, normalize(Tv)), max(dot(V, N), .05)); vec3 in_ = room(c, cell, r, hs); float fade = exp(-dist * .012);
     float pull = hs < .34 ? 1. : hs < .62 ? step(wc.x, .5) : 0.; float fold = .62 + .2 * sin(wc.x * cell.x * 34.) * fade; in_ = mix(in_, vec3(fold * (1. - .35 * wc.y)), pull);
@@ -112,7 +119,7 @@ void main() {
   // ---- plain walls: small tiles, poured concrete or stained plaster, chosen by the wall's own paint
   vec2 wall = vec2(dot(vP.xz, normalize(vec2(-N.z, N.x) + 1e-5)), vP.y);
   if (abs(N.y) < .5) {
-    if ((fl & 64u) != 0u) { float k = h12(floor(vC.rb * 255.) + .5), near = 1. - smoothstep(.006, .03, fine);
+    if ((fl & 64u) != 0u && pane0 < .5) { float k = h12(floor(vC.rb * 255.) + .5), near = 1. - smoothstep(.006, .03, fine);
       if (k < .42) { vec2 t = wall / vec2(.235, .068); t.x += .5 * mod(floor(t.y), 2.); vec2 i = floor(t), e = abs(fract(t) - .5); float gr = max(smoothstep(.47, .49, e.x), smoothstep(.40, .46, e.y)); alb *= mix(1., (.84 + .3 * h12(i)) * (1. - .55 * gr), near); rough = mix(rough, .5, near * (1. - gr)); }
       else if (k < .72) { vec2 t = wall / vec2(1.82, .91), e = abs(fract(t) - .5) * vec2(1.82, .91); float j = 1. - smoothstep(.0, .012 + fine, min(.91 - e.x, .455 - e.y)); vec2 u = abs(fract(wall / vec2(.607, .455) + .5) - .5) * vec2(.607, .455); float hole = 1. - smoothstep(.014, .02 + fine, length(u)); alb *= (.9 + .2 * h12(floor(t))) * (1. - .45 * max(j, hole) * (1. - smoothstep(.01, .05, fine))); } }
     float st = noise(vec2(wall.x * 2.6, wall.y * .22)) * noise(vec2(wall.x * 9., wall.y * .5 + 4.)); alb *= (.74 + .52 * clouds(wall * .55)) * (1. - .55 * st); alb *= mix(.62, 1., smoothstep(0., .8 + .5 * noise(wall.xx), vP.y));
@@ -121,13 +128,17 @@ void main() {
 #ifndef GLASS
   if (N.y > .7 && vP.y < .5 && vP.y > -.9 && uTrain < .5) {
     vec2 p = vP.xz; float wet = open * uRain, sheltered = (1. - open) * .35 * step(roof(p), 9.), road = 1. - smoothstep(.05, .09, vP.y); bool plain = vT.x == 0u;
-    float fo = 1. - smoothstep(.004, .02, fine); float big = clouds(p * .21), mid = noise(p * 1.7);
-    if (plain) { if (road > .5) { float a = noise(p * 90.) * .6 + noise(p * 41.) * .4; alb *= mix(1., .72 + .56 * a, fo) * (.72 + .5 * big); float crack = smoothstep(.035, .0, abs(noise(p * .9 + 3. * noise(p * .5)) - .5)) * step(.62, noise(p * .17)); alb *= 1. - .5 * crack * fo; tilt += (vec2(noise(p * 70.), noise(p * 70. + 31.)) - .5) * .16 * fo; }
-      else { vec2 t = p / vec2(.3, .3); vec2 i = floor(t), e = abs(fract(t) - .5); float j = smoothstep(.475, .495, max(e.x, e.y)) * fo; alb *= (.82 + .34 * h12(i)) * (1. - .5 * j) * (.8 + .35 * big); tilt += (vec2(h12(i + 3.), h12(i + 8.)) - .5) * .035; } }
-    float pud = smoothstep(.50, .60, big * .72 + mid * .22 + road * .03) * smoothstep(.2, .9, wet); float damp = max(wet, sheltered);
-    alb *= mix(1., .5, damp); rough = mix(rough, .34, damp); rough = mix(rough, .03, pud); tilt *= 1. - pud; alb *= 1. - .35 * pud; alb *= mix(.62, 1., textureLod(uContact, (p - vec2(${f(G.x)}, ${f(G.z)})) / vec2(${f(G.w * G.cell)}, ${f(G.h * G.cell)}), 0.).r);
+    float fo = 1. - smoothstep(.003, .014, fine), ft = 1. - smoothstep(.012, .05, fine), fs = 1. - smoothstep(.04, .16, fine); float big = clouds(p * .21), mid = noise(p * 1.7), rag = (noise(p * 6.3) - .5) * fs + (noise(p * 17.) - .5) * .6 * ft + (noise(p * 48.) - .5) * .4 * fo, low = 0.;
+    if (plain) { if (road > .5) {
+        float g1 = noise(p * 95.), g2 = noise(p * 43. + 9.), g3 = noise(p * 11. + 3.); low = (g1 - .5) * .5 * fo + (g2 - .5) * .5 * ft; alb *= mix(1., .58 + .84 * mix(.5, g1 * .6 + g2 * .4, .85), fo) * mix(1., .80 + .4 * g3, ft) * (.70 + .55 * big);
+        vec2 q = p / vec2(5.2, 7.4) + vec2(noise(p * .07) * .6, 0.), c = floor(q); float patch_ = step(h12(c + 2.1), .16), edge = max(abs(q.x - c.x - .5), abs(q.y - c.y - .5)); alb *= mix(1., mix(.72, 1.25, h12(c + 5.)), patch_ * step(edge, .44)); alb *= 1. - .5 * patch_ * smoothstep(.02, .0, abs(edge - .44) - fine * .1) * ft;
+        float crack = smoothstep(.03, .0, abs(noise(p * .9 + 3. * noise(p * .5)) - .5)) * step(.60, noise(p * .17)); alb *= 1. - .6 * crack * ft;
+        tilt += (vec2(noise(p * 74.), noise(p * 74. + 31.)) - .5) * .20 * fo + (vec2(noise(p * 23.), noise(p * 23. + 17.)) - .5) * .05 * ft; }
+      else { vec2 t = p / vec2(.3, .3); vec2 i = floor(t), e = abs(fract(t) - .5); float j = smoothstep(.470, .494, max(e.x, e.y)) * ft; low = (h12(i) - .5) * .5 * ft - j * .8; alb *= mix(1., .80 + .38 * h12(i), ft) * (1. - .55 * j) * (.76 + .42 * big) * mix(1., .86 + .28 * noise(p * 60.), fo); tilt += (vec2(h12(i + 3.), h12(i + 8.)) - .5) * .035 * ft; } }
+    float lie = big * .72 + mid * .22 + road * .03 + rag * .055 - low * .05, pud = smoothstep(.515, .60, lie) * smoothstep(.2, .9, wet), soak = smoothstep(.40, .545, lie) * wet; float damp = max(wet, sheltered);
+    alb *= mix(1., .55, damp); alb *= 1. - .22 * soak; rough = mix(rough, .38, damp); rough = mix(rough, .20, soak); rough = mix(rough, .035, pud); tilt *= 1. - .92 * pud; alb *= 1. - .30 * pud; alb *= mix(.62, 1., textureLod(uContact, (p - vec2(${f(G.x)}, ${f(G.z)})) / vec2(${f(G.w * G.cell)}, ${f(G.h * G.cell)}), 0.).r);
 #ifndef MIRROR
-    if (dist < 16.) tilt += rings(p, uTime) * (.02 + .09 * pud) * wet * smoothstep(16., 6., dist);
+    { float rf = wet * smoothstep(15., 5., dist) * (1. - smoothstep(.004, .016, fine)); if (rf > .01) tilt += rings(p, uTime) * (.02 + .09 * pud) * rf; }
 #endif
     own = mix(1., textureLod(uContact, (p - vec2(${f(G.x)}, ${f(G.z)})) / vec2(${f(G.w * G.cell)}, ${f(G.h * G.cell)}), 0.).r, .8); mirrorAmt = max(damp, .12); N = normalize(vec3(-tilt.x, 1., -tilt.y));
   } else
@@ -186,7 +197,7 @@ void main() { vec4 a = vec4(0), b = vec4(0), c = vec4(0); for (int i = 0; i < 4;
   const manF = `in vec3 vP, vN, vR, vT; in vec4 vC, vX; uniform float uMe, uFade; out vec4 o;   // vC: paint, how rough; vX: baked shade, soft edge, wetness, what it is made of
 float hangs(float a, float y, float hang) { return noise(vec2(a * 3.1 + 5., y * 1.1)) * (.25 + .9 * hang) + noise(vec2(a * 7. + y * 2., y * 4.)) * .22; }
 float creases(float a, float y) { return noise(vec2(y * 13., a * 4.)) * .8; }
-float strands(float a, float y, float mid) { float w = a + .05 * noise(vec2(a * 5., y * 6.)); return noise(vec2(w * 26., y * 3.)) * .65 + noise(vec2(w * 74., y * 5.)) * .35 * mid; }
+float strands(float a, float y, float mid) { float w = a + .05 * noise(vec2(a * 5., y * 6.)); return noise(vec2(w * 9., y * 1.6)) * .5 + mix(.5, noise(vec2(w * 26., y * 2.2)), mid) * .32 + mix(.5, noise(vec2(w * 74., y * 3.2)), mid * mid) * .18; }
 float satin(float a, float y) { return noise(vec2(a * 3. + 2., y * 1.3)) + .30 * noise(vec2(a * 7.5, y * 3.)); }
 void main() {
 #ifdef MIRROR
@@ -199,10 +210,10 @@ void main() {
   float fine = 1. - smoothstep(.0012, .006, px), mid = 1. - smoothstep(.01, .05, px);
   vec3 side = normalize(cross(up, N) + 1e-5); float ra = max(length(vR.xz), .03);   // along the cloth, level with the ground
   if (kind == 1. || kind == 2. || kind == 3.) {   // wool, cotton, trousers: folds that hang, a weave up close
-    float hang = kind == 1. ? smoothstep(1.25, .7, vR.y) : .5, arm = smoothstep(.2, .3, abs(vR.x)) * step(1., vR.y), e = .03; float gx = (hangs(az + e, vR.y, hang) - hangs(az - e, vR.y, hang)) / (2. * e * ra), gy = (creases(az, vR.y + .01) - creases(az, vR.y - .01)) / .02;
-    N = normalize(N - (side * gx * (1. - arm) * (kind == 1. ? .030 : .014) + up * gy * arm * .016) * mid); float w = noise(vR.xy * 900.) + noise(vR.zy * 900.); alb *= 1. + (w - 1.) * .30 * fine; N = normalize(N + (vec3(noise(vR.xy * 620.), noise(vR.yz * 620.), noise(vR.zx * 620.)) - .5) * .30 * fine);
+    float hang = kind == 1. ? smoothstep(1.25, .7, vR.y) : .5, neck = smoothstep(1.50, 1.30, vR.y), arm = smoothstep(.2, .3, abs(vR.x)) * step(1., vR.y), e = .03; float gx = (hangs(az + e, vR.y, hang) - hangs(az - e, vR.y, hang)) / (2. * e * ra), gy = (creases(az, vR.y + .01) - creases(az, vR.y - .01)) / .02;
+    N = normalize(N - (side * gx * (1. - arm) * neck * (kind == 1. ? .030 : .014) + up * gy * arm * .016) * mid); float w = noise(vR.xy * 900.) + noise(vR.zy * 900.); alb *= 1. + (w - 1.) * .30 * fine; N = normalize(N + (vec3(noise(vR.xy * 620.), noise(vR.yz * 620.), noise(vR.zx * 620.)) - .5) * .30 * fine);
     if (kind == 1.) { float back = step(vR.z, -.02), seam = smoothstep(.0035 + px, .001, abs(vR.x)) * back * step(vR.y, 1.5); alb *= 1. - .45 * seam * mid; float yoke = smoothstep(.003 + px, .001, abs(vR.y - 1.385 + .02 * cos(vR.x * 9.))) * back; alb *= 1. - .3 * yoke * mid; float drop = step(.93, h12(floor(vR.xy * 210.) + floor(vR.zz * 210.))) * smoothstep(.1, .9, up.y * N.y + .35) * fine; sheen += drop * .5; }
-  } else if (kind == 5.) { float s0 = strands(az, vR.y, mid), e = .008; alb *= .50 + .95 * s0; N = normalize(N - side * (strands(az + e, vR.y, mid) - strands(az - e, vR.y, mid)) / (2. * e * ra) * .0042 * mid); }
+  } else if (kind == 5.) { float s0 = strands(az, vR.y, mid), e = .008; alb *= .62 + .74 * s0; N = normalize(N - side * (strands(az + e, vR.y, mid) - strands(az - e, vR.y, mid)) / (2. * e * ra) * .0042 * mid); }
   else if (kind == 6.) { float e = .03, k = smoothstep(1.3, .75, vR.y); N = normalize(N - side * (satin(az + e, vR.y) - satin(az - e, vR.y)) / (2. * e * ra) * (.006 + .026 * k) * mid - up * (satin(az, vR.y + .02) - satin(az, vR.y - .02)) / .04 * .022 * (1. - .6 * k) * mid); }
   else if (kind == 0.) { float s = noise(vR.xy * 260.) + noise(vR.zy * 260.); N = normalize(N + (s - 1.) * .05 * fine * up); }
 #endif

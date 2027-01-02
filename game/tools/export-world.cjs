@@ -21,6 +21,8 @@ const server = http.createServer((req, res) => {
   if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'Content-Type': types[path.extname(p)] || 'application/octet-stream' });
   if (u === '/world.js') return res.end(patch(fs.readFileSync(p, 'utf8')));
+  // the film sets hold stand-in figures for the shots: mark them, so the game's streets are free for real people
+  if (u.endsWith('.js') && !u.includes('node_modules')) { const t = fs.readFileSync(p, 'utf8'), f = /^(export )?function (figure|makeFigure|makeFig|makePerson|makeChar)\(/m.exec(t); if (f) return res.end(t.replace(f[0], `${f[1] || ''}function ${f[2]}(...a) { const r = ${f[2]}0(...a); (r.isObject3D ? r : r.root || r.group || r.g).name = '__figure'; return r; }\nfunction ${f[2]}0(`)); }
   fs.createReadStream(p).pipe(res);
 });
 server.listen(0, '127.0.0.1', async () => {
@@ -46,11 +48,11 @@ server.listen(0, '127.0.0.1', async () => {
       const visible = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
       const place = (o) => { for (let p = o; p; p = p.parent) if (tag.has(p)) return tag.get(p); return '?'; };
       const vec = new T.Vector3(), n3 = new T.Matrix3(), mw = new T.Matrix4(), im = new T.Matrix4(), uv = new T.Vector2();
-      const lines = [];
+      const lines = [], figures = new Set();
       v.scene.traverse((o) => {
         if (!visible(o)) return;
         if (o.isLine && !o.isLineSegments && o.geometry?.attributes?.position) { const a = o.geometry.attributes.position, L = []; for (let i = 0; i < a.count; i++) { vec.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); L.push(+vec.x.toFixed(3), +vec.y.toFixed(3), +vec.z.toFixed(3)); } lines.push({ p: L, c: srgb(o.material.color), w: place(o) }); return; }
-        if (!o.isMesh || o.isSprite) return;
+        if (!o.isMesh || o.isSprite) return; for (let q = o; q; q = q.parent) if (q.name === '__figure') { figures.add(q.uuid); return; }
         let geo = o.geometry; const arr = Array.isArray(o.material) ? o.material : null; const ms = arr || [o.material];
         if (ms.every((m) => m.flatShading) && geo.index) { geo = geo.toNonIndexed(); geo.computeVertexNormals(); }
         if (!geo.attributes.normal) { geo = geo.clone(); geo.computeVertexNormals(); }

@@ -7,7 +7,7 @@ import bake_common as bc
 W = World(sys.argv[1]); OUT = sys.argv[2]; log('map loaded')
 import extras; extras.add(W); log('extras added', len(W.I))
 
-solid = W.keep & ~W.train & (W.kind[W.tm] == 0)
+solid = W.keep & ~W.train & (W.kind[W.tm] == 0) & ~W.air[W.tm]
 F = W.I[solid]; tm, to = W.tm[solid], W.to[solid]
 
 # ---- cut big surfaces into small pieces, so each piece can hold its own light
@@ -75,7 +75,7 @@ for s, (y0, y1) in enumerate([(.2, 2.2), (3.4, 6.5), (9, 14)]):
         if not len(m): continue
         v = (v[m] / np.maximum(d[m], 1e-4)[:, None]).astype('f4'); t, p = hit(pts[m], -v); ok = (p < 0) | (t > d[m] - NEAR); m2 = m[ok]
         imp[j] += np.bincount(m2 // NA + CW * CH * s, falloff(l, d[m2]) * (aim(l, v[ok]) * np.ones(len(m2))) * l[4:7].max() * .5, CW * CH * 3)
-LN = 12; order = np.argsort(-imp, 0)[:LN].T; val = np.take_along_axis(imp.T, order, 1); grid = np.where(val > .004, order + 1, 0).astype('u1'); assert nl < 255
+LN = 12; order = np.argsort(-imp, 0)[:LN].T; val = np.take_along_axis(imp.T, order, 1); grid = np.where(val > .004, order + 1, 0).astype('u2')
 log('lamps per square: most', int((grid > 0).sum(1).max()), 'average', round(float((grid > 0).sum(1).mean()), 1), '; squares where more than 12 reach', int((((imp > .004).sum(0)) > LN).sum()))
 
 # ---- bounced light: a grid of points, each looking all around

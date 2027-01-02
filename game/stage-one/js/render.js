@@ -3,7 +3,7 @@ import { GL } from './gl.js';
 import { numbers, picture, probes, shape } from './load.js';
 import { shaders, BONES, CAPS, MOVERS } from './shaders.js';
 import { add, cross, inside, lens, look, mirror, norm, planes, times } from './math.js';
-export const LEVELS = { low: { lamps: 6, mirror: 0, rain: 1400, splash: 120 }, mid: { lamps: 8, mirror: .5, rain: 3500, splash: 350 }, high: { lamps: 12, mirror: .5, rain: 7000, splash: 700 } };
+export const LEVELS = { low: { lamps: 6, mirror: 0, rain: 1400, splash: 120 }, mid: { lamps: 8, mirror: .5, rain: 3500, splash: 350 }, high: { lamps: 12, soft: 1, mirror: .5, rain: 7000, splash: 700 } };
 export class Renderer {
   constructor(canvas) { this.canvas = canvas; this.gl = new GL(canvas, { antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: false }); this.fov = 50 * Math.PI / 180; }
   async load(w, base, tick, level = 'high') {
@@ -14,7 +14,7 @@ export class Renderer {
     const L = w.light, [nx, nz, ny] = L.probe, [p0, p1] = probes(li, nx * nz * ny), T2 = g.TEXTURE_2D, T3 = g.TEXTURE_3D, lamps = new Float32Array(L.lamps.length * 8); L.lamps.forEach((l, i) => lamps.set(l, i * 8));
     const [, , , cw, ch, ln] = L.cell, W = w.ground;
     this.tex = {
-      uLamps: G.tex(T2, g.RGBA32F, 2, L.lamps.length, 0, g.RGBA, g.FLOAT, lamps), uGrid: G.tex(T2, g.R8UI, cw * ln, ch * 3, 0, g.RED_INTEGER, g.UNSIGNED_BYTE, li.grid), uVis: G.tex(T2, g.R8, L.cols * L.tile, L.rows * L.tile, 0, g.RED, g.UNSIGNED_BYTE, li.vis),
+      uLamps: G.tex(T2, g.RGBA32F, 2, L.lamps.length, 0, g.RGBA, g.FLOAT, lamps), uGrid: G.tex(T2, g.R16UI, cw * ln, ch * 3, 0, g.RED_INTEGER, g.UNSIGNED_SHORT, Uint16Array.from(li.grid, (v, i) => v | li.gridh[i] << 8)), uVis: G.tex(T2, g.R8, L.cols * L.tile, L.rows * L.tile, 0, g.RED, g.UNSIGNED_BYTE, li.vis),
       uPr0: G.tex(T3, g.RGBA16F, nx, nz, ny, g.RGBA, g.HALF_FLOAT, p0, g.LINEAR), uPr1: G.tex(T3, g.RGBA8, nx, nz, ny, g.RGBA, g.UNSIGNED_BYTE, p1, g.LINEAR), uTop: G.tex(T2, g.R8, W.w / 2, W.h / 2, 0, g.RED, g.UNSIGNED_BYTE, gr.top), uFloor: G.tex(T2, g.R8, W.w, W.h, 0, g.RED, g.UNSIGNED_BYTE, gr.floor),
       uContact: G.tex(T2, g.R8, W.w, W.h, 0, g.RED, g.UNSIGNED_BYTE, contact, g.LINEAR), uRep: await G.stack(rep, 256, g.REPEAT), uAtl: await G.stack(atl, 1024, g.CLAMP_TO_EDGE, 3), uMirror: G.tex(T2, g.RGBA8, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)) };
     this.tri = G.mesh([[new Float32Array([-1, -1, 3, -1, -1, 3]), 8, [[0, 2, g.FLOAT, 0, 0]]]]); this.streak = G.mesh([[new Float32Array([-1, 0, 1, 0, -1, 1, 1, 1]), 8, [[0, 2, g.FLOAT, 0, 0]]]]); this.puff = G.mesh([[new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), 8, [[0, 2, g.FLOAT, 0, 0]]]]);
