@@ -1,10 +1,10 @@
 # The game: plan and decisions
 
 **After the Last Train** (working title): a third-person story game set in the film's 3D Kanda, loosely based on Nobody's Witness. One player, on PC.
-The plan as a page, with the map, the missions and the budget: `docs/game/plan-page/` (the user's private copy: https://claude.ai/artifact/2RAu9hxXZjYURUwLSZt4nE). The game itself: `game/`.
+The plan as a page, with the map, the missions and the budget: `docs/game/plan-page/` (the user's private copy: https://claude.ai/artifact/2RAu9hxXZjYURUwLSZt4nE). The game itself: `game/`, and as a page: https://claude.ai/artifact/UNBPt4wqHJ2oJdcRDwF7PP (private to the user).
 
 ## Decided by the user (2 Jan 2027)
-- Stage one, the walk around Kanda in the browser, is a yes.
+- Stage one, the walk around Kanda in the browser, is a yes. Built the same day.
 - Mara can live, only in the game. The film stays as it is.
 - The songs are theirs, so the game can use them.
 - Their PC has an RTX 3080 with 10 GB. Still to ask, before stage four: how much memory (Unreal's makers recommend 32 GB).

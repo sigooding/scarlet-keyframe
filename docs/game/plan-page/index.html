@@ -196,7 +196,7 @@ footer p{max-width:none}
       <p>The camera sits behind the character, like the picture above. You sneak, follow people, search rooms and talk your way through, and you work out who can be trusted. You never get a gun, and there is very little fighting.</p>
       <p>It's for one player, on PC. You play three people over one week, and what you choose decides who is alive at the end of it.</p>
       <p>Your map suits this. I tested it as a game level: every street joins up, and the longest walk between two story places is about 230 metres. That is small, and small is what a game like this wants.</p>
-      <p>You've said yes to stage one, so I'm building it. <a href="#call">What you've decided so far</a>.</p>
+      <p>Stage one is built: <a href="https://claude.ai/artifact/UNBPt4wqHJ2oJdcRDwF7PP">walk around Kanda</a> in your browser. <a href="#call">What you've decided so far</a>.</p>
     </div>
     <ul class="likes">
       <li><b>A Plague Tale</b>for sneaking as someone who can't fight back</li>
@@ -322,7 +322,7 @@ footer p{max-width:none}
   <h2>Start in the browser, then move to Unreal</h2>
   <p>A game that isn't fun in grey boxes won't be fun in beautiful ones, so the cheap version comes first. Each stage ends with you playing it and deciding.</p>
   <ol class="stages">
-    <li><h3>Walk around Kanda</h3><p>Your map in the browser at night, with rain, trains and sound. You open a link and walk it.</p><small>No credits. About one session with me.</small></li>
+    <li><h3>Walk around Kanda</h3><p>Your map in the browser at night, with rain, trains and sound. You open a link and walk it. <a href="https://claude.ai/artifact/UNBPt4wqHJ2oJdcRDwF7PP">It's ready</a>.</p><small>Built. It used no credits.</small></li>
     <li><h3>Mission one, in grey</h3><p>Playable from start to finish with the film's voices.<b>You decide: is it tense?</b></p><small>2,325 credits</small></li>
     <li><h3>Who knows</h3><p>The main rule working over three nights, plus three favours in the Hive.<b>You decide: do the choices matter?</b></p><small>Some of the later credits</small></li>
     <li><h3>Mission one, beautiful</h3><p>The same ten minutes in Unreal Engine, with real surfaces, light, rain and faces.<b>You decide: does it look like the film?</b></p><small>Needs your PC</small></li>
@@ -358,7 +358,7 @@ footer p{max-width:none}
 <section class="band call" id="call"><div class="in">
   <h2>What you've decided</h2>
   <ol>
-    <li><h3>Stage one is a yes</h3><p>I'm building the walk around Kanda now. It costs no credits.</p></li>
+    <li><h3>Stage one is a yes</h3><p>It's built, and it used no credits. <a href="https://claude.ai/artifact/UNBPt4wqHJ2oJdcRDwF7PP">Walk around Kanda</a>.</p></li>
     <li><h3>Mara can live</h3><p>Only in the game, and only if you get her there. The film stays as it is.</p></li>
     <li><h3>The songs are yours</h3><p>So the game can use them, starting with stage one.</p></li>
     <li><h3>Your RTX 3080 is good enough</h3><p>It has what Unreal's best lighting needs, and its 10 GB is more than the 8 GB Unreal's makers recommend.</p></li>
@@ -418,8 +418,8 @@ $('board').innerHTML=[
 ].map(c=>`<li><time>${c[0]}</time><h3>${c[1]}</h3><p>${c[3]}</p><em>${c[2]}</em></li>`).join('');
 
 $('tools').innerHTML=[
-['three.js','https://github.com/mrdoob/three.js','Draws the browser version. Your map is already made with it.','Free (MIT)'],
-['three-mesh-bvh','https://github.com/gkjohnson/three-mesh-bvh','Stops you walking through walls.','Free (MIT)'],
+['three.js','https://github.com/mrdoob/three.js','Your map is made with it. The walk draws the city with its own small engine.','Free (MIT)'],
+['three-mesh-bvh','https://github.com/gkjohnson/three-mesh-bvh','Stops a player walking through walls. The walk does this itself, so we may not need it.','Free (MIT)'],
 ['recast-navigation-js','https://github.com/isaac-mason/recast-navigation-js','Lets the masked men find their way around and search for you.','Free (MIT)'],
 ['ink','https://github.com/inkle/ink','Keeps track of every choice, and who knows what.','Free (MIT)'],
 ['glTF-Transform','https://github.com/donmccurdy/glTF-Transform','Merges the map\'s loose pieces. I used it in the test.','Free (MIT)'],

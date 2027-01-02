@@ -1,5 +1,5 @@
 // Open the real page and go through it as a player would, taking pictures. node page.cjs <out folder> <desk|small|phone|phonewide> [steps]
-// steps: comma separated, from: load start pick film map go pause light talk drink
+// steps: comma separated, from: load start pick film map go pause light talk drink street settings
 const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const [, , OUT, KIND = 'desk', STEPS = 'load,start,pick,film,map,go,pause'] = process.argv, ROOT = path.join(__dirname, '../stage-one'); fs.mkdirSync(OUT, { recursive: true });
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
@@ -28,6 +28,13 @@ server.listen(0, '127.0.0.1', async () => {
       if (s === 'pause') { VIEW[2] ? await page.tap('#touch [data-do=pause]') : await page.keyboard.press('KeyP'); await page.waitForTimeout(500); await shot('pause'); await press('#pause [data-do=back]'); await page.waitForTimeout(300); }
       if (s === 'talk') { await page.evaluate(() => { const g = window.__game, o = g.others[0]; g.put([o.x + 1.3 * Math.sin(o.yaw), o.z + 1.3 * Math.cos(o.yaw), o.yaw + Math.PI]); }); await page.waitForTimeout(2500); log(JSON.stringify(await state())); VIEW[2] ? await page.tap('#act') : await page.keyboard.press('KeyE'); await page.waitForTimeout(1500); await shot('talk'); log('said:', await page.$eval('#say', (e) => e.textContent)); await page.waitForTimeout(4500); }
       if (s === 'drink') { await page.evaluate(() => { const g = window.__game, m = g.w.spots.find((q) => q[0] === 'machine' && Math.hypot(q[1] - 41.5, q[3] + 36.5) < 12) || g.w.spots.find((q) => q[0] === 'machine'); let best = [-1]; for (let k = 0; k < 16; k++) { const a = k * Math.PI / 8, x = m[1] + 1.3 * Math.sin(a), z = m[3] + 1.3 * Math.cos(a), f = g.world.floor(x, z), c = f === null ? -1 : g.world.gap(x, z); if (c > best[0]) best = [c, x, z, a + Math.PI]; } g.put(best.slice(1)); }); await page.waitForTimeout(2500); log(JSON.stringify(await state())); VIEW[2] ? await page.tap('#act') : await page.keyboard.press('KeyE'); await page.waitForTimeout(3600); await shot('drink'); log('said:', await page.$eval('#say', (e) => e.textContent)); await page.waitForTimeout(2500); }
+      if (s === 'settings') {      // every choice in the Pause menu, and whether the page still knows them after a reload
+        const now = () => page.evaluate(() => { const { S, sound } = window.__walk; return { mode: S.mode, who: S.who, sound: S.sound, songs: S.songs, level: S.level, drawn: window.__game.r.name, sens: S.sens, music: sound.music }; }), menu = async () => { await page.evaluate(() => window.__walk.show('pause')); await page.waitForTimeout(300); };
+        await menu(); await press('#snd'); log('sound off', JSON.stringify(await now())); await press('#snd'); await press('#sng'); log('songs off', JSON.stringify(await now()));
+        for (const q of ['low', 'mid', 'high', 'low']) { await press(`#pic [data-level=${q}]`); await page.waitForFunction((q) => window.__game.r.name === q && !window.__walk.pace.busy, q, { timeout: 45000 }); log('picture', q, JSON.stringify(await now())); }
+        await page.$eval('#sens', (e) => { e.value = 1.6; e.dispatchEvent(new Event('input', { bubbles: true })); }); await press('#swap [data-swap=vera]'); await page.waitForTimeout(900); log('as Vera', JSON.stringify(await now())); await shot('vera');
+        await page.reload(); await page.waitForFunction(() => !document.querySelector('[data-who=jack]').disabled); log('after a reload', JSON.stringify(await now()));
+      }
       if (s === 'light') { VIEW[2] ? await page.tap('#touch [data-do=light]') : await page.keyboard.press('KeyF'); await page.waitForTimeout(2500); await shot('light'); }
     }
   } catch (e) { log('FAILED', String(e.stack || e).slice(0, 2500)); } finally { await b.close(); server.close(); }

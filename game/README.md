@@ -2,7 +2,7 @@
 
 A third-person story game loosely based on "Nobody's Witness". The plan, with the map and all six stages: `docs/game/plan.md` (the page itself: `docs/game/plan-page/`).
 
-**Stage one, "Walk around Kanda", is in `stage-one/`.** You open a web page, choose Jack, Vera or Mara, and walk the film's city at night in the rain: trains, the film's sounds and songs, a map, and seventeen places that each play a moment from the film. It spent no credits. Nothing in the film was changed to make it.
+**Stage one, "Walk around Kanda", is in `stage-one/`.** You open a web page, choose Jack, Vera or Mara, and walk the film's city at night in the rain: trains, the film's sounds and songs, a map, and seventeen places that each play a moment from the film. It spent no credits. Nothing in the film was changed to make it. The user plays it here (their private page): https://claude.ai/artifact/UNBPt4wqHJ2oJdcRDwF7PP. After a change, send the changed files of `stage-one/` there, all but `package.json`.
 
 To run it from the repository, serve the folder (a page opened straight from the disk can't load its files):
 
@@ -33,7 +33,8 @@ The city comes from `scripts/festival/greybox/world.js`, which the tools read an
 ## Testing it
 
 - `node tools/bot.mjs run`: a robot walks to all seventeen places with the real controls. `node tools/bot.mjs wander 20 1`: twenty minutes of a careless player.
-- `node tools/page.cjs <folder> desk` (or `small`, `phone`, `phonewide`): opens the page, clicks through it and takes pictures.
+- `node tools/page.cjs <folder> desk` (or `small`, `phone`, `phonewide`): opens the page, clicks through it and takes pictures. `settings` as a step tries every choice in the Pause menu.
+- `node tools/listen.cjs <folder>`, then `python tools/listen.py <folder>`: records what the page plays in ten scenes and measures how loud each is.
 - `node tools/play.cjs <out.jpg> <scenes.json>` and `tools/look.cjs`: pictures from any spot. `tools/sheet.py` puts them on one sheet.
 - `tools/windows-check/`: builds the drawing code with Chromium's own Windows library under Wine, the way Chrome on Windows does.
 
