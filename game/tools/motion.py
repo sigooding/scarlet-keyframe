@@ -43,8 +43,8 @@ def cut(f, N, kind, span=None):
     """One clean loop from a recording: every joint's turn in the world, and how the hips travel, heading along +z."""
     J, G, P = read(f); n = len(P['Hips'])
     if kind == 'stand':
-        # the calmest stretch of the recording
-        L = int(span * 120); v = np.linalg.norm(np.diff(P['LeftHand'], axis=0), axis=1) + np.linalg.norm(np.diff(P['RightHand'], axis=0), axis=1) + 2 * np.linalg.norm(np.diff(P['LeftFoot'], axis=0), axis=1) + 2 * np.linalg.norm(np.diff(P['RightFoot'], axis=0), axis=1); c = np.r_[0, np.cumsum(v)]; a = int(np.argmin(c[L:] - c[:-L])); b = a + L; fw = G['Hips'][a:b].mean(0)[:, 2]; yaw = np.arctan2(fw[0], fw[2])
+        # the calmest stretch of the recording, that also ends much as it began
+        L = int(span * 120); turn = lambda j: np.r_[0, np.cumsum(np.linalg.norm(log3(G[j][1:] @ np.transpose(G[j][:-1], (0, 2, 1))), axis=1))]; c = sum(turn(j) for j in ('Hips', 'Spine1', 'LeftArm', 'RightArm', 'LeftForeArm', 'RightForeArm', 'LeftUpLeg', 'RightUpLeg', 'Head')); e = c[L:] - c[:-L]; e = e + 9 * sum(np.linalg.norm(log3(G[j][L:] @ np.transpose(G[j][:-L], (0, 2, 1))), axis=1) for j in ('Hips', 'LeftArm', 'RightArm', 'LeftForeArm', 'RightForeArm')); a = int(np.argmin(e)); b = a + L; fw = G['Hips'][a:b].mean(0)[:, 2]; yaw = np.arctan2(fw[0], fw[2]); log(f, 'calmest', a, round(float(e[a]), 1))
     else:
         t = P['Hips'][-1] - P['Hips'][0]; yaw = np.arctan2(t[0], t[2]); d = np.array([np.sin(yaw), 0, np.cos(yaw)]); s = (P['LeftFoot'] - P['RightFoot']) @ d; z = [i for i in range(1, n) if s[i - 1] < 0 <= s[i]]; best = None
         for i, a_ in enumerate(z):
@@ -87,8 +87,8 @@ def clip(c, info, lean, run=False, **k):
     L = np.stack([quat(W[k] if par[k] is None else np.transpose(W[par[k]], (0, 2, 1)) @ W[k]) for k in names], 1); L *= np.where(L[..., 3:] < 0, -1, 1); return dict(q=np.round(L * 32767).astype('i2'), r=np.round(root * 10000).astype('i2'), n=N, secs=round(float(c['secs']), 4), speed=round(float(speed), 3), down=[int(np.argmin(np.where(np.diff(np.r_[on[i][-1:], on[i]].astype(int)) == 1, 0, 1))) for i in (0, 1)]), float(c['travel'])
 if __name__ == '__main__':
     parts, out = [], {}
-    go = lambda w, b, r, lean: [('idle', '137_28', 'stand', 64, lean * .4, {}), ('walk', w, 'go', 32, lean, {}), ('brisk', b, 'go', 32, lean * 1.3, {}), ('run', r, 'go', 24, lean + 5, {})]
-    pick = dict(jack=go('35_01', '07_12', '35_22', 3.), vera=go('08_01', '07_12', '16_36', 1.5), mara=go('07_01', '07_12', '09_01', 4.))
+    go = lambda i, w, b, r, lean: [('idle', i, 'stand', 64, lean * .4, {}), ('walk', w, 'go', 32, lean, {}), ('brisk', b, 'go', 32, lean * 1.3, {}), ('run', r, 'go', 24, lean + 5, {})]
+    pick = dict(jack=go('137_41', '35_01', '07_12', '35_22', 3.), vera=go('137_23', '08_01', '07_12', '16_36', 1.5), mara=go('137_27', '07_01', '07_12', '09_01', 4.))
     for who, clips in pick.items():
         d, info = pickle.load(open(f'{PRE}-{who}.pkl', 'rb')); V, N, F, C, B, Wt, X = (d[k] for k in 'V N F C B W X'.split())
         ce = V[F].mean(1); o = np.lexsort(((np.arctan2(ce[:, 0], ce[:, 2]) * 4).astype(int), (ce[:, 1] * 25).astype(int), np.maximum.reduceat(X[:, 3], [0])[0] * 0 + np.round(X[F[:, 0], 3] * 8))); F = F[o]; fl = F.ravel(); uq, first, inv = np.unique(fl, return_index=True, return_inverse=True); rank = np.empty(len(uq), 'i8'); rank[np.argsort(first)] = np.arange(len(uq)); ix = rank[inv]; vs = np.empty(len(uq), 'i8'); vs[rank] = uq; top = np.maximum.accumulate(np.r_[0, ix])[:-1]; dl = top + 1 - ix

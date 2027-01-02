@@ -1,4 +1,5 @@
 // Every picture on screen is worked out here, on the graphics card.
+import { TRACK } from './trains.js';
 export const BONES = 64, CAPS = 11, MOVERS = 8;
 const f = (x) => { const s = String(x); return /[.e]/.test(s) ? s : s + '.'; };
 export function shaders(w, q) {   // w: the map's description, q: quality
@@ -67,8 +68,8 @@ vec4 finish(vec3 c, float d, float y) {
 }`;
   const cityV = `
 layout(location = 0) in vec3 aP; layout(location = 1) in vec3 aN; layout(location = 2) in vec2 aU; layout(location = 3) in vec4 aC; layout(location = 4) in vec4 aE; layout(location = 5) in uvec4 aT;
-uniform mat4 uVP; uniform vec3 uMoveBy; out vec3 vP, vN; out vec2 vU; flat out vec4 vC, vE; flat out uvec4 vT;
-void main() { vP = aP + uMoveBy; vN = aN; vU = (aT.z & 3u) != 0u ? aU / 32767. : aU / 1024.; vC = aC; vE = aE; vT = aT; gl_Position = uVP * vec4(vP, 1); }`;
+uniform mat4 uVP; out vec3 vP, vN; out vec2 vU; flat out vec4 vC, vE; flat out uvec4 vT; ${TRACK}
+void main() { vP = aP; vN = aN; if (uTrain > .5) { bool ax = uAxis > .5; vec4 k = track(uAlong + (ax ? aP.x : aP.z)); vec2 n = vec2(k.w, -k.z); float c = ax ? -aP.z : aP.x, nl = ax ? aN.x : aN.z, nc = ax ? -aN.z : aN.x; vP = vec3(k.x + n.x * c, 6.32 + aP.y + rise(k.y), k.y + n.y * c); vN = vec3(k.z * nl + n.x * nc, aN.y, k.w * nl + n.y * nc); } vU = (aT.z & 3u) != 0u ? aU / 32767. : aU / 1024.; vC = aC; vE = aE; vT = aT; gl_Position = uVP * vec4(vP, 1); }`;
   const cityF = `
 uniform sampler2DArray uRep, uAtl; uniform float uTrain;
 in vec3 vP, vN; in vec2 vU; flat in vec4 vC, vE; flat in uvec4 vT; out vec4 o;
@@ -82,6 +83,7 @@ void main() {
 #ifdef MIRROR
   if (vP.y < uPlane + .012) discard;
 #endif
+  if (uTrain > .5 && (vP.x < -120. || vP.z < -120. || vP.z > 148.)) discard;
   if ((fl & 32u) != 0u && dot(N, V) < 0.) N = -N;
   vec2 ux = dFdx(vU), uy = dFdy(vU); vec3 px = dFdx(vP), py = dFdy(vP);
   vec3 alb = lin(vC.rgb), glow = lin(vE.rgb); float rough = max(vC.a, .1), gain = vE.a * 8., metal = (fl & 16u) != 0u ? 1. : 0., own = 1., mirrorAmt = 0.; vec2 tilt = vec2(0); bool house = (fl & 4u) != 0u;
@@ -179,16 +181,38 @@ void main() { float i = float(gl_InstanceID); vec3 h = vec3(h12(vec2(i, 2.3)), h
   float y = roof(p), g = ground(p); if (y > 3.) return; if (g > -5. && y < g + .12) y = g; vec3 P = vec3(p.x, y + .004, p.y), to = P - uCam; float d = length(to); if (d < .8) return; float s = (.018 + .03 * ph) * (.7 + .8 * h.x); vL = airLight(P + vec3(0, .3, 0)) * 1.1 * (1. - ph) * smoothstep(9., 5., d); vQ = vec3(aQ, ph);
   P += uRight * aQ.x * s + vec3(0, 1, 0) * (aQ.y * .5 + .5) * s * 1.25; gl_Position = uVP * vec4(P, 1); }`;
   const splashF = `in vec3 vL; in vec3 vQ; out vec4 o; void main() { vec2 q = vQ.xy; float y = q.y * .5 + .5, rim = abs(abs(q.x) - (.35 + .55 * y * vQ.z)); float a = smoothstep(.22, 0., rim) * (1. - y) + smoothstep(.16, 0., length(vec2(q.x, y - .25 - .5 * vQ.z))) * (1. - vQ.z); o = vec4(vL * uExpo * a, 0); }`;
-  const manV = `layout(location = 0) in vec3 aP; layout(location = 1) in vec3 aN; layout(location = 2) in vec4 aC; layout(location = 3) in uvec4 aB; layout(location = 4) in vec4 aW; layout(location = 5) in vec4 aX; uniform mat4 uVP; uniform vec4 uBone[${BONES * 3}]; out vec3 vP, vN; out vec4 vC, vX;
-void main() { vec4 a = vec4(0), b = vec4(0), c = vec4(0); for (int i = 0; i < 4; i++) { int k = int(aB[i]) * 3; a += uBone[k] * aW[i]; b += uBone[k + 1] * aW[i]; c += uBone[k + 2] * aW[i]; } vec4 p = vec4(aP, 1); vP = vec3(dot(a, p), dot(b, p), dot(c, p)); vN = vec3(dot(a.xyz, aN), dot(b.xyz, aN), dot(c.xyz, aN)); vC = aC; vX = aX; gl_Position = uVP * vec4(vP, 1); }`;
-  const manF = `in vec3 vP, vN; in vec4 vC, vX; uniform float uMe; out vec4 o;   // vC: paint, how rough; vX: baked shade, soft edge, wetness, -
+  const manV = `layout(location = 0) in vec3 aP; layout(location = 1) in vec3 aN; layout(location = 2) in vec4 aC; layout(location = 3) in uvec4 aB; layout(location = 4) in vec4 aW; layout(location = 5) in vec4 aX; uniform mat4 uVP; uniform vec4 uBone[${BONES * 3}]; out vec3 vP, vN, vR, vT; out vec4 vC, vX;
+void main() { vec4 a = vec4(0), b = vec4(0), c = vec4(0); for (int i = 0; i < 4; i++) { int k = int(aB[i]) * 3; a += uBone[k] * aW[i]; b += uBone[k + 1] * aW[i]; c += uBone[k + 2] * aW[i]; } vec4 p = vec4(aP, 1); vP = vec3(dot(a, p), dot(b, p), dot(c, p)); vN = vec3(dot(a.xyz, aN), dot(b.xyz, aN), dot(c.xyz, aN)); vT = vec3(a.y, b.y, c.y); vR = aP; vC = aC; vX = aX; gl_Position = uVP * vec4(vP, 1); }`;
+  const manF = `in vec3 vP, vN, vR, vT; in vec4 vC, vX; uniform float uMe, uFade; out vec4 o;   // vC: paint, how rough; vX: baked shade, soft edge, wetness, what it is made of
+float hangs(float a, float y, float hang) { return noise(vec2(a * 3.1 + 5., y * 1.1)) * (.25 + .9 * hang) + noise(vec2(a * 7. + y * 2., y * 4.)) * .22; }
+float creases(float a, float y) { return noise(vec2(y * 13., a * 4.)) * .8; }
+float strands(float a, float y, float mid) { float w = a + .05 * noise(vec2(a * 5., y * 6.)); return noise(vec2(w * 26., y * 3.)) * .65 + noise(vec2(w * 74., y * 5.)) * .35 * mid; }
+float satin(float a, float y) { return noise(vec2(a * 3. + 2., y * 1.3)) + .30 * noise(vec2(a * 7.5, y * 3.)); }
 void main() {
 #ifdef MIRROR
   if (vP.y < uPlane + .012) discard;
+#else
+  if (uFade < 1. && h12(gl_FragCoord.xy) > uFade) discard;
 #endif
-  vec3 N = normalize(vN), V = uCam - vP; float dist = length(V); V /= dist; if (!gl_FrontFacing) N = -N; vec3 alb = lin(vC.rgb); float rough = vC.a, wet = vX.z * uRain; alb *= 1. - .4 * wet; rough = mix(rough, min(rough, .38), wet);
-  vec3 D, S; vec3 t0 = spot(vP + N * .25), a0 = textureLod(uPr0, t0, 0.).rgb; vec4 a1 = textureLod(uPr1, t0, 0.); a1.xyz = a1.xyz * 2. - 1.; lamps(vP, N, V, rough, uMe > .5, D, S); float nv = max(dot(N, V), .03), fr = pow(1. - nv, 5.), ao = vX.x;
-  vec3 col = alb * (D * mix(.55, 1., ao) / PI + around(a0, a1.xyz, N, 1.) * ao) + S * (.04 + .9 * fr * (1. - rough)) * ao + around(a0, a1.xyz, reflect(-V, N), 1.5) * (.04 + .6 * fr * (1. - rough)) * ao + vX.y * alb * pow(1. - nv, 3.) * (a0 + D * .1) * ao; o = finish(col, dist, vP.y); }`;
+  vec3 N = normalize(vN), V = uCam - vP; float dist = length(V); V /= dist; if (!gl_FrontFacing) N = -N; vec3 alb = lin(vC.rgb); float rough = vC.a, wet = vX.z * uRain, kind = floor(vX.w * 8. + .5), fuzz = vX.y, ao = vX.x, sheen = 0.; vec3 up = normalize(vT); float az = atan(vR.x, -vR.z), px = length(fwidth(vR));
+#ifndef MIRROR
+  float fine = 1. - smoothstep(.0012, .006, px), mid = 1. - smoothstep(.01, .05, px);
+  vec3 side = normalize(cross(up, N) + 1e-5); float ra = max(length(vR.xz), .03);   // along the cloth, level with the ground
+  if (kind == 1. || kind == 2. || kind == 3.) {   // wool, cotton, trousers: folds that hang, a weave up close
+    float hang = kind == 1. ? smoothstep(1.25, .7, vR.y) : .5, arm = smoothstep(.2, .3, abs(vR.x)) * step(1., vR.y), e = .03; float gx = (hangs(az + e, vR.y, hang) - hangs(az - e, vR.y, hang)) / (2. * e * ra), gy = (creases(az, vR.y + .01) - creases(az, vR.y - .01)) / .02;
+    N = normalize(N - (side * gx * (1. - arm) * (kind == 1. ? .030 : .014) + up * gy * arm * .016) * mid); float w = noise(vR.xy * 900.) + noise(vR.zy * 900.); alb *= 1. + (w - 1.) * .30 * fine; N = normalize(N + (vec3(noise(vR.xy * 620.), noise(vR.yz * 620.), noise(vR.zx * 620.)) - .5) * .30 * fine);
+    if (kind == 1.) { float back = step(vR.z, -.02), seam = smoothstep(.0035 + px, .001, abs(vR.x)) * back * step(vR.y, 1.5); alb *= 1. - .45 * seam * mid; float yoke = smoothstep(.003 + px, .001, abs(vR.y - 1.385 + .02 * cos(vR.x * 9.))) * back; alb *= 1. - .3 * yoke * mid; float drop = step(.93, h12(floor(vR.xy * 210.) + floor(vR.zz * 210.))) * smoothstep(.1, .9, up.y * N.y + .35) * fine; sheen += drop * .5; }
+  } else if (kind == 5.) { float s0 = strands(az, vR.y, mid), e = .008; alb *= .50 + .95 * s0; N = normalize(N - side * (strands(az + e, vR.y, mid) - strands(az - e, vR.y, mid)) / (2. * e * ra) * .0042 * mid); }
+  else if (kind == 6.) { float e = .03, k = smoothstep(1.3, .75, vR.y); N = normalize(N - side * (satin(az + e, vR.y) - satin(az - e, vR.y)) / (2. * e * ra) * (.006 + .026 * k) * mid - up * (satin(az, vR.y + .02) - satin(az, vR.y - .02)) / .04 * .022 * (1. - .6 * k) * mid); }
+  else if (kind == 0.) { float s = noise(vR.xy * 260.) + noise(vR.zy * 260.); N = normalize(N + (s - 1.) * .05 * fine * up); }
+#endif
+  alb *= 1. - (kind == 0. ? .05 : .32) * wet; rough = mix(rough, min(rough, kind == 1. ? .5 : .34), wet);
+  vec3 D, S; vec3 t0 = spot(vP + N * .25), a0 = textureLod(uPr0, t0, 0.).rgb; vec4 a1 = textureLod(uPr1, t0, 0.); a1.xyz = a1.xyz * 2. - 1.; lamps(vP, N, V, rough, uMe > .5, D, S); float nv = max(dot(N, V), .03), fr = pow(1. - nv, 5.); vec3 am = around(a0, a1.xyz, N, 1.), ar = around(a0, a1.xyz, reflect(-V, N), 1.5), tint = vec3(1);
+  float glossy = kind == 6. ? .30 : .04, edge = (1. - rough) * (kind == 1. ? .35 : 1.);
+  if (kind == 5.) { vec3 T = normalize(up + N * .15), R = reflect(-V, N); float th = dot(T, normalize(V + vec3(0, 1, 0))); S = S * .55 + D * .05 * pow(max(1. - th * th, 0.), 14.); tint = mix(vec3(1), alb * 5., .5); edge *= .5; }
+  if (kind == 6.) { tint = mix(vec3(1), normalize(alb + .02) * 1.6, .8); ar *= 1.5; }
+  if (kind == 0.) D = D * .88 + dot(D, vec3(.333)) * vec3(.16, .05, .03);
+  vec3 col = alb * (D * mix(.5, 1., ao) / PI + am * ao) + (S * (glossy + .9 * fr * edge) + ar * (glossy + .55 * fr * edge)) * tint * ao + S * sheen * .25; col += fuzz * alb * pow(1. - nv, 3.) * (am + D * .12) * 1.6 * ao; o = finish(col, dist, vP.y); }`;
   const v = (d, vs, fs) => { const i = head.indexOf('\n') + 1, t = head.slice(0, i) + d + '\n' + head.slice(i); return [t + vs, t + screen + fs]; }, M = '#define MIRROR\n#define MATT';
   return { city: v('', cityV, cityF), cityM: v(M, cityV, cityF), glass: v('#define GLASS', cityV, cityF), sky: v('', skyV, skyF), skyM: v(M, skyV, skyF), rain: v('', rainV, rainF), splash: v('', splashV, splashF), man: v('', manV, manF), manM: v(M, manV, manF) };
 }
