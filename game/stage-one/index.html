@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>After the Last Train: walk Kanda</title>
+<meta name="claude:search" content="Stage one of After the Last Train, a game loosely based on the film Nobody's Witness. Walk the film's Kanda in 3D at night in the rain as Jack, Vera or Mara, with trains, the film's sounds and songs, a map, and seventeen places that each play a moment from the film.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="walk.css">
+</head>
+<body class="loading">
+<canvas id="c" tabindex="0" aria-label="A wet street in Kanda at night, seen from behind the person you walk as"></canvas>
+
+<div id="hud" hidden>
+  <div id="place" aria-live="polite"><b></b><span></span></div>
+  <p id="say" aria-live="polite"></p>
+  <button id="act" type="button" hidden><kbd>E</kbd><span></span></button>
+  <p id="hint"></p>
+  <nav id="touch" aria-label="Game buttons">
+    <button type="button" data-do="light">Light</button><button type="button" data-do="map">Map</button><button type="button" data-do="pause">Pause</button>
+  </nav>
+  <div id="stick"><i></i></div>
+</div>
+
+<main id="start">
+  <div class="in">
+    <h1>After the Last Train</h1>
+    <p class="lead">Kanda from Nobody’s Witness, at night, in the rain. Walk it and find the film’s seventeen places.</p>
+    <h2 id="whoq">Who’s walking?</h2>
+    <div class="who" role="group" aria-labelledby="whoq">
+      <button type="button" data-who="jack" disabled><img src="img/who-jack.webp" alt="" width="480" height="600"><b>Jack</b><span>Carries the steel lighter</span></button>
+      <button type="button" data-who="vera" disabled><img src="img/who-vera.webp" alt="" width="480" height="600"><b>Vera</b><span>Heels on wet stone</span></button>
+      <button type="button" data-who="mara" disabled><img src="img/who-mara.webp" alt="" width="480" height="600"><b>Mara</b><span>Soft shoes, hard to hear</span></button>
+    </div>
+    <div id="load" role="status"><div><i></i></div><span>Building the city</span></div>
+    <p class="keys mouse"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk</span> <span><kbd>Mouse</kbd> look</span> <span><kbd>Shift</kbd> run</span> <span><kbd>E</kbd> see the film</span> <span><kbd>F</kbd> light</span> <span><kbd>M</kbd> map</span></p>
+    <p class="keys thumb">Left thumb walks, right thumb looks. Push further to run.</p>
+  </div>
+</main>
+
+<section id="film" hidden aria-label="A moment from the film">
+  <img alt="">
+  <div class="cap"><div><h2></h2><p class="what"></p></div><p class="line" aria-live="polite"></p><button type="button" data-do="back">Back to the street</button></div>
+</section>
+
+<section id="map" hidden aria-label="Map of Kanda">
+  <div class="sheet"><img src="img/map.webp" alt="Kanda from above at night" width="1060" height="1260"><div id="pins"></div><i id="me"></i></div>
+  <div class="list"><h2>Kanda</h2><p id="count"></p><ul id="places"></ul><button type="button" data-do="back">Back to the street</button></div>
+</section>
+
+<section id="pause" hidden aria-label="Paused">
+  <div class="in">
+    <h2>Paused</h2>
+    <button type="button" class="big" data-do="back">Back to the street</button>
+    <button type="button" class="big" data-do="map">Map</button>
+    <button type="button" class="big" id="full">Full screen</button>
+    <fieldset id="swap"><legend>Walk as</legend><button type="button" data-swap="jack">Jack</button><button type="button" data-swap="vera">Vera</button><button type="button" data-swap="mara">Mara</button></fieldset>
+    <fieldset><legend>Sound</legend><button type="button" id="snd" aria-pressed="true">Everything</button><button type="button" id="sng" aria-pressed="true">Songs</button></fieldset>
+    <fieldset id="pic"><legend>Picture</legend><button type="button" data-level="auto">Automatic</button><button type="button" data-level="low">Light</button><button type="button" data-level="mid">Medium</button><button type="button" data-level="high">Full</button></fieldset>
+    <p id="rate"></p>
+    <label class="mouse">Look speed <input id="sens" type="range" min="0.3" max="2.5" step="0.1" value="1"></label>
+    <p class="cred">The city, pictures, voices, sounds and songs come from Nobody’s Witness. The walking was recorded at Carnegie Mellon University: the data used in this project was obtained from mocap.cs.cmu.edu, and the database was created with funding from NSF EIA-0196217. The bodies began as MakeHuman’s.</p>
+  </div>
+</section>
+
+<section id="oops" hidden role="alert"><div class="in"><h2></h2><p></p><button type="button" class="big" data-do="again">Load it again</button></div></section>
+<div id="black"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+// The seventeen places of the film: where you stand to see each one (x, z, which way you look, how far up), and what happened there.
+export const PLACES = [
+  ['lane', 'The backstreet', [-48, -20, Math.PI], 7, 'Mara, then Jack', 'The first night. Two shots, a car that came back, and somebody hiding in the barber’s doorway.'],
+  ['bar', 'Okada’s bar', [-49.4, -45.6, Math.PI], 4.5, 'Mara, Vera and Jack', 'Six stools. Mara hides behind the counter while two men stand a metre away.'],
+  ['mara', 'Mara’s flat', [-9, -36.5, -Math.PI / 2, .1], 7, 'Vera and Jack', 'The wall of drawings. One of them is Kaneko’s counter.'],
+  ['vera', 'Vera’s flat', [-18, -46.7, 1.89, .16], 7, 'Vera', 'Home between nights, with the answering machine and her father’s papers.'],
+  ['office', 'Jack’s office', [27, -47, -2.05, .12], 8, 'Jack and Vera', 'Pressed against the railway. People climb these stairs when nobody else will look.'],
+  ['hotel', 'The old hotel', [3.9, -2, Math.PI], 6, 'Vera', 'Ten o’clock, the red dress, and a phone that is about to ring.'],
+  ['run', 'Station Avenue', [36, 0.6, Math.PI / 2], 8, 'Vera', 'She runs, past the crossing that chimes for nobody.'],
+  ['police', 'The police station', [-46, 68.5, 0], 6, 'Vera and Jack', 'Detective Ishida is kind here, and hides what he knows.'],
+  ['toto', 'Toto Shimbun', [-15, 57.6, Math.PI / 2], 6, 'Vera and Jack', 'The newspaper. Harada can print the truth on the front page.'],
+  ['hive', 'The Hive', [36, 117.5, 2.62, .24], 9, 'All three', 'Eleven floors of homes, shops and pipes. Everyone here knows everyone.'],
+  ['kaneko', 'Kaneko’s counter', [50.3, 111.4, Math.PI], 4, 'All three', 'Mara sleeps in the storeroom. Vera eats on the third stool, three feet away, and doesn’t know.'],
+  ['road', 'The service road', [59, 74, 0.5], 7, 'Mara and Jack', 'Nine o’clock, a grey car, a polite driver. Mara knows the voice.'],
+  ['arches', 'Under the arches', [74.4, -89, -.75], 9, 'Vera and Jack', 'The all-night noodle bar and the yakitori stall. People talk here.'],
+  ['lockers', 'The lockers', [67, -97, Math.PI], 5, 'Jack', 'Key 114 opens one of these, next to the noise of the pachinko hall.'],
+  ['kurose', 'Kurose’s tower', [30, -74.6, Math.PI], 6, 'Vera', 'The fortieth floor, tea, and a very polite threat.'],
+  ['avenue', 'Black Glass Avenue', [-29, -84, Math.PI], 7, 'Jack', 'Before dawn a car keeps pace with him, and a window winds down.'],
+  ['station', 'Breakfast by the station', [41.5, -36.5, Math.PI / 2], 5, 'Vera and Jack', 'Get Vera to eat. In the end, Kaneko’s new counter opens close by.'],
+].map(([id, name, at, r, who, what]) => ({ id, name, at, r, who, what }));

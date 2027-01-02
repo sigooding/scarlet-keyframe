@@ -22,7 +22,7 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': types[path.extname(p)] || 'application/octet-stream' });
   if (u === '/world.js') return res.end(patch(fs.readFileSync(p, 'utf8')));
   // the film sets hold stand-in figures for the shots: mark them, so the game's streets are free for real people
-  if (u.endsWith('.js') && !u.includes('node_modules')) { const t = fs.readFileSync(p, 'utf8'), f = /^(export )?function (figure|makeFigure|makeFig|makePerson|makeChar)\(/m.exec(t); if (f) return res.end(t.replace(f[0], `${f[1] || ''}function ${f[2]}(...a) { const r = ${f[2]}0(...a); (r.isObject3D ? r : r.root || r.group || r.g).name = '__figure'; return r; }\nfunction ${f[2]}0(`)); }
+  if (u.endsWith('.js') && !u.includes('node_modules')) { const t = fs.readFileSync(p, 'utf8'), f = /^[ \t]*(export )?function (figure|makeFigure|makeFig|makePerson|makeChar)\(/m.exec(t); if (f) return res.end(t.replace(f[0], `${f[1] || ''}function ${f[2]}(...a) { const r = ${f[2]}0(...a); (r.isObject3D ? r : r.root || r.group || r.g).name = '__figure'; return r; }\nfunction ${f[2]}0(`)); }
   fs.createReadStream(p).pipe(res);
 });
 server.listen(0, '127.0.0.1', async () => {

@@ -20,11 +20,14 @@ float clouds(vec2 p) { return noise(p) * .5 + noise(p * 2.03 + 7.1) * .25 + nois
 // ---- where the rain can reach
 float roof(vec2 p) { float s = textureLod(uTop, (p - vec2(${f(G.x)}, ${f(G.z)})) / vec2(${f(G.w * G.cell)}, ${f(G.h * G.cell)}), 0.).r; return s * s * 80.; }
 float ground(vec2 p) { float s = textureLod(uFloor, (p - vec2(${f(G.x)}, ${f(G.z)})) / vec2(${f(G.w * G.cell)}, ${f(G.h * G.cell)}), 0.).r * 255.; return s < .5 ? -9. : (s - 1.) * .006 - .7; }
-float openSky(vec3 P, vec3 N) { vec2 c = P.xz + N.xz * .35; float a = 0.; for (int i = 0; i < 4; i++) a += step(roof(c + vec2(i & 1, i >> 1) * .34 - .17), P.y + .4); return a * .25; }
+float openSky(vec3 P, vec3 N) {
+  if (N.y > .7) { vec2 t = (P.xz - vec2(${f(G.x)}, ${f(G.z)})) / ${f(G.cell * 2)}; vec2 b = floor(t), q = t - b - .5; vec3 wx = vec3(.5 * (.5 - q.x) * (.5 - q.x), .75 - q.x * q.x, .5 * (.5 + q.x) * (.5 + q.x)), wy = vec3(.5 * (.5 - q.y) * (.5 - q.y), .75 - q.y * q.y, .5 * (.5 + q.y) * (.5 + q.y)); float a = 0.;
+    for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) { float s = texelFetch(uTop, clamp(ivec2(b) + ivec2(x, y), ivec2(0), ivec2(${G.w / 2 - 1}, ${G.h / 2 - 1})), 0).r; a += wx[x + 1] * wy[y + 1] * step(s * s * 80., P.y + .4); } return a; }
+  vec2 c = P.xz + N.xz * .35; float a = 0.; for (int i = 0; i < 4; i++) a += step(roof(c + vec2(i & 1, i >> 1) * .34 - .17), P.y + .4); return a * .25; }
 // ---- light that has bounced around the street, stored in a grid of points
 float level(float y) { float s = 0.; for (int i = 0; i < ${PY - 1}; i++) s += clamp((y - uPY[i]) / (uPY[i + 1] - uPY[i]), 0., 1.); return s; }
 vec3 spot(vec3 P) { return vec3((P.x - ${f(PX0)} + .5) / ${f(PX)}, (P.z - ${f(PZ0)} + .5) / ${f(PZ)}, (level(P.y) + .5) / ${f(PY)}); }
-vec3 around(vec3 c, vec3 d, vec3 N, float tight) { float m = min(length(d), .97), t = .5 + .5 * dot(d, N) / max(m, 1e-4); m = min(m * tight, .97); float p = 1. + 2. * m, a = (1. - m) / (1. + m); return c * (a + (1. - a) * (p + 1.) * pow(t, p)); }
+vec3 around(vec3 c, vec3 d, vec3 N, float tight) { float m = min(length(d), .97), t = clamp(.5 + .5 * dot(d, N) / max(m, 1e-4), 0., 1.); m = min(m * tight, .97); float p = 1. + 2. * m, a = (1. - m) / (1. + m); return c * (a + (1. - a) * (p + 1.) * pow(t, p)); }
 // ---- lamps, each with its own map of what it can see
 float fall(float d, float reach) { float x = d / reach; x *= x; x = clamp(1. - x * x, 0., 1.); return x * x / max(d * d, .06); }
 float seen(int id, vec3 v, float d, float reach) {
@@ -60,7 +63,7 @@ void lamps(vec3 P, vec3 N, vec3 V, float r, bool me, out vec3 D, out vec3 S) {
     vec3 off = P + N * (.05 + .034 * d) - a.xyz; float od = length(off); e *= seen(id, off / od, od, a.w); if (e <= 0.) continue;
     if (near) e *= bodyShade(P + N * .01, -v, d); shine(-v, e, b.rgb, N, V, nv, r, D, S); }
   for (int i = 0; i < uMoves; i++) { vec4 a = uMove[i * 2], b = uMove[i * 2 + 1]; vec3 v = a.xyz - P; float d = length(v); if (d < a.w) { float e = fall(d, a.w); if (b.w > 0.) e *= smoothstep(b.w - .6, b.w + .5, P.y); shine(v / max(d, .01), e, b.rgb, N, V, nv, r, D, S); } }
-  if (uTorch[1].w > 0.) { vec3 v = uTorch[0].xyz - P; float d = length(v); if (d < uTorch[0].w) { v /= max(d, .01); float e = fall(d, uTorch[0].w); if (uTorch[2].w > 0.) e *= smoothstep(uTorch[2].w, uTorch[2].w + .12, dot(-v, uTorch[2].xyz)); shine(v, e, uTorch[1].rgb, N, V, nv, r, D, S); } }
+  if (uTorch[1].w > 0.) { vec3 v = uTorch[0].xyz - P; float d = length(v); if (d < uTorch[0].w) { v /= max(d, .01); float e = fall(d, uTorch[0].w); if (uTorch[2].w > 0.) { float c = dot(-v, uTorch[2].xyz); e *= smoothstep(uTorch[2].w, .96, c) * .45 + smoothstep(.955, .992, c) * .55; } shine(v, e, uTorch[1].rgb, N, V, nv, r, D, S); } }
 }
 // ---- to the screen: no grade, only what stops bright lights from clipping
 vec3 tone(vec3 c) { float p = max(c.r, max(c.g, c.b)); if (p < .72) return c; float t = .28, n = 1. - t * t / (p + t - .72); c *= n / p; float g = 1. - 1. / (.12 * (p - n) + 1.); return mix(c, vec3(n), g); }
@@ -106,7 +109,7 @@ void main() {
     alb *= 1. - .25 * band(c.y, .76, .80, aa.y) * band(c.x, .12, .88, aa.x);                                          // the sill's shadow line
     alb = mix(alb, vec3(.018, .02, .022), pane); alb = mix(alb, vec3(.05), frame); rough = mix(rough, .09, glass); pane0 = pane;
 #ifndef MIRROR
-    vec3 r = vec3(dot(-V, normalize(Tu)), dot(-V, normalize(Tv)), max(dot(V, N), .05)); vec3 in_ = room(c, cell, r, hs); float fade = exp(-dist * .012);
+    vec3 r = vec3(dot(-V, Tu / max(length(Tu), 1e-5)), dot(-V, Tv / max(length(Tv), 1e-5)), max(dot(V, N), .05)); vec3 in_ = room(c, cell, r, hs); float fade = exp(-dist * .012);
     float pull = hs < .34 ? 1. : hs < .62 ? step(wc.x, .5) : 0.; float fold = .62 + .2 * sin(wc.x * cell.x * 34.) * fade; in_ = mix(in_, vec3(fold * (1. - .35 * wc.y)), pull);
     glow = glow * lit * on * glass * in_ * 1.7;
 #else
@@ -127,7 +130,7 @@ void main() {
   // ---- the ground: paving or asphalt, wet, with puddles that mirror the street
 #ifndef GLASS
   if (N.y > .7 && vP.y < .5 && vP.y > -.9 && uTrain < .5) {
-    vec2 p = vP.xz; float wet = open * uRain, sheltered = (1. - open) * .35 * step(roof(p), 9.), road = 1. - smoothstep(.05, .09, vP.y); bool plain = vT.x == 0u;
+    vec2 p = vP.xz; open = smoothstep(.12, .88, open + (noise(p * 4.3) + noise(p * 11.) * .5 - .75) * .9 * (1. - abs(open * 2. - 1.))); float wet = open * uRain, sheltered = (1. - open) * .35 * step(roof(p), 9.), road = 1. - smoothstep(.05, .09, vP.y); bool plain = vT.x == 0u;
     float fo = 1. - smoothstep(.003, .014, fine), ft = 1. - smoothstep(.012, .05, fine), fs = 1. - smoothstep(.04, .16, fine); float big = clouds(p * .21), mid = noise(p * 1.7), rag = (noise(p * 6.3) - .5) * fs + (noise(p * 17.) - .5) * .6 * ft + (noise(p * 48.) - .5) * .4 * fo, low = 0.;
     if (plain) { if (road > .5) {
         float g1 = noise(p * 95.), g2 = noise(p * 43. + 9.), g3 = noise(p * 11. + 3.); low = (g1 - .5) * .5 * fo + (g2 - .5) * .5 * ft; alb *= mix(1., .58 + .84 * mix(.5, g1 * .6 + g2 * .4, .85), fo) * mix(1., .80 + .4 * g3, ft) * (.70 + .55 * big);
@@ -146,12 +149,12 @@ void main() {
   { float wet = open * uRain; alb *= mix(1., .72, wet); rough = mix(rough, min(rough, .42), wet * (N.y > .3 ? 1. : .75)); if (!house && dist < 40.) { vec2 b = wall * 46.; vec3 T = normalize(vec3(-N.z, 0, N.x) + 1e-5); N = normalize(N + (T * (noise(b) - .5) + vec3(0, 1, 0) * (noise(b + 19.) - .5)) * .10 * (1. - smoothstep(.003, .015, fine))); } }
   // ---- light
   vec3 D, S, a0; vec4 a1; vec3 t0 = spot(vP + normalize(vN) * .6 * sign(dot(normalize(vN), N))); a0 = textureLod(uPr0, t0, 0.).rgb; a1 = textureLod(uPr1, t0, 0.); a1.xyz = a1.xyz * 2. - 1.;
-  lamps(vP, N, V, rough, false, D, S); float nv = max(dot(N, V), .02); vec3 f0 = mix(vec3(.04), alb, metal); float fr = pow(1. - nv, 5.); vec3 F = f0 + (max(vec3(1. - rough), f0) - f0) * fr;
+  lamps(vP, N, V, rough, false, D, S); float nv = clamp(dot(N, V), .02, 1.); vec3 f0 = mix(vec3(.04), alb, metal); float fr = pow(1. - nv, 5.); vec3 F = f0 + (max(vec3(1. - rough), f0) - f0) * fr;
   float body = distance(vP, uCap[0].xyz) < 2.5 ? bodyNear(vP, N) : 1.; vec3 amb = around(a0, a1.xyz, N, 1.) * own * body;
   vec3 col = alb * (1. - metal) * (D / PI + amb) + S * F * (mirrorAmt > 0. ? 1. : .8); vec3 R = reflect(-V, N); vec3 ra = around(a0, a1.xyz, R, 1.7) * own;
 #ifndef MIRROR
   if (mirrorAmt > 0.) {
-    vec2 uv = gl_FragCoord.xy / uRes, k = vec2(dot(tilt, uRight.xz), dot(tilt, normalize(uFwd.xz))) * .55; float sp = rough * rough * .55, lod = log2(max(sp * max(nv, .12) * uRes.y * .5, 1.)); vec3 m = vec3(0); float sum = 0.;
+    vec2 uv = gl_FragCoord.xy / uRes, k = vec2(dot(tilt, uRight.xz), dot(tilt, normalize(uFwd.xz))) * .55; float sp = max(rough * rough * .55, 2.6 / uRes.y), lod = log2(max(sp * max(nv, .12) * uRes.y * .5, 1.)); vec3 m = vec3(0); float sum = 0.;
     for (int i = 0; i < 5; i++) { float z = (float(i) - 2.) * .5, g = exp(-z * z * 1.6); vec3 c = textureLod(uMirror, clamp(uv + k + vec2(0, z * sp), .002, .998), lod).rgb; m += c * c * 4. * g; sum += g; }
     float Fw = .02 + .98 * fr; col += m / sum * mix(Fw * .62, Fw, smoothstep(.2, .05, rough)) * mirrorAmt;
   } else
@@ -197,7 +200,8 @@ void main() { vec4 a = vec4(0), b = vec4(0), c = vec4(0); for (int i = 0; i < 4;
   const manF = `in vec3 vP, vN, vR, vT; in vec4 vC, vX; uniform float uMe, uFade; out vec4 o;   // vC: paint, how rough; vX: baked shade, soft edge, wetness, what it is made of
 float hangs(float a, float y, float hang) { return noise(vec2(a * 3.1 + 5., y * 1.1)) * (.25 + .9 * hang) + noise(vec2(a * 7. + y * 2., y * 4.)) * .22; }
 float creases(float a, float y) { return noise(vec2(y * 13., a * 4.)) * .8; }
-float strands(float a, float y, float mid) { float w = a + .05 * noise(vec2(a * 5., y * 6.)); return noise(vec2(w * 9., y * 1.6)) * .5 + mix(.5, noise(vec2(w * 26., y * 2.2)), mid) * .32 + mix(.5, noise(vec2(w * 74., y * 3.2)), mid * mid) * .18; }
+float keep(float n, float k) { return 1. - smoothstep(.2, .55, n * k); }   // k: how far one dot of the screen reaches round the head
+float strands(float a, float y, float k) { float w = a + .05 * noise(vec2(a * 5., y * 6.)); return mix(.5, noise(vec2(w * 9., y * 1.6)), keep(9., k)) * .5 + mix(.5, noise(vec2(w * 26., y * 2.2)), keep(26., k)) * .32 + mix(.5, noise(vec2(w * 74., y * 3.2)), keep(74., k)) * .18; }
 float satin(float a, float y) { return noise(vec2(a * 3. + 2., y * 1.3)) + .30 * noise(vec2(a * 7.5, y * 3.)); }
 void main() {
 #ifdef MIRROR
@@ -205,7 +209,7 @@ void main() {
 #else
   if (uFade < 1. && h12(gl_FragCoord.xy) > uFade) discard;
 #endif
-  vec3 N = normalize(vN), V = uCam - vP; float dist = length(V); V /= dist; if (!gl_FrontFacing) N = -N; vec3 alb = lin(vC.rgb); float rough = vC.a, wet = vX.z * uRain, kind = floor(vX.w * 8. + .5), fuzz = vX.y, ao = vX.x, sheen = 0.; vec3 up = normalize(vT); float az = atan(vR.x, -vR.z), px = length(fwidth(vR));
+  vec3 N = normalize(vN), V = uCam - vP; float dist = length(V); V /= dist; if (!gl_FrontFacing) N = -N; vec3 alb = lin(vC.rgb); float rough = vC.a, wet = vX.z * uRain, kind = floor(vX.w * 8. + .5), fuzz = vX.y, ao = vX.x, sheen = 0.; vec3 up = vT / max(length(vT), 1e-5); float az = atan(vR.x, -vR.z), px = length(fwidth(vR));
 #ifndef MIRROR
   float fine = 1. - smoothstep(.0012, .006, px), mid = 1. - smoothstep(.01, .05, px);
   vec3 side = normalize(cross(up, N) + 1e-5); float ra = max(length(vR.xz), .03);   // along the cloth, level with the ground
@@ -213,15 +217,15 @@ void main() {
     float hang = kind == 1. ? smoothstep(1.25, .7, vR.y) : .5, neck = smoothstep(1.50, 1.30, vR.y), arm = smoothstep(.2, .3, abs(vR.x)) * step(1., vR.y), e = .03; float gx = (hangs(az + e, vR.y, hang) - hangs(az - e, vR.y, hang)) / (2. * e * ra), gy = (creases(az, vR.y + .01) - creases(az, vR.y - .01)) / .02;
     N = normalize(N - (side * gx * (1. - arm) * neck * (kind == 1. ? .030 : .014) + up * gy * arm * .016) * mid); float w = noise(vR.xy * 900.) + noise(vR.zy * 900.); alb *= 1. + (w - 1.) * .30 * fine; N = normalize(N + (vec3(noise(vR.xy * 620.), noise(vR.yz * 620.), noise(vR.zx * 620.)) - .5) * .30 * fine);
     if (kind == 1.) { float back = step(vR.z, -.02), seam = smoothstep(.0035 + px, .001, abs(vR.x)) * back * step(vR.y, 1.5); alb *= 1. - .45 * seam * mid; float yoke = smoothstep(.003 + px, .001, abs(vR.y - 1.385 + .02 * cos(vR.x * 9.))) * back; alb *= 1. - .3 * yoke * mid; float drop = step(.93, h12(floor(vR.xy * 210.) + floor(vR.zz * 210.))) * smoothstep(.1, .9, up.y * N.y + .35) * fine; sheen += drop * .5; }
-  } else if (kind == 5.) { float s0 = strands(az, vR.y, mid), e = .008; alb *= .62 + .74 * s0; N = normalize(N - side * (strands(az + e, vR.y, mid) - strands(az - e, vR.y, mid)) / (2. * e * ra) * .0042 * mid); }
+  } else if (kind == 5.) { float k = px / ra, s0 = strands(az, vR.y, k), e = max(.008, k * .5); alb *= .62 + .74 * s0; N = normalize(N - side * (strands(az + e, vR.y, k) - strands(az - e, vR.y, k)) / (2. * e * ra) * .0042 * mid); }
   else if (kind == 6.) { float e = .03, k = smoothstep(1.3, .75, vR.y); N = normalize(N - side * (satin(az + e, vR.y) - satin(az - e, vR.y)) / (2. * e * ra) * (.006 + .026 * k) * mid - up * (satin(az, vR.y + .02) - satin(az, vR.y - .02)) / .04 * .022 * (1. - .6 * k) * mid); }
   else if (kind == 0.) { float s = noise(vR.xy * 260.) + noise(vR.zy * 260.); N = normalize(N + (s - 1.) * .05 * fine * up); }
 #endif
-  alb *= 1. - (kind == 0. ? .05 : .32) * wet; rough = mix(rough, min(rough, kind == 1. ? .5 : .34), wet);
-  vec3 D, S; vec3 t0 = spot(vP + N * .25), a0 = textureLod(uPr0, t0, 0.).rgb; vec4 a1 = textureLod(uPr1, t0, 0.); a1.xyz = a1.xyz * 2. - 1.; lamps(vP, N, V, rough, uMe > .5, D, S); float nv = max(dot(N, V), .03), fr = pow(1. - nv, 5.); vec3 am = around(a0, a1.xyz, N, 1.), ar = around(a0, a1.xyz, reflect(-V, N), 1.5), tint = vec3(1);
-  float glossy = kind == 6. ? .30 : .04, edge = (1. - rough) * (kind == 1. ? .35 : 1.);
+  alb *= 1. - (kind == 0. ? .05 : .32) * wet; rough = mix(rough, min(rough, kind == 1. ? .74 : kind == 3. || kind == 2. ? .62 : kind == 6. ? .44 : .34), wet);
+  vec3 D, S; vec3 t0 = spot(vP + N * .25), a0 = textureLod(uPr0, t0, 0.).rgb; vec4 a1 = textureLod(uPr1, t0, 0.); a1.xyz = a1.xyz * 2. - 1.; lamps(vP, N, V, rough, uMe > .5, D, S); float nv = clamp(dot(N, V), .03, 1.), fr = pow(1. - nv, 5.); vec3 am = around(a0, a1.xyz, N, 1.), ar = around(a0, a1.xyz, reflect(-V, N), 1.5), tint = vec3(1);
+  float glossy = kind == 6. ? .13 : .04, edge = (1. - rough) * (kind == 1. ? .5 : kind == 6. ? .5 : 1.);
   if (kind == 5.) { vec3 T = normalize(up + N * .15), R = reflect(-V, N); float th = dot(T, normalize(V + vec3(0, 1, 0))); S = S * .55 + D * .05 * pow(max(1. - th * th, 0.), 14.); tint = mix(vec3(1), alb * 5., .5); edge *= .5; }
-  if (kind == 6.) { tint = mix(vec3(1), normalize(alb + .02) * 1.6, .8); ar *= 1.5; }
+  if (kind == 6.) { tint = mix(vec3(1), normalize(alb + .01) * 1.5, .9); }
   if (kind == 0.) D = D * .88 + dot(D, vec3(.333)) * vec3(.16, .05, .03);
   vec3 col = alb * (D * mix(.5, 1., ao) / PI + am * ao) + (S * (glossy + .9 * fr * edge) + ar * (glossy + .55 * fr * edge)) * tint * ao + S * sheen * .25; col += fuzz * alb * pow(1. - nv, 3.) * (am + D * .12) * 1.6 * ao; o = finish(col, dist, vP.y); }`;
   const v = (d, vs, fs) => { const i = head.indexOf('\n') + 1, t = head.slice(0, i) + d + '\n' + head.slice(i); return [t + vs, t + screen + fs]; }, M = '#define MIRROR\n#define MATT';

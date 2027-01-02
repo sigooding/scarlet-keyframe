@@ -14,6 +14,7 @@ class Frame:
     def to(s, a=0, y=0, d=0): return Frame(s.at(a, y, d), s.n)
     def side(s, a, q): return Frame(s.at(a, 0, 0), s.r * q)     # the wall round the corner, to the right (1) or left (-1)
     def back(s, d): return Frame(s.at(0, 0, d), -s.n)
+def spot(K, kind, p): K.W.spots.append([kind, *[round(float(x), 1) for x in p]])      # where a sound comes from
 class Kit:
     def __init__(s, W, old=None): s.W = W; s.P, s.N, s.U, s.M, s.O, s.I = [], [], [], [], [], []; s.nv = 0; s.no = len(W.meta['objs']); s.mats, s.tex, s.lamps = (old.mats, old.tex, old.lamps) if old else ({}, {}, []); s.names = []; s.thing()
     def image(s, n):
@@ -71,7 +72,7 @@ class Dresser:
     def frame(s, F, a, w, h, d=.10, t=.07, col=DARK): K = s.K; m = K.mat(col, .6); K.box(F, (a - w / 2 - t, 0, 0), (a - w / 2, h + t, d), m, 'bu'); K.box(F, (a + w / 2, 0, 0), (a + w / 2 + t, h + t, d), m, 'bu'); K.box(F, (a - w / 2, h, 0), (a + w / 2, h + t, d), m, 'b')
     def lantern(s, F, a, y, d, name): K = s.K; m = K.mat((.05, .02, .02), .8, emap=name, gain=1.25); dk = K.mat((.03, .03, .03), .6); p = F.at(a, y, d); K.tube(p, p + Y * .07, .09, m, 10, .15, False, 1); K.tube(p + Y * .07, p + Y * .36, .15, m, 10, .15, False, 1); K.tube(p + Y * .36, p + Y * .43, .15, m, 10, .09, False, 1); K.tube(p - Y * .04, p, .095, dk, 8); K.tube(p + Y * .43, p + Y * .47, .095, dk, 8)
     def machine(s, F, a, name):
-        K = s.K; K.thing(); w, h, D = .99, 1.83, .70; w = h * K.ratio(name); side = K.mat(K.mean(name), .4); K.box(F, (a - w / 2, .05, .04), (a + w / 2, .05 + h, D), side, 'b', K.mat((.9,) * 3, .25, map=name, emap=name + '-e', gain=2.3)); K.box(F, (a - w / 2 + .05, 0, .08), (a + w / 2 - .05, .05, D - .05), K.mat(DARK), 'bt'); s.lamp(F, a, 1.45, D + .42, '#e8f4ff', 4.6, 7.5); return w
+        K = s.K; K.thing(); spot(K, 'machine', F.at(a, 1.1, .8)); w, h, D = .99, 1.83, .70; w = h * K.ratio(name); side = K.mat(K.mean(name), .4); K.box(F, (a - w / 2, .05, .04), (a + w / 2, .05 + h, D), side, 'b', K.mat((.9,) * 3, .25, map=name, emap=name + '-e', gain=2.3)); K.box(F, (a - w / 2 + .05, 0, .08), (a + w / 2 - .05, .05, D - .05), K.mat(DARK), 'bt'); s.lamp(F, a, 1.45, D + .42, '#e8f4ff', 4.6, 7.5); return w
     def machines(s, F, a, n, at=None):
         L = [str(x) for x in s.g.permutation(['v-red', 'v-white', 'v-blue'])][:n]; w = 1.83 * s.K.ratio(L[0]) + .05
         for i, q in enumerate(L): s.machine(F, a + (i - (n - 1) / 2) * w, q)
@@ -100,7 +101,7 @@ class Dresser:
     def bulb(s, F, a, y=2.32, col='#ffd9a8', power=3.0, reach=6): K = s.K; K.box(F, (a - .09, y, 0), (a + .09, y + .10, .16), K.mat((.1,) * 3, .5, glow=tuple(hexc(col)), gain=2.6), 'b'); s.lamp(F, a, y - .05, .42, col, power, reach)
     # ---- the ground floor: shops, bars, stairs, shutters, one after another
     def unit(s, F, a, w, kind, style):
-        K = s.K; K.thing(); g = s.g; flat = lambda n, W, H, lit, gain=1.5, paint=(.85,) * 3, d=.03: K.quad(F, (a - W / 2, .02, d), (W, 0, 0), (0, H, 0), K.mat((.03,) * 3, .3, emap=n, gain=gain) if lit else K.mat(paint, .55, map=n))
+        K = s.K; K.thing(); spot(K, kind, F.at(a, 1.4, .3)) if kind in ('izakaya', 'bar', 'cafe', 'laundry') else None; g = s.g; flat = lambda n, W, H, lit, gain=1.5, paint=(.85,) * 3, d=.03: K.quad(F, (a - W / 2, .02, d), (W, 0, 0), (0, H, 0), K.mat((.03,) * 3, .3, emap=n, gain=gain) if lit else K.mat(paint, .55, map=n))
         if kind == 'izakaya':
             flat('d-lattice', 2.1, 2.36, 1); s.frame(F, a, 2.1, 2.36, .16, .09, WOOD); K.box(F, (a - 1.25, 2.52, 0), (a + 1.25, 2.60, .80), K.mat(WOOD, .7), 'b'); K.quad(F, (a - .95, 1.84, .30), (1.9, 0, 0), (0, .52, 0), K.mat((.9,) * 3, .9, map=s.pick(['n-blue', 'n-red', 'n-brown']), two=True)); K.box(F, (a - 1.05, 2.36, .28), (a + 1.05, 2.39, .31), K.mat(WOOD)); q = s.pick(['l-sake', 'l-oden', 'l-yaki'])
             for x in ((-1, 1) if g.random() < .6 else (1,)): s.lantern(F, a + x * 1.16, 1.72, .46, q)
@@ -259,6 +260,29 @@ def clutter(s, walls, x0, z0, x1, z1, n, base=BASE, step=2.2, reach=4.5, high=Tr
         elif k == 'plants': s.plants(F, 0, .25, 3)
         elif k == 'bulb': s.bulb(F, 0, 2.5, s.pick(['#ffe0b4', '#e6f4ff']), 3.4, 7)
 
+def station(s):
+    """Kanda station: light from the ticket hall and under the platform, posters, and a front for the breakfast place."""
+    K = s.K; F = Frame((45.52, .1, -36), (-1, 0)); K.thing(); K.quad(F, (-2.25, .02, .03), (2.1, 0, 0), (0, 2.3, 0), K.mat((.03,) * 3, .3, emap='d-lattice', gain=1.5)); s.frame(F, -1.2, 2.1, 2.3, .14, .08, WOOD); K.quad(F, (-2.1, 1.8, .26), (1.8, 0, 0), (0, .5, 0), K.mat((.9,) * 3, .9, map='n-red', two=True)); s.wide(F, 1.35, 2.05, 'w-asa', 2.3)
+    s.lantern(F, -2.45, 1.7, .42, 'l-sake'); s.lamp(F, -1.2, 1.75, .95, '#ffb867', 6.2, 9); s.machines(F, 1.45, 2); s.posters(F, .25, 2); s.stand(F, -.1, .75, 't-udon', .2); s.plants(F, -2.5, .3, 2)
+    for z in (-41, -36, -31): K.lamp((50.15, 3.05, z), '#dff4ee', 7.5, 12, 1)
+    for z, n in ((-43.7, 3), (-28.3, 3)): G = Frame((51.0, .14, z), (-1, 0)); K.thing(); s.posters(G, 0, n); s.bulb(G, 0, 2.9, '#dff4ee', 3.6, 8)
+    G = Frame((53.7, .14, -26), (0, 1)); K.thing(); s.unit(G, -1.2, 1.2, 'steel', 'bars'); s.posters(G, .9, 3); s.machines(G, 2.1, 1); G = Frame((53.7, .14, -46), (0, -1)); s.unit(G, 1.2, 1.2, 'steel', 'bars'); s.posters(G, -.9, 2)
+    tube = K.mat((.8, .85, .83), .4, glow=(.88, 1., .95), gain=2.4); dk = K.mat((.08, .085, .09), .6)
+    for z in (-51, -44, -37, -30, -23): G = Frame((59.3, 4.47, z), (1, 0)); K.thing(); K.box(G, (-.64, .03, -.07), (.64, .10, .07), dk, 't'); K.box(G, (-.6, 0, -.025), (.6, .03, .025), tube, 't'); K.lamp((59.3, 4.38, z), '#d8f0e6', 6.5, 10, 1)
+    for x in (59.2, 73):
+        for z in (-48, -41, -34, -27): G = Frame((x, 9.5, z), (1, 0)); K.thing(); K.box(G, (-.64, .03, -.07), (.64, .10, .07), dk, 't'); K.box(G, (-.6, 0, -.025), (.6, .03, .025), tube, 't'); K.lamp((x, 9.4, z), '#d8f0e6', 5.0, 9, 1)
+
+def hive(s):
+    """The Hive's plain sides: lit windows, air conditioners, pipes and washing poles."""
+    K = s.K; g = s.g; win = K.mat((.33, .35, .35), .8, emap='win-late', gain=1.15, tiles=True, grid=15)
+    for o, n, w, y0, rows, cols in (((55.74, 0, 101), (1, 0), 17.4, 3.0, 2, 7), ((39.7, 0, 91.76), (0, -1), 11.6, 8.5, 4, 5), ((51.9, 0, 91.76), (0, -1), 6.6, 4.9, 1, 3), ((33.56, 0, 101), (-1, 0), 17.4, 3.0, 6, 7)):
+        F = Frame(o, n); i, j = g.integers(0, 15, 2); H = rows * 2.7; K.thing(); K.quad(F, (-w / 2, y0, .02), (w, 0, 0), (0, H, 0), win, (i / 15, j / 15, (i + cols) / 15, (j + rows) / 15)); cw = w / cols
+        for a in range(cols):
+            for k in range(rows):
+                if g.random() < .45: s.ac(F, -w / 2 + cw * (a + .5), y0 + k * 2.7 + .06)
+                elif g.random() < .4: q = F.at(-w / 2 + cw * (a + .5), y0 + k * 2.7 + 1.9, .5); K.tube(q - F.r * .8, q + F.r * .8, .014, K.mat((.5, .5, .48), .5, air=True), 4); [K.quad(Frame(q + F.r * z, n), (-.16, -.55 - .2 * (e > 0), 0), (.32, 0, 0), (0, .55 + .2 * (e > 0), 0), K.mat(c, .9, two=True)) for e, (z, c) in enumerate(((-.45, (.62, .60, .55)), (.0, (.30, .36, .44)), (.42, (.55, .30, .27))))]
+        for a in range(1, cols, 2): s.pipe(F, -w / 2 + cw * a, .1, y0 + H, .05)
+
 def repair(W, K):
     """Blank lit squares become the drinks machines and awnings they stand for; a few things make way for better ones."""
     ms = W.meta['mats']; c = (W.olo + W.ohi) / 2; d = W.ohi - W.olo; drop = []
@@ -267,11 +291,13 @@ def repair(W, K):
         if len(m) != 1 or not W.basic[m[0]] or W.emap[m[0]] >= 0 or lin(W.glow[m[0]]).max() < .35: continue
         m = int(m[0]); x = ms[m]
         if x['c'] == '#ffffff' and abs(d[o][1] - .87) < .02: x.update(type='game', map=K.image(['awn-red', 'awn-green', 'awn-blue'][o % 3]), side=2, own=dict(paint=(.85,) * 3, rough=.9, metal=0, glow=(0, 0, 0), gain=0, air=False, tiles=False))
-        elif abs(d[o][1] - 1.02) < .01 and W.place[o] == 'g:infraGrp': x.update(type='game', emap=K.image('face'), own=dict(paint=(.03,) * 3, rough=.3, metal=0, glow=(1, 1, 1), gain=2.0, air=False, tiles=False))
+        elif abs(d[o][1] - 1.02) < .01 and W.place[o] == 'g:infraGrp': spot(K, 'machine', c[o]); x.update(type='game', emap=K.image('face'), own=dict(paint=(.03,) * 3, rough=.3, metal=0, glow=(1, 1, 1), gain=2.0, air=False, tiles=False))
+    for m, x in enumerate(ms):                          # the platform roof was one flat white panel
+        if x['c'] == '#d8e8e6' and W.basic[m] and W.emap[m] < 0 and W.marea[m] > 900: x.update(own=dict(paint=(.42, .45, .44), rough=.8, metal=0, glow=(.85, .92, .9), gain=.05, air=False, tiles=False))
     lane = (W.place == 'lane') & (np.abs(c[:, 0] + 46.3) < .5) & (np.abs(c[:, 2] + 5.6) < 1) & (c[:, 1] < 1.2); W.dropped = set(np.flatnonzero(lane).tolist())      # the alley's blank drinks machine: ours goes there instead
 
 def add(W):
-    K = Kit(W); repair(W, K); s = Dresser(K, SEED); row = s.row
+    W.spots = []; K = Kit(W); repair(W, K); s = Dresser(K, SEED); row = s.row
     # ---- rows of small buildings in the empty lots. face: which way the fronts look (s, n, e, w); then the front line, from, to, depth, floors
     row('s', -76.3, -61.5, -54.5, 12, (3, 5), 'shops'); row('s', -76.3, 10.5, 22.2, 11, (3, 6), 'shops')
     row('s', -106.3, -23.3, 12, 9, (2, 5), 'homes'); row('s', -106.3, 14.5, 49, 9, (2, 5), 'homes'); row('s', -106.3, -103, -35.5, 9, (2, 5), 'homes', size=(6, 10))
@@ -294,6 +320,7 @@ def add(W):
     for l in W.meta['lines']:                       # the wires the film map draws as hairlines
         p = np.array(l['p'], 'f8').reshape(-1, 3); K.thing(); m = K.mat((.035, .037, .04), .7, air=True)
         for a, b in zip(p, p[1:]): K.tube(a, b, .016, m, 3, cap=False)
+    station(s); hive(s)
     K.done(); walls = Walls(W)
     # ---- second round: the old buildings get shop fronts and back-alley things, where their walls are bare
     K = s.K = Kit(W, K)
@@ -304,7 +331,7 @@ def add(W):
         (-24, 41, -24, 9, (-1, 0), 'shops'), (-24.3, -9, -24.3, -27, (-1, 0), 'shops'), (-24, 105.5, -24, 82, (-1, 0), 'shops'), (-22, -101.5, -22, -77, (-1, 0), 'homes'),
         (-104, -7.6, -76, -7.6, (0, 1), 'shops'), (-22.5, -7.6, -12, -7.6, (0, 1), 'shops'), (-76, 9.6, -104, 9.6, (0, -1), 'shops'), (-36, 7.8, -61, 7.8, (0, -1), 'shops'), (48, 7.2, -11, 7.2, (0, -1), 'shops'),
         (-18, -73.8, 10, -73.8, (0, 1), 'shops'), (-92, -73.8, -62, -73.8, (0, 1), 'shops'), (-54, -73.8, -34, -73.8, (0, 1), 'shops'), (40, -77.6, 49, -77.6, (0, 1), 'shops'), (-22.5, -46.6, 13, -46.6, (0, 1), 'bars'), (34, -39.8, 44, -39.8, (0, 1), 'shops'), (-37, 56.2, -60, 56.2, (0, 1), 'shops'),
-        (6, 108.5, -22, 108.5, (0, 1), 'shops'), (8, 54, 8, 78, (-1, 0), 'homes'), (30, 78, 30, 54, (1, 0), 'homes'), (79, -56, 79, -14, (-1, 0), 'homes'), (80, 46, 80, 12, (-1, 0), 'homes'), (82, 112, 82, 69, (-1, 0), 'homes'), (76, -101, 76, -77, (-1, 0), 'homes'))))
+        (6, 108.5, -22, 108.5, (0, 1), 'shops'), (8, 54, 8, 78, (-1, 0), 'homes'), (30, 78, 30, 54, (1, 0), 'homes'), (79, -56, 79, -14, (-1, 0), 'homes'), (80, 46, 80, 12, (-1, 0), 'homes'), (82, 112, 82, 69, (-1, 0), 'homes'), (76, -101, 76, -77, (-1, 0), 'homes'), (47.6, -9, 47.6, -21, (1, 0), 'shops'), (47.4, -21.1, 32.2, -21.1, (0, -1), 'bars'), (56.3, 91, 56.3, 65, (1, 0), 'bars', -.03), (49, 63.5, 55.5, 63.5, (0, -1), 'bars'))))
     K.done(); walls = Walls(W); K = s.K = Kit(W, K)
     for a in ((-48.2, -48, -48.2, -5, (1, 0)), (-47.8, -5, -47.8, -49, (-1, 0)), (-59.6, -59, -59.6, -5, (-1, 0)), (-73.5, -58, -73.5, -6, (1, 0)), (-74.8, 12, -74.8, 56, (1, 0)), (-61.5, 54, -61.5, 10, (-1, 0)), (-57.4, 92, -57.4, 74, (-1, 0)), (-12.3, 10, -12.3, 40, (1, 0)), (38, 26, -10, 26, (0, 1)), (47, -23.3, 8, -23.3, (0, -1)), (-10, -18.6, 7, -18.6, (0, -1)), (-10.6, -10, -10.6, -26, (1, 0)), (11.2, 50, 2, 50, (0, 1)), (-60, 33.4, -37, 33.4, (0, 1)), (57.2, 65, 57.2, 90, (1, 0)), (35.5, 47.5, 35.5, 29, (1, 0)), (32.6, 29, 32.6, 47.5, (-1, 0)), (10, 79.6, 28, 79.6, (0, 1)), (-22, 80.6, 6, 80.6, (0, -1)), (7.6, 84, 7.6, 105, (1, 0)), (10, -103.8, -18, -103.8, (0, -1)), (-62, -103.8, -92, -103.8, (0, -1)), (-34, -103.8, -54, -103.8, (0, -1)), (47.8, 91, 47.8, 65, (-1, 0))): clutter(s, walls, *a)
     K.done(); print('game things:', len(s.used), 'kinds of sign,', len(W.extra_lights), 'lamps,', len(W.I), 'triangles in all')

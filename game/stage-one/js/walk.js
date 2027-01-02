@@ -3,7 +3,7 @@ import { clamp, cross, dot, follow, len, mix, mul, norm, add, turnTo } from './m
 const R = .27, WALK = 1.55, RUN = 3.5;
 export class Walk {
   constructor(world, at, yaw = 0) { this.w = world; this.put(at, yaw); }
-  put(at, yaw) { this.x = at[0]; this.z = at[1]; this.y = this.w.floor(this.x, this.z) ?? 0; this.vx = this.vz = 0; this.yaw = this.view = yaw; this.pitch = -.06; this.dist = 2.7; this.turn = 0; this.speed = 0; this.side = 1; this.sy = this.y; this.free(); }
+  put(at, yaw) { this.x = at[0]; this.z = at[1]; this.y = this.w.floor(this.x, this.z) ?? 0; this.vx = this.vz = 0; this.yaw = this.view = yaw; this.pitch = at[3] ?? -.06; this.dist = 2.7; this.turn = 0; this.speed = 0; this.side = this.side ?? .46; this.sy = this.y; this.free(); }
   free() { for (let k = 0; k < 4; k++) { const d = this.w.gap(this.x, this.z); if (d >= R) return; const e = .09; let gx = this.w.gap(this.x + e, this.z) - this.w.gap(this.x - e, this.z), gz = this.w.gap(this.x, this.z + e) - this.w.gap(this.x, this.z - e); const l = Math.hypot(gx, gz); if (l < 1e-5) return; this.x += gx / l * (R - d + .001); this.z += gz / l * (R - d + .001); } }
   // input: { x, y (-1..1, right and forward), run, lx, ly (how far the view turns, in radians) }
   step(input, dt) {
@@ -20,7 +20,7 @@ export class Walk {
   camera(dt, tall = 1.8) {
     const cp = Math.cos(this.pitch), fwd = [Math.sin(this.view) * cp, Math.sin(this.pitch), Math.cos(this.view) * cp], right = [-Math.cos(this.view), 0, Math.sin(this.view)], head = [this.x, this.sy + tall * .87, this.z]; const run = clamp((this.speed - 1.9) / 1.4);
     const probe = (o, d, far) => { let r = far; const u = norm(cross(d, [.01, 1, .02])), v = cross(u, d); for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) { const p = add(add(o, u, a * .13), v, b * .13); r = Math.min(r, this.w.cast(p, d, far + .12) - .12); } return Math.max(r, 0); };
-    const wide = probe(head, mul(right, 1), .46), pivot = add(head, right, wide), want = mix(2.95, 3.45, run) * mix(1, .72, clamp(this.pitch * 2)), got = probe(pivot, mul(fwd, -1), want); this.dist = got < this.dist ? mix(this.dist, got, follow(30, dt)) : mix(this.dist, got, follow(3.2, dt)); this.dist = Math.min(this.dist, got);
-    const eye = add(pivot, fwd, -this.dist), f = this.w.floor(eye[0], eye[2]); if (f !== null && f > -.6) eye[1] = Math.max(eye[1], f + .22); this.fov = mix(this.fov ?? 52, mix(52, 57, run), follow(4, dt)); return { eye, fwd, fov: this.fov * Math.PI / 180, near: this.dist + Math.abs(wide - .46) < .62 };
+    const wide = probe(head, right, this.side), pivot = add(head, right, wide), want = mix(2.95, 3.45, run) * mix(1, .72, clamp(this.pitch * 2)), got = probe(pivot, mul(fwd, -1), want); this.dist = got < this.dist ? mix(this.dist, got, follow(30, dt)) : mix(this.dist, got, follow(3.2, dt)); this.dist = Math.min(this.dist, got);
+    const eye = add(pivot, fwd, -this.dist), f = this.w.floor(eye[0], eye[2]); if (f !== null && f > -.6) eye[1] = Math.max(eye[1], f + .22); this.fov = mix(this.fov ?? 52, mix(52, 57, run), follow(4, dt)); return { eye, fwd, fov: this.fov * Math.PI / 180, near: this.dist + Math.abs(wide - this.side) < .62 };
   }
 }

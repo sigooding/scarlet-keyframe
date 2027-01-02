@@ -82,7 +82,7 @@ fl, sd, top, ao = B['floor'], B['sdf'], B['top'], B['ao']; FH, FW = fl.shape
 top2 = top.reshape(FH // 2, 2, FW // 2, 2).max((1, 3))
 info['groundPng'] = png(f'{OUT}/ground.png', [('floor', np.where(fl < -.7, 0, np.round(1 + (fl + .7) / .006)).clip(0, 255).astype('u1'), 1), ('sdf', np.round(sd * 100).clip(0, 255).astype('u1'), 1), ('top', np.round(np.sqrt(top.reshape(FH // 2, 2, FW // 2, 2).max((1, 3)).clip(0, 80) / 80) * 255).astype('u1'), 1)])
 info['ground'] = dict(zip(['x', 'z', 'cell', 'w', 'h'], B['floorinfo'].tolist())); Image.fromarray(np.round(ao * 255).clip(0, 255).astype('u1')).save(f'{OUT}/contact.webp', quality=88, method=6 if not os.environ.get('FAST') else 1)
-info['lines'] = [l['p'] for l in W.meta['lines']]; info['trains'] = W.meta['trains']; info['places'] = W.meta['places']
+info['lines'] = [l['p'] for l in W.meta['lines']]; info['trains'] = W.meta['trains']; info['places'] = W.meta['places']; info['spots'] = W.spots
 info['size'] = {f: os.path.getsize(f'{OUT}/{f}') for f in os.listdir(OUT) if f != 'world.json'}
 json.dump(info, open(f'{OUT}/world.json', 'w'), separators=(',', ':')); np.savez_compressed(f'{os.path.dirname(sys.argv[2])}/reach.npz', reach=B['reach'])
 log('all files', round(sum(os.path.getsize(f'{OUT}/{f}') for f in os.listdir(OUT)) / 1e6, 1), 'MB'); print({f: round(os.path.getsize(f'{OUT}/{f}') / 1e6, 2) for f in sorted(os.listdir(OUT))})
