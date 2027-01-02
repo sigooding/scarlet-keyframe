@@ -226,7 +226,7 @@ void main() {
   vec3 D, S; vec3 t0 = spot(vP + N * .25), a0 = textureLod(uPr0, t0, 0.).rgb; vec4 a1 = textureLod(uPr1, t0, 0.); a1.xyz = a1.xyz * 2. - 1.; lamps(vP, N, V, rough, uMe > .5, D, S); float nv = clamp(dot(N, V), .03, 1.), fr = pow(1. - nv, 5.); vec3 am = around(a0, a1.xyz, N, 1.), ar = around(a0, a1.xyz, reflect(-V, N), 1.5), tint = vec3(1);
   float glossy = kind == 6. ? .13 : .04, edge = (1. - rough) * (kind == 1. ? .5 : kind == 6. ? .5 : 1.);
   if (kind == 5.) { vec3 T = normalize(up + N * .15), R = reflect(-V, N); float th = dot(T, normalize(V + vec3(0, 1, 0))); S = S * .55 + D * .05 * pow(max(1. - th * th, 0.), 14.); tint = mix(vec3(1), alb * 5., .5); edge *= .5; }
-  if (kind == 6.) { tint = mix(vec3(1), normalize(alb + .01) * 1.5, .9); }
+  if (kind == 6.) { tint = mix(vec3(1), normalize(alb + .012) * 1.15, .8); }
   if (kind == 0.) D = D * .88 + dot(D, vec3(.333)) * vec3(.16, .05, .03);
   vec3 col = alb * (D * mix(.5, 1., ao) / PI + am * ao) + (S * (glossy + .9 * fr * edge) + ar * (glossy + .55 * fr * edge)) * tint * ao + S * sheen * .25; col += fuzz * alb * pow(1. - nv, 3.) * (am + D * .12) * 1.6 * ao; o = finish(col, dist, vP.y); }`;
   const v = (d, vs, fs) => { const i = head.indexOf('\n') + 1, t = head.slice(0, i) + d + '\n' + head.slice(i); return [t + vs, t + screen + fs]; }, M = '#define MIRROR\n#define MATT';

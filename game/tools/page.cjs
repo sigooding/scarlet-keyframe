@@ -1,9 +1,9 @@
-// Open the real page and go through it as a player would, taking pictures. node page.cjs <out folder> <desk|small|phone|phonewide> [steps]
+// Open the real page and go through it as a player would, taking pictures. node page.cjs <out folder> <desk|small|short|phone|phonewide> [steps]
 // steps: comma separated, from: load start pick film map go pause light talk drink street settings
 const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const [, , OUT, KIND = 'desk', STEPS = 'load,start,pick,film,map,go,pause'] = process.argv, ROOT = path.join(__dirname, '../stage-one'); fs.mkdirSync(OUT, { recursive: true });
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
-const VIEW = { desk: [1280, 720, 0], small: [1024, 600, 0], phone: [390, 844, 1], phonewide: [844, 390, 1] }[KIND];
+const VIEW = { desk: [1280, 720, 0], small: [1024, 600, 0], short: [1200, 609, 0], phone: [390, 844, 1], phonewide: [844, 390, 1] }[KIND];
 const server = http.createServer((q, r) => {
   const u = decodeURIComponent(q.url.split('?')[0]), p = path.join(ROOT, u === '/' ? 'index.html' : u); if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); }
   const size = fs.statSync(p).size, m = /bytes=(\d+)-(\d*)/.exec(q.headers.range || ''), a = m ? +m[1] : 0, b = m && m[2] ? +m[2] : size - 1; r.writeHead(m ? 206 : 200, { 'Content-Type': types[path.extname(p)] || 'application/octet-stream', 'Accept-Ranges': 'bytes', 'Content-Length': b - a + 1, ...(m ? { 'Content-Range': `bytes ${a}-${b}/${size}` } : {}) }); fs.createReadStream(p, { start: a, end: b }).pipe(r);

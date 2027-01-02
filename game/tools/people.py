@@ -100,7 +100,7 @@ def wob(a, f, s=0): return sum(np.sin(a * f * k + s * 1.7 * k + k * k) / k for k
 
 WHO = {
     'jack': dict(sex='male', old=.62, h=1.84, coat=[.060, .060, .064], hem=.50, off=.030, flare=.055, sleeve=.019, shirt=[.80, .77, .70], open=[.052, .050, .062], legs=[.045, .047, .052], shoe=[.05, .045, .045], skin=[.74, .55, .45], hair=[.13, .115, .105], grey=.55, style='back', stub=.35),
-    'vera': dict(sex='female', old=.14, h=1.70, dress=[.40, .045, .075], hem=.33, skin=[.86, .68, .59], shoe=[.34, .03, .05], hair=[.74, .58, .37], grey=0, style='bob', lips=[.62, .07, .10]),
+    'vera': dict(sex='female', old=.14, h=1.70, dress=[.335, .045, .095], hem=.33, skin=[.86, .68, .59], shoe=[.34, .03, .05], hair=[.74, .58, .37], grey=0, style='bob', lips=[.62, .07, .10]),
     'mara': dict(sex='female', old=.05, h=1.67, coat=[.075, .085, .125], hem=.50, off=.030, flare=.060, sleeve=.019, shirt=[.45, .46, .47], cardigan=[.34, .20, .11], open=[.050, .046, .060], legs=[.10, .11, .15], shoe=[.06, .055, .055], skin=[.85, .67, .58], hair=[.64, .50, .32], grey=0, style='long'),
 }
 def build(who):

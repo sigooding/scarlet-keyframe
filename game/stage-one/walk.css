@@ -22,7 +22,7 @@ h1 { font-weight: 900; font-size: clamp(44px, min(8vw, 12.4vh), 128px); line-hei
 h2 { font-weight: 700; font-size: 22px; line-height: 1.25; }
 .who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 12px 0 18px; max-width: 620px; }
 .who button { display: grid; align-content: start; transition: opacity .3s; }
-.who img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3.6; object-fit: cover; margin-bottom: 8px; outline: 3px solid transparent; outline-offset: 0; transition: outline-color .15s; }
+.who img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3.6; object-fit: cover; object-position: 50% 18%; margin-bottom: 8px; outline: 3px solid transparent; outline-offset: 0; transition: outline-color .15s; }
 .who b { font-size: 21px; line-height: 1.2; } .who span { font-size: 15px; line-height: 1.35; color: var(--mist); }
 .who button:disabled { cursor: progress; } .who button:disabled img { opacity: .62; }
 .who button:not(:disabled):hover img, .who button:focus-visible img { outline-color: var(--scarlet); }
