@@ -1,0 +1,1278 @@
+{
+ "run": {
+  "id": "run",
+  "name": "Vera's Run Route",
+  "short": "Run Route",
+  "scenes": "s73–s75",
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "color": "#ff5ea8",
+  "link": "anchor",
+  "viewPage": "run-view.html",
+  "bounds": [
+   -12,
+   -22,
+   71,
+   49
+  ],
+  "labelPos": [
+   30,
+   12,
+   0
+  ],
+  "focus": {
+   "pos": [
+    26,
+    24,
+    24
+   ],
+   "target": [
+    54,
+    2,
+    12
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    28,
+    19,
+    -12
+   ],
+   "target": [
+    56,
+    2,
+    20
+   ],
+   "fov": 48
+  },
+  "note": "Origin anchor (~91 m L-route): Station Ave, red crossing, Viaduct Rd"
+ },
+ "hotel": {
+  "id": "hotel",
+  "name": "Old Hotel by Station",
+  "short": "Hotel",
+  "scenes": "s66, s72–73, s75",
+  "pos": [
+   -5.2,
+   0.42,
+   -13
+  ],
+  "color": "#f5be58",
+  "link": "exact",
+  "viewPage": "hotel-view.html",
+  "bounds": [
+   -10,
+   -17.5,
+   7,
+   -8.6
+  ],
+  "labelPos": [
+   -1,
+   16.5,
+   -13
+  ],
+  "focus": {
+   "pos": [
+    -16,
+    15,
+    5
+   ],
+   "target": [
+    -1,
+    1.5,
+    -12.8
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    -14,
+    14,
+    4
+   ],
+   "target": [
+    -1,
+    1.2,
+    -12.5
+   ],
+   "fov": 40
+  },
+  "note": "Exact 1:1 stitch to run.js at (-5.20, +0.42, -13.00)"
+ },
+ "hive": {
+  "id": "hive",
+  "name": "The Hive & Carpark",
+  "short": "The Hive",
+  "scenes": "s15–16, s67–71, s85–92",
+  "pos": [
+   47.2,
+   0,
+   110
+  ],
+  "color": "#ff524c",
+  "link": "exact",
+  "viewPage": "hive-view.html",
+  "bounds": [
+   33.5,
+   61,
+   72,
+   111
+  ],
+  "labelPos": [
+   46,
+   22,
+   100
+  ],
+  "focus": {
+   "pos": [
+    14,
+    28,
+    134
+   ],
+   "target": [
+    48,
+    4,
+    96
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    18,
+    26,
+    132
+   ],
+   "target": [
+    48,
+    4.5,
+    96
+   ],
+   "fov": 44
+  },
+  "note": "Unified 1F/2F/3F/4F + s70 carpark + viaduct flush at x = 62"
+ },
+ "kaneko": {
+  "id": "kaneko",
+  "name": "Kaneko's Noodle Bar",
+  "short": "Kaneko's",
+  "scenes": "s16–20, s55–69, s84, s86",
+  "pos": [
+   50.8,
+   0,
+   110
+  ],
+  "color": "#ff9842",
+  "link": "exact",
+  "viewPage": "kaneko-view.html",
+  "bounds": [
+   48.6,
+   106.4,
+   55.7,
+   110
+  ],
+  "labelPos": [
+   52.2,
+   5.2,
+   108.2
+  ],
+  "focus": {
+   "pos": [
+    47.5,
+    6.2,
+    116.5
+   ],
+   "target": [
+    52,
+    1.1,
+    108.2
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    48.2,
+    5.4,
+    115.6
+   ],
+   "target": [
+    52,
+    1.1,
+    108.2
+   ],
+   "fov": 38
+  },
+  "note": "Inside The Hive 1F SE corner — full kaneko.js (+3.60, 0, 0)"
+ },
+ "kaneko-new": {
+  "id": "kaneko-new",
+  "name": "Kaneko's New Bar",
+  "short": "Kaneko's New",
+  "scenes": "s100",
+  "pos": [
+   67,
+   0.14,
+   -49
+  ],
+  "color": "#ff7840",
+  "link": "district",
+  "viewPage": "kaneko-new-view.html",
+  "bounds": [
+   63.8,
+   -52.2,
+   70.4,
+   -46.2
+  ],
+  "labelPos": [
+   67,
+   5.4,
+   -49
+  ],
+  "focus": {
+   "pos": [
+    77.8,
+    4.4,
+    -40.8
+   ],
+   "target": [
+    68.2,
+    1.6,
+    -49.2
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    76.8,
+    3.6,
+    -42.2
+   ],
+   "target": [
+    68,
+    1.5,
+    -49.2
+   ],
+   "fov": 44
+  },
+  "note": "s100 brick railway arch under N-S Yamanote (bay z=-54, E-facing)"
+ },
+ "lane": {
+  "id": "lane",
+  "name": "Kanda Backstreet",
+  "short": "s1 Lane",
+  "scenes": "s1, s12, s14a",
+  "pos": [
+   -48,
+   0,
+   -4
+  ],
+  "color": "#ffd866",
+  "link": "exact",
+  "viewPage": "index.html",
+  "bounds": [
+   -58.3,
+   -50.2,
+   -37.7,
+   1
+  ],
+  "labelPos": [
+   -48,
+   12.5,
+   -24
+  ],
+  "focus": {
+   "pos": [
+    -38,
+    18,
+    12
+   ],
+   "target": [
+    -48,
+    2,
+    -24
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    -47.3,
+    2.3,
+    -6.2
+   ],
+   "target": [
+    -48.2,
+    1.8,
+    -38
+   ],
+   "fov": 48
+  },
+  "note": "s1 backstreet: sedan stops S mouth; Okada Bar at N end"
+ },
+ "bar": {
+  "id": "bar",
+  "name": "Okada's Small Bar",
+  "short": "Okada's Bar",
+  "scenes": "s2, s8, s27a, s64, s81",
+  "pos": [
+   -49.9,
+   0,
+   -50.15
+  ],
+  "color": "#ffae52",
+  "link": "exact",
+  "viewPage": "bar.html",
+  "bounds": [
+   -51.9,
+   -60.8,
+   -47.9,
+   -50
+  ],
+  "labelPos": [
+   -49.9,
+   9,
+   -55
+  ],
+  "focus": {
+   "pos": [
+    -43.5,
+    11.2,
+    -38.5
+   ],
+   "target": [
+    -49.2,
+    1.3,
+    -53.2
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    -44.2,
+    10.2,
+    -39.5
+   ],
+   "target": [
+    -49.4,
+    1.3,
+    -53.6
+   ],
+   "fov": 42
+  },
+  "note": "1:1 stitch at N end of s1 lane + 2.2 m E side passage"
+ },
+ "vera": {
+  "id": "vera",
+  "name": "Vera's Apartment (3F)",
+  "short": "Vera's Home",
+  "scenes": "s3–4, s36, s52–53, s65, s76, s78–79",
+  "pos": [
+   -10.8,
+   5.8,
+   -52.8
+  ],
+  "color": "#f0b86e",
+  "link": "district",
+  "viewPage": "vera-view.html",
+  "bounds": [
+   -14.4,
+   -56.2,
+   -7.2,
+   -48.8
+  ],
+  "labelPos": [
+   -10.8,
+   13,
+   -52.8
+  ],
+  "focus": {
+   "pos": [
+    -17.5,
+    13.2,
+    -43.5
+   ],
+   "target": [
+    -10.8,
+    6.9,
+    -52.2
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    -16.6,
+    12.2,
+    -44.6
+   ],
+   "target": [
+    -10.6,
+    6.8,
+    -52.2
+   ],
+   "fov": 40
+  },
+  "note": "3F (y=5.80 m) 4-storey Showa block south of Chuo viaduct"
+ },
+ "office": {
+  "id": "office",
+  "name": "Jack's Office (2F)",
+  "short": "Jack's Office",
+  "scenes": "s10–11, s18, s21",
+  "pos": [
+   18,
+   3.7,
+   -57.5
+  ],
+  "rotY": -1.5707963267948966,
+  "color": "#58d6b8",
+  "link": "district",
+  "viewPage": "office.html",
+  "bounds": [
+   15.7,
+   -63.2,
+   21.7,
+   -55.3
+  ],
+  "labelPos": [
+   18,
+   12,
+   -58.5
+  ],
+  "focus": {
+   "pos": [
+    28.5,
+    12.5,
+    -48.5
+   ],
+   "target": [
+    18.2,
+    4.7,
+    -58.3
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    26.6,
+    11.6,
+    -49.6
+   ],
+   "target": [
+    18.2,
+    4.7,
+    -58.5
+   ],
+   "fov": 40
+  },
+  "note": "2F (y=3.70 m), window over the street (E), stairwell against the Chuo viaduct (N)"
+ },
+ "kurose": {
+  "id": "kurose",
+  "name": "Kurose Penthouse (40F)",
+  "short": "Kurose HQ",
+  "scenes": "s51, s83",
+  "pos": [
+   30,
+   26,
+   -88
+  ],
+  "color": "#e6c68a",
+  "link": "district",
+  "viewPage": "kurose-view.html",
+  "bounds": [
+   24,
+   -93,
+   36,
+   -83
+  ],
+  "labelPos": [
+   30,
+   33.5,
+   -88
+  ],
+  "focus": {
+   "pos": [
+    18.5,
+    36.5,
+    -74.5
+   ],
+   "target": [
+    30,
+    27.2,
+    -88
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    19.8,
+    35.2,
+    -76.2
+   ],
+   "target": [
+    30,
+    27.2,
+    -88
+   ],
+   "fov": 40
+  },
+  "note": "40F penthouse (compressed y=26 m) atop newer glass tower N of Chuo"
+ },
+ "s5": {
+  "id": "s5",
+  "name": "Police Reception (1F)",
+  "short": "s5 Reception",
+  "scenes": "s5, s93–94",
+  "pos": [
+   -45.8,
+   0.14,
+   77.2
+  ],
+  "color": "#52d8b4",
+  "link": "exact",
+  "viewPage": "s5-view.html",
+  "bounds": [
+   -50.5,
+   74,
+   -41.5,
+   80.5
+  ],
+  "labelPos": [
+   -46,
+   5.4,
+   76.5
+  ],
+  "focus": {
+   "pos": [
+    -54.5,
+    7.6,
+    70
+   ],
+   "target": [
+    -46,
+    1.4,
+    77.2
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    -53.2,
+    6.2,
+    71.2
+   ],
+   "target": [
+    -45.8,
+    1.4,
+    77.2
+   ],
+   "fov": 42
+  },
+  "note": "1F front counter directly under s6 (2F); N doors + red lamp (far SW)"
+ },
+ "s6": {
+  "id": "s6",
+  "name": "Police Interview (2F)",
+  "short": "s6 Police",
+  "scenes": "s6",
+  "pos": [
+   -48,
+   3.2,
+   82
+  ],
+  "color": "#6cb8ff",
+  "link": "district",
+  "viewPage": "s6.html",
+  "bounds": [
+   -56,
+   74,
+   -40,
+   91
+  ],
+  "labelPos": [
+   -48,
+   11.5,
+   83.8
+  ],
+  "focus": {
+   "pos": [
+    -56.5,
+    12,
+    93.5
+   ],
+   "target": [
+    -48,
+    4.3,
+    82
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    -54.8,
+    10.2,
+    91.2
+   ],
+   "target": [
+    -48,
+    4.3,
+    81.8
+   ],
+   "fov": 38
+  },
+  "note": "2F (y=3.20 m) Kanda Police Station on Precinct Ave, above s5"
+ },
+ "toto": {
+  "id": "toto",
+  "name": "Toto Shimbun (5F)",
+  "short": "Toto Shimbun",
+  "scenes": "s53a, s82, s82a",
+  "pos": [
+   -6,
+   14,
+   58
+  ],
+  "color": "#6ee2f0",
+  "link": "district",
+  "viewPage": "toto-view.html",
+  "bounds": [
+   -10.8,
+   50.4,
+   1.1,
+   66.4
+  ],
+  "labelPos": [
+   -4.8,
+   21.5,
+   58
+  ],
+  "focus": {
+   "pos": [
+    -22,
+    29,
+    76
+   ],
+   "target": [
+    -5,
+    15.2,
+    57.5
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    -20,
+    27.5,
+    74.5
+   ],
+   "target": [
+    -5,
+    15.2,
+    57.5
+   ],
+   "fov": 40
+  },
+  "note": "5F NW corner (y=14.0 m) newsroom tower overlooking Kanda Ave"
+ },
+ "ishida": {
+  "id": "ishida",
+  "name": "Ishida's Office (3F)",
+  "short": "Ishida 3F",
+  "scenes": "s7, s80, s96",
+  "pos": [
+   -48,
+   5.8,
+   82
+  ],
+  "color": "#74e8a8",
+  "link": "exact",
+  "viewPage": "ishida-view.html",
+  "bounds": [
+   -53.9,
+   76.5,
+   -42.1,
+   87.5
+  ],
+  "labelPos": [
+   -48,
+   12.2,
+   82
+  ],
+  "focus": {
+   "pos": [
+    -59,
+    14.8,
+    93
+   ],
+   "target": [
+    -48,
+    6.9,
+    82
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    -58,
+    14,
+    92.2
+   ],
+   "target": [
+    -48,
+    6.8,
+    82
+   ],
+   "fov": 40
+  },
+  "note": "3F Detectives Room (y=5.80 m) directly atop s6 (2F) & s5 (1F)"
+ },
+ "bridge-car": {
+  "id": "bridge-car",
+  "name": "Ishida's Car",
+  "short": "Bridge Car",
+  "scenes": "s61",
+  "pos": [
+   74.2,
+   0.14,
+   -68
+  ],
+  "color": "#46c89a",
+  "link": "district",
+  "viewPage": "bridge-car-view.html",
+  "bounds": [
+   72.8,
+   -70.6,
+   75.6,
+   -65.4
+  ],
+  "labelPos": [
+   74.2,
+   4.2,
+   -68
+  ],
+  "focus": {
+   "pos": [
+    79.5,
+    3.6,
+    -74.5
+   ],
+   "target": [
+    74.2,
+    1,
+    -68
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    79.2,
+    3.2,
+    -74
+   ],
+   "target": [
+    74.2,
+    1,
+    -68
+   ],
+   "fov": 38
+  },
+  "note": "RHD bottle-green saloon parked at E viaduct service-road kerb"
+ },
+ "yakitori": {
+  "id": "yakitori",
+  "name": "Yakitori Stall",
+  "short": "Yakitori",
+  "scenes": "s23",
+  "pos": [
+   67,
+   0.14,
+   -79
+  ],
+  "color": "#ff5c3c",
+  "link": "district",
+  "viewPage": "yakitori-view.html",
+  "bounds": [
+   63.4,
+   -83.6,
+   70.8,
+   -74.4
+  ],
+  "labelPos": [
+   67,
+   8.8,
+   -79
+  ],
+  "focus": {
+   "pos": [
+    75.8,
+    3.8,
+    -73
+   ],
+   "target": [
+    67.2,
+    1.6,
+    -79
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    75.2,
+    3.4,
+    -73.6
+   ],
+   "target": [
+    67.2,
+    1.5,
+    -79
+   ],
+   "fov": 40
+  },
+  "note": "Jack & Ishida meal under N-S Yamanote (bay z=-84, E-facing)"
+ },
+ "mara": {
+  "id": "mara",
+  "name": "Mara's Apartment (2F)",
+  "short": "Mara's Home",
+  "scenes": "s14",
+  "pos": [
+   -19.2,
+   3,
+   -37.5
+  ],
+  "color": "#f2c879",
+  "link": "district",
+  "viewPage": "mara-view.html",
+  "bounds": [
+   -21.1,
+   -39.6,
+   -17.3,
+   -35.4
+  ],
+  "labelPos": [
+   -19.2,
+   7.6,
+   -37.5
+  ],
+  "focus": {
+   "pos": [
+    -24,
+    7.4,
+    -32.2
+   ],
+   "target": [
+    -19.2,
+    4,
+    -37.5
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    -23.8,
+    7.2,
+    -32.5
+   ],
+   "target": [
+    -19.2,
+    4,
+    -37.5
+   ],
+   "fov": 40
+  },
+  "note": "2F tatami studio (y=3.0 m) w/ wall of drawings & mini-fridge"
+ },
+ "ueno": {
+  "id": "ueno",
+  "name": "Kato Lockers #114",
+  "short": "Ueno Lockers",
+  "scenes": "s63, s63a",
+  "pos": [
+   67,
+   0.14,
+   -99
+  ],
+  "color": "#78b89a",
+  "link": "district",
+  "viewPage": "ueno-view.html",
+  "bounds": [
+   64.8,
+   -102.8,
+   69.2,
+   -95.2
+  ],
+  "labelPos": [
+   67,
+   8.8,
+   -99
+  ],
+  "focus": {
+   "pos": [
+    74.5,
+    5.2,
+    -92.5
+   ],
+   "target": [
+    67,
+    1.4,
+    -99
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    73.8,
+    4.8,
+    -93
+   ],
+   "target": [
+    67,
+    1.3,
+    -99
+   ],
+   "fov": 40
+  },
+  "note": "Brick barrel-vault locker tunnel (bay z=-104, Ueno anchor)"
+ },
+ "rooftop": {
+  "id": "rooftop",
+  "name": "Jack's Rooftop",
+  "short": "Jack Roof",
+  "scenes": "s98",
+  "pos": [
+   18,
+   6.65,
+   -57.5
+  ],
+  "color": "#a8e4d4",
+  "link": "exact",
+  "viewPage": "rooftop-view.html",
+  "bounds": [
+   14.4,
+   -60.4,
+   21.6,
+   -54.6
+  ],
+  "labelPos": [
+   18,
+   10.6,
+   -57.5
+  ],
+  "focus": {
+   "pos": [
+    10.8,
+    11.4,
+    -50.8
+   ],
+   "target": [
+    18,
+    7.6,
+    -57.5
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    11.2,
+    11,
+    -51.4
+   ],
+   "target": [
+    18,
+    7.6,
+    -57.5
+   ],
+   "fov": 40
+  },
+  "note": "Directly atop office.js (y=6.65 m) overlooking E-W Chuo tracks"
+ },
+ "service": {
+  "id": "service",
+  "name": "Mara's Service Room",
+  "short": "Service Room",
+  "scenes": "s97a",
+  "pos": [
+   29,
+   0.14,
+   96
+  ],
+  "color": "#e8a87c",
+  "link": "district",
+  "viewPage": "service-view.html",
+  "bounds": [
+   26.5,
+   93.6,
+   31.5,
+   98.4
+  ],
+  "labelPos": [
+   29,
+   5.4,
+   96
+  ],
+  "focus": {
+   "pos": [
+    22.8,
+    5.4,
+    102
+   ],
+   "target": [
+    29,
+    1,
+    96
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    23.2,
+    5,
+    101.6
+   ],
+   "target": [
+    29,
+    1,
+    96
+   ],
+   "fov": 40
+  },
+  "note": "Kaneko's tatami back room & rain lane W of The Hive"
+ },
+ "noodle-arch": {
+  "id": "noodle-arch",
+  "name": "All-Night Noodle Arch",
+  "short": "Noodle Arch",
+  "scenes": "s22",
+  "pos": [
+   67,
+   0.14,
+   -89
+  ],
+  "color": "#86d4be",
+  "link": "district",
+  "viewPage": "noodle-arch-view.html",
+  "bounds": [
+   64.4,
+   -92.6,
+   69.6,
+   -85.4
+  ],
+  "labelPos": [
+   67,
+   8.8,
+   -89
+  ],
+  "focus": {
+   "pos": [
+    74.5,
+    5.2,
+    -82.8
+   ],
+   "target": [
+    67,
+    1.4,
+    -89
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    73.8,
+    4.8,
+    -83.4
+   ],
+   "target": [
+    67,
+    1.3,
+    -89
+   ],
+   "fov": 40
+  },
+  "note": "Green-tile brick arch counter (bay z=-94, under tracks)"
+ },
+ "breakfast": {
+  "id": "breakfast",
+  "name": "Breakfast Counter",
+  "short": "Breakfast",
+  "scenes": "s25a",
+  "pos": [
+   47.2,
+   0.14,
+   -36
+  ],
+  "color": "#e8c484",
+  "link": "district",
+  "viewPage": "breakfast-view.html",
+  "bounds": [
+   45.4,
+   -38.8,
+   49,
+   -33.2
+  ],
+  "labelPos": [
+   47.2,
+   5.2,
+   -36
+  ],
+  "focus": {
+   "pos": [
+    41.5,
+    5.2,
+    -30.5
+   ],
+   "target": [
+    47.2,
+    1.2,
+    -36
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    42,
+    4.8,
+    -31
+   ],
+   "target": [
+    47.2,
+    1.2,
+    -36
+   ],
+   "fov": 40
+  },
+  "note": "Tiny retro Showa kissaten counter beside Kanda Station"
+ },
+ "pachinko": {
+  "id": "pachinko",
+  "name": "Pachinko & AC Alley",
+  "short": "Pachinko",
+  "scenes": "s63a",
+  "pos": [
+   67,
+   0.14,
+   -109
+  ],
+  "color": "#ff5eb4",
+  "link": "exact",
+  "viewPage": "pachinko-view.html",
+  "bounds": [
+   54.4,
+   -111.5,
+   71.2,
+   -106.5
+  ],
+  "labelPos": [
+   62.8,
+   8.8,
+   -109
+  ],
+  "focus": {
+   "pos": [
+    52,
+    12.8,
+    -99.5
+   ],
+   "target": [
+    62.5,
+    1.3,
+    -109
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    53,
+    12.2,
+    -100.2
+   ],
+   "target": [
+    62.5,
+    1.2,
+    -109
+   ],
+   "fov": 40
+  },
+  "note": "E-W brick vault (22 machines) + W AC alley N of ueno.js"
+ },
+ "hive-walk": {
+  "id": "hive-walk",
+  "name": "Walk to Kaneko's",
+  "short": "Hive Walk",
+  "scenes": "m18",
+  "pos": [
+   15.5,
+   0.14,
+   95
+  ],
+  "color": "#4ee6a8",
+  "link": "district",
+  "viewPage": "hive-walk-view.html",
+  "bounds": [
+   12.5,
+   82.8,
+   18.5,
+   109.2
+  ],
+  "labelPos": [
+   7.5,
+   7.6,
+   91.5
+  ],
+  "focus": {
+   "pos": [
+    28.5,
+    16.5,
+    114.5
+   ],
+   "target": [
+    15.5,
+    1.4,
+    95
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    27.5,
+    15.2,
+    113.2
+   ],
+   "target": [
+    15.5,
+    1.3,
+    95
+   ],
+   "fov": 42
+  },
+  "note": "4-stage cutscene: stairwell -> Chuo -> underpass -> arcade"
+ },
+ "kurose-street": {
+  "id": "kurose-street",
+  "name": "Black Glass Avenue",
+  "short": "Black Glass",
+  "scenes": "s77a",
+  "pos": [
+   -29,
+   0,
+   -89
+  ],
+  "color": "#58c0ff",
+  "link": "district",
+  "viewPage": "kurose-street-view.html",
+  "bounds": [
+   -33.9,
+   -100.5,
+   -24.1,
+   -77.5
+  ],
+  "labelPos": [
+   -29,
+   8.2,
+   -89
+  ],
+  "focus": {
+   "pos": [
+    -21.5,
+    9.2,
+    -73
+   ],
+   "target": [
+    -29,
+    1.2,
+    -89
+   ]
+  },
+  "placeCam": {
+   "pos": [
+    -22.2,
+    8.4,
+    -74
+   ],
+   "target": [
+    -29,
+    1.2,
+    -89
+   ],
+   "fov": 40
+  },
+  "note": "Pre-dawn Kanda Ave: Kurose black sedan pacing Jack"
+ }
+}

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nobody's Witness game plan</title>
+<meta name="claude:search" content="A plan for a third-person story game called After the Last Train, based on the film Nobody's Witness and its 3D map of Tokyo. Tap pins on a night map to see what happens in each place, try the main rule, compare today's 3D with the film's look, and read the missions, build stages, credit budget and what has been decided. Also: game design document, pitch, game proposal.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{--night:#0f1d24;--deep:#0a151a;--slate:#18303a;--line:#2f4a55;--rain:#eaf1f2;--mist:#b3c6cd;--red:#c81e2c;--hot:#ff6b70}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--rain);color-scheme:dark;font:400 17px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote,fieldset{margin:0;padding:0;border:0}
+h1,h2{font-weight:900;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(38px,7vw,52px)}
+h2{font-size:clamp(30px,4.6vw,42px);margin-bottom:18px}
+h3{font-size:20px;font-weight:700;line-height:1.25}
+p{max-width:66ch}p+p{margin-top:14px}
+a{color:inherit;text-underline-offset:3px}
+.in{max-width:1240px;margin:auto}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}
+.soft{color:var(--mist)}
+.two{display:grid;gap:28px clamp(28px,5vw,72px)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn{min-height:44px;padding:9px 20px;border:0;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+.btn:hover{background:#e02a39}
+
+header{position:relative;background:var(--deep)}
+header img{width:100%;height:min(56vh,680px);object-fit:cover;object-position:51% 62%}
+header div{padding:22px max(5vw,16px) 30px}
+header p{font-size:clamp(18px,2.3vw,21px);line-height:1.5;margin-top:12px}
+header .soft{font-size:15px;margin-top:12px}
+@media(min-width:760px){header img{height:min(78vh,760px)}header div{position:absolute;inset:auto 0 0;padding-top:140px;background:linear-gradient(transparent,#0a151ae0 62%)}}
+nav{background:var(--deep);border-top:1px solid var(--line);z-index:5}
+nav div{display:flex;gap:4px;padding:0 max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:13px 12px;font-size:15px;text-decoration:none;color:var(--mist)}
+nav a:first-child{margin-left:-12px}nav a:hover{color:#fff;text-decoration:underline}
+@media(min-width:900px){nav{position:sticky;top:0}}
+
+.likes{list-style:none;display:grid;gap:18px}
+.likes li{border-top:2px solid var(--line);padding-top:12px}
+.likes b{display:block;font-size:20px}
+.figs{display:grid;gap:22px 28px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:36px}
+.figs b{display:block;font-size:clamp(36px,6vw,56px);font-weight:900;line-height:1}
+.figs span{display:block;margin-top:6px;font-size:15px;color:var(--mist)}
+@media(min-width:760px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}.figs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.idea{background:var(--red);color:#fff}
+.idea blockquote{font-size:clamp(20px,2.6vw,25px);line-height:1.4;font-weight:700;margin-top:26px}
+.idea cite{display:block;font-size:15px;font-style:normal;font-weight:400;margin-top:6px}
+@media(min-width:760px){.idea{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.idea img{height:100%;object-fit:cover;object-position:60% 50%}.idea>div{padding:clamp(44px,6vw,84px) max(5vw,16px)}}
+@media(max-width:759px){.idea>div{padding:36px max(5vw,16px) 44px}}
+
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}
+.seg button{min-height:44px;padding:8px 16px;background:var(--slate);border:0;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--rain);color:var(--night);font-weight:700}
+.play{display:grid;background:var(--slate)}
+.map{position:relative;container-type:inline-size;overflow:hidden;align-self:start}
+.map>img{width:100%;height:auto}
+.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;background:none;border:0;cursor:pointer;transition:opacity .2s}
+.pin i{position:absolute;inset:12px;border-radius:50%;background:var(--red);border:2px solid #fff;box-shadow:0 1px 5px #000a}
+.pin span{position:absolute;left:36px;top:50%;translate:0 -50%;white-space:nowrap;font-size:13px;line-height:1.3;padding:2px 7px;background:#0a151ae6;display:none}
+.pin.l span{left:auto;right:36px}
+.pin span{pointer-events:none}
+.pin[aria-pressed=true]{z-index:2;pointer-events:none}
+.pin[aria-pressed=true] i{inset:8px;background:#fff;border:7px solid var(--red)}
+.pin[aria-pressed=true] span{display:block;background:var(--red);font-weight:700}
+.pin.off{opacity:.22}
+@container(min-width:600px){.pin span{display:block}}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.card div{padding:18px 20px 24px}
+.card p{margin-top:8px}.card .soft{font-size:15px}
+@media(min-width:640px){.play{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+@media(min-width:1000px){.play{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}.card div{padding:24px 28px}}
+.side{display:flex;flex-direction:column}
+.coast{margin-top:auto;background:var(--deep)}
+.coast img{width:100%;aspect-ratio:16/7;object-fit:cover}
+.coast div{padding:16px 20px 22px}.coast p{margin-top:6px;font-size:16px;line-height:1.5}
+@media(min-width:640px) and (max-width:999px){.side{display:contents}.coast{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center}}
+@media(min-width:1000px){.coast div{padding:18px 28px 26px}}
+
+.who{display:grid;gap:30px 20px;margin-top:10px}
+.who img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.who h3{margin:16px 0 6px;font-size:24px}
+@media(min-width:680px){.who{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.rules{display:grid;gap:26px 40px;list-style:none;margin-top:8px}
+.rules h3{margin-bottom:6px}
+@media(min-width:640px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.try{background:var(--slate);display:grid;margin-top:44px}
+.try>div:first-child{padding:24px 20px 28px}
+.try h3{font-size:24px;margin-bottom:8px}
+.try fieldset{margin-top:18px}
+.try legend{padding:0;font-weight:700;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.opts label{position:relative;display:grid;place-items:center;text-align:center;min-height:48px;padding:5px 6px;background:var(--night);font-size:15px;line-height:1.2;cursor:pointer}
+.opts input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.opts label:has(:checked){background:var(--rain);color:var(--night);font-weight:700}
+.opts label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.opts label:has(:disabled){cursor:default}.opts label:has(:disabled):not(:has(:checked)){opacity:.45}
+.say{margin:20px 0 14px;min-height:5.2em}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.spot{position:absolute;translate:-50% -50%;width:16px;height:16px;border-radius:50%;background:var(--red);border:2px solid #fff}
+.spot span{position:absolute;right:20px;top:50%;translate:0 -50%;white-space:nowrap;background:#0a151ae6;font-size:13px;padding:2px 7px}
+#car{position:absolute;width:46px;translate:-50% -50%;transition:left 1.3s ease-in-out,top 1.3s ease-in-out;z-index:3;filter:drop-shadow(0 0 7px #fff)}
+@media(min-width:680px){.try{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+@media(min-width:900px){.try>div:first-child{padding:32px}}
+
+.pale{background:var(--rain);color:var(--night);color-scheme:light}
+.pale :focus-visible{outline-color:var(--red)}
+.mission{display:grid;grid-template-columns:clamp(92px,17vw,138px) minmax(0,1fr);gap:clamp(18px,4vw,48px);margin-top:28px}
+.strip{align-self:start;position:sticky;top:56px}
+.strip img{width:100%}
+.strip i{position:absolute;translate:-50% -50%;width:26px;height:26px;border-radius:50%;background:var(--red);border:2px solid #fff;color:#fff;font:700 14px/22px "Zen Kaku Gothic New",sans-serif;text-align:center}
+.shots{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.shots figcaption{font-size:15px;line-height:1.4;margin-top:8px}
+@media(min-width:1000px){.mission{grid-template-columns:138px minmax(0,1.35fr) minmax(0,1fr)}.shots{grid-column:auto;grid-template-columns:minmax(0,1fr);gap:24px}}
+.strip small{position:absolute;left:0;right:0;text-align:center;color:#fff;background:#0a151acc;font-size:13px;line-height:1.3;padding:3px 4px}
+.steps{list-style:none;counter-reset:s;display:grid;gap:24px;align-content:start}
+.steps li{counter-increment:s;padding-left:42px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;line-height:28px;text-align:center}
+.steps p{margin-top:4px}
+
+.week{background:var(--deep)}
+.board{list-style:none;border-top:2px solid var(--line);margin-top:26px}
+.board li{display:grid;gap:2px 24px;padding:18px 0;border-bottom:1px solid var(--line);grid-template-columns:minmax(0,1fr) auto}
+.board time,.board h3{font-family:DotGothic16,"Zen Kaku Gothic New",monospace;font-weight:400}
+.board time{color:var(--hot);font-size:17px}
+.board h3{font-size:24px;grid-row:2;grid-column:1/-1}
+.board em{font-style:normal;color:var(--mist);font-size:15px;text-align:right;grid-row:1;grid-column:2}
+.board p{grid-column:1/-1;margin-top:4px}
+@media(min-width:900px){.board li{grid-template-columns:190px 230px minmax(0,1fr) 130px;align-items:baseline}.board h3{grid-row:1;grid-column:2}.board p{grid-column:3;grid-row:1;margin:0}.board em{grid-column:4}}
+.ends{display:grid;gap:20px 32px;margin-top:20px}
+.ends dt{font-weight:700;font-size:19px}.ends dd{color:var(--mist)}
+@media(min-width:640px){.ends{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.ends{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+.wipe{position:relative;margin-top:26px;--p:50%;overflow:hidden;aspect-ratio:16/9}
+.wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wipe img+img{clip-path:inset(0 0 0 var(--p))}
+.wipe::after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1px;background:#fff;pointer-events:none}
+.wipe span{position:absolute;top:10px;padding:3px 9px;background:#0a151ae6;font-size:14px}
+.slide{display:block;width:100%;height:44px;margin:6px 0 20px;accent-color:var(--red);cursor:ew-resize}
+
+.stages{list-style:none;margin:8px 0 0}
+.stages li{display:grid;gap:4px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.stages b{display:block;margin-top:8px}
+.stages small{font-size:15px;color:var(--mist)}
+@media(min-width:760px){.stages li{grid-template-columns:230px minmax(0,1fr) 170px}.stages small{text-align:right}}
+table{border-collapse:collapse;width:100%;margin-top:18px;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:12px 24px 12px 0;border-top:1px solid var(--line)}
+th{font-size:15px;color:var(--mist);font-weight:500}td:first-child{font-weight:700;width:25%}td:last-child{width:31%}
+@media(max-width:680px){thead{display:none}tr{display:block;padding:12px 0;border-top:1px solid var(--line)}td,td:first-child,td:last-child{display:block;width:auto;border:0;padding:1px 0}td:last-child{color:var(--mist);font-size:15px}}
+
+.bars{margin-top:24px;display:grid;gap:14px}
+.bars div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}
+.bars i{grid-column:1/-1;height:16px;background:var(--mist);width:var(--w);min-width:4px}
+.bars .now i{background:var(--red)}.bars .keep i{background:none;border:2px solid var(--mist)}
+.bars b{font-variant-numeric:tabular-nums}
+.list{display:grid;gap:22px 40px;list-style:none}
+@media(min-width:760px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.list h3{margin-bottom:4px}
+.call{background:var(--red);color:#fff}
+.call ol{list-style:none;display:grid;gap:26px 48px;margin-top:28px}
+.call li{border-top:2px solid #ffffff73;padding-top:14px}
+.call h3{font-size:22px;margin-bottom:6px}
+.call small{display:block;margin-top:8px;font-size:15px}
+@media(min-width:760px){.call ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{background:var(--deep);color:var(--mist);font-size:14px}
+footer p{max-width:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="img/hero.webp" alt="Jack from behind, walking down a wet empty avenue before dawn while a black car keeps pace beside him" width="1800" height="1013">
+  <div><div class="in" style="padding:0;position:static;background:none">
+    <h1>After the Last Train</h1>
+    <p>A third-person story game set in the Tokyo you have already built, loosely based on Nobody's Witness.</p>
+    <p class="soft">This is the plan. The title is a working one, and no credits are spent.</p>
+  </div></div>
+</header>
+<nav aria-label="Sections"><div>
+  <a href="#type">The game</a><a href="#idea">The idea</a><a href="#map">The map</a><a href="#rules">The rules</a><a href="#mission">Mission one</a><a href="#week">The story</a><a href="#look">The look</a><a href="#build">Building it</a><a href="#credits">Credits</a><a href="#call">Decided</a>
+</div></nav>
+
+<main>
+<section class="band" id="type"><div class="in">
+  <div class="two">
+    <div>
+      <h2>What type of game it is</h2>
+      <p>The camera sits behind the character, like the picture above. You sneak, follow people, search rooms and talk your way through, and you work out who can be trusted. You never get a gun, and there is very little fighting.</p>
+      <p>It's for one player, on PC. You play three people over one week, and what you choose decides who is alive at the end of it.</p>
+      <p>Your map suits this. I tested it as a game level: every street joins up, and the longest walk between two story places is about 230 metres. That is small, and small is what a game like this wants.</p>
+      <p>You've said yes to stage one, so I'm building it. <a href="#call">What you've decided so far</a>.</p>
+    </div>
+    <ul class="likes">
+      <li><b>A Plague Tale</b>for sneaking as someone who can't fight back</li>
+      <li><b>Detroit: Become Human</b>for playing several people, where the story carries on if one of them dies</li>
+      <li><b>Yakuza</b>for one small Tokyo district you get to know street by street</li>
+    </ul>
+  </div>
+  <div class="figs">
+    <div><b>25</b><span>story places on one walkable map</span></div>
+    <div><b>812</b><span>voice recordings made for the film</span></div>
+    <div><b>361</b><span>sound effects, and 27 music files</span></div>
+    <div><b>433</b><span>film clips for the story scenes</span></div>
+  </div>
+</div></section>
+
+<section class="idea" id="idea">
+  <img src="img/stools.webp" alt="Jack alone at Kaneko's counter with the third stool empty beside him" width="1400" height="788" loading="lazy">
+  <div>
+    <h2>In the film, Jack tells the wrong man. In the game, you decide who hears what.</h2>
+    <p>Mara saw a murder. Everyone is looking for her, and one of the people being kind is working for the killers. In the film Jack trusts Detective Ishida, and Mara dies in the passage.</p>
+    <p>The game gives you the same week, the same rain and the same people. The goal is small and hard: get both sisters onto Kaneko's stools, alive.</p>
+    <blockquote>"Come back with your sister. Sit on the stools. Both of you. Eat everything."<cite>Kaneko, scene 68</cite></blockquote>
+  </div>
+</section>
+
+<section class="band" id="map"><div class="in">
+  <h2>What happens where</h2>
+  <p>This is your own 3D map at night, seen from the south. Tap a pin to see what you do there.</p>
+  <div class="seg" id="who" role="group" aria-label="Show places for"></div>
+  <div class="play">
+    <div class="map" id="pins"><img src="img/map.webp" alt="The 3D map of Kanda at night from above: the backstreet on the left, the hotel in the middle, the railway on the right and the Hive at the bottom right" width="1500" height="1800"></div>
+    <div class="side">
+      <div class="card" id="card" aria-live="polite"></div>
+      <div class="coast">
+        <img src="img/p-coast.webp" alt="Four black cars with their lights on in front of the roadside inn at night" width="800" height="450" loading="lazy">
+        <div><h3>One chapter leaves the city</h3><p>The sea wall, the widow's house and the roadside inn already have their own 3D map. Jack goes there alone, and four black cars arrive in the night.</p></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--slate)"><div class="in">
+  <h2>Three people, three ways to play</h2>
+  <div class="who">
+    <div><img src="img/who-mara.webp" alt="Mara crouched behind the bar counter" loading="lazy" width="900" height="506"><h3>Mara hides and watches</h3><p>She saw it happen. She can't fight and mustn't be seen, and she is the one you are trying to keep alive.</p></div>
+    <div><img src="img/who-vera.webp" alt="Vera running across a wet crossing in the red dress" loading="lazy" width="900" height="506"><h3>Vera asks and follows</h3><p>She speaks Japanese and can pretend she doesn't. Forty metres is the right distance: closer and they turn round, further and you lose them.</p></div>
+    <div><img src="img/who-jack.webp" alt="Jack finding Kaneko's counter in the Hive" loading="lazy" width="900" height="506"><h3>Jack looks and takes the punches</h3><p>Stand where they stood and he sees what happened. All he carries is a steel lighter.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="rules"><div class="in">
+  <h2>Five rules, all taken from the film</h2>
+  <ul class="rules">
+    <li><h3>Who knows</h3><p>Every secret is a card: that Mara is alive, where she sleeps, what the key opens. Tell people, keep quiet, or lie. They pass it on, and by the next night the city has moved.</p></li>
+    <li><h3>Look, then draw</h3><p>Mara can only draw what you made her look at. Her drawings are the proof you'll need at the end.</p></li>
+    <li><h3>Cover</h3><p>Rain and passing trains hide your footsteps. After the last train, the only noise is you.</p></li>
+    <li><h3>Favours</h3><p>The Hive looks after its own. Mend a radio, carry the shopping, listen to the violin. Each favour opens one door on the night of the raid.</p></li>
+    <li><h3>No gun</h3><p>You hide, run, talk and put out the lights. A vending machine that says thank you can save your life, as it did at the inn.</p></li>
+  </ul>
+
+  <div class="try">
+    <div>
+      <h3>Try the first rule</h3>
+      <p>Somebody is talking to the killers. Tell each person a different hiding place for Mara, then see where the black car goes.</p>
+      <div id="tell"></div>
+      <p class="say" id="say" aria-live="polite"></p>
+      <div class="row" id="acts"></div>
+    </div>
+    <div class="map" id="mini"><img src="img/map.webp" alt="The same map with the hotel, the lockers and the service road marked" width="1500" height="1800" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="band pale" id="mission"><div class="in">
+  <h2>Mission one: one o'clock</h2>
+  <p>The first ten minutes, on the real backstreet from your map. It follows scenes 1 and 2 of the film and teaches hiding, looking, running and keeping still. It needs two places, two enemies and no fighting.</p>
+  <div class="mission">
+    <div class="strip"><img src="img/lane.webp" alt="The backstreet from above: the road and the black car at the top, Okada's bar at the bottom" width="408" height="1983" loading="lazy">
+      <small style="top:0">The road</small><small style="bottom:0">Okada's bar</small>
+      <i style="left:40%;top:6.4%">1</i><i style="left:69%;top:28.4%">2</i><i style="left:50%;top:13.6%">3</i><i style="left:46%;top:23.6%">4</i><i style="left:50%;top:56%">5</i><i style="left:58%;top:90.5%">6</i>
+    </div>
+    <ol class="steps">
+      <li><h3>Early</h3><p>It's 12:45. Mara walks in out of the rain and her phone lights up: Vera. Answer it, or let it ring.</p></li>
+      <li><h3>The doorway</h3><p>Get in behind the crates and the scooter. This is how hiding works: out of the light, and still.</p></li>
+      <li><h3>Headlights</h3><p>An old man comes in from the road, sees you and shakes his head. A black car blocks the street behind him. Hold still. What you look at now is what Mara can draw later.</p></li>
+      <li><h3>Key 114</h3><p>They shoot him and leave. He presses a key into your hand. Your bag has spilled across the street and the car is coming round the block. Go back for your purse and they may see you. Leave it and they'll know your name.</p></li>
+      <li><h3>Run for the light</h3><p>Forty metres of dark street to the bar. Puddles and cans give you away.</p></li>
+      <li><h3>Behind the counter</h3><p>Two men come in. "Shitsurei shimasu." Excuse me. Move and it's over. Listen hard: you'll hear that voice again.</p></li>
+    </ol>
+    <div class="shots">
+      <figure><img src="img/m-key.webp" alt="A brass key on a tag stamped 114, in Mara's wet palm" width="900" height="506" loading="lazy"><figcaption>Step 4. What he gives her.</figcaption></figure>
+      <figure><img src="img/m-shoes.webp" alt="Two pairs of shoes on the bar floor, seen from behind the counter" width="900" height="506" loading="lazy"><figcaption>Step 6. What you see from the floor, and all she can draw.</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band week" id="week"><div class="in">
+  <h2>The week, chapter by chapter</h2>
+  <ol class="board" id="board"></ol>
+  <h2 style="margin-top:56px">Five ways it can end</h2>
+  <dl class="ends">
+    <div><dt>Two stools</dt><dd>Both sisters at Kaneko's counter. The hard one.</dd></div>
+    <div><dt>As it was</dt><dd>The film's ending.</dd></div>
+    <div><dt>Front page</dt><dd>The truth is printed, and someone you protected pays for it.</dd></div>
+    <div><dt>Gone by morning</dt><dd>Mara lives, far away. Kurose keeps his tower.</dd></div>
+    <div><dt>Nobody's witness</dt><dd>Nobody talks. Nothing happened.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="look"><div class="in">
+  <h2>How far the map is from "triple-A"</h2>
+  <p>The same spot, twice. On the left is your 3D map today. On the right is the film. Drag the slider.</p>
+  <div class="wipe" id="wipe"><img src="img/look-now.webp" alt="The backstreet in today's plain grey 3D" width="1400" height="788" loading="lazy"><img src="img/look-film.webp" alt="The same backstreet in the film, in heavy rain with headlights behind the old man" width="1400" height="788" loading="lazy"><span style="left:10px">Your map today</span><span style="right:10px">The film</span></div>
+  <input class="slide" id="slide" type="range" min="2" max="98" value="50" aria-label="Show more of the map or more of the film">
+  <div class="two">
+    <div><p>The layout already matches: the pole, the vending machine, the car, the crates. What's missing is surface, light, rain and faces.</p>
+    <p>Big studios now spend <a href="https://techplugged.com/major-publishers-reveal-shocking-costs-of-over-a-billion-dollars-to-develop-aaa-games">about $200 million or more</a> on one of these games. We can't match that amount of work. We can aim to make a few streets look this good.</p></div>
+    <div><h3>What still has to be made</h3>
+    <p>People in 3D, which is the biggest job. Walking, hiding and every other movement. Ceilings, because these were film sets. Stairs to the 8 places that are upstairs. Six street-level places that are still shut. The Hive above its fourth floor. New lines for the choices the film never had.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="build" style="background:var(--slate)"><div class="in">
+  <h2>Start in the browser, then move to Unreal</h2>
+  <p>A game that isn't fun in grey boxes won't be fun in beautiful ones, so the cheap version comes first. Each stage ends with you playing it and deciding.</p>
+  <ol class="stages">
+    <li><h3>Walk around Kanda</h3><p>Your map in the browser at night, with rain, trains and sound. You open a link and walk it.</p><small>No credits. About one session with me.</small></li>
+    <li><h3>Mission one, in grey</h3><p>Playable from start to finish with the film's voices.<b>You decide: is it tense?</b></p><small>2,325 credits</small></li>
+    <li><h3>Who knows</h3><p>The main rule working over three nights, plus three favours in the Hive.<b>You decide: do the choices matter?</b></p><small>Some of the later credits</small></li>
+    <li><h3>Mission one, beautiful</h3><p>The same ten minutes in Unreal Engine, with real surfaces, light, rain and faces.<b>You decide: does it look like the film?</b></p><small>Needs your PC</small></li>
+    <li><h3>The rest of the week</h3><p>One chapter at a time, only if stage four is worth it.</p><small>Priced then</small></li>
+  </ol>
+  <p style="margin-top:20px">I can do the first three stages from here. Unreal runs on your own PC. Its maker has added a way for Claude Code to work inside it, still marked experimental, so I could go on building there with you.</p>
+
+  <h3 style="margin-top:48px;font-size:24px">Free tools I checked</h3>
+  <table><thead><tr><th>Tool</th><th>What it does for us</th><th>Terms</th></tr></thead><tbody id="tools"></tbody></table>
+  <p class="soft" style="margin-top:18px;font-size:15px">Left out: Hunyuan3D 2.1, a popular picture-to-3D tool. Its licence doesn't cover the EU, the UK or South Korea.</p>
+</div></section>
+
+<section class="band" id="credits"><div class="in">
+  <h2>Mission one needs 2,325 of your 27,000 credits</h2>
+  <div class="bars" id="bars"></div>
+  <div class="two" style="margin-top:32px">
+    <p>None of it goes on video. 27,000 credits buy about 89 seconds at 480p, and the film's clips already cover the story scenes.</p>
+    <p>The film wants the same credits. Its next newsroom scene is about 18,800, and mission one still fits beside it.</p>
+  </div>
+  <p class="soft" style="margin-top:20px;font-size:15px">Prices are ElevenLabs' own estimates, with a line counted at 60 letters. I couldn't read your balance, so 27,000 is your figure.</p>
+</div></section>
+
+<section class="band" style="background:var(--deep)"><div class="in">
+  <h2>What could go wrong</h2>
+  <ul class="list">
+    <li><h3>People are the hard part</h3><p>Rain and darkness hide a lot, but faces don't hide. Mission one helps: you mostly see shoes, coats and masks.</p></li>
+    <li><h3>It may not be fun</h3><p>That's why you play it in grey before anyone spends time on the look.</p></li>
+    <li><h3>I haven't opened it in Unreal yet</h3><p>The exported map passes the standard file check with no errors, and I merged its 10,075 pieces into 289 so it can run smoothly. The first real import may still turn up problems.</p></li>
+    <li><h3>The film isn't finished</h3><p>The game can wait. Nothing in the first stage takes anything away from it.</p></li>
+  </ul>
+</div></section>
+
+<section class="band call" id="call"><div class="in">
+  <h2>What you've decided</h2>
+  <ol>
+    <li><h3>Stage one is a yes</h3><p>I'm building the walk around Kanda now. It costs no credits.</p></li>
+    <li><h3>Mara can live</h3><p>Only in the game, and only if you get her there. The film stays as it is.</p></li>
+    <li><h3>The songs are yours</h3><p>So the game can use them, starting with stage one.</p></li>
+    <li><h3>Your RTX 3080 is good enough</h3><p>It has what Unreal's best lighting needs, and its 10 GB is more than the 8 GB Unreal's makers recommend.</p></li>
+  </ol>
+  <h2 style="margin-top:56px">One question left</h2>
+  <p>How much memory (RAM) does your PC have? Unreal's makers recommend 32 GB. I don't need to know until stage four.</p>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:28px"><div class="in"><p>Written January 2027. Sources: <a href="https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9">Unreal terms</a>, <a href="https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available">Unreal 5.9</a>, <a href="https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-specifications-for-unreal-engine?lang=en-US">Unreal hardware</a>, <a href="https://www.metahuman.com/license">MetaHuman terms</a>, <a href="https://www.mlit.go.jp/plateau/faq/">PLATEAU</a>. The studio budget is from the UK competition authority's report on Microsoft and Activision, as reported by TechPlugged. I read the licences on each tool's GitHub page; the facts from Epic, MetaHuman, PLATEAU, the budget and the free asset libraries come from search results, so check them before anything is sold.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const PL=[
+['lane','The backstreet',17.2,52.3,'mj','Mission one. Hide in the barber\'s doorway while the headlights cross the lane. Days later, Jack stands on the same spots and works out what happened.','Mara, then Jack','The empty backstreet in the rain'],
+['bar','Okada\'s bar',8.3,36,'mvj','Mara hides behind the counter while two men stand a metre away. Later you win Okada over: he keeps things safe for people, and he knows who was here.','All three','Okada\'s bar, six stools and amber bottles'],
+['mara','Mara\'s flat',27.7,37.8,'vj','Search it without leaving a trace. Her wall of drawings shows what she cared about, and one of them is Kaneko\'s counter.','Jack and Vera','Vera looking at Mara\'s wall of drawings'],
+['vera','Vera\'s flat',29.6,30.5,'v','Home between nights. Play the answering machine, read her father\'s papers, and check who is at the door before you open it.','Vera','Vera\'s building at dusk with one window lit'],
+['office','Jack\'s office and roof',44.3,25.5,'vj','Pin up what you know, and who knows it. The roof is the last place you see, when the rain stops.','Jack and Vera','Jack\'s building pressed against the railway'],
+['hotel','The old hotel',41.5,44.2,'v','Ten o\'clock, the red dress, a phone that is about to ring. In the film the call comes too late. In the game you can leave before it does.','Vera','Vera waiting at the hotel bar'],
+['run','Station Avenue',68.3,44.9,'v','The run through the rain, past the crossing that chimes for nobody. On other nights, this is where you lose whoever is behind you.','Vera','Vera running along the wet avenue'],
+['police','The police station',33.1,82.2,'vj','Three floors. Detective Ishida is kind, and hides that he has Mara\'s purse. Speak English, and listen to what they say in Japanese.','Vera and Jack','The bare police interview room'],
+['toto','Toto Shimbun',52.1,66.4,'vj','The newspaper. Harada can print the truth on the front page, so be sure who it hurts before you hand it over.','Vera and Jack','The newsroom with its glass office'],
+['hive','The Hive',82.3,77.5,'mvj','The heart of the game: eleven floors of homes, shops and pipes. Do favours for the neighbours, and their doors open on the night of the raid.','All three','The Hive, wedged between glass towers'],
+['kaneko','Kaneko\'s counter',91.9,82,'mvj','Mara sleeps in the storeroom. Vera eats on the third stool, three feet away, and doesn\'t know. The best ending happens here.','All three','Jack and Kaneko at the noodle counter'],
+['road','The service road',92.4,71.8,'mj','Nine o\'clock, a grey car, a polite driver. If you listened in the bar, you know his voice before he opens the door.','Mara and Jack','A grey car waiting between the railway pillars'],
+['arches','Under the arches',67.1,11.5,'vj','The all-night noodle bar, the yakitori stall, Ishida\'s parked car. People talk here, and you choose what to tell them.','Vera and Jack','Vera and Jack at a noodle bar under a brick arch'],
+['lockers','Lockers and pachinko',62.5,4.6,'j','Key 114 fits a locker here. Inside are a tape and a dead man\'s notebook. Get out through the noise of the pachinko hall.','Jack','A row of old lockers under a brick vault'],
+['kurose','Kurose\'s tower',45.4,7.6,'v','The fortieth floor, tea, and a very polite threat. What you bring with you decides how the talk goes.','Vera','Vera facing Kurose across a glass table'],
+['avenue','Black Glass Avenue',13.5,21.8,'j','Before dawn a car keeps pace with you and a window winds down. Take the envelope, or don\'t.','Jack','Jack alone on a wide empty avenue before dawn'],
+['station','Breakfast by the station',63.7,31,'vj','A quiet one: get Vera to eat. In the last chapter Kaneko\'s new counter opens close by, under the tracks.','Vera and Jack','Jack putting breakfast in front of Vera']];
+const W=[['','Everyone'],['m','Mara'],['v','Vera'],['j','Jack']];
+let who='',at='lane';
+$('who').innerHTML=W.map(([k,n])=>`<button type="button" id="w-${k||'all'}" data-k="${k}">${n}</button>`).join('');
+$('pins').insertAdjacentHTML('beforeend',PL.map(p=>`<button type="button" class="pin${p[2]>72?' l':''}" id="pin-${p[0]}" data-p="${p[0]}" style="left:${p[2]}%;top:${p[3]}%" aria-label="${p[1]}"><i></i><span>${p[1]}</span></button>`).join(''));
+const show=()=>{
+  const p=PL.find(x=>x[0]===at);
+  for(const b of $('pins').querySelectorAll('.pin')){const q=PL.find(x=>x[0]===b.dataset.p);b.setAttribute('aria-pressed',q===p);b.classList.toggle('off',!!who&&!q[4].includes(who))}
+  for(const b of $('who').children)b.setAttribute('aria-pressed',b.dataset.k===who);
+  $('card').innerHTML=`<img src="img/p-${p[0]}.webp" alt="${p[7]}" width="800" height="450"><div><h3>${p[1]}</h3><p>${p[5]}</p><p class="soft">You play ${p[6]==='All three'?'all three':p[6]}</p></div>`};
+$('pins').onclick=e=>{const b=e.target.closest('.pin');if(b){at=b.dataset.p;show()}};
+$('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.k;const p=PL.find(x=>x[0]===at);if(who&&!p[4].includes(who))at=PL.find(x=>x[4].includes(who))[0];show()};
+show();
+
+$('board').innerHTML=[
+['Night one, 1:00','One o\'clock','Mara','Mission one.'],
+['Three days later','Nobody is looking','Vera','Report your sister missing, and notice who is lying. Okada gives you her red bird clip and Jack\'s card.'],
+['The next night','Forty metres','Jack, Vera','Read the backstreet as Jack. Then follow him as Vera without being seen.'],
+['After the last train','Come back alone','Jack','One drawing leads into the Hive. Get past the neighbours, find Mara, and decide what to promise her.'],
+['The next nights','Number 114','All three','Do favours in the Hive. Choose what to tell Ishida, Okada and the newspaper.'],
+['On the coast','Twenty years','Jack','Visit the widow, then get out of the inn alive.'],
+['Back in Tokyo','Three feet away','Vera, Mara','Vera is on the third stool. You are behind the curtain as Mara. Do you lift it?'],
+['9:00 pm','The grey car','You choose','Someone has to meet the car. Everything you told people comes due. Here the game can leave the film behind.'],
+['The raid','Every door','Vera, Jack','The lights go out in the Hive. The doors you earned are the way out.'],
+['The last morning','The third stool','All three','Choose what gets printed, face Kurose, and see who is sitting at Kaneko\'s.']
+].map(c=>`<li><time>${c[0]}</time><h3>${c[1]}</h3><p>${c[3]}</p><em>${c[2]}</em></li>`).join('');
+
+$('tools').innerHTML=[
+['three.js','https://github.com/mrdoob/three.js','Draws the browser version. Your map is already made with it.','Free (MIT)'],
+['three-mesh-bvh','https://github.com/gkjohnson/three-mesh-bvh','Stops you walking through walls.','Free (MIT)'],
+['recast-navigation-js','https://github.com/isaac-mason/recast-navigation-js','Lets the masked men find their way around and search for you.','Free (MIT)'],
+['ink','https://github.com/inkle/ink','Keeps track of every choice, and who knows what.','Free (MIT)'],
+['glTF-Transform','https://github.com/donmccurdy/glTF-Transform','Merges the map\'s loose pieces. I used it in the test.','Free (MIT)'],
+['Unreal Engine 5.9','https://www.unrealengine.com/license','The big-studio look.','Free until a game has earned $1 million, then 5% of what comes after'],
+['MetaHuman','https://www.metahuman.com/license','Lifelike people. Their faces can be moved by the voice recordings you already have.','Included with Unreal'],
+['Game Animation Sample','https://dev.epicgames.com/documentation/unreal-engine/game-animation-sample-project-in-unreal-engine','Over 500 ready-made moves, such as walking and running.','Free from Epic'],
+['PLATEAU','https://github.com/Project-PLATEAU/PLATEAU-SDK-for-Unreal','Tokyo\'s real buildings, from Japan\'s land ministry, for the skyline beyond our streets.','Tool free (MIT). City data free with a credit'],
+['Poly Haven, ambientCG, Kenney, Quaternius','https://polyhaven.com','Ready-made surfaces, props and stand-in people.','Free for any use (CC0)'],
+['TRELLIS.2','https://github.com/microsoft/TRELLIS.2','Turns a picture of a prop into a 3D model. Only if we need it.','Free (MIT). Needs Linux and a 24 GB graphics card']
+].map(t=>`<tr><td><a href="${t[1]}">${t[0]}</a></td><td>${t[2]}</td><td>${t[3]}</td></tr>`).join('');
+
+$('bars').innerHTML=[
+['Mission one: 25 new lines and 15 sounds',2325,'now'],
+['Later: 95 more lines',5700,''],
+['Later: 40 pictures for walls, floors and signs',3920,''],
+['Later: character sheets for 14 people',2856,''],
+['Later: 45 more sounds',2475,''],
+['Later: one 90-second chase tune',2475,''],
+['Kept back for second tries',7249,'keep']
+].map(b=>`<div class="${b[2]}"><span>${b[0]}</span><b>${b[1].toLocaleString('en-GB')}</b><i style="--w:${(b[1]/7249*100).toFixed(1)}%"></i></div>`).join('');
+
+$('slide').oninput=e=>$('wipe').style.setProperty('--p',e.target.value+'%');
+
+const SP={hotel:['the old hotel','The hotel',41.5,44.2],lockers:['the lockers','The lockers',62.5,6],road:['the service road','Service road',92.4,71.8]};
+const FK=[['ishida','Ishida','hotel','Tell Detective Ishida she is at'],['harada','Harada','lockers','Tell Harada, the editor, she is at'],['okada','Okada','road','Tell Okada from the bar she is at']];
+const nm=k=>FK.find(f=>f[0]===k)[1];
+let leak,step;
+$('tell').innerHTML=FK.map(f=>`<fieldset><legend>${f[3]}</legend><div class="opts">${Object.entries(SP).map(([k,s])=>`<label><input type="radio" name="t-${f[0]}" id="t-${f[0]}-${k}" value="${k}"${k===f[2]?' checked':''}>${s[1]}</label>`).join('')}</div></fieldset>`).join('');
+$('mini').insertAdjacentHTML('beforeend',Object.values(SP).map(s=>`<div class="spot" style="left:${s[2]}%;top:${s[3]}%"><span>${s[1]}</span></div>`).join('')+'<svg id="car" viewBox="0 0 46 30" role="img" aria-label="The black car"><path d="M3 11 7 4h22l5 7 8 2v10H2V13z" fill="#05090b" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M9 11l2-4h7v4zm12-4h6l3 4h-9z" fill="#8fa6ae"/><circle cx="11" cy="23" r="4.5" fill="#05090b" stroke="#fff" stroke-width="2"/><circle cx="33" cy="23" r="4.5" fill="#05090b" stroke="#fff" stroke-width="2"/><path d="M42 14v5" stroke="#fff" stroke-width="3"/></svg>');
+const told=k=>document.querySelector(`input[name=t-${k}]:checked`).value;
+const lock=v=>document.querySelectorAll('#tell input').forEach(i=>i.disabled=v);
+const park=(x,y)=>{$('car').style.left=x+'%';$('car').style.top=y+'%'};
+const btn=(id,t)=>`<button type="button" class="btn" id="${id}">${t}</button>`;
+const reset=()=>{leak=FK[Math.floor(Math.random()*3)][0];step=0;lock(false);park(17.2,54);$('say').textContent='The one who talks is picked at random each time, so the film won\'t help you.';$('acts').innerHTML=btn('go','Let the last train go')};
+$('acts').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='again')return reset();
+  if(b.id==='go'){const s=told(leak),same=FK.filter(f=>told(f[0])===s);lock(true);park(SP[s][2],SP[s][3]+5.5);
+    $('say').textContent=`The black car stops at ${SP[s][0]}. `+(same.length===1?'You told one person about it. Who talked?':same.length===2?'You told two people about it, so you will have to guess. Who talked?':'You told all three about it, so the car tells you nothing. Who talked?');
+    $('acts').innerHTML=FK.map(f=>btn('g-'+f[0],nm(f[0]))).join('');$('g-ishida').focus({preventScroll:true});return}
+  const g=b.id.slice(2);$('say').textContent=(g===leak?`Yes, ${nm(leak)}. Now you can feed them a false address whenever you need the car somewhere else.`:`No, it was ${nm(leak)}. Trust the wrong person now and they'll be waiting when you move Mara.`);
+  $('acts').innerHTML=btn('again','Play again');$('again').focus({preventScroll:true})};
+reset();
+}
+</script>
+</body>
+</html>
